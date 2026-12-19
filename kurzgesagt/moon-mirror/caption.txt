@@ -1,0 +1,8 @@
+How do we know the Moon is drifting away? Someone left a mirror there.
+
+Sources:
+NASA Goddard, "Measuring the Moon's Distance" (Apollo 11 retroreflector, 1969; recession about 3.8 cm per year; ocean tides drive it): https://eclipse.gsfc.nasa.gov/help/ApolloLaser.html
+NASA JPL, "Apollo 11 Experiment Continues to Return Valuable Data" (1999): https://www.jpl.nasa.gov/news/apollo-11-experiment-continues-to-return-valuable-data/
+NASA Science, "Moon Facts" (average distance 384,400 km): https://science.nasa.gov/moon/facts/
+Battat et al., "Fifteen years of millimeter accuracy lunar laser ranging with APOLLO" (2023): https://arxiv.org/abs/2304.11128
+Round trip: 2 x 384,400 km at the speed of light (299,792 km/s) is about 2.56 s.
