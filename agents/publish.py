@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Automatic posting to YouTube Shorts and Instagram Reels for the channels in agents/channels.json. Standard library only.
+
+Owner, on the Mac, once per channel (your own login in your own browser; the token goes straight into a GitHub
+secret, it is never printed or saved on disk):
+    python3 agents/publish.py yt-connect <style> --client ~/Downloads/client_secret.json
+    python3 agents/publish.py ig-connect <style>          # paste the token from the Meta app dashboard
+GitHub Actions (publish.yml, ig-refresh.yml):
+    python3 agents/publish.py youtube <style> <video.mp4> <text.txt> [--privacy public|unlisted|private]
+    python3 agents/publish.py instagram <style> <public video url> <text.txt>
+    python3 agents/publish.py ig-refresh                  # renews every Instagram token (60-day tokens)
+    python3 agents/publish.py selftest
+
+<text.txt>: the caption writer's file (one line: message + hashtags), or a title line, a caption line, then anything.
+Refuses styles whose channels.json entry has "auto_publish": false (Dan Koe, WireFocus, Zach 3D: owner 2026-12-19).
+Every post is logged to publish/log.jsonl by the workflow.
+"""
+from __future__ import annotations
+import getpass, http.server, shutil, json, os, re, secrets, subprocess, sys, time, urllib.error, urllib.parse, urllib.request, webbrowser
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = 'Dairo787/shorts-factory'
+CH = json.loads((HERE / 'channels.json').read_text())['channels']
+YT_SCOPES = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly'
+
+
+def secret_name(kind, style):
+    return f"{kind}_{style.upper().replace('-', '_')}"
+
+
+def get_secret(name):
+    v = os.environ.get(name) or json.loads(os.environ.get('SECRETS_JSON') or '{}').get(name)
+    if not v: sys.exit(f'secret {name} is not set')
+    return v.strip()
+
+
+def gh_secret_set(name, value):
+    """Store a secret without printing it (gh reads the value from stdin)."""
+    env = dict(os.environ)
+    if os.environ.get('GH_PAT'): env['GH_TOKEN'] = os.environ['GH_PAT']  # in Actions: GITHUB_TOKEN cannot write secrets
+    gh = shutil.which('gh') or os.path.expanduser('~/.local/bin/gh')
+    r = subprocess.run([gh, 'secret', 'set', name, '-R', REPO], input=value, text=True, capture_output=True, env=env)
+    if r.returncode: sys.exit(f'could not store {name}: {r.stderr.strip()[-300:]}')
+
+
+def http(method, url, data=None, headers=None, form=None):
+    if form is not None: data = urllib.parse.urlencode(form).encode(); headers = {**(headers or {}), 'Content-Type': 'application/x-www-form-urlencoded'}
+    req = urllib.request.Request(url, data=data, headers=headers or {}, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=600) as r:
+            body = r.read(); return r.status, dict(r.headers), (json.loads(body) if body.strip() else {})
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f'{method} {url.split("?")[0]} -> HTTP {e.code}: {e.read().decode(errors="replace")[:500]}')
+
+
+def channel(style):
+    c = CH.get(style)
+    if not c: sys.exit(f'unknown style {style}')
+    if not c.get('auto_publish'): sys.exit(f'{style}: automatic posting is off for this style (owner rule)')
+    return c
+
+
+def read_text(path):
+    """-> (title, caption). Caption writer file: one line 'message #tag #tag'; else line 1 title, line 2 caption."""
+    lines = [l.strip() for l in Path(path).read_text().splitlines() if l.strip()]
+    if not lines: sys.exit(f'{path} is empty')
+    if len(lines) == 1:
+        msg = re.sub(r'(\s#\w+)+\s*$', '', lines[0]).strip()
+        return msg, lines[0]
+    return lines[0], '\n'.join(lines[1:])
+
+
+def yt_title(t):
+    t = re.sub(r'[<>]', '', t).strip()
+    return t if len(t) <= 100 else t[:99].rsplit(' ', 1)[0] + '…'
+
+
+# ---------- YouTube ----------
+def yt_connect(style, client_file):
+    channel(style)
+    c = json.loads(Path(client_file).expanduser().read_text())
+    c = c.get('installed') or c.get('web') or c
+    cid, csec = c['client_id'], c['client_secret']
+    state, got = secrets.token_urlsafe(16), {}
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            if q.get('state', [''])[0] == state: got.update({k: v[0] for k, v in q.items()})
+            self.send_response(200); self.send_header('Content-Type', 'text/html'); self.end_headers()
+            self.wfile.write(b'<h2>Done. You can close this tab and go back to the Terminal.</h2>')
+        def log_message(self, *a): pass
+
+    srv = http.server.HTTPServer(('127.0.0.1', 0), H)
+    redirect = f'http://127.0.0.1:{srv.server_port}'
+    url = 'https://accounts.google.com/o/oauth2/v2/auth?' + urllib.parse.urlencode(dict(
+        client_id=cid, redirect_uri=redirect, response_type='code', scope=YT_SCOPES, access_type='offline',
+        prompt='consent select_account', state=state))
+    print(f'Opening Google sign-in for {style}. Pick the {CH[style]["name"]} YouTube channel.\n{url}\n')
+    webbrowser.open(url)
+    while 'code' not in got and 'error' not in got: srv.handle_request()
+    if 'error' in got: sys.exit(f'Google said: {got["error"]}')
+    _, _, tok = http('POST', 'https://oauth2.googleapis.com/token', form=dict(
+        code=got['code'], client_id=cid, client_secret=csec, redirect_uri=redirect, grant_type='authorization_code'))
+    if 'refresh_token' not in tok: sys.exit('no refresh token returned; remove the app at myaccount.google.com/permissions and retry')
+    _, _, me = http('GET', 'https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true',
+                    headers={'Authorization': 'Bearer ' + tok['access_token']})
+    names = [i['snippet']['title'] for i in me.get('items', [])]
+    gh_secret_set('YT_CLIENT_ID', cid); gh_secret_set('YT_CLIENT_SECRET', csec)
+    gh_secret_set(secret_name('YT_TOKEN', style), tok['refresh_token'])
+    print(f'Connected {style} to YouTube channel: {", ".join(names) or "(none found!)"}. Stored as {secret_name("YT_TOKEN", style)}.')
+
+
+def yt_access(style):
+    _, _, t = http('POST', 'https://oauth2.googleapis.com/token', form=dict(
+        client_id=get_secret('YT_CLIENT_ID'), client_secret=get_secret('YT_CLIENT_SECRET'),
+        refresh_token=get_secret(secret_name('YT_TOKEN', style)), grant_type='refresh_token'))
+    return t['access_token']
+
+
+def youtube(style, video, text, privacy='public'):
+    c = channel(style); title, caption = read_text(text)
+    body = dict(snippet=dict(title=yt_title(title), description=caption, categoryId=str(c.get('youtube_category', 27))),
+                status=dict(privacyStatus=privacy, selfDeclaredMadeForKids=False, containsSyntheticMedia=bool(c.get('ai_label', True))))
+    size, auth = os.path.getsize(video), {'Authorization': 'Bearer ' + yt_access(style)}
+    _, h, _ = http('POST', 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
+                   data=json.dumps(body).encode(), headers={**auth, 'Content-Type': 'application/json; charset=UTF-8',
+                                                            'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': str(size)})
+    loc = h.get('Location') or h.get('location')
+    _, _, v = http('PUT', loc, data=Path(video).read_bytes(), headers={**auth, 'Content-Type': 'video/mp4'})
+    out = dict(platform='youtube', style=style, id=v['id'], url=f'https://youtube.com/shorts/{v["id"]}', privacy=privacy, title=body['snippet']['title'])
+    print(json.dumps(out)); return out
+
+
+# ---------- Instagram ----------
+IG = 'https://graph.instagram.com'
+
+
+def ig_connect(style):
+    channel(style)
+    tok = getpass.getpass(f'Paste the Instagram token for {CH[style]["name"]} (it will not be shown): ').strip()
+    _, _, me = http('GET', f'{IG}/me?' + urllib.parse.urlencode(dict(fields='user_id,username,account_type', access_token=tok)))
+    gh_secret_set(secret_name('IG_TOKEN', style), tok)
+    print(f'Connected {style} to Instagram @{me.get("username")} ({me.get("account_type")}). Stored as {secret_name("IG_TOKEN", style)}.')
+
+
+def instagram(style, video_url, text):
+    channel(style); _, caption = read_text(text); tok = get_secret(secret_name('IG_TOKEN', style))
+    _, _, me = http('GET', f'{IG}/me?' + urllib.parse.urlencode(dict(fields='user_id,username', access_token=tok)))
+    form = dict(media_type='REELS', video_url=video_url, caption=caption[:2200], share_to_feed='true', access_token=tok)
+    if CH[style].get('ai_label', True): form['is_ai_generated'] = 'true'
+    try:
+        _, _, ct = http('POST', f'{IG}/{me["user_id"]}/media', form=form)
+    except SystemExit as e:
+        if 'is_ai_generated' not in str(e): raise
+        form.pop('is_ai_generated'); print('note: is_ai_generated not accepted; posted without it', file=sys.stderr)
+        _, _, ct = http('POST', f'{IG}/{me["user_id"]}/media', form=form)
+    for _ in range(20):  # Meta: poll about once a minute, up to 5 minutes
+        time.sleep(30)
+        _, _, st = http('GET', f'{IG}/{ct["id"]}?' + urllib.parse.urlencode(dict(fields='status_code,status', access_token=tok)))
+        if st.get('status_code') == 'FINISHED': break
+        if st.get('status_code') in ('ERROR', 'EXPIRED'): sys.exit(f'Instagram could not process the video: {st}')
+    else:
+        sys.exit('Instagram did not finish processing in 10 minutes')
+    _, _, p = http('POST', f'{IG}/{me["user_id"]}/media_publish', form=dict(creation_id=ct['id'], access_token=tok))
+    _, _, m = http('GET', f'{IG}/{p["id"]}?' + urllib.parse.urlencode(dict(fields='permalink', access_token=tok)))
+    out = dict(platform='instagram', style=style, id=p['id'], url=m.get('permalink'), account=me.get('username'))
+    print(json.dumps(out)); return out
+
+
+def ig_refresh():
+    n = 0
+    for style, c in CH.items():
+        name = secret_name('IG_TOKEN', style)
+        tok = os.environ.get(name) or json.loads(os.environ.get('SECRETS_JSON') or '{}').get(name)
+        if not c.get('auto_publish') or not tok: continue
+        _, _, r = http('GET', f'{IG}/refresh_access_token?' + urllib.parse.urlencode(dict(grant_type='ig_refresh_token', access_token=tok)))
+        gh_secret_set(name, r['access_token']); n += 1
+        print(f'{style}: Instagram token renewed, valid {r.get("expires_in", 0) // 86400} days')
+    print(f'{n} token(s) renewed')
+
+
+def selftest():
+    assert secret_name('YT_TOKEN', 'roblox-in-this-town') == 'YT_TOKEN_ROBLOX_IN_THIS_TOWN'
+    import tempfile
+    with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as f: f.write('One pig, one island. #History #PigWar #Shorts\n')
+    assert read_text(f.name) == ('One pig, one island.', 'One pig, one island. #History #PigWar #Shorts')
+    Path(f.name).write_text('The Title\nA caption.\n\nSources: x\n')
+    assert read_text(f.name) == ('The Title', 'A caption.\nSources: x')
+    assert len(yt_title('word ' * 40)) <= 100
+    assert not CH['dan-koe']['auto_publish'] and not CH['minimalistic-graphics']['auto_publish'] and not CH['zach-3d-films']['auto_publish']
+    try: channel('dan-koe'); raise AssertionError('dan-koe must be refused')
+    except SystemExit: pass
+    print('selftest ok')
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
+    cmd = a[0] if a else ''
+    if cmd == 'yt-connect': yt_connect(a[1], opt('--client', '~/Downloads/client_secret.json'))
+    elif cmd == 'ig-connect': ig_connect(a[1])
+    elif cmd == 'youtube': youtube(a[1], a[2], a[3], opt('--privacy', 'public'))
+    elif cmd == 'instagram': instagram(a[1], a[2], a[3])
+    elif cmd == 'ig-refresh': ig_refresh()
+    elif cmd == 'selftest': selftest()
+    else: sys.exit(__doc__)

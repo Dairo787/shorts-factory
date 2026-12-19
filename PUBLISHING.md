@@ -1,0 +1,52 @@
+# Automatic posting: one-time setup (owner)
+
+Posts go to YouTube Shorts and Instagram Reels from GitHub Actions (`.github/workflows/publish.yml`, code in `agents/publish.py`), free, with the Mac off. Channels and their settings: `agents/channels.json`. Dan Koe, WireFocus and Zach 3D are never posted automatically. TikTok is not set up yet (see the vault, Changelog 97).
+
+Every login below is yours, in your own browser. Tokens go straight from the script into GitHub secrets; never paste one into a chat.
+
+Run the Terminal commands from the repo folder:
+```
+cd "/Users/dairosilvaboldescu/AI Automation/shorts-factory"
+```
+
+## 1. YouTube (about 15 minutes, once)
+1. Go to https://console.cloud.google.com, create a project named `shorts-publisher` (free; no billing needed).
+2. **APIs & Services → Library**: enable **YouTube Data API v3**.
+3. **Google Auth Platform** (OAuth consent screen): External; app name `shorts-publisher`; your email as support and developer contact. Under **Audience**, press **Publish app** so the status is **In production**. (In "Testing", the connection dies after 7 days.)
+4. **Clients → Create client → Desktop app**. Download the JSON and keep it as `~/Downloads/client_secret.json`.
+5. For each channel, run the line and pick that brand's YouTube channel in the browser. Google warns the app is unverified: press **Advanced → Go to shorts-publisher**. That warning is normal for your own app.
+```
+python3 agents/publish.py yt-connect stick-figure
+python3 agents/publish.py yt-connect kurzgesagt
+python3 agents/publish.py yt-connect low-poly
+python3 agents/publish.py yt-connect minecraft
+python3 agents/publish.py yt-connect motion-graphics
+python3 agents/publish.py yt-connect roblox-in-this-town
+```
+Each prints the channel it connected to. If it is the wrong one, run the same line again.
+
+## 2. Instagram (about 30 minutes, once)
+1. Each of the 6 Instagram accounts must be a **Professional account** (Creator or Business): in the app, Settings → Account type and tools.
+2. Go to https://developers.facebook.com → My Apps → **Create app**. Use case: **Manage messaging & content on Instagram**. Name it `shorts-publisher`.
+3. In the app: **App roles → Roles → Add people → Instagram Tester**, and add the 6 account usernames. Then accept each invite: log in to instagram.com as that account → Settings → **Apps and websites → Tester invites** → Accept.
+4. In the app: **Instagram → API setup with Instagram login → Generate access tokens**. Add each account. Next to each account press **Generate token**, copy it, and run the matching line (it asks you to paste; nothing is shown):
+```
+python3 agents/publish.py ig-connect stick-figure
+python3 agents/publish.py ig-connect kurzgesagt
+python3 agents/publish.py ig-connect low-poly
+python3 agents/publish.py ig-connect minecraft
+python3 agents/publish.py ig-connect motion-graphics
+python3 agents/publish.py ig-connect roblox-in-this-town
+```
+Each prints the account it connected to.
+
+## 3. GitHub (5 minutes, once)
+Instagram fetches the video from a public link, and its tokens are renewed every week. Both need:
+1. A public repo for short-lived video links (each file is deleted right after posting): Claude creates `Dairo787/shorts-public` once you say so.
+2. A fine-grained personal access token: https://github.com/settings/personal-access-tokens → **Generate new token**. Name `shorts-publisher`; expiration as long as allowed; repositories **shorts-factory** and **shorts-public**; permissions **Contents: Read and write** and **Secrets: Read and write**. Then store it (paste when asked):
+```
+~/.local/bin/gh secret set GH_PAT -R Dairo787/shorts-factory
+```
+
+## After setup
+Claude runs one test per channel: a **private** YouTube upload first (only you can see it), then the first public post only after you say go.

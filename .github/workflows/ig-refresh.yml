@@ -1,0 +1,15 @@
+# Instagram tokens last 60 days; renew them every Monday so the posting job never stops. Needs the GH_PAT secret
+# (fine-grained token with "Secrets: read and write" on this repo), because GITHUB_TOKEN cannot write secrets.
+name: ig-refresh
+on:
+  schedule: [{ cron: '17 6 * * 1' }]
+  workflow_dispatch:
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 agents/publish.py ig-refresh
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+          GH_PAT: ${{ secrets.GH_PAT }}
