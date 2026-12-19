@@ -13,6 +13,7 @@ const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 const errors = [];
 page.on('pageerror', e => errors.push(e.message)); page.on('console', m => m.type() === 'error' && errors.push(m.text()));
 await page.goto(pathToFileURL(path.join(work, 'index.html')).href);
+if (errors.length) { console.error('FAILED (page error):\n  ' + errors.join('\n  ')); process.exit(1); }
 const info = await page.evaluate(() => ({
   dur: DUR, frames: TOTAL_FRAMES, voice: VOICE_END,
   shots: SHOTS.map((s, i) => ({ start: s.start, end: s.end, tr: s.tr || 'cut' })),

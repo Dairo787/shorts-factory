@@ -49,7 +49,7 @@ Set `CHROME_PATH` to a Chrome or Chromium binary.
 
 ## shots.js contract
 - `const END = VOICE_END;` and cuts on line starts: `const S = [0, ...[2, 3, 4].map(l => cutAt(wt(l, 0))), END];`
-- `SHOTS.push({ start, end, tr: 'whip' | 'cut', draw(ctx, lt, t) { ... } })`, back to back from 0 to `END`;
+- `const SHOTS = [];` then `SHOTS.push({ start, end, tr: 'whip' | 'cut', draw(ctx, lt, t) { ... } })`, back to back from 0 to `END`;
   `lt` is time inside the shot, `t` the video time. Anchor every action to words with `wt`, never to fixed seconds.
 - Sound at the top level: `sfx('soft_pop', wt(3, 2), .3)`; whips get a whoosh automatically.
 - Examples: `examples/jam-from-nowhere/` (the approved finished video, with its Mark narration; render it by hand with

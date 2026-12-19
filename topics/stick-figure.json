@@ -8,7 +8,7 @@
    "idea": "A tiny stick-figure crew wakes up to find a floating boom and nets blocking a harbor, then frantically tries to slip past. The payoff is that one clever obstacle kept a much larger enemy ship from getting where it wanted to go.",
    "hook": "A warship noses forward and gets yanked dead still by hidden nets.",
    "subarea": "Entertaining history - wartime sabotage",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -21,6 +21,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-19T20:50:56+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-19T20:51:34+00:00",
+     "status": "rejected",
+     "note": "no documented event behind the idea (generic boom-and-net harbour defence); harbour defences are military tech, not an entertaining story with one person"
     }
    ]
   },
@@ -30,7 +40,7 @@
    "idea": "A pirate commander vanishes during a chaotic moment, and everyone thinks he has slipped away for good. The payoff is the strange way the escape was staged, and how it changed the hunt for him.",
    "hook": "A pirate costume drops into the sea, but the ship keeps sailing without him.",
    "subarea": "Entertaining history - pirates",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -43,6 +53,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-19T20:51:35+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-19T20:51:35+00:00",
+     "status": "rejected",
+     "note": "no named pirate or documented staged escape could be tied to the idea; would need invented events"
     }
    ]
   },
@@ -52,7 +72,7 @@
    "idea": "A WWII messenger hides one object that could ruin a mission if found, and the pressure builds as he moves through danger. The payoff is how that hidden object was used to outsmart the enemy without firing a shot.",
    "hook": "A soldier opens his coat and a single paper slips into view.",
    "subarea": "Entertaining history - WWII espionage",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -65,6 +85,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-19T20:51:35+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-19T21:17:18+00:00",
+     "status": "in_production",
+     "note": "video the-dead-man-with-the-letters"
     }
    ]
   },
