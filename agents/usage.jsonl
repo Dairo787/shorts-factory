@@ -20,3 +20,4 @@
 {"at": "2026-12-19T07:52:12+00:00", "purpose": "caption:motion-graphics", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_05ed8d6c3bfc557b006b2637ac047487d092209329471f629f", "input_tokens": 385, "output_tokens": 54, "usd": 0.00053}
 {"at": "2026-12-19T07:52:39+00:00", "purpose": "caption:roblox-in-this-town", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_0389675792f6b9bd006b2637c61ce087d19260899953e42911", "input_tokens": 593, "output_tokens": 66, "usd": 0.00074}
 {"at": "2026-12-19T07:52:40+00:00", "purpose": "caption:roblox-in-this-town", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_06b746ac56f783c3006b2637c74e5487d1a0786b08511d75c4", "input_tokens": 623, "output_tokens": 50, "usd": 0.00069}
+{"at": "2026-12-19T07:53:32+00:00", "purpose": "caption:zach-3d-films", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_0c7f46a0e76d8dff006b2637fbcc9c87d2bd9e3421957f1595", "input_tokens": 403, "output_tokens": 44, "usd": 0.0005}
