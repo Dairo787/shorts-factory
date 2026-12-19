@@ -2,12 +2,12 @@
 """WireFocus narration on GitHub Actions: script.txt -> Jessica (Inworld TTS) voice.wav + words.json. Standard library only.
 
     python3 agents/narrate.py check                 # is INWORLD_API_KEY accepted? (lists voices, no charge)
-    python3 agents/narrate.py make wirefocus/<slug>     # narration/{voice.wav,words.json,report.json,lines/}
+    python3 agents/narrate.py make wirefocus/<slug> [--voice Mark]   # narration/{voice.wav,words.json,report.json,lines/}
     python3 agents/narrate.py estimate wirefocus/<slug> # silent stand-in narration for still checks (no API call)
     python3 agents/narrate.py selftest
 
 Port of the approved 'jessica' profile in voice-lab/narrator.py (owner 2026-12-12): inworld-tts-2, BALANCED,
-speakingRate 1.0, 48 kHz, the whole script read in one request per chunk (the engine's own pauses); chunks split only
+speakingRate 1.0, 48 kHz (the 'mark' profile for stick-figure and motion-graphics is identical except the voice), the whole script read in one request per chunk (the engine's own pauses); chunks split only
 at <pause s> markers, blank lines and 1800 characters; 0.45 s between chunks, 0.65 s after a blank line, 0.4 s tail;
 -16 LUFS. Not ported: the Mac's whisper word check. Script: one sentence per line.
 The key comes only from the environment (a GitHub secret); it is never written anywhere.
@@ -172,7 +172,10 @@ def selftest():
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
     if cmd == 'check': check()
-    elif cmd == 'make': make(sys.argv[2])
+    elif cmd == 'make':
+        if '--voice' in sys.argv: VOICE = sys.argv[sys.argv.index('--voice') + 1]  # approved: Jessica (default), Mark
+        assert VOICE in ('Jessica', 'Mark'), f'voice {VOICE} is not an approved profile'
+        make(sys.argv[2])
     elif cmd == 'estimate': make(sys.argv[2], estimate=True)
     elif cmd == 'selftest': selftest()
     else: sys.exit(__doc__)
