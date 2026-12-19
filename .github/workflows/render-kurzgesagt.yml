@@ -39,7 +39,7 @@ jobs:
       - name: tools
         run: |
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-          pip install -q kokoro-onnx==0.6.1 onnxruntime==1.23.2 espeakng-loader==0.2.4 phonemizer==3.6.0 numpy==2.5.5 soundfile==0.14.0 faster-whisper==1.2.1
+          pip install -q kokoro-onnx==0.6.1 onnxruntime==1.23.2 espeakng-loader==0.2.4 phonemizer==3.6.0 numpy==2.5.5 soundfile==0.14.0 faster-whisper==1.2.1 av==15.1.0
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund
       - name: pick videos
         id: pick
