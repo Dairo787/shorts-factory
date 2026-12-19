@@ -8,7 +8,7 @@
    "idea": "A faceless figure spends freely at night, tapping glowing coins on snacks, rides, and impulse buys. At sunrise, the same bill slips under the door again as a colder, larger shadow, showing how waste returns with interest.",
    "hook": "A small receipt crawls out from under a door and keeps growing.",
    "subarea": "spending habits / impulse control",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -21,6 +21,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-19T07:59:42+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-19T08:14:42+00:00",
+     "status": "in_production",
+     "note": "story the-bill-comes-twice"
     }
    ]
   },
@@ -30,7 +40,7 @@
    "idea": "One character sits in a dim room watching a glowing phone while a second character quietly stacks warm gold boxes in the background. The ending reveals the patient one has built a small income system while the other has only spent time.",
    "hook": "A phone screen counts minutes while gold boxes slowly fill the room.",
    "subarea": "patience / long-term thinking",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -43,6 +53,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-19T08:00:10+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-19T08:00:10+00:00",
+     "status": "rejected",
+     "note": "Too close to stories already made: two-jars (one on the phone, one saving) and the-machine (one builds an income system while the other waits)."
     }
    ]
   },
@@ -52,7 +72,7 @@
    "idea": "A figure drops spare coins into floor cracks instead of a jar, and tiny glowing leaks spread through the room. By the end, the missed savings have become a broken floor full of lost light.",
    "hook": "A coin falls between floorboards and vanishes into darkness.",
    "subarea": "saving / small habits",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -65,6 +85,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-19T08:00:11+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-19T08:00:11+00:00",
+     "status": "rejected",
+     "note": "Coins dropped into floor cracks and leaking light is not an everyday symbol; the viewer cannot read it in 1 second."
     }
    ]
   },
@@ -74,7 +104,7 @@
    "idea": "A red-lit door labeled with payments keeps opening wider every time the character ignores it. In the end, the door takes over the room, while the character’s gold savings stay safely behind a locked drawer.",
    "hook": "A thin red hand slips through a cracked door and reaches for cash.",
    "subarea": "debt / consequences",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -87,6 +117,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-19T08:00:11+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-19T08:00:11+00:00",
+     "status": "rejected",
+     "note": "Same idea as dan-koe-0001 (debt bills growing) made in this run, and a door that grows is too close to the-door."
     }
    ]
   },
@@ -96,7 +136,7 @@
    "idea": "At first, a warm table is full of takeout boxes, gadgets, and bags; after each purchase, the light in the room cools a little more. The final scene shows a bare table and a bright savings jar that survived the night.",
    "hook": "A glowing wallet empties one item at a time onto a table.",
    "subarea": "self-control / delayed gratification",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -109,6 +149,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-19T08:00:11+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-19T08:00:11+00:00",
+     "status": "rejected",
+     "note": "No clear turning point (light just cools as things are bought); the boxes vs savings jar ending repeats two-jars."
     }
    ]
   },
@@ -118,7 +168,7 @@
    "idea": "One character works a late shift under a lamp, then uses the quiet hours to build a small side hustle at the same table. The payoff is a second source of gold light growing beside the first paycheck.",
    "hook": "A tired hand stamps out one clock and lights up a second one.",
    "subarea": "income streams / side hustle",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -131,6 +181,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-19T08:00:11+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-19T08:14:42+00:00",
+     "status": "in_production",
+     "note": "story the-second-light"
     }
    ]
   },

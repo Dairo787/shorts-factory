@@ -137,3 +137,15 @@
 {"at": "2026-12-19T07:52:40+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "roblox-in-this-town", "message": "caption saved for the-inch.mp4: \"One lie can cost you an inch... but sometimes the truth costs even more.\"", "usd": 0.00069}
 {"at": "2026-12-19T07:53:32+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "zach-3d-films", "message": "caption saved for popcorn-pops-last.mp4: \"Why the pop comes after the leap is the real surprise.\"", "usd": 0.0005}
 {"at": "2026-12-19T07:53:55+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "motion-graphics", "message": "caption saved for gps-clocks-set-slow.mp4: \"GPS clocks are set slow on purpose, so relativity won\u2019t throw off your location.\"", "usd": 0.00054}
+{"at": "2026-12-19T07:59:42+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0001 \"THE BILL COMES TWICE\" -> reserved", "topic": "dan-koe-0001"}
+{"at": "2026-12-19T08:00:10+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0002 \"PAID TO WAIT\" -> reserved", "topic": "dan-koe-0002"}
+{"at": "2026-12-19T08:00:10+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0002 \"PAID TO WAIT\" -> rejected", "topic": "dan-koe-0002"}
+{"at": "2026-12-19T08:00:11+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0003 \"COINS IN THE CRACKS\" -> reserved", "topic": "dan-koe-0003"}
+{"at": "2026-12-19T08:00:11+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0003 \"COINS IN THE CRACKS\" -> rejected", "topic": "dan-koe-0003"}
+{"at": "2026-12-19T08:00:11+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0004 \"THE DOOR OF DEBT\" -> reserved", "topic": "dan-koe-0004"}
+{"at": "2026-12-19T08:00:11+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0004 \"THE DOOR OF DEBT\" -> rejected", "topic": "dan-koe-0004"}
+{"at": "2026-12-19T08:00:11+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0005 \"AFTER THE SPENDING\" -> reserved", "topic": "dan-koe-0005"}
+{"at": "2026-12-19T08:00:11+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0005 \"AFTER THE SPENDING\" -> rejected", "topic": "dan-koe-0005"}
+{"at": "2026-12-19T08:00:11+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0006 \"THE SECOND JOB GLOW\" -> reserved", "topic": "dan-koe-0006"}
+{"at": "2026-12-19T08:14:42+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0001 \"THE BILL COMES TWICE\" -> in_production", "topic": "dan-koe-0001"}
+{"at": "2026-12-19T08:14:42+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0006 \"THE SECOND JOB GLOW\" -> in_production", "topic": "dan-koe-0006"}
