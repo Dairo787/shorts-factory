@@ -1,0 +1,622 @@
+{
+ "channel": "dan-koe",
+ "name": "Glow of Wealth",
+ "topics": [
+  {
+   "id": "dan-koe-0001",
+   "title": "THE BILL COMES TWICE",
+   "idea": "A faceless figure spends freely at night, tapping glowing coins on snacks, rides, and impulse buys. At sunrise, the same bill slips under the door again as a colder, larger shadow, showing how waste returns with interest.",
+   "hook": "A small receipt crawls out from under a door and keeps growing.",
+   "subarea": "spending habits / impulse control",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0002",
+   "title": "PAID TO WAIT",
+   "idea": "One character sits in a dim room watching a glowing phone while a second character quietly stacks warm gold boxes in the background. The ending reveals the patient one has built a small income system while the other has only spent time.",
+   "hook": "A phone screen counts minutes while gold boxes slowly fill the room.",
+   "subarea": "patience / long-term thinking",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0003",
+   "title": "COINS IN THE CRACKS",
+   "idea": "A figure drops spare coins into floor cracks instead of a jar, and tiny glowing leaks spread through the room. By the end, the missed savings have become a broken floor full of lost light.",
+   "hook": "A coin falls between floorboards and vanishes into darkness.",
+   "subarea": "saving / small habits",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0004",
+   "title": "THE DOOR OF DEBT",
+   "idea": "A red-lit door labeled with payments keeps opening wider every time the character ignores it. In the end, the door takes over the room, while the character’s gold savings stay safely behind a locked drawer.",
+   "hook": "A thin red hand slips through a cracked door and reaches for cash.",
+   "subarea": "debt / consequences",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0005",
+   "title": "AFTER THE SPENDING",
+   "idea": "At first, a warm table is full of takeout boxes, gadgets, and bags; after each purchase, the light in the room cools a little more. The final scene shows a bare table and a bright savings jar that survived the night.",
+   "hook": "A glowing wallet empties one item at a time onto a table.",
+   "subarea": "self-control / delayed gratification",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0006",
+   "title": "THE SECOND JOB GLOW",
+   "idea": "One character works a late shift under a lamp, then uses the quiet hours to build a small side hustle at the same table. The payoff is a second source of gold light growing beside the first paycheck.",
+   "hook": "A tired hand stamps out one clock and lights up a second one.",
+   "subarea": "income streams / side hustle",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0007",
+   "title": "NOISY MONEY, QUIET MONEY",
+   "idea": "A loud red pile of flashy purchases flashes and fades while a silent gold jar keeps filling in the corner. The ending makes it clear that quiet money grows, even when nobody is watching.",
+   "hook": "A noisy stack of shopping bags shakes while a tiny jar glows softly nearby.",
+   "subarea": "wealth building / discipline",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0008",
+   "title": "THE UPGRADE TRAP",
+   "idea": "A character keeps replacing perfectly usable tools with shinier versions under warm shop lights. The payoff is a workshop full of unused gadgets and an empty savings box, proving that upgrades can become a habit, not progress.",
+   "hook": "A working tool is swapped for a shinier one in one second.",
+   "subarea": "consumer habits / status spending",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0009",
+   "title": "ONE GOOD HOUR",
+   "idea": "The figure wastes the first half of the night scrolling, then notices a single glowing hour left on the clock. They use it to do one disciplined task, and that lone hour becomes the first brickless foundation of a better routine.",
+   "hook": "A clock loses its glow until only one amber hour remains.",
+   "subarea": "time management / discipline",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0010",
+   "title": "THE PRICE TAG ON FUN",
+   "idea": "Every fun choice in the story has a visible golden tag that detaches from the money jar and sticks to it. By the end, the character learns that fun is not free, but can be chosen wisely when the cost is seen clearly.",
+   "hook": "A party balloon floats up with a price tag tied to it.",
+   "subarea": "spending awareness / budgeting",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0011",
+   "title": "THE RAINY DAY JAR",
+   "idea": "A jar sits untouched through a cozy night scene while other money gets spent elsewhere. When rain starts leaking through the window, the jar lights up as the one thing that keeps the room warm and calm.",
+   "hook": "A single jar glows on a shelf while rain hits the window.",
+   "subarea": "emergency fund / saving",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0012",
+   "title": "THE CLOCK THAT EATS CASH",
+   "idea": "A clock over a desk slowly chews away at bills when the character keeps delaying an important task. Once they act, the clock stops eating and the remaining money begins to glow again.",
+   "hook": "A clock hand bites into a bill like it is food.",
+   "subarea": "procrastination / lost opportunities",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0013",
+   "title": "THE LAST COIN LEFT",
+   "idea": "A wallet empties through a series of small, ordinary choices until only one coin remains under the lamp. The final coin is placed into a jar, showing that a better habit can start from almost nothing.",
+   "hook": "A nearly empty wallet tilts and one coin rolls out slowly.",
+   "subarea": "starting small / savings habits",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0014",
+   "title": "TWO PAYCHECKS, TWO PATHS",
+   "idea": "Two faceless figures begin with the same paycheck and the same dark room. One turns it into glowing tools and savings, the other into cold clutter, and the ending splits the room into two futures.",
+   "hook": "Two identical envelopes of cash land on two different tables.",
+   "subarea": "choice / financial discipline",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0015",
+   "title": "THE BROKEN SPENDING LOOP",
+   "idea": "A character keeps walking in a loop between a shop, a cart, and a trash bin of packaging, with each lap costing more glow. Breaking the loop at the end reveals how stopping one habit can save the whole month.",
+   "hook": "A shopping cart rolls in a circle without stopping.",
+   "subarea": "habit loops / impulse spending",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0016",
+   "title": "THE LIGHT UNDER THE BED",
+   "idea": "A hidden box under the bed glows faintly every time the character adds a little to it instead of spending. The payoff is a quiet secret reserve that turns a dark room into a safer one.",
+   "hook": "A hand slides a small envelope under the bed, and it lights up.",
+   "subarea": "hidden savings / consistency",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0017",
+   "title": "BILLS IN THE JAR",
+   "idea": "The character drops bills into a jar meant for savings, but each bill turns the jar colder and heavier. The final twist shows the jar is not saving at all, but trapping money in the wrong place and forcing a better system.",
+   "hook": "A bill falls into a jar and the glow inside dims instantly.",
+   "subarea": "budget structure / money organization",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0018",
+   "title": "THE OFF BUTTON",
+   "idea": "A faceless figure reaches for a glowing phone and an always-open app, but instead presses an off button on the room’s distractions. The extra quiet becomes the opening for reading, planning, and building something valuable.",
+   "hook": "A thumb hovers over a bright phone screen, then clicks it dark.",
+   "subarea": "focus / attention control",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0019",
+   "title": "AFTER THE FREE STUFF",
+   "idea": "Free samples, free trials, and “just one more” offers line the path like glowing bait. By the end, the character sees the real cost in clutter, subscriptions, and lost money, and walks past the trap with empty hands.",
+   "hook": "A trail of glowing “free” tags leads into a dark hallway.",
+   "subarea": "subscriptions / hidden costs",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0020",
+   "title": "THE SHOPPING BAG SHADOW",
+   "idea": "Each shopping bag the character brings home casts a bigger black shadow across the apartment. The final shot shows the bags gone, the shadow gone, and the room lit by a single savings jar instead.",
+   "hook": "A shopping bag’s shadow grows bigger than the bag itself.",
+   "subarea": "overspending / clutter",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0021",
+   "title": "THE ACCOUNT THAT GREW AT NIGHT",
+   "idea": "While the character sleeps, a small savings account on a tablet slowly gains amber light from automatic transfers. The payoff is a calm morning where money grew without effort because the system was built first.",
+   "hook": "A tiny balance on a screen flickers, then glows brighter overnight.",
+   "subarea": "automated saving / systems",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0022",
+   "title": "THE PRICE OF LOOKING RICH",
+   "idea": "A character spends the night buying clothes, lights, and props just to look successful for one dinner scene. The next morning, the props are gone and only the debt remains, proving appearances can drain the future.",
+   "hook": "A mirror reflects a stylish outfit while the wallet sits cold beside it.",
+   "subarea": "status / image spending",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0023",
+   "title": "THE SMALL BUSINESS TABLE",
+   "idea": "A kitchen table becomes a workshop as the character stacks supplies, packs orders, and marks sales with small glowing tags. The payoff is a tiny but real business built in the same room where excuses used to live.",
+   "hook": "A dining table is slowly turned into a packing station.",
+   "subarea": "business building / side business",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0024",
+   "title": "ONE MORE SHIFT",
+   "idea": "A tired character debates whether to quit early or stay for one more honest hour under amber factory lights. That extra hour becomes the difference between a flat week and a brighter account, showing how margin is built.",
+   "hook": "A clock hand points to “go home,” but the figure stays at the desk.",
+   "subarea": "work ethic / extra effort",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0025",
+   "title": "THE GIFT THAT COSTS MORE",
+   "idea": "A beautifully wrapped present appears under the lamp and is given away, but the price is paid in the character’s own savings jar. The ending shows that generosity is good, but only when the giver can afford it.",
+   "hook": "A gold ribbon is tied around a jar of money instead of a box.",
+   "subarea": "generosity / boundaries",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0026",
+   "title": "THE RECEIPT WALL",
+   "idea": "Receipts are pinned on a wall like trophies after every small purchase, and the wall slowly fills the room. The final reveal is a second wall of savings notes being built only after the character stops feeding the first one.",
+   "hook": "A single receipt is pinned to the wall, then another, then another.",
+   "subarea": "tracking spending / awareness",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0027",
+   "title": "THE GAP BETWEEN PAYDAYS",
+   "idea": "The room grows colder as the calendar pages flip and the money jar runs thin between paydays. In the end, the character survives the gap with planning instead of panic, and the jar starts to glow earlier next month.",
+   "hook": "A calendar flips fast while a jar’s light gets weaker each day.",
+   "subarea": "cash flow / budgeting",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0028",
+   "title": "THE LIGHTER PACK",
+   "idea": "A character carries two bags home: one full of habits that drain money, the other full of tools that build it. The ending shows the second bag was lighter to carry but heavier in value.",
+   "hook": "Two bags are lifted from the floor, one glowing and one cold.",
+   "subarea": "good habits / investing in yourself",
+   "status": "unused",
+   "created": "2026-12-19T07:44:47+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_09124acd1aa19b42006b2635e12b2487d289da259123d60db5",
+    "batch": "b-20261219-074447"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:44:47+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074447"
+    }
+   ]
+  }
+ ]
+}
