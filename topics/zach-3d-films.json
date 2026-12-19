@@ -818,7 +818,7 @@
    "idea": "A clay cartoon bike wheel rolls in slow motion while the sidewall swells from overpressure. The payoff is the sudden split: the air escapes sideways, showing why the tire fails at its weakest layer first.",
    "hook": "A bike tire rolls across the floor, its sidewall puffing outward.",
    "subarea": "Everyday objects under pressure",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -831,6 +831,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:04+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -840,7 +845,7 @@
    "idea": "A fertilized egg is shown with a developing chick pushing from inside as the shell flexes and weakens over time. The payoff is the hatch: the chick uses a tiny egg tooth and repeated pressure, not one giant hit, to break out.",
    "hook": "An egg rocks in place while a faint crack line crawls across it.",
    "subarea": "Animal biology",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -853,6 +858,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:04+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -862,7 +872,7 @@
    "idea": "A single drop of soapy water moves through a channel network and suddenly changes direction when surface tension drops in one corridor. The payoff is seeing how soap can drive motion by changing how water clings to edges.",
    "hook": "A blue droplet races into a tiny paper maze.",
    "subarea": "Surface tension and fluids",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -875,6 +885,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:04+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -884,7 +899,7 @@
    "idea": "A balloon sits in a clear chamber as the air around it is removed and it inflates without anyone touching it. The payoff is the physics of external pressure vanishing, which lets the balloon expand on its own.",
    "hook": "A balloon begins as the jar door closes around it.",
    "subarea": "Gas pressure and vacuums",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -897,6 +912,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:04+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -906,7 +926,7 @@
    "idea": "A metal spoon is lowered into hot liquid and the temperature change spreads visibly through the handle and nearby liquid. The payoff is how fast metals conduct heat compared with the drink, making the spoon feel like a thermal bridge.",
    "hook": "A spoon dips into steaming hot chocolate and starts to change color at the handle.",
    "subarea": "Heat transfer",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -919,6 +939,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:04+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -928,7 +953,7 @@
    "idea": "A silk-like line is stretched between two points and loaded until it elongates, then recoils when released. The payoff is the surprising elasticity of spider silk and why a thin strand can absorb shock so well.",
    "hook": "A tiny thread stretches between two clay hands.",
    "subarea": "Materials science",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -941,6 +966,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:04+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -950,7 +980,7 @@
    "idea": "A shallow sheet of ice forms over water and then a footstep or tap sends fractures racing outward. The payoff is how brittle ice behaves like a stressed solid, breaking in branching lines instead of bending.",
    "hook": "A smooth puddle turns glassy, then a crack flashes across it.",
    "subarea": "Phase changes and ice",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -963,6 +993,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:05+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -972,7 +1007,7 @@
    "idea": "A paper cup is squeezed from the sides and the curved wall caves in long before any liquid escapes. The payoff is that shape, not the paper itself, is doing most of the structural work.",
    "hook": "A paper cup is squeezed until its wall suddenly folds inward.",
    "subarea": "Structural mechanics",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -985,6 +1020,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:05+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -994,7 +1034,7 @@
    "idea": "A dry seed pod slowly twists and stores energy as moisture leaves it, then splits and flicks seeds away. The payoff is a plant-powered launcher driven by humidity change, not muscles or springs.",
    "hook": "A curled seed pod tightens as it dries in the blue studio light.",
    "subarea": "Plant biomechanics",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -1007,6 +1047,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:05+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -1016,7 +1061,7 @@
    "idea": "A bar of soap is worn down by water until only a thin translucent skin remains and then tears. The payoff is seeing how the outer layer vanishes first, because flowing water strips away microscopic material each pass.",
    "hook": "A soap bar slides under a stream and starts thinning from the edges.",
    "subarea": "Erosion and wear",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -1029,6 +1074,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:05+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -1038,7 +1088,7 @@
    "idea": "A compass needle is brought near a magnet and the needle starts turning, overshoots, and settles in a new direction. The payoff is magnetic alignment: the invisible field forces the needle to chase the strongest orientation.",
    "hook": "A tiny compass needle jolts as a magnet enters frame.",
    "subarea": "Magnetism",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -1051,6 +1101,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:05+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -1060,7 +1115,7 @@
    "idea": "A dark ink drop is lowered into clear water and blooms upward in branching fingers. The payoff is diffusion and density differences mixing the fluid into a living-looking plume.",
    "hook": "One black drop hangs in clear water, then begins to bloom.",
    "subarea": "Diffusion and mixing",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -1073,6 +1128,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:05+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -1082,7 +1142,7 @@
    "idea": "Two wet hair strands are drawn together and a narrow bridge of water forms between them. The payoff is capillary action and surface tension turning a stray drop into a linking shape.",
    "hook": "Two wet hairs drift toward each other and a water bridge appears.",
    "subarea": "Surface tension and capillary action",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -1095,6 +1155,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:06+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -1104,7 +1169,7 @@
    "idea": "A soap bar sits on a wet surface and suddenly starts gliding as its own softened layer acts like a lubricant. The payoff is the reduction of friction: the bar is partly skating on what it dissolves.",
    "hook": "A soap bar trembles, then slides by itself across a slick tray.",
    "subarea": "Friction and lubrication",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -1117,6 +1182,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:06+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -1126,7 +1196,7 @@
    "idea": "A mint drop falls into soda and triggers a rush of bubbles racing up the surface. The payoff is nucleation sites: tiny imperfections give dissolved gas a place to escape all at once.",
    "hook": "A mint touches the soda and the first bubbles streak upward.",
    "subarea": "Chemistry of bubbles",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -1139,6 +1209,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:06+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -1148,7 +1223,7 @@
    "idea": "A cartoon crab shell gets hit by a wave-like force and the armor flexes instead of shattering immediately. The payoff is how layered biological materials spread impact across a shell rather than letting one point fail.",
    "hook": "A crab shell gets pressed from above and bends just a little.",
    "subarea": "Animal defenses",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -1161,6 +1236,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:06+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -1170,7 +1250,7 @@
    "idea": "A lit candle shows melted wax climbing the wick against gravity while the flame keeps feeding on it. The payoff is capillary action: the wick acts like a bundle of tiny tubes that lifts fuel upward.",
    "hook": "A candle wick darkens as liquid wax starts crawling up it.",
    "subarea": "Combustion and capillary action",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -1183,6 +1263,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:06+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -1192,7 +1277,7 @@
    "idea": "A rubber band is pulled wide and its temperature changes as the polymer chains line up and resist motion. The payoff is that stretching can create heat in rubber, not just force.",
    "hook": "A rubber band is stretched tight and a heat shimmer appears on it.",
    "subarea": "Elasticity and polymers",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -1205,6 +1290,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:06+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -1214,7 +1304,7 @@
    "idea": "A wire is bent back and forth until the same spot becomes the weak link and finally breaks. The payoff is metal fatigue: repeated small deformations can destroy a part without one huge load.",
    "hook": "A copper wire wobbles at one kink while the bend keeps working.",
    "subarea": "Metal fatigue",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -1227,6 +1317,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:06+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -1236,7 +1331,7 @@
    "idea": "A bead of paint is pulled toward a sharp edge and collects there instead of spreading evenly. The payoff is how geometry and surface tension make corners attract liquid and concentrate it.",
    "hook": "A wet paint bead crawls straight into a tiny corner.",
    "subarea": "Surface tension and geometry",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -1249,6 +1344,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:07+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -1258,7 +1358,7 @@
    "idea": "A marshmallow sits in a clear chamber and puffs larger as outside pressure drops, then shrinks when pressure returns. The payoff is trapped gas expanding and contracting around the air bubbles inside the foam.",
    "hook": "A marshmallow swells suddenly as the chamber seal closes.",
    "subarea": "Gas pressure and compressible materials",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -1271,6 +1371,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:07+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -1280,7 +1385,7 @@
    "idea": "A fingertip brushes a moth wing and the colorful powder-like scales lift away in visible patches. The payoff is that the wing is covered in delicate scales, and losing them can change both color and flight behavior.",
    "hook": "A butterfly-like wing brushes past a finger and leaves dust behind.",
    "subarea": "Insect anatomy",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -1293,6 +1398,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:07+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -1302,7 +1412,7 @@
    "idea": "A pencil core is pushed sideways and flexes briefly before snapping at the weakest point. The payoff is brittle graphite behavior: it tolerates small deflection until internal cracks win.",
    "hook": "A pencil lead sticks out and starts to bow under pressure.",
    "subarea": "Brittle materials",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -1315,6 +1425,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:07+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -1324,7 +1439,7 @@
    "idea": "A cotton thread touches water and the drop creeps along the fibers away from the cup. The payoff is capillary action inside tiny gaps, which can move liquid without any pump.",
    "hook": "A single drop latches onto a thread and begins to travel.",
    "subarea": "Capillary action",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -1337,6 +1452,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:07+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -1346,7 +1466,7 @@
    "idea": "A tomato is pressed slowly until the skin stretches, whitens, and finally tears at a tiny weak point. The payoff is how the thin outer skin carries tension until the internal pressure wins.",
    "hook": "A tomato dimples inward while its skin tightens like a drum.",
    "subarea": "Plant tissues under stress",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -1359,6 +1479,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:07+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -1368,7 +1493,7 @@
    "idea": "A wire shape is dipped into soap solution and the film stretches itself into the smallest possible surface. The payoff is minimal surface area: the film rearranges to minimize energy, even if that means surprising curves.",
    "hook": "A wire frame lifts out of soap and a shiny film snaps into shape.",
    "subarea": "Minimal surfaces",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -1381,6 +1506,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:08+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -1390,7 +1520,7 @@
    "idea": "A beam passes through mist and suddenly becomes visible as tiny droplets scatter the light in the air. The payoff is not the beam appearing out of nowhere, but light bouncing off suspended particles toward the camera.",
    "hook": "A dark studio fills with fog and a thin beam cuts through it.",
    "subarea": "Optics and scattering",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -1403,6 +1533,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:08+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -1412,7 +1547,7 @@
    "idea": "A small clay slope sits dry, then a trickle of water turns the top layer slippery and it slumps forward. The payoff is soil-like failure: water removes cohesion and the slope loses its grip.",
    "hook": "A tiny clay hill stands still until a blue trickle reaches it.",
    "subarea": "Earth materials and erosion",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -1425,6 +1560,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:08+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   },
@@ -1434,7 +1574,7 @@
    "idea": "A cartoon battery powers a small light, then its internal chemical flow slows and the light fades as resistance rises. The payoff is that batteries do not just run out of charge; their internal chemistry can also make current harder to deliver.",
    "hook": "A battery lights a bulb, then the glow slowly weakens inside the shell.",
    "subarea": "Electrochemistry",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:48:43+00:00",
    "source": {
     "provider": "openai",
@@ -1447,6 +1587,11 @@
      "at": "2026-12-19T07:48:43+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074843"
+    },
+    {
+     "at": "2026-12-19T07:49:08+00:00",
+     "status": "rejected",
+     "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
   }

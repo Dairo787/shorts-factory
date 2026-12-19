@@ -10,7 +10,7 @@
 ## Niche and direction
 Owner direction (2026-12-19, channel identity): intriguing, surprising and science-driven. Each video is built on a hypothetical situation ("What if...", "What happens when...") and its unexpected consequence, explained with real science: the body, physics, chemistry, animals, Earth, everyday objects pushed to an extreme. Prefer what-if scenarios over simple close-ups of an everyday object.
 
-3D cartoon what-if and how-it-works explainers, in the genre of Zack D. Films-type videos (the reference "How Stitches Work" is one continuous 31 s shot). The docs set no narrower subject niche. The one channel-specific script picked a small object filmed close up in slow motion, which the doc calls the strength of this style.
+3D cartoon what-if and how-it-works explainers, in the genre of Zack D. Films-type videos (the reference "How Stitches Work" is one continuous 31 s shot). Every topic is a what-if: the title starts with "What If" or "What Happens If" and names an extreme or impossible situation (e.g. a body, an animal, the Earth or an everyday object pushed far past normal), and the video shows the surprising, science-backed consequence. A close-up of an ordinary object doing an ordinary thing is not a topic for this channel; close-ups are a filming technique, used inside a what-if.
 
 ## What makes a good topic here
 - It passes the master standard topic check: one surprising true thing that can be shown, can be sourced, and does not retell another creator's video beat for beat.
