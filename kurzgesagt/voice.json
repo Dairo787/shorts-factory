@@ -1,0 +1,5 @@
+{
+ "_note": "Explainer Atlas narrator, read by render-kurzgesagt.yml. Owner's pick 2026-12-19 (Changelog 101): Inworld Bryce. Switch without code changes: {\"engine\": \"inworld\", \"voice\": \"<Inworld voiceId>\"} uses agents/narrate.py's settings (inworld-tts-2, BALANCED, rate 1.0, 48 kHz); {\"engine\": \"kokoro\", \"voice\": \"<profile in agents/narrate_kokoro.py PROFILES>\"} is free and runs on the runner.",
+ "engine": "inworld",
+ "voice": "Bryce"
+}

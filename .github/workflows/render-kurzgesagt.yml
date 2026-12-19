@@ -1,5 +1,5 @@
-# Explainer Atlas (kurzgesagt style): narration by Inworld Bryce (owner's pick 2026-12-19, voice-lab/voices.json profile
-# 'bryce'; secret INWORLD_API_KEY), render, caption, GitHub Release, the paid takes and timing committed back, then posting through publish.yml. Posting happens only when agents/channels.json
+# Explainer Atlas (kurzgesagt style): narration by the voice in kurzgesagt/voice.json (Inworld Bryce since 2026-12-19,
+# secret INWORLD_API_KEY; or a Kokoro profile, free on the runner), render, caption, GitHub Release, the paid takes and timing committed back, then posting through publish.yml. Posting happens only when agents/channels.json
 # marks kurzgesagt "live" (the owner flips it after approving the first video); before that, only an optional PRIVATE
 # YouTube test (dispatch input). A push that adds kurzgesagt/<slug>/ (the daily writer, KURZGESAGT.md) starts it.
 name: render-kurzgesagt
@@ -29,9 +29,23 @@ jobs:
         with: { python-version: '3.12', cache: pip, cache-dependency-path: .github/workflows/render-kurzgesagt.yml }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
+      - name: voice setting (kurzgesagt/voice.json)
+        id: voice
+        run: |
+          echo "engine=$(jq -r .engine kurzgesagt/voice.json)" >> "$GITHUB_OUTPUT"; echo "voice=$(jq -r .voice kurzgesagt/voice.json)" >> "$GITHUB_OUTPUT"
+          jq -c '{engine, voice}' kurzgesagt/voice.json
+      - name: cache the Kokoro and word-timing models (Kokoro voices only)
+        if: steps.voice.outputs.engine == 'kokoro'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/kokoro
+            ~/.cache/huggingface
+          key: kokoro-v1.0-whisper-base.en-1
       - name: tools
         run: |
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          if [ "${{ steps.voice.outputs.engine }}" = kokoro ]; then pip install -q kokoro-onnx==0.6.1 onnxruntime==1.23.2 espeakng-loader==0.2.4 phonemizer==3.6.0 numpy==2.5.5 soundfile==0.14.0 faster-whisper==1.2.1 av==15.1.0; fi
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund
       - name: pick videos
         id: pick
@@ -42,13 +56,17 @@ jobs:
           OK=""; for s in $V; do [ -f "kurzgesagt/$s/story.js" ] && [ -f "kurzgesagt/$s/script.txt" ] && OK="$OK $s"; done
           OK=$(echo $OK); echo "videos=$OK" >> "$GITHUB_OUTPUT"
           echo "json=$(python3 -c 'import json,sys; print(json.dumps(sys.argv[1:]))' $OK)" >> "$GITHUB_OUTPUT"; echo "videos: $OK"
-      - name: narrate (Inworld Bryce; a take already in narration/lines is reused, never paid twice)
+      - name: narrate (${{ steps.voice.outputs.engine }} ${{ steps.voice.outputs.voice }}; an Inworld take already in narration/lines is reused, never paid twice)
         if: steps.pick.outputs.videos != ''
-        env: { INWORLD_API_KEY: '${{ secrets.INWORLD_API_KEY }}' }
-        # The 'bryce' profile is narrate.py's Jessica/Mark settings with voice Bryce; narrate.py's --voice list predates it.
+        env: { INWORLD_API_KEY: '${{ secrets.INWORLD_API_KEY }}', ENGINE: '${{ steps.voice.outputs.engine }}', VOICE: '${{ steps.voice.outputs.voice }}' }
+        # Inworld: narrate.py's settings with the chosen voiceId (its own --voice list predates Bryce, so it is set directly).
         run: |
           for s in ${{ steps.pick.outputs.videos }}; do rm -f kurzgesagt/$s/narration/voice.wav kurzgesagt/$s/narration/ESTIMATE
-            python3 -c "import sys; sys.path.insert(0, 'agents'); import narrate; narrate.VOICE = 'Bryce'; narrate.make(sys.argv[1])" kurzgesagt/$s
+            case "$ENGINE" in
+              inworld) python3 -c "import os, sys; sys.path.insert(0, 'agents'); import narrate; narrate.VOICE = os.environ['VOICE']; narrate.make(sys.argv[1])" kurzgesagt/$s ;;
+              kokoro) python3 agents/narrate_kokoro.py verify "$VOICE" && python3 agents/narrate_kokoro.py make kurzgesagt/$s --profile "$VOICE" ;;
+              *) echo "::error::kurzgesagt/voice.json: unknown engine '$ENGINE'"; exit 1 ;;
+            esac
           done
       - name: render (with length, loudness and peak checks)
         if: steps.pick.outputs.videos != ''
@@ -98,7 +116,8 @@ jobs:
           for i in 1 2 3; do
             git fetch -q origin main && git checkout -q -f -B main origin/main
             for f in $L; do mkdir -p "$(dirname $f)"; [ -f "$f" ] || touch "$f"; cat "/tmp/keep/$(basename $f)" >> "$f"; [ -s "$f" ] && git add "$f"; done
-            for s in ${{ steps.pick.outputs.videos }}; do git add -f kurzgesagt/$s/narration/lines kurzgesagt/$s/narration/words.json kurzgesagt/$s/narration/report.json; done
+            for s in ${{ steps.pick.outputs.videos }}; do git add -f kurzgesagt/$s/narration/words.json kurzgesagt/$s/narration/report.json
+              [ "${{ steps.voice.outputs.engine }}" = inworld ] && git add -f kurzgesagt/$s/narration/lines; done
             git diff --cached --quiet && exit 0
             git commit -q -m "Explainer Atlas narration takes and captions [skip ci]" && git push -q origin HEAD:main && exit 0; sleep 5
           done; exit 1
