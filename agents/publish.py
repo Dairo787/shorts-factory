@@ -56,10 +56,11 @@ def http(method, url, data=None, headers=None, form=None):
         raise SystemExit(f'{method} {url.split("?")[0]} -> HTTP {e.code}: {e.read().decode(errors="replace")[:500]}')
 
 
-def channel(style):
+def channel(style, public=True):
     c = CH.get(style)
     if not c: sys.exit(f'unknown style {style}')
     if not c.get('auto_publish'): sys.exit(f'{style}: automatic posting is off for this style (owner rule)')
+    if public and not c.get('live'): sys.exit(f'{style}: not live yet; only private YouTube tests until the owner approves the first video')
     return c
 
 
@@ -80,7 +81,7 @@ def yt_title(t):
 
 # ---------- YouTube ----------
 def yt_connect(style, client_file):
-    channel(style)
+    channel(style, public=False)
     c = json.loads(Path(client_file).expanduser().read_text())
     c = c.get('installed') or c.get('web') or c
     cid, csec = c['client_id'], c['client_secret']
@@ -122,7 +123,7 @@ def yt_access(style):
 
 
 def youtube(style, video, text, privacy='public'):
-    c = channel(style); title, caption = read_text(text)
+    c = channel(style, public=privacy != 'private'); title, caption = read_text(text)
     body = dict(snippet=dict(title=yt_title(title), description=caption, categoryId=str(c.get('youtube_category', 27))),
                 status=dict(privacyStatus=privacy, selfDeclaredMadeForKids=False, containsSyntheticMedia=bool(c.get('ai_label', True))))
     size, auth = os.path.getsize(video), {'Authorization': 'Bearer ' + yt_access(style)}
@@ -140,7 +141,7 @@ IG = 'https://graph.instagram.com'
 
 
 def ig_connect(style):
-    channel(style)
+    channel(style, public=False)
     tok = getpass.getpass(f'Paste the Instagram token for {CH[style]["name"]} (it will not be shown): ').strip()
     _, _, me = http('GET', f'{IG}/me?' + urllib.parse.urlencode(dict(fields='user_id,username,account_type', access_token=tok)))
     gh_secret_set(secret_name('IG_TOKEN', style), tok)
@@ -229,8 +230,10 @@ def selftest():
     assert read_text(f.name) == ('The Title', 'A caption.\nSources: x')
     assert len(yt_title('word ' * 40)) <= 100
     assert not CH['dan-koe']['auto_publish'] and not CH['minimalistic-graphics']['auto_publish'] and not CH['zach-3d-films']['auto_publish']
-    try: channel('dan-koe'); raise AssertionError('dan-koe must be refused')
-    except SystemExit: pass
+    for st, pub in (('dan-koe', False), ('stick-figure', True)):
+        if CH.get(st, {}).get('live') and pub: continue
+        try: channel(st, public=pub); raise AssertionError(f'{st} must be refused')
+        except SystemExit: pass
     print('selftest ok')
 
 
