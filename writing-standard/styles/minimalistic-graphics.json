@@ -1,0 +1,92 @@
+{
+  "style": "minimalistic-graphics",
+  "status": "draft 2026-12-05; round 3 evidence added 2026-12-05 (checks unchanged)",
+  "engine": "minimalistic-graphics skill (HyperFrames, SVG + GSAP, outlined steps and a white dot); template only",
+  "research": "/Users/dairosilvaboldescu/AI Automation/style-research/creators/minimal-graphics.md",
+  "comparison": {
+    "visual": [
+      "one flat background colour per video or per section; never photos, never gradients with more than 2 stops",
+      "at most 3 colours plus black and white; one brand accent colour in every video",
+      "one centred subject (icon, shape or figure) per beat with at least 40% empty frame; every icon literal to its line",
+      "[observed] Matt Gray: black ground, one yellow-green accent, soft glow behind the subject, about 85% 2D outline icons",
+      "[measured] no hard cuts in the animated clips; object swaps, morphs and zoom-throughs; new picture every 2.0-2.4 s; an icon lights up on key nouns",
+      "[observed] the hook is drawn literally in the first 1.5 s (five dots for '5 laws')"
+    ],
+    "captions_style": "[observed] about 2% of frame height, white, no box, sentence case, Inter-like sans; switches between about 22% (above the subject) and 73% (below) by section; never over the subject",
+    "audio": [
+      "[measured] two working mixes: Matt Gray's continuous bed 14-16 dB under the voice, about -12 LUFS, loudness range 1.5-1.8 LU, no silent gaps; The School of Life near-silent pauses about 41 dB under the voice",
+      "[observed+measured] strong '5 laws' and weak '5 chapters' share look, voice and mix; they differ in hook universality, familiar named items, a new image per item and pace (3.46 vs 3.81 wps). Hypotheses, not causes"
+    ],
+    "editing": [
+      "new visual state every 1.5-4 s; a bigger change (colour or layout) at each list item",
+      "simple motion: scale-in, draw-on, slide; one object moves at a time",
+      "last word ends 0.3-1.0 s before the end",
+      "a new object for every list item; never return to the same object for several items"
+    ]
+  },
+  "production": {
+    "runtime_s": [
+      30,
+      45
+    ],
+    "speaking": {
+      "overall_wps": [
+        2.8,
+        3.6
+      ],
+      "phrase_pause_s": [
+        0.4,
+        0.6
+      ]
+    },
+    "story": [
+      "script 90-130 words",
+      "first sentence under 15 words: a list promise, a counterintuitive claim, a question or a twisted quote",
+      "'named idea' format: 5 laws, 3 rules, the X effect",
+      "end on one action line or one reframe; test with no CTA"
+    ],
+    "proposals_for_owner": [
+      "a psychology, money-behaviour or life-lessons niche: proven creators are not science explainers",
+      "few creators prove repeatable reach in pure minimal graphics; Matt Gray's TikTok medians were about 500-1,500 views in 2024-2026"
+    ]
+  },
+  "checks": {
+    "music_required": true,
+    "min_visual_events_per_10s": 4,
+    "max_characters": 1
+  },
+  "human_checklist": [
+    "at least 40% of the frame empty",
+    "no more than 3 colours plus black and white",
+    "every icon matches its line",
+    "captions never cover the subject"
+  ],
+  "avoid": [
+    "stock photos, gradients, 3D clutter",
+    "several objects moving at once",
+    "large captions",
+    "controversial topics for reach"
+  ],
+  "video_evidence": "/Users/dairosilvaboldescu/AI Automation/style-research/creators/minimal-graphics.video-analysis.md (5 clips: 3 strong, 2 weak)",
+  "round3": {
+    "checked_on": "2026-12-05",
+    "research_style": "minimal-graphics",
+    "report": "style-research/creators/minimal-graphics.round3.md",
+    "listening_kit": "voiceover-lab/listening-kit/minimal-graphics.md",
+    "sample": "about 11 videos (round 2 + round 3), hits = 1M+ views; counts describe this sample, not cause",
+    "creators": "Matt Gray 146k (TikTok; 7 of 1,543 videos reach 1M), The School of Life 9.81M, Improvement Pill 3.76M, Sprouts 1.95M verified; Visualize Value not read (Instagram login)",
+    "holds": [
+      "no 'follow us' card: hits 0/7, weaker 1/4"
+    ],
+    "weakened_or_failed": [
+      "no hard cuts holds for Matt Gray only (4/4); across hits 3/7",
+      "pace 3.0-3.5 wps: 4/7 hits (weakens)",
+      "music bed: 4/7 hits, 3/7 near silent (not decisive)"
+    ],
+    "notes_for_owner": [
+      "a Sprouts hit at 4.9M views has no captions at all"
+    ],
+    "audio": "measured only; nobody listened. Voice direction stays provisional until the owner completes the listening kit and auditions"
+  },
+  "creative_direction": "writing-standard/wirefocus.md (owner 2026-12-16): binding for topics, hooks, scripts, reviews and final QC"
+}
