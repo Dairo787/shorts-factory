@@ -138,7 +138,7 @@ function forcesOnMap(ctx, t, tT, tP, tS) {
 const MAP = { GR: [860, 560], SA: [230, 470], SI: [520, 790] };
 function seaMap(ctx, cam, t) {
   applyCam(ctx, cam, 1);
-  const g = ctx.createLinearGradient(0, 0, 0, 1300); g.addColorStop(0, '#4fb6e0'); g.addColorStop(1, '#1f86bd'); ctx.fillStyle = g; ctx.fillRect(-600, -600, 2300, 2400);
+  const g = ctx.createLinearGradient(0, 0, 0, 1300); g.addColorStop(0, '#4fb6e0'); g.addColorStop(1, '#1f86bd'); ctx.fillStyle = g; ctx.fillRect(-900, -900, 2900, 3900);   // oversized so whips and zooms never show an edge
   ctx.strokeStyle = 'rgba(220,250,255,.35)'; ctx.lineWidth = 4; for (let i = 0; i < 26; i++) { const R = rng(i + 3), x = R() * 1300 - 100 + Math.sin(t + i) * 8, y = R() * 1100; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 20, y - 6, x + 40, y); ctx.stroke(); }
   islandBlob(ctx, 540, 80, 700, 150, 9, '#9bd27a');        // mainland along the top
   islandBlob(ctx, 1010, 520, 210, 330, 4, '#9bd27a');      // Greece (right)
