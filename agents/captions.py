@@ -59,7 +59,9 @@ def write(style: str, script: str, topic: str = '') -> dict:
     system = (f"You write the post caption for one {ch['name']} video ({ch['style']} short on TikTok, YouTube Shorts and "
               f"Instagram). Caption identity: {ch['identity']} Line 1 is the main message: short, natural, memorable, it "
               "reinforces the central idea of the video the viewer just watched. Do not describe the whole video and do "
-              "not give away the ending where curiosity works better. Then 3 to 5 hashtags chosen for this video's actual "
+              "not give away the ending or the explanation: leave the answer for the video. Every statement must agree with the "
+              "script; never add, twist or contradict a fact. The message is one line with no hashtags and no line breaks. "
+              "Then 3 to 5 hashtags chosen for this video's actual "
               "subject and the channel's niche; no generic tags such as #fyp, #viral or #trending."
               + (f" Always include {' '.join(ch['required'])}." if ch['required'] else '')
               + (f" Never use {' '.join(ch['banned'])}." if ch['banned'] else ''))
