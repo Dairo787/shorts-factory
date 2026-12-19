@@ -112,8 +112,9 @@ def request(style: str, q: dict) -> list[dict]:
     user = (f"CHANNEL BRIEF\n{brief}\n\nTOPICS ALREADY IN THIS CHANNEL'S QUEUE (any status; do not repeat or rephrase "
             f"them):\n" + ('\n'.join(history) or '(none yet)') +
             f"\n\nTASK: propose {BATCH} new, original topics for {CHANNELS[style]}. Spread them across the sub-areas and "
-            "story shapes the brief allows; no two topics may share the same core idea. For each: title (the working "
-            "video title, under 70 characters), idea (two sentences: what the video shows and the payoff), hook (the "
+            "story shapes the brief allows, as evenly as the niche allows: no sub-area in more than 4 topics, no central "
+            "object or metaphor (a jar, a clock, a door...) in more than 2 topics, and no two topics with the same core idea. "
+            "For each: title (the working video title in Title Case, not capitals, under 70 characters), idea (two sentences: what the video shows and the payoff), hook (the "
             "first-second hook or opening image), subarea (which part of the niche it covers).")
     out, rec = oai.ask(f'topics:{style}', SYSTEM, user, SCHEMA)
     log('request', style, f'received {len(out["topics"])} ideas from {rec["model"]}', tokens=rec['input_tokens'] + rec['output_tokens'], usd=rec['usd'], response_id=rec['response_id'])
