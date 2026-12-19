@@ -15,3 +15,4 @@
 {"at": "2026-12-19T07:50:34+00:00", "purpose": "caption:stick-figure", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_0cbcbecb21a8ed0e006b263749d0ac87d2a327329db8a6f66d", "input_tokens": 376, "output_tokens": 38, "usd": 0.00045}
 {"at": "2026-12-19T07:50:56+00:00", "purpose": "caption:kurzgesagt", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_0ec9e18b0e80d60a006b26375fe0cc87d1815165d66c79e6d0", "input_tokens": 353, "output_tokens": 40, "usd": 0.00044}
 {"at": "2026-12-19T07:51:21+00:00", "purpose": "caption:minecraft", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_0397641224919c5b006b263778325c87d2b088b58df59393e5", "input_tokens": 348, "output_tokens": 48, "usd": 0.00048}
+{"at": "2026-12-19T07:51:46+00:00", "purpose": "caption:zach-3d-films", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_042feb4008491496006b2637918e1887d0a12ea5592f698ec7", "input_tokens": 355, "output_tokens": 45, "usd": 0.00047}
