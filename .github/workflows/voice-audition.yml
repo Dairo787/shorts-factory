@@ -1,0 +1,122 @@
+# TEMPORARY (voice audition 2026-12-19, voice-lab/auditions-explainer-cubic-2026-12-19): Kokoro v1.0 takes on the
+# runner so no TTS model runs on the owner's Mac. Manual only; removed again after the run.
+name: voice-audition
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  kokoro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: pip install kokoro-onnx==0.6.1 onnxruntime==1.23.2 soundfile
+      - name: Model files (public kokoro-onnx release, sha256 checked)
+        run: |
+          curl -sSLfO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          curl -sSLfO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+          echo "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5  kokoro-v1.0.onnx" | sha256sum -c
+          echo "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  voices-v1.0.bin" | sha256sum -c
+      - name: Synthesise
+        run: |
+          cat > jobs.json <<'JSON'
+          {
+           "explainer-atlas": {
+            "lines": [
+             "Send Voyager One a message today, and it arrives tomorrow.",
+             "The probe is the first spacecraft to travel a full light-day from Earth.",
+             "Your message zips past the Moon in a little over a second.",
+             "About four hours later, it passes Neptune.",
+             "Then it needs another twenty hours to catch up with Voyager.",
+             "The probe answers with a radio about as powerful as a fridge light bulb.",
+             "That signal reaches Earth at less than a billionth of a billionth of a watt.",
+             "Giant dishes around the world still pick it up.",
+             "Voyager itself will be closer to another star than to the Sun in about forty thousand years."
+            ],
+            "takes": [
+             {
+              "name": "kokoro-am_michael-1.00",
+              "voice": "am_michael",
+              "speed": 1.0
+             },
+             {
+              "name": "kokoro-af_heart-1.00",
+              "voice": "af_heart",
+              "speed": 1.0
+             },
+             {
+              "name": "kokoro-bm_fable-1.05",
+              "voice": "bm_fable",
+              "speed": 1.05
+             },
+             {
+              "name": "check-fenrir-michael",
+              "voice": "am_fenrir:0.5,am_michael:0.5",
+              "speed": 1.05
+             }
+            ]
+           },
+           "cubic-curious": {
+            "lines": [
+             "While Hoover Dam was being built, ice-cold water ran through its concrete.",
+             "The concrete gave off its own heat as it hardened.",
+             "Poured in one go, the dam would have taken over a century to cool.",
+             "The stress from all that heat would have cracked it.",
+             "So the builders poured it five feet at a time, in separate blocks.",
+             "Steel pipes coiled through every block, carrying river water and then chilled water.",
+             "As the blocks cooled, they shrank, leaving thin gaps between them.",
+             "Then cement was pumped into every gap and into hundreds of miles of pipe.",
+             "Chilled block by block, the dam became one solid wall."
+            ],
+            "takes": [
+             {
+              "name": "kokoro-am_puck-1.05",
+              "voice": "am_puck",
+              "speed": 1.05
+             },
+             {
+              "name": "kokoro-af_bella-1.05",
+              "voice": "af_bella",
+              "speed": 1.05
+             },
+             {
+              "name": "kokoro-am_liam-1.05",
+              "voice": "am_liam",
+              "speed": 1.05
+             }
+            ]
+           }
+          }
+          JSON
+          cat > synth.py <<'PY'
+          import json, numpy as np, soundfile as sf
+          from pathlib import Path
+          from kokoro_onnx import Kokoro
+          k = Kokoro('kokoro-v1.0.onnx', 'voices-v1.0.bin')
+          def trim(a, db=-60):  # = voice-lab/narrator.py trim, at the fenrir* profile level
+              env = np.convolve(np.abs(a), np.ones(240) / 240, 'same')
+              on = np.where(env > 10 ** (db / 20) * max(np.abs(a).max(), 1e-6))[0]
+              return a if not len(on) else a[max(0, on[0] - 240): on[-1] + 480]
+          for ch, job in json.loads(Path('jobs.json').read_text()).items():
+              for t in job['takes']:
+                  v = t['voice']; style = v
+                  if ':' in v:
+                      parts = [(x, float(w)) for x, w in (p.split(':') for p in v.split(','))]
+                      style = sum(w * k.get_voice_style(x) for x, w in parts) / sum(w for _, w in parts)
+                  lang = 'en-gb' if v.startswith('b') else 'en-us'
+                  out = Path('out') / ch / t['name']; out.mkdir(parents=True, exist_ok=True)
+                  for i, line in enumerate(job['lines']):
+                      a, sr = k.create(line, voice=style, speed=t['speed'], lang=lang)
+                      assert sr == 24000, sr
+                      sf.write(out / f'{i:02d}.wav', trim(np.asarray(a, np.float32)), sr)
+                  print(ch, t['name'], 'done')
+          PY
+          python synth.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kokoro-lines
+          path: out
+          retention-days: 3
