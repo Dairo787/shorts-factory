@@ -28,3 +28,4 @@
 {"at": "2026-12-19T21:22:46+00:00", "purpose": "caption:kurzgesagt", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_09e4cd4bf9e90d0f006b26f5a5da6087d29cb1a684c34d173d", "input_tokens": 491, "output_tokens": 40, "usd": 0.00055}
 {"at": "2026-12-19T21:29:39+00:00", "purpose": "caption:kurzgesagt", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_0757551736b30ded006b26f742b37087d0b5218cf92c5332f9", "input_tokens": 461, "output_tokens": 41, "usd": 0.00053}
 {"at": "2026-12-19T21:29:40+00:00", "purpose": "caption:kurzgesagt", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_0d0154e28db19d7b006b26f743f95c87d0a340debb5f1fe4db", "input_tokens": 493, "output_tokens": 41, "usd": 0.00055}
+{"at": "2026-12-19T21:30:47+00:00", "purpose": "caption:stick-figure", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_09756441eb99bff4006b26f7868f4c87d2973fc6bc34978b6a", "input_tokens": 424, "output_tokens": 41, "usd": 0.0005}
