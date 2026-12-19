@@ -8,6 +8,8 @@ secret, it is never printed or saved on disk):
 GitHub Actions (publish.yml, ig-refresh.yml):
     python3 agents/publish.py youtube <style> <video.mp4> <text.txt> [--privacy public|unlisted|private]
     python3 agents/publish.py instagram <style> <public video url> <text.txt>
+    python3 agents/publish.py tiktok <style> <video.mp4> <text.txt>     # via Zernio (approved TikTok app), public
+    python3 agents/publish.py tiktok-accounts             # lists the TikTok accounts connected in Zernio (ids for channels.json)
     python3 agents/publish.py ig-refresh                  # renews every Instagram token (60-day tokens)
     python3 agents/publish.py selftest
 
@@ -169,6 +171,43 @@ def instagram(style, video_url, text):
     print(json.dumps(out)); return out
 
 
+# ---------- TikTok, through Zernio (TikTok's own API allows only private posts for unaudited apps) ----------
+ZN = 'https://zernio.com/api/v1'
+
+
+def zn_auth():
+    return {'Authorization': 'Bearer ' + get_secret('ZERNIO_API_KEY')}
+
+
+def tiktok_accounts():
+    _, _, r = http('GET', f'{ZN}/accounts', headers=zn_auth())
+    for a in r.get('accounts', []):
+        if a.get('platform') == 'tiktok':
+            print(json.dumps({k: a.get(k) for k in ('_id', 'id', 'accountId', 'username', 'displayName', 'name') if a.get(k)}))
+
+
+def tiktok(style, video, text):
+    c = channel(style); _, caption = read_text(text)
+    acct = c.get('tiktok_account')
+    if not acct: sys.exit(f'{style}: no tiktok_account in channels.json (run tiktok-accounts after connecting it in Zernio)')
+    size = os.path.getsize(video)
+    _, _, ps = http('POST', f'{ZN}/media/presign', data=json.dumps(dict(filename=Path(video).name, contentType='video/mp4', size=size)).encode(),
+                    headers={**zn_auth(), 'Content-Type': 'application/json'})
+    http('PUT', ps['uploadUrl'], data=Path(video).read_bytes(), headers={'Content-Type': 'video/mp4'})  # no auth header (presigned)
+    body = dict(content=caption[:2200], mediaItems=[dict(type='video', url=ps['publicUrl'])],
+                platforms=[dict(platform='tiktok', accountId=acct)], publishNow=True,
+                tiktokSettings=dict(privacy_level='PUBLIC_TO_EVERYONE', allow_comment=True, allow_duet=True, allow_stitch=True,
+                                    content_preview_confirmed=True, express_consent_given=True,
+                                    video_made_with_ai=bool(c.get('ai_label', True))))
+    _, _, r = http('POST', f'{ZN}/posts', data=json.dumps(body).encode(),
+                   headers={**zn_auth(), 'Content-Type': 'application/json', 'Idempotency-Key': f'{style}-{Path(video).stem}'})
+    post = r.get('post', r); pl = (post.get('platforms') or [{}])[0]
+    if post.get('status') in ('failed', 'partial') or pl.get('status') == 'failed':
+        sys.exit(f'TikTok post failed: {pl.get("errorMessage") or post}')
+    out = dict(platform='tiktok', style=style, id=post.get('_id'), status=pl.get('status') or post.get('status'), url=pl.get('platformPostUrl'))
+    print(json.dumps(out)); return out
+
+
 def ig_refresh():
     n = 0
     for style, c in CH.items():
@@ -203,6 +242,8 @@ if __name__ == '__main__':
     elif cmd == 'ig-connect': ig_connect(a[1])
     elif cmd == 'youtube': youtube(a[1], a[2], a[3], opt('--privacy', 'public'))
     elif cmd == 'instagram': instagram(a[1], a[2], a[3])
+    elif cmd == 'tiktok': tiktok(a[1], a[2], a[3])
+    elif cmd == 'tiktok-accounts': tiktok_accounts()
     elif cmd == 'ig-refresh': ig_refresh()
     elif cmd == 'selftest': selftest()
     else: sys.exit(__doc__)

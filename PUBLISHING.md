@@ -1,6 +1,6 @@
 # Automatic posting: one-time setup (owner)
 
-Posts go to YouTube Shorts and Instagram Reels from GitHub Actions (`.github/workflows/publish.yml`, code in `agents/publish.py`), free, with the Mac off. Channels and their settings: `agents/channels.json`. Dan Koe, WireFocus and Zach 3D are never posted automatically. TikTok is not set up yet (see the vault, Changelog 97).
+Posts go to YouTube Shorts, Instagram Reels and TikTok from GitHub Actions (`.github/workflows/publish.yml`, code in `agents/publish.py`), free, with the Mac off. Channels and their settings: `agents/channels.json`. Dan Koe, WireFocus and Zach 3D are never posted automatically. TikTok goes through Zernio (owner approved, 2026-12-19: about $24/month for 6 accounts, first 2 free), because TikTok only lets audited apps post publicly.
 
 Every login below is yours, in your own browser. Tokens go straight from the script into GitHub secrets; never paste one into a chat.
 
@@ -42,11 +42,20 @@ Each prints the account it connected to.
 
 ## 3. GitHub (5 minutes, once)
 Instagram fetches the video from a public link, and its tokens are renewed every week. Both need:
-1. A public repo for short-lived video links (each file is deleted right after posting): Claude creates `Dairo787/shorts-public` once you say so.
+1. A public repo for short-lived video links (each file is deleted right after posting): `Dairo787/shorts-public` (created 2026-12-19).
 2. A fine-grained personal access token: https://github.com/settings/personal-access-tokens → **Generate new token**. Name `shorts-publisher`; expiration as long as allowed; repositories **shorts-factory** and **shorts-public**; permissions **Contents: Read and write** and **Secrets: Read and write**. Then store it (paste when asked):
 ```
 ~/.local/bin/gh secret set GH_PAT -R Dairo787/shorts-factory
 ```
+
+## 4. TikTok through Zernio (about 20 minutes, once)
+1. Sign up at https://zernio.com (the first 2 accounts are free; add a card when you connect the 3rd).
+2. Connect the 6 TikTok accounts (StickFolkFacts, Explainer Atlas, Poly Jitter, Cubic Curious, InfoMotion Daily, BloxTown). Log in to each in your browser when Zernio asks.
+3. Create an API key in Zernio's settings and store it (paste when asked):
+```
+~/.local/bin/gh secret set ZERNIO_API_KEY -R Dairo787/shorts-factory
+```
+4. Tell Claude. Claude runs the `zernio-accounts` workflow and puts each account's id into `agents/channels.json`.
 
 ## After setup
 Claude runs one test per channel: a **private** YouTube upload first (only you can see it), then the first public post only after you say go.

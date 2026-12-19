@@ -1,0 +1,10 @@
+# Manual: lists the TikTok accounts connected in Zernio, so their ids can go into agents/channels.json (ids are not secret).
+name: zernio-accounts
+on: workflow_dispatch
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 agents/publish.py tiktok-accounts
+        env: { ZERNIO_API_KEY: '${{ secrets.ZERNIO_API_KEY }}' }
