@@ -1,0 +1,114 @@
+# StickFolkFacts (stick-figure): narrates with Mark (Inworld), renders on the CPU, writes the post caption (agents/captions.py),
+# attaches video + caption + sources to a GitHub Release, keeps the narration takes, then hands each video to publish.yml.
+# publish.yml posts publicly only when agents/channels.json has "live": true for stick-figure; until the owner flips it,
+# a video goes up as a PRIVATE YouTube test (only once the YT_TOKEN_STICK_FIGURE secret exists; otherwise nothing is posted).
+# Started by a push that adds or changes stick-figure/<slug>/ (the daily cloud writer, STICK-FIGURE.md) or by hand.
+name: render-stick-figure
+on:
+  push:
+    branches: [main]
+    paths: ['stick-figure/**', '!stick-figure/engine/**', '!stick-figure/examples/**', '!stick-figure/*.*']
+  workflow_dispatch:
+    inputs:
+      videos: { description: 'space-separated video folders, e.g. stick-figure/the-emu-war', required: true }
+      post: { description: 'hand the videos to publish.yml (yes/no)', default: 'no' }
+permissions: { contents: write }
+concurrency: { group: render-stick-figure, cancel-in-progress: false }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+      slugs: ${{ steps.post.outputs.slugs }}
+      platforms: ${{ steps.post.outputs.platforms }}
+      privacy: ${{ steps.post.outputs.privacy }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: tools
+        run: |
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund
+      - name: pick videos
+        id: pick
+        run: |
+          if [ -n "${{ inputs.videos }}" ]; then V="${{ inputs.videos }}"; else
+            V=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} 2>/dev/null | sed -nE 's#^(stick-figure/[^/]+)/.*#\1#p' \
+              | grep -vE '^stick-figure/(engine|examples)$' | sort -u | tr '\n' ' ')
+          fi
+          K=""; for d in $V; do d=${d%/}; [ -f $d/script.txt ] && [ -f $d/shots.js ] && K="$K $d"; done
+          echo "videos=$K" >> "$GITHUB_OUTPUT"; echo "videos:$K"
+      - name: narrate (Mark on Inworld; only when narration is missing or the stand-in)
+        if: steps.pick.outputs.videos != ''
+        env: { INWORLD_API_KEY: '${{ secrets.INWORLD_API_KEY }}' }
+        run: |
+          for D in ${{ steps.pick.outputs.videos }}; do
+            if [ ! -f $D/narration/voice.wav ] || [ -f $D/narration/ESTIMATE ]; then
+              rm -rf $D/narration/voice.wav $D/narration/ESTIMATE; python3 agents/narrate.py make $D --voice Mark; fi
+          done
+      - name: render
+        if: steps.pick.outputs.videos != ''
+        env: { CHROME_PATH: /usr/bin/google-chrome }
+        run: for D in ${{ steps.pick.outputs.videos }}; do stick-figure/make.sh $D; done
+      - name: caption (agents/captions.py; one line "message #tags" as publish.py reads it)
+        id: caption
+        if: steps.pick.outputs.videos != ''
+        env: { OPENAI_API_KEY: '${{ secrets.OPENAI_API_KEY }}' }
+        run: |
+          OK=yes
+          for D in ${{ steps.pick.outputs.videos }}; do S=$(basename $D)
+            [ -f $D/sources.txt ] && cp $D/sources.txt out/$S.sources.txt
+            if [ -n "$OPENAI_API_KEY" ] && python3 agents/captions.py stick-figure --script $D/script.txt --video out/$S.mp4 \
+                 --topic "$(head -1 $D/topic.txt 2>/dev/null)" --out out/$S.caption.txt; then
+              tr '\n' ' ' < out/$S.caption.txt | sed 's/ *$//' > out/$S.txt; echo >> out/$S.txt; rm out/$S.caption.txt
+            else
+              echo "::warning::no caption for $S (OPENAI_API_KEY missing or the caption failed its checks); not posted"
+              head -1 $D/script.txt > out/$S.txt; OK=no
+            fi
+          done
+          echo "ok=$OK" >> "$GITHUB_OUTPUT"
+      - name: release
+        id: release
+        if: steps.pick.outputs.videos != ''
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          T=stick-figure-$(date -u +%Y%m%d-%H%M)
+          gh release create "$T" out/*.mp4 out/*.txt --title "StickFolkFacts $(date -u +%Y-%m-%d)" \
+            --notes "StickFolkFacts video(s). <slug>.txt is the post caption, <slug>.sources.txt the sources. Posting: see the publish job of this run."
+          echo "tag=$T" >> "$GITHUB_OUTPUT"
+      - name: keep the narration takes and the caption history (paid audio is never made twice)
+        if: steps.pick.outputs.videos != ''
+        run: |
+          git add stick-figure/*/narration captions/history.jsonl topics/activity.jsonl agents/usage.jsonl 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git -c user.name=narration-bot -c user.email=narration-bot@users.noreply.github.com commit -q -m "StickFolkFacts narration takes and captions [skip ci]"
+          for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && exit 0; sleep 5; done; exit 1
+      - name: posting plan (public only when channels.json says live; else a private YouTube test)
+        id: post
+        if: steps.pick.outputs.videos != ''
+        env: { HAS_YT: '${{ secrets.YT_TOKEN_STICK_FIGURE != '''' }}' }
+        run: |
+          S=$(for D in ${{ steps.pick.outputs.videos }}; do basename $D; done | jq -R . | jq -sc .)
+          LIVE=$(jq -r '.channels["stick-figure"].live' agents/channels.json)
+          P=""; PR=private
+          if [ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.post }}" != yes ]; then echo "manual run: not posted"
+          elif [ "${{ steps.caption.outputs.ok }}" != yes ]; then echo "no caption: not posted"
+          elif [ "$LIVE" = true ]; then P="youtube instagram tiktok"; PR=public
+          elif [ "$HAS_YT" = true ]; then P="youtube"; PR=private; echo "not live: private YouTube test upload"
+          else echo "not live and no YouTube token yet: not posted"; fi
+          echo "slugs=$S" >> "$GITHUB_OUTPUT"; echo "platforms=$P" >> "$GITHUB_OUTPUT"; echo "privacy=$PR" >> "$GITHUB_OUTPUT"
+  publish:
+    needs: render
+    if: needs.render.outputs.platforms != ''
+    strategy: { max-parallel: 1, matrix: { slug: '${{ fromJSON(needs.render.outputs.slugs) }}' } }
+    uses: ./.github/workflows/publish.yml
+    with:
+      style: stick-figure
+      tag: ${{ needs.render.outputs.tag }}
+      slug: ${{ matrix.slug }}
+      platforms: ${{ needs.render.outputs.platforms }}
+      privacy: ${{ needs.render.outputs.privacy }}
+    secrets: inherit

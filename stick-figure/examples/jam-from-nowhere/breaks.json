@@ -1,0 +1,106 @@
+{
+ "lines": [
+  [
+   "22 drivers",
+   "in Japan",
+   "drove round",
+   "a circle until",
+   "a traffic jam",
+   "appeared."
+  ],
+  [
+   "Researchers",
+   "had spaced",
+   "the cars evenly",
+   "around an empty",
+   "circular track."
+  ],
+  [
+   "Each driver",
+   "was told",
+   "to hold about",
+   "30 kilometres",
+   "an hour",
+   "and follow",
+   "the car ahead."
+  ],
+  [
+   "Within about",
+   "three minutes,",
+   "a clump of cars",
+   "was stopping",
+   "and starting."
+  ],
+  [
+   "And the clump",
+   "was moving",
+   "backwards."
+  ],
+  [
+   "Cars escaped",
+   "from its front",
+   "while new ones",
+   "joined",
+   "at the back."
+  ],
+  [
+   "The whole jam",
+   "started",
+   "from small changes",
+   "in the gaps",
+   "between cars."
+  ],
+  [
+   "With the cars",
+   "packed close,",
+   "each tiny slowdown",
+   "grew",
+   "as it passed",
+   "from car to car."
+  ],
+  [
+   "The jam",
+   "drifted back",
+   "at about",
+   "20 kilometres",
+   "an hour,",
+   "as jams do",
+   "on real",
+   "motorways."
+  ]
+ ],
+ "emphasis": [
+  [
+   0,
+   12
+  ],
+  [
+   2,
+   7
+  ],
+  [
+   3,
+   9
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   6,
+   9
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   8,
+   15
+  ]
+ ],
+ "band": [
+  1060,
+  1240
+ ]
+}

@@ -1,0 +1,101 @@
+{
+  "style": "stick-figure",
+  "status": "draft 2026-12-05; round 3 evidence added 2026-12-05 (checks unchanged)",
+  "channel": "StickFolkFacts. Topic selection and script shape follow channels/stickfolkfacts/CONTENT-STRATEGY.md (2026-12-14: two pillars, history storytelling + everyday questions). This profile still sets look, pace and checks.",
+  "engine": "stick-figure skill (Canvas 2D, ~/claude-animation-skills); full pipeline incl. voice, captions, music, SFX",
+  "research": "/Users/dairosilvaboldescu/AI Automation/style-research/creators/stick-figure.md",
+  "comparison": {
+    "visual": [
+      "large round white heads with faces and brows, thick black outlines, stick limbs, coloured costume torsos, one role hat each",
+      "lit backgrounds with depth in every scene (night blues, torchlight, greens); never a flat empty background",
+      "fixed character kit across the video: same proportions, colours and hats",
+      "[measured] Ricks Clips barely hard-cuts (1-6 cuts per video) but the picture is never still (0% static frames vs 92-93% for Casually Explained)",
+      "[observed] locations change through camera fly-throughs, whips and dissolves every 3.6-4.6 s; framing changes every 1-2 s",
+      "[observed] the picture shows the key word as it is spoken; the first frame shows the strange action, the last image the consequence",
+      "[measured] the weak Ricks video was darker (brightness 83 vs 112-115), half as saturated and moved less; differences, not proven causes"
+    ],
+    "captions_style": "white heavy rounded sans-serif, dark outline, mixed case; 1-2 words; never over a face",
+    "audio": [
+      "[measured] Ricks Clips: sound bed under the whole video (pauses only 2-13 dB below speech), mastered to -14.0 LUFS",
+      "[measured] narrator median F0 180-210 Hz with about 14 semitones spread (female-typical range, inference), 4.4-4.6 wps while speaking, no gap of 0.9 s or more",
+      "cartoon SFX on actions (engine default; SFX density in references not measured)"
+    ],
+    "editing": [
+      "one visual beat per spoken phrase (reference: a phrase starts every 1.7-2.4 s)",
+      "continuous camera glide instead of hard cuts (third-party observation, not verified)",
+      "no end card; video ends 0.5-1.0 s after the last word",
+      "[measured] video ends 0.30-0.58 s after the last word",
+      "keep frames bright and saturated; avoid long dark night sequences"
+    ]
+  },
+  "production": {
+    "runtime_s": [
+      45,
+      65
+    ],
+    "speaking": {
+      "overall_wps": [
+        3.6,
+        3.9
+      ],
+      "max_gap_s": 0.9
+    },
+    "story": [
+      "hook: strange past-tense action or counterintuitive claim, reason hidden",
+      "context within 8 s, 3+ time jumps with rising stakes",
+      "mechanism reveal only in the last 15-25% of runtime",
+      "no CTA"
+    ],
+    "proposals_for_owner": [
+      "runtime 45-65 s instead of 35-45 (reference hits)",
+      "overall pace 3.6-3.9 wps instead of 2.7",
+      "a doubter's quoted line before 50% (standard says avoid direct speech: needs a second voice or report it)",
+      "captions at about 70% height (y about 1340), below the standard's safe box"
+    ]
+  },
+  "checks": {
+    "caption_max_words": 4,
+    "caption_max_words_without_breaks": 2,
+    "music_required": true,
+    "min_numbers": 2,
+    "min_visual_events_per_10s": 5,
+    "max_characters": 3
+  },
+  "human_checklist": [
+    "characters walk, never slide; hands never pass through props",
+    "no prop floats; no hat cut off at the frame edge",
+    "no flickering textures",
+    "captions never over a face",
+    "every scene has a lit, layered background"
+  ],
+  "avoid": [
+    "copying Ricks Clips titles, scenes or look",
+    "fact lists with no character or conflict",
+    "revealing the mechanism early",
+    "end cards and CTAs"
+  ],
+  "video_evidence": "/Users/dairosilvaboldescu/AI Automation/style-research/creators/stick-figure.video-analysis.md (5 clips: 3 strong, 2 weak; frames at 240x426)",
+  "round3": {
+    "checked_on": "2026-12-05",
+    "research_style": "stick-figure",
+    "report": "style-research/creators/stick-figure.round3.md",
+    "listening_kit": "voiceover-lab/listening-kit/stick-figure.md",
+    "sample": "about 11 videos (round 2 + round 3), hits = 1M+ views; counts describe this sample, not cause",
+    "creators": "Ricks Clips 230k, Casually Explained 4.22M, Alan Becker 34.5M verified; StickFigure Explains and minutephysics pass on subscribers only (no Short at 1M)",
+    "holds": [
+      "Ricks audio template (-14 LUFS, no silence, 4.4-4.7 wps speaking, wide pitch): 6/6 Ricks clips, but same in hits and weaker",
+      "bright palette: Ricks hits 4/4, weaker 0/2",
+      "no CTA 11/11; ends within 1 s of the last word 10/10 narrated"
+    ],
+    "weakened_or_failed": [
+      "loop ending: 0/11 (round-2 loop proposal does not hold for this style)",
+      "never-still camera is a Ricks habit, not a style rule: 4/7 hits",
+      "'You see' early: fails; in two new hits it marks the reveal at 66-79 %"
+    ],
+    "notes_for_owner": [
+      "min_visual_events_per_10s 5 rests on Ricks; review with the owner whether it should stay a check or become a preference"
+    ],
+    "audio": "measured only; nobody listened. Voice direction stays provisional until the owner completes the listening kit and auditions"
+  },
+  "caption_engine": "2026-12-09: the engine (local patch, ADR-013) shows a spec's approved captions.breaks as written, any word count up to the standard's 4, emphasis in #ffd23a, centred in the spec band, scaled so no caption is wider than 690 px. Without captions.breaks it makes its own 1-2 word lowercase captions at y 1345, so specs without breaks keep the 2-word limit. The 1-2 words under comparison.captions_style describe the reference creators, not an engine limit."
+}
