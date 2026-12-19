@@ -1,0 +1,644 @@
+{
+ "channel": "motion-graphics",
+ "name": "InfoMotion Daily",
+ "topics": [
+  {
+   "id": "motion-graphics-0001",
+   "title": "Why A 747 Burns Off 3,000 Pounds Before Landing",
+   "idea": "Show a fuel counter dropping as the jet descends, then layer in the runway distance and landing-weight limits. The payoff is a simple visual for why long-haul jets often arrive much lighter than they took off.",
+   "hook": "A fuel number is falling fast over a landing airplane.",
+   "subarea": "data over time",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0002",
+   "title": "The 1,000-Foot Shadow Of A Skyscraper At Noon",
+   "idea": "Animate a building and its shadow length changing through the day, with the sun angle and shadow length updating step by step. The payoff is the moment the shadow becomes longer than the building is tall.",
+   "hook": "A tower and its shadow start with the shadow already stretching away.",
+   "subarea": "data over time",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0003",
+   "title": "How A Stadium Crowd Becomes 80,000 Tiny Specks",
+   "idea": "Build a crowd count from rows, sections, and seat blocks, letting the total climb as each block fills. The payoff is seeing how a huge attendance number is just repeated geometry plus a few empty gaps.",
+   "hook": "An empty stadium grid fills one block at a time.",
+   "subarea": "data over time",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0004",
+   "title": "The Fastest Way Earth Loses Its Daylight In Winter",
+   "idea": "Graph daylight hours by latitude and month, then compare the slope for three cities as the numbers shrink. The payoff is a visual explanation of why some places lose sunset so much faster than others.",
+   "hook": "A daylight counter drops sharply above one city first.",
+   "subarea": "data over time",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0005",
+   "title": "Why The Panama Canal Saves 8,000 Miles",
+   "idea": "Trace two ship routes on a map, one around South America and one through the canal, with distance counters updating live. The payoff is a clean before-and-after route comparison that shows exactly where the miles disappear.",
+   "hook": "Two ship routes appear, and one is absurdly longer.",
+   "subarea": "places and distances",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0006",
+   "title": "Inside The World’s Most Remote Airport Approach",
+   "idea": "Show a descending flight path threading mountains and coastline, with altitude and distance counters ticking down together. The payoff is how a small routing choice can make a landing look like a maze on a map.",
+   "hook": "A plane icon starts above mountains with almost no room to turn.",
+   "subarea": "places and distances",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0007",
+   "title": "How Far A Tsunami Travels Before It Loses Power",
+   "idea": "Animate a wavefront radiating across an ocean map while the distance counter races outward and the height counter falls. The payoff is the surprising split between huge travel distance and rapidly shrinking wave height.",
+   "hook": "A ring spreads across the ocean map from one point.",
+   "subarea": "places and distances",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0008",
+   "title": "Why A Border River Can Move A Country’s Line",
+   "idea": "Show a river meander over time and the border line tracking old channels, then highlight the mismatch when the river shifts. The payoff is a clear map-based explanation of how geography can redraw political lines without anyone moving.",
+   "hook": "A river bends, and a border line sits beside its old curve.",
+   "subarea": "places and distances",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0009",
+   "title": "The Layer Cake Hidden Inside A Lithium Battery",
+   "idea": "Explode a battery into its stacked layers, then rebuild it while labeling the anode, cathode, separator, and current collector. The payoff is the exact reason one thin separator keeps the whole cell from shorting out.",
+   "hook": "A battery splits open into four thin layers.",
+   "subarea": "how things are built",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0010",
+   "title": "How A Wind Turbine Turns 3 Blades Into Electricity",
+   "idea": "Break the turbine into blades, hub, shaft, gearbox, and generator, then animate the rotation path through each part. The payoff is a simple mechanical chain showing how spinning air becomes usable power.",
+   "hook": "Three blades snap apart into a labeled machine stack.",
+   "subarea": "how things are built",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0011",
+   "title": "What Makes A Camera Lens Focus At Different Distances",
+   "idea": "Explode a lens assembly and slide the elements forward and back as the focus distance changes. The payoff is a visual proof that focusing is mostly about moving glass, not changing the sensor.",
+   "hook": "A lens opens into stacked glass rings and one moving element.",
+   "subarea": "how things are built",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0012",
+   "title": "Why An Elevator Needs Counterweights Almost Its Own Weight",
+   "idea": "Diagram the elevator car and counterweight on opposite sides of a pulley, then step through the balance as passengers board. The payoff is the mechanical trick that makes the motor work with far less force.",
+   "hook": "An elevator car and a counterweight hang on the same cable.",
+   "subarea": "how things are built",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0013",
+   "title": "The 7-Step Path Of Rain Through A City Drain",
+   "idea": "Show a raindrop entering gutters, pipes, junctions, and a treatment line, with the path drawing itself as each stage appears. The payoff is a concrete view of where stormwater actually goes after it leaves the street.",
+   "hook": "One raindrop drops into a curb drain from the first frame.",
+   "subarea": "how things are built",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0014",
+   "title": "Why A Desert Can Be Colder Than A Forest At Night",
+   "idea": "Plot temperature curves for dry sand and humid ground, then show heat loss with a simple energy bar diagram. The payoff is the counterintuitive reveal that dry air can dump heat much faster after sunset.",
+   "hook": "Two temperature lines start together and split after dark.",
+   "subarea": "data over time",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0015",
+   "title": "How A Volcano Can Push Ash 20 Miles High",
+   "idea": "Animate a vertical counter rising beside a volcano plume while pressure and temperature numbers change step by step. The payoff is the last reveal: the column height is driven by a violently fast gas expansion, not just smoke.",
+   "hook": "A plume climbs upward beside a volcano with a height counter racing.",
+   "subarea": "data over time",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0016",
+   "title": "Why A Power Grid Needs Frequency Locked At 50 Hertz",
+   "idea": "Show a grid frequency line wobbling around 50 Hz and multiple generators correcting it in sync. The payoff is understanding why tiny frequency errors matter across an entire national grid.",
+   "hook": "A 50 Hz number starts oscillating by a tiny amount.",
+   "subarea": "data over time",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0017",
+   "title": "The Shortest Flight Path That Is Not A Straight Line",
+   "idea": "Plot two cities on a globe and draw the great-circle route versus a flat map line, with distance counters comparing them. The payoff is the reveal that the shortest path bends on a map because Earth is round.",
+   "hook": "Two cities connect with one line that looks curved for no reason.",
+   "subarea": "places and distances",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0018",
+   "title": "How A Train Crosses 14 Bridges In One Valley",
+   "idea": "Animate a rail line across a mountainous map and count each bridge as the route climbs and drops with the terrain. The payoff is a compact route story that turns geography into engineering costs.",
+   "hook": "A train route snakes into a valley with bridge counts appearing one by one.",
+   "subarea": "places and distances",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0019",
+   "title": "Why Your Package Sometimes Takes The Longer Route Home",
+   "idea": "Show a parcel moving through three sorting hubs, with each transfer adding distance and time to the route. The payoff is a clean explanation of why logistics routes optimize networks, not directness.",
+   "hook": "A package icon leaves home and immediately heads away from it.",
+   "subarea": "places and distances",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0020",
+   "title": "How A Subway Line Is Built One Tunnel Segment At A Time",
+   "idea": "Reveal a cross-section of a subway route as tunnels, stations, and shafts appear in order beneath a city map. The payoff is the hidden scale of underground construction and why a few stops take years.",
+   "hook": "A city map opens to show one tunnel segment under it.",
+   "subarea": "how things are built",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0021",
+   "title": "Why A Zip Code Can Change More Than A Neighborhood",
+   "idea": "Use a map and postal boundary layers to show a zip area splitting, merging, or stretching around new development. The payoff is how a mailing code follows delivery efficiency, not human intuition about neighborhoods.",
+   "hook": "A boundary line redraws itself around a cluster of streets.",
+   "subarea": "places and distances",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0022",
+   "title": "The 12 Parts Inside A Simple Mechanical Watch",
+   "idea": "Explode the watch into gears, springs, escapement, and balance wheel, then animate the energy moving from spring to hand. The payoff is a compact machine story showing how tiny parts make timed motion.",
+   "hook": "A watch face breaks into a floating stack of gears.",
+   "subarea": "how things are built",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0023",
+   "title": "What Happens Inside A Snowplow Blade In 3 Seconds",
+   "idea": "Break down the blade assembly, angle adjustment, and plow path as snow volume piles to one side. The payoff is the geometry of how a simple wedge clears a road instead of just pushing snow around.",
+   "hook": "A plow blade tilts, and a wedge of snow splits away.",
+   "subarea": "how things are built",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0024",
+   "title": "Why A Lake Can Vanish Without A River Leaving It",
+   "idea": "Graph water level, evaporation, and seepage over time, then show the lake shrinking from the edges inward. The payoff is a clear visual of how closed-basin lakes disappear even with no obvious outlet.",
+   "hook": "A lake surface counter drops while the shoreline pulls inward.",
+   "subarea": "data over time",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0025",
+   "title": "The Route Of A Tornado Warning In 4 Counties",
+   "idea": "Track a warning polygon expanding, shifting, and overlapping county borders on a map as the path updates. The payoff is how a warning is not a perfect line but a moving forecast box tied to uncertainty.",
+   "hook": "A warning shape appears over a map before the storm is centered.",
+   "subarea": "places and distances",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0026",
+   "title": "How A Fridge Makes One Side Hot And One Side Cold",
+   "idea": "Explode the refrigerator loop into compressor, condenser, expansion valve, and evaporator, then trace the refrigerant through each stage. The payoff is the hidden reason a fridge is really a heat pump, not a cold box.",
+   "hook": "A refrigerator splits open to show a loop inside it.",
+   "subarea": "how things are built",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0027",
+   "title": "Why A Mountain Road Adds 2 Miles To A 200-Yard Climb",
+   "idea": "Draw a switchback route climbing a slope while the straight-line distance stays short and the road distance keeps rising. The payoff is a simple map explanation for why terrain makes roads longer than they look.",
+   "hook": "A road zigzags up a mountain while a straight line sits below it.",
+   "subarea": "places and distances",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0028",
+   "title": "How A Bridge Expands 6 Inches Without Breaking",
+   "idea": "Explode the bridge deck into sections, joints, and supports, then animate heat expansion through the span. The payoff is why giant structures need deliberate gaps to survive daily temperature swings.",
+   "hook": "A bridge deck opens at a joint with a small gap already visible.",
+   "subarea": "how things are built",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0029",
+   "title": "Why A River Delta Grows In 3 Different Directions",
+   "idea": "Show sediment splitting into multiple distributary channels, with the delta edge advancing branch by branch over time. The payoff is a clean visual for how one river can build a fan-shaped landform from carried sediment.",
+   "hook": "A single river mouth splits into three channels on a map.",
+   "subarea": "data over time",
+   "status": "unused",
+   "created": "2026-12-19T07:46:53+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03410c88d8667cae006b26365f5ed087d1826f64bfee0bf79f",
+    "batch": "b-20261219-074653"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:53+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074653"
+    }
+   ]
+  }
+ ]
+}

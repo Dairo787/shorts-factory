@@ -1,0 +1,666 @@
+{
+ "channel": "low-poly",
+ "name": "Poly Jitter",
+ "topics": [
+  {
+   "id": "low-poly-0001",
+   "title": "Cleopatra Chose Caesar’s Side",
+   "idea": "Show Cleopatra arriving at Alexandria, the political danger around her, and the move to meet Julius Caesar in 48 BCE. The payoff is how that gamble helped restore her rule and tied Egypt directly to Roman power.",
+   "hook": "Cleopatra steps through a palace corridor as guards freeze in place.",
+   "subarea": "rulers and leaders",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0002",
+   "title": "Shaka Rebuilt The Zulu Army",
+   "idea": "Show Shaka turning scattered fighters into a disciplined force in southern Africa in the early 1800s. The payoff is how his reforms changed warfare and built a powerful kingdom fast.",
+   "hook": "A lone spear hits the ground as soldiers snap into formation.",
+   "subarea": "rulers and leaders",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0003",
+   "title": "Ashoka Changed After Kalinga",
+   "idea": "Show Emperor Ashoka after the brutal Kalinga war, faced with the cost of conquest in the 3rd century BCE. The payoff is his turn toward Buddhist patronage and messages carved into stone that still survive today.",
+   "hook": "Smoke hangs over a battlefield while a king stands still on a ridge.",
+   "subarea": "rulers and leaders",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0004",
+   "title": "The Last King Of Ur",
+   "idea": "Show the fall of Ur’s final rulers as famine, invasion, and collapse close in on Mesopotamia around 2000 BCE. The payoff is how one of the earliest great city-states vanished, leaving tablets that record the breakdown.",
+   "hook": "A city wall cracks as dust blows across empty streets.",
+   "subarea": "fallen empires",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0005",
+   "title": "The Khmer Empire Ran Dry",
+   "idea": "Show Angkor’s rulers keeping a giant capital alive with canals, reservoirs, and fields before the system strains in the 14th-15th centuries. The payoff is how water management failures helped weaken a remarkable empire that once dominated Southeast Asia.",
+   "hook": "Water trickles through a broken canal beside giant temple towers.",
+   "subarea": "fallen empires",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0006",
+   "title": "The Hittites Vanished Fast",
+   "idea": "Show the Hittite capital under pressure as raids, shortages, and upheaval hit around 1200 BCE. The payoff is the abrupt end of a major Bronze Age power and the loss of its political center for centuries.",
+   "hook": "Bronze armor lies abandoned beside a silent palace gate.",
+   "subarea": "fallen empires",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0007",
+   "title": "The First Night At Lindisfarne",
+   "idea": "Show the monastery on Lindisfarne in 793 CE as raiders land and the alarm spreads through the island community. The payoff is why this attack became a turning point in how Europe understood Viking power.",
+   "hook": "Longships ground onto a dark shore outside a quiet monastery.",
+   "subarea": "Vikings",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0008",
+   "title": "Erik The Red Exiles Himself",
+   "idea": "Show Erik the Red leaving Iceland after violence and then building a new settlement in Greenland around 985 CE. The payoff is how exile led to one of the boldest Viking colonization stories ever recorded.",
+   "hook": "A ship pushes away from an icy fjord toward open water.",
+   "subarea": "Vikings",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0009",
+   "title": "Leif Finds Vinland",
+   "idea": "Show Leif Erikson’s crew landing in North America around the year 1000 and testing the strange new shore. The payoff is that archaeology at L’Anse aux Meadows confirms Norse contact with the continent centuries before Columbus.",
+   "hook": "A Viking ship noses into a green, unfamiliar coastline.",
+   "subarea": "Vikings",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0010",
+   "title": "The Battle Of Gaugamela",
+   "idea": "Show Alexander the Great facing Darius III near Gaugamela in 331 BCE, where one battle decided an empire’s fate. The payoff is Alexander’s decisive victory and the opening of Persia to his conquest.",
+   "hook": "Two armies spread across a vast plain under a pale sky.",
+   "subarea": "wars and battles",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0011",
+   "title": "The Siege Of Tenochtitlan",
+   "idea": "Show Cortés and his allies tightening the siege around Tenochtitlan in 1521 as the city’s defenses and canals become a trap. The payoff is the fall of the Aztec capital and the beginning of Spanish rule in central Mexico.",
+   "hook": "Canoes glide through a city of water and stone as smoke rises behind them.",
+   "subarea": "wars and battles",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0012",
+   "title": "The Charge Of The Light Brigade",
+   "idea": "Show the British cavalry receiving the wrong order and riding into Russian fire during the Battle of Balaclava in 1854. The payoff is how a single failed command became a famous disaster of the Crimean War.",
+   "hook": "Horsemen launch forward down a narrow valley with guns already aimed.",
+   "subarea": "wars and battles",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0013",
+   "title": "Roman Soldiers Built Their Own Roads",
+   "idea": "Show legionaries digging, measuring, and paving while marching through frontier territory in the Roman world. The payoff is how military roads held the empire together and many routes still shape modern Europe.",
+   "hook": "A line of soldiers drives stakes into raw earth beside a straight road.",
+   "subarea": "everyday life in another era",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0014",
+   "title": "A Viking Farm In Winter",
+   "idea": "Show an ordinary Norse household getting through a winter with stored fish, indoor work, and animals sheltered close by. The payoff is a grounded look at how survival, not raids, defined most Viking life.",
+   "hook": "Snow presses against a turf house while a fire flickers inside.",
+   "subarea": "everyday life in another era",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0015",
+   "title": "A Day In Qing Market Towns",
+   "idea": "Show traders, porters, and officials moving goods through a Chinese market town in the Qing era. The payoff is how urban life connected farms, taxes, crafts, and empire in one busy scene.",
+   "hook": "A crowded street opens with hanging signs and moving carts.",
+   "subarea": "everyday life in another era",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0016",
+   "title": "Tutankhamun’s Tomb Was Hidden",
+   "idea": "Show Howard Carter’s team opening the sealed tomb in 1922 and realizing it was still largely untouched. The payoff is the discovery that transformed modern Egyptology and gave the world an intact royal burial.",
+   "hook": "A chisel breaks a sealed doorway in dim torchlight.",
+   "subarea": "historical mysteries and remarkable moments",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0017",
+   "title": "The Antikythera Device Surprised Scientists",
+   "idea": "Show divers recovering a strange corroded mechanism from a shipwreck near Antikythera in 1901 and scholars slowly realizing what it was. The payoff is the verified ancient Greek calculating device now seen as one of the most remarkable finds in archaeology.",
+   "hook": "A corroded bronze fragment turns over in a diver’s hand.",
+   "subarea": "historical mysteries and remarkable moments",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0018",
+   "title": "The Library Of Nineveh Was Buried",
+   "idea": "Show workers uncovering clay tablets in the ruins of Nineveh in the 1800s and revealing a royal Assyrian library. The payoff is how those texts preserved epics, records, and a whole lost world of Mesopotamia.",
+   "hook": "A stack of mud tablets emerges from collapsed walls.",
+   "subarea": "historical mysteries and remarkable moments",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0019",
+   "title": "Genghis Khan United The Steppe",
+   "idea": "Show Temujin rising from factional war to become Genghis Khan in 1206, with rival clans falling or joining him. The payoff is how unification of the steppe launched an empire that would reshape Eurasia.",
+   "hook": "Horsemen circle one leader on open grassland as banners whip in the wind.",
+   "subarea": "rulers and leaders",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0020",
+   "title": "The Sumerians Invented Writing",
+   "idea": "Show scribes pressing signs into clay in early Mesopotamia and turning records into a system that outlasted the city that made it. The payoff is the birth of writing as a practical tool for trade, taxes, and power.",
+   "hook": "A reed stylus marks wet clay in a sunlit courtyard.",
+   "subarea": "ancient civilizations",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0021",
+   "title": "Rome Turned Grain Into Power",
+   "idea": "Show grain ships arriving from Egypt and North Africa to feed the city of Rome, with officials controlling the flow. The payoff is how food supply became a political weapon that helped hold the empire together.",
+   "hook": "A ship unloads sacks while hungry crowds wait at the dock.",
+   "subarea": "ancient civilizations",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0022",
+   "title": "The Maya Watched Venus Closely",
+   "idea": "Show Maya priests and astronomer-scribes tracking Venus and marking its cycle on codices and temple walls. The payoff is how precise sky watching shaped ritual, politics, and calendars in Mesoamerica.",
+   "hook": "A priest points to Venus rising over a stepped temple.",
+   "subarea": "ancient civilizations",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0023",
+   "title": "The Battle Of Cannae Shocked Rome",
+   "idea": "Show Hannibal trapping Roman legions at Cannae in 216 BCE with a double envelopment that turned disaster into legend. The payoff is the scale of the loss and why Rome changed how it fought afterward.",
+   "hook": "Roman lines push forward into a narrowing crescent of troops.",
+   "subarea": "wars and battles",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0024",
+   "title": "The Persian Immortals Advanced First",
+   "idea": "Show the elite Persian force moving in ordered ranks as imperial armies campaign across the ancient Near East. The payoff is a look at a real military unit whose reputation came from discipline, not myth.",
+   "hook": "A bronze spear line advances through dust in perfect spacing.",
+   "subarea": "ancient civilizations",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0025",
+   "title": "The Black Death Hit Venice First",
+   "idea": "Show ships and city gates in 1348 as plague reaches Venice and officials struggle to react. The payoff is how quarantine and public health measures grew from crisis and changed cities forever.",
+   "hook": "A ship sits offshore while the harbor stays unnaturally still.",
+   "subarea": "historical mysteries and remarkable moments",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0026",
+   "title": "Pirates Took The Whydah Prize",
+   "idea": "Show the pirate ship Whydah after Black Sam Bellamy captured it in 1717 and turned it into a flagship. The payoff is its later wreck and the real-world pirate treasure archaeology that followed.",
+   "hook": "A captured merchant ship drifts beside a rough pirate deck.",
+   "subarea": "pirates",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0027",
+   "title": "Anne Bonny Faced Trial",
+   "idea": "Show Anne Bonny in Jamaica after her capture in 1720, surrounded by the legal and social pressure closing in on her. The payoff is the rare survival of a documented female pirate story from the Caribbean.",
+   "hook": "A woman in rough seafaring clothes stands before a colonial court.",
+   "subarea": "pirates",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0028",
+   "title": "The Ottoman Cannons Broke Constantinople",
+   "idea": "Show giant siege guns firing on the walls of Constantinople in 1453 and the defenders trying to hold the city. The payoff is the fall of the Byzantine capital and the end of an empire that had lasted over a thousand years.",
+   "hook": "A massive cannon recoils as stones shake from the wall.",
+   "subarea": "wars and battles",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0029",
+   "title": "The Ptolemies Fought For Egypt",
+   "idea": "Show rival heirs of Alexander’s empire battling for Egypt as dynastic conflict grips Alexandria. The payoff is how the Ptolemaic kingdom survived through family power struggles until Rome absorbed it.",
+   "hook": "Torchlight flickers over rival banners inside a palace court.",
+   "subarea": "rulers and leaders",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  },
+  {
+   "id": "low-poly-0030",
+   "title": "The Mongols Reached Hungary",
+   "idea": "Show Batu Khan’s cavalry sweeping into Hungary in 1241 and forcing Europe to confront a new kind of mobile warfare. The payoff is the shock of the invasion and the retreat that followed the death of the Great Khan.",
+   "hook": "Riders appear on the horizon like a moving storm.",
+   "subarea": "wars and battles",
+   "status": "unused",
+   "created": "2026-12-19T07:46:12+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fade90e16170c42006b263639698c87d195f316f6ccba0e24",
+    "batch": "b-20261219-074612"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:12+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074612"
+    }
+   ]
+  }
+ ]
+}

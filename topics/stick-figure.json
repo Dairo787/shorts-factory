@@ -1,0 +1,644 @@
+{
+ "channel": "stick-figure",
+ "name": "StickFolkFacts",
+ "topics": [
+  {
+   "id": "stick-figure-0001",
+   "title": "A Tank Trap That Stopped A Warship",
+   "idea": "A tiny stick-figure crew wakes up to find a floating boom and nets blocking a harbor, then frantically tries to slip past. The payoff is that one clever obstacle kept a much larger enemy ship from getting where it wanted to go.",
+   "hook": "A warship noses forward and gets yanked dead still by hidden nets.",
+   "subarea": "Entertaining history - wartime sabotage",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0002",
+   "title": "The Pirate Who Faked His Own Escape",
+   "idea": "A pirate commander vanishes during a chaotic moment, and everyone thinks he has slipped away for good. The payoff is the strange way the escape was staged, and how it changed the hunt for him.",
+   "hook": "A pirate costume drops into the sea, but the ship keeps sailing without him.",
+   "subarea": "Entertaining history - pirates",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0003",
+   "title": "The Soldier Who Carried A Deadly Secret",
+   "idea": "A WWII messenger hides one object that could ruin a mission if found, and the pressure builds as he moves through danger. The payoff is how that hidden object was used to outsmart the enemy without firing a shot.",
+   "hook": "A soldier opens his coat and a single paper slips into view.",
+   "subarea": "Entertaining history - WWII espionage",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0004",
+   "title": "The Viking Who Won By Losing His Helmet",
+   "idea": "A hornless Viking warrior gets into a fight where his own gear becomes a problem, not an advantage. The payoff is the unexpected way the battle turns because he strips down to move faster.",
+   "hook": "A Viking helmet flies off and suddenly the fight changes.",
+   "subarea": "Entertaining history - Vikings",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0005",
+   "title": "The Emperor Who Locked Himself In With Rabbits",
+   "idea": "Napoleon is shown preparing for a harmless-looking hunt that turns into total chaos when the animals charge the wrong way. The payoff is the ridiculous image of an emperor backed into retreat by a flood of rabbits.",
+   "hook": "A field of rabbits surges straight at a man in a bicorne.",
+   "subarea": "Entertaining history - Napoleon and odd incidents",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0006",
+   "title": "The Court Trial That Put A Dead Pope On Trial",
+   "idea": "A bizarre church scene unfolds as officials set up a dead body like it is still on trial, with one man controlling the whole spectacle. The payoff is the shocking consequence of using a legal ritual as revenge.",
+   "hook": "A pope-shaped figure is propped in a chair inside a courtroom.",
+   "subarea": "Entertaining history - medieval oddities",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0007",
+   "title": "The Room That Smelled Like Poisoned Bread",
+   "idea": "A city street scene shows people suddenly collapsing after bread is delivered, and one person tries to understand why only some are hit. The payoff is the hidden natural cause behind the strange outbreak.",
+   "hook": "A loaf of bread is cut open and something is clearly wrong.",
+   "subarea": "Entertaining history - strange incidents",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0008",
+   "title": "The Ship That Broke In Half In A Harbor",
+   "idea": "A calm harbor becomes a disaster zone when one overloaded ship begins to sag, list, and split while everyone scrambles away. The payoff is the last-second chain reaction that made a local supply problem into a huge flood of trouble.",
+   "hook": "A ship bends in the middle like it is made of cardboard.",
+   "subarea": "Entertaining history - industrial accidents",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0009",
+   "title": "Why Your Brain Hates Silent Jumpscares",
+   "idea": "A stick figure sits in a quiet room and gets startled by almost nothing, then the narration explains the body’s alert system. The payoff is why your brain reacts before you even know what you heard.",
+   "hook": "A tiny sound off-screen makes the character leap out of frame.",
+   "subarea": "Everyday questions - human psychology",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0010",
+   "title": "Why A Mirror Feels Slightly Wrong",
+   "idea": "Two stick figures face each other, but one is actually a mirror image, and the camera keeps swapping left and right in confusing ways. The payoff is the simple reason mirrors reverse what you expect without flipping up and down.",
+   "hook": "A character reaches left and the reflection reaches the same way.",
+   "subarea": "Everyday questions - perception and vision",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0011",
+   "title": "Why Hot Soup Tastes Worse After A Few Minutes",
+   "idea": "A bowl of soup sits steaming, then the first sip is great and the second feels dull, even though nothing changed. The payoff is how smell, heat, and adaptation team up to change flavor in real time.",
+   "hook": "A steaming spoon goes in and the character instantly reacts.",
+   "subarea": "Everyday questions - taste and smell",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0012",
+   "title": "Why Your Hand Falls Asleep So Fast",
+   "idea": "A stick figure sits on one arm and suddenly loses feeling, with the numbness spreading in a very visual way. The payoff is the simple pressure-and-nerve explanation for that creepy pins-and-needles moment.",
+   "hook": "A bent arm turns into a map of tingles and numbness.",
+   "subarea": "Everyday questions - body mechanics",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0013",
+   "title": "Why Do Eggs Spin But Water Stops Them",
+   "idea": "Two spinning objects look similar at first, then one keeps going while the other quickly sloshes to a halt. The payoff is the difference between a solid inside and a liquid inside, shown with a cartoon swirl.",
+   "hook": "An egg spins fast while a water-filled blob barely moves.",
+   "subarea": "Everyday questions - physics in daily life",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0014",
+   "title": "Why A SneezE Comes Out So Suddenly",
+   "idea": "A character’s nose starts the buildup, then the whole body jerks into a huge sneeze before anyone can prepare. The payoff is the body’s fast reflex chain and why it feels explosive.",
+   "hook": "The nose twitches once and everything freezes before the blast.",
+   "subarea": "Everyday questions - body reflexes",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0015",
+   "title": "Why Clouds Sometimes Look Heavy Enough To Touch",
+   "idea": "A stick figure reaches up at a low cloud illusion, then the camera reveals the real scale difference. The payoff is the simple reason clouds look solid while being mostly air and tiny droplets.",
+   "hook": "A hand stretches toward a fluffy cloud that seems close enough to grab.",
+   "subarea": "Everyday questions - weather and atmosphere",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0016",
+   "title": "The Day A Whale Got Stranded In A City Street",
+   "idea": "A giant animal appears where it absolutely should not be, forcing a crowd to react and improvise. The payoff is the unusual rescue or removal method that gets it back out safely.",
+   "hook": "A whale is somehow lying across a street between buildings.",
+   "subarea": "Entertaining history - unusual animal incidents",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0017",
+   "title": "The Bridge Built Before The Road Was Ready",
+   "idea": "Workers finish a huge bridge, but the path to actually use it is still blocked, creating an awkward scramble. The payoff is the strange real-world result of building the ending before the beginning.",
+   "hook": "A bridge stands finished, but nobody can reach it yet.",
+   "subarea": "Entertaining history - engineering oddities",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0018",
+   "title": "Why Bread Gets Stale Before It Gets Moldy",
+   "idea": "A loaf sits on the counter and changes twice: first it turns hard, then later it spoils. The payoff is the simple reason staling is not the same thing as rotting.",
+   "hook": "A slice of bread turns stiff while mold has not appeared yet.",
+   "subarea": "Everyday questions - food science",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0019",
+   "title": "Why Your Voice Sounds Weird On A Recording",
+   "idea": "A character hears their own recorded voice and recoils, then the video switches between inside-your-head sound and outside sound. The payoff is why you usually hear yourself differently than everyone else does.",
+   "hook": "A stick figure listens back and immediately winces.",
+   "subarea": "Everyday questions - hearing and sound",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0020",
+   "title": "The Prisoner Who Escaped Through A Tiny Window",
+   "idea": "A trapped figure studies a ridiculously small gap, then slowly turns the problem into a surprisingly clever escape plan. The payoff is the last squeeze and the consequence of underestimating body size versus opening size.",
+   "hook": "A prisoner eyes a window that looks far too small to fit through.",
+   "subarea": "Entertaining history - escapes and survival",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0021",
+   "title": "The Meteor That Turned Night Into Day",
+   "idea": "A quiet sky suddenly flashes, and everyone below thinks something impossible just happened overhead. The payoff is the rare natural event that made a whole region react at once.",
+   "hook": "A night sky bursts white like a giant camera flash.",
+   "subarea": "Entertaining history - natural phenomena",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0022",
+   "title": "Why Your Stomach GrowslS Even When You Are Not Hungry",
+   "idea": "A quiet character sits still when loud gurgles start from nowhere, making it feel like the body is betraying them. The payoff is the movement inside your gut and why empty does not mean silent.",
+   "hook": "A stomach makes a huge cartoon rumble in a silent room.",
+   "subarea": "Everyday questions - digestion",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0023",
+   "title": "Why Wet Clothes Feel Colder Than Dry Ones",
+   "idea": "A character steps out of water and instantly shivers while holding both a wet shirt and a dry one. The payoff is evaporation pulling heat away and making the same temperature feel completely different.",
+   "hook": "One shirt drips, the other is dry, and only one makes the character freeze.",
+   "subarea": "Everyday questions - heat and evaporation",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0024",
+   "title": "The Message Hidden Inside A Cake",
+   "idea": "A harmless celebration scene is interrupted by a secret object being smuggled in plain sight through a kitchen. The payoff is the classic sneaky disguise and the risk of using food as cover.",
+   "hook": "A cake gets cut open and something totally unexpected is inside.",
+   "subarea": "Entertaining history - espionage and disguises",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0025",
+   "title": "The Town That Ran Out Of Names For Streets",
+   "idea": "A map fills up with repeated labels until one town has to improvise something absurd to stay organized. The payoff is the odd naming system that replaced the obvious options.",
+   "hook": "A street sign is rewritten for the third time in a row.",
+   "subarea": "Entertaining history - urban oddities",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0026",
+   "title": "Why Your Eyes Blink Without You Deciding",
+   "idea": "A character tries not to blink and immediately fails while the video zooms into the eyes. The payoff is the automatic protective system that keeps the eyes moist and safe.",
+   "hook": "A pair of eyes stare too long and suddenly slam shut.",
+   "subarea": "Everyday questions - eyes and vision",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0027",
+   "title": "Why Ice Floats Instead Of Sinking",
+   "idea": "A glass of water gets a block of ice dropped in, and the camera lingers on the weird result. The payoff is the unusual way frozen water expands and becomes less dense than liquid water.",
+   "hook": "An ice cube lands and refuses to sink.",
+   "subarea": "Everyday questions - states of matter",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0028",
+   "title": "The Rescue That Failed Because Of A Tiny Mistake",
+   "idea": "A rescue crew comes close to success, then one small misread or wrong assumption changes everything. The payoff is the chain reaction showing how a tiny detail can decide a dangerous mission.",
+   "hook": "A rope is lowered to save someone, but one tiny error ruins it.",
+   "subarea": "Entertaining history - survival and disasters",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0029",
+   "title": "Why Your Skin Gets Goosebumps",
+   "idea": "A character steps into cold air and tiny bumps appear all over the arms in a very visible pattern. The payoff is the leftover survival reflex from animals with more fur than we have.",
+   "hook": "The arm hair stands up in a perfect wave of bumps.",
+   "subarea": "Everyday questions - body responses",
+   "status": "unused",
+   "created": "2026-12-19T07:45:52+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f6d8035809e2ef0006b263621890087d184196742c34406e7",
+    "batch": "b-20261219-074552"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:45:52+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074552"
+    }
+   ]
+  }
+ ]
+}

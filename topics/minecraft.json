@@ -1,0 +1,644 @@
+{
+ "channel": "minecraft",
+ "name": "Cubic Curious",
+ "topics": [
+  {
+   "id": "minecraft-0001",
+   "title": "The Train That Climbed A 4,000-Foot Rack Railway",
+   "idea": "Show a steep mountain rail line being assembled in blocky sections, with the track, supports, and gear teeth dropping into place as the slope gets steeper. The payoff is the train actually climbing the impossible grade in a clean side view.",
+   "hook": "A tiny train sits at the base of a cliff while the first rail blocks snap into a near-vertical slope.",
+   "subarea": "Real things built block by block",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0002",
+   "title": "The Floating Bridge That Appears One Section At A Time",
+   "idea": "Show a bridge span assembling itself over open water with each section bouncing into place, then locking into a straight line. The payoff is a vehicle crossing the finished bridge while the last support block lands behind it.",
+   "hook": "Two shores face each other with a gap in between as the first bridge segment falls from above.",
+   "subarea": "Real things built block by block",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0003",
+   "title": "The Giant Telescope Mirror That Had To Be Cast In Pieces",
+   "idea": "Show a massive mirror dish being built from hex-like block panels that assemble into a smooth reflective surface. The payoff is the camera pulling back to reveal how enormous the telescope would be when the final panel clicks in.",
+   "hook": "A dark empty frame waits as one mirror tile drops and flashes light across the scene.",
+   "subarea": "Real things built block by block",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0004",
+   "title": "The Ice Road That Only Exists In Winter",
+   "idea": "Show a frozen roadway forming in stages, with ice blocks spreading across water and trucks following the path as it hardens. The payoff is the road holding just long enough before the thaw begins at the edge of frame.",
+   "hook": "Bare water and snowbanks fill the shot, then the first ice slab slams down with a crack.",
+   "subarea": "Real things built block by block",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0005",
+   "title": "The Wall That Stops A Mountain From Falling Apart",
+   "idea": "Show a retaining wall rising layer by layer against loose cliff blocks while rocks keep tumbling onto the growing structure. The payoff is the slope finally settling once the last brace locks in place.",
+   "hook": "Loose dirt and stones are already sliding as the first wall blocks start stacking beneath them.",
+   "subarea": "Real things built block by block",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0006",
+   "title": "Test 1: How Much Can This Tiny Roof Hold?",
+   "idea": "Show a locked overhead shot of a small voxel roof while weights are added in clear escalation steps. The payoff comes when the last load makes the center bow, then the structure survives one beat longer than expected.",
+   "hook": "A label at the top reads the test number while an empty roof frame sits centered under it.",
+   "subarea": "Escalating physics tests",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0007",
+   "title": "Test 2: Can A Block Tower Survive A Bounce Drop?",
+   "idea": "Show a tall tower assembled in place, then a bouncing mass is dropped onto it in four escalating impacts. The payoff is not a full collapse, but a dramatic wobble that leaves the tower barely standing.",
+   "hook": "The tower is already built, and a giant bouncing block hovers above it for the first drop.",
+   "subarea": "Escalating physics tests",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0008",
+   "title": "Test 3: What Happens If The Bridge Gets One More Car?",
+   "idea": "Show a bridge test where vehicles are added one at a time until the span sags and creaks in visible stages. The payoff is the exact moment the extra load forces a chain reaction from one end to the other.",
+   "hook": "The bridge is empty except for one car and a bold label showing the test count.",
+   "subarea": "Escalating physics tests",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0009",
+   "title": "Test 4: Can Sand Beat A Locked Door?",
+   "idea": "Show a locked door in a boxed chamber while sand pours in, climbs, and presses against it in four distinct waves. The payoff is the door holding until the very last surge, when the pressure finally wins.",
+   "hook": "A plain door stands alone in the center of a sealed room with empty space around it.",
+   "subarea": "Escalating physics tests",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0010",
+   "title": "Test 5: How Many Blocks Before The Floor Gives Up?",
+   "idea": "Show a floor panel under a fixed camera as block stacks are added across it, one pattern at a time. The payoff is the sudden cracking line that appears only after the final added layer.",
+   "hook": "The camera looks straight down at a blank floor with a numbered label at the top.",
+   "subarea": "Escalating physics tests",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0011",
+   "title": "The Grumpy Crane Keeps Building The Wrong Side",
+   "idea": "Show a recurring crane character repeatedly dropping blocks on the wrong half of a structure while the intended build grows more lopsided each beat. The payoff is a last-second correction that flips the whole shape into the right form.",
+   "hook": "A crane arm hovers over an unfinished build, and the first block lands in the wrong place immediately.",
+   "subarea": "Conflicts with a recurring character",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0012",
+   "title": "The Bossy Robot Won’t Let The Wall Finish",
+   "idea": "Show a small robot character blocking the build path every time the wall gets close to completion, forcing the blocks to route around it. The payoff is the wall finally enclosing the robot, leaving it stuck inside its own obstacle.",
+   "hook": "A half-finished wall and a tiny robot face each other across a single open gap.",
+   "subarea": "Conflicts with a recurring character",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0013",
+   "title": "The Mischief Magnet Keeps Stealing Metal Blocks",
+   "idea": "Show a magnet-like character pulling every metal block off the assembly line before it can settle into the structure. The payoff is the build using the magnet’s own pull to snap the final piece into place from across the frame.",
+   "hook": "Loose metal blocks are already drifting sideways toward a floating magnet in the center.",
+   "subarea": "Conflicts with a recurring character",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0014",
+   "title": "The Overconfident Forklift Tries To Stack Too High",
+   "idea": "Show a forklift character stacking blocks higher and higher until the load gets visibly unstable. The payoff is a dramatic recovery where the top stack slides down and lands perfectly anyway.",
+   "hook": "A forklift sits under an absurdly tall stack that already leans off center.",
+   "subarea": "Conflicts with a recurring character",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0015",
+   "title": "The Tunnel That Had To Be Dug Around The Problem",
+   "idea": "Show a tunnel being assembled through a mountain while one stubborn obstacle keeps forcing detours and reroutes. The payoff is the path finally breaking through in a cleaner line than anyone expected.",
+   "hook": "A mountain wall fills the frame with a single blocked spot marked by a bright gap.",
+   "subarea": "Real things built block by block",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0016",
+   "title": "The Giant Staircase Built For One Impossible Climb",
+   "idea": "Show a staircase rising in neat block waves up a cliff face, with every step appearing under bouncing pieces. The payoff is a character reaching the top in a single continuous climb shot.",
+   "hook": "The shot starts at the bottom of a cliff where the first stair block drops into place.",
+   "subarea": "Real things built block by block",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0017",
+   "title": "The Underwater Dome That Built Itself In Silence",
+   "idea": "Show a domed shelter assembling underwater, with bubbles, braces, and glass-like blocks locking together one layer at a time. The payoff is the interior filling with air and light once the final cap drops in.",
+   "hook": "Blue water fills the frame as the first dome ring settles onto the seabed.",
+   "subarea": "Real things built block by block",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0018",
+   "title": "The Dam Gate That Opened Exactly Once",
+   "idea": "Show a huge gate structure assembling around a rushing channel, then holding back the flow until the final release. The payoff is a single dramatic opening where water surges through in a controlled blast.",
+   "hook": "A narrow river races toward an empty frame where a gate frame is just beginning to form.",
+   "subarea": "Real things built block by block",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0019",
+   "title": "The Magnetic Elevator That Lifts Without Touching",
+   "idea": "Show a vertical lift shaft building itself around a floating platform, with the platform rising in visible increments. The payoff is the platform reaching the top without ever showing a visible rope or chain.",
+   "hook": "A platform hangs in midair beside an empty shaft with the first guide blocks snapping on.",
+   "subarea": "Real things built block by block",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0020",
+   "title": "The Bridge Test That Started With A Single Crack",
+   "idea": "Show a fixed bridge scene where a tiny crack appears, then spreads as each added load makes it worse. The payoff is the final load causing a clean split that the camera catches in one continuous angle.",
+   "hook": "A close view of a bridge deck shows one hairline crack before anything else moves.",
+   "subarea": "Escalating physics tests",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0021",
+   "title": "The Domino Ramp That Couldn’t Stop Growing",
+   "idea": "Show a long voxel ramp made from blocks and tilted pieces, each new section triggering a bigger reaction than the last. The payoff is the last section sending the whole chain into a dramatic wave of motion.",
+   "hook": "One domino block is already tipping, with a long empty ramp stretching behind it.",
+   "subarea": "Escalating physics tests",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0022",
+   "title": "The Rolling Boulder That Found The Weak Point",
+   "idea": "Show a controlled chamber with a boulder rolling through increasing obstacles until it reaches one structural weak point. The payoff is that exact block giving way and changing the whole path of the test.",
+   "hook": "A boulder rests at the top of a short track with the weakest support highlighted below.",
+   "subarea": "Escalating physics tests",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0023",
+   "title": "The Snow Load Test That Ends At The Roof Peak",
+   "idea": "Show snow blocks accumulating on a roof in clear steps, each layer heavier than the last. The payoff is the peak line sagging only after the final pile lands.",
+   "hook": "A bare roof sits under falling snow cubes with a test label at the top of frame.",
+   "subarea": "Escalating physics tests",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0024",
+   "title": "The Glass House That The Thunder Keeps Targeting",
+   "idea": "Show a glass structure assembled piece by piece while storm flashes light up the scene and each strike changes the damage level. The payoff is the last strike cracking a key panel but leaving the frame standing.",
+   "hook": "A transparent house frame appears in the rain as the first lightning flash hits nearby.",
+   "subarea": "Conflicts with a recurring character",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0025",
+   "title": "The Builder And The Flood In A 3-Second Race",
+   "idea": "Show a builder character trying to finish a levee while water keeps reaching the unfinished edge. The payoff is the final block landing exactly as the flood touches the last gap.",
+   "hook": "Water is already rising toward an almost-finished wall with one open space left.",
+   "subarea": "Conflicts with a recurring character",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0026",
+   "title": "The Tiny Excavator Digs Its Own Disaster",
+   "idea": "Show a small excavator digging deeper and deeper until it undermines the very build it was supposed to help. The payoff is the machine escaping at the last second as the ground drops away behind it.",
+   "hook": "An excavator is parked over a neat trench, and the soil under one track is already crumbling.",
+   "subarea": "Conflicts with a recurring character",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0027",
+   "title": "The Conveyor Belt That Refuses To Deliver The Last Block",
+   "idea": "Show a conveyor system moving blocks toward a final assembly point while one piece keeps slipping away from the line. The payoff is the last block being caught by the build itself and snapped into place without help.",
+   "hook": "A single missing block space waits at the end of a moving conveyor line.",
+   "subarea": "Conflicts with a recurring character",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0028",
+   "title": "The Canyon Zipline That Assembles Midair",
+   "idea": "Show a zipline route building itself across a canyon, with supports and cable segments dropping in as the gap stays visible the whole time. The payoff is the first ride shot racing across a line that was not there seconds before.",
+   "hook": "A huge canyon opens under an empty sky while the first support tower starts dropping into place.",
+   "subarea": "Real things built block by block",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0029",
+   "title": "The Pressure Chamber That Turns A Wall Into Powder",
+   "idea": "Show a sealed chamber where a wall is built in layers, then compressed step by step until it starts breaking down. The payoff is the wall collapsing into a clean blocky crumble right at the final pressure step.",
+   "hook": "A complete wall sits inside a tight chamber with a squeeze frame closing in from both sides.",
+   "subarea": "Escalating physics tests",
+   "status": "unused",
+   "created": "2026-12-19T07:46:28+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_023756e2b6207709006b263644f27087d188fb210daf3ec5ac",
+    "batch": "b-20261219-074628"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:28+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074628"
+    }
+   ]
+  }
+ ]
+}

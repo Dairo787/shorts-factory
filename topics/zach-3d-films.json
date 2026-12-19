@@ -1,0 +1,666 @@
+{
+ "channel": "zach-3d-films",
+ "name": "Zany Experiments",
+ "topics": [
+  {
+   "id": "zach-3d-films-0001",
+   "title": "A Tooth Cracks Under A Single Bite",
+   "idea": "A clay cartoon person bites a hard seed, and the tooth flexes, cracks, and sheds a tiny chip in slow motion. The payoff is showing how enamel can fail from a small impact instead of a huge one.",
+   "hook": "A front tooth sinks into a seed that won’t give way.",
+   "subarea": "Body mechanics / dental anatomy",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0002",
+   "title": "A Balloon Leaks Before It Pops",
+   "idea": "A stretched balloon is shown slowly thinning at one stressed spot until the latex tears in a tiny rip, then whips open. The payoff is the difference between pressure damage and a sudden full burst.",
+   "hook": "A balloon bulges hard around one bright weak point.",
+   "subarea": "Materials science / pressure",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0003",
+   "title": "A Soap Bubble Shrinks Into Nothing",
+   "idea": "A floating bubble drifts through a blue studio as its skin drains thinner, shimmers, and collapses into a wet ring. The payoff is showing why bubbles disappear without ever “breaking” like a solid object.",
+   "hook": "A soap bubble hangs round and rainbow-bright in midair.",
+   "subarea": "Fluids / surface tension",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0004",
+   "title": "A Magnet Snaps A Paperclip Chain",
+   "idea": "A chain of paperclips hangs from a magnet, then one clip suddenly lifts, flips, and drags the rest upward in a cascade. The payoff is showing how a magnetic field can turn a loose chain into a rigid-looking line.",
+   "hook": "A paperclip chain hangs limp under a black magnet.",
+   "subarea": "Physics / magnetism",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0005",
+   "title": "A Spoon Warms A Cube Of Ice",
+   "idea": "A metal spoon touches a cube of ice and the melting starts at the contact point, spreading outward as a glossy puddle. The payoff is showing heat traveling through metal into one tiny spot of frozen water.",
+   "hook": "A spoon tip presses into a frosty ice cube.",
+   "subarea": "Heat transfer / thermodynamics",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0006",
+   "title": "A Crack Runs Through Dry Mud",
+   "idea": "A dried clay floor slowly flexes until one hairline crack races across the surface and splits into branches. The payoff is showing how tension spreads through brittle ground before it gives way.",
+   "hook": "A dry mud slab starts with one tiny white line.",
+   "subarea": "Earth science / fracture",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0007",
+   "title": "A Sandcastle Collapses From One Drop",
+   "idea": "A compact sand tower takes a single water drop, then softens, slumps, and caves in layer by layer. The payoff is showing how a little water can first strengthen sand and then destroy the shape once it overflows.",
+   "hook": "One water drop hangs above a tiny sand tower.",
+   "subarea": "Physics of granular materials",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0008",
+   "title": "A Raindrop Dents A Powder Hill",
+   "idea": "A steep powder mound is struck by a raindrop that punches a crater, sprays grains, and triggers a small slide. The payoff is a close-up of impact erosion on a scale the camera rarely gets.",
+   "hook": "A single drop falls toward a soft powder slope.",
+   "subarea": "Weather / erosion",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0009",
+   "title": "A Coin Bends The Paper Thin Ice",
+   "idea": "A coin is set on a frozen sheet, making the surface sink and spiderweb crack around the weight. The payoff is showing how thin ice fails from pressure long before it looks broken.",
+   "hook": "A coin presses into a blue ice sheet from above.",
+   "subarea": "Cold physics / ice behavior",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0010",
+   "title": "A Cup Fills Until Surface Tension Fails",
+   "idea": "Water rises above the rim of a cup into a smooth dome, then trembles and spills in one edge-first collapse. The payoff is showing how surface tension can hold a surprising shape until it suddenly cannot.",
+   "hook": "Water bulges above a cup rim like a clear lens.",
+   "subarea": "Fluids / surface tension",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0011",
+   "title": "A Rope Fibers Fray Before It Snaps",
+   "idea": "A taut rope is pulled until individual fibers begin lifting, whitening, and tearing in sequence before the final snap. The payoff is showing that failure starts as tiny internal damage, not one clean break.",
+   "hook": "A rope goes tight and starts to fuzz at one spot.",
+   "subarea": "Materials science / tension",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0012",
+   "title": "A Cherry Pit Shoots From The Fruit",
+   "idea": "A cartoon cherry is squeezed until the pit slides, then rockets free from the pulp with a wet pop. The payoff is a simple, physical explanation of stored pressure and slippery separation.",
+   "hook": "A cherry gets squeezed and bulges around a hidden center.",
+   "subarea": "Food mechanics / pressure",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0013",
+   "title": "A Glass Lens Fights Back The Light",
+   "idea": "A thick glass lens is shown bending a bright beam into a sharp point, then stretching it wide as the curve changes. The payoff is showing how shape alone can redirect light into a focus.",
+   "hook": "A bright line enters a curved clear lens.",
+   "subarea": "Optics / light behavior",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0014",
+   "title": "A Straw Bends The Drink’s Surface",
+   "idea": "A straw dips into a colored liquid and the liquid climbs the tube, then pauses at a curved meniscus. The payoff is a visual explanation of capillary action in a tiny tube.",
+   "hook": "A straw touches the surface and the liquid jumps upward.",
+   "subarea": "Fluids / capillary action",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0015",
+   "title": "A Soap Film Chooses A Triangle",
+   "idea": "A wire triangle with soap film inside twists and the film reshapes itself into the smallest surface it can hold. The payoff is showing how soap films naturally pull tight to minimize area.",
+   "hook": "A thin soap sheet stretches inside a wire frame.",
+   "subarea": "Geometry / surface minimization",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0016",
+   "title": "A Pencil Sings When It Fails",
+   "idea": "A bent pencil shaft creaks, white stress lines appear in the wood, and the break finally pops through the grain. The payoff is showing where wood splits first when it is loaded unevenly.",
+   "hook": "A pencil bends hard in a pair of cartoon hands.",
+   "subarea": "Materials science / bending",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0017",
+   "title": "A Wet Tire Grips Then Slips",
+   "idea": "A tiny tire rolls over a glossy track, gripping at first and then hydroplaning as a film of water builds under it. The payoff is showing the exact moment traction disappears on a wet surface.",
+   "hook": "A rubber tire rolls straight toward a shiny puddle.",
+   "subarea": "Motion / friction",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0018",
+   "title": "A Volcano Model Blows Its Foam Cap",
+   "idea": "A small foam volcano swells at the vent, overflows, and cracks open as gas pressure pushes out the top. The payoff is a simple what-if story about trapped gas forcing a path upward.",
+   "hook": "A foam cone starts to puff up at its center.",
+   "subarea": "Earth science / pressure release",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0019",
+   "title": "A Soda Cap Twists Off In A Burst",
+   "idea": "A capped soda bottle is twisted slowly until the seal jumps, gas rushes out, and foam climbs the neck. The payoff is showing why opening a carbonated bottle releases pressure in one sudden step.",
+   "hook": "A bottle cap turns while the neck stays still.",
+   "subarea": "Chemistry / dissolved gas",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0020",
+   "title": "A Battery Swells Before It Breaks",
+   "idea": "A cartoon battery puffs outward as internal layers separate, the shell bows, and the casing finally splits. The payoff is showing how a damaged battery can deform before it fails completely.",
+   "hook": "A battery casing starts to bulge at the middle.",
+   "subarea": "Electronics / battery behavior",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0021",
+   "title": "A Bubble Wrap Cell Pops From The Inside",
+   "idea": "One bubble-wrap pocket is pressed until the trapped air pushes the dome outward, then the plastic snaps inward with a pop. The payoff is showing that the “pop” is a pressure imbalance in a sealed pocket.",
+   "hook": "One bubble-wrap dome rises under a fingertip.",
+   "subarea": "Materials science / pressure",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0022",
+   "title": "A Hammer Changes A Nail’s Shape",
+   "idea": "A nail is struck in slow motion and its metal neck flares, bends, and tightens as it drives into wood. The payoff is showing how repeated impacts change a simple metal fastener step by step.",
+   "hook": "A nail stands upright as a hammer shadows over it.",
+   "subarea": "Tools / impact mechanics",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0023",
+   "title": "A Leaf Curls When It Dries Out",
+   "idea": "A fresh leaf slowly loses water, its edges curl inward, and the veins stiffen into a brittle shape. The payoff is a close look at how drying changes a living surface into a rigid one.",
+   "hook": "A green leaf lies flat and glossy under bright light.",
+   "subarea": "Plant biology / dehydration",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0024",
+   "title": "A Prism Splits One Beam Into Colors",
+   "idea": "A white beam enters a clear prism and fans into separate color bands as it exits. The payoff is showing that different colors bend by different amounts inside glass.",
+   "hook": "A white light beam hits a sharp glass triangle.",
+   "subarea": "Optics / refraction",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0025",
+   "title": "A Domino Line Fails At The Corner",
+   "idea": "A long domino row races forward, hits a curved corner, and the spacing briefly breaks the wave before it recovers. The payoff is showing how momentum can survive a bend if the setup is just right.",
+   "hook": "A line of dominos curves toward a tight turn.",
+   "subarea": "Motion / chain reactions",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0026",
+   "title": "A Gum Ball Stretches Into Threads",
+   "idea": "A chewing-gum blob is pulled apart into sticky strands that thin, snap, and recoil back together. The payoff is showing the difference between elastic stretch and sticky cohesion in one gooey material.",
+   "hook": "A pink gum lump gets pulled into a shiny thread.",
+   "subarea": "Materials science / polymers",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0027",
+   "title": "A Magnet Holds Paperclips In Midair",
+   "idea": "Paperclips climb a hidden magnetic field one by one, forming a hanging bridge that sags before the last clip drops. The payoff is showing how attraction can hold a chain until the weight wins.",
+   "hook": "A row of paperclips dangles off the edge of a magnet.",
+   "subarea": "Physics / magnetism",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0028",
+   "title": "A Tiny Bridge Buckles Under One Step",
+   "idea": "A small truss bridge flexes under a single cartoon footstep, and the top beams fold while the lower span stretches. The payoff is showing how one load can trigger a structural buckle rather than a clean break.",
+   "hook": "A miniature bridge trembles as one foot lands on it.",
+   "subarea": "Engineering / structures",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0029",
+   "title": "A Bubble Freezes Into A Fragile Shell",
+   "idea": "A soap bubble drifts into a cold patch, turns matte, and stiffens into a thin brittle shell before cracking open. The payoff is a rare what-if story about a delicate film turning temporarily solid.",
+   "hook": "A soap bubble floats into a frosty blue pocket of air.",
+   "subarea": "Cold physics / phase change",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0030",
+   "title": "A Knife Edge Slices A Tomato Skin",
+   "idea": "A knife presses into a tomato and the skin resists, stretches, and finally splits cleanly as juice beads up. The payoff is showing why a sharp edge beats a soft surface with far less force.",
+   "hook": "A tomato skin dents under a shining blade tip.",
+   "subarea": "Food mechanics / cutting",
+   "status": "unused",
+   "created": "2026-12-19T07:46:39+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0de719a53d66a3dc006b2636548df887d1afe2551dc505fead",
+    "batch": "b-20261219-074639"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:39+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074639"
+    }
+   ]
+  }
+ ]
+}

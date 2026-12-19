@@ -1,0 +1,644 @@
+{
+ "channel": "minimalistic-graphics",
+ "name": "WireFocus",
+ "topics": [
+  {
+   "id": "minimalistic-graphics-0001",
+   "title": "The Cheapest Place Your Money Can Hide",
+   "idea": "Show a pawn figure sliding cash under a mattress while a second pawn watches a bank app on a phone. The payoff is that an FDIC-backed savings account can protect short-term money without tempting you to spend it.",
+   "hook": "Cash under the mattress. Easy to reach, easy to lose.",
+   "subarea": "saving and cash storage",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0002",
+   "title": "The Small Purchase That Eats a Week",
+   "idea": "Show one pawn tapping a phone for coffee, snacks, and delivery while tiny bills keep piling up beside them. The payoff is an illustrative weekly calculation that turns “just a few bucks” into a number people actually feel.",
+   "hook": "Three small taps. One surprisingly big bill.",
+   "subarea": "spending habits",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0003",
+   "title": "Why Waiting for a Bigger Raise Backfires",
+   "idea": "Show a pawn staring at a bigger paycheck sign while inflation slowly moves a price tag upward on the other side. The payoff is a simple comparison using official inflation data to show why waiting to get serious can feel like running in place.",
+   "hook": "A bigger paycheck can still buy less.",
+   "subarea": "inflation and purchasing power",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0004",
+   "title": "The Split Between Rich and Liquid",
+   "idea": "Show one pawn standing on a pile of assets and another holding a tiny wallet with cash. The payoff is the common gap between looking wealthy on paper and actually having money available this month.",
+   "hook": "Some people look rich and still feel broke.",
+   "subarea": "net worth and liquidity",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0005",
+   "title": "Why One Extra Payment Changes the Loan",
+   "idea": "Show a pawn pushing one extra dollar toward a loan stack while the interest bars shrink. The payoff is an illustrative loan calculation showing how a small extra payment can shorten the payoff timeline.",
+   "hook": "One extra payment can change the whole loan.",
+   "subarea": "debt payoff",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0006",
+   "title": "The Apartment Price Everyone Underestimates",
+   "idea": "Show a pawn pointing at rent, then a second line for utilities, fees, and move-in costs stacking beside it. The payoff is a realistic first-month housing estimate that explains why “affordable rent” often isn’t affordable.",
+   "hook": "The rent is never just the rent.",
+   "subarea": "housing costs",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0007",
+   "title": "Your Phone Is Built to Make Spending Invisible",
+   "idea": "Show a pawn paying with a phone while the cash version of the same purchase stays hidden in the dark. The payoff is a relatable look at how contactless payments reduce spending friction, making purchases feel lighter than they are.",
+   "hook": "A tap feels smaller than cash.",
+   "subarea": "payment behavior",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0008",
+   "title": "The Emergency Fund People Build Too Late",
+   "idea": "Show a pawn facing a broken car icon while a small savings stack sits far away. The payoff is a simple rule of thumb for why a tiny emergency fund can matter more than perfect investing early on.",
+   "hook": "Most emergencies are expensive and inconvenient.",
+   "subarea": "emergency savings",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0009",
+   "title": "Why Your Friends’ New Car Feels Cheaper Than It Is",
+   "idea": "Show a pawn admiring a shiny car while monthly payment labels, insurance, fuel, and repairs orbit around it. The payoff is the full ownership cost that makes a car look affordable in public and expensive in private.",
+   "hook": "The sticker price is only the beginning.",
+   "subarea": "transportation costs",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0010",
+   "title": "The Hourly Wage Test for Impulse Buys",
+   "idea": "Show a pawn holding a random purchase next to a stack of work hours labeled in dollars. The payoff is a calculation that turns impulse spending into the time it costs you to earn it.",
+   "hook": "How many work hours is that really?",
+   "subarea": "spending decisions",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0011",
+   "title": "Why People With Debt Buy Comfort First",
+   "idea": "Show a pawn juggling bills while reaching for a small treat on the side. The payoff is a relatable pattern: when money feels tight, people often choose fast relief over slow stability, and that tradeoff can keep the cycle going.",
+   "hook": "Stress makes small spending feel smart.",
+   "subarea": "debt psychology",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0012",
+   "title": "The Richest Habit Is Boring",
+   "idea": "Show a pawn repeating the same simple routine every day while flashy objects fade in the background. The payoff is that consistency, not excitement, is what most often shows up in large survey findings on financially secure households.",
+   "hook": "The boring move usually wins.",
+   "subarea": "discipline and habits",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0013",
+   "title": "Why Saving Feels Easier After Payday",
+   "idea": "Show a pawn moving money away from the paycheck before any other bills appear. The payoff is the simple behavioral trick of paying yourself first, which works because money kept visible tends to get spent.",
+   "hook": "If you wait, the money disappears.",
+   "subarea": "saving behavior",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0014",
+   "title": "The Side Hustle Trap Nobody Mentions",
+   "idea": "Show a pawn stacking side-job money while time, gas, and fees quietly take pieces off the pile. The payoff is the hidden cost of extra income, so viewers can judge whether a hustle is actually worth the hours.",
+   "hook": "Extra money is not always extra profit.",
+   "subarea": "side hustles",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0015",
+   "title": "Why Your Budget Breaks on the Weekend",
+   "idea": "Show a weekday budget line holding steady, then the weekend line exploding into food, drinks, rides, and plans. The payoff is that many budgets fail because one or two social days absorb the savings built all week.",
+   "hook": "Most budgets don’t die on Monday.",
+   "subarea": "budgeting and spending",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0016",
+   "title": "The Price of Chasing a Trend",
+   "idea": "Show a pawn buying the trend item while the item fades on a rotating display. The payoff is a simple value-loss comparison that makes trend-chasing look expensive compared with waiting.",
+   "hook": "Trends are expensive because they expire fast.",
+   "subarea": "consumer behavior",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0017",
+   "title": "Why Starting Small Beats Waiting Big",
+   "idea": "Show a pawn planting one coin today while another pawn keeps waiting for a perfect pile. The payoff is that early repetition matters more than the size of the first move, especially for savings and investing habits.",
+   "hook": "Small starts beat perfect delays.",
+   "subarea": "financial independence",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0018",
+   "title": "The Sneaky Cost of “Just One Subscription”",
+   "idea": "Show one pawn adding tiny monthly icons until the wall fills up. The payoff is a straightforward subscription tally that shows how harmless-looking charges become a real monthly burden.",
+   "hook": "One subscription is never just one.",
+   "subarea": "recurring expenses",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0019",
+   "title": "Why People Spend More After a Bad Day",
+   "idea": "Show a pawn with a heavy cloud overhead reaching for a small purchase. The payoff is a well-supported consumer pattern: emotional lows often trigger convenience spending, and naming it can stop the reflex.",
+   "hook": "Bad moods have price tags.",
+   "subarea": "money and emotions",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0020",
+   "title": "The Confidence Gap Between Earned and Saved Money",
+   "idea": "Show a pawn treating a paycheck like it belongs to them all at once, then the savings line shrinking. The payoff is that people often overestimate how much of a paycheck is truly free to spend after taxes and fixed bills.",
+   "hook": "Not every dollar in your paycheck is yours to spend.",
+   "subarea": "budgeting and taxes",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0021",
+   "title": "The Business Lesson Hidden in Empty Seats",
+   "idea": "Show one pawn staring at empty seats while the same product sits unused on a shelf. The payoff is a simple business idea: demand matters more than effort, and even a good product fails without a real audience.",
+   "hook": "A great product can still sit empty.",
+   "subarea": "business fundamentals",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0022",
+   "title": "Why Some People Never Feel Ahead",
+   "idea": "Show a pawn climbing a moving walkway while costs move in the opposite direction. The payoff is the feeling of progress getting erased by rent, debt, family support, and everyday inflation, which many people recognize immediately.",
+   "hook": "You can work hard and stay stuck.",
+   "subarea": "money pressure and progress",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0023",
+   "title": "The $100 Rule That Tells the Truth",
+   "idea": "Show a pawn holding a $100 bill while three paths appear: save, invest, or spend. The payoff is a clear decision framework using one amount to show how money changes depending on the habit attached to it.",
+   "hook": "The same $100 can do three different jobs.",
+   "subarea": "money decisions",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0024",
+   "title": "Why Your Future Budget Depends on Today’s Ride",
+   "idea": "Show a pawn choosing between a cheaper ride and a flashy ride, with the monthly cost growing behind the nicer one. The payoff is a practical reminder that many financial problems begin as transportation choices.",
+   "hook": "Cars can control more than your commute.",
+   "subarea": "transportation and tradeoffs",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0025",
+   "title": "The Cost of Saying Yes Too Fast",
+   "idea": "Show a pawn accepting every opportunity card that appears until the table is full. The payoff is that overcommitting time can destroy money goals because exhaustion leads to spending, missed work, and poor follow-through.",
+   "hook": "Every yes has a hidden cost.",
+   "subarea": "discipline and time management",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0026",
+   "title": "Why High Earners Still Feel Broke",
+   "idea": "Show a pawn with a tall income bar and an even taller spending stack beside it. The payoff is that income alone does not create freedom if every raise gets assigned to a bigger life.",
+   "hook": "More income does not always mean more freedom.",
+   "subarea": "income and lifestyle",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0027",
+   "title": "The Most Expensive Thing You Keep Buying Back",
+   "idea": "Show a pawn losing time pieces and then repurchasing convenience with money. The payoff is the tradeoff between time and cash, making convenience spending feel less harmless and more strategic.",
+   "hook": "You may be buying back your own time.",
+   "subarea": "time versus money",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0028",
+   "title": "Why Cash Makes You Think Twice",
+   "idea": "Show a pawn counting bills in hand while a phone tap version of the same purchase passes in one motion. The payoff is a simple behavior insight: physical cash creates more pause, which can reduce impulsive spending.",
+   "hook": "Cash makes spending feel real.",
+   "subarea": "payment behavior and self-control",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0029",
+   "title": "The Hidden Business Skill Behind Fast Growth",
+   "idea": "Show a pawn repeatedly testing one small idea while another pawn waits for perfection. The payoff is that quick feedback loops beat big guesses, a principle any viewer can use in business, career, or side projects.",
+   "hook": "Fast feedback beats big guessing.",
+   "subarea": "entrepreneurship and execution",
+   "status": "unused",
+   "created": "2026-12-19T07:47:26+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e7cbd56edccd28f006b263681819887d1aa737741f1d9a6ab",
+    "batch": "b-20261219-074726"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:47:26+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074726"
+    }
+   ]
+  }
+ ]
+}

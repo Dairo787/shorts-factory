@@ -1,0 +1,644 @@
+{
+ "channel": "kurzgesagt",
+ "name": "Explainer Atlas",
+ "topics": [
+  {
+   "id": "kurzgesagt-0001",
+   "title": "What If Earth Stopped Spinning For One Hour?",
+   "idea": "Show Earth’s surface, atmosphere, and oceans trying to keep moving while the planet stops beneath them. The payoff is the scale of the winds, water slosh, and why a full stop would be far worse than “just a longer day.”",
+   "hook": "What if Earth stopped spinning right now?",
+   "subarea": "Earth / what-if at scale",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0002",
+   "title": "How Much Of You Is Replaced In A Year?",
+   "idea": "Animate different body parts changing on different schedules, from fast-turnover skin and gut lining to slower bone and brain cells. The payoff is that “you” are partly rebuilt all the time, but not evenly or completely.",
+   "hook": "How much of you is actually brand new?",
+   "subarea": "Human body / how it works",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0003",
+   "title": "Could You Fall Through A Molecule?",
+   "idea": "Use a tiny person and a giant atom to show why matter feels solid even though most of it is empty space. The payoff is the strange rule of quantum behavior that keeps your hand from passing through a table.",
+   "hook": "Could your hand fall through a table?",
+   "subarea": "Physics / mystery",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0004",
+   "title": "Why Do We Age Slower In Space?",
+   "idea": "Compare clocks, gravity, and fast motion to show why time itself runs differently in orbit and near Earth. The payoff is that astronauts really do age a tiny bit differently, but not in the sci-fi way people imagine.",
+   "hook": "Why do astronauts age differently?",
+   "subarea": "Space / why it is like that",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0005",
+   "title": "What If All Earth’s Water Fit Into A Globe?",
+   "idea": "Compress every ocean, lake, river, and cloud into one sphere and place it beside Earth. The payoff is the shock that almost all of our planet’s water is salt water, and the usable part is tiny.",
+   "hook": "If all Earth’s water became one ball…",
+   "subarea": "Earth / scale comparison",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0006",
+   "title": "How Many Steps Does An Ant Take In A Day?",
+   "idea": "Follow one ant in close-up and scale its tiny steps against a human day’s movement. The payoff is a memorable sense of how animal life runs on very different distance scales than ours.",
+   "hook": "How far does an ant really go?",
+   "subarea": "Animals / comparisons across nature",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0007",
+   "title": "What If You Could Hear A Black Hole?",
+   "idea": "Translate data into sound waves and show how black holes can be “heard” only through the ripples they make in spacetime. The payoff is a clear picture of gravitational waves as real events, not just abstract math.",
+   "hook": "Could a black hole make a sound?",
+   "subarea": "Space / mystery",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0008",
+   "title": "Why Do We Yawn?",
+   "idea": "Show a tired brain, a bored face, and the body’s timing cues to explain what is known and what is still debated about yawning. The payoff is that one of the most common human actions is still partly mysterious.",
+   "hook": "Why do humans yawn at all?",
+   "subarea": "Human body / mystery",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0009",
+   "title": "How Fast Does Your Blood Make A Full Loop?",
+   "idea": "Track a red blood cell through the heart, lungs, and body in a looping path with numbered timing labels. The payoff is a vivid sense of how quickly your circulation can move the oxygen you need.",
+   "hook": "How fast does your blood circle you?",
+   "subarea": "Human body / how it works",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0010",
+   "title": "Could You Survive On The Moon For 10 Seconds?",
+   "idea": "Strip away air, pressure, and temperature step by step to show what the Moon actually does to an unprotected human. The payoff is a strict, number-based answer that separates movie myth from reality.",
+   "hook": "What happens on the Moon in 10 seconds?",
+   "subarea": "Space / what-if at scale",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0011",
+   "title": "How Many Clouds Are In The Sky Right Now?",
+   "idea": "Build a sky scene from cloud layers, droplets, and moving air to explain why clouds are so hard to count. The payoff is a striking estimate framework that makes the atmosphere feel like a living system.",
+   "hook": "How many clouds are up there now?",
+   "subarea": "Earth / why it is like that",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0012",
+   "title": "Why Are Octopus Arms So Smart?",
+   "idea": "Show how much of an octopus’s nervous system sits in its arms, not just its head. The payoff is that the animal’s “mind” is partly distributed, which makes its behavior unlike ours.",
+   "hook": "Does an octopus think with its arms?",
+   "subarea": "Animals / how it works",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0013",
+   "title": "What If The Sun Vanished For One Minute?",
+   "idea": "Show light, gravity, and temperature change on a ticking timeline after the Sun is removed. The payoff is that Earth would not freeze instantly, but the Solar System would immediately start revealing who was keeping what in place.",
+   "hook": "What if the Sun disappeared for 60 seconds?",
+   "subarea": "Space / what-if at scale",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0014",
+   "title": "How Deep Is The Deepest Hole Humans Made?",
+   "idea": "Compare the deepest boreholes with the thickness of Earth’s crust and the size of the planet. The payoff is the huge gap between human drilling power and the scale of Earth itself.",
+   "hook": "How far have we actually drilled?",
+   "subarea": "Earth / scale comparison",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0015",
+   "title": "What If A Teaspoon Of Air Became Dense As A Star?",
+   "idea": "Start with an ordinary teaspoon and compress it into exotic matter densities step by step. The payoff is a clean comparison that shows how extreme star matter really is, without needing a full astronomy lesson.",
+   "hook": "What if air got impossibly crushed?",
+   "subarea": "Space / scale comparison",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0016",
+   "title": "Why Do Some Animals See Ultraviolet?",
+   "idea": "Show a bee, bird, or reindeer using a different slice of light than humans can see. The payoff is that color is not one fixed world, but a species-specific tool for survival.",
+   "hook": "What colors do animals see that we can’t?",
+   "subarea": "Animals / why it is like that",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0017",
+   "title": "How Long Can Seeds Wait To Grow?",
+   "idea": "Show seeds sleeping through years, fire, cold, and drought before waking again. The payoff is that plant life can pause for far longer than most people expect, sometimes for centuries or more.",
+   "hook": "How long can a seed stay asleep?",
+   "subarea": "Earth / unexpected discovery",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0018",
+   "title": "What If Earth Had Rings Like Saturn?",
+   "idea": "Place a ring system around Earth and show how it would look from the ground and from orbit. The payoff is a scale-and-behavior comparison that reveals why rings are not just pretty, but dynamically fragile.",
+   "hook": "What if Earth had rings?",
+   "subarea": "Space / what-if at scale",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0019",
+   "title": "How Many Bacteria Live On Your Skin?",
+   "idea": "Map the skin as a landscape filled with microscopic life and show where those microbes cluster. The payoff is that your skin is not sterile armor but a crowded ecosystem with real numbers.",
+   "hook": "What is living on your skin right now?",
+   "subarea": "Human body / how it works",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0020",
+   "title": "Why Do Mountains Keep Growing And Eroding?",
+   "idea": "Show tectonic uplift pushing mountains up while wind, rain, and ice grind them down at the same time. The payoff is a simple rule: mountains are always in a tug-of-war with time.",
+   "hook": "Why don’t mountains just keep getting taller?",
+   "subarea": "Earth / how it works",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0021",
+   "title": "Could A Whale Hear You From Miles Away?",
+   "idea": "Show sound traveling through water, scaling up from human speech to low-frequency whale calls. The payoff is that ocean sound behaves so differently that distance can mean something very unlike air.",
+   "hook": "Can a whale hear you from far away?",
+   "subarea": "Animals / comparisons across nature",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0022",
+   "title": "How Much Of The Universe Can We See?",
+   "idea": "Build a layered cosmic map from Earth outward, then fade into the limits of observable light. The payoff is the huge, humbling difference between the whole universe and the part we can actually detect.",
+   "hook": "How much of the universe can we really see?",
+   "subarea": "Space / scale comparison",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0023",
+   "title": "What If You Lost All Your Blood At Once?",
+   "idea": "Use a calm, clinical countdown to show what blood pressure and oxygen delivery do second by second. The payoff is a sharp understanding of why blood matters more than people intuitively think.",
+   "hook": "What if all your blood vanished?",
+   "subarea": "Human body / what-if at scale",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0024",
+   "title": "Why Do Some Rocks Float?",
+   "idea": "Show pumice and other low-density rocks beside ordinary stone and water. The payoff is the surprising geology lesson that “rock” does not always mean “heavy enough to sink.”",
+   "hook": "How can a rock float?",
+   "subarea": "Earth / unexpected discovery",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0025",
+   "title": "How Many Times Has The Moon Been Hit?",
+   "idea": "Show the Moon’s scarred surface and the steady rain of impactors over time. The payoff is a better sense of why the Moon is such a preserved record of Solar System history.",
+   "hook": "How many scars does the Moon have?",
+   "subarea": "Space / history as cause and effect",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0026",
+   "title": "Why Do Chameleons Change Color?",
+   "idea": "Animate a chameleon’s skin changing under stress, communication, and temperature cues rather than just camouflage. The payoff is that the famous color shift is more about signaling and physiology than movie-style invisibility.",
+   "hook": "Why does a chameleon change color?",
+   "subarea": "Animals / why it is like that",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0027",
+   "title": "What If The Oceans Were Freshwater?",
+   "idea": "Replace salty oceans with fresh water and show how that would change density, chemistry, and life. The payoff is that “just water” is not interchangeable, and Earth’s saltiness matters everywhere.",
+   "hook": "What if the oceans were not salty?",
+   "subarea": "Earth / what-if at scale",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0028",
+   "title": "How Many Stars Are Born Each Day?",
+   "idea": "Show star formation inside giant gas clouds, then compare births across the observable universe. The payoff is a simple rate that turns a cosmic process into something countable and concrete.",
+   "hook": "How many stars are born right now?",
+   "subarea": "Space / how it works",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0029",
+   "title": "How Much Of Your Brain Uses Energy?",
+   "idea": "Show the brain as an energy-hungry organ consuming a disproportionate share of the body’s fuel. The payoff is the surprising answer that thinking is expensive, even at rest.",
+   "hook": "Why is your brain such an energy hog?",
+   "subarea": "Human body / how it works",
+   "status": "unused",
+   "created": "2026-12-19T07:46:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0682094a657c3591006b2636303f1887d18a73235066698ca3",
+    "batch": "b-20261219-074601"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:46:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074601"
+    }
+   ]
+  }
+ ]
+}
