@@ -1,0 +1,10 @@
+# Manual check that the INWORLD_API_KEY secret is accepted by Inworld. Lists the voices; no audio is made, no charge.
+name: inworld-check
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 agents/narrate.py check
+        env: { INWORLD_API_KEY: '${{ secrets.INWORLD_API_KEY }}' }

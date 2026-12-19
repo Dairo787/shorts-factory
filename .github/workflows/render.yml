@@ -31,6 +31,14 @@ jobs:
               -e 's#^night-parable/stories/([^/]+)/.*#dan-koe:\1#p' -e 's#^wirefocus/([^/]+)/.*#minimalistic-graphics:\1#p' | sort -u | tr '\n' ' ')
           fi
           echo "videos=$V" >> "$GITHUB_OUTPUT"; echo "videos: $V"
+      - name: narrate (WireFocus, Jessica on Inworld; only when narration is missing or a stand-in)
+        if: steps.pick.outputs.videos != ''
+        env: { INWORLD_API_KEY: '${{ secrets.INWORLD_API_KEY }}' }
+        run: |
+          for v in ${{ steps.pick.outputs.videos }}; do D=wirefocus/${v#*:}
+            if [ "${v%%:*}" = minimalistic-graphics ] && { [ ! -f $D/narration/voice.wav ] || [ -f $D/narration/ESTIMATE ]; }; then
+              rm -rf $D/narration/voice.wav $D/narration/ESTIMATE; python3 agents/narrate.py make $D; fi
+          done
       - name: render
         if: steps.pick.outputs.videos != ''
         env: { CHROME_PATH: /usr/bin/google-chrome }
@@ -42,3 +50,10 @@ jobs:
           T=videos-$(date -u +%Y%m%d-%H%M)
           gh release create "$T" out/*.mp4 out/*.txt --title "Ready to post $(date -u +%Y-%m-%d)" \
             --notes "Not posted. Download each .mp4 on your phone, share it to TikTok or Instagram, add the sound. Caption in the matching .txt."
+      - name: keep the narration takes (paid audio is never made twice)
+        if: steps.pick.outputs.videos != ''
+        run: |
+          git add wirefocus/*/narration 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git -c user.name=narration-bot -c user.email=narration-bot@users.noreply.github.com commit -q -m "Narration takes [skip ci]"
+          for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && exit 0; sleep 5; done; exit 1
