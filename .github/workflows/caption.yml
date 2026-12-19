@@ -1,0 +1,28 @@
+# Caption writer, run by hand: writes the post caption for one finished script already in the repo.
+name: caption
+on:
+  workflow_dispatch:
+    inputs:
+      style: { description: 'style id (not dan-koe or minimalistic-graphics)', required: true }
+      script: { description: 'path of the finished script in the repo', required: true }
+      video: { description: 'video file name the caption belongs to', required: true }
+      topic: { description: 'topic (optional)', required: false, default: '' }
+permissions: { contents: write }
+concurrency: { group: repo-writes, cancel-in-progress: false }
+jobs:
+  caption:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: write caption
+        env: { OPENAI_API_KEY: '${{ secrets.OPENAI_API_KEY }}' }
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then echo "::warning::OPENAI_API_KEY secret is not set yet: nothing requested"; exit 0; fi
+          mkdir -p captions/out && python3 agents/captions.py "${{ inputs.style }}" --script "${{ inputs.script }}" --video "captions/out/${{ inputs.video }}" --topic "${{ inputs.topic }}"
+      - name: commit
+        if: always()
+        run: |
+          git config user.name "captions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add captions topics/activity.jsonl agents/usage.jsonl 2>/dev/null || true
+          git diff --cached --quiet || (git commit -qm "Caption written [skip ci]" && git pull -q --rebase && git push -q)

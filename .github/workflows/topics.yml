@@ -1,0 +1,27 @@
+# Topic Intelligence agent: every day, check each channel's topic queue and ask OpenAI for 30 more where fewer than 10
+# are unused. Commits the queues, the activity log and the usage log back to main. Posts nothing, renders nothing.
+name: topics
+on:
+  schedule: [{ cron: '30 2 * * *' }]
+  workflow_dispatch:
+    inputs:
+      channels: { description: 'style ids to check (empty = all 9)', required: false, default: '' }
+permissions: { contents: write }
+concurrency: { group: repo-writes, cancel-in-progress: false }
+jobs:
+  topics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: replenish
+        env: { OPENAI_API_KEY: '${{ secrets.OPENAI_API_KEY }}' }
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then echo "::warning::OPENAI_API_KEY secret is not set yet: nothing requested"; exit 0; fi
+          python3 agents/topic_intel.py replenish ${{ inputs.channels }}
+      - name: commit
+        if: always()
+        run: |
+          git config user.name "topic-intelligence[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add topics agents/usage.jsonl 2>/dev/null || true
+          git diff --cached --quiet || (git commit -qm "Topic Intelligence: queues updated [skip ci]" && git pull -q --rebase && git push -q)

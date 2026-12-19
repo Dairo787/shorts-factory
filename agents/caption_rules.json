@@ -1,0 +1,31 @@
+{
+ "_about": "Post captions (owner, 2026-12-19). Format: line 1 the main message, line 2 the hashtags. Dan Koe (Glow of Wealth) and Minimalistic Graphics (WireFocus) captions are written by the owner, so the writer refuses them.",
+ "owner_writes": ["dan-koe", "minimalistic-graphics"],
+ "hashtags_min": 3,
+ "hashtags_max": 5,
+ "message_max_chars": 150,
+ "banned_everywhere": ["#fyp", "#foryou", "#foryoupage", "#viral", "#trending", "#explore", "#explorepage", "#reels", "#shorts", "#tiktok", "#follow", "#like"],
+ "channels": {
+  "roblox-in-this-town": {"name": "BloxTown", "style": "Roblox stories",
+   "identity": "Curious, entertaining, mysterious and occasionally funny. Make viewers interested in the strange situation or rule in the video. Hashtags relate to Roblox, the story and its specific subject.",
+   "required": ["#InThisTown"], "banned": ["#GamingStories"]},
+  "stick-figure": {"name": "StickFolkFacts", "style": "stick figure",
+   "identity": "Curiosity-driven, entertaining and informative. Reinforce the surprising fact, historical event or central lesson. Hashtags reflect the actual subject: history, science, facts, unusual events.",
+   "required": [], "banned": []},
+  "motion-graphics": {"name": "InfoMotion Daily", "style": "motion graphics",
+   "identity": "Educational, clear and informative. Highlight the most interesting discovery or explanation. Hashtags relate to the specific technology, science or subject covered.",
+   "required": [], "banned": []},
+  "kurzgesagt": {"name": "Explainer Atlas", "style": "flat-vector science",
+   "identity": "Fascinating, educational and discovery-oriented. Make viewers curious about the science, animal, body, Earth, space or historical subject. Hashtags reflect the actual scientific subject.",
+   "required": [], "banned": []},
+  "minecraft": {"name": "Cubic Curious", "style": "voxel / Minecraft",
+   "identity": "Curiosity and discovery. Reinforce what is being built, explored or explained. Use relevant voxel, Minecraft, construction, discovery or subject-specific hashtags where they fit.",
+   "required": [], "banned": []},
+  "low-poly": {"name": "Poly Jitter", "style": "low-poly 3D history",
+   "identity": "Historical storytelling. Create interest in the historical person, civilization, battle, empire or event. Hashtags are historically relevant and specific to the video.",
+   "required": [], "banned": []},
+  "zach-3d-films": {"name": "Zany Experiments", "style": "3D what-if",
+   "identity": "Intriguing, surprising and science-driven. Highlight the hypothetical situation or unexpected consequence. Hashtags relate to the scientific concept and the specific what-if scenario.",
+   "required": [], "banned": []}
+ }
+}

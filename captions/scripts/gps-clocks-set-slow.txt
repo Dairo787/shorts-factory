@@ -1,0 +1,9 @@
+Every GPS satellite is launched with its clock set to tick slow, on purpose.
+Your phone's GPS measures its distance to each satellite by timing their signals.
+Each clock must be right to billionths of a second.
+But the satellites circle about 20,000 kilometres above us, where Earth's gravity is weaker.
+Einstein's relativity says a clock in weaker gravity ticks faster.
+Their speed slows them slightly, leaving a daily gain of about 38 microseconds.
+Without the slow setting, each day would push every distance off by over 10 kilometres.
+In 1977, the first GPS satellite could switch the setting off.
+Measured in orbit, its clock ran fast by almost exactly the amount relativity predicted.
