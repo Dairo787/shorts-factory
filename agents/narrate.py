@@ -173,8 +173,8 @@ if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
     if cmd == 'check': check()
     elif cmd == 'make':
-        if '--voice' in sys.argv: VOICE = sys.argv[sys.argv.index('--voice') + 1]  # approved: Jessica (default), Mark
-        assert VOICE in ('Jessica', 'Mark'), f'voice {VOICE} is not an approved profile'
+        if '--voice' in sys.argv: VOICE = sys.argv[sys.argv.index('--voice') + 1]  # approved: Jessica (default), Mark, Bryce
+        assert VOICE in ('Jessica', 'Mark', 'Bryce'), f'voice {VOICE} is not an approved profile'  # owner picks: Changelog 46, 101
         make(sys.argv[2])
     elif cmd == 'estimate': make(sys.argv[2], estimate=True)
     elif cmd == 'selftest': selftest()
