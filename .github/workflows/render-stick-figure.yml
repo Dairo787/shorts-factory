@@ -81,11 +81,22 @@ jobs:
           echo "tag=$T" >> "$GITHUB_OUTPUT"
       - name: keep the narration takes and the caption history (paid audio is never made twice)
         if: steps.pick.outputs.videos != ''
+        env: { GIT_AUTHOR_NAME: narration-bot, GIT_AUTHOR_EMAIL: narration-bot@users.noreply.github.com, GIT_COMMITTER_NAME: narration-bot, GIT_COMMITTER_EMAIL: narration-bot@users.noreply.github.com }
         run: |
-          git add stick-figure/*/narration captions/history.jsonl topics/activity.jsonl agents/usage.jsonl 2>/dev/null || true
-          git diff --cached --quiet && exit 0
-          git -c user.name=narration-bot -c user.email=narration-bot@users.noreply.github.com commit -q -m "StickFolkFacts narration takes and captions [skip ci]"
-          for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && exit 0; sleep 5; done; exit 1
+          # The logs are append-only and other workflows append too: keep only the lines this run added and the takes,
+          # then re-apply them on the newest main (a plain rebase conflicts on the shared .jsonl files).
+          L="agents/usage.jsonl captions/history.jsonl topics/activity.jsonl"; K=/tmp/keep; mkdir -p $K/takes
+          for f in $L; do B=$K/$(basename $f)
+            if git cat-file -e HEAD:"$f" 2>/dev/null; then git diff --no-color HEAD -- "$f" | sed -n 's/^+\([^+]\)/\1/p' > $B; elif [ -f "$f" ]; then cp "$f" $B; else : > $B; fi
+          done
+          for D in ${{ steps.pick.outputs.videos }}; do mkdir -p $K/takes/$D; cp -r $D/narration $K/takes/$D/; done
+          for i in 1 2 3; do
+            git fetch -q origin main && git checkout -q -f -B main origin/main
+            for f in $L; do mkdir -p "$(dirname $f)"; [ -f "$f" ] || touch "$f"; cat "$K/$(basename $f)" >> "$f"; [ -s "$f" ] && git add "$f"; done
+            for D in ${{ steps.pick.outputs.videos }}; do rm -rf $D/narration; cp -r $K/takes/$D/narration $D/; git add -f $D/narration; done
+            git diff --cached --quiet && exit 0
+            git commit -q -m "StickFolkFacts narration takes and captions [skip ci]" && git push -q origin HEAD:main && exit 0; sleep 5
+          done; exit 1
       - name: posting plan (public only when channels.json says live; else a private YouTube test)
         id: post
         if: steps.pick.outputs.videos != ''
