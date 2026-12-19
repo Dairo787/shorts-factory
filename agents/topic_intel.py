@@ -37,7 +37,7 @@ def log(action: str, channel: str | None, message: str, **data) -> None:
     TOPICS.mkdir(exist_ok=True)
     with ACTIVITY.open('a') as f:
         f.write(json.dumps({'at': now(), 'agent': 'topic-intelligence', 'action': action, 'channel': channel, 'message': message, **data}) + '\n')
-    print(f'[{action}] {channel or "-"}: {message}')
+    print(f'[{action}] {channel or "-"}: {message}', file=sys.stderr)  # stdout stays clean JSON for reserve/set
 
 
 def load(style: str) -> dict:
