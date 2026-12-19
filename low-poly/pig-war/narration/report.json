@@ -1,0 +1,147 @@
+{
+ "engine": "kokoro",
+ "profile": "daniel",
+ "voice": "bm_daniel",
+ "speed": 1.05,
+ "model": "kokoro-v1.0.onnx",
+ "pauses": {
+  "sentence": 0.12,
+  "question": 0.12,
+  "paragraph": 0.62,
+  "lead": 0.2,
+  "tail": 0.5
+ },
+ "lexicon": {
+  "1938": "nineteen thirty-eight"
+ },
+ "limits": {
+  "wps_max": 3.4,
+  "wps_min": 1.9,
+  "wer_max": 0.15,
+  "gap_max": 0.9
+ },
+ "duration": 39.78,
+ "wps_overall": 2.99,
+ "flagged": [
+  0,
+  1,
+  5,
+  6,
+  8,
+  9
+ ],
+ "sentences": [
+  {
+   "text": "An American farmer shot a pig, and it nearly started a war with Britain.",
+   "file": "00-7677d4f4d99f.wav",
+   "dur": 3.989,
+   "wps": 3.51,
+   "wer": 0.0,
+   "gap": 0.24,
+   "heard": "An American farmer shot a pig, and it nearly started a war with Britain.",
+   "flags": [
+    "fast"
+   ]
+  },
+  {
+   "text": "In eighteen fifty-nine, Britain and America both claimed his island.",
+   "file": "01-57e34e858b3d.wav",
+   "dur": 3.861,
+   "wps": 2.85,
+   "wer": 0.273,
+   "gap": 0.14,
+   "heard": "In 1859, Britain and America both claimed his island.",
+   "flags": [
+    "words"
+   ]
+  },
+  {
+   "text": "The pig belonged to a British company, and officials threatened to arrest the farmer.",
+   "file": "02-5ea2c4355d78.wav",
+   "dur": 4.373,
+   "wps": 3.2,
+   "wer": 0.0,
+   "gap": 0.2,
+   "heard": "The pig belonged to a British company and officials threatened to arrest the farmer.",
+   "flags": []
+  },
+  {
+   "text": "That summer, the army sent soldiers to protect the American settlers.",
+   "file": "03-1a8596afb8f3.wav",
+   "dur": 3.733,
+   "wps": 2.95,
+   "wer": 0.0,
+   "gap": 0.1,
+   "heard": "That summer, the army sent soldiers to protect the American settlers.",
+   "flags": []
+  },
+  {
+   "text": "Britain answered by sending warships to the island.",
+   "file": "04-727a4992f44f.wav",
+   "dur": 2.731,
+   "wps": 2.93,
+   "wer": 0.0,
+   "gap": 0.12,
+   "heard": "Britain answered by sending warships to the island.",
+   "flags": []
+  },
+  {
+   "text": "By late August, more than four hundred American soldiers faced them with cannons.",
+   "file": "05-75874e735c14.wav",
+   "dur": 4.331,
+   "wps": 3.0,
+   "wer": 0.154,
+   "gap": 0.16,
+   "heard": "By late August, more than 400 American soldiers faced them with cannons.",
+   "flags": [
+    "words"
+   ]
+  },
+  {
+   "text": "But the British admiral would not fight over a pig.",
+   "file": "06-9b5c90183713.wav",
+   "dur": 2.667,
+   "wps": 3.75,
+   "wer": 0.0,
+   "gap": 0.12,
+   "heard": "But the British admiral would not fight over a pig.",
+   "flags": [
+    "fast"
+   ]
+  },
+  {
+   "text": "Instead, both sides camped at opposite ends of the island for twelve years.",
+   "file": "07-8f0e11014e14.wav",
+   "dur": 3.968,
+   "wps": 3.28,
+   "wer": 0.077,
+   "gap": 0.08,
+   "heard": "Instead, both sides camped at opposite ends of the island for 12 years.",
+   "flags": []
+  },
+  {
+   "text": "Germany's emperor was asked to judge, and in eighteen seventy-two he ruled for America.",
+   "file": "08-97def2a6b669.wav",
+   "dur": 4.971,
+   "wps": 3.02,
+   "wer": 0.2,
+   "gap": 0.26,
+   "heard": "Germany's emperor was asked to judge, and in 1872 he ruled for America.",
+   "flags": [
+    "words"
+   ]
+  },
+  {
+   "text": "The only casualty of the Pig War was the pig.",
+   "file": "09-207773121ebd.wav",
+   "dur": 2.773,
+   "wps": 3.61,
+   "wer": 0.0,
+   "gap": 0.1,
+   "heard": "The only casualty of the pig war was the pig.",
+   "flags": [
+    "fast"
+   ]
+  }
+ ]
+}
