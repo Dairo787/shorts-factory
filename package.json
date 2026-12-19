@@ -1,0 +1,1 @@
+{ "name": "shorts-factory", "private": true, "type": "module", "dependencies": { "playwright": "1.49.1" } }
