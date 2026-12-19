@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Kokoro narration on GitHub Actions (free, local to the runner): script.txt -> narration/{voice.wav,words.json,report.json,lines/}.
 
-    python3 agents/narrate_kokoro.py make <video dir> --profile fenrir-michael|george
+    python3 agents/narrate_kokoro.py make <video dir> --profile fenrir-michael|george|daniel
     python3 agents/narrate_kokoro.py estimate <video dir> --profile ...   # silent stand-in for still checks (no model)
     python3 agents/narrate_kokoro.py verify [profile ...]                  # the approved takes reproduce within 2 ms
     python3 agents/narrate_kokoro.py selftest                              # pure-Python checks, no model
 
 Port of the owner-approved Kokoro profiles in voice-lab/narrator.py + voices.json (2026-12-11):
   fenrir-michael  am_fenrir:0.5 + am_michael:0.5 style blend, speed 1.05, trim at -60 dB  (kurzgesagt, minecraft)
-  george          bm_george, speed 1.13, no trim, lead 0.20 s                               (low-poly)
+  george          bm_george, speed 1.13, no trim, lead 0.20 s                               (was low-poly)
+  daniel          bm_daniel, speed 1.05, no trim, pauses as george                          (low-poly, owner 2026-12-19)
 Both: kokoro-v1.0.onnx (fp32) + voices-v1.0.bin, one synthesis per script line, explicit pauses (sentence and question
 0.12 s, paragraph 0.62 s, tail 0.5 s, plus any <pause s>), lexicon (voice-lab/lexicon.json), -16 LUFS at 48 kHz.
 Word times: faster-whisper base.en (int8, CPU) per line, as narrator.py does, matched to the WRITTEN words.
@@ -31,10 +32,13 @@ PROFILES = {  # = voice-lab/voices.json; change only with an owner decision
                            pauses=dict(sentence=.12, question=.12, paragraph=.62, lead=.15, tail=.5)),
     'george': dict(voice='bm_george', speed=1.13, trim=False, trim_db=-42, est_wps=2.84,
                    pauses=dict(sentence=.12, question=.12, paragraph=.62, lead=.2, tail=.5)),
+    'daniel': dict(voice='bm_daniel', speed=1.05, trim=False, trim_db=-42, est_wps=2.87,  # owner pick 2026-12-19 (Changelog 106)
+                   pauses=dict(sentence=.12, question=.12, paragraph=.62, lead=.2, tail=.5)),
 }
-STYLE_PROFILE = {'kurzgesagt': 'fenrir-michael', 'minecraft': 'fenrir-michael', 'low-poly': 'george'}  # style-narrators.json
+STYLE_PROFILE = {'low-poly': 'daniel'}  # style-narrators.json; kurzgesagt and minecraft moved to Inworld Bryce (Changelog 101)
 LIMITS = dict(wps_max=3.4, wps_min=1.9, wer_max=0.15, gap_max=0.9)  # narrator.py LIMITS (pitch not ported)
-# Reference takes (voice-lab/<profile>-reference.json): trimmed line lengths (fenrir-michael), line ends (george).
+# Reference takes (voice-lab/<profile>-reference.json): trimmed line lengths (fenrir-michael), line ends (george),
+# untrimmed line lengths on the Pig War audition lines (daniel; voices.json daniel.reproduce, GitHub run 50543667831).
 REF = {
     'fenrir-michael': [('Every time you crack your knuckles, you are making a bubble.', 2.859), ('Not breaking a bone. Not grinding cartilage.', 2.6084),
                        ('Your joints sit in a slippery fluid.', 1.7698), ('Pull them apart fast enough, and the pressure drops so low that a gas cavity snaps open inside.', 5.8903),
@@ -44,6 +48,16 @@ REF = {
                ('Nothing came out, yet the cylinder still weighed as much as when it was full.', 19.077, 0), ('So they cut the cylinder open.', 21.096, 0),
                ('The gas inside had turned into a white powder.', 24.267, .5), ('Almost nothing stuck to it, and even the uranium gas could not eat it.', 29.132, 0),
                ('That was what the bomb project needed for valves and seals.', 32.623, 0), ('Years later, because almost nothing stuck to it, the powder ended up on frying pans.', 37.841, 0)],
+    'daniel': [('An American farmer shot a pig, and it nearly started a war with Britain.', 3.989),
+                 ('In eighteen fifty-nine, Britain and America both claimed his island.', 3.861),
+                 ('The pig belonged to a British company, and officials threatened to arrest the farmer.', 4.373),
+                 ('That summer, the army sent soldiers to protect the American settlers.', 3.733),
+                 ('Britain answered by sending warships to the island.', 2.731),
+                 ('By late August, more than four hundred American soldiers faced them with cannons.', 4.331),
+                 ('But the British admiral would not fight over a pig.', 2.667),
+                 ('Instead, both sides camped at opposite ends of the island for twelve years.', 3.968),
+                 ("Germany's emperor was asked to judge, and in eighteen seventy-two he ruled for America.", 4.971),
+                 ('The only casualty of the Pig War was the pig.', 2.773)],
 }
 KDIR = Path(os.environ.get('KOKORO_DIR', Path.home() / '.cache' / 'kokoro'))
 _eng = {}
@@ -289,7 +303,7 @@ if __name__ == '__main__':
     if prof is not None and prof not in PROFILES: sys.exit(f'profile {prof} is not an approved Kokoro profile: {list(PROFILES)}')
     cmd = a[0] if a else ''
     if cmd in ('make', 'estimate'):
-        if not prof: sys.exit('--profile is required (fenrir-michael: kurzgesagt, minecraft; george: low-poly)')
+        if not prof: sys.exit('--profile is required (daniel: low-poly)')
         make(a[1], prof, estimate=cmd == 'estimate')
     elif cmd == 'verify': verify([x for x in a[1:]] or list(PROFILES))
     elif cmd == 'selftest': selftest()
