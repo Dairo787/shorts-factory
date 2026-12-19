@@ -3,7 +3,7 @@
 
     python3 kurzgesagt/engine/build.py kurzgesagt/<slug>   # needs story.js and narration/{voice.wav,words.json}; prints the duration
 
-The video length is the narration length (it already ends with a 0.5 s tail) plus a 0.3 s hold.
+The video length is the narration length (it already ends with the narrator's tail pause) plus a 0.3 s hold.
 """
 import json, shutil, subprocess, sys
 from pathlib import Path

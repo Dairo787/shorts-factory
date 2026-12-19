@@ -1,6 +1,6 @@
 # Daily writer guide: Explainer Atlas (kurzgesagt style)
 
-This file is the brief for the daily Explainer Atlas cloud writer. Each run makes **1 new narrated video**. A push to `main` that adds `kurzgesagt/<slug>/` makes GitHub Actions (`.github/workflows/render-kurzgesagt.yml`) narrate it with the approved Kokoro voice (profile `fenrir-michael`, free, on the runner), render it, write the post caption (`agents/captions.py`) and attach the `.mp4`, its `.txt` and a contact sheet to a GitHub Release. It is posted automatically **only after the owner has approved the channel's first video** and set `kurzgesagt` to `"live": true` in `agents/channels.json`; until then nothing is posted publicly.
+This file is the brief for the daily Explainer Atlas cloud writer. Each run makes **1 new narrated video**. A push to `main` that adds `kurzgesagt/<slug>/` makes GitHub Actions (`.github/workflows/render-kurzgesagt.yml`) narrate it with the owner's voice Inworld Bryce (profile `bryce`, about $0.01 a video from the prepaid credit), render it, write the post caption (`agents/captions.py`) and attach the `.mp4`, its `.txt` and a contact sheet to a GitHub Release. It is posted automatically **only after the owner has approved the channel's first video** and set `kurzgesagt` to `"live": true` in `agents/channels.json`; until then nothing is posted publicly.
 
 Channel promise: "Making the biggest questions easier to understand." Flat-vector science: the human body, animals, Earth, space, and history as cause and effect on today.
 
@@ -20,7 +20,7 @@ Channel promise: "Making the biggest questions easier to understand." Flat-vecto
 - Tone: clear, calm, curious, at most one dry line. No hype or clickbait.
 - Areas rotate: never 3 videos in a row from the same area (body, animals, Earth, space, history); check `kurzgesagt/LOG.md`. Space and everyday-body what-ifs are the anchors.
 - At most 3 characters on screen. **IP rule:** the visual grammar only. Never Kurzgesagt's birds, Duck, palette or logo; no NASA or agency insignia; no real logos. The mascot is not decided: no mascot.
-- Length: 35 to 45 s by default; the story decides (never pad, never rush). The narrator speaks about 3.1 words a second including pauses: **9 to 14 lines, about 105 to 140 words**.
+- Length: 35 to 45 s by default; the story decides (never pad, never rush). The narrator speaks about 3.06 words a second including pauses: **9 to 14 lines, about 105 to 140 words**.
 
 ## Topic (from the Topic Intelligence queue)
 1. Reserve: `python3 agents/topic_intel.py reserve kurzgesagt` (prints the topic as JSON, with its id).
@@ -39,7 +39,7 @@ Work in `kurzgesagt/<slug>/writing/` (lower-case words joined by hyphens):
 - **The creative GO belongs to the owner**, never to an agent. Write in `05-scorecard.md`: "Creative review: pre-read only; owner decision pending (on the rendered video)".
 
 Then the final narration goes in `kurzgesagt/<slug>/script.txt`: one sentence per line, a blank line only where a longer paragraph pause is wanted, no markup other than an optional `<pause 0.4>` at the end of a line.
-- **Say-it-as-written:** the Kokoro voice reads digits as plain numbers. Write **years as words** ("nineteen sixty-nine"), and anything else that could be misread (ranges, fractions, symbols, units like "km/h") as words. Plain numbers with commas or one decimal ("384,000", "3.8") and "Apollo 11" read correctly. Captions show the words exactly as written; the pills show the digits.
+- **Say-it-as-written:** write anything the voice could misread the way it should be said. Write **years as words** ("nineteen sixty-nine"), and anything else that could be misread (ranges, fractions, symbols, units like "km/h") as words. Plain numbers with commas or one decimal ("384,000", "3.8") and "Apollo 11" are fine. Captions show the words exactly as written; the pills show the digits.
 - American or British spelling, but the same throughout one video.
 
 ## Picture: `kurzgesagt/<slug>/story.js`
@@ -54,7 +54,7 @@ Line 1: one short sentence that teases the question without giving the answer aw
 
 ## Check before pushing (mandatory)
 1. Setup: `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install`. Use Google Chrome if present (`export CHROME_PATH=$(which google-chrome || which chromium || which chromium-browser)`), otherwise `npx playwright install chromium` and leave `CHROME_PATH` unset. Install `ffmpeg` if it is missing.
-2. Stand-in narration (no voice model; the real voice is made on GitHub): `python3 agents/narrate_kokoro.py estimate kurzgesagt/<slug> --profile fenrir-michael`, then `python3 kurzgesagt/engine/build.py kurzgesagt/<slug>`. It prints the length: it must be 35 to 47 s unless the story justifies otherwise (write the one-sentence reason in `05-scorecard.md`; never under 30 s or over 60 s).
+2. Stand-in narration (no voice model; the real voice is made on GitHub): `python3 agents/narrate.py estimate kurzgesagt/<slug>`, then `python3 kurzgesagt/engine/build.py kurzgesagt/<slug>`. It prints the length: it must be 35 to 47 s unless the story justifies otherwise (write the one-sentence reason in `05-scorecard.md`; never under 30 s or over 60 s).
 3. Stills: `node kurzgesagt/engine/render.mjs kurzgesagt/<slug>/work out/st-<slug> 0 --at 0.3,2,4.5,...` with 14 to 18 times spread over the whole video, at least one inside every scene and one just after each key word. It exits with an error on any page error (for example a word that is not in the script): fix it.
 4. **Look at every still** (open the `.jpg` files). Fix: text outside the frame or cut off, overlapping pills or captions, pills over the subject, an empty frame, a prop that does not read as what it is, light from the wrong side, a number that differs from the script or ledger.
 5. Up to 3 fix rounds. If it still fails, put the topic back (see Topic, step 4) and stop.

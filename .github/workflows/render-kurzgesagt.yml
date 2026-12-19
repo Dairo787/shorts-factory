@@ -1,5 +1,5 @@
-# Explainer Atlas (kurzgesagt style): Kokoro narration on the runner (profile fenrir-michael, free), render, caption, GitHub
-# Release, narration timing committed back, then posting through publish.yml. Posting happens only when agents/channels.json
+# Explainer Atlas (kurzgesagt style): narration by Inworld Bryce (owner's pick 2026-12-19, voice-lab/voices.json profile
+# 'bryce'; secret INWORLD_API_KEY), render, caption, GitHub Release, the paid takes and timing committed back, then posting through publish.yml. Posting happens only when agents/channels.json
 # marks kurzgesagt "live" (the owner flips it after approving the first video); before that, only an optional PRIVATE
 # YouTube test (dispatch input). A push that adds kurzgesagt/<slug>/ (the daily writer, KURZGESAGT.md) starts it.
 name: render-kurzgesagt
@@ -29,17 +29,9 @@ jobs:
         with: { python-version: '3.12', cache: pip, cache-dependency-path: .github/workflows/render-kurzgesagt.yml }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - name: cache the voice and word-timing models (public releases, free)
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cache/kokoro
-            ~/.cache/huggingface
-          key: kokoro-v1.0-whisper-base.en-1
       - name: tools
         run: |
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-          pip install -q kokoro-onnx==0.6.1 onnxruntime==1.23.2 espeakng-loader==0.2.4 phonemizer==3.6.0 numpy==2.5.5 soundfile==0.14.0 faster-whisper==1.2.1 av==15.1.0
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund
       - name: pick videos
         id: pick
@@ -50,12 +42,14 @@ jobs:
           OK=""; for s in $V; do [ -f "kurzgesagt/$s/story.js" ] && [ -f "kurzgesagt/$s/script.txt" ] && OK="$OK $s"; done
           OK=$(echo $OK); echo "videos=$OK" >> "$GITHUB_OUTPUT"
           echo "json=$(python3 -c 'import json,sys; print(json.dumps(sys.argv[1:]))' $OK)" >> "$GITHUB_OUTPUT"; echo "videos: $OK"
-      - name: voice check (selftest + the approved fenrir-michael take reproduces within 2 ms)
+      - name: narrate (Inworld Bryce; a take already in narration/lines is reused, never paid twice)
         if: steps.pick.outputs.videos != ''
-        run: python3 agents/narrate_kokoro.py selftest && python3 agents/narrate_kokoro.py verify fenrir-michael
-      - name: narrate (Kokoro fenrir-michael; word times by faster-whisper base.en)
-        if: steps.pick.outputs.videos != ''
-        run: for s in ${{ steps.pick.outputs.videos }}; do rm -rf kurzgesagt/$s/narration; python3 agents/narrate_kokoro.py make kurzgesagt/$s --profile fenrir-michael; done
+        env: { INWORLD_API_KEY: '${{ secrets.INWORLD_API_KEY }}' }
+        # The 'bryce' profile is narrate.py's Jessica/Mark settings with voice Bryce; narrate.py's --voice list predates it.
+        run: |
+          for s in ${{ steps.pick.outputs.videos }}; do rm -f kurzgesagt/$s/narration/voice.wav kurzgesagt/$s/narration/ESTIMATE
+            python3 -c "import sys; sys.path.insert(0, 'agents'); import narrate; narrate.VOICE = 'Bryce'; narrate.make(sys.argv[1])" kurzgesagt/$s
+          done
       - name: render (with length, loudness and peak checks)
         if: steps.pick.outputs.videos != ''
         env: { CHROME_PATH: /usr/bin/google-chrome }
@@ -91,7 +85,7 @@ jobs:
           if [ "$LIVE" = True ]; then echo "platforms=youtube instagram tiktok" >> "$GITHUB_OUTPUT"; echo "privacy=public" >> "$GITHUB_OUTPUT"; echo "posting publicly"
           elif [ "${{ inputs.youtube_private_test }}" = true ]; then echo "platforms=youtube" >> "$GITHUB_OUTPUT"; echo "privacy=private" >> "$GITHUB_OUTPUT"; echo "private YouTube test only"
           else echo "not live: nothing posted (owner approves the first video, then sets live: true)"; fi
-      - name: keep the narration timing and captions
+      - name: keep the paid narration takes, timing and captions
         if: steps.pick.outputs.videos != ''
         env: { GIT_AUTHOR_NAME: narration-bot, GIT_AUTHOR_EMAIL: narration-bot@users.noreply.github.com, GIT_COMMITTER_NAME: narration-bot, GIT_COMMITTER_EMAIL: narration-bot@users.noreply.github.com }
         run: |
@@ -104,9 +98,9 @@ jobs:
           for i in 1 2 3; do
             git fetch -q origin main && git checkout -q -f -B main origin/main
             for f in $L; do mkdir -p "$(dirname $f)"; [ -f "$f" ] || touch "$f"; cat "/tmp/keep/$(basename $f)" >> "$f"; [ -s "$f" ] && git add "$f"; done
-            for s in ${{ steps.pick.outputs.videos }}; do git add -f kurzgesagt/$s/narration/words.json kurzgesagt/$s/narration/report.json; done
+            for s in ${{ steps.pick.outputs.videos }}; do git add -f kurzgesagt/$s/narration/lines kurzgesagt/$s/narration/words.json kurzgesagt/$s/narration/report.json; done
             git diff --cached --quiet && exit 0
-            git commit -q -m "Explainer Atlas narration timing and captions [skip ci]" && git push -q origin HEAD:main && exit 0; sleep 5
+            git commit -q -m "Explainer Atlas narration takes and captions [skip ci]" && git push -q origin HEAD:main && exit 0; sleep 5
           done; exit 1
   publish:
     needs: render
