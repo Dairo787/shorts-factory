@@ -8,6 +8,8 @@
 - At least 3 numbers.
 
 ## Niche and direction
+Owner direction (2026-12-19, channel identity): educational, clear and informative technology and science. Each video highlights one interesting discovery or explanation about a specific technology, science or subject.
+
 The docs set no subject niche for this channel. The reference creators are 3Blue1Brown, Fireship, ByteByteGo, RealLifeLore and Vox. The one channel-specific script explains a mechanism with clock counters, a climbing altitude counter, a sum built bar by bar, a distance error on a map and a measured line landing on a predicted one.
 
 ## What makes a good topic here

@@ -8,6 +8,8 @@
 - No Minecraft logos, names or mobs (Steve, villager, Herobrine) and no third-party characters.
 
 ## Niche and direction
+Owner direction (2026-12-19, channel identity): curiosity and discovery. Each video shows something being built, explored or explained in voxel blocks: real structures, places, machines and natural wonders, and how they work.
+
 The docs do not set a subject niche for this channel. The one channel-specific script, Hoover Dam, was picked because the true story is literally a block-by-block build, the style's signature move. The research found these proven voxel formats elsewhere:
 - dialogue skits (15-35 s)
 - silent gags

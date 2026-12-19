@@ -8,6 +8,8 @@
 - At most 3 characters on screen.
 
 ## Niche and direction
+Owner direction (2026-12-19, channel identity): intriguing, surprising and science-driven. Each video is built on a hypothetical situation ("What if...", "What happens when...") and its unexpected consequence, explained with real science: the body, physics, chemistry, animals, Earth, everyday objects pushed to an extreme. Prefer what-if scenarios over simple close-ups of an everyday object.
+
 3D cartoon what-if and how-it-works explainers, in the genre of Zack D. Films-type videos (the reference "How Stitches Work" is one continuous 31 s shot). The docs set no narrower subject niche. The one channel-specific script picked a small object filmed close up in slow motion, which the doc calls the strength of this style.
 
 ## What makes a good topic here

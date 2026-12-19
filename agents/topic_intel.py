@@ -88,6 +88,8 @@ def review(q: dict, proposals: list[dict], style: str) -> tuple[list[dict], list
         clash = next((k for k in known if similar(title, k)), None)
         if not title or len(title) > 90:
             drop.append((p, 'empty or over 90 characters'))
+        elif re.search(r'[a-z][A-Z]', title):
+            drop.append((p, 'garbled capitals'))
         elif clash:
             drop.append((p, f'too similar to "{clash}"'))
         else:
@@ -173,6 +175,7 @@ def selftest() -> None:
     q = {'channel': 'dan-koe', 'topics': [{'title': 'Two Snowballs', 'status': 'published'}]}
     keep, drop = review(q, [{'title': 'Two snowballs'}, {'title': 'The Leaky Bucket'}, {'title': 'The leaky bucket!'}], 'none')
     assert [p['title'] for p in keep] == ['The Leaky Bucket'] and len(drop) == 2, (keep, drop)
+    assert review({'topics': []}, [{'title': 'Why A SneezE Comes Out'}], 'none')[1][0][1] == 'garbled capitals'
     print('selftest ok')
 
 

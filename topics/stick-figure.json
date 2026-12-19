@@ -294,7 +294,7 @@
    "idea": "A character’s nose starts the buildup, then the whole body jerks into a huge sneeze before anyone can prepare. The payoff is the body’s fast reflex chain and why it feels explosive.",
    "hook": "The nose twitches once and everything freezes before the blast.",
    "subarea": "Everyday questions - body reflexes",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -307,6 +307,11 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-19T07:48:06+00:00",
+     "status": "rejected",
+     "note": "garbled title (typo from the model)"
     }
    ]
   },
@@ -470,7 +475,7 @@
    "idea": "A quiet character sits still when loud gurgles start from nowhere, making it feel like the body is betraying them. The payoff is the movement inside your gut and why empty does not mean silent.",
    "hook": "A stomach makes a huge cartoon rumble in a silent room.",
    "subarea": "Everyday questions - digestion",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -483,6 +488,11 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-19T07:48:06+00:00",
+     "status": "rejected",
+     "note": "garbled title (typo from the model)"
     }
    ]
   },
