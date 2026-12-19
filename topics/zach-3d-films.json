@@ -1594,6 +1594,644 @@
      "note": "off-niche: not a what-if (second batch, brief fixed after)"
     }
    ]
+  },
+  {
+   "id": "zach-3d-films-0060",
+   "title": "What If The Earth Stopped Spinning For One Second?",
+   "idea": "The video shows a clay Earth and a small figure as the surface keeps moving while the globe suddenly slows. The payoff is the brutal wind, ocean surge, and shifting weight that real physics predicts from an instant stop.",
+   "hook": "A tiny person clings to a spinning blue Earth as the ground starts sliding away.",
+   "subarea": "Earth physics",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0061",
+   "title": "What If You Opened Your Eyes In Space?",
+   "idea": "The video shows a cartoon face outside a visor as the eye itself changes shape in vacuum and glare. The payoff is how the eye is protected, and why the real danger is not the instant freeze movies love to show.",
+   "hook": "A wide eye floats in darkness while the lid tries to blink in empty space.",
+   "subarea": "Human body in space",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0062",
+   "title": "What Happens If A Balloon Grows Too Big In A Plane?",
+   "idea": "The video shows a balloon expanding through the cabin as outside pressure drops with altitude. The payoff is the volume jump, the skin tension, and why it can burst before the plane even reaches cruising height.",
+   "hook": "A bright balloon swells in a seat row as the cabin climbs upward.",
+   "subarea": "Pressure and gases",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0063",
+   "title": "What If A Truck Tire Lost Air At High Speed?",
+   "idea": "The video shows a rolling tire deforming more and more as pressure falls and heat rises. The payoff is how the sidewall flexes itself apart and why blowouts become violent instead of slow.",
+   "hook": "A spinning tire starts to wobble while the rubber bulges at the bottom.",
+   "subarea": "Motion and materials",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0064",
+   "title": "What If A Magnet Fell Through Copper Pipe?",
+   "idea": "The video shows a magnet dropping inside a pipe, slowing as invisible currents form around it. The payoff is the eddy current brake effect, with the magnet falling strangely slow without touching anything.",
+   "hook": "A magnet enters a metal tube and immediately starts falling like it's underwater.",
+   "subarea": "Electromagnetism",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0065",
+   "title": "What If Ice Melted From The Bottom Up?",
+   "idea": "The video shows a frozen block heated from below while the top still looks solid. The payoff is density and convection doing the work, so the ice can lose its base before the top seems ready at all.",
+   "hook": "A clear ice block hangs over a warm plate while the underside turns cloudy first.",
+   "subarea": "Thermal physics",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0066",
+   "title": "What Happens If Saltwater Freezes On Skin?",
+   "idea": "The video shows a hand dipped in icy brine as crystals race across the surface. The payoff is why salt lowers freezing point but can still cause brutal cold injury through rapid heat loss.",
+   "hook": "A hand lowers into slushy water and a white crust starts racing over the fingers.",
+   "subarea": "Human body and chemistry",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0067",
+   "title": "What If A House Was Hit By A Shock Wave?",
+   "idea": "The video shows a small model house with curtains, windows, and walls flexing in one pressure pulse. The payoff is how blast waves push air, not flames, and why openings matter so much.",
+   "hook": "A sudden red ripple slams into a tiny house and the windows jump first.",
+   "subarea": "Physics of impacts",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0068",
+   "title": "What If A Metal Spoon Got Hot Enough To Glow?",
+   "idea": "The video shows a spoon heating from dull red to bright orange while a hand pulls back. The payoff is blackbody glow, metal temperature, and why color is the first visible clue before melting starts.",
+   "hook": "A spoon in a blue studio turns from silver to red without ever touching flame on screen.",
+   "subarea": "Heat and radiation",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0069",
+   "title": "What If Your Heart Had To Pump Upside Down?",
+   "idea": "The video shows a stylized body flipping as blood shifts in the vessels and pressure changes. The payoff is why veins, valves, and gravity make sustained upside-down circulation hard but not instantly impossible.",
+   "hook": "A cartoon body hangs upside down while blood pools toward the head.",
+   "subarea": "Human body and circulation",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0070",
+   "title": "What Happens If A Soap Bubble Hits Dry Air?",
+   "idea": "The video shows a single bubble floating through changing humidity until its film thins and shivers. The payoff is evaporation, surface tension loss, and the exact reason the bubble shrinks before it vanishes.",
+   "hook": "A lone soap bubble drifts under a dry blue sky and starts trembling at the rim.",
+   "subarea": "Surface tension and fluids",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0071",
+   "title": "What If A Bridge Caught A Perfect March?",
+   "idea": "The video shows tiny marching figures stepping in rhythm across a bridge that begins to sway more each beat. The payoff is resonance, where matching steps can feed the motion instead of canceling it.",
+   "hook": "A little bridge starts to bounce as the feet land in perfect sync.",
+   "subarea": "Waves and resonance",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0072",
+   "title": "What If A Peanut Butter Sandwich Fell Upside Down?",
+   "idea": "The video shows a sandwich tipping off a table and rotating toward the floor in slow motion. The payoff is why gravity, table height, and rotation decide whether the sticky side lands first, instead of luck.",
+   "hook": "A sandwich slips off a tabletop and spins toward the ground in one clean arc.",
+   "subarea": "Everyday physics",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0073",
+   "title": "What Happens If Metal Rusts In One Night?",
+   "idea": "The video shows a shiny steel object wetting, then speckling with orange patches as oxygen and water attack the surface. The payoff is how corrosion starts at microscopic weak spots and spreads into a structural problem.",
+   "hook": "A bright metal part wakes up speckled orange after a single damp night.",
+   "subarea": "Chemistry and corrosion",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0074",
+   "title": "What If A Drop Of Water Boiled In Vacuum?",
+   "idea": "The video shows one droplet in a chamber with bubbles forming everywhere at once. The payoff is that boiling can happen at room temperature when pressure drops enough, because boiling is about pressure, not just heat.",
+   "hook": "A water droplet sits in empty space and suddenly blooms into a cloud of bubbles.",
+   "subarea": "Pressure and phase change",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0075",
+   "title": "What If A Human Sneezed In Slow Motion?",
+   "idea": "The video shows a face and a stream of droplets stretching, splitting, and bouncing through air. The payoff is the fluid dynamics of a sneeze cloud and why the first droplets travel farthest and fastest.",
+   "hook": "A face pinches tight and a spray of droplets launches forward in slow motion.",
+   "subarea": "Human body and fluids",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0076",
+   "title": "What Happens If Lightning Strikes Sand?",
+   "idea": "The video shows a sand surface flashing, melting, and freezing into glassy tubes. The payoff is fulgurite formation, where a lightning channel welds grains together into natural glass.",
+   "hook": "A bolt hits a sandy patch and a glassy crack blossoms underground.",
+   "subarea": "Geology and extreme heat",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0077",
+   "title": "What If A Rocket Launched From Water?",
+   "idea": "The video shows a small rocket firing from a submerged start, then punching through the surface. The payoff is the huge drag and pressure change that make water launch far harder than air.",
+   "hook": "A rocket nozzle bubbles under water before blasting a spray column upward.",
+   "subarea": "Aerospace and fluid dynamics",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0078",
+   "title": "What Happens If A Fish Is Dropped From A Height?",
+   "idea": "The video shows a fish falling through air, twisting as its body and fins handle a medium it never evolved for. The payoff is the sharp limit of water support and how impact speed, not just height, determines the outcome.",
+   "hook": "A fish drops from above and tumbles helplessly toward the ground.",
+   "subarea": "Animals and impact physics",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0079",
+   "title": "What If A Glacier Moved Under A Tiny Village?",
+   "idea": "The video shows a small village model slowly riding on creeping ice that cracks and flows like thick plastic. The payoff is glacier movement, where solid ice still moves under its own weight over time.",
+   "hook": "A tiny house sits on a sheet of ice that starts sliding downhill by itself.",
+   "subarea": "Earth science",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0080",
+   "title": "What If A Glass Bottle Froze Solid?",
+   "idea": "The video shows water inside a bottle expanding as ice crystals push outward on the glass. The payoff is why freezing can crack the container from internal pressure long before the ice looks dangerous.",
+   "hook": "A bottle’s contents whiten from the bottom while the glass starts straining outward.",
+   "subarea": "Materials and phase change",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0081",
+   "title": "What Happens If Your Blood Sugar Crashes Fast?",
+   "idea": "The video shows a stylized body as the brain and muscles lose fuel and movement gets shaky. The payoff is the visible cascade of low glucose, from trembling to confusion, without turning it into a medical scare sketch.",
+   "hook": "A cartoon person’s hands start shaking as the body light inside dims.",
+   "subarea": "Human body and metabolism",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0082",
+   "title": "What If A Sound Wave Hit A Window Just Right?",
+   "idea": "The video shows a pane flexing as a sound pulse builds at the right frequency and amplitude. The payoff is how resonance can make a window vibrate violently even though the sound itself is invisible.",
+   "hook": "A window rattles once, then starts bending in the beat of a deep bass pulse.",
+   "subarea": "Waves and acoustics",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0083",
+   "title": "What Happens If Lava Meets Ocean Water?",
+   "idea": "The video shows hot lava hissing and breaking apart as seawater flashes to steam around it. The payoff is explosive cooling, steam expansion, and why the edge of the flow can fragment so violently.",
+   "hook": "A glowing lava blob hits blue water and a white blast erupts around it.",
+   "subarea": "Geology and phase change",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0084",
+   "title": "What If A Person Held Their Breath Too Long?",
+   "idea": "The video shows a person’s chest rising, then a body reacting to carbon dioxide buildup and oxygen dropping. The payoff is why the urge to breathe comes from CO2 first, not from oxygen disappearing instantly.",
+   "hook": "A person clamps their mouth shut as a timer starts and their chest trembles.",
+   "subarea": "Human body and respiration",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0085",
+   "title": "What Happens If A Paper Airplane Enters A Turbulent Draft?",
+   "idea": "The video shows a paper plane gliding smoothly, then bucking as swirling air rolls under one wing. The payoff is how tiny changes in airflow can flip lift into chaos and send the plane spinning.",
+   "hook": "A paper airplane sails forward until one hidden swirl kicks its nose sideways.",
+   "subarea": "Aerodynamics",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0086",
+   "title": "What If A Candle Burned In Pure Oxygen?",
+   "idea": "The video shows a normal flame suddenly getting taller, brighter, and more aggressive in a richer oxygen environment. The payoff is combustion chemistry and why extra oxygen makes fire faster without adding fuel.",
+   "hook": "A small candle flares hard as a clear chamber floods with oxygen.",
+   "subarea": "Chemistry and combustion",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0087",
+   "title": "What Happens If A Penguin Overheats?",
+   "idea": "The video shows a penguin-like body in motion, panting and spreading heat as its insulation traps too much warmth. The payoff is the tradeoff of thick feathers: great for cold, bad for dumping heat.",
+   "hook": "A cartoon penguin waddles under bright light and starts opening its wings wide.",
+   "subarea": "Animals and thermoregulation",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
+  },
+  {
+   "id": "zach-3d-films-0088",
+   "title": "What If A Giant Raindrop Fell From The Clouds?",
+   "idea": "The video shows a huge droplet trying to stay together as air resistance shreds it into smaller drops. The payoff is why nature limits raindrop size, and how drag beats surface tension before the drop gets monster-sized.",
+   "hook": "A giant water drop falls from the sky and starts flattening in the wind.",
+   "subarea": "Weather physics",
+   "status": "unused",
+   "created": "2026-12-19T07:49:36+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0705286c2058c69b006b26370692e887d194447f280e662c3b",
+    "batch": "b-20261219-074936"
+   },
+   "history": [
+    {
+     "at": "2026-12-19T07:49:36+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261219-074936"
+    }
+   ]
   }
  ]
 }
