@@ -220,7 +220,7 @@ function kword(text, tin, tout, acc, cnt) {
   tl.fromTo(ch, { yPercent: 105, opacity: 1, rotation: 10 }, { yPercent: 0, rotation: 0, duration: .45, ease: 'back.out(1.8)', stagger: .035, immediateRender: false }, tin);
   tl.set(ch, { opacity: 1 }, tin);
   if (cnt) { const [a, b, n] = cnt; count(tin, .7, a, b, (v) => { String(Math.round(v)).padStart(n, ' ').split('').forEach((c, i) => { ch[i].textContent = c; }); }); }
-  if (tout != null) tl.to(ch, { yPercent: -105, duration: .22, ease: 'power3.in', stagger: .015 }, Math.max(tout - .25, tin + .3));   // never before it is in
+  if (tout != null) tl.to(ch, { yPercent: -105, opacity: 0, duration: .22, ease: 'power3.in', stagger: .015 }, Math.max(tout - .25, tin + .3));   // never before it is in; opacity: descenders (commas) peek below the clip
 }
 
 // ---------- captions (chunks from build.py, emphasis in amber) + timeline registration ----------

@@ -8,7 +8,7 @@
    "idea": "Show a fuel counter dropping as the jet descends, then layer in the runway distance and landing-weight limits. The payoff is a simple visual for why long-haul jets often arrive much lighter than they took off.",
    "hook": "A fuel number is falling fast over a landing airplane.",
    "subarea": "data over time",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -21,6 +21,16 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-19T20:46:22+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-19T21:03:31+00:00",
+     "status": "in_production",
+     "note": "video too-heavy-to-land"
     }
    ]
   },

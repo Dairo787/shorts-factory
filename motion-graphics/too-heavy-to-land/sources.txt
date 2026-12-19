@@ -1,0 +1,5 @@
+Sources:
+Boeing, 747-400 Airplane Characteristics for Airport Planning, D6-58326-1 Rev F (December 2024), section 2.1.1 (747-400 with CF6-80C2B1 engines, heaviest weight option): https://www.boeing.com/content/dam/boeing/v2/airports/acaps/747-400_Rev_F.pdf
+Boeing Commercial Airplanes, In-Flight Fuel Jettison Capability (Airport Compatibility, 2014): https://www.boeing.com/content/dam/boeing/v2/airports/faq/fueldump.pdf
+14 CFR 25.1001, Fuel jettisoning system: https://www.law.cornell.edu/cfr/text/14/25.1001
+The weight-over-time line is an illustrative example flight, not flight data.
