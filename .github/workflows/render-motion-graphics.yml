@@ -1,0 +1,116 @@
+# InfoMotion Daily (motion-graphics): a push that adds or changes motion-graphics/<slug>/story.js or script.txt narrates it
+# with Mark (Inworld, secret INWORLD_API_KEY), renders it (motion-graphics/make.sh), writes the post caption
+# (agents/captions.py, secret OPENAI_API_KEY), attaches the .mp4, caption and contact sheet to a Release, keeps the paid
+# narration takes in the repo, then calls publish.yml. While agents/channels.json has "live": false for motion-graphics
+# the only post is a PRIVATE YouTube test upload (and only once YT_TOKEN_MOTION_GRAPHICS exists); the owner flips live.
+name: render-motion-graphics
+on:
+  push:
+    branches: [main]
+    paths: ['motion-graphics/*/story.js', 'motion-graphics/*/script.txt']
+  workflow_dispatch:
+    inputs:
+      slugs: { description: 'space-separated folder names under motion-graphics/', required: true }
+      publish: { description: 'call publish.yml after the release', type: boolean, default: true }
+permissions: { contents: write }
+concurrency: { group: render-motion-graphics, cancel-in-progress: false }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+      slug: ${{ steps.plan.outputs.slug }}
+      platforms: ${{ steps.plan.outputs.platforms }}
+      privacy: ${{ steps.plan.outputs.privacy }}
+      publish: ${{ steps.plan.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: tools
+        run: |
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund
+          python3 motion-graphics/engine/build.py selftest
+      - name: pick videos
+        id: pick
+        run: |
+          if [ -n "${{ inputs.slugs }}" ]; then V="${{ inputs.slugs }}"; else
+            V=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} 2>/dev/null | sed -nE 's#^motion-graphics/([^/]+)/(story\.js|script\.txt)$#\1#p' | sort -u | tr '\n' ' ')
+          fi
+          OK=""; for s in $V; do D=motion-graphics/$s
+            if [ "$s" != engine ] && [ -f $D/story.js ] && [ -f $D/script.txt ]; then OK="$OK $s"; else echo "::warning::skipped $s (no story.js or script.txt)"; fi
+          done
+          echo "videos=${OK# }" >> "$GITHUB_OUTPUT"; echo "videos:$OK"
+      - name: narrate (Mark on Inworld; only when narration is missing or a stand-in)
+        if: steps.pick.outputs.videos != ''
+        env: { INWORLD_API_KEY: '${{ secrets.INWORLD_API_KEY }}' }
+        run: |
+          for s in ${{ steps.pick.outputs.videos }}; do D=motion-graphics/$s
+            if [ ! -f $D/narration/voice.wav ] || [ -f $D/narration/ESTIMATE ]; then
+              rm -rf $D/narration/voice.wav $D/narration/ESTIMATE; python3 agents/narrate.py make $D --voice Mark; fi
+          done
+      - name: render
+        if: steps.pick.outputs.videos != ''
+        env: { CHROME_PATH: /usr/bin/google-chrome }
+        run: for s in ${{ steps.pick.outputs.videos }}; do motion-graphics/make.sh "$s"; done
+      - name: caption (agents/captions.py) plus the writer's sources
+        id: caption
+        if: steps.pick.outputs.videos != ''
+        env: { OPENAI_API_KEY: '${{ secrets.OPENAI_API_KEY }}' }
+        run: |
+          OK=""
+          for s in ${{ steps.pick.outputs.videos }}; do D=motion-graphics/$s; T=$(head -1 $D/title.txt 2>/dev/null || true)
+            if [ -n "$OPENAI_API_KEY" ] && python3 agents/captions.py motion-graphics --script $D/script.txt --video out/$s.mp4 --topic "$T" --out out/$s.txt; then
+              OK="$OK $s"
+            else
+              echo "::warning::$s: no caption written (OPENAI_API_KEY missing or captions.py failed); not published"; echo "${T:-$s}" > out/$s.txt
+            fi
+            [ -f $D/sources.txt ] && { echo; cat $D/sources.txt; } >> out/$s.txt
+          done
+          echo "ok=${OK# }" >> "$GITHUB_OUTPUT"
+      - name: release
+        id: release
+        if: steps.pick.outputs.videos != ''
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          T=infomotion-$(date -u +%Y%m%d-%H%M); F=""
+          for s in ${{ steps.pick.outputs.videos }}; do F="$F out/$s.mp4 out/$s.txt out/$s-sheet.jpg"; done
+          gh release create "$T" $F --title "InfoMotion Daily $(date -u +%Y-%m-%d)" \
+            --notes "Rendered by render-motion-graphics. Caption in the matching .txt, 12-frame contact sheet in the -sheet.jpg. Posting: publish.yml (private YouTube test only until channels.json marks motion-graphics live)."
+          echo "tag=$T" >> "$GITHUB_OUTPUT"
+      - name: keep the narration takes and caption logs (paid audio is never made twice)
+        if: steps.pick.outputs.videos != ''
+        run: |
+          git add motion-graphics/*/narration captions/history.jsonl topics/activity.jsonl agents/usage.jsonl 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git -c user.name=narration-bot -c user.email=narration-bot@users.noreply.github.com commit -q -m "InfoMotion narration takes and caption [skip ci]"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && exit 0; sleep $((i * 5)); done; exit 1
+      - name: posting plan
+        id: plan
+        if: steps.caption.outputs.ok != '' && (github.event_name != 'workflow_dispatch' || inputs.publish)
+        env: { YT: '${{ secrets.YT_TOKEN_MOTION_GRAPHICS }}' }
+        run: |
+          S=$(echo "${{ steps.caption.outputs.ok }}" | cut -d' ' -f1); echo "slug=$S" >> "$GITHUB_OUTPUT"
+          if [ "$(jq -r '.channels["motion-graphics"].live' agents/channels.json)" = true ]; then
+            echo "platforms=youtube instagram tiktok" >> "$GITHUB_OUTPUT"; echo "privacy=public" >> "$GITHUB_OUTPUT"; echo "publish=true" >> "$GITHUB_OUTPUT"
+          elif [ -n "$YT" ]; then
+            echo "platforms=youtube" >> "$GITHUB_OUTPUT"; echo "privacy=private" >> "$GITHUB_OUTPUT"; echo "publish=true" >> "$GITHUB_OUTPUT"
+            echo "not live: private YouTube test upload of $S only"
+          else
+            echo "publish=false" >> "$GITHUB_OUTPUT"; echo "::notice::not live and YT_TOKEN_MOTION_GRAPHICS not set: nothing posted"
+          fi
+  publish:
+    needs: render
+    if: needs.render.outputs.publish == 'true'
+    permissions: { contents: write }
+    uses: ./.github/workflows/publish.yml
+    with:
+      style: motion-graphics
+      tag: ${{ needs.render.outputs.tag }}
+      slug: ${{ needs.render.outputs.slug }}
+      platforms: ${{ needs.render.outputs.platforms }}
+      privacy: ${{ needs.render.outputs.privacy }}
+    secrets: inherit

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- InfoMotion Daily (motion-graphics) engine shell, 2026-12-19. House look of the approved GPS video
+     (comparison/eight-full/motion-graphics): deep navy, rounded scene card x 40-1040 y 290-1040 with a dot grid, flat shapes,
+     amber = key, cyan = signal, coral = loss/error; captions in the band y 1060-1240; Inter Tight 800 kinetic word below.
+     build.py fills __SPEC__ (words, lines, caps) and __DURATION__; mg.js holds the helpers; story.js draws one video. -->
+<style>
+@font-face{font-family:'Inter';font-weight:600;src:url(fonts/inter-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:700;src:url(fonts/inter-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(fonts/inter-tight-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'JB Mono';font-weight:500;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0E1430}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 70% at 50% 36%,#16214C 0%,#0E1430 62%,#0A0F26 100%)}
+svg#stage{position:absolute;left:0;top:0}
+#cap{position:absolute;left:40px;width:1000px;top:1060px;height:180px;display:flex;align-items:center;justify-content:center;text-align:center;font:800 88px/1 'Inter Tight';letter-spacing:-.025em;color:#fff;text-shadow:0 6px 0 rgba(4,7,20,.6);white-space:nowrap;opacity:0}
+#cap .em{color:#FFC23D}
+.kw{position:absolute;left:0;width:1080px;top:1268px;height:410px;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.kw .ln{overflow:hidden;white-space:nowrap;font-family:'Inter Tight';font-weight:800;letter-spacing:-.012em;line-height:.92;padding:0 .05em;color:#1C2758;-webkit-text-stroke:3px #33438A}
+.kw.acc .ln{color:rgba(255,194,61,.10);-webkit-text-stroke:4px #FFC23D}
+.kw .ch{display:inline-block;opacity:0}
+text{font-family:'Inter';font-weight:600}
+.mono{font-family:'JB Mono';font-weight:500}
+.big{font-family:'Inter Tight';font-weight:800}
+</style></head>
+<body>
+<div id="root">
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+  <clipPath id="cardClip"><rect x="40" y="290" width="1000" height="750" rx="44"/></clipPath>
+  <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="2" fill="#1E2955"/></pattern>
+  <linearGradient id="earthG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D6FE6"/><stop offset=".25" stop-color="#2B55C4"/><stop offset="1" stop-color="#1D3A92"/></linearGradient>
+</defs>
+<rect x="40" y="290" width="1000" height="750" rx="44" fill="#131B3F"/>
+<rect x="40" y="290" width="1000" height="750" rx="44" fill="url(#dots)"/>
+<g clip-path="url(#cardClip)" id="scenes"></g>
+<rect x="40" y="290" width="1000" height="750" rx="44" fill="none" stroke="#27336A" stroke-width="3"/>
+<g id="over"></g>
+</svg>
+<div id="cap"></div>
+</div>
+<!-- preload every face so the first frame measures text right -->
+<div style="position:absolute;left:-9999px"><span style="font:600 10px Inter">.</span><span style="font:700 10px Inter">.</span><span style="font:800 10px 'Inter Tight'">.</span><span style="font:500 10px 'JB Mono'">.</span></div>
+<script>window.S = __SPEC__; window.DUR = __DURATION__;</script>
+<script src="vendor/gsap.min.js"></script>
+<script src="mg.js"></script>
+<script src="story.js"></script>
+<script>M.finish();</script>
+</body></html>
