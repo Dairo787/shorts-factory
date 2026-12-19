@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Poly Jitter engine page (lp.js + the video's story.js). three.js renders 360x640, shown 3x nearest-neighbour at 1080x1920.
+     Captions and name labels: Inter 700 (OFL). The look is the approved Pig War comparison reel (2026-12-11). -->
+<style>
+@font-face{font-family:'Inter';font-weight:700;src:url(fonts/inter-700-normal.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#6a9cd0}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#6a9cd0;font-family:'Inter',sans-serif}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+#ov{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0;background:#fff}
+/* caption: small yellow lowercase, thin black outline, centred in the 1060-1240 band */
+#cap{position:absolute;left:40px;width:1000px;top:1118px;height:60px;text-align:center;font:700 52px/60px 'Inter';color:#fff21a;letter-spacing:.04em;
+  text-transform:lowercase;white-space:nowrap;
+  text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000,0 -3px 0 #000,0 3px 0 #000,-3px 0 0 #000,3px 0 0 #000,0 4px 0 #000}
+#cap .em{color:#ff8a24}
+#label{position:absolute;left:108px;top:346px;font:700 54px/1 'Inter';color:#fff6dc;white-space:pre;letter-spacing:.02em;
+  text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000,0 -3px 0 #000,0 3px 0 #000,-3px 0 0 #000,3px 0 0 #000,0 5px 0 #000}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<div id="root">
+<canvas id="c" width="360" height="640"></canvas>
+<div id="ov"></div>
+<div id="label"></div>
+<div id="cap"></div>
+</div>
+<script>window.DATA = __DATA__;</script>
+<script type="module">
+import './lp.js';
+import './story.js';
+window.LP.finish();
+</script>
+</body></html>
