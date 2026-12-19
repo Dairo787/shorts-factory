@@ -126,3 +126,5 @@
 {"at": "2026-12-19T07:49:36+00:00", "agent": "topic-intelligence", "action": "save", "channel": "zach-3d-films", "message": "saved 29 topics; 29 unused now", "batch": "b-20261219-074936"}
 {"at": "2026-12-19T07:50:09+00:00", "agent": "topic-intelligence", "action": "caption-retry", "channel": "low-poly", "message": "the message must be one line of at most 150 characters; no hashtags inside the message"}
 {"at": "2026-12-19T07:50:10+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "low-poly", "message": "caption saved for the-pig-war.mp4: \"One pig, one island, and two empires on the brink.\"", "usd": 0.00051}
+{"at": "2026-12-19T07:50:33+00:00", "agent": "topic-intelligence", "action": "caption-retry", "channel": "stick-figure", "message": "the message must be one line of at most 150 characters"}
+{"at": "2026-12-19T07:50:34+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "stick-figure", "message": "caption saved for jam-from-nowhere.mp4: \"Traffic jams can be born from tiny slowdowns.\"", "usd": 0.00045}
