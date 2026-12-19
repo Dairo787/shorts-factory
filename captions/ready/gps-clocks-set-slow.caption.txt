@@ -1,0 +1,2 @@
+GPS clocks are set slow on purpose, so relativity won’t throw off your location.
+#GPS #satellites #relativity #Einstein #atomicclock
