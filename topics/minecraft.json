@@ -8,7 +8,7 @@
    "idea": "Show a steep mountain rail line being assembled in blocky sections, with the track, supports, and gear teeth dropping into place as the slope gets steeper. The payoff is the train actually climbing the impossible grade in a clean side view.",
    "hook": "A tiny train sits at the base of a cliff while the first rail blocks snap into a near-vertical slope.",
    "subarea": "Real things built block by block",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -31,6 +31,16 @@
      "at": "2026-12-20T06:09:59+00:00",
      "status": "unused",
      "note": "no video 2026-12-20: session network policy blocks every source host (asme.org, pilatus.ch, wikipedia, britannica, nps.gov); topic is fit, true angle = Pilatus Railway 48% max grade, Locher sideways rack"
+    },
+    {
+     "at": "2026-12-20T18:54:14+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-20T19:13:50+00:00",
+     "status": "in_production",
+     "note": "video pilatus-sideways-teeth"
     }
    ]
   },
@@ -53,6 +63,16 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T19:09:48+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-20T19:09:54+00:00",
+     "status": "unused",
+     "note": "fit (real: SR 520 Evergreen Point floating bridge, pontoons); held back for format rotation: build format already 2 in a row (hoover-dam, pilatus-sideways-teeth)"
     }
    ]
   },
@@ -75,6 +95,16 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T19:09:51+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-20T19:09:55+00:00",
+     "status": "unused",
+     "note": "fit (real: segmented telescope mirrors); held back for format rotation: build format already 2 in a row"
     }
    ]
   },
@@ -84,7 +114,7 @@
    "idea": "Show a frozen roadway forming in stages, with ice blocks spreading across water and trucks following the path as it hardens. The payoff is the road holding just long enough before the thaw begins at the edge of frame.",
    "hook": "Bare water and snowbanks fill the shot, then the first ice slab slams down with a crack.",
    "subarea": "Real things built block by block",
-   "status": "unused",
+   "status": "reserved",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -97,6 +127,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T19:09:51+00:00",
+     "status": "reserved",
+     "note": "taken for production"
     }
    ]
   },
