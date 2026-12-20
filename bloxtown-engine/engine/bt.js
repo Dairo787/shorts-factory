@@ -559,7 +559,8 @@ function door(h, keys) { doorKeys.push({ h, keys }); const k = keys.find((x) => 
 function updateProps(t) {
   for (const L of lightKeys) {
     const v = lightLevel(L, t), h = L.h;
-    h.bulbM.emissiveIntensity = 3.2 * v; h.halo.material.opacity = .95 * v; h.halo.scale.setScalar(3.2 + v * (L.o.big ? 3 : 0));
+    const dayK = curLook === 'morning' || curLook === 'golden' ? .3 : 1;   // a porch glow is faint in daylight
+    h.bulbM.emissiveIntensity = 3.2 * v; h.halo.material.opacity = .95 * v * dayK; h.halo.scale.setScalar(3.2 + v * (L.o.big ? 3 : 0));
     h.poolF.material.opacity = .55 * v; h.poolW.material.opacity = .5 * v;
   }
   for (const d of doorKeys) {
