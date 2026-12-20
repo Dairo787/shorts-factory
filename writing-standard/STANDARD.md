@@ -1,6 +1,6 @@
 # Master scriptwriting and storytelling standard
 
-> **WireFocus (channel `minimalistic-graphics`):** also follow `wirefocus.md` (owner direction 2026-12-16: facts that feel personal, plain-language facts, open loops, 45 to 60 s, dollars only). For WireFocus it wins where it differs from this file.
+> **WireFocus (channel `minimalistic-graphics`):** also follow `wirefocus.md` (owner direction 2026-12-16: facts that feel personal, plain-language facts, open loops, 45 to 60 s, dollars only; since 2026-12-20 about 2 of 3 videos are motivation videos and swearing is allowed within limits: `wirefocus.md` sections 10 and 11). For WireFocus it wins where it differs from this file.
 
 Version 1.1, 2026-12-07 (rule change R-001: the scorecard is advisory; mandatory requirements and a creative review decide; audience numbers are the final measure). Version 1.0 written 2026-12-05. For short-form animated videos of 35 to 45 seconds (YouTube Shorts, TikTok, Reels).
 

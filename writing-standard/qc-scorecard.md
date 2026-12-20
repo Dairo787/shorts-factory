@@ -1,6 +1,6 @@
 # Quality control and scorecard
 
-> **WireFocus (channel `minimalistic-graphics`):** also follow `wirefocus.md` (owner direction 2026-12-16: facts that feel personal, plain-language facts, open loops, 45 to 60 s, dollars only). For WireFocus it wins where it differs from this file.
+> **WireFocus (channel `minimalistic-graphics`):** also follow `wirefocus.md` (owner direction 2026-12-16: facts that feel personal, plain-language facts, open loops, 45 to 60 s, dollars only; since 2026-12-20 about 2 of 3 videos are motivation videos and swearing is allowed within limits: `wirefocus.md` sections 10 and 11). For WireFocus it wins where it differs from this file.
 
 Part of the [master standard](STANDARD.md). Version 1.1 (2026-12-07, rule change R-001).
 
@@ -161,6 +161,8 @@ The automatic rejections are the specific failures behind M1-M5. Any one stops t
 | R9 | **Unsafe content.** Instructions for a dangerous act, medical advice, or a safety claim without an official source |
 
 The score has no pass mark. A low category is a reason to look closely in the creative review, not a verdict.
+
+**WireFocus only (channel `minimalistic-graphics`, 2026-12-20).** A WireFocus motivation script (`wirefocus.md` section 10) passes M1 and M2 with no surprising fact and an empty or short ledger when it states no facts: opinions and pushes said to the viewer need no ledger row, while every fact, number, story or quote still does. For a motivation script, R7 does not cover the push to act or the payoff line; it still covers greetings, announcements, summaries and requests to like, follow, comment or share. The reviewer also checks the swearing rule (`wirefocus.md` section 11, checklist item 6) with line ids; a failure blocks like a failed mandatory requirement. Other channels are unchanged.
 
 ## 5. Revise and rescore
 

@@ -1,6 +1,6 @@
 # Narration
 
-> **WireFocus (channel `minimalistic-graphics`):** also follow `wirefocus.md` (owner direction 2026-12-16: facts that feel personal, plain-language facts, open loops, 45 to 60 s, dollars only). For WireFocus it wins where it differs from this file.
+> **WireFocus (channel `minimalistic-graphics`):** also follow `wirefocus.md` (owner direction 2026-12-16: facts that feel personal, plain-language facts, open loops, 45 to 60 s, dollars only; since 2026-12-20 about 2 of 3 videos are motivation videos and swearing is allowed within limits: `wirefocus.md` sections 10 and 11). For WireFocus it wins where it differs from this file.
 
 Part of the [master standard](STANDARD.md). How a line is written so that it sounds like a person talking, survives a synthetic voice, and gives the animator something to show.
 

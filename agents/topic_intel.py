@@ -7,6 +7,7 @@ candidate: it still has to pass the channel's research, script and creative chec
 
     python3 agents/topic_intel.py check                    # count each queue (no API call)
     python3 agents/topic_intel.py replenish [style ...]    # request 30 for every queue under 10 unused
+    python3 agents/topic_intel.py replenish <style>:<n>    # request n for that queue now, however many are unused
     python3 agents/topic_intel.py reserve <style>          # take the oldest unused topic (prints it as JSON)
     python3 agents/topic_intel.py set <style> <topic id> <status> [note]
     python3 agents/topic_intel.py selftest                 # dedupe and queue logic, no API call
@@ -108,12 +109,12 @@ SYSTEM = ('You are the topic researcher for one short-form video channel (YouTub
           'no invented facts, no claims you could not source. Follow the brief strictly.')
 
 
-def request(style: str, q: dict) -> list[dict]:
+def request(style: str, q: dict, n: int = BATCH) -> list[dict]:
     brief = (BRIEFS / f'{style}.md').read_text()
     history = [f"{t['title']} ({t['status']})" for t in q['topics']]
     user = (f"CHANNEL BRIEF\n{brief}\n\nTOPICS ALREADY IN THIS CHANNEL'S QUEUE (any status; do not repeat or rephrase "
             f"them):\n" + ('\n'.join(history) or '(none yet)') +
-            f"\n\nTASK: propose {BATCH} new, original topics for {CHANNELS[style]}. Spread them across the sub-areas and "
+            f"\n\nTASK: propose {n} new, original topics for {CHANNELS[style]}. Spread them across the sub-areas and "
             "story shapes the brief allows, as evenly as the niche allows: no sub-area in more than 4 topics, no central "
             "object or metaphor (a jar, a clock, a door...) in more than 2 topics, and no two topics with the same core idea. "
             "For each: title (the working video title in Title Case, not capitals, under 70 characters), idea (two sentences: what the video shows and the payoff), hook (the "
@@ -133,14 +134,16 @@ def add(q: dict, keep: list[dict], batch: str) -> None:
 
 
 def replenish(styles: list[str]) -> None:
-    for style in styles or CHANNELS:
+    for arg in styles or CHANNELS:
+        style, _, n = arg.partition(':')  # 'style:20' = ask for 20 now (owner-approved top-up), even if not low
         q = load(style); c = counts(q)
         log('check', style, f"{c['unused']} unused, {c['reserved']} reserved, {c['in_production']} in production, {c['published']} published", counts=c)
-        if c['unused'] >= LOW:
+        if c['unused'] >= LOW and not n:
             continue
-        log('replenish', style, f"reserve low ({c['unused']} < {LOW}): requesting {BATCH} topics")
+        n = int(n or BATCH)
+        log('replenish', style, f"requesting {n} topics" + ('' if c['unused'] >= LOW else f" (reserve low: {c['unused']} < {LOW})"))
         try:
-            proposals = request(style, q)
+            proposals = request(style, q, n)
         except oai.BudgetExceeded as e:
             log('error', style, str(e)); return
         keep, drop = review(q, proposals, style)

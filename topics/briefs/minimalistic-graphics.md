@@ -1,33 +1,45 @@
 # WireFocus (minimalistic-graphics)
 
 ## Format
-- Minimal glowing graphics, 9:16: faceless glowing pawn figures on pure black. Each line has one centred subject and a literal prop or metaphor, such as cash vs a phone tap.
+- Minimal glowing graphics, 9:16: faceless glowing pawn figures on pure black. Each line has one centred subject and a literal prop or metaphor, such as an alarm clock, a staircase or cash vs a phone tap.
 - Narrated by Jessica in natural, conversational American English. The owner adds music.
-- Length: 45-60 s when the idea earns it, or less for simple ideas. Scripts have 14-22 one-sentence lines at about 3 words a second.
 - At most 1 character on screen. US dollars only.
 
-## Niche and direction
-Wealth, money, financial success, motivation, discipline, business, entrepreneurship and personal development. Each video pairs an interesting fact with a relatable everyday situation. Psychology can explain these subjects but does not lead.
+## Two kinds of video (owner, 2026-12-20)
+About 2 of every 3 WireFocus videos are **motivation** videos; the rest are **insight** videos.
+- **Motivation** (35-55 s): talks straight to the viewer ("you") about their goals: getting up and doing it, discipline, chasing a goal, finishing what they start, and the drive to build wealth and get rich. It starts in one concrete moment the viewer knows (the snooze button, the gym bag by the door, the business idea that has sat in a notes app for a year), builds intensity, and lands on one short payoff line. The glowing figure acts the moment out. Tough on excuses, never on people. Swearing is allowed where it lands.
+- **Insight** (45-60 s): pairs one interesting, verifiable fact or study with an everyday situation ("wait, I do that"), with open loops and a satisfying revelation.
+
+**Every topic's subarea starts with its kind:** `Motivation: <area>` or `Insight: <area>` (for example `Motivation: discipline`, `Motivation: building wealth`, `Insight: spending habits`). **About 3 of every 4 new topics are motivation topics**, because the queue still holds many insight topics from before this change.
 
 ## What makes a good topic here
-Keep a topic only if all 4 answers are yes:
+**Motivation topic:** all 4 yes:
+1. Is it about chasing a goal, discipline, getting up and doing the work, ambition, or building wealth?
+2. Is there one concrete everyday moment a glowing figure can act out?
+3. Is there one push: a single thing the viewer can do today?
+4. Is the angle fresh: not a slogan or a stock motivational phrase?
+
+**Insight topic:** all 4 yes:
 1. Is it about money, ambition, discipline, business or a better life?
 2. Is there one genuinely interesting fact, finding, principle or calculation behind it?
 3. Will viewers think "wait, I do that"?
 4. Could the takeaway change a decision this week?
+An insight topic must name the kind of verifiable fact or study it rests on: a published experiment, a large survey, official data, or a calculation labelled as illustrative. Never stretch a finding to make the hook stronger.
 
-**Every topic must name the kind of verifiable fact or study it rests on:** a published experiment, a large survey, official data, or a calculation labelled as illustrative. Claims are research-backed where relevant. Never stretch a finding to make the hook stronger.
+The hook has to be strong without giving the ending away. Hooks are concrete scenes or sharp claims, never slogans.
 
-The hook has to be strong without giving the ending away. Open loops build curiosity, and each loop closes on a satisfying revelation. A flexible order: hook, relatable moment, discovery, what it means, takeaway.
+## Wealth motivation: mindset and action only
+Building skills, earning more, spending less than you earn, starting the business, saving and investing steadily, patience. Never a promised return, a named stock, coin, fund or app, "get rich quick", income claims, trading or gambling, or quitting a job as advice.
 
 ## Variety
-Spread topics across money, financial independence, ambition, discipline, business and personal development. Vary the type of evidence and the situation (examples: a raise that vanishes, paying by phone, a friend's new car, "I'll start next month").
+Spread motivation topics across: getting up early and starting, discipline when motivation is gone, finishing what you start, excuses and "someday", fear of looking stupid, comparison and envy, building wealth slowly, earning more through skill, owning instead of renting your time, starting the business, the long boring middle of a goal, small daily reps. Spread insight topics across money, financial independence, ambition, discipline, business and personal development. Each topic has its own central image; no image in more than 2 topics.
 
 ## Avoid
 - Academic-sounding narration: researcher names, years or jargon.
-- Generic motivational content and slogan endings.
+- Stock motivational slogans ("rise and grind", "your future self will thank you", "trust the process", "millionaire mindset") and quote-poster content.
 - Fake suspense ("but here's the thing").
 - Off-niche topics: The Form Decides was rejected for this.
+- Anything that sells a way to get rich fast.
 
 ## Already made or planned
 The Form Decides
