@@ -1129,6 +1129,204 @@
      "note": "added from batch b-20261220-043630"
     }
    ]
+  },
+  {
+   "id": "minimalistic-graphics-0050",
+   "title": "The Laptop Closed at 11:00 P.M.",
+   "idea": "A glowing pawn figure sits frozen in front of a closed laptop while the room is dark except for the screen glow. The payoff is that the work you avoid at night is usually the exact thing that would make tomorrow easier.",
+   "hook": "It’s 11:00 p.m., and the laptop is still shut.",
+   "subarea": "Motivation: starting the work",
+   "status": "unused",
+   "created": "2026-12-20T04:37:21+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f68e304b2c8e4fe006b275b7b49c887d2bd07babb058ad376",
+    "batch": "b-20261220-043721"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:37:21+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043721"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0051",
+   "title": "The First Ugly Version Wins",
+   "idea": "A figure reveals a messy sketch, then replaces it with a second, slightly better version, then a third. The payoff is that progress usually starts as something embarrassing, and shipping that first rough version breaks the stall.",
+   "hook": "This is the version nobody wants to show.",
+   "subarea": "Motivation: finishing what you start",
+   "status": "unused",
+   "created": "2026-12-20T04:37:21+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f68e304b2c8e4fe006b275b7b49c887d2bd07babb058ad376",
+    "batch": "b-20261220-043721"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:37:21+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043721"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0052",
+   "title": "The Receipt That Turns Into Rent",
+   "idea": "A pawn figure holds a tiny receipt in one hand and a stack of bills in the other, showing how small spending adds up against real goals. The payoff is that one skipped impulse purchase can become money for rent, debt, or savings this week.",
+   "hook": "That receipt looks tiny until it isn’t.",
+   "subarea": "Motivation: building wealth",
+   "status": "unused",
+   "created": "2026-12-20T04:37:21+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f68e304b2c8e4fe006b275b7b49c887d2bd07babb058ad376",
+    "batch": "b-20261220-043721"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:37:21+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043721"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0053",
+   "title": "The Gym Shoes By The Bed",
+   "idea": "A glowing figure steps into gym shoes placed right beside the bed instead of reaching for the phone. The payoff is that making the first move stupidly easy is often what decides whether the workout happens.",
+   "hook": "The shoes are already there.",
+   "subarea": "Motivation: discipline",
+   "status": "unused",
+   "created": "2026-12-20T04:37:21+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f68e304b2c8e4fe006b275b7b49c887d2bd07babb058ad376",
+    "batch": "b-20261220-043721"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:37:21+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043721"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0054",
+   "title": "The Draft Folder Nobody Opens",
+   "idea": "A figure opens a file named draft, pauses, then finally hits send on a simple finished version. The payoff is that unfinished ideas do not become wins until you let them be seen.",
+   "hook": "Your draft folder is full for a reason.",
+   "subarea": "Motivation: starting the business",
+   "status": "unused",
+   "created": "2026-12-20T04:37:21+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f68e304b2c8e4fe006b275b7b49c887d2bd07babb058ad376",
+    "batch": "b-20261220-043721"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:37:21+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043721"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0055",
+   "title": "The One Skill That Raises Your Hourly Value",
+   "idea": "A pawn figure practices one skill beside a simple pay meter graphic, showing how the same hour can become more valuable over time. The payoff is that building a skill is often the cleanest way to earn more without working more hours.",
+   "hook": "Same hour. Different price.",
+   "subarea": "Motivation: earning more through skill",
+   "status": "unused",
+   "created": "2026-12-20T04:37:21+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f68e304b2c8e4fe006b275b7b49c887d2bd07babb058ad376",
+    "batch": "b-20261220-043721"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:37:21+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043721"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0056",
+   "title": "Why People Spend More After Seeing Other People Buy",
+   "idea": "A figure stares at a glowing phone feed while a cart fills beside it, making the comparison loop visible. The insight rests on published research on social comparison and spending, showing how other people’s purchases can push your own up without you noticing.",
+   "hook": "You weren’t shopping until you saw that post.",
+   "subarea": "Insight: spending habits",
+   "status": "unused",
+   "created": "2026-12-20T04:37:21+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f68e304b2c8e4fe006b275b7b49c887d2bd07babb058ad376",
+    "batch": "b-20261220-043721"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:37:21+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043721"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0057",
+   "title": "The Boring Middle Is Where Goals Usually Break",
+   "idea": "A pawn figure climbs a long staircase that looks identical step after step, with no finish line in sight. The payoff is that most goals fail not at the start, but in the long middle when nothing feels dramatic and the only move is to keep going.",
+   "hook": "This part is where people quit.",
+   "subarea": "Motivation: consistency",
+   "status": "unused",
+   "created": "2026-12-20T04:37:21+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f68e304b2c8e4fe006b275b7b49c887d2bd07babb058ad376",
+    "batch": "b-20261220-043721"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:37:21+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043721"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0058",
+   "title": "The Tab That Makes Spending Feel Too Easy",
+   "idea": "A glowing figure taps a phone while a tab count rises beside it, showing how friction disappears when payment is one touch away. The insight rests on a verified finding from payment-behavior research: when paying feels effortless, people tend to spend more and notice it less.",
+   "hook": "One tap, and the money already feels gone.",
+   "subarea": "Insight: payment behavior",
+   "status": "unused",
+   "created": "2026-12-20T04:37:21+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0f68e304b2c8e4fe006b275b7b49c887d2bd07babb058ad376",
+    "batch": "b-20261220-043721"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:37:21+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043721"
+    }
+   ]
   }
  ]
 }
