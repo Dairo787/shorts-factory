@@ -24,12 +24,14 @@
 //           tree(set,x,z,s) lamp(set,x,z,side) fence(set,x0,x1,z) car(set,x,z,color,yaw) box(set, mat, x,y,z, sx,sy,sz)
 //  light    porchLight(house, [[t, level], ...]) level 0..1 over time (keyframes; 'flick' adds flicker); a click + hum
 //           SFX on every 0->1 switch. door(house, [[t, angle], ...]) opens the door (creak SFX when it starts moving).
+//           windowLight(house, [[t, level, flicker], ...]) the house's windows glow 0..1 over time.
 //  looks    presets: 'dusk' 'night' 'morning' 'golden' (sky, sun, fill, fog, window glow, stars, moon)
 //  shots    shot({ t, set, look: 'night', cam: { on: actor|[x,y,z], at: 'head'|'chest'|'feet', size: 'wide'|'medium'|
 //           'close'|'xclose'|'full', side: deg (0 = in front of the actor), height: studs above the target, dist, fov,
 //           move: 'push'|'pull'|'drift'|'track'|'static'|'rise'|'orbit', amt }, grade: 'warm'|'cold'|null, flash: true })
 //           or cam: { pos: [x,y,z], look: [x,y,z], pos2, look2 } (raw, world coords of the set). A shot runs until the next.
-//  sound    sfx(t, kind, gain=1) kinds: step-grass step-wood step-path knock creak click hum bell whoosh pop birds crickets
+//  sound    (NOT in the mix since 2026-12-20: owner rule, only the narration and the Numbers loop. Kept for timing only.)
+//           sfx(t, kind, gain=1) kinds: step-grass step-wood step-path knock creak click hum bell whoosh pop birds crickets
 //           (ambiences by look are automatic: crickets at night, birds in the morning). __sfx is read by render.mjs.
 //  overlays caption = one spoken word at a time (automatic from the narration). flash(t), fade at the end automatic.
 import * as THREE from 'three';
@@ -555,6 +557,8 @@ function lightLevel(L, t) {
   // quick warm-up (no pop): 60 ms
   return v;
 }
+// windowLight(house, [[t, level, flicker], ...]): the house's windows glow 0..1 over time (overrides the look's window glow)
+const winKeys = []; function windowLight(h, keys) { winKeys.push({ h, keys: keys.map(([t, v, f]) => ({ t, v, f })) }); }
 function door(h, keys) { doorKeys.push({ h, keys }); const k = keys.find((x) => x[1] > 0); if (k) sfx(k[0], 'creak', 1, { set: h.set.name }); }
 function updateProps(t) {
   for (const L of lightKeys) {
@@ -563,6 +567,7 @@ function updateProps(t) {
     h.bulbM.emissiveIntensity = 3.2 * v; h.halo.material.opacity = .95 * v * dayK; h.halo.scale.setScalar(3.2 + v * (L.o.big ? 3 : 0));
     h.poolF.material.opacity = .55 * v; h.poolW.material.opacity = .5 * v;
   }
+  for (const W of winKeys) W.h.winM.emissiveIntensity = (LOOKS[curLook]?.win ?? 1) * 1.2 * lightLevel(W, t);
   for (const d of doorKeys) {
     let ang = 0; const K = d.keys;
     for (let i = 0; i < K.length; i++) { if (K[i][0] <= t) { const n = K[i + 1]; const a0 = K[i][1]; ang = a0; if (i > 0) { const p = K[i - 1]; ang = lerp(p[1], a0, easeIO((t - K[i][0]) / .9)); } } }
@@ -663,5 +668,5 @@ function finish() {
 }
 
 window.BT = { THREE, scene, camera, renderer, words, DUR, at, lineStart, lineEnd, lineWords, nLines, clamp, lerp, smooth, easeIO, hash, rnd, V, DEG,
-  plastic, canvasTex, noiseTex, box, cyl, sph, glow, pool, place, sets, street, house, shop, tree, lamp, fence, car, room, armchair, tableLamp, person, actors, act, porchLight, door,
+  plastic, canvasTex, noiseTex, box, cyl, sph, glow, pool, place, sets, street, house, shop, tree, lamp, fence, car, room, armchair, tableLamp, person, actors, act, porchLight, door, windowLight,
   shot, flash, sfx, LOOKS, finish, walkMat, roadMat, grassMat, shade };
