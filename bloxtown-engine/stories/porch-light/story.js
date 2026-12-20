@@ -111,7 +111,7 @@ act(B, [{ t: 0, do: 'place', set: 'home', at: sitB, yaw: 180 }, { t: 0, do: 'sit
 // Grandpa: the memory (suitcase), the doorway, the armchair, the hug, the morning visit (pie)
 { const [fx, fz] = doorStep(hB, 1.2);
   act(gpBag, [{ t: 0, do: 'place', set: 'home', at: [fx, fz], yaw: 180, hidden: true }, { t: T('not') - .02, do: 'place', set: 'home', at: [fx + .2, fz], yaw: 180 },
-    { t: T('not'), do: 'walk', path: [[fx, 15.8]], speed: 5.5, face: 'sad' }, { t: Math.min(T('moved') - .1, T('not') + 1), do: 'wave', yaw: 0, face: 'hopeful' },
+    { t: T('not'), do: 'walk', path: [[fx, 15.8], [fx, 10], [-8.5, 9.4]], speed: 4.5, face: 'sad' },
     { t: lineStart(4) - .02, do: 'idle', hidden: true }]); }
 act(gp, [{ t: 0, do: 'place', set: 'grand', at: gpDoor, yaw: 180, hidden: true }, { t: tOpened + .3, do: 'idle', face: 'hopeful', look: [gx, 4.4, porchB[1]] },
   { t: T('knock') + .05, do: 'idle', face: 'smile', look: [gx, 4.4, porchB[1]] },
@@ -142,7 +142,7 @@ S(t3, 'home', 'night', { pos: [6, 9, 2], look: [-2.4, 2.2, 17.5], pos2: [5, 8, 4
 S(T('turned'), 'home', 'night', { pos: [-1.3, 4.1, 17.6], look: bulb(hB), pos2: [-1, 4.3, 18.6], fov: 32 }, { tag: 'B dark bulb' });
 S(T('three'), 'home', 'night', { on: 'B', at: 'head', size: 'close', side: 15, move: 'push', amt: .12, lookY: .1 }, { lights: [{ at: [-2.6, 7, 10], i: 14, r: 14, color: '#9fb6ff' }], tag: 'B sad close' });
 S(T('not'), 'home', 'golden', { pos: [4, 4.5, 2], look: [-2.6, 4, 15], pos2: [3, 4.4, 4], fov: 40 }, { grade: 'warm', ext: 34, tag: 'memory wide' });
-S(T('moved'), 'home', 'golden', { pos: [-8.5, 4.8, 17.5], look: [-2.6, 4.4, 15.6], pos2: [-8, 4.8, 17.2], fov: 34 }, { grade: 'warm', tag: 'memory grandpa waves' });
+S(T('moved'), 'home', 'golden', { on: 'gpBag', at: 'chest', size: 'full', side: 165, height: 1.2, move: 'track' }, { grade: 'warm', tag: 'memory grandpa waves' });
 S(T('across'), 'home', 'golden', { on: 'B', at: 'chest', size: 'medium', side: -20, move: 'drift', amt: 6 }, { grade: 'warm', tag: 'memory B waves' });
 // L4 the decision
 S(lineStart(4), 'home', 'night', { on: 'B', at: 'chest', size: 'full', side: 25, move: 'push', amt: .08 }, { lights: [{ at: [-2.6, 7, 10], i: 14, r: 14, color: '#9fb6ff' }], tag: 'B stands' });
