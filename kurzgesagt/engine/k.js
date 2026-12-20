@@ -227,7 +227,7 @@ const K = (() => {
     tl.fromTo(d, { scale: 1.12 }, { scale: 1, duration: .3, ease: 'back.out(3)', immediateRender: false }, tB + .08);
     return d;
   }
-  const note = (t0, t1, text = 'Not to scale') => { const n = $('note'); n.textContent = text; show(n, t0, t1); };
+  const note = () => {};  // owner 2026-12-20: no "Not to scale" label; kept so older story.js calls still work
 
   // ---------- background: space gradient + stars drifting right to left (template draws the gradient) ----------
   const SG = $('stars');
