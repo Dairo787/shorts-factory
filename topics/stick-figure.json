@@ -104,7 +104,7 @@
    "idea": "A hornless Viking warrior gets into a fight where his own gear becomes a problem, not an advantage. The payoff is the unexpected way the battle turns because he strips down to move faster.",
    "hook": "A Viking helmet flies off and suddenly the fight changes.",
    "subarea": "Entertaining history - Vikings",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -117,6 +117,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-20T05:05:16+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-20T05:05:18+00:00",
+     "status": "rejected",
+     "note": "no documented event or named person; the helmet-loss fight is a generic invented scenario that cannot be sourced"
     }
    ]
   },
@@ -139,6 +149,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-20T05:05:18+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-20T05:06:04+00:00",
+     "status": "unused",
+     "note": "run stopped: no source pages could be opened (network policy blocks web hosts); not researched"
     }
    ]
   },
