@@ -90,7 +90,7 @@ sky.renderOrder = -1; scene.add(sky);
 
 const LOOKS = {
   dusk: { top: '#28408a', mid: '#f4a07a', bot: '#3a3550', sun: [-.6, .08, -.8], sunCol: '#ffb37a', sunI: 1.6, sunLight: '#ffb98a', hemiSky: '#a9b6ff', hemiGround: '#5b4a52', hemiI: 1.15, fog: '#c99a9e', fogD: [80, 420], stars: 0, win: 0.85, lamp: 0.9, exposure: 1.0, moon: false },
-  night: { top: '#0a1433', mid: '#1f3a78', bot: '#0d1630', sun: [.5, .55, -.6], sunCol: '#dfe8ff', sunI: 0.55, sunLight: '#9fb6ff', hemiSky: '#4d6bc4', hemiGround: '#1b2238', hemiI: 0.95, fog: '#18264f', fogD: [60, 340], stars: 1, win: 1.0, lamp: 1.0, exposure: 1.05, moon: true },
+  night: { top: '#0c1a44', mid: '#2a4a90', bot: '#14204a', sun: [.5, .55, -.6], sunCol: '#dfe8ff', sunI: 1.1, sunLight: '#9fb6ff', hemiSky: '#6f8fe0', hemiGround: '#2a3352', hemiI: 1.7, fog: '#1d2f60', fogD: [70, 360], stars: 1, win: 1.0, lamp: 1.0, exposure: 1.3, moon: true },
   morning: { top: '#4f93e6', mid: '#cfe6ff', bot: '#9fb4c8', sun: [.7, .32, .5], sunCol: '#fff1d0', sunI: 2.6, sunLight: '#fff0d8', hemiSky: '#cfe4ff', hemiGround: '#6f7f4a', hemiI: 1.25, fog: '#cfe2f5', fogD: [120, 600], stars: 0, win: 0.15, lamp: 0.3, exposure: 1.0, moon: false },
   golden: { top: '#7fb0e8', mid: '#ffd9a0', bot: '#a08a70', sun: [-.5, .3, .7], sunCol: '#ffd08a', sunI: 2.8, sunLight: '#ffcf8f', hemiSky: '#ffe2b8', hemiGround: '#7a6a40', hemiI: 1.2, fog: '#f0d2a0', fogD: [100, 500], stars: 0, win: 0.2, lamp: 0.3, exposure: 1.05, moon: false },
   interior: { top: '#0a1433', mid: '#1f3a78', bot: '#0d1630', sun: [.5, .55, -.6], sunCol: '#dfe8ff', sunI: 0.0, sunLight: '#9fb6ff', hemiSky: '#ffe0b8', hemiGround: '#6a4a30', hemiI: 0.9, fog: '#18264f', fogD: [60, 340], stars: 1, win: 1.0, lamp: 1.0, exposure: 1.0, moon: true },
@@ -392,6 +392,7 @@ function person(id, look) {
   prof.push(new THREE.Vector2(0.001, -hh)); for (let i = 0; i <= 6; i++) { const a = -PI / 2 + i / 6 * PI / 2; prof.push(new THREE.Vector2(r - rc + rc * Math.cos(a), -hh + rc + rc * Math.sin(a))); }
   for (let i = 0; i <= 6; i++) { const a = i / 6 * PI / 2; prof.push(new THREE.Vector2(r - rc + rc * Math.cos(a), hh - rc + rc * Math.sin(a))); } prof.push(new THREE.Vector2(0.001, hh));
   const headGeo = new THREE.LatheGeometry(prof, 40, PI, 2 * PI);
+  { const P = headGeo.attributes.position, UV = headGeo.attributes.uv; for (let i = 0; i < P.count; i++) UV.setY(i, clamp((P.getY(i) + hh) / (2 * hh), 0, 1)); }   // cylindrical v: the face fills the side, not 6 % of it
   const faces = {}; const faceTex = (expr, bl) => faces[expr + bl] ??= canvasTex(512, 256, (g, w, h) => drawFace(g, w, h, L, expr, bl));
   const headMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: faceTex('neutral', false), roughness: .55 });
   const head = shadowy(new THREE.Mesh(headGeo, headMat)); head.position.y = .1 + hh; neck.add(head);

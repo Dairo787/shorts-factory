@@ -111,7 +111,7 @@ act(B, [{ t: 0, do: 'place', set: 'home', at: sitB, yaw: 180 }, { t: 0, do: 'sit
 // Grandpa: the memory (suitcase), the doorway, the armchair, the hug, the morning visit (pie)
 { const [fx, fz] = doorStep(hB, 1.2);
   act(gpBag, [{ t: 0, do: 'place', set: 'home', at: [fx, fz], yaw: 180, hidden: true }, { t: T('not') - .02, do: 'place', set: 'home', at: [fx + .2, fz], yaw: 180 },
-    { t: T('not'), do: 'walk', path: [[fx, 15.8]], speed: 5, face: 'sad' }, { t: T('moved') + .05, do: 'wave', yaw: 0, face: 'hopeful' },
+    { t: T('not'), do: 'walk', path: [[fx, 15.8]], speed: 5.5, face: 'sad' }, { t: Math.min(T('moved') - .1, T('not') + 1), do: 'wave', yaw: 0, face: 'hopeful' },
     { t: lineStart(4) - .02, do: 'idle', hidden: true }]); }
 act(gp, [{ t: 0, do: 'place', set: 'grand', at: gpDoor, yaw: 180, hidden: true }, { t: tOpened + .3, do: 'idle', face: 'hopeful', look: [gx, 4.4, porchB[1]] },
   { t: T('knock') + .05, do: 'idle', face: 'smile', look: [gx, 4.4, porchB[1]] },
@@ -124,10 +124,10 @@ act(gpPie, [{ t: 0, do: 'place', set: 'home', at: [-26, 8.6], yaw: 90, hidden: t
 // ------------------------------------------------------------ shots (each starts on a word)
 const S = (t, set, look, cam, o = {}) => shot({ t, set, look, cam, ...o });
 // L0 hook: the porch light turns on by itself as the pizza guy comes up the path
-S(0, 'street', 'dusk', { pos: [-1.1, 3, -3], look: [-2.4, 4.8, 19], pos2: [-1.3, 3.2, 1], fov: 40 }, { ext: 40, lights: [porchLamp(hA)], tag: 'hook wide' });
+S(0, 'street', 'dusk', { pos: [-1.2, 3.6, -7], look: [-2.4, 4.6, 19], pos2: [-1.4, 3.8, -3.5], fov: 40 }, { ext: 40, lights: [porchLamp(hA)], tag: 'hook wide' });
 S(T('porch'), 'street', 'dusk', { pos: [-1.2, 4.1, 17.2], look: bulb(hA), pos2: [-.9, 4.3, 18.4], fov: 32 }, { lights: [porchLamp(hA, 18, 10)], tag: 'bulb xclose' });
-S(T('by'), 'street', 'dusk', { on: 'pizza', at: 'head', size: 'close', side: 30, move: 'track', lookY: .3 }, { lights: [porchLamp(hA)], tag: 'pizza guy looks up' });
-S(T('someone'), 'street', 'dusk', { pos: [-5.5, 6.2, 8], look: [-2.6, 4.2, 21], pos2: [-4.8, 5.8, 10.5], fov: 40 }, { lights: [porchLamp(hA), { at: L2W(hA, 2.6, 3.5, 1.5), i: 18, r: 10 }], tag: 'door opens' });
+S(T('by'), 'street', 'dusk', { on: 'pizza', at: 'head', size: 'medium', side: 70, move: 'track', lookY: .8 }, { lights: [porchLamp(hA)], tag: 'pizza guy looks up' });
+S(T('someone'), 'street', 'dusk', { pos: [-7.5, 7, 3], look: [-2.6, 4.2, 21], pos2: [-6.8, 6.6, 5.5], fov: 42 }, { lights: [porchLamp(hA), { at: L2W(hA, 2.6, 3.5, 1.5), i: 18, r: 10 }], tag: 'door opens' });
 // L1 Missus Patel
 S(lineStart(1), 'street', 'dusk', { pos: [-56, 4, 0], look: [-49.5, 5.5, 20], pos2: [-55, 4.2, 2.5], fov: 40 }, { ext: 40, lights: [porchLamp(hP)], tag: 'patel wide' });
 S(tGlows, 'street', 'dusk', { on: 'patel', at: 'head', size: 'medium', side: 20, move: 'push', amt: .1, lookY: .4 }, { lights: [porchLamp(hP)], tag: 'patel light glows' });
@@ -136,13 +136,13 @@ S(T('grandkids'), 'street', 'dusk', { pos: [-38, 2.2, 4], look: [-49, 2.5, 14], 
 S(Math.max(tShow, window.__hug - .45), 'street', 'dusk', { on: [-50.6, 3.2, 18.4], size: 'medium', side: 200, height: .8, move: 'push', amt: .1 }, { lights: [porchLamp(hP)], tag: 'patel hug' });
 // L2 the pizza place
 S(lineStart(2), 'street', 'night', { pos: [52, 3.5, 6], look: [64, 6, -21], pos2: [55, 3.8, 3], fov: 42 }, { ext: 40, lights: [{ at: [62, 4, -17], i: 40, r: 22 }], tag: 'pizza place wide' });
-S(T('never'), 'street', 'night', { pos: [64, 8.4, -13.5], look: [64, 8.9, -21.6], pos2: [64, 8.6, -15], fov: 34 }, { lights: [{ at: [62, 4, -17], i: 40, r: 22 }], tag: 'sign' });
+S(T('never'), 'street', 'night', { pos: [65, 7.6, -4], look: [64, 8, -21.6], pos2: [64.6, 7.8, -6.5], fov: 34 }, { lights: [{ at: [62, 4, -17], i: 40, r: 22 }], tag: 'sign' });
 // L3 B alone on the dark porch; the memory of Grandpa leaving
 S(t3, 'home', 'night', { pos: [6, 9, 2], look: [-2.4, 2.2, 17.5], pos2: [5, 8, 4], fov: 40 }, { ext: 34, lights: [{ at: [-2.6, 9, 12], i: 10, r: 20, color: '#9fb6ff' }], tag: 'B alone wide' });
 S(T('turned'), 'home', 'night', { pos: [-1.3, 4.1, 17.6], look: bulb(hB), pos2: [-1, 4.3, 18.6], fov: 32 }, { tag: 'B dark bulb' });
 S(T('three'), 'home', 'night', { on: 'B', at: 'head', size: 'close', side: 15, move: 'push', amt: .12, lookY: .1 }, { lights: [{ at: [-2.6, 7, 10], i: 14, r: 14, color: '#9fb6ff' }], tag: 'B sad close' });
 S(T('not'), 'home', 'golden', { pos: [4, 4.5, 2], look: [-2.6, 4, 15], pos2: [3, 4.4, 4], fov: 40 }, { grade: 'warm', ext: 34, tag: 'memory wide' });
-S(T('moved'), 'home', 'golden', { on: 'gpBag', at: 'head', size: 'close', side: -40, move: 'push', amt: .1 }, { grade: 'warm', tag: 'memory grandpa waves' });
+S(T('moved'), 'home', 'golden', { pos: [-5.4, 5.2, 19.6], look: [-2.6, 4.3, 15.8], pos2: [-5, 5.1, 19], fov: 36 }, { grade: 'warm', tag: 'memory grandpa waves' });
 S(T('across'), 'home', 'golden', { on: 'B', at: 'chest', size: 'full', side: -35, move: 'drift', amt: 6 }, { grade: 'warm', tag: 'memory B waves' });
 // L4 the decision
 S(lineStart(4), 'home', 'night', { on: 'B', at: 'chest', size: 'full', side: 25, move: 'push', amt: .08 }, { lights: [{ at: [-2.6, 7, 10], i: 14, r: 14, color: '#9fb6ff' }], tag: 'B stands' });
@@ -160,15 +160,15 @@ S(t7, 'grand', 'night', { pos: [gx + 4, 3.6, 1.5], look: [gx, 4.8, 21], pos2: [g
 S(T('brighter'), 'grand', 'night', { on: 'B', at: 'head', size: 'close', side: 12, move: 'track', lookY: .2 }, { lights: [porchLamp(hG, 40, 26)], tag: 'B lit face' });
 S(T('moon'), 'grand', 'night', { pos: [-14, 22, -20], look: [-2, 2, 18], pos2: [-14, 26, -24], look2: [-2, 6, 18], fov: 44 }, { ext: 60, lights: [porchLamp(hG, 40, 26)], tag: 'one bright porch' });
 // L8 the door opens before B can knock
-S(t8, 'grand', 'night', { pos: [gx - 3.2, 5.8, 13.8], look: [gx, 4.2, 21.6], pos2: [gx - 2.6, 5.6, 15.2], fov: 40 }, { lights: [porchLamp(hG, 34, 20), { at: L2W(hG, 2.6, 4, 1.8), i: 22, r: 10 }], tag: 'door opens OTS' });
-S(T('before', 2), 'grand', 'night', { on: 'B', at: 'chest', size: 'medium', side: 150, move: 'push', amt: .08, lookY: .6 }, { lights: [porchLamp(hG, 34, 20), { at: L2W(hG, 2.6, 4, 1.8), i: 30, r: 12 }], tag: 'B fist raised' });
+S(t8, 'grand', 'night', { pos: [gx - 5.5, 7, 9.5], look: [gx, 4.2, 21.4], pos2: [gx - 4.8, 6.6, 11.5], fov: 38 }, { lights: [porchLamp(hG, 34, 20), { at: L2W(hG, 2.6, 4, 1.8), i: 22, r: 10 }], tag: 'door opens OTS' });
+S(T('before', 2), 'grand', 'night', { on: 'B', at: 'chest', size: 'medium', side: -90, move: 'push', amt: .08, lookY: .6 }, { lights: [porchLamp(hG, 34, 20), { at: L2W(hG, 2.6, 4, 1.8), i: 30, r: 12 }], tag: 'B fist raised' });
 S(T('knock'), 'grand', 'night', { on: 'gp', at: 'head', size: 'close', side: 35, move: 'push', amt: .1, lookY: .1 }, { lights: [porchLamp(hG, 30, 16), { at: L2W(hG, 2.6, 5, 4), i: 20, r: 10 }], tag: 'grandpa smiles' });
 // L9 he had been waiting by the window
 S(t9, 'living', 'interior', { pos: [8, 8.5, 6.5], look: [0, 4, -7], pos2: [7, 8, 5], fov: 42 }, { ext: 20, lights: [{ at: [4.2, 6, -5.6], i: 40, r: 22 }, { at: [0, 6, -7.5], i: 12, r: 14, color: '#9fb6ff' }], tag: 'living wide' });
 S(T('window'), 'living', 'interior', { pos: [1.6, 5.6, 1.5], look: [0, 6, -9], pos2: [1.2, 5.6, -.2], fov: 38 }, { ext: 20, lights: [{ at: [4.2, 6, -5.6], i: 40, r: 22 }, { at: [0, 6, -7.5], i: 12, r: 14, color: '#9fb6ff' }], tag: 'over shoulder window' });
 S(T('three', 2), 'living', 'interior', { on: 'gp', at: 'head', size: 'close', side: 0, move: 'push', amt: .1 }, { ext: 20, lights: [{ at: [3, 6, -6], i: 30, r: 16 }, { at: [0, 6, -8.5], i: 14, r: 12, color: '#9fb6ff' }], tag: 'grandpa hopeful close' });
-S(tWaiting, 'grand', 'night', { on: [gx, 3.4, doorStep(hG, 1.5)[1]], size: 'medium', side: 160, height: .6, move: 'orbit', amt: 22 }, { lights: [porchLamp(hG, 38, 22), { at: L2W(hG, 2.6, 4, 4), i: 22, r: 12 }], tag: 'hug orbit' });
-S(T('glow'), 'grand', 'night', { pos: [gx + 6, 4, 6], look: [gx, 4.5, 19.5], pos2: [gx + 9, 9, -2], look2: [gx, 5, 19], fov: 40 }, { ext: 40, lights: [porchLamp(hG, 38, 22)], tag: 'hug wide pull' });
+S(tWaiting, 'grand', 'night', { on: [gx, 3.4, doorStep(hG, 1.5)[1]], size: 'medium', side: 200, height: .6, move: 'orbit', amt: 22, dir: -1 }, { lights: [porchLamp(hG, 38, 22), { at: L2W(hG, 2.6, 4, 4), i: 22, r: 12 }], tag: 'hug orbit' });
+S(T('glow'), 'grand', 'night', { pos: [gx - 6, 4, 6], look: [gx, 4.5, 19.5], pos2: [gx - 9, 9, -2], look2: [gx, 5, 19], fov: 40 }, { ext: 40, lights: [porchLamp(hG, 38, 22)], tag: 'hug wide pull' });
 // L10 the next morning
 S(t10, 'home', 'morning', { pos: [9, 5, -2], look: [-2, 5, 18], pos2: [8, 5, 0], fov: 42 }, { ext: 40, tag: 'morning wide' });
 S(T('light', 5), 'home', 'morning', { pos: [-1.3, 4.1, 17.6], look: bulb(hB), pos2: [-1, 4.3, 18.6], fov: 32 }, { tag: 'B bulb on' });
