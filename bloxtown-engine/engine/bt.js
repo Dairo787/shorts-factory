@@ -175,7 +175,7 @@ function house(setName, x, z, side = 1, o = {}) {
   box(g, wall, 0, Hh / 2, -Dp / 2, Wd, Hh, Dp);
   // roof: two slabs + gables
   const rise = 4.2, half = Dp / 2 + .9, len = Math.hypot(half, rise), ang = Math.atan2(rise, half);
-  for (const s of [1, -1]) { const r = box(g, roofM, 0, Hh + rise / 2, -Dp / 2 + s * half / 2, Wd + 1.4, .5, len); r.rotation.x = -s * ang; }
+  for (const s of [1, -1]) { const r = box(g, roofM, 0, Hh + rise / 2, -Dp / 2 + s * half / 2, Wd + 1.4, .5, len); r.rotation.x = s * ang; }  // each slab slopes down away from the ridge
   const gab = new THREE.Shape([new THREE.Vector2(-Dp / 2, 0), new THREE.Vector2(Dp / 2, 0), new THREE.Vector2(0, rise)].map((p) => p));
   for (const s of [1, -1]) { const m = shadowy(new THREE.Mesh(new THREE.ShapeGeometry(gab), wall)); m.position.set(s * Wd / 2 * .999, Hh, -Dp / 2); m.rotation.y = s * PI / 2; g.add(m); }
   if (o.chimney !== false) box(g, plastic('#a5523c', { map: noiseTex('#ffffff', 31, [1, 2], 10) }), Wd * .3, Hh + rise + .5, -Dp / 2 - 1.5, 1.6, 4, 1.6);
@@ -420,7 +420,7 @@ function hairFor(head, L) {
     case 'bun': add(0, top + .06, -.03, 1.32, .28, 1.3); add(0, .15, -.52, 1.3, 1.0, .3); sph(head, m, 0, top + .35, -.35, .36); for (const s of [-1, 1]) add(s * .63, .2, -.1, .14, .9, 1.0); break;
     case 'long': add(0, top + .06, -.03, 1.34, .3, 1.32); add(0, -.25, -.52, 1.36, 1.9, .34); for (const s of [-1, 1]) add(s * .64, -.15, -.05, .16, 1.6, 1.0); add(0, top - .05, .5, 1.26, .24, .26, .12); break;
     case 'curly': for (let i = 0; i < 14; i++) { const a = i / 14 * 2 * PI; sph(head, m, Math.sin(a) * .5, top + .05 + (i % 2) * .12, Math.cos(a) * .45 - .08, .3, { seg: 10 }); } sph(head, m, 0, top + .2, -.05, .45, { seg: 12 }); break;
-    case 'rim': add(0, .05, -.55, 1.3, .7, .26); for (const s of [-1, 1]) add(s * .64, .1, -.15, .16, .6, .8); add(0, top + .02, -.05, 1.1, .1, 1.0); break;
+    case 'rim': add(0, .1, -.54, 1.26, .55, .2); for (const s of [-1, 1]) add(s * .62, .14, -.22, .1, .42, .66); break;  // bald crown, side and back fringe
     case 'cap': add(0, top + .1, -.02, 1.36, .4, 1.34); add(0, top - .02, .75, 1.2, .1, .7); break;
     default: break;
   }

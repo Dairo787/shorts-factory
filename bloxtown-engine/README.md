@@ -2,7 +2,8 @@
 
 Original blocky-avatar "In this town" shorts rendered entirely on GitHub Actions: no Roblox Studio, no Mac. It is built on the
 techniques measured on the reference channel. See `AI Automation/bloxtown-study/STUDY.md`: it is outside git and private.
-Every character, house, face, texture, sound and note of music is made in code here. Nothing is copied.
+Every character, house, face and texture is made in code here. Nothing is copied. The only outside asset is the
+owner-supplied soundtrack "Numbers" by TEMPOREX (`music/`).
 
 ## Pieces
 - `engine/bt.js`: three.js scene kit. Its header is the manual for `story.js` and covers:
@@ -12,9 +13,10 @@ Every character, house, face, texture, sound and note of music is made in code h
   - word-anchored shots with push, drift, orbit and track moves
   - one-word captions
   - looks: dusk, night, morning, golden and interior
-- `engine/audio.py`: a numpy mix of the narration, a procedural music bed (felt piano, pad and bass, about 13 dB under the
-  voice), synthesised SFX (steps, knock, creak, click, light hum) and ambiences (evening, crickets, room, birds). It also
-  writes `audio_report.json` with levels and an SFX onset sync check.
+- `engine/audio.py`: the narration plus the mandatory soundtrack "Numbers" by TEMPOREX (owner rule), nothing else: no sound
+  effects, no ambiences. The song is `music/numbers-temporex.mp3` (supplied by the owner, named in `music/music.json`); it
+  sits 14 dB under the speech level and ducks 6 dB more while the voice speaks. Without the file the render stops with
+  `MISSING SOUNDTRACK`. `audio_report.json` holds the measured voice-over-song margin.
 - `engine/render.mjs`: headless Chrome (SwiftShader) to ffmpeg, the same pattern as minecraft and low-poly. With
   `--at shots` it writes one still per shot.
 - `engine/build.py`: copies the engine and `story.js` into `stories/<slug>/work/` and prints the duration.

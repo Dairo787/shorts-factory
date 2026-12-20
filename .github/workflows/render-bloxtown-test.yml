@@ -1,6 +1,6 @@
 # BloxTown engine TEST (manual only; nothing is posted). Narration in the approved Adam voice (Qwen3-TTS 0.6B Base clone,
 # CPU, bloxtown-engine/voice/qwen_adam.py) or a stand-in Kokoro profile, then the three.js blocky-town render (SwiftShader in
-# headless Chrome) with the procedural music bed and synced SFX (bloxtown-engine/make.sh). Result: a GitHub Release
+# headless Chrome) with the narration and the soundtrack "Numbers" only (bloxtown-engine/make.sh). Result: a GitHub Release
 # bloxtown-test-<date>-<run> with the MP4, a contact sheet and the narration report. The narration is committed back
 # ([skip ci]) so a re-render of the same script.txt does not synthesise it again.
 name: render-bloxtown-test

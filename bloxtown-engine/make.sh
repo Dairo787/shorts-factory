@@ -1,13 +1,14 @@
 #!/bin/bash
 # Render one BloxTown engine short: bloxtown-engine/stories/<slug>/{story.js,narration/voice.wav,narration/words.json}
 # -> out/<slug>.mp4, out/<slug>.sheet.jpg (16-frame contact sheet) and out/<slug>.report.json (length, loudness, peak,
-# music-under-voice level, SFX sync). Exit 1 if a check fails.
+# voice-over-song margin). Exit 1 if a check fails. Sound = narration + "Numbers" by TEMPOREX only (bloxtown-engine/music/).
 # Runs on the GitHub Linux runner (headless Chrome, WebGL through SwiftShader, 1080x1920 with shadows). Never run a full
 # render on the 8 GB MacBook.
 #   bash bloxtown-engine/make.sh <slug>
 set -euo pipefail
 cd "$(dirname "$0")/.."; mkdir -p out
 S="$1"; D=bloxtown-engine/stories/$S; O=out/$S
+python3 -c "import json,pathlib,sys;p=pathlib.Path('bloxtown-engine/music');f=p/json.load(open(p/'music.json'))['file'];sys.exit(0 if f.exists() else f'MISSING SOUNDTRACK: {f}')"
 DUR=$(python3 bloxtown-engine/engine/build.py "$D")
 T0=$(date +%s)
 node bloxtown-engine/engine/render.mjs "$D/work" "$O-silent.mp4" "$DUR" 30
