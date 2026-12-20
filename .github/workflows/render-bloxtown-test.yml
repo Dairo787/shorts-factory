@@ -10,13 +10,13 @@ on:
       slug: { description: 'story folder in bloxtown-engine/stories/', required: true, default: 'porch-light' }
       voice: { description: 'qwen-adam (approved voice) | kokoro-daniel | kokoro-fenrir-michael (free stand-ins)', required: true, default: 'qwen-adam' }
       mode: { description: 'full | bench (Qwen speed test only) | stills (a few frames, silent stand-in timing)', required: true, default: 'full' }
-      at: { description: 'stills mode: times in seconds, comma separated', required: false, default: '0.5,3,8,14,20,26,32,38' }
+      at: { description: "stills mode: 'shots' (one per shot) or times in seconds, comma separated", required: false, default: 'shots' }
 permissions: { contents: write }
-concurrency: { group: render-bloxtown-test, cancel-in-progress: false }
+concurrency: { group: 'render-bloxtown-test-${{ inputs.mode }}', cancel-in-progress: false }
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 240
     env: { S: '${{ inputs.slug }}', D: 'bloxtown-engine/stories/${{ inputs.slug }}' }
     steps:
       - uses: actions/checkout@v4
@@ -67,16 +67,16 @@ jobs:
         if: inputs.mode == 'stills'
         env: { CHROME_PATH: /usr/bin/google-chrome }
         run: |
-          [ -f $D/narration/words.json ] || python3 bloxtown-engine/engine/estimate.py $D
+          [ -f $D/narration/words.json ] || python3 agents/narrate_kokoro.py estimate $D --profile daniel
           DUR=$(python3 bloxtown-engine/engine/build.py $D)
           node bloxtown-engine/engine/render.mjs $D/work out/stills 0 --at "${{ inputs.at }}"
-          ffmpeg -v error -y -pattern_type glob -i 'out/stills/*.jpg' -vf "scale=360:640,tile=8x1" out/$S.stills.jpg
+          ffmpeg -v error -y -pattern_type glob -i 'out/stills/*.jpg' -vf "scale=270:480,tile=8x5" out/$S.stills.jpg
       - name: render (length, loudness, peak, sync checks)
         if: inputs.mode == 'full'
         env: { CHROME_PATH: /usr/bin/google-chrome }
         run: bash bloxtown-engine/make.sh $S
       - name: release (test only; nothing is posted)
-        if: inputs.mode != 'bench'
+        if: success() && inputs.mode != 'bench'
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           T=bloxtown-test-$(date -u +%Y%m%d-%H%M)-${{ github.run_id }}
@@ -84,10 +84,11 @@ jobs:
           cp $D/narration/report.json out/$S.narration.json 2>/dev/null && F="$F out/$S.narration.json"
           gh release create "$T" $F --prerelease --title "BloxTown engine test $(date -u +%Y-%m-%d) ($S, ${{ inputs.mode }})" \
             --notes "BloxTown engine test (three.js, no Roblox Studio, no Mac). Voice: ${{ inputs.voice }}. Not posted anywhere."
-      - name: keep the narration (so a re-render reuses it)
-        if: inputs.mode == 'full' && steps.narr.outputs.reuse == ''
+      - name: keep the narration (so a re-render reuses it, also when the render failed)
+        if: always() && inputs.mode == 'full' && steps.narr.outputs.reuse == ''
         env: { GIT_AUTHOR_NAME: narration-bot, GIT_AUTHOR_EMAIL: narration-bot@users.noreply.github.com, GIT_COMMITTER_NAME: narration-bot, GIT_COMMITTER_EMAIL: narration-bot@users.noreply.github.com }
         run: |
+          [ -f $D/narration/SCRIPT_SHA ] || { echo "no finished narration to keep"; exit 0; }
           cp -r $D/narration /tmp/narr
           for i in 1 2 3; do
             git fetch -q origin main && git checkout -q -f -B main origin/main

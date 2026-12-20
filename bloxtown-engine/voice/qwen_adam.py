@@ -47,7 +47,9 @@ def say(text, seed):
     import numpy as np, torch
     m, p = model()
     torch.manual_seed(seed)
-    wavs, sr = m.generate_voice_clone(text=text, language='English', voice_clone_prompt=p, max_new_tokens=1024,
+    # 12 codec frames per second; cap at the runaway limit so a bad take cannot cost an hour of CPU (rtf ~52 on the runner)
+    cap = int(12 * (LIM['runaway'] * len(nk.norm_words(text)) / EST_WPS + 1.5)) + 12
+    wavs, sr = m.generate_voice_clone(text=text, language='English', voice_clone_prompt=p, max_new_tokens=cap,
                                       do_sample=True, top_k=50, top_p=1.0, temperature=0.8, repetition_penalty=1.05)
     a = np.asarray(wavs[0], np.float32).reshape(-1)
     if sr != SR:

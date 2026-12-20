@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- BloxTown engine page (bt.js + the video's story.js). three.js 1080x1920 with soft shadows; one-word captions in Poppins
+     Bold (OFL) at 57 % height as measured on the reference (bloxtown-study/STUDY.md); vignette, white flash, grade by CSS. -->
+<style>
+@font-face{font-family:'Poppins';font-weight:700;src:url(fonts/Poppins-Bold.ttf) format('truetype')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 62% at 50% 46%,rgba(0,0,0,0) 58%,rgba(0,0,0,.34) 100%);pointer-events:none}
+#cap{position:absolute;left:540px;top:1100px;transform:translate(-50%,-50%);white-space:nowrap;font:700 84px/1 'Poppins',sans-serif;color:#fff;
+  letter-spacing:.005em;text-shadow:0 4px 0 rgba(0,0,0,.55),0 0 18px rgba(0,0,0,.55),0 0 4px rgba(0,0,0,.8)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#fade{position:absolute;inset:0;background:#000;opacity:0}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<div id="root"><canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="flash"></div><div id="fade"></div><div id="cap"></div></div>
+<script>window.DATA = __DATA__;</script>
+<script type="module">
+try {
+  await document.fonts.load('700 20px Poppins');
+  await import('./bt.js');
+  await import('./story.js');
+  window.BT.finish();
+} catch (e) { window.__btError = String(e && e.stack || e); console.error(window.__btError); throw e; }
+</script>
+</body></html>
