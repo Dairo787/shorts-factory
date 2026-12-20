@@ -1,0 +1,268 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "inner": 0.3,
+  "line": 0.42,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer": 0.15,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "duration": 42.8,
+ "wps_overall": 3.5,
+ "wall_s": 1928,
+ "flagged": [
+  5,
+  7,
+  8,
+  9,
+  11,
+  14
+ ],
+ "sentences": [
+  {
+   "dur": 3.271,
+   "wps": 4.28,
+   "wer": 0.0,
+   "gap": 0.08,
+   "flags": [],
+   "score": 0.0,
+   "text": "In this town, every time you laugh, you float one foot into the air.",
+   "heard": "In this town, every time you laugh, you float one foot into the air.",
+   "file": "00-0-try3.wav",
+   "seed": 1003,
+   "gen_s": 59.3,
+   "rtf": 18.12,
+   "tries": 4
+  },
+  {
+   "dur": 2.7,
+   "wps": 4.07,
+   "wer": 0.0,
+   "gap": 0.22,
+   "flags": [],
+   "score": 0.0,
+   "text": "Hear a good joke, and boom, you're stuck on the ceiling.",
+   "heard": "Hear a good joke, and boom, you're stuck on the ceiling.",
+   "file": "01-0-try0.wav",
+   "seed": 1097,
+   "gen_s": 53.5,
+   "rtf": 19.81,
+   "tries": 1
+  },
+  {
+   "dur": 3.55,
+   "wps": 3.38,
+   "wer": 0.0,
+   "gap": 0.3,
+   "flags": [],
+   "score": 0.0,
+   "text": "My best friend Leo laughs at everything, so he wears heavy boots.",
+   "heard": "My best friend Leo laughs at everything, so he wears heavy boots.",
+   "file": "02-0-try0.wav",
+   "seed": 1194,
+   "gen_s": 58.4,
+   "rtf": 16.45,
+   "tries": 1
+  },
+  {
+   "dur": 3.949,
+   "wps": 3.8,
+   "wer": 0.133,
+   "gap": 0.22,
+   "flags": [],
+   "score": 0.399,
+   "text": "Grumpy Mister Crumb hasn't laughed in forty years, and he banned jokes on our street.",
+   "heard": "Grumpy Mr. Crumb hasn't laughed in 40 years and he banned jokes on our street.",
+   "file": "03-0-try0.wav",
+   "seed": 1291,
+   "gen_s": 66.2,
+   "rtf": 16.77,
+   "tries": 1
+  },
+  {
+   "dur": 2.455,
+   "wps": 3.26,
+   "wer": 0.0,
+   "gap": 0.18,
+   "flags": [],
+   "score": 0.0,
+   "text": "One windy day, a duck stole Leo's sandwich.",
+   "heard": "One windy day, a duck stole Leo's sandwich.",
+   "file": "04-0-try0.wav",
+   "seed": 1388,
+   "gen_s": 55.1,
+   "rtf": 22.44,
+   "tries": 1
+  },
+  {
+   "dur": 1.585,
+   "wps": 5.05,
+   "wer": 0.0,
+   "gap": 0.0,
+   "flags": [
+    "fast"
+   ],
+   "score": 1.0,
+   "text": "He laughed so hard his boots fell off.",
+   "heard": "He laughed so hard his boots fell off.",
+   "file": "05-0-try0.wav",
+   "seed": 1485,
+   "gen_s": 47.5,
+   "rtf": 29.94,
+   "tries": 1
+  },
+  {
+   "dur": 2.698,
+   "wps": 3.71,
+   "wer": 0.0,
+   "gap": 0.28,
+   "flags": [],
+   "score": 0.0,
+   "text": "Up he went, past the trees, past the clock tower.",
+   "heard": "Up he went, past the trees, past the clock tower.",
+   "file": "06-0-try0.wav",
+   "seed": 1582,
+   "gen_s": 56.6,
+   "rtf": 20.96,
+   "tries": 1
+  },
+  {
+   "dur": 0.81,
+   "wps": 4.94,
+   "wer": 0.0,
+   "gap": 0.02,
+   "flags": [
+    "fast"
+   ],
+   "score": 1.0,
+   "text": "Nobody could reach him.",
+   "heard": "Nobody could reach him.",
+   "file": "07-0-try0.wav",
+   "seed": 1679,
+   "gen_s": 44.1,
+   "rtf": 54.45,
+   "tries": 1
+  },
+  {
+   "dur": 2.155,
+   "wps": 5.57,
+   "wer": 0.083,
+   "gap": 0.04,
+   "flags": [
+    "fast"
+   ],
+   "score": 1.249,
+   "text": "So I ran to Mister Crumb and told him my best joke.",
+   "heard": "So I ran to Mr. Crumb and told him my best joke.",
+   "file": "08-0-try0.wav",
+   "seed": 1776,
+   "gen_s": 51.2,
+   "rtf": 23.74,
+   "tries": 1
+  },
+  {
+   "dur": 0.753,
+   "wps": 5.31,
+   "wer": 0.0,
+   "gap": 0.0,
+   "flags": [
+    "fast"
+   ],
+   "score": 1.0,
+   "text": "He didn't even blink.",
+   "heard": "He didn't even blink.",
+   "file": "09-0-try0.wav",
+   "seed": 1873,
+   "gen_s": 40.8,
+   "rtf": 54.17,
+   "tries": 1
+  },
+  {
+   "dur": 3.219,
+   "wps": 4.35,
+   "wer": 0.0,
+   "gap": 0.06,
+   "flags": [],
+   "score": 0.0,
+   "text": "Then I tripped over his doormat and landed face first in his rose bush.",
+   "heard": "Then I tripped over his doormat and landed face first in his rose bush.",
+   "file": "10-0-try0.wav",
+   "seed": 1970,
+   "gen_s": 59.1,
+   "rtf": 18.34,
+   "tries": 1
+  },
+  {
+   "dur": 2.515,
+   "wps": 4.37,
+   "wer": 0.182,
+   "gap": 0.04,
+   "flags": [
+    "words"
+   ],
+   "score": 1.546,
+   "text": "And Mister Crumb laughed for the first time in forty years.",
+   "heard": "and Mr. Crumb laughed for the first time in 40 years.",
+   "file": "11-0-try0.wav",
+   "seed": 2067,
+   "gen_s": 54.6,
+   "rtf": 21.71,
+   "tries": 1
+  },
+  {
+   "dur": 2.73,
+   "wps": 4.4,
+   "wer": 0.0,
+   "gap": 0.24,
+   "flags": [],
+   "score": 0.0,
+   "text": "He shot into the sky, grabbed Leo, and brought him back down.",
+   "heard": "He shot into the sky, grabbed Leo, and brought him back down.",
+   "file": "12-0-try0.wav",
+   "seed": 2164,
+   "gen_s": 54.9,
+   "rtf": 20.09,
+   "tries": 1
+  },
+  {
+   "dur": 1.825,
+   "wps": 3.84,
+   "wer": 0.0,
+   "gap": 0.04,
+   "flags": [],
+   "score": 0.0,
+   "text": "Now nobody bans jokes on our street.",
+   "heard": "Now nobody bans jokes on our street.",
+   "file": "13-0-try1.wav",
+   "seed": 2262,
+   "gen_s": 47.6,
+   "rtf": 26.06,
+   "tries": 2
+  },
+  {
+   "dur": 1.756,
+   "wps": 4.56,
+   "wer": 0.0,
+   "gap": 0.32,
+   "flags": [
+    "fast"
+   ],
+   "score": 1.0,
+   "text": "So tell me, how high would you float?",
+   "heard": "So tell me, how high would you float?",
+   "file": "14-0-try0.wav",
+   "seed": 2358,
+   "gen_s": 47.5,
+   "rtf": 27.05,
+   "tries": 1
+  }
+ ]
+}
