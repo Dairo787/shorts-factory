@@ -53,6 +53,16 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-20T04:33:32+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-20T04:34:49+00:00",
+     "status": "unused",
+     "note": "run 2026-12-20 stopped before writing: session network blocks every research site, so no source could be opened"
     }
    ]
   },

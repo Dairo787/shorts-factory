@@ -202,3 +202,5 @@
 {"at": "2026-12-20T03:10:49+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0009 \"ONE GOOD HOUR\" -> in_production", "topic": "dan-koe-0009"}
 {"at": "2026-12-20T03:10:49+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0008 \"THE UPGRADE TRAP\" -> in_production", "topic": "dan-koe-0008"}
 {"at": "2026-12-20T04:04:36+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "kurzgesagt", "message": "caption saved for moon-mirror.mp4: \"A mirror on the Moon keeps proving it\u2019s drifting farther away.\"", "usd": 0.00054}
+{"at": "2026-12-20T04:33:32+00:00", "agent": "topic-intelligence", "action": "status", "channel": "motion-graphics", "message": "motion-graphics-0002 \"The 1,000-Foot Shadow Of A Skyscraper At Noon\" -> reserved", "topic": "motion-graphics-0002"}
+{"at": "2026-12-20T04:34:49+00:00", "agent": "topic-intelligence", "action": "status", "channel": "motion-graphics", "message": "motion-graphics-0002 \"The 1,000-Foot Shadow Of A Skyscraper At Noon\" -> unused", "topic": "motion-graphics-0002"}
