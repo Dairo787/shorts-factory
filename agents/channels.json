@@ -1,14 +1,14 @@
 {
-  "_about": "Posting settings per style. auto_publish false = never posted automatically (owner 2026-12-19: Dan Koe, Minimalistic Graphics/WireFocus, Zach 3D). Secrets are named YT_TOKEN_<STYLE> and IG_TOKEN_<STYLE> (style upper-case, hyphens as underscores); values only in GitHub secrets. live false = only private YouTube test uploads; the owner flips it to true after approving the channel's first video. tiktok_account = Zernio account id. YouTube categories: 20 Gaming, 24 Entertainment, 27 Education.",
+  "_about": "Posting settings per style. auto_publish false = never posted automatically (Zach 3D; owner 2026-12-20 switched Dan Koe/Glow of Wealth and WireFocus on). Secrets are named YT_TOKEN_<STYLE> and IG_TOKEN_<STYLE> (style upper-case, hyphens as underscores); values only in GitHub secrets. live false = only private YouTube test uploads; the owner flips it to true after approving the channel's first video. tiktok_account = Zernio account id. YouTube categories: 20 Gaming, 24 Entertainment, 27 Education.",
   "channels": {
     "stick-figure":        {"name": "StickFolkFacts",    "auto_publish": true,  "live": true,  "youtube_category": 27, "ai_label": true},
     "kurzgesagt":          {"name": "Explainer Atlas",   "auto_publish": true,  "live": true,  "youtube_category": 27, "ai_label": true},
-    "low-poly":            {"name": "Poly Jitter",       "auto_publish": true,  "live": true,  "youtube_category": 27, "ai_label": true},
-    "minecraft":           {"name": "Cubic Curious",     "auto_publish": true,  "live": true,  "youtube_category": 27, "ai_label": true},
+    "low-poly":            {"name": "Poly Jitter",       "auto_publish": true,  "live": false,  "youtube_category": 27, "ai_label": true},
+    "minecraft":           {"name": "Cubic Curious",     "auto_publish": true,  "live": false,  "youtube_category": 27, "ai_label": true},
     "motion-graphics":     {"name": "InfoMotion Daily",  "auto_publish": true,  "live": true,  "youtube_category": 27, "ai_label": true},
     "roblox-in-this-town": {"name": "BloxTown",          "auto_publish": true,  "live": false,  "youtube_category": 20, "ai_label": true},
-    "dan-koe":             {"name": "Glow of Wealth",    "auto_publish": false},
-    "minimalistic-graphics": {"name": "WireFocus",       "auto_publish": false},
+    "dan-koe":             {"name": "Glow of Wealth",    "auto_publish": true, "live": true},
+    "minimalistic-graphics": {"name": "WireFocus",       "auto_publish": true, "live": true},
     "zach-3d-films":       {"name": "Zany Experiments",  "auto_publish": false}
   }
 }

@@ -14,7 +14,7 @@ GitHub Actions (publish.yml, ig-refresh.yml):
     python3 agents/publish.py selftest
 
 <text.txt>: the caption writer's file (one line: message + hashtags), or a title line, a caption line, then anything.
-Refuses styles whose channels.json entry has "auto_publish": false (Dan Koe, WireFocus, Zach 3D: owner 2026-12-19).
+Refuses styles whose channels.json entry has "auto_publish": false (Zach 3D; Dan Koe and WireFocus were switched on by the owner 2026-12-20).
 Every post is logged to publish/log.jsonl by the workflow.
 """
 from __future__ import annotations
@@ -229,8 +229,8 @@ def selftest():
     Path(f.name).write_text('The Title\nA caption.\n\nSources: x\n')
     assert read_text(f.name) == ('The Title', 'A caption.\nSources: x')
     assert len(yt_title('word ' * 40)) <= 100
-    assert not CH['dan-koe']['auto_publish'] and not CH['minimalistic-graphics']['auto_publish'] and not CH['zach-3d-films']['auto_publish']
-    for st, pub in (('dan-koe', False), ('stick-figure', True)):
+    assert not CH['zach-3d-films']['auto_publish']
+    for st, pub in (('zach-3d-films', False), ('stick-figure', True)):
         if CH.get(st, {}).get('live') and pub: continue
         try: channel(st, public=pub); raise AssertionError(f'{st} must be refused')
         except SystemExit: pass

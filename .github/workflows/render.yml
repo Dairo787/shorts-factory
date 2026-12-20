@@ -1,6 +1,6 @@
 # Renders new or changed shorts and attaches each to its own GitHub Release (agents/release.py: tag <style>--<slug>, a re-render
 # replaces the files), so the owner can download them on the phone (Releases page -> tap the .mp4 -> share to TikTok /
-# Instagram -> add the sound). Nothing is posted anywhere.
+# Instagram -> add the sound). Videos of channels with "live": true in agents/channels.json (owner-approved) then go to publish.yml.
 name: render
 on:
   push:
@@ -9,12 +9,15 @@ on:
   workflow_dispatch:
     inputs:
       videos: { description: 'space-separated style:slug, e.g. dan-koe:the-weight', required: true }
+      post: { description: 'hand the videos of live channels to publish.yml (yes/no)', default: 'no' }
 permissions: { contents: write }
 concurrency: { group: render, cancel-in-progress: false }
 jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    outputs:
+      posts: ${{ steps.post.outputs.posts }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -48,6 +51,17 @@ jobs:
         if: steps.pick.outputs.videos != ''
         env: { GH_TOKEN: '${{ github.token }}' }
         run: for v in ${{ steps.pick.outputs.videos }}; do s=${v#*:}; python3 agents/release.py put "${v%%:*}" "$s" out/$s.mp4 out/$s.txt; done
+      - name: posting plan (only live channels; a manual run posts only with post=yes)
+        id: post
+        if: steps.pick.outputs.videos != ''
+        run: |
+          J='[]'
+          if [ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.post }}" != yes ]; then echo "manual run: not posted"
+          else for v in ${{ steps.pick.outputs.videos }}; do st=${v%%:*}; sl=${v#*:}
+            if [ "$(jq -r --arg s "$st" '.channels[$s] | (.auto_publish == true and .live == true)' agents/channels.json)" = true ]; then
+              J=$(echo "$J" | jq -c --arg s "$st" --arg l "$sl" '. + [{style: $s, slug: $l}]'); else echo "$v: channel not live, not posted"; fi
+          done; fi
+          echo "posts=$J" >> "$GITHUB_OUTPUT"; echo "posts: $J"
       - name: keep the narration takes (paid audio is never made twice)
         if: steps.pick.outputs.videos != ''
         run: |
@@ -55,3 +69,12 @@ jobs:
           git diff --cached --quiet && exit 0
           git -c user.name=narration-bot -c user.email=narration-bot@users.noreply.github.com commit -q -m "Narration takes [skip ci]"
           for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && exit 0; sleep 5; done; exit 1
+  publish:
+    needs: render
+    if: needs.render.outputs.posts != '' && needs.render.outputs.posts != '[]'
+    strategy: { max-parallel: 1, matrix: { include: '${{ fromJSON(needs.render.outputs.posts) }}' } }
+    uses: ./.github/workflows/publish.yml
+    with:
+      style: ${{ matrix.style }}
+      slug: ${{ matrix.slug }}
+    secrets: inherit

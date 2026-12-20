@@ -1,5 +1,5 @@
 # Posts one finished video to YouTube Shorts, Instagram Reels and/or TikTok (via Zernio) (agents/publish.py). Styles with auto_publish false
-# in agents/channels.json are refused (Dan Koe, WireFocus, Zach 3D). Instagram fetches the video from a public URL, so the
+# in agents/channels.json are refused (Zach 3D). Instagram fetches the video from a public URL, so the
 # file is put on a short-lived release in the public repo Dairo787/shorts-public and deleted after posting.
 name: publish
 on:

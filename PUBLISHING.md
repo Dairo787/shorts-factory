@@ -1,6 +1,6 @@
 # Automatic posting: one-time setup (owner)
 
-Posts go to YouTube Shorts, Instagram Reels and TikTok from GitHub Actions (`.github/workflows/publish.yml`, code in `agents/publish.py`), free, with the Mac off. Channels and their settings: `agents/channels.json`. Dan Koe, WireFocus and Zach 3D are never posted automatically. TikTok goes through Zernio (owner approved, 2026-12-19: about $24/month for 6 accounts, first 2 free), because TikTok only lets audited apps post publicly.
+Posts go to YouTube Shorts, Instagram Reels and TikTok from GitHub Actions (`.github/workflows/publish.yml`, code in `agents/publish.py`), free, with the Mac off. Channels and their settings: `agents/channels.json`. Zach 3D is never posted automatically; Dan Koe (Glow of Wealth) and WireFocus post automatically since 2026-12-20 (owner approved). TikTok goes through Zernio (owner approved, 2026-12-19: about $24/month for 6 accounts, first 2 free), because TikTok only lets audited apps post publicly.
 
 Every login below is yours, in your own browser. Tokens go straight from the script into GitHub secrets; never paste one into a chat.
 
