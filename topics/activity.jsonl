@@ -272,3 +272,10 @@
 {"at": "2026-12-20T19:27:39+00:00", "agent": "topic-intelligence", "action": "check", "channel": "minecraft", "message": "{\"unused\": 27, \"reserved\": 1, \"in_production\": 1, \"published\": 0, \"rejected\": 0}"}
 {"at": "2026-12-20T19:30:08+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0011 \"The Grumpy Crane Keeps Building The Wrong Side\" -> reserved", "topic": "minecraft-0011"}
 {"at": "2026-12-20T19:31:29+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0004 \"The Ice Road That Only Exists In Winter\" -> in_production", "topic": "minecraft-0004"}
+{"at": "2026-12-20T19:23:45+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0005 \"The Khmer Empire Ran Dry\" -> reserved", "topic": "low-poly-0005"}
+{"at": "2026-12-20T19:23:45+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0006 \"The Hittites Vanished Fast\" -> reserved", "topic": "low-poly-0006"}
+{"at": "2026-12-20T19:23:45+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0007 \"The First Night At Lindisfarne\" -> reserved", "topic": "low-poly-0007"}
+{"at": "2026-12-20T19:23:52+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0003 \"Ashoka Changed After Kalinga\" -> unused", "topic": "low-poly-0003"}
+{"at": "2026-12-20T19:23:52+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0005 \"The Khmer Empire Ran Dry\" -> unused", "topic": "low-poly-0005"}
+{"at": "2026-12-20T19:23:52+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0006 \"The Hittites Vanished Fast\" -> unused", "topic": "low-poly-0006"}
+{"at": "2026-12-20T19:35:20+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0004 \"The Last King Of Ur\" -> in_production", "topic": "low-poly-0004"}

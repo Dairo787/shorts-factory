@@ -82,7 +82,7 @@
    "idea": "Show Emperor Ashoka after the brutal Kalinga war, faced with the cost of conquest in the 3rd century BCE. The payoff is his turn toward Buddhist patronage and messages carved into stone that still survive today.",
    "hook": "Smoke hangs over a battlefield while a king stands still on a ridge.",
    "subarea": "rulers and leaders",
-   "status": "reserved",
+   "status": "unused",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -100,6 +100,11 @@
      "at": "2026-12-20T19:07:55+00:00",
      "status": "reserved",
      "note": "taken for production"
+    },
+    {
+     "at": "2026-12-20T19:23:52+00:00",
+     "status": "unused",
+     "note": "returned unread: fit not judged; skipped only so the owner's 3 test videos cover 3 different areas (rulers, fallen empires, Vikings)"
     }
    ]
   },
@@ -109,7 +114,7 @@
    "idea": "Show the fall of Ur’s final rulers as famine, invasion, and collapse close in on Mesopotamia around 2000 BCE. The payoff is how one of the earliest great city-states vanished, leaving tablets that record the breakdown.",
    "hook": "A city wall cracks as dust blows across empty streets.",
    "subarea": "fallen empires",
-   "status": "reserved",
+   "status": "in_production",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -127,6 +132,11 @@
      "at": "2026-12-20T19:07:55+00:00",
      "status": "reserved",
      "note": "taken for production"
+    },
+    {
+     "at": "2026-12-20T19:35:20+00:00",
+     "status": "in_production",
+     "note": "video the-king-who-paid-double"
     }
    ]
   },
@@ -149,6 +159,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-20T19:23:45+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-20T19:23:52+00:00",
+     "status": "unused",
+     "note": "returned unread: fit not judged; skipped only so the owner's 3 test videos cover 3 different areas (rulers, fallen empires, Vikings)"
     }
    ]
   },
@@ -171,6 +191,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-20T19:23:45+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-20T19:23:52+00:00",
+     "status": "unused",
+     "note": "returned unread: fit not judged; skipped only so the owner's 3 test videos cover 3 different areas (rulers, fallen empires, Vikings)"
     }
    ]
   },
@@ -180,7 +210,7 @@
    "idea": "Show the monastery on Lindisfarne in 793 CE as raiders land and the alarm spreads through the island community. The payoff is why this attack became a turning point in how Europe understood Viking power.",
    "hook": "Longships ground onto a dark shore outside a quiet monastery.",
    "subarea": "Vikings",
-   "status": "unused",
+   "status": "reserved",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -193,6 +223,11 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-20T19:23:45+00:00",
+     "status": "reserved",
+     "note": "taken for production"
     }
    ]
   },
