@@ -54,7 +54,7 @@ jobs:
         run: |
           pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu && pip install -q demucs==4.0.1
           F=bloxtown-engine/music/$(python3 -c "import json;print(json.load(open('bloxtown-engine/music/music.json'))['file'])")
-          python3 bloxtown-engine/music/find_loop.py "$F" out/music && cp out/music/loop.json out/$S.loop.json; cp out/music/loop-preview.m4a out/$S.loop-preview.m4a || true
+          python3 bloxtown-engine/music/find_loop.py "$F" out/music && cp out/music/loop.json out/$S.loop.json; cp out/music/loop-preview.m4a out/$S.loop-preview.m4a || true; cp out/music/instrumental.m4a out/$S.instrumental.m4a
       - name: Qwen speed test
         if: inputs.mode == 'bench'
         run: python3 bloxtown-engine/voice/qwen_adam.py bench
@@ -86,7 +86,7 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           T=bloxtown-test-$(date -u +%Y%m%d-%H%M)-${{ github.run_id }}
-          F=$(ls out/$S.mp4 out/$S.sheet.jpg out/$S.stills.jpg out/$S.report.json out/$S.loop.json out/$S.loop-preview.m4a 2>/dev/null | tr '\n' ' ')
+          F=$(ls out/$S.mp4 out/$S.sheet.jpg out/$S.stills.jpg out/$S.report.json out/$S.loop.json out/$S.loop-preview.m4a out/$S.instrumental.m4a 2>/dev/null | tr '\n' ' ')
           cp $D/narration/report.json out/$S.narration.json 2>/dev/null && F="$F out/$S.narration.json"
           gh release create "$T" $F --prerelease --title "BloxTown engine test $(date -u +%Y-%m-%d) ($S, ${{ inputs.mode }})" \
             --notes "BloxTown engine test (three.js, no Roblox Studio, no Mac). Voice: ${{ inputs.voice }}. Not posted anywhere."

@@ -22,6 +22,8 @@ subprocess.run([sys.executable, '-m', 'demucs', '-n', 'htdemucs', '-o', str(out 
 stem = lambda k: sf.read(next((out / 'sep').rglob(f'{k}.wav')))[0].mean(1)
 voc, drums, other, bass = stem('vocals'), stem('drums'), stem('other'), stem('bass')
 mix = voc + drums + other + bass; n = len(mix) // HOP
+sf.write(str(out / 'instrumental.wav'), drums + bass + other, SR)  # the song without the vocals stem, for listening
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out / 'instrumental.wav'), '-c:a', 'aac', '-b:a', '192k', str(out / 'instrumental.m4a')], check=True)
 
 
 def db(x):
