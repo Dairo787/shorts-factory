@@ -121,7 +121,7 @@ S(T('perfect'), 'school', 'morning', { on: 'stone', at: 'head', size: 'close', s
 S(t[4], 'school', 'morning', { pos: [3, 4.5, 0], look: [8, 4.2, -12], pos2: [3.3, 4.5, -1], fov: 44 }, { tag: 'POOL SOON sign' });
 // L5 Sam promises, then plays games
 S(t[5], 'home', 'morning', { on: 'sam', at: 'head', size: 'medium', side: -30, move: 'push', amt: .08 }, { lights: home, tag: 'Sam promises, dog waits' });
-S(T('dog'), 'home', 'morning', { pos: [-1, 4.5, 8.4], look: [-6, 1.4, 3.6], pos2: [-1.3, 4.4, 8], fov: 34 }, { lights: home, tag: 'the dog with its leash' });
+S(T('dog'), 'home', 'morning', { pos: [-1, 5, 2], look: [-6, 1.4, 4.4], pos2: [-1.4, 4.8, 2.2], fov: 40 }, { lights: home, tag: 'the dog with its leash' });
 S(T('played'), 'home', 'night', { pos: [4, 4.8, 6.4], look: [0, 3, 1.6], pos2: [3.6, 4.8, 5.8], fov: 40 }, { lights: [tv], tag: 'Sam lit by the TV' });
 // L6 green as a pickle
 S(t[6], 'home', 'morning', { on: 'samG', at: 'head', size: 'close', side: 0, move: 'push', amt: .12 }, { lights: home, tag: 'Sam is green' });

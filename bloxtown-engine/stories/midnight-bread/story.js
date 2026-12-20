@@ -96,7 +96,7 @@ act(mayor, [...hidden('bakery', [-4.6, -4.8], 90, tStood), { t: tStood, do: 'idl
 
 // ------------------------------------------------------------ shots (each starts on a word)
 const S = (time, set, look, cam, o = {}) => shot({ t: time, set, look, cam, ...o });
-const inside = [{ at: [0, 9, 0], i: 30, r: 22 }], night = [{ at: [-6, 7, -4], i: 14, r: 14, color: '#9cb8ff' }];
+const inside = [{ at: [0, 9, 0], i: 30, r: 22 }], night = [{ at: [-6, 7, -4], i: 14, r: 14, color: '#9cb8ff' }, { at: [2, 6, -6.5], i: 22, r: 14, color: '#9cb8ff' }];
 // L0 hook
 S(0, 'town', 'morning', { on: 'kidA', at: 'chest', size: 'full', side: 20, move: 'push', amt: .08 }, { tag: 'hook: a kid on Main Street' });
 S(T('skip'), 'town', 'morning', { on: 'kidA', at: 'head', size: 'close', side: 10, move: 'push', amt: .1 }, { tag: 'skips a meal' });
@@ -123,17 +123,17 @@ S(t[7], 'town', 'night', { pos: [3, 6, -4], look: [0, 6, 18], pos2: [2.6, 6.2, -
 S(T('counter'), 'bakery', 'night', { pos: [4, 4.2, -7], look: [-1, 2.2, -4.4], pos2: [3.6, 4.2, -6.8], fov: 44 }, { lights: night, tag: 'hiding behind the counter' });
 // L8 midnight: the loaf floats
 S(tMid, 'town', 'night', { pos: [0, 12, -10], look: [0, 8, 20], pos2: [0, 13, -12], fov: 46 }, { tag: 'midnight' });
-S(tFloat, 'bakery', 'night', { pos: [4, 5.2, -7], look: [-5, 4.2, -4.6], pos2: [3.6, 5.2, -6.8], fov: 44 }, { lights: night, tag: 'a loaf floats off the shelf' });
+S(tFloat, 'bakery', 'night', { pos: [3.5, 4.8, -7.6], look: [-2.4, 3.9, -4.6], pos2: [3.2, 4.8, -7.4], fov: 42 }, { lights: night, tag: 'a loaf floats off the shelf' });
 // L9 the tug of war
 S(t[9], 'bakery', 'night', { pos: [2, 5, -7.2], look: [-3, 4.4, -4.4], pos2: [1.6, 5, -7], fov: 38 }, { lights: night, tag: 'Nora grabs it' });
 S(tBack, 'bakery', 'night', { pos: [-1.2, 5.4, -7.4], look: [-3, 4.6, -4.4], pos2: [-1.3, 5.4, -7.2], fov: 34 }, { lights: night, tag: 'something grabs it back' });
 // L10 the mayor in his pajamas
-S(t[10], 'bakery', 'night', { pos: [4, 5.2, -7], look: [-5, 4.2, -4.8], pos2: [3.6, 5.2, -6.8], fov: 44 }, { lights: night, tag: 'the bread is gone' });
+S(t[10], 'bakery', 'night', { pos: [3.5, 4.8, -7.6], look: [-2.4, 3.9, -4.6], pos2: [3.2, 4.8, -7.4], fov: 42 }, { lights: night, tag: 'the bread is gone' });
 S(tStood, 'bakery', 'night', { pos: [-1, 5, -1], look: [-4.6, 4.4, -4.8], pos2: [-1.3, 5, -1.4], fov: 38 }, { lights: night, flash: true, tag: 'Mayor Bloom in pajamas' });
-S(T('pajamas'), 'bakery', 'night', { on: 'mayor', at: 'head', size: 'close', side: 0, move: 'push', amt: .1 }, { lights: night, tag: 'the mayor caught' });
+S(T('pajamas'), 'bakery', 'night', { pos: [-3.2, 5, -2.2], look: [-4.6, 4.6, -4.8], pos2: [-3.3, 5, -2.5], fov: 30 }, { lights: night, tag: 'the mayor caught' });
 // L11-L12 the secret diet
-S(t[11], 'bakery', 'night', { pos: [4, 5.2, -7], look: [-5, 4.2, -4.8], pos2: [3.6, 5.2, -6.8], fov: 44 }, { lights: night, tag: 'B and Nora face the mayor' });
-S(t[12], 'bakery', 'night', { on: 'mayor', at: 'head', size: 'close', side: -15, move: 'push', amt: .1 }, { lights: night, tag: 'so hungry' });
+S(t[11], 'bakery', 'night', { pos: [3.5, 4.8, -7.6], look: [-2.4, 3.9, -4.6], pos2: [3.2, 4.8, -7.4], fov: 42 }, { lights: night, tag: 'B and Nora face the mayor' });
+S(t[12], 'bakery', 'night', { pos: [-2.8, 5, -2.4], look: [-4.6, 4.6, -4.8], pos2: [-3, 5, -2.7], fov: 32 }, { lights: night, tag: 'so hungry' });
 // L13 a salad every morning
 S(t[13], 'bakery', 'morning', { pos: [6, 5, 3], look: [0, 4, -.5], pos2: [5.5, 5, 2.6], fov: 44 }, { lights: inside, tag: 'the mayor gets a salad' });
 S(T('salad'), 'bakery', 'morning', { pos: [4, 6, 3], look: [.5, 3.8, -1.5], pos2: [3.7, 5.8, 2.6], fov: 40 }, { lights: inside, tag: 'the salad' });

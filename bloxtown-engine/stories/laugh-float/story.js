@@ -114,12 +114,12 @@ S(0, 'town', 'golden', { pos: [14, 4.2, -1], look: [8, 3, 7.5], pos2: [13, 4.2, 
 S(T('laugh'), 'town', 'golden', { on: 'kidA', at: 'head', size: 'close', side: -15, move: 'push', amt: .1 }, { tag: 'she laughs' });
 S(T('float'), 'town', 'golden', { pos: [13, 3, -2], look: [8, 3.2, 7.5], pos2: [12.6, 3, -1], fov: 40 }, { tag: 'feet off the ground' });
 // L1 the ceiling
-S(t[1], 'room', 'golden', { on: 'kidB', at: 'chest', size: 'medium', side: 40, move: 'push', amt: .08 }, { ext: 30, lights: [{ at: [0, 9, 0], i: 30, r: 20 }], tag: 'living room joke' });
+S(t[1], 'room', 'golden', { pos: [0, 6, 8], look: [0, 3.5, 1], pos2: [0, 5.8, 7.4], fov: 50 }, { ext: 30, lights: [{ at: [0, 9, 0], i: 30, r: 20 }], tag: 'living room joke' });
 S(tBoom, 'room', 'golden', { pos: [1, 2.2, -5], look: [2, 9.8, 1], pos2: [1, 2.4, -4.4], fov: 50 }, { lights: [{ at: [0, 9, 0], i: 30, r: 20 }], tag: 'stuck on the ceiling' });
 // L2 Leo and his heavy boots
 S(t[2], 'town', 'golden', { on: 'leo', at: 'chest', size: 'full', side: 20, move: 'track' }, { tag: 'Leo walks' });
 S(T('everything'), 'town', 'golden', { on: 'leo', at: 'head', size: 'medium', side: -40, move: 'push', amt: .1 }, { tag: 'Leo smiles' });
-S(T('boots'), 'town', 'golden', { on: 'leo', at: 'feet', size: 'medium', side: 40, move: 'track' }, { tag: 'heavy boots' });
+S(T('boots'), 'town', 'golden', { on: 'leo', at: 'chest', size: 'full', side: 20, move: 'static' }, { tag: 'heavy boots' });
 // L3 Mister Crumb
 S(t[3], 'town', 'golden', { on: 'crumb', at: 'head', size: 'close', side: 10, move: 'push', amt: .1 }, { tag: 'Crumb stern' });
 S(T('banned'), 'town', 'golden', { pos: [2, 4.6, 3.5], look: [1, 4, 15], pos2: [2, 4.6, 4.8], fov: 48 }, { tag: 'NO JOKES sign' });
