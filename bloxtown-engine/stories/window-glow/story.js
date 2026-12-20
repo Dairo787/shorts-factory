@@ -93,7 +93,7 @@ S(t6, 'home', 'morning', { pos: [tx + 1.2, 4.6, -12], look: [tx, 3.2, -17.75], p
 S(T('friend'), 'home', 'morning', { on: 'B', at: 'head', size: 'close', side: 15, move: 'push', amt: .1 }, { tag: 'B smiles' });
 // L7 racing up and down until the lamps come on
 S(t7, 'home', 'dusk', { on: 'B', at: 'chest', size: 'full', side: -90, move: 'track', zoom: 1.2 }, { ext: 30, tag: 'race track side' });
-S(T('down'), 'home', 'dusk', { pos: [10, 9, 4], look: [0, 2, -9], pos2: [6, 9, 4], fov: 44 }, { ext: 44, tag: 'race wide' });
+S(T('down'), 'home', 'dusk', { on: 'B', at: 'chest', size: 'wide', side: 20, height: 4, move: 'track', zoom: .7 }, { ext: 44, tag: 'race wide' });
 S(T('lamps'), 'home', 'dusk', { pos: [-20, 16, 14], look: [6, 2, -10], pos2: [-22, 18, 16], fov: 46 }, { ext: 60, tag: 'street lamps on' });
 // L8 his mom calls him in; he waves from the door
 S(t8, 'home', 'dusk', { pos: [tx - 1, 4.2, -9.5], look: [tx, 4.2, -20.5], pos2: [tx - 1, 4.3, -11], fov: 40 }, { lights: [{ at: L2W(hT, 2.6, 4, 2), i: 22, r: 10 }], tag: 'mom at the door' });
