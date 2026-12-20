@@ -8,7 +8,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."; mkdir -p out
 S="$1"; D=bloxtown-engine/stories/$S; O=out/$S
-python3 -c "import json,pathlib,sys;p=pathlib.Path('bloxtown-engine/music');f=p/json.load(open(p/'music.json'))['file'];sys.exit(0 if f.exists() else f'MISSING SOUNDTRACK: {f}')"
+python3 -c "import json,pathlib,sys;p=pathlib.Path('bloxtown-engine/music');j=json.load(open(p/'music.json'));f=p/j['file'];sys.exit(f'MISSING SOUNDTRACK: {f}' if not f.exists() else 'music.json: set start_s/end_s to a melody-only stretch' if j.get('end_s') is None else 0)"
 DUR=$(python3 bloxtown-engine/engine/build.py "$D")
 T0=$(date +%s)
 node bloxtown-engine/engine/render.mjs "$D/work" "$O-silent.mp4" "$DUR" 30

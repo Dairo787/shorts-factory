@@ -5,8 +5,8 @@
     python3 bloxtown-engine/engine/audio.py <work dir> <voice.wav> <out.wav>
 
 The song file is named in bloxtown-engine/music/music.json (supplied by the owner, never downloaded). Without it the
-render stops with MISSING SOUNDTRACK. The mix follows roblox-town/tools/music.py: the song plays from the first to the
-last frame (looped with a 2 s crossfade if the video is longer), sits BED_DB under the speech level and ducks DUCK_DB
+render stops with MISSING SOUNDTRACK. The mix follows roblox-town/tools/music.py: only the melody stretch start_s..end_s of the song
+plays, looped (xfade_s crossfade) from the first to the last frame, sits BED_DB under the speech level and ducks DUCK_DB
 more while the voice speaks, with a 0.4 s fade in and a 1.5 s fade out. make.sh normalises the loudness afterwards.
 Writes <out.wav> (48 kHz stereo) and <work>/audio_report.json with measured levels.
 """
@@ -31,9 +31,12 @@ def song(dur):
     cfg = json.loads((MUSIC_DIR / 'music.json').read_text()); f = MUSIC_DIR / cfg['file']
     if not f.exists():
         raise SystemExit(f'MISSING SOUNDTRACK: {f} (mandatory for every BloxTown video; see bloxtown-engine/music/music.json)')
-    track = load(f, float(cfg.get('start_s', 0)), ch=2); out = track; xf = 2 * SR
+    # loop only the melody: start_s..end_s is a melody-only stretch (no singing, no whistling), cut on the beat
+    ss = float(cfg.get('start_s', 0)); track = load(f, ss, ch=2)
+    if cfg.get('end_s'): track = track[:int((float(cfg['end_s']) - ss) * SR)]
+    out = track; xf = int(float(cfg.get('xfade_s', 2)) * SR)
     while len(out) < dur * SR:
-        assert len(track) > 2 * xf, 'music track too short to loop'
+        assert len(track) > 2 * xf + SR, 'music loop too short'
         ramp = np.linspace(0, 1, xf, dtype=np.float32)[:, None]
         out = np.concatenate([out[:-xf], out[-xf:] * (1 - ramp) + track[:xf] * ramp, track[xf:]])
     out = out[:int(dur * SR)].copy(); fi, fo = int(.4 * SR), int(1.5 * SR)
@@ -66,7 +69,7 @@ def main():
     # measured: voice-over-song margin while speaking (per 0.4 s window), and the song's quietest 0.5 s window
     W = int(.4 * SR); vd, md = win_db(voice[:, None], W), win_db(mus, W); sp = vd > vd.max() - 30
     margin = (vd - md)[sp]
-    rep = dict(music=f"{cfg.get('title')} by {cfg.get('artist')} ({cfg['file']}, from {cfg.get('start_s', 0)} s)", sfx_events=0, ambience=[],
+    rep = dict(music=f"{cfg.get('title')} by {cfg.get('artist')} ({cfg['file']}, loop {cfg.get('start_s', 0)}-{cfg.get('end_s', 'end')} s)", sfx_events=0, ambience=[],
                margin_median_db=round(float(np.median(margin)), 1), margin_p10_db=round(float(np.percentile(margin, 10)), 1),
                music_min_window_db=round(float(win_db(mus[int(SR):n - int(2 * SR)], SR // 2).min()), 1))
     (work / 'audio_report.json').write_text(json.dumps(rep, indent=1)); print(json.dumps(rep))
