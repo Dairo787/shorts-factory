@@ -142,8 +142,8 @@ S(t3, 'home', 'night', { pos: [6, 9, 2], look: [-2.4, 2.2, 17.5], pos2: [5, 8, 4
 S(T('turned'), 'home', 'night', { pos: [-1.3, 4.1, 17.6], look: bulb(hB), pos2: [-1, 4.3, 18.6], fov: 32 }, { tag: 'B dark bulb' });
 S(T('three'), 'home', 'night', { on: 'B', at: 'head', size: 'close', side: 15, move: 'push', amt: .12, lookY: .1 }, { lights: [{ at: [-2.6, 7, 10], i: 14, r: 14, color: '#9fb6ff' }], tag: 'B sad close' });
 S(T('not'), 'home', 'golden', { pos: [4, 4.5, 2], look: [-2.6, 4, 15], pos2: [3, 4.4, 4], fov: 40 }, { grade: 'warm', ext: 34, tag: 'memory wide' });
-S(T('moved'), 'home', 'golden', { on: 'gpBag', at: 'chest', size: 'full', side: 165, height: 1.2, move: 'track' }, { grade: 'warm', tag: 'memory grandpa waves' });
-S(T('across'), 'home', 'golden', { on: 'B', at: 'chest', size: 'medium', side: -20, move: 'drift', amt: 6 }, { grade: 'warm', tag: 'memory B waves' });
+S(T('moved'), 'home', 'golden', { pos: [-1.2, 4.2, 1], look: [-2.6, 4.2, 16], pos2: [-1.3, 4.2, 2.5], fov: 38 }, { grade: 'warm', tag: 'memory grandpa waves' });
+S(T('across'), 'home', 'golden', { on: 'B', at: 'head', size: 'close', side: -25, move: 'push', amt: .1 }, { grade: 'warm', tag: 'memory B waves' });
 // L4 the decision
 S(lineStart(4), 'home', 'night', { on: 'B', at: 'chest', size: 'full', side: 25, move: 'push', amt: .08 }, { lights: [{ at: [-2.6, 7, 10], i: 14, r: 14, color: '#9fb6ff' }], tag: 'B stands' });
 S(T('be'), 'home', 'night', { on: 'B', at: 'head', size: 'close', side: -10, height: -1.2, move: 'push', amt: .15, lookY: .3 }, { lights: [{ at: [-2.6, 6, 13], i: 16, r: 14, color: '#9fb6ff' }], tag: 'B determined low' });
