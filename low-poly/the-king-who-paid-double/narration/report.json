@@ -1,0 +1,170 @@
+{
+ "engine": "kokoro",
+ "profile": "daniel",
+ "voice": "bm_daniel",
+ "speed": 1.05,
+ "model": "kokoro-v1.0.onnx",
+ "pauses": {
+  "sentence": 0.12,
+  "question": 0.12,
+  "paragraph": 0.62,
+  "lead": 0.2,
+  "tail": 0.5
+ },
+ "lexicon": {
+  "1938": "nineteen thirty-eight"
+ },
+ "limits": {
+  "wps_max": 3.4,
+  "wps_min": 1.9,
+  "wer_max": 0.15,
+  "gap_max": 0.9
+ },
+ "duration": 40.03,
+ "wps_overall": 3.2,
+ "flagged": [
+  0,
+  1,
+  2,
+  3,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "sentences": [
+  {
+   "text": "In old clay letters, the last king of Ur says he paid double for grain.",
+   "file": "00-6fd639aca667.wav",
+   "dur": 3.861,
+   "wps": 3.88,
+   "wer": 0.067,
+   "gap": 0.18,
+   "heard": "In old clay letters, the last king of earth says he paid double for grain.",
+   "flags": [
+    "fast"
+   ]
+  },
+  {
+   "text": "About four thousand years ago, raiders had cut Ur's roads, and food was running out.",
+   "file": "01-8ca4b4cc139f.wav",
+   "dur": 4.651,
+   "wps": 3.23,
+   "wer": 0.2,
+   "gap": 0.2,
+   "heard": "About 4 ,000 years ago, raiders had cut earth's roads, and food was running out.",
+   "flags": [
+    "words"
+   ]
+  },
+  {
+   "text": "King Ibbi-Sin gave Ishbi-Erra twenty talents of silver to buy grain.",
+   "file": "02-01fa17fa5353.wav",
+   "dur": 4.032,
+   "wps": 3.22,
+   "wer": 0.308,
+   "gap": 0.08,
+   "heard": "King Ibi Sin gave Isha Baira 20 talents of silver to buy grain.",
+   "flags": [
+    "words"
+   ]
+  },
+  {
+   "text": "The buyer stored seventy-two thousand measures in Isin.",
+   "file": "03-0b63b6ddb993.wav",
+   "dur": 3.029,
+   "wps": 2.97,
+   "wer": 0.444,
+   "gap": 0.1,
+   "heard": "The buyer stored 72 ,000 measures in ISN.",
+   "flags": [
+    "words"
+   ]
+  },
+  {
+   "text": "Then he asked to guard Isin and Nippur himself.",
+   "file": "04-18427c6f459a.wav",
+   "dur": 2.731,
+   "wps": 3.3,
+   "wer": 0.0,
+   "gap": 0.12,
+   "heard": "Then he asked to guard Isin and Nippur himself.",
+   "flags": []
+  },
+  {
+   "text": "The king wrote that he was charged a shekel a measure, twice the buying price.",
+   "file": "05-de289ba54e6d.wav",
+   "dur": 3.947,
+   "wps": 3.8,
+   "wer": 0.067,
+   "gap": 0.18,
+   "heard": "The King wrote that he was charged to shekel a measure, twice the buying price.",
+   "flags": [
+    "fast"
+   ]
+  },
+  {
+   "text": "Ishbi-Erra rebuilt Isin's walls and seized Nippur.",
+   "file": "06-0fbd050f6871.wav",
+   "dur": 3.008,
+   "wps": 2.66,
+   "wer": 0.375,
+   "gap": 0.1,
+   "heard": "Ish by era rebuilt Isin's walls and seized Nippur.",
+   "flags": [
+    "words"
+   ]
+  },
+  {
+   "text": "The king called him an ape from the mountains.",
+   "file": "07-909b80777eff.wav",
+   "dur": 2.347,
+   "wps": 3.84,
+   "wer": 0.0,
+   "gap": 0.1,
+   "heard": "The king called him an ape from the mountains.",
+   "flags": [
+    "fast"
+   ]
+  },
+  {
+   "text": "Then an army from Elam stormed Ur and took the king away.",
+   "file": "08-fc4de331cbbb.wav",
+   "dur": 3.221,
+   "wps": 3.73,
+   "wer": 0.167,
+   "gap": 0.12,
+   "heard": "Then an army from a lamb stormed Ur and took the king away.",
+   "flags": [
+    "fast",
+    "words"
+   ]
+  },
+  {
+   "text": "A lament says he went in chains and never came home.",
+   "file": "09-e17b81438c09.wav",
+   "dur": 3.115,
+   "wps": 3.53,
+   "wer": 0.0,
+   "gap": 0.1,
+   "heard": "A lament says he went in chains and never came home.",
+   "flags": [
+    "fast"
+   ]
+  },
+  {
+   "text": "The old king list names the next king: Ishbi-Erra, in Isin.",
+   "file": "10-0385a45f24cf.wav",
+   "dur": 3.584,
+   "wps": 3.35,
+   "wer": 0.25,
+   "gap": 0.14,
+   "heard": "The Old King list names the next king, Ishbiyara in Isun.",
+   "flags": [
+    "words"
+   ]
+  }
+ ]
+}
