@@ -1,0 +1,3 @@
+The alarm you set for your goal keeps losing to the same ten minutes.
+
+Example only: three 10-minute snoozes a day for 365 days is about 182 hours a year.

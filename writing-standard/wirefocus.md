@@ -138,7 +138,7 @@ A failure on 2, 3, 4, 5 or 6 blocks the script like a failed mandatory requireme
 Jessica talks to one person: "you", present tense, short sentences, no lecture. It starts quiet and specific, in a moment the viewer knows from their own week, and gets harder and faster until one line lands. It is tough on excuses, never on people. It sounds like a friend who believes you can do more and is a little annoyed you are not doing it yet, not like a poster.
 
 ### 10.2 The shape (flexible; the order may change if the story is better)
-1. **Hook (L01-L02):** the viewer inside a concrete moment ("Your alarm goes off at five forty and your thumb is already on snooze.") or one hard, specific claim about their goal ("That business idea has been in your notes app for a year."). Never a slogan, never a question the viewer can answer with yes or no.
+1. **Hook (L01-L02):** the viewer inside a concrete moment ("Your laptop is open, the job application is half done, and it is midnight again.") or one hard, specific claim about their goal ("That business idea has been in your notes app for a year."). Never a slogan, never a question the viewer can answer with yes or no.
 2. **Recognition (2-4 lines):** the excuse or the stall in exact detail: what they tell themselves, what they do instead. The viewer should think "that is me".
 3. **Cost (1-3 lines):** what waiting costs, shown as a picture (a calendar that keeps turning, the same pawn a year later in the same spot). A number here is a fact or labelled example maths, sourced as usual.
 4. **Turn (1 line):** the reframe that flips how the viewer sees the stall. One line, its key word last.
@@ -149,7 +149,7 @@ Open loops (section 5) still apply: the hook makes the viewer want to know where
 
 ### 10.3 Building intensity
 - Line length falls toward the end: hook and recognition 8 to 16 words, push 3 to 8 words.
-- At most one swear word at the peak of the build or in the payoff, if it fits (section 11). Most of the force comes from the picture and the rhythm, not the word.
+- Swear words, if any, sit at the peak of the build or in the payoff (cap and rules: section 11). Most of the force comes from the picture and the rhythm, not the word.
 - Emphasis follows `narration.md` section 8: key word last, a short line after a long one. No capitals, no "!!!".
 
 ### 10.4 Phrases that are banned in motivation scripts
@@ -183,7 +183,7 @@ The owner allows swearing, including "fuck" and "bitch", **only where it lands**
 
 - **Cap:** at most 2 swear words in a video, never 2 in one line or in two lines in a row. Many videos have none; that is fine.
 - **Placement:** never in L01-L02 or the first 8 s of narration. Never in the title, the description (`caption.txt`), a thumbnail, or any pill, headline, tag or prop. The word-by-word captions show the word as Jessica says it.
-- **Target:** at a situation, an excuse or a feeling ("Monday at six is a bitch.", "Stop waiting to feel fucking ready."), never at a person, a group or the viewer as a name ("you lazy bitch" is out). No slurs, no sexual words, nothing about a protected group.
+- **Target:** at a situation, an excuse or a feeling ("Sunday night is a bitch.", "Do the fucking rep."), never at a person, a group or the viewer as a name ("you lazy bitch" is out). No slurs, no sexual words, nothing about a protected group.
 - **Test:** read the line without the word. If it is just as strong, cut the word.
 
 **Why these limits (official pages opened 2026-12-20).**
