@@ -205,6 +205,10 @@ const G = (() => {
     const p1 = clamp(p * 2), p2 = clamp(p * 2 - 1); c.beginPath(); c.moveTo(x - s, y - s); c.lineTo(lerp(x - s, x + s, p1), lerp(y - s, y + s, p1));
     if (p2 > 0) { c.moveTo(x + s, y - s); c.lineTo(lerp(x + s, x - s, p2), lerp(y - s, y + s, p2)); } c.stroke(); glowOff(c); c.restore(); }
   // ---------- captions: word groups, spoken words white, upcoming dim ----------
+  // swear words show censored on screen, first vowel starred: "b*tch", "f*cking" (owner, 2026-12-20); the voice says them in full
+  const SWEAR = /^(mother)?(fuck\w*|shit\w*|bitch\w*|bastard\w*|asshole\w*|ass|dick|dicks|piss\w*)$/i;
+  const censor = w => { const m = w.match(/^([^A-Za-z]*)([A-Za-z]+)(.*)$/);
+    return m && SWEAR.test(m[2]) ? m[1] + m[2].replace(/(mother)?(\w)([^aeiou]*)[aeiou]/i, '$1$2$3*') + m[3] : w; };
   const groups = []; { let g = [];
     words.forEach((x, i) => { g.push(i); const brk = /[.,!?;:]$/.test(x.w) || g.length >= 3 || (words[i + 1] && words[i + 1].line !== x.line);
       if (brk || i === words.length - 1) { groups.push(g); g = []; } }); }
@@ -213,7 +217,7 @@ const G = (() => {
     if (gi < 0) return; const g = groups[gi], last = words[g[g.length - 1]];
     if (t > last.e + .6 && gi === groups.length - 1) return;
     c.save(); c.font = `700 ${size}px ${FONT}`; c.textBaseline = 'middle';
-    const parts = g.map(i => words[i].w.replace(/[.,;:]$/, '')), widths = parts.map(p => c.measureText(p).width), sp = size * .28;
+    const parts = g.map(i => censor(words[i].w.replace(/[.,;:]$/, ''))), widths = parts.map(p => c.measureText(p).width), sp = size * .28;
     let x = W / 2 - (widths.reduce((s, v) => s + v, 0) + sp * (parts.length - 1)) / 2;
     const k = ramp(t, words[g[0]].s - .05, .12);
     parts.forEach((p, j) => { const said = t >= words[g[j]].s - .02; c.fillStyle = said ? '#fff' : 'rgba(255,255,255,.32)';

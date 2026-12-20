@@ -126,7 +126,7 @@ The reviewer first names the kind (motivation or insight, from the topic's subar
 3. **Plain speech:** no researcher names, years, journals or jargon in the narration; sources are in the description.
 4. **Open loops / build.** Insight: each line creates, develops or pays off curiosity; the hook does not give away the ending; every loop opened is closed; no empty teasers. Motivation: the intensity rises line by line (section 10.3), the payoff line pays the hook, and nothing comes after it.
 5. **Honesty:** every fact, number, story or quote (in either kind) is in the ledger and claims no more than its source; opinions are said as opinions; illustrative numbers are labelled. Wealth lines follow section 10.5 (no promised returns, no named investment, no get-rich-quick, no income claims).
-6. **Swearing** (section 11): at most 2 swear words; none in lines L01-L02 or the first 8 s; none aimed at a person, a group or the viewer as a name; no slurs or sexual words; each one lands on a peak and the line would be weaker without it; none in the title, the description or on-screen text other than the word-by-word captions. Count and line ids are written in the review.
+6. **Swearing** (section 11): at most 2 swear words; none in lines L01-L02 or the first 8 s; none aimed at a person, a group or the viewer as a name; no slurs or sexual words; each one lands on a peak and the line would be weaker without it; none in the title, the description or on-screen text other than the word-by-word captions (which show it censored, e.g. "b*tch"). Count and line ids are written in the review.
 7. **Dollars only;** conversational, human English; no banned motivation phrase (section 10.4).
 8. **Length:** insight 45 to 60 s unless the idea is simpler; motivation 35 to 55 s; no repeated point, no generic slogan ending.
 
@@ -165,7 +165,7 @@ An opinion or a push said to the viewer ("you are not tired, you are bored") nee
 ### 10.7 The picture
 - The glowing pawn is "you" (label it `You` once, early). It acts out the line: lies still while the alarm rings, sits up, stands, walks to the door, climbs, slips, gets up. One central image per video (a staircase, a door, an alarm clock, a hill, a calendar), built on through the video, not a new prop every line.
 - The build shows on screen: the light gets brighter (`G.spotlight`, `lit` from grey to white), motion gets faster, scene pushes stronger (`push` up to .08), a pulse ring on the payoff word.
-- The payoff line gets a big `G.headline` in clean words. Swear words never appear on pills, headlines, tags or props; only the word-by-word captions show what Jessica says.
+- The payoff line gets a big `G.headline` in clean words. Swear words never appear on pills, headlines, tags or props; only the word-by-word captions show the word, censored by the engine ("b*tch", "f*ck").
 - Same identity as section 8: near-black, white glow, one subject, at least 40% empty frame.
 
 ### 10.8 Hooks for motivation videos
@@ -182,7 +182,7 @@ Not allowed as L01 in a motivation video: a slogan, a quote, "Imagine", "Listen"
 The owner allows swearing, including "fuck" and "bitch", **only where it lands**: emphasis or a punch, usually at the peak of the build or in the payoff. Never filler, never decoration, never to sound edgy.
 
 - **Cap:** at most 2 swear words in a video, never 2 in one line or in two lines in a row. Many videos have none; that is fine.
-- **Placement:** never in L01-L02 or the first 8 s of narration. Never in the title, the description (`caption.txt`), a thumbnail, or any pill, headline, tag or prop. The word-by-word captions show the word as Jessica says it.
+- **Placement:** never in L01-L02 or the first 8 s of narration. Never in the title, the description (`caption.txt`), a thumbnail, or any pill, headline, tag or prop. The word-by-word captions show it censored, first vowel starred ("b*tch", "f*ck", "f*cking"; owner, 2026-12-20); `glow-figure/glow.js` does this automatically for fuck, shit, bitch, bastard, asshole, ass, dick and piss forms. Jessica still says the full word, so write it plainly in `script.txt`.
 - **Target:** at a situation, an excuse or a feeling ("Sunday night is a bitch.", "Do the fucking rep."), never at a person, a group or the viewer as a name ("you lazy bitch" is out). No slurs, no sexual words, nothing about a protected group.
 - **Test:** read the line without the word. If it is just as strong, cut the word.
 
