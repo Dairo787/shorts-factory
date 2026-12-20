@@ -34,11 +34,11 @@ const t1 = lineStart(1), t2 = lineStart(2), t3 = lineStart(3), t4 = lineStart(4)
 const t7 = lineStart(7), t8 = lineStart(8), t9 = lineStart(9), t10 = lineStart(10);
 
 // ------------------------------------------------------------ lights and doors
-windowLight(h0, [[0, .12], [T('happy'), 1]]);
+windowLight(h0, [[0, 0], [T('happy'), 1]]);
 windowLight(hP, [[0, 1], [T('flicker'), 1, true], [T('argue'), 1, true], [T('dishes'), 1, true]]);
 windowLight(hT, [[0, 0], [T('time'), 1]]);
 porchLight(h0, [[0, 1]]); porchLight(hT, [[0, 0]]);
-door(hT, [[0, 0], [t8 - .4, 75]]);
+door(hT, [[0, 0]]);
 
 // ------------------------------------------------------------ action
 // hook: a dad comes home, his kid runs out, the hug; the windows light up
@@ -61,16 +61,16 @@ act(theo, [{ t: 0, do: 'place', set: 'home', at: theoSit, yaw: 0, hidden: true }
   { t: T('play') - .1, do: 'sit', drop: 1.5, face: 'hopeful', look: [tx, 4, toTheo[1]] },
   { t: t6, do: 'sit', drop: 1.5, face: 'hopeful' }, { t: T('friend') - .1, do: 'sit', drop: 1.5, face: 'smile' },
   { t: t7 - .02, do: 'place', set: 'home', at: [-6, -10], yaw: 90 }, { t: t7, do: 'run', path: [[33, -10], [-11, -10]], speed: 11.5, face: 'smile' },
-  { t: t8 - .02, do: 'place', set: 'home', at: doorStep(hT, 2.2), yaw: 0 }, { t: T('waved') - .1, do: 'wave', face: 'smile' }]);
+  { t: t8 - .02, do: 'place', set: 'home', at: doorStep(hT, 2.2), yaw: 0 }, { t: T('waved') - .1, do: 'wave', face: 'smile' }, { t: t9 - .02, do: 'idle', hidden: true }]);
 act(mom, [{ t: 0, do: 'place', set: 'home', at: L2W(hT, 1.0, 0, 1.0).filter((_, i) => i !== 1), yaw: 0, hidden: true },
-  { t: t8 - .02, do: 'place', set: 'home', at: L2W(hT, 1.0, 0, 1.0).filter((_, i) => i !== 1), yaw: 0 }, { t: t8, do: 'wave', face: 'smile' }]);
+  { t: t8 - .02, do: 'place', set: 'home', at: L2W(hT, 1.0, 0, 1.0).filter((_, i) => i !== 1), yaw: 0 }, { t: t8, do: 'wave', face: 'smile' }, { t: t9 - .02, do: 'idle', hidden: true }]);
 
 // ------------------------------------------------------------ shots (each starts on a word)
 const S = (t, set, look, cam, o = {}) => shot({ t, set, look, cam, ...o });
 const [hx] = doorStep(h0, 0);
 // L0 hook: the hug at the door, the windows light up
-S(0, 'town', 'dusk', { pos: [hx + 9, 4.6, 9.5], look: [hx, 4.5, 18.5], pos2: [hx + 8, 4.6, 10.5], fov: 40 }, { ext: 34, lights: [{ at: [hx + 3, 5.5, 14], i: 20, r: 12 }], tag: 'hook: dad home, hug' });
-S(T('glow'), 'town', 'dusk', { pos: [2, 6, -3], look: [-1, 7, 20], pos2: [2, 6.4, 0], fov: 42 }, { ext: 40, lights: [winGlow(h0)], tag: 'house, windows dim' });
+S(0, 'town', 'dusk', { pos: [6, 5.5, 4], look: [hx, 4.2, 17.5], pos2: [5.4, 5.5, 5.5], fov: 42 }, { ext: 34, lights: [{ at: [hx + 3, 5.5, 14], i: 20, r: 12 }], tag: 'hook: dad home, hug' });
+S(T('glow'), 'town', 'dusk', { pos: [2, 6, -3], look: [-1, 7, 20], pos2: [2, 6.4, 0], fov: 42 }, { ext: 40, tag: 'house, windows dark' });
 S(T('happy'), 'town', 'dusk', { pos: [1, 9, -8], look: [-1, 7.5, 20], pos2: [1, 9.5, -12], fov: 44 }, { ext: 44, lights: [winGlow(h0, 40, 24)], flash: true, tag: 'windows burst on' });
 // L1 the bakery never goes dark
 S(t1, 'town', 'night', { pos: [52, 3.5, 6], look: [64, 6, -21], pos2: [55, 3.8, 3], fov: 42 }, { ext: 40, lights: [{ at: [62, 4, -17], i: 40, r: 22 }], tag: 'bakery wide' });
@@ -87,13 +87,13 @@ S(t4, 'home', 'morning', { pos: [8, 5, -5], look: [tx, 2.5, -17.5], pos2: [7, 5,
 S(T('alone'), 'home', 'morning', { on: 'theo', at: 'head', size: 'close', side: 15, move: 'push', amt: .12 }, { tag: 'theo sad' });
 // L5 B walks over and asks him to play
 S(t5, 'home', 'morning', { on: 'B', at: 'chest', size: 'full', side: 200, height: 1.5, move: 'track' }, { ext: 34, tag: 'B walks over' });
-S(T('asked'), 'home', 'morning', { pos: [tx - 6, 4.2, -12.5], look: [tx - .5, 3.4, -16.2], pos2: [tx - 5.5, 4.2, -12], fov: 38 }, { tag: 'B waves, theo looks up' });
+S(T('asked'), 'home', 'morning', { pos: [tx - 9, 4.6, -10], look: [tx, 3.4, -16.6], pos2: [tx - 8.4, 4.6, -10.6], fov: 40 }, { tag: 'B waves, theo looks up' });
 // L6 Theo
-S(t6, 'home', 'morning', { on: 'theo', at: 'head', size: 'close', side: -10, move: 'push', amt: .1 }, { tag: 'theo hopeful' });
+S(t6, 'home', 'morning', { pos: [tx + 1.2, 4.6, -12], look: [tx, 3.2, -17.75], pos2: [tx + 1, 4.5, -12.8], fov: 34 }, { tag: 'theo hopeful' });
 S(T('friend'), 'home', 'morning', { on: 'B', at: 'head', size: 'close', side: 15, move: 'push', amt: .1 }, { tag: 'B smiles' });
 // L7 racing up and down until the lamps come on
 S(t7, 'home', 'dusk', { on: 'B', at: 'chest', size: 'full', side: -90, move: 'track', zoom: 1.2 }, { ext: 30, tag: 'race track side' });
-S(T('down'), 'home', 'dusk', { on: 'theo', at: 'chest', size: 'wide', side: 160, height: 8, move: 'track', zoom: .8 }, { ext: 44, tag: 'race wide' });
+S(T('down'), 'home', 'dusk', { pos: [10, 9, 4], look: [0, 2, -9], pos2: [6, 9, 4], fov: 44 }, { ext: 44, tag: 'race wide' });
 S(T('lamps'), 'home', 'dusk', { pos: [-20, 16, 14], look: [6, 2, -10], pos2: [-22, 18, 16], fov: 46 }, { ext: 60, tag: 'street lamps on' });
 // L8 his mom calls him in; he waves from the door
 S(t8, 'home', 'dusk', { pos: [tx - 1, 4.2, -9.5], look: [tx, 4.2, -20.5], pos2: [tx - 1, 4.3, -11], fov: 40 }, { lights: [{ at: L2W(hT, 2.6, 4, 2), i: 22, r: 10 }], tag: 'mom at the door' });

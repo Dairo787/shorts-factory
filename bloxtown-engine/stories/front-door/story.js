@@ -83,35 +83,35 @@ const S = (t, set, look, cam, o = {}) => shot({ t, set, look, cam, ...o });
 const hall = (h) => ({ at: L2W(h, 2.6, 4, 1.8), i: 22, r: 10 });
 // L0 hook: Mister Lee stomps up to his own door and it will not open
 S(0, 'lee', 'dusk', { pos: [-1.4, 3.8, 4.5], look: [-2.6, 4.2, 21], pos2: [-1.6, 3.9, 7.5], fov: 40 }, { ext: 40, lights: [porchLamp(hL)], tag: 'hook: lee stomps to his door' });
-S(T('let'), 'lee', 'dusk', { pos: [-7, 4.6, 17], look: [-2.6, 3.8, 21.4], pos2: [-6.4, 4.6, 17.8], fov: 34 }, { lights: [porchLamp(hL)], tag: 'handle will not turn' });
-S(T('angry'), 'lee', 'dusk', { on: 'lee', at: 'head', size: 'close', side: -70, move: 'push', amt: .12 }, { lights: [porchLamp(hL)], tag: 'lee angry' });
+S(T('let'), 'lee', 'dusk', { pos: [2.2, 4.6, 16.4], look: [-2.6, 3.8, 21.4], pos2: [1.8, 4.6, 17], fov: 40 }, { lights: [porchLamp(hL)], tag: 'handle will not turn' });
+S(T('angry'), 'lee', 'dusk', { pos: [1.6, 4.8, 19.4], look: [-2.6, 4.6, 20.4], pos2: [1.2, 4.8, 19.6], fov: 30 }, { lights: [porchLamp(hL)], tag: 'lee angry' });
 // L1 a whole night on his porch
 S(t1, 'lee', 'night', { pos: [6, 5, 3], look: [-2.6, 3, 17], pos2: [5, 5, 5], fov: 40 }, { ext: 34, lights: [porchLamp(hL)], tag: 'lee on the steps' });
 S(T('chess'), 'lee', 'night', { on: 'lee', at: 'head', size: 'close', side: 10, move: 'push', amt: .1 }, { lights: [porchLamp(hL)], tag: 'lee sulks' });
 S(T('night'), 'lee', 'night', { pos: [-14, 20, -18], look: [-2, 2, 18], pos2: [-14, 23, -21], look2: [-2, 4, 18], fov: 44 }, { ext: 60, lights: [porchLamp(hL)], tag: 'night high wide' });
 // L2 nobody stays mad: the morning hug with his chess friend
-S(t2, 'lee', 'morning', { pos: [0, 4.4, 1], look: [0, 3.6, 8.6], pos2: [0, 4.4, 2.5], fov: 40 }, { ext: 30, tag: 'morning hug' });
-S(T('mad'), 'lee', 'morning', { on: 'lee', at: 'head', size: 'close', side: 30, move: 'push', amt: .1 }, { tag: 'lee smiles' });
+S(t2, 'lee', 'morning', { pos: [0, 5, -3], look: [0, 3.6, 8.6], pos2: [0, 5, -1], fov: 44 }, { ext: 30, tag: 'morning hug' });
+S(T('mad'), 'lee', 'morning', { pos: [0, 4.8, 14], look: [0, 4.3, 8.6], pos2: [0, 4.8, 13], fov: 36 }, { tag: 'lee smiles' });
 // L3 Jay tells the class
-S(t3, 'school', 'morning', { pos: [0, 6, 1], look: [0, 5, -20], pos2: [0, 5.6, -1.5], fov: 44 }, { ext: 40, tag: 'school wide' });
-S(T('jay'), 'school', 'morning', { on: 'jay', at: 'head', size: 'medium', side: 40, move: 'push', amt: .1 }, { tag: 'jay talks' });
+S(t3, 'school', 'morning', { pos: [.5, 6, 7], look: [0, 4.5, -14], pos2: [.5, 5.8, 5], fov: 48 }, { ext: 40, tag: 'school wide' });
+S(T('jay'), 'school', 'morning', { pos: [-.5, 4.6, -3.5], look: [-3, 4.3, -8.6], pos2: [-.9, 4.6, -4.2], fov: 36 }, { tag: 'jay talks' });
 S(T('class'), 'school', 'morning', { pos: [-4, 4.4, -5], look: [5, 3.6, -8.6], pos2: [-3.4, 4.4, -5.4], fov: 38 }, { tag: 'they point at B' });
 S(T('secret'), 'school', 'morning', { on: 'B', at: 'head', size: 'close', side: -15, move: 'push', amt: .12 }, { tag: 'B hurt' });
 // L4-L6 home angry: the door will not open
 S(t4, 'home', 'dusk', { on: 'B', at: 'chest', size: 'full', side: 200, height: 1, move: 'track' }, { lights: [porchLamp(hB)], tag: 'B stomps home' });
-S(T('grabbed'), 'home', 'dusk', { pos: [-7, 4.4, 17.2], look: [-2.6, 3.6, 21.4], pos2: [-6.4, 4.4, 17.9], fov: 34 }, { lights: [porchLamp(hB)], tag: 'B grabs the handle' });
-S(t5, 'home', 'dusk', { on: 'B', at: 'head', size: 'close', side: -70, move: 'push', amt: .12 }, { lights: [porchLamp(hB)], tag: 'it will not move' });
-S(t6, 'home', 'dusk', { pos: [-10, 5, 12], look: [-2.6, 3.5, 20.4], pos2: [-9, 5, 13.5], fov: 38 }, { ext: 34, lights: [porchLamp(hB)], tag: 'B pulls' });
+S(T('grabbed'), 'home', 'dusk', { pos: [2.2, 4.6, 16.4], look: [-2.6, 3.8, 21.4], pos2: [1.8, 4.6, 17], fov: 40 }, { lights: [porchLamp(hB)], tag: 'B grabs the handle' });
+S(t5, 'home', 'dusk', { pos: [1.4, 4.6, 19.4], look: [-2.6, 4.2, 20.4], pos2: [1, 4.6, 19.6], fov: 30 }, { lights: [porchLamp(hB)], tag: 'it will not move' });
+S(t6, 'home', 'dusk', { pos: [3.5, 5, 11.5], look: [-2.6, 3.5, 20.4], pos2: [3, 5, 13], fov: 40 }, { ext: 34, lights: [porchLamp(hB)], tag: 'B pulls' });
 S(T('sat'), 'home', 'dusk', { on: 'B', at: 'head', size: 'medium', side: 15, move: 'push', amt: .1 }, { lights: [porchLamp(hB)], tag: 'B sits on the steps' });
 // L7 an hour later: Jay with a pizza
 S(t7, 'home', 'night', { pos: [6, 8, 2], look: [-3, 2.5, 15], pos2: [5, 7, 4], fov: 42 }, { ext: 34, lights: [porchLamp(hB)], tag: 'night wide, Jay arrives' });
-S(T('walked'), 'home', 'night', { on: 'jayPizza', at: 'chest', size: 'full', side: -40, move: 'track' }, { lights: [porchLamp(hB)], tag: 'Jay walks up' });
-S(T('pizza'), 'home', 'night', { on: 'jayPizza', at: 'chest', size: 'medium', side: 25, move: 'push', amt: .1 }, { lights: [porchLamp(hB), { at: [-2.6, 5, 12], i: 18, r: 10 }], tag: 'the pizza' });
+S(T('walked'), 'home', 'night', { pos: [-12, 4.5, 4.5], look: [-6, 3.6, 9], pos2: [-7, 4.5, 6.5], look2: [-2.6, 3.6, 13], fov: 40 }, { lights: [porchLamp(hB)], tag: 'Jay walks up' });
+S(T('pizza'), 'home', 'night', { pos: [2.5, 4.2, 13], look: [-2.6, 3.4, 14.3], pos2: [2, 4.2, 13.4], fov: 36 }, { lights: [porchLamp(hB), { at: [-2.6, 5, 12], i: 18, r: 10 }], tag: 'the pizza' });
 // L8 sorry; L9 forgiven
 S(t8, 'home', 'night', { pos: [-1.3, 4.6, 19.6], look: [-2.6, 4.2, 14.2], pos2: [-1.5, 4.5, 19], fov: 36 }, { lights: [porchLamp(hB), { at: [-2.6, 5, 12], i: 18, r: 10 }], tag: 'Jay says sorry (over B)' });
-S(T('meant'), 'home', 'night', { on: 'B', at: 'head', size: 'close', side: 10, move: 'push', amt: .1 }, { lights: [porchLamp(hB)], tag: 'B softens' });
+S(T('meant'), 'home', 'night', { pos: [1.2, 3.8, 17.2], look: [-2.6, 3.4, 17.75], pos2: [.9, 3.8, 17.4], fov: 30 }, { lights: [porchLamp(hB)], tag: 'B softens' });
 S(t9, 'home', 'night', { pos: [-9.5, 4.6, 14.6], look: [-2.6, 3.8, 15], pos2: [-8.8, 4.6, 15.2], fov: 38 }, { lights: [porchLamp(hB), { at: [-6, 5.5, 15], i: 20, r: 12 }], tag: 'B stands, hug side' });
-S(T('meant', 2), 'home', 'night', { pos: [-6.5, 5, 13.2], look: [-2.6, 4.2, 15.1], pos2: [-6, 5, 13.8], fov: 34 }, { lights: [porchLamp(hB), { at: [-5, 5.5, 14], i: 24, r: 12 }], tag: 'hug close' });
+S(T('meant', 2), 'home', 'night', { pos: [-6, 4.8, 16.8], look: [-2.6, 4.2, 15.6], pos2: [-5.6, 4.8, 16.6], fov: 34 }, { lights: [porchLamp(hB), { at: [-5, 5.5, 14], i: 24, r: 12 }], tag: 'hug close' });
 // L10 the door swings open by itself
-S(t10, 'home', 'night', { pos: [-2.6, 4.6, 6], look: [-2.6, 4.5, 21], pos2: [-2.6, 4.3, 8.5], fov: 40 }, { ext: 34, lights: [porchLamp(hB), hall(hB)], tag: 'door swings open behind them' });
+S(t10, 'home', 'night', { pos: [.5, 7.5, 5], look: [-2.6, 4.2, 21], pos2: [.3, 7, 7.5], fov: 38 }, { ext: 34, lights: [porchLamp(hB), hall(hB)], tag: 'door swings open behind them' });
 S(T('itself'), 'home', 'night', { on: 'B', at: 'head', size: 'close', side: 8, move: 'push', amt: .1 }, { lights: [porchLamp(hB), { at: L2W(hB, 2.6, 4.5, 3), i: 30, r: 12 }], tag: 'B lit by the hallway' });
