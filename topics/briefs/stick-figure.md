@@ -3,7 +3,7 @@
 ## Format
 - Code-animated stick-figure cartoon, 9:16. Bright cartoon worlds with lit, layered backgrounds, big white heads with faces, thick outlines and coloured costume torsos. The camera keeps moving.
 - One narrator, captions, music and cartoon sound effects. No end card or call to action.
-- Length: 35-45 s by default; the story decides.
+- Length: no fixed length; the story decides, up to the 180 s Shorts ceiling (owner 2026-12-20).
 - At most 3 characters on screen, each in a role costume (pirate, WWII soldier, Napoleon's bicorne, hornless Viking helmet, doctor). Real people are never drawn as a likeness.
 - The first frame shows the strange action. The last image shows the consequence.
 

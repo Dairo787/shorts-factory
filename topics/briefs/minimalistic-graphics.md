@@ -4,11 +4,12 @@
 - Minimal glowing graphics, 9:16: faceless glowing pawn figures on pure black. Each line has one centred subject and a literal prop or metaphor, such as an alarm clock, a staircase or cash vs a phone tap.
 - Narrated by Jessica in natural, conversational American English. The owner adds music.
 - At most 1 character on screen. US dollars only.
+- Length: no fixed length; the story decides, up to the 180 s Shorts ceiling (owner 2026-12-20).
 
 ## Two kinds of video (owner, 2026-12-20)
 About 2 of every 3 WireFocus videos are **motivation** videos; the rest are **insight** videos.
-- **Motivation** (35-55 s): talks straight to the viewer ("you") about their goals: getting up and doing it, discipline, chasing a goal, finishing what they start, and the drive to build wealth and get rich. It starts in one concrete moment the viewer knows (the snooze button, the gym bag by the door, the business idea that has sat in a notes app for a year), builds intensity, and lands on one short payoff line. The glowing figure acts the moment out. Tough on excuses, never on people. Swearing is allowed where it lands.
-- **Insight** (45-60 s): pairs one interesting, verifiable fact or study with an everyday situation ("wait, I do that"), with open loops and a satisfying revelation.
+- **Motivation**: talks straight to the viewer ("you") about their goals: getting up and doing it, discipline, chasing a goal, finishing what they start, and the drive to build wealth and get rich. It starts in one concrete moment the viewer knows (the snooze button, the gym bag by the door, the business idea that has sat in a notes app for a year), builds intensity, and lands on one short payoff line. The glowing figure acts the moment out. Tough on excuses, never on people. Swearing is allowed where it lands.
+- **Insight**: pairs one interesting, verifiable fact or study with an everyday situation ("wait, I do that"), with open loops and a satisfying revelation.
 
 **Every topic's subarea starts with its kind:** `Motivation: <area>` or `Insight: <area>` (for example `Motivation: discipline`, `Motivation: building wealth`, `Insight: spending habits`). **Batch mix: 3 of every 4 new topics are motivation topics** (in a batch of 20: 15 motivation, 5 insight; in a batch of 10: 8 and 2), because the queue still holds many insight topics. The rule "no sub-area in more than 4 topics" counts the part after the colon, so `Motivation: discipline` and `Motivation: building wealth` are different sub-areas.
 

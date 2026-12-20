@@ -1,6 +1,6 @@
 # Narration
 
-> **WireFocus (channel `minimalistic-graphics`):** also follow `wirefocus.md` (owner direction 2026-12-16: facts that feel personal, plain-language facts, open loops, 45 to 60 s, dollars only; since 2026-12-20 about 2 of 3 videos are motivation videos and swearing is allowed within limits: `wirefocus.md` sections 10 and 11). For WireFocus it wins where it differs from this file.
+> **WireFocus (channel `minimalistic-graphics`):** also follow `wirefocus.md` (owner direction 2026-12-16: facts that feel personal, plain-language facts, open loops, dollars only; since 2026-12-20 about 2 of 3 videos are motivation videos and swearing is allowed within limits: `wirefocus.md` sections 10 and 11). For WireFocus it wins where it differs from this file.
 
 Part of the [master standard](STANDARD.md). How a line is written so that it sounds like a person talking, survives a synthetic voice, and gives the animator something to show.
 
@@ -96,7 +96,7 @@ How the chosen voice treats each mark has not been tested by us. Treat this tabl
 ## 7. Pacing
 
 - **Planning rate: 2.7 words per second** (range 2.6 to 2.8), meaning spoken words divided by total runtime. Pauses are inside that figure.
-- **Budget:** 35 s is 91 to 98 words. 40 s is 104 to 112. 45 s is 117 to 126.
+- **Length:** no fixed length (owner 2026-12-20: "Videos shouldnt be limited to a specific length, though it should fit for shorts."). The story decides: as many words as the story needs; cut every line that doesn't earn its place. Estimated length = words divided by the rate; it must stay under the 180 s Shorts ceiling (about 480 words at 2.7).
 - **Estimated seconds for a line** = its word count divided by 2.7, to one decimal.
 - **By structure:** plan fiction and tense scenes at 2.6. Step-by-step demonstrations can run at 2.8.
 - **Density:** one development per line means a new picture about every 4 seconds. A stretch of 6 s with nothing new is a flat spot.
@@ -108,7 +108,7 @@ How the chosen voice treats each mark has not been tested by us. Treat this tabl
 3. Record voice id, speed setting and measured rate in [`knowledge-base.md`](knowledge-base.md), Calibration. From then on, use the measured rate in place of 2.7 for that voice.
 4. Re-measure whenever the voice, the speed setting or the engine version changes.
 
-Never fix an overlong script by speeding up the voice. Cut a development. Never stretch a short one with filler. Add a development or accept the shorter runtime.
+Never fix a long script by speeding up the voice: cut the lines that don't earn their place. Never stretch a short one with filler: a short story makes a short video.
 
 ## 8. Emphasis for a synthetic voice
 
@@ -142,7 +142,7 @@ Read the script aloud once at speaking pace, or have it read. Then check every l
 
 Then check the whole script.
 
-- [ ] Total words are inside the budget for the planned runtime.
+- [ ] Every line earns its place (nothing padded, no good beat cut) and the estimated length is under 180 s.
 - [ ] No three sentences in a row are the same length; no two share a skeleton or a first word.
 - [ ] One tense, with at most the one planned change.
 - [ ] Reading only L01 and the last line, the promise and the payoff match.

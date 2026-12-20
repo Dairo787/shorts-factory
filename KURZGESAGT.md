@@ -20,7 +20,7 @@ Channel promise: "Making the biggest questions easier to understand." Flat-vecto
 - Tone: clear, calm, curious, at most one dry line. No hype or clickbait.
 - Areas rotate: never 3 videos in a row from the same area (body, animals, Earth, space, history); check `kurzgesagt/LOG.md`. Space and everyday-body what-ifs are the anchors.
 - At most 3 characters on screen. **IP rule:** the visual grammar only. Never Kurzgesagt's birds, Duck, palette or logo; no NASA or agency insignia; no real logos. The mascot is not decided: no mascot.
-- Length: 35 to 45 s by default; the story decides (never pad, never rush). The narrator speaks about 3.06 words a second including pauses: **9 to 14 lines, about 105 to 140 words**.
+- Length: no fixed length (owner 2026-12-20): the story decides, up to the 180 s Shorts ceiling. Let each story take the length its beats need: no padding, no cutting good beats. The narrator speaks about 3.06 words a second including pauses (180 s is about 550 words). As many words as the story needs; cut every line that doesn't earn its place.
 
 ## Topic (from the Topic Intelligence queue)
 1. Reserve: `python3 agents/topic_intel.py reserve kurzgesagt` (prints the topic as JSON, with its id).
@@ -54,7 +54,7 @@ Line 1: one short sentence that teases the question without giving the answer aw
 
 ## Check before pushing (mandatory)
 1. Setup: `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install`. Use Google Chrome if present (`export CHROME_PATH=$(which google-chrome || which chromium || which chromium-browser)`), otherwise `npx playwright install chromium` and leave `CHROME_PATH` unset. Install `ffmpeg` if it is missing.
-2. Stand-in narration (no voice model; the real voice is made on GitHub): `python3 agents/narrate.py estimate kurzgesagt/<slug>`, then `python3 kurzgesagt/engine/build.py kurzgesagt/<slug>`. It prints the length: it must be 35 to 47 s unless the story justifies otherwise (write the one-sentence reason in `05-scorecard.md`; never under 30 s or over 60 s).
+2. Stand-in narration (no voice model; the real voice is made on GitHub): `python3 agents/narrate.py estimate kurzgesagt/<slug>`, then `python3 kurzgesagt/engine/build.py kurzgesagt/<slug>`. It prints the length: there is no target (the story decides), but keep it under about 170 s so the real read stays under the 180 s Shorts ceiling.
 3. Stills: `node kurzgesagt/engine/render.mjs kurzgesagt/<slug>/work out/st-<slug> 0 --at 0.3,2,4.5,...` with 14 to 18 times spread over the whole video, at least one inside every scene and one just after each key word. It exits with an error on any page error (for example a word that is not in the script): fix it.
 4. **Look at every still** (open the `.jpg` files). Fix: text outside the frame or cut off, overlapping pills or captions, pills over the subject, an empty frame, a prop that does not read as what it is, light from the wrong side, a number that differs from the script or ledger.
 5. Up to 3 fix rounds. If it still fails, put the topic back (see Topic, step 4) and stop.

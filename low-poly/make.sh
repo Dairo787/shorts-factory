@@ -21,7 +21,7 @@ echo "done low-poly $S: ${LEN} s, peak ${PEAK} dB, ${LUFS} LUFS"
 python3 - "$LEN" "$DUR" "$PEAK" "$LUFS" <<'P'
 import sys
 ln, dur, peak, lufs = map(float, sys.argv[1:])
-bad = [m for m, ok in ((f'length {ln:.2f} s is not the narration length {dur:.2f} s', abs(ln - dur) < .2), ('length outside 20-75 s', 20 <= ln <= 75),
+bad = [m for m, ok in ((f'length {ln:.2f} s is not the narration length {dur:.2f} s', abs(ln - dur) < .2), ('length outside 20-180 s', 20 <= ln <= 180),
                        (f'peak {peak} dB clips', peak < -0.1), (f'loudness {lufs} LUFS is not about -14', -16 <= lufs <= -12)) if not ok]
 sys.exit('check failed: ' + '; '.join(bad) if bad else 0)
 P

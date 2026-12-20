@@ -3,7 +3,7 @@
 ## Format
 - PS1/N64-era low-poly 3D, 9:16. Hard pixels, wobbly vertices, flat warm light, small yellow captions, and fast cuts every 1.5-3 s.
 - One narrator and a game-style music bed.
-- Length: 35-45 s by default; the story decides.
+- Length: no fixed length; the story decides, up to the 180 s Shorts ceiling (owner 2026-12-20).
 - At most 3 generic period-dressed figures, never a real person's likeness. Sets the engine can build: map, ship, camp, fort, field, town.
 - The narration names the person, place and year. The title is a plain statement of 3-6 words.
 

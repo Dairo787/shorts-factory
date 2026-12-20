@@ -1,8 +1,8 @@
 # Master scriptwriting and storytelling standard
 
-> **WireFocus (channel `minimalistic-graphics`):** also follow `wirefocus.md` (owner direction 2026-12-16: facts that feel personal, plain-language facts, open loops, 45 to 60 s, dollars only; since 2026-12-20 about 2 of 3 videos are motivation videos and swearing is allowed within limits: `wirefocus.md` sections 10 and 11). For WireFocus it wins where it differs from this file.
+> **WireFocus (channel `minimalistic-graphics`):** also follow `wirefocus.md` (owner direction 2026-12-16: facts that feel personal, plain-language facts, open loops, dollars only; since 2026-12-20 about 2 of 3 videos are motivation videos and swearing is allowed within limits: `wirefocus.md` sections 10 and 11). For WireFocus it wins where it differs from this file.
 
-Version 1.1, 2026-12-07 (rule change R-001: the scorecard is advisory; mandatory requirements and a creative review decide; audience numbers are the final measure). Version 1.0 written 2026-12-05. For short-form animated videos of 35 to 45 seconds (YouTube Shorts, TikTok, Reels).
+Version 1.2, 2026-12-20 (owner: no fixed length; the story decides, up to the 180 s Shorts ceiling, section 4). Version 1.1, 2026-12-07 (rule change R-001: the scorecard is advisory; mandatory requirements and a creative review decide; audience numbers are the final measure). Version 1.0 written 2026-12-05. For short-form animated videos (YouTube Shorts, TikTok, Reels), never long-form.
 
 Every scripting agent follows this file and the files it links. This is the entry point.
 
@@ -97,11 +97,11 @@ One table, used by every other file. Where a number is our choice rather than a 
 
 | Item | Value | Basis |
 |---|---|---|
-| Runtime target | 35 to 45 s by default. The story decides the final length: simple facts may be shorter, complex stories longer when justified. Never pad or rush to fit. Outside the range needs one written sentence of reason | Owner (confirmed for all styles 2026-12-14) |
+| Length | No fixed length: the story decides. Let each story take the length its beats need: no padding, no cutting good beats. Ceiling 180 s (3:00), never long-form. No floor beyond long enough to tell the story | Owner, 2026-12-20 ("Videos shouldnt be limited to a specific length, though it should fit for shorts."). Ceiling: YouTube Shorts are up to 3 minutes (support.google.com/youtube/answer/15424877) and Instagram does not recommend Reels over 3 minutes to new audiences (help.instagram.com/2720958398006062); TikTok accepts longer. Until 2026-12-20: 35 to 45 s by default |
 | Planning rate | 2.7 words per second (range 2.6 to 2.8), counted as spoken words divided by total runtime | Owner's benchmark. The study narrator measured 2.77 on the same basis |
-| Word budget | 91 to 126 words. Default 108 for 40 s | Runtime times planning rate |
+| Words | As many words as the story needs; cut every line that doesn't earn its place. Estimated length (words divided by the rate) stays under 180 s: about 480 words at 2.7 | Owner, 2026-12-20. Until then: 91 to 126 words |
 | Measured rate | Replaces the planning rate once our own voice is measured ([`narration.md`](narration.md), section 7) | Owner: "adjusted to the actual voice" |
-| Lines (sentences) per script | 8 to 12 | Our choice, from the two rows above and below |
+| Lines (sentences) per script | As many as the story needs, one development per line | Owner, 2026-12-20. Until then: 8 to 12 |
 | Words per sentence | Home range 8 to 14. Hard limit 20 | Our choice. Study mean 15.2, with 23% at 20 or more, which we judged too long |
 | Sentences of 6 words or fewer | At most 3, each at a turn, a reveal or the payoff | Study: short sentences sit at turns |
 | Hook line | 16 words at most. Subject named, on screen and moving by 2.0 s. Gap fully open by the end of the line (6 s at most) | Owner (start immediately) and study (first sentences are full scenes, about 6 s) |
@@ -133,7 +133,7 @@ Working folder for one script: `/Users/dairosilvaboldescu/AI Automation/scripts/
 | 2. Spine and structure | Write the story in one sentence: "X happens, because Y, which means Z." Try it in two structures. Pick one | top of `03-hooks.md` | [`structures.md`](structures.md) |
 | 3. Five hooks | Write five or more, from four or more families. Score each. Choose | `03-hooks.md` | [`hooks.md`](hooks.md) |
 | **Gate B** | Five or more hooks from four or more families on file and scored; the chosen hook passes honesty. Guideline: 24 of 30 or more with nothing under 3, otherwise write five more, unless a written creative reason justifies the choice | | |
-| 4. Beat outline | One line of plain notes per beat, with a word budget | top of `04-draft.md` | [`structures.md`](structures.md) |
+| 4. Beat outline | One line of plain notes per beat, with rough words per beat (a plan, not a limit) | top of `04-draft.md` | [`structures.md`](structures.md) |
 | 5. Draft | Write the narration, one sentence per line, with line ids L01, L02... and the ledger ids each line uses | `04-draft.md` | [`narration.md`](narration.md) |
 | 6. Ear pass | Run the read-aloud checklist and remove every AI-narrator tell | `04-draft.md` (revised) | [`narration.md`](narration.md), sections 9 and 10 |
 | 7. Review | A reviewer who did not write the draft checks the mandatory requirements and scores it (the score is a diagnosis) | `05-scorecard.md` | [`qc-scorecard.md`](qc-scorecard.md) |
@@ -153,7 +153,7 @@ A script is ready for production only when all of these are true.
 
 - [ ] `02-claim-ledger.md` exists; every narrated fact maps to a row marked safe; every source was opened and has a URL and access date.
 - [ ] `03-hooks.md` shows five or more hooks from four or more families, each scored, and the chosen one passes honesty and either meets the 24-of-30 guideline or has a written creative reason.
-- [ ] The narration is 8 to 12 lines, within the word budget for its planned runtime, one development per line, no line over 20 words.
+- [ ] Every line earns its place (nothing padded, no good beat cut), the estimated length is under the 180 s Shorts ceiling, one development per line, no line over 20 words.
 - [ ] The first-two-seconds rule is met and the first frame is specified ([`hooks.md`](hooks.md), section 6).
 - [ ] The read-aloud checklist passes and no AI-narrator tell remains.
 - [ ] `05-scorecard.md` records a review by someone other than the writer: mandatory requirements M1-M5 met, no automatic rejection, the advisory score with evidence quoted for every category.

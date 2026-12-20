@@ -1,12 +1,12 @@
 # Narrative structures
 
-Part of the [master standard](STANDARD.md). Ten starting shapes for a 35 to 45 second script.
+Part of the [master standard](STANDARD.md). Ten starting shapes for a short script of whatever length the story needs (180 s at most; owner 2026-12-20).
 
 **These are starting shapes, not templates.** A structure tells you where the gap, the turn and the payoff usually sit. It does not tell you what to write. Merge beats, drop a beat or reorder them when the story is better for it. Never write a sentence to fill a beat. Two scripts in the same structure should not sound alike.
 
 ## How to read a beat map
 
-- Maps are drawn for 40 s and about 104 words, which leaves a few words of slack under the 108-word default. For 35 s multiply by 0.875; for 45 s by 1.125.
+- Maps are drawn for a 40 s, 104-word example. They are proportions, not a length: the story decides the length, so scale every beat to it (for 60 s multiply by 1.5). Never pad a beat to fill a map.
 - Seconds and words are approximate. Twenty percent either way per beat is normal.
 - One beat is one or two lines. One line is one sentence and one development.
 - "Gap" is the specific question the viewer is holding. Every map says where it opens and where it closes. A new gap should be open before the first one closes, and by 15 s at the latest.

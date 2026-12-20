@@ -32,7 +32,7 @@ rep = dict(length_s=round(ln, 2), narration_s=round(dur, 2), peak_db=peak, lufs=
            shots=len(ev['shots']), mean_shot_s=round(dur / max(1, len(ev['shots'])), 2), audio=ar,
            voice={k: nr.get(k) for k in ('voice', 'model', 'flagged', 'seconds', 'wps') if k in nr})
 Path(sys.argv[8]).write_text(json.dumps(rep, indent=1)); print(json.dumps(rep))
-bad = [m for m, ok in ((f'length {ln:.2f} s is not the narration length {dur:.2f} s', abs(ln - dur) < .2), ('length outside 20-75 s', 20 <= ln <= 75),
+bad = [m for m, ok in ((f'length {ln:.2f} s is not the narration length {dur:.2f} s', abs(ln - dur) < .2), ('length outside 20-180 s', 20 <= ln <= 180),
                        (f'peak {peak} dB clips', peak < -0.1), (f'loudness {lufs} LUFS is not about -14', -16 <= lufs <= -12)) if not ok]
 sys.exit('check failed: ' + '; '.join(bad) if bad else 0)
 P

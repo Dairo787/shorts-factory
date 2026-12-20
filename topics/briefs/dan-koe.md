@@ -4,7 +4,7 @@
 - Wordless cinematic visual storytelling, vertical 9:16, drawn in code (Canvas 2D). There is no narration; the owner adds music when posting. The only on-screen text is a short headline in white capitals with one key word in gold, plus small white pill name tags and counters (DAY 1, money, time).
 - Dark environments with warm amber lighting: lamp-lit night sets (brick walls, street lamps, windows, pendant-lamp rooms, dusk skyline). Faceless black stick figures with a warm rim light.
 - Money glows: savings, assets and good choices are warm gold light. Debt, waste and bad habits are cold shadow or red.
-- Length: 25-45 s; the story decides.
+- Length: no fixed length; the story decides, up to the 180 s Shorts ceiling (owner 2026-12-20).
 
 ## Niche and direction
 Owner's direction: wordless cinematic visual storytelling about habits, ambition, discipline, wealth, business, mindset, motivation and building a better life. Dark environments, warm amber lighting, faceless characters, visual metaphors. The stories are everyday parables a viewer recognises. WireFocus may cover the same money and mindset subjects, but Glow of Wealth is purely visual.

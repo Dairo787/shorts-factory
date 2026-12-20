@@ -4,7 +4,7 @@
 - 3D cartoon "what if" explainer, built entirely in code with three.js, vertical 9:16. It uses procedural, almost clay-like cartoon people, 1-2 per video, a blue studio sky, slow-motion impacts, cutaways and a red force-ripple overlay.
 - The camera pushes in to a close-up and pulls back. The story moves through changes on one object every 3-5 s, with one moving camera per idea (4-8 s) instead of quick cuts. The single big transition lands on the turn word ("But").
 - One narrator, captions and a continuous music bed. The subject is on screen and moving from the first frame.
-- Length: explainers 20-35 s, stories 45-90 s.
+- Length: no fixed length; the story decides, up to the 180 s Shorts ceiling (owner 2026-12-20). Reference explainers ran 20-35 s, stories 45-90 s.
 - At most 3 characters on screen.
 
 ## Niche and direction
@@ -21,7 +21,7 @@ Owner direction (2026-12-19, channel identity): intriguing, surprising and scien
 - It needs something that sets it apart: plain copies of this format have faded.
 
 ## Variety
-Spread topics between short explainers (how something works, what happens if) and longer what-if stories (45-90 s).
+Spread topics between short explainers (how something works, what happens if) and longer what-if stories.
 
 ## Avoid
 - A plain copy of the Zack D. Films format, voice, name, logo or emoji titles.

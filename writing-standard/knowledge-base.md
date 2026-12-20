@@ -60,7 +60,7 @@ What we do not know yet. These were open when the standard was written.
 
 | Id | Question | How we would find out | Status |
 |---|---|---|---|
-| Q-001 | What is our chosen voice's real rate, and does 35 to 45 s still mean 91 to 126 words? | Measure the first finished voice take (CAL-01) | Rate measured 2026-12-07 (CAL-01: about 2.9 at speed 1.13). Whether to move the planning rate and word range is not decided yet |
+| Q-001 | What is our chosen voice's real rate, and does 35 to 45 s still mean 91 to 126 words? | Measure the first finished voice take (CAL-01) | Rate measured 2026-12-07 (CAL-01: about 2.9 at speed 1.13). Whether to move the planning rate and word range is not decided yet. 2026-12-20 (owner): the word range is dropped (no fixed length, 180 s Shorts ceiling); the rate is still used to estimate length |
 | Q-002 | How does the chosen voice treat commas, colons and question marks? | Audition a test paragraph and listen (CAL-02) | Open |
 | Q-003 | Where do platform buttons sit on ordinary, non-ad posts? Are captions at y 1060 to 1240 clear on all three apps? | The owner uploads one private grid test per platform (CAL-04) | Open |
 | Q-004 | What are TikTok's own safe-zone figures? | Open TikTok's template files from its ads help page | Open |

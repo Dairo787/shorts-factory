@@ -161,8 +161,8 @@ head and line style stay the house kit; only clothes, hats and props change.
 
 Every candidate still needs the research workflow (`writing-standard/research-workflow.md`) before a script is written.
 
-## Length (owner, 2026-12-14, all styles)
-- 35-45 s is the default, but the story decides the final length.
-- Simple facts may run shorter. Complex stories may run longer when justified, with the one-sentence reason the
-  standard asks for.
+## Length (owner, 2026-12-20, all styles)
+- No fixed length: the story decides, up to the 180 s Shorts ceiling (owner 2026-12-20: "Videos shouldnt be limited to a
+  specific length, though it should fit for shorts."). This replaces the 35-45 s default of 2026-12-14.
+- Let each story take the length its beats need: no padding, no cutting good beats. As many words as the story needs; cut every line that doesn't earn its place.
 - Never pad or rush content to hit a number.

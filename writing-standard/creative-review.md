@@ -32,7 +32,7 @@ Answer each with yes, partly or no, and one sentence naming line ids.
 | **1. Is the story genuinely interesting?** | Would you tell someone this fact or story tonight? Is there one surprising true thing, and is it new to most people? A well-built script about a dull or over-told fact is still dull |
 | **2. Does the opening create curiosity?** | After the first line and first frame, is there a specific question you want answered? Would you stop scrolling for it? |
 | **3. Does the progression hold attention?** | Is there a line where you would swipe? Does every line add something new, and does the turn surprise? |
-| **4. Does the ending deliver?** | Does the last line pay off the opening question, and is it worth the 40 seconds? Does it leave you with something to repeat? |
+| **4. Does the ending deliver?** | Does the last line pay off the opening question, and is it worth the time it takes? Does it leave you with something to repeat? |
 
 Then:
 - **Prediction (required):** how you expect it to do against our own typical video of similar length on "stayed to

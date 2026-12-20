@@ -4,7 +4,7 @@
 - Programmatic motion graphics, vertical 9:16, with numbers and geometry rendered from data. There is no dedicated skill: the channel is built from the graph (a line that draws itself with a counting number), map-route (a route on a 3D map) and breakdown (an exploded view, layer by layer) pieces, or from SVG/GSAP.
 - One background colour (near-black, deep navy or light grey) plus at most 3 accents. Labels sit on objects, never in legends. Diagrams build step by step in spoken order, and every spoken number appears as an animated value. No stock footage.
 - One narrator, captions and a music bed. The picture changes on the spoken word, about every 1.3-2.0 s.
-- Length: 35-45 s by default; the story decides.
+- Length: no fixed length; the story decides, up to the 180 s Shorts ceiling (owner 2026-12-20).
 - At least 3 numbers.
 
 ## Niche and direction

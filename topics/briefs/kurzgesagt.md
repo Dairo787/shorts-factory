@@ -3,7 +3,7 @@
 ## Format
 - Flat-vector science animation, 9:16. Flat shapes lit from one side, saturated colour, rounded label pills for key terms and numbers, and true-scale comparisons such as a tiny character in a huge environment. A new animated composition appears every 2-3 s.
 - One calm narrator, captions and music. Speech starts within 0.3 s.
-- Length: 35-45 s by default; the story decides.
+- Length: no fixed length; the story decides, up to the 180 s Shorts ceiling (owner 2026-12-20).
 - At most 3 characters, and at least 3 concrete numbers shown as labels.
 - Never Kurzgesagt's birds, Duck, palette or logo, and no NASA insignia.
 

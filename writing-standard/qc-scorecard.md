@@ -1,6 +1,6 @@
 # Quality control and scorecard
 
-> **WireFocus (channel `minimalistic-graphics`):** also follow `wirefocus.md` (owner direction 2026-12-16: facts that feel personal, plain-language facts, open loops, 45 to 60 s, dollars only; since 2026-12-20 about 2 of 3 videos are motivation videos and swearing is allowed within limits: `wirefocus.md` sections 10 and 11). For WireFocus it wins where it differs from this file.
+> **WireFocus (channel `minimalistic-graphics`):** also follow `wirefocus.md` (owner direction 2026-12-16: facts that feel personal, plain-language facts, open loops, dollars only; since 2026-12-20 about 2 of 3 videos are motivation videos and swearing is allowed within limits: `wirefocus.md` sections 10 and 11). For WireFocus it wins where it differs from this file.
 
 Part of the [master standard](STANDARD.md). Version 1.1 (2026-12-07, rule change R-001).
 
@@ -38,8 +38,8 @@ Yes or no. Any "no" is fixed before scoring, or the review stops.
 
 - [ ] The ledger exists, and every line lists its ledger ids.
 - [ ] Five or more hooks from four or more families are on file and scored; the chosen hook passed honesty and met the 24-of-30 guideline or has a written creative reason ([`hooks.md`](hooks.md), section 4).
-- [ ] 8 to 12 lines. One sentence per line. No line over 20 words.
-- [ ] Total words fit the planned runtime at the current rate (2.7 words per second until measured), or the draft header gives a one-sentence reason.
+- [ ] One sentence per line. No line over 20 words. As many lines as the story needs, and every line earns its place.
+- [ ] The estimated length (words divided by the current rate, 2.7 words per second until measured) is under the 180 s Shorts ceiling.
 - [ ] The first frame is described.
 - [ ] The read-aloud checklist in [`narration.md`](narration.md) is marked done.
 - [ ] If the story is invented, it is labelled fiction.
@@ -87,7 +87,7 @@ Inside the high band: 16-17 meets all of that. 18-19 is also an entry point the 
 | Mid | 7-11 | A clear order, but a beat is missing or doubled, the turn is weak, or one line does not follow from the one before |
 | High | 12-15 | Each line is caused by, or pushes against, the one before. One clear turn. The story narrows or escalates toward the end. The beats sit near the chosen structure's map, or depart from it for a reason that shows |
 
-**Cap:** a planned runtime outside 35 to 45 s with no written reason limits this category to 11.
+**Cap:** a script padded to reach a length, or cut short of a beat the story needs, limits this category to 11 (no target length since 2026-12-20: the story decides).
 
 ### Narration quality (15)
 
@@ -140,7 +140,7 @@ score and whatever the creative review says.
 | M2 | **Source verification** | Gate A passed: every claim is in `02-claim-ledger.md`, marked safe, with a source that was opened, its URL and access date. Safety claims have an official source (R9) |
 | M3 | **Coherent storytelling** | The spine sentence exists; the hook's question is answered or honestly left open (no R2); the lines follow from each other, not a shuffleable list (story progression is not in its low band, 0-6) |
 | M4 | **Clear narration** | The read-aloud checklist in [`narration.md`](narration.md) passes; no sentence over 20 words; no R7; narration and clarity are not in their low bands (0-6 and 0-4); L01 is not a banned opening and the first-two-seconds rule is met (R1) |
-| M5 | **Production feasibility** | Every line has something to show (visual potential not in its low band, 0-4); 3 characters at most; within the active style profile's limits ([`styles/`](styles/README.md)); runtime 35-45 s or a written reason; no R6 copying |
+| M5 | **Production feasibility** | Every line has something to show (visual potential not in its low band, 0-4); 3 characters at most; within the active style profile's limits ([`styles/`](styles/README.md)); estimated length 180 s at most (Shorts ceiling); no R6 copying |
 
 A low band is used here only because its description ("a list of facts", "reads as written text", "a
 twelve-year-old loses the thread") is the failure itself. It is not a score threshold, and the rest of the score

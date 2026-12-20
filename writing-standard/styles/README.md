@@ -24,7 +24,7 @@ Shared decisions for the comparison (all eight styles):
   `tools/stickfig_breaks.py`; 2026-12-08/09; tested on the caption code, not yet in a real render). Since 2026-12-09 the stick-figure profile allows 4 words when a spec has `captions.breaks` and 2 without (`caption_max_words_without_breaks`, checked by `tools/spec_qc.py`), so both specs pass.
 - Runtime 35-45 s. The research places every style's proven length either side of this window (voxel, 3D and
   low-poly hits are shorter; Kurzgesagt, stick-figure and motion-graphics hits are longer), so the window is a fair
-  middle for a like-for-like comparison. It is not evidence that any style is best at that length.
+  middle for a like-for-like comparison. It is not evidence that any style is best at that length. (Comparison only: production has had no fixed length since 2026-12-20, `STANDARD.md` section 4.)
 - Planning rate stays at the owner's 2.7 words per second of runtime.
 
 ## Run the checks

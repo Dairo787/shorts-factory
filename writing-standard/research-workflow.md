@@ -1,6 +1,6 @@
 # Research and verification
 
-> **WireFocus (channel `minimalistic-graphics`):** also follow `wirefocus.md` (owner direction 2026-12-16: facts that feel personal, plain-language facts, open loops, 45 to 60 s, dollars only). For WireFocus it wins where it differs from this file.
+> **WireFocus (channel `minimalistic-graphics`):** also follow `wirefocus.md` (owner direction 2026-12-16: facts that feel personal, plain-language facts, open loops, dollars only). For WireFocus it wins where it differs from this file.
 
 Part of the [master standard](STANDARD.md). Research comes before writing. Its product is a claim ledger. Nothing is narrated, captioned, labelled or drawn as fact unless the ledger marks it safe.
 

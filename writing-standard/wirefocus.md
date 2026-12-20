@@ -106,11 +106,11 @@ Rules:
 
 ## 7. Pacing and length
 
-Motivation videos: 35 to 55 s, 12 to 20 lines (about 100 to 160 words); a push is never stretched. The rest of this section is for insight videos.
+Motivation videos: no fixed length either; a push is never stretched. The rest of this section is for insight videos.
 
-- About 45 to 60 seconds when the idea earns it (this replaces the 35 to 45 s range in `STANDARD.md` section 4 for WireFocus). A simple idea gets a shorter video; never stretch.
-- Jessica speaks about 3 words a second: 45 s is about 130 words, 60 s about 175.
-- Line count: 14 to 22 one-sentence lines (this replaces the 8 to 12 lines in `STANDARD.md` for WireFocus, because of the longer runtime). The 20-word sentence limit still applies.
+- No fixed length (owner 2026-12-20; this replaces the 45 to 60 s of 2026-12-16): the story decides, up to the 180 s Shorts ceiling. Let each idea take the length its beats need: no padding, no cutting good beats. A simple idea gets a shorter video; never stretch.
+- Jessica speaks about 3 words a second, so 180 s is about 540 words. As many words as the story needs; cut every line that doesn't earn its place.
+- One sentence per line, as many lines as the idea needs. The 20-word sentence limit still applies.
 - Do not reuse the example lines in section 3, and do not repeat the same teaser formula ("there's a reason for that") across videos.
 - Avoid long introductions, academic explanations, unnecessary statistics, repeating a point in other words, generic motivational phrases, predictable endings and narration that sounds like an AI reading an article. Every sentence earns its place.
 
@@ -128,7 +128,7 @@ The reviewer first names the kind (motivation or insight, from the topic's subar
 5. **Honesty:** every fact, number, story or quote (in either kind) is in the ledger and claims no more than its source; opinions are said as opinions; illustrative numbers are labelled. Wealth lines follow section 10.5 (no promised returns, no named investment, no get-rich-quick, no income claims).
 6. **Swearing** (section 11): at most 2 swear words; none in lines L01-L02 or the first 8 s; none aimed at a person, a group or the viewer as a name; no slurs or sexual words; each one lands on a peak and the line would be weaker without it; none in the title, the description or on-screen text other than the word-by-word captions (which show it censored, e.g. "b*tch"). Count and line ids are written in the review.
 7. **Dollars only;** conversational, human English; no banned motivation phrase (section 10.4).
-8. **Length:** insight 45 to 60 s unless the idea is simpler; motivation 35 to 55 s; no repeated point, no generic slogan ending.
+8. **Length:** the story decides (180 s at most); no padding, no repeated point, no generic slogan ending.
 
 A failure on 2, 3, 4, 5 or 6 blocks the script like a failed mandatory requirement.
 

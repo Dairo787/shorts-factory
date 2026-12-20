@@ -29,6 +29,7 @@
     ]
   },
   "production": {
+    "length": "No fixed length (owner 2026-12-20): the story decides, up to the 180 s Shorts ceiling (STANDARD.md section 4). runtime_s is what the reference videos ran: a guide, not a limit; runtime proposals below are superseded",
     "runtime_s": [
       45,
       65
