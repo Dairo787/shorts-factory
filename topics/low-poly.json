@@ -21,6 +21,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-20T05:30:59+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-20T05:31:24+00:00",
+     "status": "unused",
+     "note": "returned: run could not open web sources (network policy blocks page fetches); topic itself looks fit (Plutarch bed-sack account, as disputed)"
     }
    ]
   },
