@@ -19,9 +19,10 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q sox libsox-fmt-all
           pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q qwen-tts librosa soundfile faster-whisper==1.2.1
+          pip install -q qwen-tts librosa soundfile faster-whisper==1.2.1 av==15.1.0
           pip show qwen-tts transformers torch | grep -E '^(Name|Version)'
       - name: synthesise ${{ matrix.take }}
         run: python3 voice-audition/poly_qwen.py ${{ matrix.take }} out
       - uses: actions/upload-artifact@v4
+        if: always()
         with: { name: 'audition-${{ matrix.take }}', path: out/, retention-days: 7 }
