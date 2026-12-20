@@ -3,9 +3,9 @@
   "channels": {
     "stick-figure":        {"name": "StickFolkFacts",    "auto_publish": true,  "live": true,  "youtube_category": 27, "ai_label": true},
     "kurzgesagt":          {"name": "Explainer Atlas",   "auto_publish": true,  "live": false,  "youtube_category": 27, "ai_label": true},
-    "low-poly":            {"name": "Poly Jitter",       "auto_publish": true,  "live": false,  "youtube_category": 27, "ai_label": true},
-    "minecraft":           {"name": "Cubic Curious",     "auto_publish": true,  "live": false,  "youtube_category": 27, "ai_label": true},
-    "motion-graphics":     {"name": "InfoMotion Daily",  "auto_publish": true,  "live": false,  "youtube_category": 27, "ai_label": true},
+    "low-poly":            {"name": "Poly Jitter",       "auto_publish": true,  "live": true,  "youtube_category": 27, "ai_label": true},
+    "minecraft":           {"name": "Cubic Curious",     "auto_publish": true,  "live": true,  "youtube_category": 27, "ai_label": true},
+    "motion-graphics":     {"name": "InfoMotion Daily",  "auto_publish": true,  "live": true,  "youtube_category": 27, "ai_label": true},
     "roblox-in-this-town": {"name": "BloxTown",          "auto_publish": true,  "live": false,  "youtube_category": 20, "ai_label": true},
     "dan-koe":             {"name": "Glow of Wealth",    "auto_publish": false},
     "minimalistic-graphics": {"name": "WireFocus",       "auto_publish": false},
