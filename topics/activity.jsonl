@@ -195,3 +195,9 @@
 {"at": "2026-12-19T21:38:14+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "stick-figure", "message": "caption saved for the-dead-man-with-the-letters.mp4: \"A dead man helped sell a lie that changed a war.\"", "usd": 0.00052}
 {"at": "2026-12-19T22:59:24+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "low-poly", "message": "caption saved for pig-war.mp4: \"A single pig nearly pushed Britain and America into war.\"", "usd": 0.0005}
 {"at": "2026-12-20T02:11:40+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "minecraft", "message": "caption saved for hoover-dam.mp4: \"Hoover Dam\u2019s fix was built into every block.\"", "usd": 0.0005}
+{"at": "2026-12-20T03:01:09+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0007 \"NOISY MONEY, QUIET MONEY\" -> reserved", "topic": "dan-koe-0007"}
+{"at": "2026-12-20T03:01:14+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0007 \"NOISY MONEY, QUIET MONEY\" -> rejected", "topic": "dan-koe-0007"}
+{"at": "2026-12-20T03:01:14+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0008 \"THE UPGRADE TRAP\" -> reserved", "topic": "dan-koe-0008"}
+{"at": "2026-12-20T03:01:20+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0009 \"ONE GOOD HOUR\" -> reserved", "topic": "dan-koe-0009"}
+{"at": "2026-12-20T03:10:49+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0009 \"ONE GOOD HOUR\" -> in_production", "topic": "dan-koe-0009"}
+{"at": "2026-12-20T03:10:49+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0008 \"THE UPGRADE TRAP\" -> in_production", "topic": "dan-koe-0008"}

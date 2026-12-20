@@ -200,7 +200,7 @@
    "idea": "A loud red pile of flashy purchases flashes and fades while a silent gold jar keeps filling in the corner. The ending makes it clear that quiet money grows, even when nobody is watching.",
    "hook": "A noisy stack of shopping bags shakes while a tiny jar glows softly nearby.",
    "subarea": "wealth building / discipline",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -213,6 +213,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-20T03:01:09+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-20T03:01:14+00:00",
+     "status": "rejected",
+     "note": "too close to two-jars (gold jar fills while flashy purchases pile up) and the-umbrella spenders"
     }
    ]
   },
@@ -222,7 +232,7 @@
    "idea": "A character keeps replacing perfectly usable tools with shinier versions under warm shop lights. The payoff is a workshop full of unused gadgets and an empty savings box, proving that upgrades can become a habit, not progress.",
    "hook": "A working tool is swapped for a shinier one in one second.",
    "subarea": "consumer habits / status spending",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -235,6 +245,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-20T03:01:14+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-20T03:10:49+00:00",
+     "status": "in_production",
+     "note": "story the-upgrade-trap"
     }
    ]
   },
@@ -244,7 +264,7 @@
    "idea": "The figure wastes the first half of the night scrolling, then notices a single glowing hour left on the clock. They use it to do one disciplined task, and that lone hour becomes the first brickless foundation of a better routine.",
    "hook": "A clock loses its glow until only one amber hour remains.",
    "subarea": "time management / discipline",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -257,6 +277,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-20T03:01:20+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-20T03:10:49+00:00",
+     "status": "in_production",
+     "note": "story one-good-hour"
     }
    ]
   },
