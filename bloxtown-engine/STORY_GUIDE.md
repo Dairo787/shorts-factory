@@ -16,7 +16,9 @@ Rules of thumb taken from the owner's example script:
 - Named, specific characters (best friend, a grumpy neighbour, a powerful adult); the narrator is a kid ("my best friend").
 - Short quoted dialogue at turning points.
 - The twist turns the rule back on the most powerful or most suspicious character.
-- About 150 words (Qwen Adam reads 3.6-3.8 words/s). Original stories only.
+- No fixed length (owner 2026-12-20: "If it fits the story to be longer, then make it longer, if not, then make it shorter.").
+  Let each story take the length its beats need: no padding, no cutting good beats. The section times above are a guide
+  for pacing, not a limit. Qwen Adam reads 3.6-3.8 words/s. Original stories only.
 
 Music: the video length is rounded up to whole bars of the Numbers loop and has no fade, so a replay carries the melody
 on from its start (build.py, audio.py).
