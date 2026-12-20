@@ -21,6 +21,16 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T06:09:14+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-20T06:09:59+00:00",
+     "status": "unused",
+     "note": "no video 2026-12-20: session network policy blocks every source host (asme.org, pilatus.ch, wikipedia, britannica, nps.gov); topic is fit, true angle = Pilatus Railway 48% max grade, Locher sideways rack"
     }
    ]
   },
