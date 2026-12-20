@@ -210,7 +210,7 @@
    "idea": "Show the monastery on Lindisfarne in 793 CE as raiders land and the alarm spreads through the island community. The payoff is why this attack became a turning point in how Europe understood Viking power.",
    "hook": "Longships ground onto a dark shore outside a quiet monastery.",
    "subarea": "Vikings",
-   "status": "reserved",
+   "status": "in_production",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -228,6 +228,11 @@
      "at": "2026-12-20T19:23:45+00:00",
      "status": "reserved",
      "note": "taken for production"
+    },
+    {
+     "at": "2026-12-20T19:38:16+00:00",
+     "status": "in_production",
+     "note": "video the-dragons-before-lindisfarne"
     }
    ]
   },

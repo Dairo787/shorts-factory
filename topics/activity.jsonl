@@ -279,3 +279,4 @@
 {"at": "2026-12-20T19:23:52+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0005 \"The Khmer Empire Ran Dry\" -> unused", "topic": "low-poly-0005"}
 {"at": "2026-12-20T19:23:52+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0006 \"The Hittites Vanished Fast\" -> unused", "topic": "low-poly-0006"}
 {"at": "2026-12-20T19:35:20+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0004 \"The Last King Of Ur\" -> in_production", "topic": "low-poly-0004"}
+{"at": "2026-12-20T19:38:16+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0007 \"The First Night At Lindisfarne\" -> in_production", "topic": "low-poly-0007"}
