@@ -112,14 +112,14 @@ const S = (time, set, look, cam, o = {}) => shot({ t: time, set, look, cam, ...o
 // L0 hook
 S(0, 'town', 'golden', { pos: [14, 4.2, -1], look: [8, 3, 7.5], pos2: [13, 4.2, .5], fov: 40 }, { ext: 40, tag: 'hook: girl on the street' });
 S(T('laugh'), 'town', 'golden', { on: 'kidA', at: 'head', size: 'close', side: -15, move: 'push', amt: .1 }, { tag: 'she laughs' });
-S(T('float'), 'town', 'golden', { pos: [12, 2.2, -1], look: [8, 2.2, 7.5], pos2: [11.6, 2.2, 0], fov: 40 }, { tag: 'feet off the ground' });
+S(T('float'), 'town', 'golden', { pos: [13, 3, -2], look: [8, 3.2, 7.5], pos2: [12.6, 3, -1], fov: 40 }, { tag: 'feet off the ground' });
 // L1 the ceiling
-S(t[1], 'room', 'golden', { pos: [0, 5, 7.5], look: [0, 4, 1], pos2: [0, 5, 6.6], fov: 46 }, { ext: 30, lights: [{ at: [0, 9, 0], i: 30, r: 20 }], tag: 'living room joke' });
+S(t[1], 'room', 'golden', { on: 'kidB', at: 'chest', size: 'medium', side: 40, move: 'push', amt: .08 }, { ext: 30, lights: [{ at: [0, 9, 0], i: 30, r: 20 }], tag: 'living room joke' });
 S(tBoom, 'room', 'golden', { pos: [1, 2.2, -5], look: [2, 9.8, 1], pos2: [1, 2.4, -4.4], fov: 50 }, { lights: [{ at: [0, 9, 0], i: 30, r: 20 }], tag: 'stuck on the ceiling' });
 // L2 Leo and his heavy boots
 S(t[2], 'town', 'golden', { on: 'leo', at: 'chest', size: 'full', side: 20, move: 'track' }, { tag: 'Leo walks' });
-S(T('everything'), 'town', 'golden', { on: 'leo', at: 'head', size: 'medium', side: 10, move: 'push', amt: .1 }, { tag: 'Leo smiles' });
-S(T('boots'), 'town', 'golden', { pos: [-1, 1.4, 3.5], look: [-4, .6, 7.5], pos2: [-1.3, 1.3, 4], fov: 36 }, { tag: 'heavy boots' });
+S(T('everything'), 'town', 'golden', { on: 'leo', at: 'head', size: 'medium', side: -40, move: 'push', amt: .1 }, { tag: 'Leo smiles' });
+S(T('boots'), 'town', 'golden', { on: 'leo', at: 'feet', size: 'medium', side: 40, move: 'track' }, { tag: 'heavy boots' });
 // L3 Mister Crumb
 S(t[3], 'town', 'golden', { on: 'crumb', at: 'head', size: 'close', side: 10, move: 'push', amt: .1 }, { tag: 'Crumb stern' });
 S(T('banned'), 'town', 'golden', { pos: [2, 4.6, 3.5], look: [1, 4, 15], pos2: [2, 4.6, 4.8], fov: 48 }, { tag: 'NO JOKES sign' });
@@ -148,9 +148,9 @@ S(t[11], 'town', 'golden', { on: 'crumb', at: 'head', size: 'close', side: -10, 
 S(T('forty', 2), 'town', 'golden', { on: 'crumb', at: 'chest', size: 'full', side: 20, move: 'static' }, { tag: 'his feet leave the porch' });
 S(tShot, 'town', 'golden', { pos: [px + 2, 1.5, pz - 7], look: [px, 14, pz], pos2: [px + 2, 1.5, pz - 7], look2: [px, 30, pz], fov: 52 }, { tag: 'Crumb shoots up' });
 S(tGrab, 'town', 'golden', { pos: [-14, 33, -10], look: [-23, 33, -16], pos2: [-15, 33.5, -10.5], fov: 40 }, { tag: 'Crumb grabs Leo in the sky' });
-S(tDown, 'town', 'golden', { pos: [-28, 6, -4], look: [-23, 10, -16], pos2: [-28, 4.5, -4], look2: [-23, 3.5, -16], fov: 46 }, { tag: 'floating down' });
+S(tDown, 'town', 'golden', { on: 'leo', at: 'chest', size: 'wide', side: 30, move: 'track' }, { tag: 'floating down' });
 // L13 the ending: jokes are back
 S(t[13], 'town', 'golden', { pos: [0, 6, -7], look: [0, 4.4, 8], pos2: [0, 5.6, -5.5], fov: 46 }, { ext: 30, tag: 'everyone floats a little' });
 // L14 the question to the viewer
 S(t[14], 'town', 'golden', { on: 'B', at: 'head', size: 'close', side: 0, move: 'push', amt: .1 }, { tag: 'B asks the viewer' });
-S(T('float', 2), 'town', 'golden', { on: 'B', at: 'chest', size: 'medium', side: 0, move: 'static' }, { tag: 'B floats' });
+S(T('float', 2), 'town', 'golden', { on: 'B', at: 'head', size: 'medium', side: 0, move: 'track' }, { tag: 'B floats' });

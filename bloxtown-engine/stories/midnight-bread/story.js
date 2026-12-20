@@ -56,8 +56,8 @@ move(pencil, [[t[1] - .02, 0, 2.45, 0], [T('teacher') - .02, .2, 2.9, -.2], [T('
 move(popcorn, [[T('movies') - .02, 30, 3.2, -11], [T('movies') + .3, 32, 3.6, -13.5], [T('movies') + .9, 34, 3.2, -15.5], [t[6], 0, -9, 0, false]], .5);
 move(sandwich, [[t[6] - .02, -1.2, 3.1, 9.6], [t[7], 0, -9, 0, false]]);
 move(handLoaf, [[t[2] - .02, 1, 3.4, 13.4], [T('bread') + .2, 1.4, 3.0, 12], [T('kid') - .1, 2.6, 2.8, 10.8], [t[3], 0, -9, 0, false]], .5);
-move(shelfLoaf, [[tFloat - .02, -8, 3.0, -7.3], [tFloat + .1, -7, 4.6, -5.5], [T('itself') + .1, -4, 4.8, -3.2], [tGrab, -2.4, 4.6, -2.8], [tBack, -1.8, 4.6, -2.4], [tBack + .35, -2.8, 4.7, -3.1],
-  [tBack + .7, -1.9, 4.6, -2.5], [tGone - .1, -2.4, 4.6, -3, false]], .3);
+move(shelfLoaf, [[tFloat - .02, -8, 3.0, -7.3], [tFloat + .1, -7, 4.6, -5.6], [T('itself') + .1, -4.6, 4.8, -4.8], [tGrab, -2.8, 4.6, -4.4], [tBack, -2.4, 4.6, -4.4], [tBack + .35, -3.6, 4.7, -4.5],
+  [tBack + .7, -2.6, 4.6, -4.4], [tGone - .1, -3.6, 4.6, -4.6, false]], .3);
 move(salad, [[t[13] - .02, .5, 3.65, -1.5]]);
 
 // ------------------------------------------------------------ action
@@ -73,24 +73,24 @@ act(plum, [...hidden('town', [0, 13.6], 180, t[2]), { t: t[2], do: 'reach', face
   { t: t[4], do: 'sad', face: 'sad', yaw: 0 },
   { t: t[5] - .02, do: 'place', set: 'town', at: [1, 13.6], yaw: 180 }, { t: t[5], do: 'point', face: 'determined', yaw: 200 }, { t: t[7] - .02, do: 'idle', hidden: true },
   { t: t[13] - .02, do: 'place', set: 'bakery', at: [2, -4.4], yaw: 0 }, { t: t[13], do: 'reach', face: 'smile', yaw: -20 }]);
-act(kidB, [...hidden('town', [1.8, 9.6], 0, t[2]), { t: t[2], do: 'reach', face: 'smile' }, { t: T('kid') + .1, do: 'cheer', face: 'smile' },
+act(kidB, [...hidden('town', [3.2, 10.6], -120, t[2]), { t: t[2], do: 'reach', face: 'smile' }, { t: T('kid') + .1, do: 'cheer', face: 'smile' },
   { t: t[5] - .02, do: 'place', set: 'town', at: [5, 7.4], yaw: -30 }, { t: t[5], do: 'point', face: 'determined', yaw: -60 }, { t: t[7] - .02, do: 'idle', hidden: true }]);
-act(man, [...hidden('town', [-1.5, 6], 0, t[5]), { t: t[5], do: 'point', face: 'determined', yaw: 20 }, { t: t[7] - .02, do: 'idle', hidden: true }]);
+act(man, [...hidden('town', [4, 7.4], -40, t[5]), { t: t[5], do: 'point', face: 'determined', yaw: -40 }, { t: t[7] - .02, do: 'idle', hidden: true }]);
 // Nora: blamed, eating a sandwich next to B; the night behind the counter; she grabs the loaf
 act(nora, [...hidden('town', [-1.6, 11], 180, t[5]), { t: t[5], do: 'shrug', face: 'worried' }, { t: T('movies') - .02, do: 'idle', hidden: true },
   { t: t[6] - .02, do: 'place', set: 'town', at: [-1.6, 11], yaw: 180 }, { t: t[6], do: 'reach', face: 'smile' },
-  { t: t[7] - .02, do: 'place', set: 'bakery', at: [-1.6, -4.2], yaw: 180 }, { t: t[7], do: 'sit', drop: 1.6, face: 'worried' },
-  { t: tFloat + .1, do: 'stand', face: 'worried', look: [-6, 4.5, -5], yaw: 210 },
-  { t: tGrab - .15, do: 'reach', face: 'determined', yaw: 200 }, { t: tGone, do: 'idle', face: 'worried', yaw: 140 },
+  { t: t[7] - .02, do: 'place', set: 'bakery', at: [-1.4, -4.4], yaw: 120 }, { t: t[7], do: 'sit', drop: 1.6, face: 'worried' },
+  { t: tFloat + .1, do: 'stand', face: 'worried', look: [-6, 4.5, -5], yaw: -90 },
+  { t: tGrab - .15, do: 'reach', face: 'determined', yaw: -90 }, { t: tGone, do: 'idle', face: 'worried', yaw: -90 },
   { t: t[13] - .02, do: 'place', set: 'bakery', at: [-4, 3], yaw: 160 }, { t: t[13], do: 'idle', face: 'smile' }]);
 act(B, [...hidden('town', [.4, 11.3], 180, t[6]), { t: t[6], do: 'idle', face: 'neutral', look: [-1.6, 4, 11] },
-  { t: t[7] - .02, do: 'place', set: 'bakery', at: [1.2, -4.2], yaw: 180 }, { t: t[7], do: 'sit', drop: 1.6, face: 'determined' },
-  { t: tFloat + .1, do: 'stand', face: 'worried', look: [-6, 4.5, -5], yaw: 200 },
-  { t: tStood, do: 'idle', face: 'worried', yaw: 150, look: [-3.5, 4.5, -3] },
+  { t: t[7] - .02, do: 'place', set: 'bakery', at: [.8, -4.4], yaw: 120 }, { t: t[7], do: 'sit', drop: 1.6, face: 'determined' },
+  { t: tFloat + .1, do: 'stand', face: 'worried', look: [-6, 4.5, -5], yaw: -90 },
+  { t: tStood, do: 'idle', face: 'worried', yaw: -90, look: [-4.6, 4.5, -4.8] },
   { t: t[13] - .02, do: 'place', set: 'bakery', at: [-1.8, 3.6], yaw: 170 }, { t: t[13], do: 'idle', face: 'smile' },
   { t: t[14] - .02, do: 'place', set: 'town', at: [0, 8], yaw: 0 }, { t: t[14], do: 'idle', face: 'smile' }, { t: T('invisible', 3) + .15, do: 'idle', hidden: true }]);
 // the mayor appears in his pajamas; a salad every morning
-act(mayor, [...hidden('bakery', [-3.5, -3.4], 30, tStood), { t: tStood, do: 'idle', face: 'worried' }, { t: t[11], do: 'shrug', face: 'worried' },
+act(mayor, [...hidden('bakery', [-4.6, -4.8], 90, tStood), { t: tStood, do: 'idle', face: 'worried' }, { t: t[11], do: 'shrug', face: 'worried' },
   { t: t[12], do: 'sad', face: 'sad' },
   { t: t[13] - .02, do: 'place', set: 'bakery', at: [.5, 1.2], yaw: 180 }, { t: t[13], do: 'idle', face: 'smile' }]);
 
@@ -107,7 +107,7 @@ S(T('teacher'), 'school', 'morning', { pos: [2.4, 3.6, 3], look: [0, 2.4, 0], po
 S(T('marks'), 'school', 'morning', { on: 'teacher', at: 'head', size: 'close', side: 20, move: 'push', amt: .1 }, { lights: inside, tag: 'marked absent' });
 // L2 the bakery and Missus Plum
 S(t[2], 'town', 'morning', { pos: [4, 7, -2], look: [0, 6, 18], pos2: [3.6, 6.6, -.5], fov: 44 }, { tag: 'BAKERY' });
-S(T('free'), 'town', 'morning', { pos: [7, 4.6, 4], look: [1, 3.6, 11.5], pos2: [6.5, 4.6, 4.6], fov: 40 }, { tag: 'free bread to a kid' });
+S(T('free'), 'town', 'morning', { pos: [-5, 4.6, 5], look: [1.5, 3.8, 12], pos2: [-4.6, 4.6, 5.6], fov: 40 }, { tag: 'free bread to a kid' });
 // L3-L4 empty shelves
 S(t[3], 'bakery', 'morning', { pos: [3, 5.6, 7], look: [-3, 4.6, -7], pos2: [2.6, 5.6, 6], fov: 46 }, { lights: inside, tag: 'shelves empty' });
 S(T('gone'), 'bakery', 'morning', { on: 'plum', at: 'head', size: 'close', side: 10, move: 'push', amt: .1 }, { lights: inside, tag: 'Plum shocked' });
@@ -120,22 +120,22 @@ S(T('movies'), 'town', 'night', { pos: [28, 5, -2], look: [34, 4.6, -16], pos2: 
 S(t[6], 'town', 'morning', { pos: [-.6, 4.4, 4.8], look: [-.6, 3.8, 11], pos2: [-.6, 4.4, 5.6], fov: 40 }, { tag: 'Nora next to B, sandwich' });
 // L7 the night watch
 S(t[7], 'town', 'night', { pos: [3, 6, -4], look: [0, 6, 18], pos2: [2.6, 6.2, -2], fov: 44 }, { tag: 'bakery at night' });
-S(T('counter'), 'bakery', 'night', { pos: [-.2, 3.6, -8.2], look: [-.2, 2.2, -4], pos2: [-.2, 3.6, -7.8], fov: 46 }, { lights: night, tag: 'hiding behind the counter' });
+S(T('counter'), 'bakery', 'night', { pos: [4, 4.2, -7], look: [-1, 2.2, -4.4], pos2: [3.6, 4.2, -6.8], fov: 44 }, { lights: night, tag: 'hiding behind the counter' });
 // L8 midnight: the loaf floats
 S(tMid, 'town', 'night', { pos: [0, 12, -10], look: [0, 8, 20], pos2: [0, 13, -12], fov: 46 }, { tag: 'midnight' });
-S(tFloat, 'bakery', 'night', { pos: [-2, 4.6, 2], look: [-7, 4.2, -6.4], pos2: [-2.4, 4.6, 1.2], fov: 40 }, { lights: night, tag: 'a loaf floats off the shelf' });
+S(tFloat, 'bakery', 'night', { pos: [4, 5.2, -7], look: [-5, 4.2, -4.6], pos2: [3.6, 5.2, -6.8], fov: 44 }, { lights: night, tag: 'a loaf floats off the shelf' });
 // L9 the tug of war
-S(t[9], 'bakery', 'night', { pos: [1.5, 4.8, 2], look: [-2.4, 4.3, -3], pos2: [1.2, 4.8, 1.4], fov: 36 }, { lights: night, tag: 'Nora grabs it' });
-S(tBack, 'bakery', 'night', { pos: [2.5, 5, 1.5], look: [-2.2, 4.4, -2.8], pos2: [2.2, 5, 1.1], fov: 34 }, { lights: night, tag: 'something grabs it back' });
+S(t[9], 'bakery', 'night', { pos: [2, 5, -7.2], look: [-3, 4.4, -4.4], pos2: [1.6, 5, -7], fov: 38 }, { lights: night, tag: 'Nora grabs it' });
+S(tBack, 'bakery', 'night', { pos: [-1.2, 5.4, -7.4], look: [-3, 4.6, -4.4], pos2: [-1.3, 5.4, -7.2], fov: 34 }, { lights: night, tag: 'something grabs it back' });
 // L10 the mayor in his pajamas
-S(t[10], 'bakery', 'night', { pos: [3, 5, 2], look: [-3, 4.4, -3.4], pos2: [2.7, 5, 1.6], fov: 40 }, { lights: night, tag: 'the bread is gone' });
-S(tStood, 'bakery', 'night', { on: 'mayor', at: 'chest', size: 'full', side: 10, move: 'push', amt: .08 }, { lights: night, flash: true, tag: 'Mayor Bloom in pajamas' });
+S(t[10], 'bakery', 'night', { pos: [4, 5.2, -7], look: [-5, 4.2, -4.8], pos2: [3.6, 5.2, -6.8], fov: 44 }, { lights: night, tag: 'the bread is gone' });
+S(tStood, 'bakery', 'night', { pos: [-1, 5, -1], look: [-4.6, 4.4, -4.8], pos2: [-1.3, 5, -1.4], fov: 38 }, { lights: night, flash: true, tag: 'Mayor Bloom in pajamas' });
 S(T('pajamas'), 'bakery', 'night', { on: 'mayor', at: 'head', size: 'close', side: 0, move: 'push', amt: .1 }, { lights: night, tag: 'the mayor caught' });
 // L11-L12 the secret diet
-S(t[11], 'bakery', 'night', { pos: [3, 4.4, 2], look: [-3, 4, -3.4], pos2: [2.6, 4.4, 1.6], fov: 40 }, { lights: night, tag: 'B and Nora face the mayor' });
+S(t[11], 'bakery', 'night', { pos: [4, 5.2, -7], look: [-5, 4.2, -4.8], pos2: [3.6, 5.2, -6.8], fov: 44 }, { lights: night, tag: 'B and Nora face the mayor' });
 S(t[12], 'bakery', 'night', { on: 'mayor', at: 'head', size: 'close', side: -15, move: 'push', amt: .1 }, { lights: night, tag: 'so hungry' });
 // L13 a salad every morning
 S(t[13], 'bakery', 'morning', { pos: [6, 5, 3], look: [0, 4, -.5], pos2: [5.5, 5, 2.6], fov: 44 }, { lights: inside, tag: 'the mayor gets a salad' });
-S(T('salad'), 'bakery', 'morning', { pos: [3, 5.5, 2], look: [.5, 3.8, -1.5], pos2: [2.7, 5.3, 1.6], fov: 36 }, { lights: inside, tag: 'the salad' });
+S(T('salad'), 'bakery', 'morning', { pos: [4, 6, 3], look: [.5, 3.8, -1.5], pos2: [3.7, 5.8, 2.6], fov: 40 }, { lights: inside, tag: 'the salad' });
 // L14 the question; B vanishes on "invisible"
 S(t[14], 'town', 'morning', { on: 'B', at: 'head', size: 'close', side: 0, move: 'push', amt: .1 }, { tag: 'B asks the viewer, then vanishes' });
