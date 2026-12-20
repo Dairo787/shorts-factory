@@ -16,7 +16,7 @@ import numpy as np
 
 SR = 48000
 MUSIC_DIR = Path(__file__).resolve().parents[1] / 'music'
-BED_DB = -14.0   # song level relative to the speech level between sentences
+BED_DB = -11.0   # song level relative to the speech level between sentences (owner 2026-12-20: "a tiny bit louder", was -14)
 DUCK_DB = 6.0    # extra cut while the voice speaks
 MIN_MARGIN = 12.0  # check: median voice-over-song margin while speaking (dB)
 
