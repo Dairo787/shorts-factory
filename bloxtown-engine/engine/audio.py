@@ -7,7 +7,8 @@
 The song file is named in bloxtown-engine/music/music.json (supplied by the owner, never downloaded). Without it the
 render stops with MISSING SOUNDTRACK. The mix follows roblox-town/tools/music.py: only the melody stretch start_s..end_s of the song
 plays, looped (xfade_s crossfade) from the first to the last frame, sits BED_DB under the speech level and ducks DUCK_DB
-more while the voice speaks, with a 0.4 s fade in and a 1.5 s fade out. make.sh normalises the loudness afterwards.
+more while the voice speaks. No fade in or out: the video is a whole number of bars (build.py) and its last bar blends
+into the loop's own last bar, so a replay continues the melody from the start without a jump. make.sh normalises the loudness.
 Writes <out.wav> (48 kHz stereo) and <work>/audio_report.json with measured levels.
 """
 import json, subprocess, sys, wave
@@ -39,8 +40,12 @@ def song(dur):
         assert len(track) > 2 * xf + SR, 'music loop too short'
         ramp = np.linspace(0, 1, xf, dtype=np.float32)[:, None]
         out = np.concatenate([out[:-xf], out[-xf:] * (1 - ramp) + track[:xf] * ramp, track[xf:]])
-    out = out[:int(dur * SR)].copy(); fi, fo = int(.4 * SR), int(1.5 * SR)
-    out[:fi] *= np.linspace(0, 1, fi, dtype=np.float32)[:, None]; out[-fo:] *= np.linspace(1, 0, fo, dtype=np.float32)[:, None]
+    out = out[:int(dur * SR)].copy()
+    # seam for the replay: the video's last bar blends into the loop's last bar, which flows straight into the loop's start
+    bar = len(track) // int(cfg.get('bars', 8)); n = len(out)
+    if (n % len(track)) and n > bar:
+        ramp = np.linspace(0, 1, bar, dtype=np.float32)[:, None]
+        out[-bar:] = out[-bar:] * (1 - ramp) + track[-bar:] * ramp
     return out, cfg
 
 

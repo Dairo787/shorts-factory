@@ -1,0 +1,22 @@
+# BloxTown script format (owner rule, 2026-12-20)
+
+BloxTown videos are short, entertaining Roblox stories built around unusual situations, strange rules and unexpected
+twists. The viewer watches a little story unfold inside a Roblox world; nobody explains a topic.
+
+| Section | Purpose | Time |
+|---|---|---|
+| Hook | A strange rule, situation or mystery. ALWAYS starts "In this town," | 0-4 s |
+| Setup | The characters and what is happening (named people, quick consequences of the rule) | 4-12 s |
+| Development | The situation gets more and more interesting; a problem, attempts that fail | 12-30 s |
+| Twist | Something unexpected is revealed | 30-40 s |
+| Ending | A funny, surprising or satisfying payoff, then a question to the viewer ("So tell me, ...?") | 40-45 s |
+
+Rules of thumb taken from the owner's example script:
+- Line 2 shows the rule in action with "boom" ("Say the dog ate your homework, and boom, one inch, gone forever").
+- Named, specific characters (best friend, a grumpy neighbour, a powerful adult); the narrator is a kid ("my best friend").
+- Short quoted dialogue at turning points.
+- The twist turns the rule back on the most powerful or most suspicious character.
+- About 150 words (Qwen Adam reads 3.6-3.8 words/s). Original stories only.
+
+Music: the video length is rounded up to whole bars of the Numbers loop and has no fade, so a replay carries the melody
+on from its start (build.py, audio.py).

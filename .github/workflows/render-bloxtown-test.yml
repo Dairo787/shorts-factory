@@ -9,7 +9,7 @@ on:
     inputs:
       slug: { description: 'story folder in bloxtown-engine/stories/', required: true, default: 'porch-light' }
       voice: { description: 'qwen-adam (approved voice) | kokoro-daniel | kokoro-fenrir-michael (free stand-ins)', required: true, default: 'qwen-adam' }
-      mode: { description: 'full | bench (Qwen speed test only) | stills (a few frames, silent stand-in timing) | music (find the melody-only loop of the soundtrack)', required: true, default: 'full' }
+      mode: { description: 'full | narrate (voice only, kept in the repo) | bench (Qwen speed test only) | stills (a few frames, silent stand-in timing) | music (find the melody-only loop of the soundtrack)', required: true, default: 'full' }
       at: { description: "stills mode: 'shots' (one per shot) or times in seconds, comma separated", required: false, default: 'shots' }
 permissions: { contents: write }
 concurrency: { group: 'render-bloxtown-test-${{ inputs.mode }}-${{ inputs.slug }}', cancel-in-progress: false }
@@ -59,7 +59,7 @@ jobs:
         if: inputs.mode == 'bench'
         run: python3 bloxtown-engine/voice/qwen_adam.py bench
       - name: narrate (${{ inputs.voice }})
-        if: inputs.mode == 'full' && steps.narr.outputs.reuse == ''
+        if: (inputs.mode == 'full' || inputs.mode == 'narrate') && steps.narr.outputs.reuse == ''
         run: |
           rm -rf $D/narration
           case "${{ inputs.voice }}" in
@@ -82,7 +82,7 @@ jobs:
         env: { CHROME_PATH: /usr/bin/google-chrome }
         run: bash bloxtown-engine/make.sh $S
       - name: release (test only; nothing is posted)
-        if: success() && inputs.mode != 'bench'
+        if: success() && inputs.mode != 'bench' && inputs.mode != 'narrate'
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           T=bloxtown-test-$(date -u +%Y%m%d-%H%M)-${{ github.run_id }}
@@ -91,7 +91,7 @@ jobs:
           gh release create "$T" $F --prerelease --title "BloxTown engine test $(date -u +%Y-%m-%d) ($S, ${{ inputs.mode }})" \
             --notes "BloxTown engine test (three.js, no Roblox Studio, no Mac). Voice: ${{ inputs.voice }}. Not posted anywhere."
       - name: keep the narration (so a re-render reuses it, also when the render failed)
-        if: always() && inputs.mode == 'full' && steps.narr.outputs.reuse == ''
+        if: always() && (inputs.mode == 'full' || inputs.mode == 'narrate') && steps.narr.outputs.reuse == ''
         env: { GIT_AUTHOR_NAME: narration-bot, GIT_AUTHOR_EMAIL: narration-bot@users.noreply.github.com, GIT_COMMITTER_NAME: narration-bot, GIT_COMMITTER_EMAIL: narration-bot@users.noreply.github.com }
         run: |
           [ -f $D/narration/SCRIPT_SHA ] || { echo "no finished narration to keep"; exit 0; }

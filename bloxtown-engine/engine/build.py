@@ -3,7 +3,9 @@
 
     python3 bloxtown-engine/engine/build.py bloxtown-engine/stories/<slug>   # needs story.js and narration/{voice.wav,words.json}; prints the duration
 
-The video length is the narration length (it already ends with the narrator's tail pause) plus a 0.4 s hold.
+The video length is the narration length plus a 0.4 s hold, rounded UP to whole bars of the music loop (music.json:
+start_s..end_s holds `bars` bars). So the video ends on a bar line, and when TikTok/Shorts replays it the loop carries on
+from its start in rhythm (owner 2026-12-20: the music must not just stop; it continues from the start, like a loop).
 """
 import json, shutil, subprocess, sys
 from pathlib import Path
@@ -12,6 +14,9 @@ HERE = Path(__file__).resolve().parent
 vd = Path(sys.argv[1]).resolve()
 wav = vd / 'narration' / 'voice.wav'
 dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(wav)]).decode()) + 0.4
+mc = json.loads((HERE.parent / 'music' / 'music.json').read_text())
+bar = (float(mc['end_s']) - float(mc.get('start_s', 0))) / int(mc.get('bars', 8))
+dur = -(-dur // bar) * bar   # whole bars
 words = json.loads((vd / 'narration' / 'words.json').read_text())['words']
 assert words and all(w['s'] <= w['e'] for w in words), 'words.json is empty or broken'
 data = {'words': [{'w': w['w'], 's': w['s'], 'e': w['e'], 'line': w['line']} for w in words], 'dur': round(dur, 3)}
