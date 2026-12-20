@@ -281,3 +281,4 @@
 {"at": "2026-12-20T19:35:20+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0004 \"The Last King Of Ur\" -> in_production", "topic": "low-poly-0004"}
 {"at": "2026-12-20T19:38:16+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0007 \"The First Night At Lindisfarne\" -> in_production", "topic": "low-poly-0007"}
 {"at": "2026-12-20T19:41:30+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "low-poly", "message": "caption saved for the-king-who-paid-double.mp4: \"When Ur was starving, its last king accused his grain buyer of charging double.\"", "usd": 0.00059}
+{"at": "2026-12-20T19:46:19+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0011 \"The Grumpy Crane Keeps Building The Wrong Side\" -> in_production", "topic": "minecraft-0011"}
