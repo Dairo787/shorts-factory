@@ -12,6 +12,7 @@ on:
     inputs:
       slugs: { description: 'space-separated video folders in minecraft/, e.g. hoover-dam', required: true }
       youtube_private_test: { description: 'also upload a PRIVATE YouTube test (needs the YouTube secrets)', type: boolean, default: false }
+      post: { description: 'post publicly if the channel is live (a manual re-render never posts otherwise)', type: boolean, default: false }
 permissions: { contents: write }
 concurrency: { group: render-minecraft, cancel-in-progress: false }
 jobs:
@@ -19,7 +20,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     outputs:
-      tag: ${{ steps.release.outputs.tag }}
       slugs: ${{ steps.pick.outputs.json }}
       platforms: ${{ steps.post.outputs.platforms }}
       privacy: ${{ steps.post.outputs.privacy }}
@@ -85,23 +85,19 @@ jobs:
             fi
             echo "--- out/$s.txt"; cat out/$s.txt
           done
-      - name: release
-        id: release
+      - name: release (one per video, tag minecraft--<slug>, updated in place on a re-render)
         if: steps.pick.outputs.videos != ''
         env: { GH_TOKEN: '${{ github.token }}' }
-        run: |
-          T=minecraft-$(date -u +%Y%m%d-%H%M)-${{ github.run_id }}; F=""
-          for s in ${{ steps.pick.outputs.videos }}; do F="$F out/$s.mp4 out/$s.txt out/$s.sheet.jpg"; done
-          gh release create "$T" $F --title "Cubic Curious $(date -u +%Y-%m-%d)" \
-            --notes "Cubic Curious (minecraft style). Posted automatically only once agents/channels.json marks minecraft live. Check the .sheet.jpg contact sheet; caption and sources in the .txt."
-          echo "tag=$T" >> "$GITHUB_OUTPUT"
+        run: for s in ${{ steps.pick.outputs.videos }}; do python3 agents/release.py put minecraft $s out/$s.mp4 out/$s.txt out/$s.sheet.jpg; done
       - name: posting decision
         id: post
         if: steps.pick.outputs.videos != ''
         run: |
           LIVE=$(python3 -c "import json; print(json.load(open('agents/channels.json'))['channels']['minecraft'].get('live', False))")
-          if [ "$LIVE" = True ]; then echo "platforms=youtube instagram tiktok" >> "$GITHUB_OUTPUT"; echo "privacy=public" >> "$GITHUB_OUTPUT"; echo "posting publicly"
+          MANUAL=$([ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.post }}" != true ] && echo yes || true)
+          if [ "$LIVE" = True ] && [ -z "$MANUAL" ]; then echo "platforms=youtube instagram tiktok" >> "$GITHUB_OUTPUT"; echo "privacy=public" >> "$GITHUB_OUTPUT"; echo "posting publicly"
           elif [ "${{ inputs.youtube_private_test }}" = true ]; then echo "platforms=youtube" >> "$GITHUB_OUTPUT"; echo "privacy=private" >> "$GITHUB_OUTPUT"; echo "private YouTube test only"
+          elif [ "$LIVE" = True ]; then echo "manual run without post: nothing posted"
           else echo "not live: nothing posted (owner approves the first video, then sets live: true)"; fi
       - name: keep the paid narration takes, timing and captions
         if: steps.pick.outputs.videos != ''
@@ -130,7 +126,6 @@ jobs:
     uses: ./.github/workflows/publish.yml
     with:
       style: minecraft
-      tag: ${{ needs.render.outputs.tag }}
       slug: ${{ matrix.slug }}
       platforms: ${{ needs.render.outputs.platforms }}
       privacy: ${{ needs.render.outputs.privacy }}

@@ -1,5 +1,6 @@
-# Renders new or changed shorts and attaches them to a GitHub Release, so the owner can download them on the phone
-# (Releases page -> tap the .mp4 -> share to TikTok / Instagram -> add the sound). Nothing is posted anywhere.
+# Renders new or changed shorts and attaches each to its own GitHub Release (agents/release.py: tag <style>--<slug>, a re-render
+# replaces the files), so the owner can download them on the phone (Releases page -> tap the .mp4 -> share to TikTok /
+# Instagram -> add the sound). Nothing is posted anywhere.
 name: render
 on:
   push:
@@ -43,13 +44,10 @@ jobs:
         if: steps.pick.outputs.videos != ''
         env: { CHROME_PATH: /usr/bin/google-chrome }
         run: for v in ${{ steps.pick.outputs.videos }}; do ./make.sh "${v%%:*}" "${v#*:}"; done
-      - name: release
+      - name: release (one per video, updated in place on a re-render)
         if: steps.pick.outputs.videos != ''
         env: { GH_TOKEN: '${{ github.token }}' }
-        run: |
-          T=videos-$(date -u +%Y%m%d-%H%M)
-          gh release create "$T" out/*.mp4 out/*.txt --title "Ready to post $(date -u +%Y-%m-%d)" \
-            --notes "Not posted. Download each .mp4 on your phone, share it to TikTok or Instagram, add the sound. Caption in the matching .txt."
+        run: for v in ${{ steps.pick.outputs.videos }}; do s=${v#*:}; python3 agents/release.py put "${v%%:*}" "$s" out/$s.mp4 out/$s.txt; done
       - name: keep the narration takes (paid audio is never made twice)
         if: steps.pick.outputs.videos != ''
         run: |

@@ -1,5 +1,5 @@
 # StickFolkFacts (stick-figure): narrates with Mark (Inworld), renders on the CPU, writes the post caption (agents/captions.py),
-# attaches video + caption + sources to a GitHub Release, keeps the narration takes, then hands each video to publish.yml.
+# attaches video + caption + sources to the video's own GitHub Release (agents/release.py, tag stick-figure--<slug>), keeps the narration takes, then hands each video to publish.yml.
 # publish.yml posts publicly only when agents/channels.json has "live": true for stick-figure; until the owner flips it,
 # a video goes up as a PRIVATE YouTube test (only once the YT_TOKEN_STICK_FIGURE secret exists; otherwise nothing is posted).
 # Started by a push that adds or changes stick-figure/<slug>/ (the daily cloud writer, STICK-FIGURE.md) or by hand.
@@ -19,7 +19,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     outputs:
-      tag: ${{ steps.release.outputs.tag }}
       slugs: ${{ steps.post.outputs.slugs }}
       platforms: ${{ steps.post.outputs.platforms }}
       privacy: ${{ steps.post.outputs.privacy }}
@@ -70,15 +69,13 @@ jobs:
             fi
           done
           echo "ok=$OK" >> "$GITHUB_OUTPUT"
-      - name: release
-        id: release
+      - name: release (one per video, updated in place on a re-render)
         if: steps.pick.outputs.videos != ''
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          T=stick-figure-$(date -u +%Y%m%d-%H%M)
-          gh release create "$T" out/*.mp4 out/*.txt --title "StickFolkFacts $(date -u +%Y-%m-%d)" \
-            --notes "StickFolkFacts video(s). <slug>.txt is the post caption, <slug>.sources.txt the sources. Posting: see the publish job of this run."
-          echo "tag=$T" >> "$GITHUB_OUTPUT"
+          for D in ${{ steps.pick.outputs.videos }}; do S=$(basename $D)
+            python3 agents/release.py put stick-figure $S out/$S.mp4 out/$S.txt $(ls out/$S.sources.txt 2>/dev/null)
+          done
       - name: keep the narration takes and the caption history (paid audio is never made twice)
         if: steps.pick.outputs.videos != ''
         env: { GIT_AUTHOR_NAME: narration-bot, GIT_AUTHOR_EMAIL: narration-bot@users.noreply.github.com, GIT_COMMITTER_NAME: narration-bot, GIT_COMMITTER_EMAIL: narration-bot@users.noreply.github.com }
@@ -118,7 +115,6 @@ jobs:
     uses: ./.github/workflows/publish.yml
     with:
       style: stick-figure
-      tag: ${{ needs.render.outputs.tag }}
       slug: ${{ matrix.slug }}
       platforms: ${{ needs.render.outputs.platforms }}
       privacy: ${{ needs.render.outputs.privacy }}

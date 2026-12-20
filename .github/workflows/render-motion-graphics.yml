@@ -1,6 +1,7 @@
 # InfoMotion Daily (motion-graphics): a push that adds or changes motion-graphics/<slug>/story.js or script.txt narrates it
 # with Mark (Inworld, secret INWORLD_API_KEY), renders it (motion-graphics/make.sh), writes the post caption
-# (agents/captions.py, secret OPENAI_API_KEY), attaches the .mp4, caption and contact sheet to a Release, keeps the paid
+# (agents/captions.py, secret OPENAI_API_KEY), attaches the .mp4, caption and contact sheet to the video's own Release
+# (agents/release.py, tag motion-graphics--<slug>, updated in place on a re-render), keeps the paid
 # narration takes in the repo, then calls publish.yml. While agents/channels.json has "live": false for motion-graphics
 # the only post is a PRIVATE YouTube test upload (and only once YT_TOKEN_MOTION_GRAPHICS exists); the owner flips live.
 name: render-motion-graphics
@@ -11,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       slugs: { description: 'space-separated folder names under motion-graphics/', required: true }
-      publish: { description: 'call publish.yml after the release', type: boolean, default: true }
+      publish: { description: 'call publish.yml after the release (posts publicly when the channel is live)', type: boolean, default: false }
 permissions: { contents: write }
 concurrency: { group: render-motion-graphics, cancel-in-progress: false }
 jobs:
@@ -19,7 +20,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     outputs:
-      tag: ${{ steps.release.outputs.tag }}
       slug: ${{ steps.plan.outputs.slug }}
       platforms: ${{ steps.plan.outputs.platforms }}
       privacy: ${{ steps.plan.outputs.privacy }}
@@ -71,16 +71,10 @@ jobs:
             [ -f $D/sources.txt ] && { echo; cat $D/sources.txt; } >> out/$s.txt
           done
           echo "ok=${OK# }" >> "$GITHUB_OUTPUT"
-      - name: release
-        id: release
+      - name: release (one per video, updated in place on a re-render)
         if: steps.pick.outputs.videos != ''
         env: { GH_TOKEN: '${{ github.token }}' }
-        run: |
-          T=infomotion-$(date -u +%Y%m%d-%H%M); F=""
-          for s in ${{ steps.pick.outputs.videos }}; do F="$F out/$s.mp4 out/$s.txt out/$s-sheet.jpg"; done
-          gh release create "$T" $F --title "InfoMotion Daily $(date -u +%Y-%m-%d)" \
-            --notes "Rendered by render-motion-graphics. Caption in the matching .txt, 12-frame contact sheet in the -sheet.jpg. Posting: publish.yml (private YouTube test only until channels.json marks motion-graphics live)."
-          echo "tag=$T" >> "$GITHUB_OUTPUT"
+        run: for s in ${{ steps.pick.outputs.videos }}; do python3 agents/release.py put motion-graphics $s out/$s.mp4 out/$s.txt out/$s-sheet.jpg; done
       - name: keep the narration takes and caption logs (paid audio is never made twice)
         if: steps.pick.outputs.videos != ''
         run: |
@@ -109,7 +103,6 @@ jobs:
     uses: ./.github/workflows/publish.yml
     with:
       style: motion-graphics
-      tag: ${{ needs.render.outputs.tag }}
       slug: ${{ needs.render.outputs.slug }}
       platforms: ${{ needs.render.outputs.platforms }}
       privacy: ${{ needs.render.outputs.privacy }}
