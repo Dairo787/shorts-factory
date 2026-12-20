@@ -1,0 +1,199 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "inner": 0.3,
+  "line": 0.42,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer": 0.15,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "duration": 30.61,
+ "wps_overall": 3.59,
+ "wall_s": 1449,
+ "flagged": [
+  4,
+  8,
+  9
+ ],
+ "sentences": [
+  {
+   "dur": 3.412,
+   "wps": 4.4,
+   "wer": 0.0,
+   "gap": 0.26,
+   "flags": [],
+   "score": 0.0,
+   "text": "In this town, your front door won't let you in if you come home angry.",
+   "heard": "In this town, your front door won't let you in if you come home angry.",
+   "file": "00-0-try1.wav",
+   "seed": 1001,
+   "gen_s": 65.1,
+   "rtf": 19.08,
+   "tries": 2
+  },
+  {
+   "dur": 3.292,
+   "wps": 4.25,
+   "wer": 0.071,
+   "gap": 0.12,
+   "flags": [],
+   "score": 0.21299999999999997,
+   "text": "Mister Lee lost at chess once and spent the whole night on his porch.",
+   "heard": "Mr. Lee lost at chess once and spent the whole night on his porch.",
+   "file": "01-0-try0.wav",
+   "seed": 1097,
+   "gen_s": 67.0,
+   "rtf": 20.36,
+   "tries": 1
+  },
+  {
+   "dur": 1.905,
+   "wps": 4.2,
+   "wer": 0.0,
+   "gap": 0.02,
+   "flags": [],
+   "score": 0.0,
+   "text": "That's why nobody here stays mad for long.",
+   "heard": "That's why nobody here stays mad for long.",
+   "file": "02-0-try0.wav",
+   "seed": 1194,
+   "gen_s": 57.2,
+   "rtf": 30.03,
+   "tries": 1
+  },
+  {
+   "dur": 3.338,
+   "wps": 3.6,
+   "wer": 0.0,
+   "gap": 0.36,
+   "flags": [],
+   "score": 0.0,
+   "text": "Last week, my best friend Jay told the whole class my secret.",
+   "heard": "Last week, my best friend Jay told the whole class my secret.",
+   "file": "03-0-try1.wav",
+   "seed": 1292,
+   "gen_s": 69.1,
+   "rtf": 20.72,
+   "tries": 2
+  },
+  {
+   "dur": 1.363,
+   "wps": 5.13,
+   "wer": 0.0,
+   "gap": 0.0,
+   "flags": [
+    "fast"
+   ],
+   "score": 1.0,
+   "text": "I stomped home and grabbed the handle.",
+   "heard": "I stomped home and grabbed the handle.",
+   "file": "04-0-try0.wav",
+   "seed": 1388,
+   "gen_s": 54.4,
+   "rtf": 39.88,
+   "tries": 1
+  },
+  {
+   "dur": 0.693,
+   "wps": 4.33,
+   "wer": 0.0,
+   "gap": 0.0,
+   "flags": [],
+   "score": 0.0,
+   "text": "It wouldn't move.",
+   "heard": "It wouldn't move.",
+   "file": "05-0-try2.wav",
+   "seed": 1487,
+   "gen_s": 47.6,
+   "rtf": 68.66,
+   "tries": 3
+  },
+  {
+   "dur": 2.856,
+   "wps": 4.2,
+   "wer": 0.0,
+   "gap": 0.34,
+   "flags": [],
+   "score": 0.0,
+   "text": "I pulled until my arms hurt, then sat down on the steps.",
+   "heard": "I pulled until my arms hurt, then sat down on the steps.",
+   "file": "06-0-try0.wav",
+   "seed": 1582,
+   "gen_s": 65.2,
+   "rtf": 22.84,
+   "tries": 1
+  },
+  {
+   "dur": 2.557,
+   "wps": 4.3,
+   "wer": 0.0,
+   "gap": 0.22,
+   "flags": [],
+   "score": 0.0,
+   "text": "An hour later, Jay walked up the path holding a pizza.",
+   "heard": "An hour later, Jay walked up the path holding a pizza.",
+   "file": "07-0-try0.wav",
+   "seed": 1679,
+   "gen_s": 62.0,
+   "rtf": 24.25,
+   "tries": 1
+  },
+  {
+   "dur": 1.469,
+   "wps": 6.13,
+   "wer": 0.0,
+   "gap": 0.28,
+   "flags": [
+    "fast"
+   ],
+   "score": 1.0,
+   "text": "He said he was sorry, and he meant it.",
+   "heard": "He said he was sorry, and he meant it.",
+   "file": "08-0-try0.wav",
+   "seed": 1776,
+   "gen_s": 54.0,
+   "rtf": 36.75,
+   "tries": 1
+  },
+  {
+   "dur": 2.049,
+   "wps": 5.37,
+   "wer": 0.0,
+   "gap": 0.32,
+   "flags": [
+    "fast"
+   ],
+   "score": 1.0,
+   "text": "I told him I forgave him, and I meant it too.",
+   "heard": "I told him I forgave him, and I meant it too.",
+   "file": "09-0-try0.wav",
+   "seed": 1873,
+   "gen_s": 56.4,
+   "rtf": 27.52,
+   "tries": 1
+  },
+  {
+   "dur": 2.529,
+   "wps": 3.16,
+   "wer": 0.0,
+   "gap": 0.24,
+   "flags": [],
+   "score": 0.0,
+   "text": "Behind us, the door swung open by itself.",
+   "heard": "Behind us the door swung open by itself",
+   "file": "10-0-try0.wav",
+   "seed": 1970,
+   "gen_s": 64.0,
+   "rtf": 25.32,
+   "tries": 1
+  }
+ ]
+}
