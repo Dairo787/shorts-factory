@@ -6,14 +6,14 @@ on:
   workflow_dispatch:
     inputs:
       style: { description: 'style id, e.g. stick-figure', required: true }
-      tag: { description: 'release tag in this repo that holds <slug>.mp4 and <slug>.txt', required: true }
+      tag: { description: 'release tag holding <slug>.mp4 and <slug>.txt; empty = the video''s own release <style>--<slug>', required: false, default: '' }
       slug: { description: 'video file name without .mp4', required: true }
       platforms: { description: 'youtube instagram tiktok', default: 'youtube instagram tiktok' }
       privacy: { description: 'YouTube privacy: public, unlisted or private', default: 'public' }
   workflow_call:
     inputs:
       style: { type: string, required: true }
-      tag: { type: string, required: true }
+      tag: { type: string, default: '' }
       slug: { type: string, required: true }
       platforms: { type: string, default: 'youtube instagram tiktok' }
       privacy: { type: string, default: 'public' }
@@ -30,9 +30,10 @@ jobs:
       SLUG: ${{ inputs.slug }}
     steps:
       - uses: actions/checkout@v4
-      - name: get the video
+      - name: get the video (from the video's own release, agents/release.py)
         run: |
-          mkdir -p pub && gh release download "${{ inputs.tag }}" -p "$SLUG.mp4" -p "$SLUG.txt" -D pub
+          T="${{ inputs.tag }}"; [ -n "$T" ] || T=$(python3 agents/release.py tag "$S" "$SLUG"); echo "TAG=$T" >> "$GITHUB_ENV"
+          mkdir -p pub && gh release download "$T" -p "$SLUG.mp4" -p "$SLUG.txt" -D pub
           ls -l pub
       - name: youtube
         if: contains(inputs.platforms, 'youtube')
@@ -55,7 +56,7 @@ jobs:
         run: |
           [ -s pub/result.jsonl ] || exit 0
           mkdir -p publish
-          jq -c --arg at "$(date -u +%FT%TZ)" --arg tag "${{ inputs.tag }}" --arg slug "$SLUG" '. + {at:$at, tag:$tag, slug:$slug}' pub/result.jsonl >> publish/log.jsonl
+          jq -c --arg at "$(date -u +%FT%TZ)" --arg tag "$TAG" --arg slug "$SLUG" '. + {at:$at, tag:$tag, slug:$slug}' pub/result.jsonl >> publish/log.jsonl
           git add publish/log.jsonl
           git -c user.name=publish-bot -c user.email=publish-bot@users.noreply.github.com commit -q -m "Posted $SLUG [skip ci]"
           for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && exit 0; sleep 5; done; exit 1

@@ -59,3 +59,6 @@ Instagram fetches the video from a public link, and its tokens are renewed every
 
 ## After setup
 Claude runs one test per channel: a **private** YouTube upload first (only you can see it), then the first public post only after you say go.
+
+## Where the videos are (GitHub Releases)
+Every video has exactly **one** release, tag `<style>--<slug>` (e.g. `stick-figure--the-emu-war`), made by `agents/release.py`. Title: `<channel> · <video title>`. The notes start with the status: **Posts automatically** (channel live), **Waiting for your approval** (not live yet) or **Post it yourself** (Glow of Wealth, WireFocus, Zany Experiments), then the caption and sources. A re-render replaces the files on the same release; it never adds a copy. `publish.yml` finds a video by style and slug alone (its `tag` input may stay empty). A manual render run never posts unless its `post` (stick-figure, kurzgesagt, low-poly, minecraft) or `publish` (motion-graphics) input is set.
