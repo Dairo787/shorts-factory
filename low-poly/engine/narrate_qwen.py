@@ -3,7 +3,7 @@
 
 The owner's trial of audition 05 (2026-12-20, voice-lab/auditions-poly-jitter-2026-12-20): speaker "Ryan" plus a written
 storytelling instruction, because the Kokoro read sounded flat. The script is read in chunks split at its <pause> markers
-(one call per chunk, like the audition, so the delivery carries across lines); each chunk up to 3 seeds, kept when whisper's
+(one call per chunk, like the audition, so the delivery carries across lines), sped up by SPEED; each chunk up to 3 seeds, kept when whisper's
 word error <= 0.15 and the pace is 2.1-3.6 words/s, else the best try is kept and flagged. Word times: faster-whisper base.en
 matched to the WRITTEN words (agents/narrate_kokoro.py helpers, read-only). Output = narrate_kokoro.py's format.
 
@@ -16,12 +16,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'agents'))
 import narrate_kokoro as nk  # norm_words, wer, transcribe, script_times, parse_script, apply_lexicon, write_wav, trim
 
 MODEL = 'Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice'
-INSTRUCT = ("Tell it like a gripping story for a short history video: clear and easy to follow, natural rises and falls, "
-            "expressive and engaged, a sense of wonder on surprising moments, tension building toward the turn, "
-            "grave and quiet on violence or death.")
+INSTRUCT = ("Tell it like a gripping story for a short history video, at a brisk, lively pace that never drags: clear and easy "
+            "to follow, natural rises and falls, expressive and engaged, a sense of wonder on surprising moments, tension building "
+            "toward the turn, serious but still moving forward on violence or death.")
+SPEED = 1.15   # ffmpeg atempo (pitch kept): the owner found the 2026-12-20 trial (1.97 words/s, 58 s) slow and boring
 SR = 24000
 P = dict(lead=.2, chunk=.35, tail=.6)
-LIM = dict(wer=.15, wps_min=2.1, wps_max=3.6)
+LIM = dict(wer=.15, wps_min=2.3, wps_max=3.8)   # after SPEED
 SEEDS = (22, 11, 33)   # 22 first: the kept audition take
 _m = {}
 
@@ -39,7 +40,15 @@ def say(text, speaker, seed):
     if sr != SR:
         import librosa
         a = librosa.resample(a, orig_sr=sr, target_sr=SR).astype(np.float32)
-    return nk.trim(a, -42)
+    return speed_up(nk.trim(a, -42))
+
+
+def speed_up(a):
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        i, o = f'{d}/i.wav', f'{d}/o.wav'; nk.write_wav(i, a)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', i, '-af', f'atempo={SPEED}', '-ar', str(SR), o], check=True)
+        return nk.read_wav(o)
 
 
 def make(vd, speaker='ryan'):
@@ -82,7 +91,7 @@ def make(vd, speaker='ryan'):
         if f.name not in {m['file'] for m in rep}: f.unlink()
     n = sum(len(nk.norm_words(l)) for l in lines)
     (out / 'words.json').write_text(json.dumps(dict(words=words, lines=spans), indent=1))
-    (out / 'report.json').write_text(json.dumps(dict(engine='qwen3-tts', model=MODEL, speaker=spk, instruct=INSTRUCT, device='cpu float32',
+    (out / 'report.json').write_text(json.dumps(dict(engine='qwen3-tts', model=MODEL, speaker=spk, instruct=INSTRUCT, speed=SPEED, device='cpu float32',
         pauses=P, limits=LIM, duration=round(t0, 2), wps_overall=round(n / t0, 2), wall_s=round(time.time() - tstart),
         flagged=[m['chunk'] for m in rep if m['flags']], chunks=rep), indent=1))
     print(f"qwen/{spk}: {t0:.2f} s, {n / t0:.2f} words/s, {len(rep)} chunks, flagged {[m['chunk'] for m in rep if m['flags']]}, {time.time() - tstart:.0f} s wall")
