@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Cubic Curious engine page (vx.js + the video's story.js). three.js renders 1080x1920 with shadows; captions and labels in
+     Pixelify Sans 700 (OFL) with digits drawn as 5x7 pixel glyphs. The look is the approved Hoover Dam comparison reel (2026-12-11). -->
+<style>
+@font-face{font-family:'Pixelify';font-weight:700;src:url(fonts/PixelifySans-700-normal.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Pixelify',monospace}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+/* caption: big white pixel words, dark blocky outline, centred at y 1150 (inside the 1060-1240 band), stepped pop */
+#cap{position:absolute;left:540px;top:1150px;white-space:nowrap;font:700 92px/1 'Pixelify',monospace;color:#fff;letter-spacing:.01em;
+  text-shadow:-6px 0 0 #231d18,6px 0 0 #231d18,0 -6px 0 #231d18,0 6px 0 #231d18,-6px -6px 0 #231d18,6px -6px 0 #231d18,-6px 6px 0 #231d18,6px 6px 0 #231d18,11px 12px 0 #231d18}
+#cap .em{color:#ffd23a}
+.d5{display:inline-block;width:.76em;height:.94em;vertical-align:-.17em;margin:0 -.06em 0 -.04em}
+/* label: a dark wooden plate that drops in with a bounce */
+#label{position:absolute;left:120px;top:330px;font:700 58px/1 'Pixelify',monospace;color:#fff;background:#3a2f25;padding:20px 28px 16px;
+  border:7px solid #1f1914;box-shadow:10px 10px 0 rgba(0,0,0,.35);opacity:0;text-shadow:5px 5px 0 #1f1914;white-space:nowrap}
+#fade{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#000;opacity:0}
+#flash{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#fff;opacity:0}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<div id="root">
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="label"></div>
+<div id="fade"></div>
+<div id="flash"></div>
+<div id="cap"></div>
+</div>
+<script>window.DATA = __DATA__;</script>
+<script type="module">
+try {
+  await document.fonts.load('700 20px Pixelify');
+  await import('./vx.js');
+  await import('./story.js');
+  window.VX.finish();
+} catch (e) { window.__vxError = String(e && e.message || e); throw e; }
+</script>
+</body></html>

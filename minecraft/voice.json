@@ -1,0 +1,5 @@
+{
+ "_note": "Cubic Curious narrator, read by render-minecraft.yml. Owner's pick 2026-12-19 (Changelog 101): Inworld Bryce (agents/narrate.py settings: inworld-tts-2, BALANCED, rate 1.0, 48 kHz; paid from the Inworld credit, about $0.02 a minute; a take already in narration/lines is reused, never paid twice). Switch without code changes: {\"engine\": \"inworld\", \"voice\": \"<approved voiceId in agents/narrate.py>\"} or {\"engine\": \"kokoro\", \"voice\": \"<profile in agents/narrate_kokoro.py PROFILES>\"} (free on the runner).",
+ "engine": "inworld",
+ "voice": "Bryce"
+}
