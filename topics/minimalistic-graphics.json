@@ -689,6 +689,446 @@
      "note": "added from batch b-20261219-074726"
     }
    ]
+  },
+  {
+   "id": "minimalistic-graphics-0030",
+   "title": "The Alarm That You Keep Snoozing",
+   "idea": "A glowing figure reaches for the snooze button while the alarm keeps flashing on black. The payoff is that the hard part is not waking up — it is deciding that the first excuse does not get a vote.",
+   "hook": "Alarm light blaring. Hand hovering over snooze.",
+   "subarea": "Motivation: getting up and starting",
+   "status": "unused",
+   "created": "2026-12-20T04:36:30+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03113669c8e80122006b275b436a7087d18e98502810073855",
+    "batch": "b-20261220-043630"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:36:30+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043630"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0031",
+   "title": "The Gym Bag By The Door Wins First",
+   "idea": "A pawn figure stands beside a packed gym bag and a couch that never moved. The payoff is one small rule: put the thing you keep postponing in your path tonight, so tomorrow is not a negotiation.",
+   "hook": "Gym bag by the door. Couch glowing in the background.",
+   "subarea": "Motivation: discipline",
+   "status": "unused",
+   "created": "2026-12-20T04:36:30+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03113669c8e80122006b275b436a7087d18e98502810073855",
+    "batch": "b-20261220-043630"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:36:30+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043630"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0032",
+   "title": "One Tab, One Task, No Escape",
+   "idea": "A figure stares at a laptop with ten glowing browser tabs while one tab is centered and bright. The payoff is that finishing starts when you stop letting every open loop borrow your attention.",
+   "hook": "Ten glowing tabs. One centered task lit up.",
+   "subarea": "Motivation: focus and finishing what you start",
+   "status": "unused",
+   "created": "2026-12-20T04:36:30+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03113669c8e80122006b275b436a7087d18e98502810073855",
+    "batch": "b-20261220-043630"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:36:30+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043630"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0033",
+   "title": "The Draft Nobody Sees Still Counts",
+   "idea": "A glowing hand hovers over a notes app draft that has been sitting there for months. The payoff is that progress gets real the moment you turn the private draft into a public next step.",
+   "hook": "Notes app draft glowing on a phone.",
+   "subarea": "Motivation: starting the business",
+   "status": "unused",
+   "created": "2026-12-20T04:36:30+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03113669c8e80122006b275b436a7087d18e98502810073855",
+    "batch": "b-20261220-043630"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:36:30+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043630"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0034",
+   "title": "Do The Boring Rep Anyway",
+   "idea": "A pawn figure repeats the same small action beside a simple dumbbell and a growing stack of identical marks. The payoff is that boring reps are what make the result look dramatic later.",
+   "hook": "One small rep. Then another. Then another.",
+   "subarea": "Motivation: small daily reps",
+   "status": "unused",
+   "created": "2026-12-20T04:36:30+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03113669c8e80122006b275b436a7087d18e98502810073855",
+    "batch": "b-20261220-043630"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:36:30+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043630"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0035",
+   "title": "Stop Buying Back Your Time One Errand At A Time",
+   "idea": "A figure keeps walking a loop between work and errands while a clock stretches overhead. The payoff is to notice which tasks are actually stealing your best hours, then cut one this week.",
+   "hook": "A glowing loop path. Same errands, same clock.",
+   "subarea": "Motivation: owning instead of renting your time",
+   "status": "unused",
+   "created": "2026-12-20T04:36:30+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03113669c8e80122006b275b436a7087d18e98502810073855",
+    "batch": "b-20261220-043630"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:36:30+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043630"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0036",
+   "title": "The Weeknight When Envy Shows Up",
+   "idea": "A pawn figure looks at a glowing phone showing someone else’s new car, while their own work table sits untouched. The payoff is to mute comparison and put that energy into one thing you can actually build tonight.",
+   "hook": "Phone glow: someone else’s highlight. Your table in the dark.",
+   "subarea": "Motivation: comparison and envy",
+   "status": "unused",
+   "created": "2026-12-20T04:36:30+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03113669c8e80122006b275b436a7087d18e98502810073855",
+    "batch": "b-20261220-043630"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:36:30+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043630"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0037",
+   "title": "The First Dollar Comes From Learning One Skill",
+   "idea": "A figure stands between a blank notebook and a simple tool icon, choosing the notebook. The payoff is that wealth starts as a skill you can explain, practice, and get better at before it ever becomes money.",
+   "hook": "Blank notebook beside a simple tool icon.",
+   "subarea": "Motivation: earning more through skill",
+   "status": "unused",
+   "created": "2026-12-20T04:36:30+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03113669c8e80122006b275b436a7087d18e98502810073855",
+    "batch": "b-20261220-043630"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:36:30+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043630"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0038",
+   "title": "The Extra Hour Before Sleep",
+   "idea": "A glowing pawn figure sits at a desk while the bed waits nearby, untouched. The payoff is one honest push: use one hour tonight on the goal instead of letting it vanish into scrolling.",
+   "hook": "Desk light on. Bed glowing in the corner.",
+   "subarea": "Motivation: building wealth slowly",
+   "status": "unused",
+   "created": "2026-12-20T04:36:30+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03113669c8e80122006b275b436a7087d18e98502810073855",
+    "batch": "b-20261220-043630"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:36:30+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043630"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0039",
+   "title": "The Small Action You Keep Calling Too Late",
+   "idea": "A figure stands beside a calendar with one date circled and a lot of empty space after it. The payoff is that most goals die from waiting for the “right time,” so you move on the first available day.",
+   "hook": "One circled date on an otherwise empty calendar.",
+   "subarea": "Motivation: excuses and someday",
+   "status": "unused",
+   "created": "2026-12-20T04:36:30+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03113669c8e80122006b275b436a7087d18e98502810073855",
+    "batch": "b-20261220-043630"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:36:30+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043630"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0040",
+   "title": "Why Your Side Project Stalls At The First Ugly Version",
+   "idea": "A pawn figure looks at a rough first version of a product or page, clearly imperfect but usable. The payoff is that ugly is not failure; it is the price of learning what the market actually wants.",
+   "hook": "A rough first version glowing under one spotlight.",
+   "subarea": "Insight: business",
+   "status": "unused",
+   "created": "2026-12-20T04:36:30+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03113669c8e80122006b275b436a7087d18e98502810073855",
+    "batch": "b-20261220-043630"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:36:30+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043630"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0041",
+   "title": "The Cash Cushion People Forget Until A Bad Month",
+   "idea": "A minimal wallet sits beside one red bill and one green bill to show the difference between money available now and money reserved for trouble. The payoff is that a small buffer changes what you say yes to when life gets messy.",
+   "hook": "Wallet, one red bill, one green bill.",
+   "subarea": "Insight: spending habits",
+   "status": "unused",
+   "created": "2026-12-20T04:36:30+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03113669c8e80122006b275b436a7087d18e98502810073855",
+    "batch": "b-20261220-043630"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:36:30+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043630"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0042",
+   "title": "Why A Tiny Raise Vanishes So Fast",
+   "idea": "A paycheck icon grows slightly, then splits into several smaller glowing expenses on a black screen. The payoff is a clear reminder that higher income does not help if every increase gets assigned before you see it.",
+   "hook": "Paycheck grows. Expenses split off immediately.",
+   "subarea": "Insight: money management",
+   "status": "unused",
+   "created": "2026-12-20T04:36:30+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03113669c8e80122006b275b436a7087d18e98502810073855",
+    "batch": "b-20261220-043630"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:36:30+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043630"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0043",
+   "title": "The Reason Weekend Spending Feels Harmless",
+   "idea": "A figure taps a phone on Friday and a stack of small purchases appears beside it by Sunday night. The payoff is that scattered little buys feel invisible in the moment, but they are easier to notice when you group them by day.",
+   "hook": "Friday tap. By Sunday, a stack of little charges.",
+   "subarea": "Insight: spending habits",
+   "status": "unused",
+   "created": "2026-12-20T04:36:30+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03113669c8e80122006b275b436a7087d18e98502810073855",
+    "batch": "b-20261220-043630"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:36:30+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043630"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0044",
+   "title": "Why People Keep A Buffer In Checking",
+   "idea": "A checking account icon stays partly full while a bill icon waits nearby, and both are centered on black. The payoff is that a cushion in checking is not laziness; it is a simple way to avoid accidental overdrafts and timing mistakes.",
+   "hook": "Checking balance sitting above zero on purpose.",
+   "subarea": "Insight: money management",
+   "status": "unused",
+   "created": "2026-12-20T04:36:30+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03113669c8e80122006b275b436a7087d18e98502810073855",
+    "batch": "b-20261220-043630"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:36:30+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043630"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0045",
+   "title": "The Honest Math Behind One Daily Habit",
+   "idea": "A figure adds up one tiny daily cost or save line across a month, with the total becoming impossible to ignore. The payoff is an illustrative calculation that shows how a habit feels small today but gets loud over time.",
+   "hook": "One small number repeated thirty times.",
+   "subarea": "Insight: personal finance calculations",
+   "status": "unused",
+   "created": "2026-12-20T04:36:30+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03113669c8e80122006b275b436a7087d18e98502810073855",
+    "batch": "b-20261220-043630"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:36:30+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043630"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0046",
+   "title": "Why Starting Small Makes You Spend Less Later",
+   "idea": "A pawn figure begins with a tiny tool, tiny budget, or tiny test instead of a big commitment. The payoff is that small starts reveal mistakes early, before they turn into expensive lessons.",
+   "hook": "Small tool in hand. Huge plan in the distance.",
+   "subarea": "Insight: business",
+   "status": "unused",
+   "created": "2026-12-20T04:36:30+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03113669c8e80122006b275b436a7087d18e98502810073855",
+    "batch": "b-20261220-043630"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:36:30+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043630"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0047",
+   "title": "The Hidden Cost Of Waiting For Perfect Confidence",
+   "idea": "A figure stands frozen before a simple task while a confidence gauge never reaches full. The payoff is that confidence often follows action, not the other way around, so waiting can become the real delay.",
+   "hook": "A half-full confidence meter that never quite fills.",
+   "subarea": "Insight: ambition",
+   "status": "unused",
+   "created": "2026-12-20T04:36:30+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03113669c8e80122006b275b436a7087d18e98502810073855",
+    "batch": "b-20261220-043630"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:36:30+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043630"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0048",
+   "title": "Why Saving Looks Better After The First Month",
+   "idea": "A savings balance starts almost flat, then becomes easier to keep adding to as the line rises. The payoff is that early momentum matters because progress changes how hard the next choice feels.",
+   "hook": "A nearly flat savings line turning upward.",
+   "subarea": "Insight: saving habits",
+   "status": "unused",
+   "created": "2026-12-20T04:36:30+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03113669c8e80122006b275b436a7087d18e98502810073855",
+    "batch": "b-20261220-043630"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:36:30+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043630"
+    }
+   ]
+  },
+  {
+   "id": "minimalistic-graphics-0049",
+   "title": "The One Expense That Tells You If A Business Is Real",
+   "idea": "A glowing pawn figure stands next to a simple receipt and a product box, with the receipt centered between them. The payoff is that real businesses eventually face real costs, and watching that line is more useful than watching hype.",
+   "hook": "Receipt centered between a product box and empty space.",
+   "subarea": "Insight: business",
+   "status": "unused",
+   "created": "2026-12-20T04:36:30+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03113669c8e80122006b275b436a7087d18e98502810073855",
+    "batch": "b-20261220-043630"
+   },
+   "history": [
+    {
+     "at": "2026-12-20T04:36:30+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261220-043630"
+    }
+   ]
   }
  ]
 }
