@@ -594,8 +594,9 @@ function targetOf(cam, t, setName) {
   if (Array.isArray(cam.on)) return V(set.userData.ox + cam.on[0], cam.on[1], set.userData.oz + cam.on[2]);
   const a = typeof cam.on === 'string' ? actors[cam.on] : cam.on; const r = rootAt(a, t); const sc = a.L.scale;
   let fy = 0; for (const f of set.userData.floors) if (r.pos.x >= f.x0 && r.pos.x <= f.x1 && r.pos.z >= f.z0 && r.pos.z <= f.z1) fy = Math.max(fy, f.y);
-  const cur = actAt(a, t).cur, drop = cur?.do === 'sit' ? (cur.drop ?? 1.15) : 0;
-  const hgt = fy - drop + { head: 4.7, chest: 3.4, waist: 2.4, feet: .8 }[cam.at || 'chest'] * sc;
+  const { cur, prev } = actAt(a, t), drop = cur?.do === 'sit' ? (cur.drop ?? 1.15) : 0;
+  const lift = cur?.rise ? lerp(prev?.lift ?? 0, cur.lift ?? 0, easeIO((t - cur.t) / cur.rise)) : (cur?.lift ?? 0);
+  const hgt = fy - drop + lift + { head: 4.7, chest: 3.4, waist: 2.4, feet: .8 }[cam.at || 'chest'] * sc;
   const p = V(set.userData.ox + r.pos.x, hgt, set.userData.oz + r.pos.z); p.yaw = r.yaw; return p;
 }
 function camFor(s, t) {
