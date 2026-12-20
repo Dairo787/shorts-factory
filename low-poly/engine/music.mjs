@@ -3,8 +3,8 @@
 // quarter of 66 (eighths at 198 bpm), D mixolydian D - C - G - D, square-wave chords on the off-eighths, a soft snare on 4,
 // triangle bass, a square lead every other 4-bar phrase. Music is loudness-matched (BS.1770 K-weighting) to the voice while it
 // speaks, set 16.5 dB under it (gain 0.15), ducked -6 dB under speech and dipped in longer pauses between lines; voice at unity.
-// Made general: the music stops on a chiptune sting on the narration's LAST word (the approved video stopped on "pig", its last
-// word) and the sting rings out. Not ported: the ambience beds and sound effects (they were cued to that video's scenes).
+// Made general: the music fades out over FADE_END s from the narration's LAST word. The chiptune end sting of the approved video
+// was removed on the owner's request (2026-12-20: "loud and annoying"); sting() is kept unused for reference. Not ported: the ambience beds and sound effects (they were cued to that video's scenes).
 //   node music.mjs <voice.wav 48 kHz> <words.json> <out.wav> <duration s>
 import fs from 'node:fs';
 const [vIn, wIn, out, durS] = process.argv.slice(2);
@@ -54,7 +54,7 @@ const sting = () => { const c = (m, d, duty) => shape(tone(len(d), () => midi(m)
   const chord = shape(add(...[62, 66, 69, 74].map(m => gain(tone(len(.8), () => midi(m), sq(.5)), .3)), gain(tone(len(.8), () => midi(50), tri), .6)), att(.005, 4));
   return lp(events(1.1, [[0, c(81, .09, .25)], [.1, c(78, .09, .25)], [.2, c(74, .09, .25)], [.3, chord]]), 4500); };
 
-// the jig until the last word, then the sting
+// the jig until the last word, then a gentle fade (no end sting)
 const endT = Math.min(DUR - 1.1, words[words.length - 1].s), beat = 60 / 198, B = 6 * beat, nBars = Math.ceil(endT / B);
 const CH = [[50, [62, 66, 69]], [48, [60, 64, 67]], [43, [62, 67, 71]], [50, [62, 66, 69]]];
 const MEL = [[74, 74, 76, 78, 76, 74], [72, 74, 76, 79, 76, 72], [71, 74, 79, 78, 76, 74], [76, 78, 74, 69, 0, 0]];
@@ -63,12 +63,13 @@ for (let b = 0; b < nBars; b++) { const t = b * B, [root, ch] = CH[b % 4];
   place(music, bass(root - 12, .5, 5), t, .8); place(music, bass(root - 5, .5, 5), t + 3 * beat, .6);
   for (let e = 0; e < 6; e++) { if (e !== 0 && e !== 3) place(music, chip(ch[e % 3], .12, .5, 18, 3500), t + e * beat, .18); if (e === 3) place(music, lp(snare(), 4000), t + e * beat, .15); }
   if (Math.floor(b / 4) % 2 === 1) MEL[b % 4].forEach((n, e) => n && place(music, chip(n, .26, .25, 6, 4000), t + e * beat, .3)); }
-{ const i0 = Math.round(endT * SR), n = Math.round(.04 * SR); for (let i = i0; i < N; i++) music[i] *= i - i0 < n ? Math.cos(Math.PI / 2 * (i - i0) / n) ** 2 : 0; }
-// loudness match to the voice while it speaks (before the sting, so the sting keeps its own level: about 9 dB over the bed)
+const FADE_END = 1.0;
+{ const i0 = Math.round(endT * SR), n = Math.round(FADE_END * SR); for (let i = i0; i < N; i++) music[i] *= i - i0 < n ? Math.cos(Math.PI / 2 * (i - i0) / n) ** 2 : 0; }
+// loudness match to the voice while it speaks
 const mask = new Uint8Array(N); for (const w of words) for (let i = Math.round(w.s * SR); i < Math.min(N, Math.round(w.e * SR)); i++) mask[i] = 1;
 const pw = (x, m) => { const k = kw(x); let s = 0, n = 0; for (let i = 0; i < k.length; i++) if (!m || m[i]) { s += k[i] * k[i]; n++; } return s / n; };
 const Pv = pw(VO, mask), Pm = pw(music.subarray(0, Math.round(endT * SR)));
-music = gain(music, Math.sqrt(Pv / Pm)); place(music, sting(), endT, 2.8 * Math.sqrt(Pv / Pm));
+music = gain(music, Math.sqrt(Pv / Pm));
 // near-silent beat in pauses clearly longer than the usual gap between lines (a <pause> in the script; the approved video
 // dipped the pause after L07 to 0.12)
 const gaps = []; for (let l = 1; l <= Math.max(...words.map(w => w.line)); l++) { const a = words.filter(w => w.line === l - 1), b = words.filter(w => w.line === l);
@@ -85,4 +86,4 @@ if (pk > .89) for (let i = 0; i < N; i++) mix[i] *= .89 / pk;  // keep headroom;
 const under = 10 * Math.log10(Pv / pw(bed, mask));
 if (!mix.every(Number.isFinite) || !(under > 15 && under < 30)) throw new Error(`mix self-check failed: music ${under.toFixed(1)} dB under the voice`);
 writeWav(out, mix);
-console.log(`mix ${DUR.toFixed(2)} s: music ${under.toFixed(1)} dB under the voice while it speaks, ${dips.length} pause dips, sting on the last word at ${endT.toFixed(2)} s`);
+console.log(`mix ${DUR.toFixed(2)} s: music ${under.toFixed(1)} dB under the voice while it speaks, ${dips.length} pause dips, music fades from the last word at ${endT.toFixed(2)} s, no end sting`);

@@ -1,0 +1,27 @@
+# TEMPORARY (2026-12-20): Poly Jitter narrator auditions with Qwen3-TTS 1.7B on CPU (free). Manual only; one job per take;
+# the takes come back as the artifact "audition-<take>". Remove this file after the owner picks a voice.
+name: voice-audition-poly
+on:
+  workflow_dispatch:
+jobs:
+  take:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        take: [vd-storyteller-uk, vd-explainer-us, vd-epic-deep, vd-fireside-uk, cv-ryan, cv-aiden]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: install (CPU torch, qwen-tts, whisper)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q sox libsox-fmt-all
+          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts librosa soundfile faster-whisper==1.2.1
+          pip show qwen-tts transformers torch | grep -E '^(Name|Version)'
+      - name: synthesise ${{ matrix.take }}
+        run: python3 voice-audition/poly_qwen.py ${{ matrix.take }} out
+      - uses: actions/upload-artifact@v4
+        with: { name: 'audition-${{ matrix.take }}', path: out/, retention-days: 7 }
