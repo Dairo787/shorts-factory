@@ -1,0 +1,205 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "inner": 0.3,
+  "line": 0.42,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer": 0.15,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "duration": 32.18,
+ "wps_overall": 3.82,
+ "wall_s": 2534,
+ "flagged": [
+  3,
+  5,
+  6,
+  7,
+  8
+ ],
+ "sentences": [
+  {
+   "dur": 3.063,
+   "wps": 3.92,
+   "wer": 0.0,
+   "gap": 0.28,
+   "flags": [],
+   "score": 0.0,
+   "text": "In this town, your windows glow when the people inside are happy.",
+   "heard": "In this town, your windows glow when the people inside are happy.",
+   "file": "00-0-try0.wav",
+   "seed": 1000,
+   "gen_s": 112.0,
+   "rtf": 36.55,
+   "tries": 1
+  },
+  {
+   "dur": 1.575,
+   "wps": 3.81,
+   "wer": 0.0,
+   "gap": 0.06,
+   "flags": [],
+   "score": 0.0,
+   "text": "The bakery's windows never go dark.",
+   "heard": "The bakery's windows never go dark.",
+   "file": "01-0-try0.wav",
+   "seed": 1097,
+   "gen_s": 77.0,
+   "rtf": 48.88,
+   "tries": 1
+  },
+  {
+   "dur": 2.718,
+   "wps": 3.68,
+   "wer": 0.1,
+   "gap": 0.02,
+   "flags": [],
+   "score": 0.30000000000000004,
+   "text": "The Parkers' windows flicker whenever they argue about the dishes.",
+   "heard": "The Parker's windows flicker whenever they argue about the dishes.",
+   "file": "02-0-try0.wav",
+   "seed": 1194,
+   "gen_s": 84.8,
+   "rtf": 31.21,
+   "tries": 1
+  },
+  {
+   "dur": 2.775,
+   "wps": 5.77,
+   "wer": 0.0,
+   "gap": 0.06,
+   "flags": [
+    "fast"
+   ],
+   "score": 1.0,
+   "text": "But the new house on our street has been dark since the day they moved in.",
+   "heard": "But the new house on our street has been dark since the day they moved in.",
+   "file": "03-0-try0.wav",
+   "seed": 1291,
+   "gen_s": 82.9,
+   "rtf": 29.88,
+   "tries": 1
+  },
+  {
+   "dur": 3.106,
+   "wps": 3.86,
+   "wer": 0.0,
+   "gap": 0.06,
+   "flags": [],
+   "score": 0.0,
+   "text": "Every afternoon, the boy who lives there sat alone on his steps.",
+   "heard": "Every afternoon the boy who lives there sat alone on his steps",
+   "file": "04-0-try0.wav",
+   "seed": 1388,
+   "gen_s": 86.9,
+   "rtf": 27.97,
+   "tries": 1
+  },
+  {
+   "dur": 2.403,
+   "wps": 4.99,
+   "wer": 0.0,
+   "gap": 0.2,
+   "flags": [
+    "fast"
+   ],
+   "score": 1.0,
+   "text": "So today, I walked over and asked if he wanted to play.",
+   "heard": "So, today, I walked over and asked if he wanted to play.",
+   "file": "05-0-try0.wav",
+   "seed": 1485,
+   "gen_s": 81.9,
+   "rtf": 34.09,
+   "tries": 1
+  },
+  {
+   "dur": 2.526,
+   "wps": 4.75,
+   "wer": 0.0,
+   "gap": 0.24,
+   "flags": [
+    "fast"
+   ],
+   "score": 1.0,
+   "text": "His name is Theo, and he'd never had a friend here before.",
+   "heard": "His name is Theo, and he'd never had a friend here before.",
+   "file": "06-0-try0.wav",
+   "seed": 1582,
+   "gen_s": 83.3,
+   "rtf": 32.96,
+   "tries": 1
+  },
+  {
+   "dur": 2.108,
+   "wps": 5.69,
+   "wer": 0.0,
+   "gap": 0.0,
+   "flags": [
+    "fast"
+   ],
+   "score": 1.0,
+   "text": "We raced up and down the street until the lamps came on.",
+   "heard": "We raced up and down the street until the lamps came on.",
+   "file": "07-0-try0.wav",
+   "seed": 1679,
+   "gen_s": 77.9,
+   "rtf": 36.97,
+   "tries": 1
+  },
+  {
+   "dur": 2.454,
+   "wps": 5.3,
+   "wer": 0.0,
+   "gap": 0.2,
+   "flags": [
+    "fast"
+   ],
+   "score": 1.0,
+   "text": "When his mom called him in, he waved at me from the door.",
+   "heard": "When his mom called him in, he waved at me from the door.",
+   "file": "08-0-try0.wav",
+   "seed": 1776,
+   "gen_s": 83.5,
+   "rtf": 34.05,
+   "tries": 1
+  },
+  {
+   "dur": 1.734,
+   "wps": 4.04,
+   "wer": 0.0,
+   "gap": 0.34,
+   "flags": [],
+   "score": 0.0,
+   "text": "That night, I looked out my window.",
+   "heard": "That night, I looked out my window.",
+   "file": "09-0-try2.wav",
+   "seed": 1875,
+   "gen_s": 77.8,
+   "rtf": 44.89,
+   "tries": 3
+  },
+  {
+   "dur": 2.57,
+   "wps": 4.28,
+   "wer": 0.0,
+   "gap": 0.06,
+   "flags": [],
+   "score": 0.0,
+   "text": "For the first time, every window in his house was glowing.",
+   "heard": "For the first time, every window in his house was glowing.",
+   "file": "10-0-try2.wav",
+   "seed": 1972,
+   "gen_s": 82.8,
+   "rtf": 32.22,
+   "tries": 3
+  }
+ ]
+}
