@@ -5,6 +5,6 @@
  "start_s": 0.0,
  "rule": "Mandatory on every BloxTown (In This Town) video, the only sound besides the narration (owner, 2026-12-10 and 2026-12-20). Only this melody loop, repeated for the whole video. make.sh stops without the file.",
  "end_s": 20.457,
- "xfade_s": 0.03,
+ "xfade_s": 0.005,
  "source": "The owner's phone screen recording (2026-12-20) of the TikTok sound 'Numbers - @TEMPOREX' (post titled 'Temporex - Numbers Instrumental'): exactly the melody the owner wants. The recording repeats every 20.457 s (waveform match 0.99); numbers-loop.m4a is one cycle (recording 20.477-40.934 s)."
 }

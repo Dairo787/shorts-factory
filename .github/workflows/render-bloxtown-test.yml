@@ -12,7 +12,7 @@ on:
       mode: { description: 'full | bench (Qwen speed test only) | stills (a few frames, silent stand-in timing) | music (find the melody-only loop of the soundtrack)', required: true, default: 'full' }
       at: { description: "stills mode: 'shots' (one per shot) or times in seconds, comma separated", required: false, default: 'shots' }
 permissions: { contents: write }
-concurrency: { group: 'render-bloxtown-test-${{ inputs.mode }}', cancel-in-progress: false }
+concurrency: { group: 'render-bloxtown-test-${{ inputs.mode }}-${{ inputs.slug }}', cancel-in-progress: false }
 jobs:
   render:
     runs-on: ubuntu-latest
