@@ -87,7 +87,7 @@ def put(style, slug, files):
     cap = next((f for f in files if Path(f).name == f'{slug}.txt'), None)
     title = f'{CH[style]["name"]} · {video_title(style, slug, cap)}'
     with tempfile.NamedTemporaryFile('w', suffix='.md', delete=False) as nf:
-        nf.write(notes(style, slug, files, run_url=url))
+        nf.write(notes(style, slug, files, when=os.environ.get('RENDERED_AT'), run_url=url))   # RENDERED_AT: moving an old render
     v = gh('release', 'view', t, '--json', 'assets', check=False)
     if v.returncode == 0:
         old = [a['name'] for a in json.loads(v.stdout)['assets']]
