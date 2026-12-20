@@ -8,7 +8,7 @@
    "idea": "Show Cleopatra arriving at Alexandria, the political danger around her, and the move to meet Julius Caesar in 48 BCE. The payoff is how that gamble helped restore her rule and tied Egypt directly to Roman power.",
    "hook": "Cleopatra steps through a palace corridor as guards freeze in place.",
    "subarea": "rulers and leaders",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -31,6 +31,16 @@
      "at": "2026-12-20T05:31:24+00:00",
      "status": "unused",
      "note": "returned: run could not open web sources (network policy blocks page fetches); topic itself looks fit (Plutarch bed-sack account, as disputed)"
+    },
+    {
+     "at": "2026-12-20T18:53:33+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-20T19:11:52+00:00",
+     "status": "in_production",
+     "note": "video cleopatra-inside-a-sack"
     }
    ]
   },
@@ -40,7 +50,7 @@
    "idea": "Show Shaka turning scattered fighters into a disciplined force in southern Africa in the early 1800s. The payoff is how his reforms changed warfare and built a powerful kingdom fast.",
    "hook": "A lone spear hits the ground as soldiers snap into formation.",
    "subarea": "rulers and leaders",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -53,6 +63,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-20T19:07:54+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-20T19:07:54+00:00",
+     "status": "rejected",
+     "note": "central claims (Shaka invented the short stabbing spear and the horns formation, rebuilt the army) rest on disputed settler accounts (Fynn, Isaacs); historians disagree, so no safe central claim for a 40 s story"
     }
    ]
   },
@@ -62,7 +82,7 @@
    "idea": "Show Emperor Ashoka after the brutal Kalinga war, faced with the cost of conquest in the 3rd century BCE. The payoff is his turn toward Buddhist patronage and messages carved into stone that still survive today.",
    "hook": "Smoke hangs over a battlefield while a king stands still on a ridge.",
    "subarea": "rulers and leaders",
-   "status": "unused",
+   "status": "reserved",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -75,6 +95,11 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-20T19:07:55+00:00",
+     "status": "reserved",
+     "note": "taken for production"
     }
    ]
   },
@@ -84,7 +109,7 @@
    "idea": "Show the fall of Ur’s final rulers as famine, invasion, and collapse close in on Mesopotamia around 2000 BCE. The payoff is how one of the earliest great city-states vanished, leaving tablets that record the breakdown.",
    "hook": "A city wall cracks as dust blows across empty streets.",
    "subarea": "fallen empires",
-   "status": "unused",
+   "status": "reserved",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -97,6 +122,11 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-20T19:07:55+00:00",
+     "status": "reserved",
+     "note": "taken for production"
     }
    ]
   },
