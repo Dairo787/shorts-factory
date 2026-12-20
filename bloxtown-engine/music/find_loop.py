@@ -52,6 +52,12 @@ while i < n:
         while j < n and clean[j]: j += 1
         runs.append((i * .25, j * .25)); i = j
     else: i += 1
+# merge runs split by gaps of at most 0.75 s (single-window flags inside an instrumental part)
+m = []
+for a, b in runs:
+    if m and a - m[-1][1] <= .75: m[-1] = (m[-1][0], b)
+    else: m.append((a, b))
+runs = m
 best = None
 for a, b in sorted(runs, key=lambda r: r[0] - r[1]):
     s0 = ph + np.ceil((a - ph) / bar) * bar; bars = int(min(16, np.floor((b - s0) / bar)))
@@ -69,4 +75,5 @@ if best:
     sf.write(str(out / 'loop-preview.wav'), y[:40 * SR], SR)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out / 'loop-preview.wav'), '-c:a', 'aac', '-b:a', '192k', str(out / 'loop-preview.m4a')], check=True)
 else:
-    sys.exit('no melody-only stretch of 2+ bars found; see loop.json per_second')
+    print('no melody-only stretch of 2+ bars found')
+for p in rep['per_second']: print(p['t'], p['vocal_rel_db'], p['whistle'], p['mix_db'])

@@ -54,7 +54,7 @@ jobs:
         run: |
           pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu && pip install -q demucs==4.0.1
           F=bloxtown-engine/music/$(python3 -c "import json;print(json.load(open('bloxtown-engine/music/music.json'))['file'])")
-          python3 bloxtown-engine/music/find_loop.py "$F" out/music && cp out/music/loop.json out/$S.loop.json && cp out/music/loop-preview.m4a out/$S.loop-preview.m4a
+          python3 bloxtown-engine/music/find_loop.py "$F" out/music && cp out/music/loop.json out/$S.loop.json; cp out/music/loop-preview.m4a out/$S.loop-preview.m4a || true
       - name: Qwen speed test
         if: inputs.mode == 'bench'
         run: python3 bloxtown-engine/voice/qwen_adam.py bench
