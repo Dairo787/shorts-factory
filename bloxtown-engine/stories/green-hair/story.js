@@ -54,7 +54,8 @@ const cap = new THREE.Group(); sets.street.add(cap); box(cap, plastic('#d8343a')
 const wig = new THREE.Group(); sc.add(wig); box(wig, plastic('#6a4428'), 0, 0, 0, 1.4, .36, 1.36); box(wig, plastic('#6a4428'), 0, -.5, -.55, 1.38, 1, .36);
 
 // ------------------------------------------------------------ timing
-const t = Array.from({ length: 15 }, (_, i) => lineStart(i));
+// the narrator reads script line 10 as two sentences, so the later lines are found by their first words
+const t = [...Array.from({ length: 11 }, (_, i) => lineStart(i)), T('walked'), T('came'), T('Underneath'), T('tell')];
 const tBoom = T('boom'), tBlew = T('blew'), tTug = T('tug'), tOff = T('off', 2);
 flash(tBoom); flash(T('green', 4));
 
@@ -62,15 +63,16 @@ flash(tBoom); flash(T('green', 4));
 // L0 hook: a man on our street breaks a promise to his kid and turns green on the word
 const manL = { skin: 'dark', shirt: '#4f7a4a', shirtStyle: 'tee', pants: '#3a3a44', hair: 'short', hairColor: '#1d1a1a' };
 const man = person('man', manL), manG = person('manG', { ...manL, hairColor: GREEN });
-act(man, [{ t: 0, do: 'place', set: 'street', at: [2, 8], yaw: -30 }, { t: 0, do: 'shrug', face: 'worried' }, { t: T('green') - .02, do: 'idle', hidden: true }]);
-act(manG, [...hidden('manG', 'street', [2, 8], -30, T('green')), { t: T('green'), do: 'idle', face: 'worried', lookDown: 10 }, { t: t[1], do: 'idle', hidden: true }]);
-act(kidA, [{ t: 0, do: 'place', set: 'street', at: [-.4, 9.5], yaw: 150 }, { t: 0, do: 'point', face: 'sad' }, { t: T('green') + .1, do: 'point', face: 'smile' },
+act(man, [{ t: 0, do: 'place', set: 'street', at: [2, 8], yaw: 160 }, { t: 0, do: 'shrug', face: 'worried' }, { t: T('green') - .02, do: 'idle', hidden: true }]);
+act(manG, [...hidden('manG', 'street', [2, 8], 160, T('green')), { t: T('green'), do: 'idle', face: 'worried', lookDown: 10 }, { t: t[1], do: 'idle', hidden: true }]);
+act(kidA, [{ t: 0, do: 'place', set: 'street', at: [-.4, 9.5], yaw: 122 }, { t: 0, do: 'point', face: 'sad' }, { t: T('green') + .1, do: 'point', face: 'smile' },
   { t: t[8] - .02, do: 'place', set: 'school', at: [-3, -4], yaw: 180 }, { t: t[8], do: 'idle', face: 'neutral' }, { t: T('Sam', 2), do: 'look', face: 'smile', look: [3, 4, -2] },
   { t: t[12] + .1, do: 'point', face: 'smile', yaw: 180 }]);
 // L1 forgot grandma: the kid by the phone, green on boom
 act(kid, [...hidden('kid', 'home', [-3, 1], 20, t[1]), { t: t[1], do: 'idle', face: 'neutral', look: [3, 3, 7] }, { t: tBoom - .02, do: 'idle', hidden: true }]);
 act(kidG, [...hidden('kidG', 'home', [-3, 1], 20, tBoom), { t: tBoom, do: 'idle', face: 'worried' }, { t: T('breakfast') - .1, do: 'shrug', face: 'worried' }, { t: t[2], do: 'idle', hidden: true }]);
 move(phone, [[t[1] - .02, -1.2, 3.3, 3.5]]);
+box(sets.home, plastic('#8a5a3a'), -1.2, 1.5, 3.5, 2, 3, 1.6);   // the phone table
 // L2 Ava
 act(ava, [...hidden('ava', 'street', [-6, 8.5], 20, t[2]), { t: t[2], do: 'wave', face: 'smile' },
   { t: t[8] - .02, do: 'place', set: 'school', at: [-1, -3.6], yaw: 180 }, { t: t[8], do: 'idle', face: 'neutral' }, { t: T('Sam', 2), do: 'look', face: 'smile', look: [3, 4, -2] },
@@ -109,38 +111,38 @@ S(0, 'street', 'morning', { pos: [3, 5, -2], look: [1, 4, 8.6], pos2: [2.6, 5, -
 S(T('promise'), 'street', 'morning', { on: 'man', at: 'head', size: 'close', side: 10, move: 'push', amt: .1 }, { tag: 'broken promise' });
 S(T('green'), 'street', 'morning', { on: 'manG', at: 'head', size: 'close', side: 10, move: 'push', amt: .1 }, { tag: 'bright green' });
 // L1 forgot grandma
-S(t[1], 'home', 'morning', { pos: [-1, 4.6, -6.5], look: [-2.5, 3.6, 1.5], pos2: [-1.2, 4.6, -5.6], fov: 42 }, { lights: home, tag: 'kid by the phone' });
-S(tBoom, 'home', 'morning', { on: 'kidG', at: 'head', size: 'close', side: 20, move: 'push', amt: .1 }, { lights: home, tag: 'green by breakfast' });
+S(t[1], 'home', 'morning', { pos: [-.5, 4.6, 7], look: [-2.5, 3.4, 1], pos2: [-.8, 4.6, 6.2], fov: 42 }, { lights: home, tag: 'kid by the phone' });
+S(tBoom, 'home', 'morning', { pos: [-2.2, 3.9, 4.6], look: [-3, 3.4, 1], pos2: [-2.3, 3.9, 4.2], fov: 34 }, { lights: home, tag: 'green by breakfast' });
 // L2 Ava
 S(t[2], 'street', 'morning', { on: 'ava', at: 'head', size: 'medium', side: 15, move: 'push', amt: .1 }, { tag: 'Ava, green since kindergarten' });
 // L3-L4 Principal Stone and the pool sign
 S(t[3], 'school', 'morning', { pos: [0, 6.5, 2], look: [0, 5.5, -13], pos2: [0, 6.3, 0], fov: 44 }, { tag: 'school, principal on the stage' });
 S(T('perfect'), 'school', 'morning', { on: 'stone', at: 'head', size: 'close', side: 10, move: 'push', amt: .1 }, { tag: 'perfect brown hair' });
-S(t[4], 'school', 'morning', { pos: [5, 4.2, -4], look: [9, 4.4, -12], pos2: [5.4, 4.2, -4.8], fov: 40 }, { tag: 'POOL SOON sign' });
+S(t[4], 'school', 'morning', { pos: [3, 4.5, 0], look: [8, 4.2, -12], pos2: [3.3, 4.5, -1], fov: 44 }, { tag: 'POOL SOON sign' });
 // L5 Sam promises, then plays games
-S(t[5], 'home', 'morning', { pos: [-6, 4.4, -6], look: [0, 3.6, 0], pos2: [-5.5, 4.4, -5.4], fov: 42 }, { lights: home, tag: 'Sam promises, dog waits' });
-S(T('dog'), 'home', 'morning', { pos: [-4, 2.6, 0], look: [-6, 1.6, 4], pos2: [-4.2, 2.6, .6], fov: 40 }, { lights: home, tag: 'the dog with its leash' });
-S(T('played'), 'home', 'night', { pos: [0, 4, 5.6], look: [0, 3.2, 1.4], pos2: [0, 4, 5], fov: 40 }, { lights: [tv], tag: 'Sam lit by the TV' });
+S(t[5], 'home', 'morning', { pos: [-5, 4.6, 6.5], look: [-1, 3.6, -1.5], pos2: [-4.6, 4.6, 5.8], fov: 44 }, { lights: home, tag: 'Sam promises, dog waits' });
+S(T('dog'), 'home', 'morning', { pos: [-3, 3, 8.4], look: [-6, 1.6, 4], pos2: [-3.3, 3, 8], fov: 40 }, { lights: home, tag: 'the dog with its leash' });
+S(T('played'), 'home', 'night', { pos: [4, 4.8, 6.4], look: [0, 3, 1.6], pos2: [3.6, 4.8, 5.8], fov: 40 }, { lights: [tv], tag: 'Sam lit by the TV' });
 // L6 green as a pickle
 S(t[6], 'home', 'morning', { on: 'samG', at: 'head', size: 'close', side: 0, move: 'push', amt: .12 }, { lights: home, tag: 'Sam is green' });
-S(T('pickle'), 'home', 'morning', { pos: [-5.5, 4.5, -6], look: [-1.5, 4, 0], pos2: [-5, 4.5, -5.4], fov: 40 }, { lights: home, tag: 'B sees him' });
+S(T('pickle'), 'home', 'morning', { pos: [-1, 4.6, 7], look: [-2, 3.8, -1], pos2: [-1.2, 4.6, 6.4], fov: 44 }, { lights: home, tag: 'B sees him' });
 // L7 the cap blows off
 S(t[7], 'street', 'morning', { on: 'samCap', at: 'chest', size: 'full', side: 30, move: 'track' }, { tag: 'Sam under a cap' });
-S(tBlew, 'street', 'morning', { pos: [-9, 3.6, 2], look: [-4, 5.5, 8], pos2: [-9, 3.6, 2], look2: [2, 9, 4], fov: 46 }, { tag: 'the wind takes the cap' });
+S(tBlew, 'street', 'morning', { pos: [-9, 3.6, 2], look: [-4, 5.5, 8], pos2: [-9, 3.6, 2], look2: [0, 8, 6], fov: 46 }, { tag: 'the wind takes the cap' });
 // L8 the assembly
-S(t[8], 'school', 'morning', { pos: [0, 4.6, -6], look: [1.5, 4, 4], pos2: [0, 4.6, -6.6], fov: 46 }, { tag: 'Stone points at Sam (reverse)' });
+S(t[8], 'school', 'morning', { pos: [0, 7.5, -9], look: [1, 3.5, -2], pos2: [0, 7.3, -9.4], fov: 46 }, { tag: 'Stone points at Sam (reverse)' });
 S(T('promises'), 'school', 'morning', { on: 'stone', at: 'head', size: 'close', side: 5, move: 'push', amt: .1 }, { tag: 'promises matter' });
-S(T('Sam', 2), 'school', 'morning', { on: 'samG', at: 'head', size: 'close', side: 180, move: 'push', amt: .1 }, { tag: 'Sam on the spot' });
+S(T('Sam', 2), 'school', 'morning', { on: 'samG', at: 'head', size: 'close', side: 0, move: 'push', amt: .1 }, { tag: 'Sam on the spot' });
 // L9 everybody stared
 S(t[9], 'school', 'morning', { pos: [7, 6, -11], look: [0, 3.6, -3], pos2: [6.6, 6, -10.4], fov: 44 }, { tag: 'everybody stares' });
 // L10 the puddle (memory, warm)
-S(t[10], 'school', 'morning', { on: 'B', at: 'head', size: 'close', side: 160, move: 'push', amt: .1 }, { tag: 'B remembers' });
+S(t[10], 'school', 'morning', { on: 'B', at: 'head', size: 'close', side: 0, move: 'push', amt: .1 }, { tag: 'B remembers' });
 S(T('puddle'), 'school', 'golden', { pos: [gymX - 6, 5, -8], look: [gymX, 1, -22], pos2: [gymX - 5, 4.6, -10], fov: 42 }, { grade: 'warm', tag: 'the pool is a puddle' });
 // L11 up on stage
 S(t[11], 'school', 'morning', { on: 'B', at: 'chest', size: 'full', side: 200, height: 1, move: 'track' }, { tag: 'B walks up' });
-S(tTug, 'school', 'morning', { pos: [5, 7, -8], look: [.5, 6.4, -12], pos2: [4.6, 7, -8.6], fov: 36 }, { tag: 'the tug' });
+S(tTug, 'school', 'morning', { pos: [-4, 7.2, -7.5], look: [.6, 6.3, -12.2], pos2: [-3.6, 7.2, -8], fov: 36 }, { tag: 'the tug' });
 // L12 it came right off
-S(tOff, 'school', 'morning', { pos: [3.5, 7.4, -7], look: [.4, 6.3, -12], pos2: [3.3, 7.4, -7.4], fov: 32 }, { flash: true, tag: 'the wig comes off' });
+S(tOff, 'school', 'morning', { pos: [-3.5, 7.4, -7], look: [.4, 6.3, -12], pos2: [-3.3, 7.4, -7.4], fov: 34 }, { flash: true, tag: 'the wig comes off' });
 // L13 the greenest man in town
 S(t[13], 'school', 'morning', { on: 'stoneG', at: 'head', size: 'close', side: 0, move: 'push', amt: .12 }, { tag: 'the greenest man' });
 S(T('town', 2), 'school', 'morning', { pos: [0, 5.5, 1], look: [0, 5, -12], pos2: [0, 5.3, -1], fov: 44 }, { tag: 'everyone points' });
