@@ -1,0 +1,3 @@
+stories/*/work/
+stories/*/narration/lines/
+__pycache__/

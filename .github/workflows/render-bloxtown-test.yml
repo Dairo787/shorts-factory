@@ -1,0 +1,98 @@
+# BloxTown engine TEST (manual only; nothing is posted). Narration in the approved Adam voice (Qwen3-TTS 0.6B Base clone,
+# CPU, bloxtown-engine/voice/qwen_adam.py) or a stand-in Kokoro profile, then the three.js blocky-town render (SwiftShader in
+# headless Chrome) with the procedural music bed and synced SFX (bloxtown-engine/make.sh). Result: a GitHub Release
+# bloxtown-test-<date>-<run> with the MP4, a contact sheet and the narration report. The narration is committed back
+# ([skip ci]) so a re-render of the same script.txt does not synthesise it again.
+name: render-bloxtown-test
+on:
+  workflow_dispatch:
+    inputs:
+      slug: { description: 'story folder in bloxtown-engine/stories/', required: true, default: 'porch-light' }
+      voice: { description: 'qwen-adam (approved voice) | kokoro-daniel | kokoro-fenrir-michael (free stand-ins)', required: true, default: 'qwen-adam' }
+      mode: { description: 'full | bench (Qwen speed test only) | stills (a few frames, silent stand-in timing)', required: true, default: 'full' }
+      at: { description: 'stills mode: times in seconds, comma separated', required: false, default: '0.5,3,8,14,20,26,32,38' }
+permissions: { contents: write }
+concurrency: { group: render-bloxtown-test, cancel-in-progress: false }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env: { S: '${{ inputs.slug }}', D: 'bloxtown-engine/stories/${{ inputs.slug }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: does the committed narration match script.txt?
+        id: narr
+        run: |
+          H=$(sha1sum $D/script.txt | cut -c1-12); echo "hash=$H" >> "$GITHUB_OUTPUT"
+          if [ -f $D/narration/voice.wav ] && [ "$(cat $D/narration/SCRIPT_SHA 2>/dev/null)" = "$H-${{ inputs.voice }}" ]; then echo "reuse=1" >> "$GITHUB_OUTPUT"; echo "reusing narration $H"; fi
+      - name: cache models (Qwen3-TTS, whisper, Kokoro)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/kokoro
+          key: bloxtown-qwen3tts06-whisperbase-kokoro-1
+      - name: tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg sox libsox-fmt-all
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund
+          pip install -q numpy==2.2.6 soundfile==0.13.1 faster-whisper==1.2.1 av==15.1.0
+          if [ "${{ inputs.mode }}" != stills ] && [ -z "${{ steps.narr.outputs.reuse }}" ]; then
+            case "${{ inputs.voice }}" in
+              qwen-adam) pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+                         pip install -q qwen-tts librosa; pip show qwen-tts transformers torch | grep -E '^(Name|Version)' ;;
+              kokoro-*) pip install -q kokoro-onnx==0.6.1 onnxruntime==1.23.2 espeakng-loader==0.2.4 phonemizer==3.6.0 ;;
+            esac
+          fi
+          nproc; free -g
+      - name: Qwen speed test
+        if: inputs.mode == 'bench'
+        run: python3 bloxtown-engine/voice/qwen_adam.py bench
+      - name: narrate (${{ inputs.voice }})
+        if: inputs.mode == 'full' && steps.narr.outputs.reuse == ''
+        run: |
+          rm -rf $D/narration
+          case "${{ inputs.voice }}" in
+            qwen-adam) python3 bloxtown-engine/voice/qwen_adam.py make $D ;;
+            kokoro-*) V="${{ inputs.voice }}"; python3 agents/narrate_kokoro.py make $D --profile "${V#kokoro-}" ;;
+            *) echo "::error::unknown voice ${{ inputs.voice }}"; exit 1 ;;
+          esac
+          echo "${{ steps.narr.outputs.hash }}-${{ inputs.voice }}" > $D/narration/SCRIPT_SHA
+          python3 -c "import json; r=json.load(open('$D/narration/report.json')); print(json.dumps({k: r.get(k) for k in ('duration','wps_overall','wall_s','flagged')}))"
+      - name: stills (silent stand-in timing)
+        if: inputs.mode == 'stills'
+        env: { CHROME_PATH: /usr/bin/google-chrome }
+        run: |
+          [ -f $D/narration/words.json ] || python3 bloxtown-engine/engine/estimate.py $D
+          DUR=$(python3 bloxtown-engine/engine/build.py $D)
+          node bloxtown-engine/engine/render.mjs $D/work out/stills 0 --at "${{ inputs.at }}"
+          ffmpeg -v error -y -pattern_type glob -i 'out/stills/*.jpg' -vf "scale=360:640,tile=8x1" out/$S.stills.jpg
+      - name: render (length, loudness, peak, sync checks)
+        if: inputs.mode == 'full'
+        env: { CHROME_PATH: /usr/bin/google-chrome }
+        run: bash bloxtown-engine/make.sh $S
+      - name: release (test only; nothing is posted)
+        if: inputs.mode != 'bench'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          T=bloxtown-test-$(date -u +%Y%m%d-%H%M)-${{ github.run_id }}
+          F=$(ls out/$S.mp4 out/$S.sheet.jpg out/$S.stills.jpg out/$S.report.json 2>/dev/null | tr '\n' ' ')
+          cp $D/narration/report.json out/$S.narration.json 2>/dev/null && F="$F out/$S.narration.json"
+          gh release create "$T" $F --prerelease --title "BloxTown engine test $(date -u +%Y-%m-%d) ($S, ${{ inputs.mode }})" \
+            --notes "BloxTown engine test (three.js, no Roblox Studio, no Mac). Voice: ${{ inputs.voice }}. Not posted anywhere."
+      - name: keep the narration (so a re-render reuses it)
+        if: inputs.mode == 'full' && steps.narr.outputs.reuse == ''
+        env: { GIT_AUTHOR_NAME: narration-bot, GIT_AUTHOR_EMAIL: narration-bot@users.noreply.github.com, GIT_COMMITTER_NAME: narration-bot, GIT_COMMITTER_EMAIL: narration-bot@users.noreply.github.com }
+        run: |
+          cp -r $D/narration /tmp/narr
+          for i in 1 2 3; do
+            git fetch -q origin main && git checkout -q -f -B main origin/main
+            rm -rf $D/narration && cp -r /tmp/narr $D/narration
+            git add -f $D/narration/voice.wav $D/narration/words.json $D/narration/report.json $D/narration/SCRIPT_SHA
+            git diff --cached --quiet && exit 0
+            git commit -q -m "BloxTown test narration ($S, ${{ inputs.voice }}) [skip ci]" && git push -q origin HEAD:main && exit 0; sleep 5
+          done; exit 1
