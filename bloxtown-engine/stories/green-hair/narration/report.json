@@ -1,0 +1,283 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "inner": 0.3,
+  "line": 0.42,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer": 0.15,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "duration": 44.85,
+ "wps_overall": 3.32,
+ "wall_s": 2774,
+ "flagged": [
+  6,
+  7,
+  10,
+  11,
+  13,
+  15
+ ],
+ "sentences": [
+  {
+   "dur": 3.235,
+   "wps": 4.33,
+   "wer": 0.0,
+   "gap": 0.3,
+   "flags": [],
+   "score": 0.0,
+   "text": "In this town, every time you break a promise, your hair turns bright green.",
+   "heard": "In this town every time you break a promise, your hair turns bright green.",
+   "file": "00-0-try0.wav",
+   "seed": 1000,
+   "gen_s": 118.2,
+   "rtf": 36.54,
+   "tries": 1
+  },
+  {
+   "dur": 2.615,
+   "wps": 3.82,
+   "wer": 0.0,
+   "gap": 0.18,
+   "flags": [],
+   "score": 0.0,
+   "text": "Forget to call your grandma, and boom, green by breakfast.",
+   "heard": "Forget to call your grandma and boom green by breakfast",
+   "file": "01-0-try0.wav",
+   "seed": 1097,
+   "gen_s": 87.1,
+   "rtf": 33.31,
+   "tries": 1
+  },
+  {
+   "dur": 2.578,
+   "wps": 3.1,
+   "wer": 0.0,
+   "gap": 0.02,
+   "flags": [],
+   "score": 0.0,
+   "text": "My neighbor Ava has been green since kindergarten.",
+   "heard": "My neighbor Ava has been green since kindergarten.",
+   "file": "02-0-try0.wav",
+   "seed": 1194,
+   "gen_s": 84.7,
+   "rtf": 32.84,
+   "tries": 1
+  },
+  {
+   "dur": 2.9,
+   "wps": 3.45,
+   "wer": 0.0,
+   "gap": 0.08,
+   "flags": [],
+   "score": 0.0,
+   "text": "The only person with perfect brown hair is Principal Stone.",
+   "heard": "The only person with perfect brown hair is Principal Stone.",
+   "file": "03-0-try0.wav",
+   "seed": 1291,
+   "gen_s": 87.4,
+   "rtf": 30.14,
+   "tries": 1
+  },
+  {
+   "dur": 1.955,
+   "wps": 4.09,
+   "wer": 0.0,
+   "gap": 0.02,
+   "flags": [],
+   "score": 0.0,
+   "text": "He promised our school a giant swimming pool.",
+   "heard": "He promised our school a giant swimming pool.",
+   "file": "04-0-try0.wav",
+   "seed": 1388,
+   "gen_s": 79.4,
+   "rtf": 40.59,
+   "tries": 1
+  },
+  {
+   "dur": 4.176,
+   "wps": 3.59,
+   "wer": 0.0,
+   "gap": 0.22,
+   "flags": [],
+   "score": 0.0,
+   "text": "One Friday, my brother Sam promised to walk the dog, then played video games instead.",
+   "heard": "One Friday, my brother Sam promised to walk the dog, then played video games instead.",
+   "file": "05-0-try0.wav",
+   "seed": 1485,
+   "gen_s": 97.8,
+   "rtf": 23.41,
+   "tries": 1
+  },
+  {
+   "dur": 1.891,
+   "wps": 5.29,
+   "wer": 0.0,
+   "gap": 0.18,
+   "flags": [
+    "fast"
+   ],
+   "score": 1.0,
+   "text": "The next morning, he woke up green as a pickle.",
+   "heard": "The next morning, he woke up green as a pickle.",
+   "file": "06-0-try0.wav",
+   "seed": 1582,
+   "gen_s": 83.5,
+   "rtf": 44.15,
+   "tries": 1
+  },
+  {
+   "dur": 2.685,
+   "wps": 4.47,
+   "wer": 0.0,
+   "gap": 0.46,
+   "flags": [
+    "fast"
+   ],
+   "score": 1.0,
+   "text": "He hid under a hat, but the wind blew it right off.",
+   "heard": "He hid under a hat, but the wind blew it right off.",
+   "file": "07-0-try0.wav",
+   "seed": 1679,
+   "gen_s": 85.7,
+   "rtf": 31.93,
+   "tries": 1
+  },
+  {
+   "dur": 3.749,
+   "wps": 3.2,
+   "wer": 0.0,
+   "gap": 0.34,
+   "flags": [],
+   "score": 0.0,
+   "text": "At assembly, Principal Stone pointed at him and said, \"Promises matter, Sam.\"",
+   "heard": "At assembly, Principal Stone pointed at him and said, promises matter, Sam.",
+   "file": "08-0-try0.wav",
+   "seed": 1776,
+   "gen_s": 89.7,
+   "rtf": 23.92,
+   "tries": 1
+  },
+  {
+   "dur": 0.906,
+   "wps": 2.21,
+   "wer": 0.0,
+   "gap": 0.02,
+   "flags": [],
+   "score": 0.0,
+   "text": "Everybody stared.",
+   "heard": "Everybody stared.",
+   "file": "09-0-try0.wav",
+   "seed": 1873,
+   "gen_s": 71.0,
+   "rtf": 78.36,
+   "tries": 1
+  },
+  {
+   "dur": 1.532,
+   "wps": 4.57,
+   "wer": 0.0,
+   "gap": 0.02,
+   "flags": [
+    "fast"
+   ],
+   "score": 1.0,
+   "text": "But I had seen the swimming pool.",
+   "heard": "But I had seen the swimming pool.",
+   "file": "10-0-try0.wav",
+   "seed": 1970,
+   "gen_s": 76.9,
+   "rtf": 50.2,
+   "tries": 1
+  },
+  {
+   "dur": 1.274,
+   "wps": 5.49,
+   "wer": 0.0,
+   "gap": 0.04,
+   "flags": [
+    "fast"
+   ],
+   "score": 1.0,
+   "text": "It was a puddle behind the gym.",
+   "heard": "It was a puddle behind the gym.",
+   "file": "10-1-try0.wav",
+   "seed": 1983,
+   "gen_s": 72.7,
+   "rtf": 57.02,
+   "tries": 1
+  },
+  {
+   "dur": 3.214,
+   "wps": 4.04,
+   "wer": 0.0,
+   "gap": 0.2,
+   "flags": [],
+   "score": 0.0,
+   "text": "So I walked up on stage and gave his perfect hair a tug.",
+   "heard": "So, I walked up on stage and gave his perfect hair a tug.",
+   "file": "11-0-try0.wav",
+   "seed": 2067,
+   "gen_s": 92.2,
+   "rtf": 28.69,
+   "tries": 1
+  },
+  {
+   "dur": 0.711,
+   "wps": 5.62,
+   "wer": 0.0,
+   "gap": 0.0,
+   "flags": [
+    "fast"
+   ],
+   "score": 1.0,
+   "text": "It came right off.",
+   "heard": "It came right off.",
+   "file": "12-0-try0.wav",
+   "seed": 2164,
+   "gen_s": 68.4,
+   "rtf": 96.14,
+   "tries": 1
+  },
+  {
+   "dur": 2.363,
+   "wps": 3.39,
+   "wer": 0.0,
+   "gap": 0.24,
+   "flags": [],
+   "score": 0.0,
+   "text": "Underneath, he was the greenest man in town.",
+   "heard": "Underneath, he was the greenest man in town.",
+   "file": "13-0-try0.wav",
+   "seed": 2261,
+   "gen_s": 79.4,
+   "rtf": 33.62,
+   "tries": 1
+  },
+  {
+   "dur": 1.935,
+   "wps": 4.65,
+   "wer": 0.0,
+   "gap": 0.32,
+   "flags": [
+    "fast"
+   ],
+   "score": 1.0,
+   "text": "So tell me, what color would your hair be?",
+   "heard": "So tell me, what color would your hair be?",
+   "file": "14-0-try0.wav",
+   "seed": 2358,
+   "gen_s": 77.8,
+   "rtf": 40.19,
+   "tries": 1
+  }
+ ]
+}
