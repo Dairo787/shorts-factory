@@ -114,7 +114,7 @@
    "idea": "Show a frozen roadway forming in stages, with ice blocks spreading across water and trucks following the path as it hardens. The payoff is the road holding just long enough before the thaw begins at the edge of frame.",
    "hook": "Bare water and snowbanks fill the shot, then the first ice slab slams down with a crack.",
    "subarea": "Real things built block by block",
-   "status": "reserved",
+   "status": "in_production",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -132,6 +132,11 @@
      "at": "2026-12-20T19:09:51+00:00",
      "status": "reserved",
      "note": "taken for production"
+    },
+    {
+     "at": "2026-12-20T19:31:29+00:00",
+     "status": "in_production",
+     "note": "video ice-thick-enough"
     }
    ]
   },
@@ -273,7 +278,7 @@
    "idea": "Show a recurring crane character repeatedly dropping blocks on the wrong half of a structure while the intended build grows more lopsided each beat. The payoff is a last-second correction that flips the whole shape into the right form.",
    "hook": "A crane arm hovers over an unfinished build, and the first block lands in the wrong place immediately.",
    "subarea": "Conflicts with a recurring character",
-   "status": "unused",
+   "status": "reserved",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -286,6 +291,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T19:30:08+00:00",
+     "status": "reserved",
+     "note": "picked out of queue order for format rotation (third test video: conflict with a recurring character); 0002-0003 and 0005-0010 stay unused; true angle: a tower crane that climbs, adding sections to its own tower"
     }
    ]
   },
