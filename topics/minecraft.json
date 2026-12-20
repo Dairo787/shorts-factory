@@ -73,6 +73,11 @@
      "at": "2026-12-20T19:09:54+00:00",
      "status": "unused",
      "note": "fit (real: SR 520 Evergreen Point floating bridge, pontoons); held back for format rotation: build format already 2 in a row (hoover-dam, pilatus-sideways-teeth)"
+    },
+    {
+     "at": "2026-12-20T21:14:57+00:00",
+     "status": "unused",
+     "note": "direction 2026-12-20: kept; anchor on a real floating (pontoon) bridge, e.g. one built from concrete pontoons towed into place; sources first"
     }
    ]
   },
@@ -105,6 +110,11 @@
      "at": "2026-12-20T19:09:55+00:00",
      "status": "unused",
      "note": "fit (real: segmented telescope mirrors); held back for format rotation: build format already 2 in a row"
+    },
+    {
+     "at": "2026-12-20T21:14:58+00:00",
+     "status": "unused",
+     "note": "direction 2026-12-20: kept; anchor on a real segmented or cast telescope mirror (e.g. hexagonal segment mirrors); sources first"
     }
    ]
   },
@@ -159,6 +169,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:58+00:00",
+     "status": "unused",
+     "note": "direction 2026-12-20: kept; anchor on a real named slope or rockfall stabilization project; sources first"
     }
    ]
   },
@@ -168,7 +183,7 @@
    "idea": "Show a locked overhead shot of a small voxel roof while weights are added in clear escalation steps. The payoff comes when the last load makes the center bow, then the structure survives one beat longer than expected.",
    "hook": "A label at the top reads the test number while an empty roof frame sits centered under it.",
    "subarea": "Escalating physics tests",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -181,6 +196,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:54+00:00",
+     "status": "rejected",
+     "note": "direction 2026-12-20: made-up test with no real test or real numbers behind it"
     }
    ]
   },
@@ -190,7 +210,7 @@
    "idea": "Show a tall tower assembled in place, then a bouncing mass is dropped onto it in four escalating impacts. The payoff is not a full collapse, but a dramatic wobble that leaves the tower barely standing.",
    "hook": "The tower is already built, and a giant bouncing block hovers above it for the first drop.",
    "subarea": "Escalating physics tests",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -203,6 +223,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:54+00:00",
+     "status": "rejected",
+     "note": "direction 2026-12-20: made-up test with no real test or real numbers behind it"
     }
    ]
   },
@@ -225,6 +250,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:58+00:00",
+     "status": "unused",
+     "note": "direction 2026-12-20: kept; anchor on real bridge load testing (new bridges are load-tested with weighed trucks before opening); real numbers only"
     }
    ]
   },
@@ -234,7 +264,7 @@
    "idea": "Show a locked door in a boxed chamber while sand pours in, climbs, and presses against it in four distinct waves. The payoff is the door holding until the very last surge, when the pressure finally wins.",
    "hook": "A plain door stands alone in the center of a sealed room with empty space around it.",
    "subarea": "Escalating physics tests",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -247,6 +277,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:54+00:00",
+     "status": "rejected",
+     "note": "direction 2026-12-20: made-up test; the real physics (granular pressure) is a concept for InfoMotion Daily"
     }
    ]
   },
@@ -256,7 +291,7 @@
    "idea": "Show a floor panel under a fixed camera as block stacks are added across it, one pattern at a time. The payoff is the sudden cracking line that appears only after the final added layer.",
    "hook": "The camera looks straight down at a blank floor with a numbered label at the top.",
    "subarea": "Escalating physics tests",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -269,6 +304,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:54+00:00",
+     "status": "rejected",
+     "note": "direction 2026-12-20: made-up test with no real test or real numbers behind it"
     }
    ]
   },
@@ -310,7 +350,7 @@
    "idea": "Show a small robot character blocking the build path every time the wall gets close to completion, forcing the blocks to route around it. The payoff is the wall finally enclosing the robot, leaving it stuck inside its own obstacle.",
    "hook": "A half-finished wall and a tiny robot face each other across a single open gap.",
    "subarea": "Conflicts with a recurring character",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -323,6 +363,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:54+00:00",
+     "status": "rejected",
+     "note": "direction 2026-12-20: fiction gag with no real physical subject"
     }
    ]
   },
@@ -332,7 +377,7 @@
    "idea": "Show a magnet-like character pulling every metal block off the assembly line before it can settle into the structure. The payoff is the build using the magnet’s own pull to snap the final piece into place from across the frame.",
    "hook": "Loose metal blocks are already drifting sideways toward a floating magnet in the center.",
    "subarea": "Conflicts with a recurring character",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -345,6 +390,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:54+00:00",
+     "status": "rejected",
+     "note": "direction 2026-12-20: fiction gag with no real physical subject"
     }
    ]
   },
@@ -354,7 +404,7 @@
    "idea": "Show a forklift character stacking blocks higher and higher until the load gets visibly unstable. The payoff is a dramatic recovery where the top stack slides down and lands perfectly anyway.",
    "hook": "A forklift sits under an absurdly tall stack that already leans off center.",
    "subarea": "Conflicts with a recurring character",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -367,6 +417,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:55+00:00",
+     "status": "rejected",
+     "note": "direction 2026-12-20: fiction gag; forklift tipping is a stability concept, not a real named subject"
     }
    ]
   },
@@ -376,7 +431,7 @@
    "idea": "Show a tunnel being assembled through a mountain while one stubborn obstacle keeps forcing detours and reroutes. The payoff is the path finally breaking through in a cleaner line than anyone expected.",
    "hook": "A mountain wall fills the frame with a single blocked spot marked by a bright gap.",
    "subarea": "Real things built block by block",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -389,6 +444,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:55+00:00",
+     "status": "rejected",
+     "note": "direction 2026-12-20: no real subject (which tunnel, which problem?)"
     }
    ]
   },
@@ -411,6 +471,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:59+00:00",
+     "status": "unused",
+     "note": "direction 2026-12-20: kept; anchor on a real long stairway up a mountain; sources first"
     }
    ]
   },
@@ -420,7 +485,7 @@
    "idea": "Show a domed shelter assembling underwater, with bubbles, braces, and glass-like blocks locking together one layer at a time. The payoff is the interior filling with air and light once the final cap drops in.",
    "hook": "Blue water fills the frame as the first dome ring settles onto the seabed.",
    "subarea": "Real things built block by block",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -433,6 +498,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:55+00:00",
+     "status": "rejected",
+     "note": "direction 2026-12-20: fictional premise (a dome that builds itself), no real subject"
     }
    ]
   },
@@ -442,7 +512,7 @@
    "idea": "Show a huge gate structure assembling around a rushing channel, then holding back the flow until the final release. The payoff is a single dramatic opening where water surges through in a controlled blast.",
    "hook": "A narrow river races toward an empty frame where a gate frame is just beginning to form.",
    "subarea": "Real things built block by block",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -455,6 +525,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:55+00:00",
+     "status": "rejected",
+     "note": "direction 2026-12-20: unsourced premise (a gate that opened exactly once), no real subject"
     }
    ]
   },
@@ -477,6 +552,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:59+00:00",
+     "status": "unused",
+     "note": "direction 2026-12-20: kept; anchor on a real ropeless elevator that moves cars with linear motors; sources first"
     }
    ]
   },
@@ -486,7 +566,7 @@
    "idea": "Show a fixed bridge scene where a tiny crack appears, then spreads as each added load makes it worse. The payoff is the final load causing a clean split that the camera catches in one continuous angle.",
    "hook": "A close view of a bridge deck shows one hairline crack before anything else moves.",
    "subarea": "Escalating physics tests",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -499,6 +579,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:55+00:00",
+     "status": "rejected",
+     "note": "direction 2026-12-20: made-up test, near-duplicate of 0008 (bridge load)"
     }
    ]
   },
@@ -508,7 +593,7 @@
    "idea": "Show a long voxel ramp made from blocks and tilted pieces, each new section triggering a bigger reaction than the last. The payoff is the last section sending the whole chain into a dramatic wave of motion.",
    "hook": "One domino block is already tipping, with a long empty ramp stretching behind it.",
    "subarea": "Escalating physics tests",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -521,6 +606,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:55+00:00",
+     "status": "rejected",
+     "note": "direction 2026-12-20: domino amplification is a physics concept for InfoMotion Daily; no real subject"
     }
    ]
   },
@@ -530,7 +620,7 @@
    "idea": "Show a controlled chamber with a boulder rolling through increasing obstacles until it reaches one structural weak point. The payoff is that exact block giving way and changing the whole path of the test.",
    "hook": "A boulder rests at the top of a short track with the weakest support highlighted below.",
    "subarea": "Escalating physics tests",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -543,6 +633,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:56+00:00",
+     "status": "rejected",
+     "note": "direction 2026-12-20: made-up test with no real subject"
     }
    ]
   },
@@ -565,6 +660,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:59+00:00",
+     "status": "unused",
+     "note": "direction 2026-12-20: kept; anchor on real roof snow-load limits from building codes or official guidance; real numbers only"
     }
    ]
   },
@@ -574,7 +674,7 @@
    "idea": "Show a glass structure assembled piece by piece while storm flashes light up the scene and each strike changes the damage level. The payoff is the last strike cracking a key panel but leaving the frame standing.",
    "hook": "A transparent house frame appears in the rain as the first lightning flash hits nearby.",
    "subarea": "Conflicts with a recurring character",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -587,6 +687,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:56+00:00",
+     "status": "rejected",
+     "note": "direction 2026-12-20: fiction gag with no real physical subject"
     }
    ]
   },
@@ -596,7 +701,7 @@
    "idea": "Show a builder character trying to finish a levee while water keeps reaching the unfinished edge. The payoff is the final block landing exactly as the flood touches the last gap.",
    "hook": "Water is already rising toward an almost-finished wall with one open space left.",
    "subarea": "Conflicts with a recurring character",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -609,6 +714,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:56+00:00",
+     "status": "rejected",
+     "note": "direction 2026-12-20: fiction race with no real subject"
     }
    ]
   },
@@ -618,7 +728,7 @@
    "idea": "Show a small excavator digging deeper and deeper until it undermines the very build it was supposed to help. The payoff is the machine escaping at the last second as the ground drops away behind it.",
    "hook": "An excavator is parked over a neat trench, and the soil under one track is already crumbling.",
    "subarea": "Conflicts with a recurring character",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -631,6 +741,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:56+00:00",
+     "status": "rejected",
+     "note": "direction 2026-12-20: fiction gag built on an accident; no real subject"
     }
    ]
   },
@@ -640,7 +755,7 @@
    "idea": "Show a conveyor system moving blocks toward a final assembly point while one piece keeps slipping away from the line. The payoff is the last block being caught by the build itself and snapped into place without help.",
    "hook": "A single missing block space waits at the end of a moving conveyor line.",
    "subarea": "Conflicts with a recurring character",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -653,6 +768,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:56+00:00",
+     "status": "rejected",
+     "note": "direction 2026-12-20: fiction gag with no real physical subject"
     }
    ]
   },
@@ -675,6 +795,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:59+00:00",
+     "status": "unused",
+     "note": "direction 2026-12-20: kept; anchor on a real named zipline and how its cable is strung; sources first"
     }
    ]
   },
@@ -684,7 +809,7 @@
    "idea": "Show a sealed chamber where a wall is built in layers, then compressed step by step until it starts breaking down. The payoff is the wall collapsing into a clean blocky crumble right at the final pressure step.",
    "hook": "A complete wall sits inside a tight chamber with a squeeze frame closing in from both sides.",
    "subarea": "Escalating physics tests",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -697,6 +822,11 @@
      "at": "2026-12-19T07:46:28+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074628"
+    },
+    {
+     "at": "2026-12-20T21:14:57+00:00",
+     "status": "rejected",
+     "note": "direction 2026-12-20: made-up test result; material crushing is a concept, not a named subject"
     }
    ]
   }

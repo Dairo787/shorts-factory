@@ -2,7 +2,21 @@
 
 This file is the brief for the daily Cubic Curious cloud writer. Each run makes **1 new narrated video**. A push to `main` that adds `minecraft/<slug>/` makes GitHub Actions (`.github/workflows/render-minecraft.yml`) narrate it with the owner's voice (Inworld **Bryce**, set in `minecraft/voice.json`, which the writer never edits), render it, write the post caption (`agents/captions.py`) and attach the `.mp4`, its `.txt` and a contact sheet to a GitHub Release. It is posted automatically **only after the owner has approved the channel's first video** and set `minecraft` to `"live": true` in `agents/channels.json`; until then nothing is posted publicly.
 
-Channel promise (owner direction, 2026-12-19): curiosity and discovery. Each video shows one real thing being built, explored or explained in voxel blocks: structures, places, machines and natural wonders, and how they work. The signature move is a build that assembles itself, blocks dropping in with a bounce.
+## Creative direction (owner, permanent, 2026-12-20)
+Cubic Curious is a **real-world curiosity and discovery channel**. It explores physical things, how they are built and how they work, in a block-world animation style.
+
+Focus on:
+- famous buildings, structures and infrastructure;
+- engineering achievements and construction;
+- machines, inventions and transportation;
+- natural wonders;
+- physical experiments and escalating tests.
+
+The signature visual is the **self-assembling build**: blocks drop into place and bounce. Visual demonstrations and storytelling carry it.
+
+**Not InfoMotion Daily.** Cubic Curious is about physical objects, structures and real-world construction. InfoMotion Daily explains scientific concepts, technology, discoveries and abstract systems. If the subject is an idea, an effect or a system rather than a physical thing you can build, show or test, it belongs to InfoMotion: reject it here.
+
+Every factual claim is verifiable and supported by reliable sources. No fictional mysteries, invented lore or fabricated facts. Prioritize surprising subjects, strong hooks, clear explanations and satisfying visual storytelling. The animation style and production pipeline stay as they are.
 
 ## Read first (in this order)
 1. `writing-standard/STANDARD.md`, then each standard file when its step comes: `research-workflow.md`, `structures.md`, `hooks.md`, `narration.md`, `qc-scorecard.md`, `creative-review.md`, `captions.md`, `knowledge-base.md`. Files they link to that are not in this repo (`research/`, `tools/`, `performance/`, scene spec, `styles/minecraft.json`) are not needed: the style rules you need are in this file.
@@ -13,7 +27,7 @@ Channel promise (owner direction, 2026-12-19): curiosity and discovery. Each vid
 **Do not edit** `minecraft/engine/`, `minecraft/make.sh`, `minecraft/voice.json`, `agents/`, `writing-standard/`, `.github/`, other styles' folders or other videos' folders. If a model or helper is missing, build it inside your own `story.js` from `box`, `B`, `inst`, `group` and the materials in `M` / `WM` (as the Hoover Dam's buckets, pipes and worker hose are built).
 
 ## Channel rules (owner direction and the topic brief)
-- **One surprising true thing that can be shown**: how something real was built or works, told through blocks that build, stack, fill, break or move. The best topics are literally block-by-block builds (Hoover Dam was poured as separate blocks). Real structures, machines, places, natural wonders. No "nobody knows" mysteries, no lore dumps, no static tours.
+- **One surprising true thing that can be shown**: how something real was built or works, told through blocks that build, stack, fill, break or move. The best topics are literally block-by-block builds (Hoover Dam was poured as separate blocks). Real structures, infrastructure, machines, inventions, vehicles, natural wonders, and real physical experiments. No "nobody knows" mysteries, no invented lore, no lore dumps, no static tours.
 - **The premise reads in the first frame**: sentence 1 has a subject and an act, and the first frame already shows it (the dam's cut-away block with cold water in it). **Never open on a date.**
 - The narration names the thing and the place; a year only where it matters.
 - **Something visibly builds, is tested or escalates** on every line. A new shot every 1.5 to 3 s. One twist or turn in the last 25%. End resolved: the finished build or the answer, plus one verified detail; a last shot that echoes the first (the dam's first block, solid now) is the channel's identity when it fits. The last line falls within the final 2 s.
@@ -21,13 +35,13 @@ Channel promise (owner direction, 2026-12-19): curiosity and discovery. Each vid
 - Safety and tone: curious, clear, at most one dry line. No hype or clickbait. Disasters and accidents stated factually; no gore, nobody hurt on screen.
 - At most **3 characters** on screen. People are the engine's generic blocky `person()`, never a real person's likeness.
 - **IP rule:** style only. Never the word "Minecraft" (or any game's name) in narration, labels, titles or tags; never Minecraft's textures, logo, font, HUD, mobs, Steve, villagers or other borrowed characters; no real logos or readable text in the world (signs are blank or scribbles). Every texture is drawn in code.
-- Formats rotate (`topics/briefs/minecraft.md`, Variety): real things built block by block, escalating tests, conflicts with a recurring character. Check `minecraft/LOG.md`; never 3 videos in a row of the same subarea.
+- Formats rotate (`topics/briefs/minecraft.md`, Variety): real things built block by block, escalating tests, conflicts with a recurring character. An escalating test shows a real test or real measured limits (a bridge load test, ice thickness guidelines), never made-up results. A character conflict is only the frame around a real physical subject (the crane racing its own building is a real self-climbing crane); the character never replaces the facts. Check `minecraft/LOG.md`; never 3 videos in a row of the same subarea.
 - Length: 35 to 45 s by default; the story decides (never pad, never rush). Bryce speaks about 3 words a second including pauses: **9 to 13 lines, about 100 to 130 words**.
 - Title: a plain statement of 3 to 6 words.
 
 ## Topic (from the Topic Intelligence queue)
 1. Reserve: `python3 agents/topic_intel.py reserve minecraft` (prints the topic as JSON, with its id).
-2. Judge it: the topic test in `topics/briefs/minecraft.md` ("What makes a good topic here"), a central claim you can verify with sources you open, buildable from blocks (structures, terrain, water, simple machines, the worker), at most 3 characters, not a near-duplicate of anything in the brief's "Already made or planned" list or `minecraft/LOG.md`, and the format rotation above. Queue titles are only candidates: keep the idea only if the sources support a true version; you may correct the angle, never invent one.
+2. Judge it: the topic test in `topics/briefs/minecraft.md` ("What makes a good topic here"), a central claim you can verify with sources you open, buildable from blocks (structures, terrain, water, simple machines, the worker), at most 3 characters, a physical subject (not an abstract concept: those belong to InfoMotion Daily), not a near-duplicate of anything in the brief's "Already made or planned" list or `minecraft/LOG.md`, and the format rotation above. Queue titles are only candidates: keep the idea only if the sources support a true version; you may correct the angle, never invent one.
 3. Unfit: `python3 agents/topic_intel.py set minecraft <id> rejected "<one-line reason>"` and reserve the next. At most 6 rejections a run; if none fits, stop and say so.
 4. If the script fails its review after 3 rounds: `set minecraft <id> unused "script failed review: <why>"`, delete the folder, and stop (one video a run).
 5. When the video passes and you are about to push: `set minecraft <id> in_production "video <slug>"`.
