@@ -1,154 +1,27 @@
 {
- "engine": "kokoro",
- "profile": "daniel",
- "voice": "bm_daniel",
- "speed": 1.05,
- "model": "kokoro-v1.0.onnx",
- "pauses": {
-  "sentence": 0.12,
-  "question": 0.12,
-  "paragraph": 0.62,
-  "lead": 0.2,
-  "tail": 0.5
- },
- "lexicon": {
-  "1938": "nineteen thirty-eight"
- },
- "limits": {
-  "wps_max": 3.4,
-  "wps_min": 1.9,
-  "wer_max": 0.15,
-  "gap_max": 0.9
- },
- "duration": 40.92,
- "wps_overall": 2.79,
- "flagged": [
-  0,
-  3,
-  4,
-  5,
-  7
+ "voice": "Bryce",
+ "model": "inworld-tts-2",
+ "delivery_mode": "BALANCED",
+ "speed": 1.0,
+ "chunks": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  [
+   5,
+   6,
+   7
+  ],
+  [
+   8,
+   9,
+   10
+  ]
  ],
- "sentences": [
-  {
-   "text": "Fiery dragons flew over northern England in seven ninety-three, later writers said.",
-   "file": "00-aefe58ca9d1d.wav",
-   "dur": 4.843,
-   "wps": 2.68,
-   "wer": 0.231,
-   "gap": 0.2,
-   "heard": "Fiery dragons flew over northern England in 793, later writers said.",
-   "flags": [
-    "words"
-   ]
-  },
-  {
-   "text": "A great famine followed.",
-   "file": "01-488942021501.wav",
-   "dur": 1.664,
-   "wps": 2.4,
-   "wer": 0.0,
-   "gap": 0.12,
-   "heard": "A great famine followed.",
-   "flags": []
-  },
-  {
-   "text": "Then Viking raiders landed on Lindisfarne.",
-   "file": "02-1fbee68eed1b.wav",
-   "dur": 2.752,
-   "wps": 2.18,
-   "wer": 0.0,
-   "gap": 0.08,
-   "heard": "Then Viking raiders landed on Lindisfarne.",
-   "flags": []
-  },
-  {
-   "text": "It was an island monastery, home to the shrine of Saint Cuthbert.",
-   "file": "03-baa645615569.wav",
-   "dur": 3.499,
-   "wps": 3.43,
-   "wer": 0.083,
-   "gap": 0.12,
-   "heard": "It was an island monastery home to the shrine of St. Cuthbert.",
-   "flags": [
-    "fast"
-   ]
-  },
-  {
-   "text": "They stripped its church and spilled the blood of priests around the altar.",
-   "file": "04-9e29a2ef4563.wav",
-   "dur": 3.605,
-   "wps": 3.61,
-   "wer": 0.0,
-   "gap": 0.14,
-   "heard": "They stripped its church and spilled the blood of priests around the altar.",
-   "flags": [
-    "fast"
-   ]
-  },
-  {
-   "text": "At Charlemagne's court, the English scholar Alcuin heard the news.",
-   "file": "05-150730da6b78.wav",
-   "dur": 3.627,
-   "wps": 2.76,
-   "wer": 0.3,
-   "gap": 0.16,
-   "heard": "At Charla Magnus Court, the English scholar Alkewin heard the news.",
-   "flags": [
-    "words"
-   ]
-  },
-  {
-   "text": "Never before, he wrote, had such horror appeared in Britain.",
-   "file": "06-241f3b8faa13.wav",
-   "dur": 3.221,
-   "wps": 3.1,
-   "wer": 0.0,
-   "gap": 0.14,
-   "heard": "Never before he wrote had such horror appeared in Britain",
-   "flags": []
-  },
-  {
-   "text": "He added that nobody had thought such an attack from the sea possible.",
-   "file": "07-b16510bbc254.wav",
-   "dur": 3.648,
-   "wps": 3.56,
-   "wer": 0.0,
-   "gap": 0.08,
-   "heard": "He added that nobody had thought such an attack from the sea possible.",
-   "flags": [
-    "fast"
-   ]
-  },
-  {
-   "text": "It was only the beginning: raids spread around Britain, Ireland and Charlemagne's lands.",
-   "file": "08-d1a2b6076ddf.wav",
-   "dur": 4.779,
-   "wps": 2.72,
-   "wer": 0.0,
-   "gap": 0.24,
-   "heard": "It was only the beginning, raids spread around Britain, Ireland and Charlemagne's lands.",
-   "flags": []
-  },
-  {
-   "text": "But Christians kept burying their dead on the island.",
-   "file": "09-556db567051c.wav",
-   "dur": 2.901,
-   "wps": 3.1,
-   "wer": 0.0,
-   "gap": 0.12,
-   "heard": "but Christians kept burying their dead on the island.",
-   "flags": []
-  },
-  {
-   "text": "One of their gravestones shows seven warriors waving axes and swords.",
-   "file": "10-52b9353fd7d9.wav",
-   "dur": 3.883,
-   "wps": 2.83,
-   "wer": 0.0,
-   "gap": 0.1,
-   "heard": "One of their gravestones shows seven warriors waving axes and swords.",
-   "flags": []
-  }
- ]
+ "duration": 40.08,
+ "wps": 2.82
 }
