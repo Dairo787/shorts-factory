@@ -296,7 +296,7 @@
    "idea": "Every fun choice in the story has a visible golden tag that detaches from the money jar and sticks to it. By the end, the character learns that fun is not free, but can be chosen wisely when the cost is seen clearly.",
    "hook": "A party balloon floats up with a price tag tied to it.",
    "subarea": "spending awareness / budgeting",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -309,6 +309,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-21T03:02:11+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-21T03:02:24+00:00",
+     "status": "rejected",
+     "note": "too close to priced-in-hours (a price tag that reveals the real cost) and the-upgrade-trap; the 'choose fun wisely' ending is a soft moral with no clear physical payoff"
     }
    ]
   },
@@ -318,7 +328,7 @@
    "idea": "A jar sits untouched through a cozy night scene while other money gets spent elsewhere. When rain starts leaking through the window, the jar lights up as the one thing that keeps the room warm and calm.",
    "hook": "A single jar glows on a shelf while rain hits the window.",
    "subarea": "emergency fund / saving",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -331,6 +341,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-21T03:02:25+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-21T03:02:26+00:00",
+     "status": "rejected",
+     "note": "already made: the-umbrella (emergency fund pays off when the storm comes) and two-jars (jars glow when the power cuts)"
     }
    ]
   },
@@ -340,7 +360,7 @@
    "idea": "A clock over a desk slowly chews away at bills when the character keeps delaying an important task. Once they act, the clock stops eating and the remaining money begins to glow again.",
    "hook": "A clock hand bites into a bill like it is food.",
    "subarea": "procrastination / lost opportunities",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -353,6 +373,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-21T03:02:26+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-21T03:17:59+00:00",
+     "status": "in_production",
+     "note": "story not-ready-yet"
     }
    ]
   },
@@ -362,7 +392,7 @@
    "idea": "A wallet empties through a series of small, ordinary choices until only one coin remains under the lamp. The final coin is placed into a jar, showing that a better habit can start from almost nothing.",
    "hook": "A nearly empty wallet tilts and one coin rolls out slowly.",
    "subarea": "starting small / savings habits",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -375,6 +405,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-21T03:02:59+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-21T03:03:04+00:00",
+     "status": "rejected",
+     "note": "too close to two-jars (a coin into a jar every night that grows over the years)"
     }
    ]
   },
@@ -384,7 +424,7 @@
    "idea": "Two faceless figures begin with the same paycheck and the same dark room. One turns it into glowing tools and savings, the other into cold clutter, and the ending splits the room into two futures.",
    "hook": "Two identical envelopes of cash land on two different tables.",
    "subarea": "choice / financial discipline",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -397,6 +437,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-21T03:03:05+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-21T03:03:07+00:00",
+     "status": "rejected",
+     "note": "already made as two-jars (same pay, one saves, the other fills the room with boxes)"
     }
    ]
   },
@@ -406,7 +456,7 @@
    "idea": "A character keeps walking in a loop between a shop, a cart, and a trash bin of packaging, with each lap costing more glow. Breaking the loop at the end reveals how stopping one habit can save the whole month.",
    "hook": "A shopping cart rolls in a circle without stopping.",
    "subarea": "habit loops / impulse spending",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -419,6 +469,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-21T03:03:07+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-21T03:17:59+00:00",
+     "status": "in_production",
+     "note": "story the-loop"
     }
    ]
   },
