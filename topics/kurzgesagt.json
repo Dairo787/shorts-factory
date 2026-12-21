@@ -31,6 +31,16 @@
      "at": "2026-12-20T05:05:15+00:00",
      "status": "unused",
      "note": "returned: session network blocks all source sites, could not open sources"
+    },
+    {
+     "at": "2026-12-21T05:04:13+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-21T05:04:57+00:00",
+     "status": "unused",
+     "note": "returned: session network blocks all source sites (nasa.gov, noaa.gov, arxiv, wikipedia, news sites: 403/ENOTFOUND), could not open sources"
     }
    ]
   },
