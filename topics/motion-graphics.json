@@ -63,6 +63,16 @@
      "at": "2026-12-20T04:34:49+00:00",
      "status": "unused",
      "note": "run 2026-12-20 stopped before writing: session network blocks every research site, so no source could be opened"
+    },
+    {
+     "at": "2026-12-21T04:33:39+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-21T04:34:27+00:00",
+     "status": "unused",
+     "note": "run 2026-12-21 stopped before writing: session network policy blocks research sites again (nyc.gov, noaa.gov, usno, nasa, wikipedia, arxiv), no source could be opened"
     }
    ]
   },
