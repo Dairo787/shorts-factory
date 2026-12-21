@@ -829,6 +829,666 @@
      "note": "direction 2026-12-20: made-up test result; material crushing is a concept, not a named subject"
     }
    ]
+  },
+  {
+   "id": "minecraft-0030",
+   "title": "The Bridge That Rises Behind The Traffic",
+   "idea": "A real bridge deck assembles itself over a river while tiny block vehicles keep moving underneath, with each segment dropping in, bouncing, and locking into place. The payoff is the last span sliding in just as the traffic lane opens through the completed crossing.",
+   "hook": "First frame: half a bridge is already hanging over the river, and the next piece is midair.",
+   "subarea": "famous buildings, structures and infrastructure",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0031",
+   "title": "The Tunnel Boring Machine That Eats The Mountain",
+   "idea": "A blocky tunnel boring machine advances through a hillside as its shield, cutter head, and conveyor sections assemble one by one around it. The payoff is seeing the spoil pile vanish into the machine while the tunnel emerges clean behind it.",
+   "hook": "First frame: the tunnel face is closed, then the cutter head drops in and starts chewing forward.",
+   "subarea": "machines, inventions and transportation",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0032",
+   "title": "The Tower Crane That Climbs Its Own Skeleton",
+   "idea": "A self-climbing tower crane builds a taller version of itself as the tower sections stack upward and the top frame lifts to a new level. The payoff is the crane reaching a height that makes the whole site look tiny below it.",
+   "hook": "First frame: the crane base is standing alone, with the next mast piece hovering above it.",
+   "subarea": "machines, inventions and transportation",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0033",
+   "title": "The Dam Spillway That Opens In Layers",
+   "idea": "A spillway gate structure assembles in stages, then water starts rushing through as each moving part locks into place. The payoff is the final gate segment revealing how the structure controls an enormous flow without flooding the rest of the scene.",
+   "hook": "First frame: water is already pressing against a half-built dam gate.",
+   "subarea": "famous buildings, structures and infrastructure",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0034",
+   "title": "The Giant Telescope Mirror Built From Segments",
+   "idea": "A giant mirror array assembles from smaller hexagonal blocks that drop into a precise honeycomb pattern. The payoff is the finished reflective surface snapping into focus and revealing how a segmented mirror becomes one giant eye.",
+   "hook": "First frame: a single mirror segment floats above a dark telescope frame.",
+   "subarea": "machines, inventions and transportation",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0035",
+   "title": "The Rail Yard That Sorts A Train By Gravity",
+   "idea": "A blocky marshalling yard builds itself around a lone railcar, then the track layout sends cars rolling into different lines by slope alone. The payoff is the final car locking into the correct track as the yard reveals its full sorting logic.",
+   "hook": "First frame: one railcar sits at the top of a split track maze.",
+   "subarea": "machines, inventions and transportation",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0036",
+   "title": "The Mountain Road That Switches Back Forever",
+   "idea": "A steep cliff road assembles switchback after switchback as blocks drop into terraces and retaining walls. The payoff is the camera pulling back to show how the road conquers the slope with one tight turn after another.",
+   "hook": "First frame: a cliff face fills the screen, and the first road segment appears halfway up it.",
+   "subarea": "famous buildings, structures and infrastructure",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0037",
+   "title": "The Suspension Bridge Built From One Cable At A Time",
+   "idea": "The bridge begins with anchor blocks, then cable strands and deck pieces assemble in a sequence that makes the span look impossible until it is finished. The payoff is the final deck segment bouncing into place over the empty gap.",
+   "hook": "First frame: two towers stand apart with nothing between them except a single cable strand.",
+   "subarea": "famous buildings, structures and infrastructure",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0038",
+   "title": "The Canal Lock That Lifts A Boat Block By Block",
+   "idea": "A canal lock chamber assembles around a small boat as gates, side walls, and water levels change in sequence. The payoff is the boat rising to the upper canal and sliding out as if the whole structure was a giant elevator.",
+   "hook": "First frame: a boat sits in a dry lock chamber with the upper canal visible above it.",
+   "subarea": "famous buildings, structures and infrastructure",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0039",
+   "title": "The Wind Turbine That Grows Its Own Tower",
+   "idea": "A wind turbine tower assembles upward in stacked sections, then the nacelle and blades arrive in a dramatic final lift. The payoff is the blades catching the wind at full height after the build finishes around them.",
+   "hook": "First frame: a turbine foundation is there, but the tower is still a stack of loose pieces.",
+   "subarea": "machines, inventions and transportation",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0040",
+   "title": "The Stadium Roof That Slides Shut In Pieces",
+   "idea": "A massive roof structure assembles over an open stadium as panels and trusses glide into place one by one. The payoff is the last roof segment closing the circle and turning the open bowl into a covered arena.",
+   "hook": "First frame: the stadium is open to the sky, and the first roof panel is mid-assembly.",
+   "subarea": "famous buildings, structures and infrastructure",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0041",
+   "title": "The Icebreaker That Splits The Frozen Sea",
+   "idea": "A blocky icebreaker ship assembles at the edge of a frozen channel, then pushes forward as ice chunks bounce away from its hull. The payoff is the ship clearing a path through the ice, leaving a visible open lane behind it.",
+   "hook": "First frame: the bow is already pressing into a solid wall of ice.",
+   "subarea": "machines, inventions and transportation",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0042",
+   "title": "The Space Launch Tower That Locks Around The Rocket",
+   "idea": "A launch tower assembles around a rocket in sections, with service arms and platforms snapping into place from below and the side. The payoff is the tower finished and wrapped around the rocket like a mechanical suit before the launch window closes.",
+   "hook": "First frame: a rocket stands alone, and the tower skeleton is only half-built beside it.",
+   "subarea": "machines, inventions and transportation",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0043",
+   "title": "The Arch Bridge That Builds Its Own Curve",
+   "idea": "A stone arch bridge assembles from the ground up, with each block leaning into the next until the center keystone drops in. The payoff is the instant the arch holds itself and the temporary supports can disappear.",
+   "hook": "First frame: two bridge halves rise toward each other with a missing center block.",
+   "subarea": "famous buildings, structures and infrastructure",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0044",
+   "title": "The Quarry Conveyor That Never Stops Climbing",
+   "idea": "A quarry conveyor system assembles across terraces, lifting rock blocks step by step from the pit to the top. The payoff is the final belt segment carrying material out of the hole while the entire route becomes visible at once.",
+   "hook": "First frame: loose stone blocks are waiting at the bottom of a deep quarry cut.",
+   "subarea": "machines, inventions and transportation",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0045",
+   "title": "The Floodwall That Grows Taller Under Pressure",
+   "idea": "A flood barrier assembles along a waterfront as water rises behind it and each new layer locks on top of the last. The payoff is the wall reaching its final height just before the waterline overtops the earlier sections.",
+   "hook": "First frame: water is already slapping against a half-built barrier.",
+   "subarea": "famous buildings, structures and infrastructure",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0046",
+   "title": "The Rocket Landing Pad That Catches Fire On Purpose",
+   "idea": "A launch pad assembles beneath a rocket site with flame deflectors, support legs, and service trenches dropping into place. The payoff is the first blast of engine fire showing why the pad has to be built so tough.",
+   "hook": "First frame: the pad is half-built and the rocket flame trench is still open.",
+   "subarea": "machines, inventions and transportation",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0047",
+   "title": "The Giant Staircase Cut Into The Cliff",
+   "idea": "A monumental staircase assembles into a steep slope as each landing and riser drops into place, making the climb look impossible at first. The payoff is the pullback revealing the whole route and how the stairs tame the cliff face.",
+   "hook": "First frame: the cliff is vertical, and one stair landing hangs in front of it.",
+   "subarea": "famous buildings, structures and infrastructure",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0048",
+   "title": "The Dry Dock That Holds A Ship In Midair",
+   "idea": "A dry dock assembles around a large ship as the side walls, gates, and pumping system build up block by block. The payoff is the dock draining and leaving the ship resting high and dry with its hull fully exposed.",
+   "hook": "First frame: the ship is floating, and the dry dock walls are only half there.",
+   "subarea": "machines, inventions and transportation",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0049",
+   "title": "The Avalanche Fence That Keeps Growing Up The Slope",
+   "idea": "A mountainside avalanche barrier assembles in stepped rows as the slope gets steeper and the fence line keeps climbing. The payoff is the final row completing the full protection line across the hazard zone.",
+   "hook": "First frame: snow is piled under a mountain face, and the first fence frame drops into it.",
+   "subarea": "famous buildings, structures and infrastructure",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0050",
+   "title": "The Giant Crane Ship That Lifts A Bridge Piece",
+   "idea": "A floating crane assembles on the water, then its boom and counterweights rise as it prepares to lift a bridge segment. The payoff is the huge blocky span swinging through the air and locking onto its supports.",
+   "hook": "First frame: a bridge segment hangs beside the water with the crane boom still incomplete.",
+   "subarea": "machines, inventions and transportation",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0051",
+   "title": "The Siphon Pipe That Pulls Water Over A Hill",
+   "idea": "A long inverted siphon assembles across a valley with pipes, support piers, and sealed joints dropping into place. The payoff is water starting to move through the hidden low point and reappear on the far side without a pump in sight.",
+   "hook": "First frame: two ends of pipe sit on opposite sides of a gap with water waiting to cross.",
+   "subarea": "famous buildings, structures and infrastructure",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0052",
+   "title": "The Roller Coaster That Builds Its Own First Drop",
+   "idea": "A roller coaster track assembles piece by piece until the lift hill and first drop are fully in place. The payoff is the first car cresting the top and plunging through the finished track layout.",
+   "hook": "First frame: the first drop is missing, and the next track piece is falling toward it.",
+   "subarea": "machines, inventions and transportation",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0053",
+   "title": "The Breakwater That Grows Out Into The Sea",
+   "idea": "A coastal breakwater assembles from the shore outward as armored blocks are dropped into the surf and stacked against the waves. The payoff is the finished barrier visibly calming the water behind it while the ocean keeps crashing outside.",
+   "hook": "First frame: waves hit an unfinished line of rock blocks in the sea.",
+   "subarea": "famous buildings, structures and infrastructure",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0054",
+   "title": "The Elevator Shaft That Appears Around The Car",
+   "idea": "A tall elevator shaft assembles around a lift car as the guide rails, walls, and counterweight zone drop into place. The payoff is the car rising through the completed shaft and showing how little space the machinery actually uses.",
+   "hook": "First frame: a lift car is already hanging in open air with no shaft around it.",
+   "subarea": "machines, inventions and transportation",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0055",
+   "title": "The Water Tower That Builds Itself From The Bottom Up",
+   "idea": "A water tower assembles from its legs to its tank as each structural ring and support beam drops into position. The payoff is the finished tank towering over the town blockscape like a giant stored battery for water.",
+   "hook": "First frame: four legs stand alone, and the tank ring is floating above them.",
+   "subarea": "famous buildings, structures and infrastructure",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0056",
+   "title": "The Cargo Crane That Loads The Last Container First",
+   "idea": "A port crane assembles beside a container ship, then begins stacking colorful cargo blocks in a deliberate, visible sequence. The payoff is the final container snapping into place just before the ship leaves the quay.",
+   "hook": "First frame: a shipping container hangs over an empty deck with the crane arm half-built.",
+   "subarea": "machines, inventions and transportation",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0057",
+   "title": "The Observatory Dome That Opens Like A Giant Eye",
+   "idea": "A domed observatory assembles in layers, then the slit roof panels rotate apart to reveal the telescope inside. The payoff is the dome opening at the exact moment the sky view becomes clear.",
+   "hook": "First frame: the dome is closed, and the roof slit is only a thin line of light.",
+   "subarea": "famous buildings, structures and infrastructure",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0058",
+   "title": "The Bridge Pier That Grows Out Of Deep Water",
+   "idea": "A bridge pier assembles underwater and rises section by section until the deck support finally reaches the surface. The payoff is the bridge span dropping onto the pier and completing a crossing that seemed impossible at the start.",
+   "hook": "First frame: the water is deep and empty except for the first submerged foundation block.",
+   "subarea": "famous buildings, structures and infrastructure",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0059",
+   "title": "The Bulldozer That Tries To Outbuild The Wall",
+   "idea": "A heavy bulldozer rolls into a construction site where a retaining wall is assembling itself faster than it can push debris away. The payoff is the machine losing the race as the wall closes the gap and finishes first.",
+   "hook": "First frame: the wall is half-built, and the bulldozer is already charging toward it.",
+   "subarea": "machines, inventions and transportation",
+   "status": "unused",
+   "created": "2026-12-21T09:29:01+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780",
+    "batch": "b-20261221-092901"
+   },
+   "history": [
+    {
+     "at": "2026-12-21T09:29:01+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261221-092901"
+    }
+   ]
   }
  ]
 }

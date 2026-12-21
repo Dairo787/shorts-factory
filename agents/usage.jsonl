@@ -44,3 +44,4 @@
 {"at": "2026-12-20T22:10:10+00:00", "purpose": "caption:low-poly", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_0af9cda4154cc472006b285241abd087d2acf7a1f76ea745fa", "input_tokens": 499, "output_tokens": 56, "usd": 0.00063}
 {"at": "2026-12-20T22:10:11+00:00", "purpose": "caption:low-poly", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_0e3b69bfc705f976006b285242d9b487d2ba924beed7a93185", "input_tokens": 535, "output_tokens": 50, "usd": 0.00063}
 {"at": "2026-12-20T23:10:27+00:00", "purpose": "caption:low-poly", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_03f5255f58ac6a66006b286062861487d198a722d4386c8019", "input_tokens": 515, "output_tokens": 48, "usd": 0.0006}
+{"at": "2026-12-21T09:29:01+00:00", "purpose": "topics:minecraft", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_0e988947d355f7ca006b28f14cb22487d2976b1f0591cc8780", "input_tokens": 1657, "output_tokens": 2657, "usd": 0.0132}
