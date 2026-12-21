@@ -142,10 +142,10 @@ S(tBoom, 'room', { pos: [.4, 1.6, 7], look: [1, 7.6, -1], pos2: [.4, 1.6, 6.4], 
 // L2 Leo, who laughs at everything, in heavy boots
 S(t[2], 'town', { on: 'leo', at: 'waist', size: 'full', side: 40, move: 'track' }, { tag: 'Leo walks in his boots' });
 S(T('laughs'), 'town', { on: 'leo', at: 'chest', size: 'medium', side: 0, move: 'push', amt: .08 }, { tag: 'Leo laughs, the boots hold him down' });
-S(T('boots'), 'town', { pos: [-9.6, 1.1, 4.4], look: [-9, 1.4, 8.6], pos2: [-9.6, 1.2, 4.9], fov: 50 }, { tag: 'the heavy boots' });
+S(T('boots'), 'town', { pos: [-9.8, 1.6, 2.4], look: [-9, 2.3, 8.6], pos2: [-9.7, 1.5, 3.2], fov: 50 }, { tag: 'the heavy boots' });
 // L3 grumpy Mister Crumb; his NO JOKES sign
 S(t[3], 'town', { on: 'crumb', at: 'chest', size: 'medium', side: 0, move: 'push', amt: .1 }, { tag: 'Crumb frowns' });
-S(T('banned'), 'town', { pos: [6, 4, 4.5], look: [1, 3.9, 15], pos2: [5.6, 4, 5.3], fov: 50 }, { tag: 'Crumb points at NO JOKES' });
+S(T('banned'), 'town', { pos: [0, 4, 4], look: [1.25, 3.9, 15.9], pos2: [0, 4, 4.8], fov: 58 }, { tag: 'Crumb points at NO JOKES' });
 // L4 lunch in the park; the duck jumps and takes the sandwich
 S(t[4], 'town', { pos: [-20.5, 4.4, -3.5], look: [-22.4, 3.2, -13], pos2: [-20.8, 4.3, -4.2], fov: 44 }, { ext: 24, tag: 'Leo eats his sandwich in the park' });
 S(tStole - .35, 'town', { pos: [-21.6, 3.4, -1.5], look: [-23, 2.6, -12.4], fov: 54 }, { ext: 24, tag: 'the duck jumps and takes it' });
@@ -160,11 +160,11 @@ S(tTower, 'town', { pos: [-12, 29, 2], look: [-24, 28.5, -20], pos2: [-12.6, 29.
 S(t[7], 'town', { pos: [-21.5, 1.2, 2], look: [-22, 10.9, -13], fov: 75 }, { ext: 30, tag: 'the kids jump, he is far above' });
 // L8 B runs to Crumb and tells a joke
 S(t[8], 'town', { on: 'B', at: 'waist', size: 'full', side: 80, move: 'track' }, { tag: 'B runs to the porch' });
-S(T('told'), 'town', { pos: [px + 1.2, 5, 12], look: [px, 4.2, 18.6], pos2: [px + 1.1, 4.9, 12.6], fov: 46 }, { tag: 'B tells his joke' });
+S(T('told'), 'town', { on: 'B', at: 'head', size: 'medium', side: 150, move: 'push', amt: .06, height: .6 }, { tag: 'B tells his joke' });
 // L9 not even a blink
 S(t[9], 'town', { on: 'crumb', at: 'head', size: 'medium', side: 0, move: 'static' }, { tag: 'stone face' });
 // L10 the doormat, face first into the roses
-S(tTrip, 'town', { on: 'B', at: 'waist', size: 'full', side: 70, move: 'static' }, { tag: 'B trips off the porch' });
+S(tTrip, 'town', { on: 'B', at: 'waist', size: 'full', side: 70, move: 'track' }, { tag: 'B trips off the porch' });
 S(tLand, 'town', { pos: [-1.6, 3, 6.3], look: [-6.2, 2.2, 14.05], pos2: [-2.1, 3, 7.1], fov: 46 }, { tag: 'legs kicking out of the rose bush' });
 // L11 the twist: Crumb laughs for the first time in forty years, his feet leave the porch
 S(t[11], 'town', { on: 'crumb', at: 'chest', size: 'medium', side: 0, move: 'push', amt: .08 }, { tag: 'Crumb laughs' });
