@@ -10,7 +10,7 @@ const { THREE, at, lineStart, PI, rnd, clamp, smooth, lin, lerp, eo, V, lam, bas
 const L = (i) => lineStart(i);
 const MEHMED = at('mehmed'), CANNONS = at('cannons'), MAKER = at('maker'), PAY = at('pay'), CONST = at('constantine');
 const POUNDED = at('pounded'), NIGHT = at('night'), CHAIN = at('chain'), OVERLAND = at('overland'), DAWN = at('early');
-const WAVES = at('waves'), GIUST = at('giustiniani'), WOUNDED = at('wounded'), PANIC = at('panic'), BROKE = at('broke');
+const WAVES = at('wave', 2), GIUST = at('giustiniani'), WOUNDED = at('wounded'), PANIC = at('panic'), BROKE = at('broke');
 const HAGIA = at('hagia'), MOSQUE = at('mosque'), CAPITAL = at('capital'), END = at('end'), STAND = at('stand');
 
 // ------------------------------------------------------------ people
