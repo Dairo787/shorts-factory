@@ -19,7 +19,8 @@
 //               'fall' (tilt: face first)|'tug' (pull overhead)|'reachup' (jumping, arms up)|'fly' (arms overhead)|'eat'|'hold'|'gasp', yaw, face }   lifted actors dangle their legs and bob; a contact shadow stays on the ground
 //             lift: studs above the ground, rise: s to ease there from the previous action's lift (floating, jumping)
 //             face: neutral smile grin laugh sad worried surprised determined sleep cry hopeful   (blinks are automatic)
-//             look: [x, y, z] head turns towards that point; lookUp: deg; noBlink: true (a stone face)
+//             look: [x, y, z] head turns towards that point; lookUp: deg; noBlink: true (a stone face); hair: '#rrggbb' recolours
+//             the hair from that action on (a puff of colour; poof: false = none); sit: legsOut (in bed), arms 'hold'|'gasp'|'stretch'
 //  sets     place(name, { origin: [x, z] }) -> set group (sets are far apart; only the shot's set is drawn)
 //           street(set, { houses: [{ x, side: 1|-1, color, roof, door, id }], len, lamps: [x...], trees: [x...] })
 //           house(set, x, z, side, opts) -> house {door, light, win, porch, pos}; shop(set, x, z, side, opts); room(set, opts)
@@ -411,7 +412,8 @@ function person(id, look) {
   const faces = {}; const faceTex = (expr, bl) => faces[expr + bl] ??= canvasTex(512, 256, (g, w, h) => drawFace(g, w, h, L, expr, bl), { scale: 3 });   // sharp in close-ups
   const headMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: faceTex('neutral', false), roughness: .55 });
   const head = shadowy(new THREE.Mesh(headGeo, headMat)); head.position.y = .1 + hh; neck.add(head);
-  hairFor(head, L);
+  const hairMat = hairFor(head, L);
+  const poof = glow(head, 0, .3, 0, 3.2, '#ffffff'); poof.material.opacity = 0;   // a puff of colour when the hair changes
   const limb = (parent, x, y, part) => {
     const j = new THREE.Group(); j.position.set(x, y, 0); parent.add(j);
     box(j, partMats(L, part + 'U'), 0, -.5, 0, 1, 1, 1);
@@ -422,11 +424,11 @@ function person(id, look) {
   const armR = limb(waist, -1.5, 1.4, 'arm'), armL = limb(waist, 1.5, 1.4, 'arm');
   const legR = limb(hips, -.5, 0, 'leg'), legL = limb(hips, .5, 0, 'leg');
   if (L.prop) propFor(L.prop, armR, armL, waist);
-  const a = { id, L, root, blob, hips, waist, neck, head, headMat, faceTex, armR, armL, legR, legL, acts: [], track: null, blinkSeed: Object.keys(actors).length * 7 + 3, set: null };
+  const a = { id, L, root, blob, hairMat, poof, hips, waist, neck, head, headMat, faceTex, armR, armL, legR, legL, acts: [], track: null, blinkSeed: Object.keys(actors).length * 7 + 3, set: null };
   actors[id] = a; return a;
 }
 function hairFor(head, L) {
-  const m = plastic(L.hairColor, { rough: .7 }), r = .62, top = .62;
+  const m = plastic(L.hairColor, { rough: .7 }).clone(), r = .62, top = .62;   // own material: the hair colour can change on a word
   const add = (x, y, z, sx, sy, sz, rx = 0, rz = 0) => { const b = box(head, m, x, y, z, sx, sy, sz); b.rotation.x = rx; b.rotation.z = rz; return b; };
   switch (L.hair) {
     case 'swoop': add(0, top + .08, -.03, 1.36, .34, 1.32); add(0, .18, -.5, 1.34, 1.0, .36); for (const s of [-1, 1]) add(s * .62, .3, -.1, .16, .8, 1.0);
@@ -439,6 +441,7 @@ function hairFor(head, L) {
     case 'cap': add(0, top + .1, -.02, 1.36, .4, 1.34); add(0, top - .02, .75, 1.2, .1, .7); break;
     default: break;
   }
+  return m;
 }
 function propFor(kind, armR, armL, waist) {
   const hand = (arm) => arm.k;
@@ -518,7 +521,10 @@ function poseFor(a, act, t, r) {
     case 'hug': { const k = smooth(0, .4, lt); P.aRx = -1.35 * k; P.aLx = -1.35 * k; P.aRz = .55 * k; P.aLz = -.55 * k; P.eR = -.9 * k; P.eL = -.9 * k; P.wx = .14 * k; P.nx = .1 * k; P.y = 0; break; }
     case 'cheer': { const k = smooth(0, .25, lt); P.aRz = -2.7 * k; P.aLz = 2.7 * k; P.y = Math.max(0, Math.sin(lt * 7)) * .5 * k; P.nx = -.15; break; }
     case 'sad': { P.nx = .45; P.wx = .14; P.aRx = .05; P.aLx = .05; P.aRz = .08; P.aLz = -.08; break; }
-    case 'sit': { P.lR = -1.57; P.lL = -1.57; P.kR = 1.57; P.kL = 1.57; P.y = -(act.drop ?? 1.15); P.aRx = -.55; P.aLx = -.55; P.eR = -.5; P.eL = -.5; P.wx = act.slump ? .25 : 0; P.nx = act.slump ? .3 : 0; break; }
+    case 'sit': { P.lR = -1.57; P.lL = -1.57; P.kR = act.legsOut ? 0 : 1.57; P.kL = act.legsOut ? 0 : 1.57; P.y = -(act.drop ?? 1.15); P.aRx = -.55; P.aLx = -.55; P.eR = -.5; P.eL = -.5; P.wx = act.slump ? .25 : 0; P.nx = act.slump ? .3 : 0;
+      if (act.arms === 'hold') { P.aRx = -1.0; P.aLx = -1.0; P.eR = -.7 - Math.max(0, Math.sin(lt * 11)) * .12; P.eL = -.7; P.aRz = .3; P.aLz = -.3; }   // a game controller
+      if (act.arms === 'gasp') { const k = smooth(0, .2, lt); P.aRx = -2.2 * k; P.aRz = .55 * k; P.eR = -1.9 * k; P.aLx = -2.2 * k; P.aLz = -.55 * k; P.eL = -1.9 * k; }
+      if (act.arms === 'stretch') { P.aRz = -2.8; P.aLz = 2.8; P.eR = -.2; P.eL = -.2; P.nx = -.2; } break; }
     case 'shrug': { const k = Math.sin(clamp(lt / .7, 0, 1) * PI); P.aRz = -.45 * k; P.aLz = .45 * k; P.eR = -1.2 * k; P.eL = -1.2 * k; P.nx = -.1 * k; break; }
     case 'talk': { P.aRx = -.5 - Math.sin(lt * 4) * .2; P.eR = -.9; P.aLx = -.2; P.eL = -.3; P.ny = Math.sin(lt * 1.7) * .12; break; }
     case 'float': { P.aRz = -1.15 + Math.sin(lt * 3) * .2; P.aLz = 1.15 - Math.sin(lt * 3) * .2; P.eR = -.25; P.eL = -.25; P.wz = Math.sin(lt * 1.3) * .05; P.nx = .15; break; }   // arms out, balancing
@@ -572,6 +578,10 @@ function updateActor(a, t, setName) {
     const pitch = -Math.atan2(d.y, Math.hypot(d.x, d.z));
     const k = smooth(0, .3, t - cur.t); a.neck.rotation.y = lerp(a.neck.rotation.y, clamp(rel, -1.1, 1.1), k); a.neck.rotation.x = lerp(a.neck.rotation.x, clamp(pitch, -.7, .6), k);
   }
+  // hair colour by time: an action with hair: '#rrggbb' recolours it (with a puff unless poof: false)
+  let hc = a.L.hairColor, ht = -9; for (const x of a.acts) if (x.t <= t && x.hair) { hc = x.hair; ht = x.poof === false ? -9 : x.t; }
+  if (a.hairMat.userData.c !== hc) { a.hairMat.color.set(hc); a.hairMat.userData.c = hc; a.poof.material.color.set(hc).lerp(new THREE.Color('#ffffff'), .35); }
+  const pu = t - ht; a.poof.material.opacity = pu >= 0 && pu < .7 ? (1 - pu / .7) * .95 : 0; a.poof.scale.setScalar(2.4 + clamp(pu, 0, .7) * 7);
   // face: the action's face, automatic blinks
   const expr = cur?.face || a.L.face || 'neutral';
   const bt = (t + hash(a.blinkSeed, 1) * 3) % 3.4; const blink = !cur?.noBlink && expr !== 'sleep' && expr !== 'cry' && expr !== 'laugh' && bt < .12;
