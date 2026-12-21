@@ -70,7 +70,7 @@ flash(tBoom); flash(tShot);
 // ------------------------------------------------------------ props over time
 move(boots, [[tOff, leoAt[0], 0, leoAt[1]]]);
 for (const g of worn) move(g, [[0, 0, 0, 0], [tOff, 0, 0, 0, false]]);
-move(inHand, [[0, 0, -1.1, .45], [tStole - .25, 0, -1.1, .45, false]]);
+move(inHand, [[0, 0, -1.1, .45, false], [t[4] - .02, 0, -1.1, .45], [tStole - .25, 0, -1.1, .45, false]]);   // only at lunch
 const dz = leoAt[1] + 1.4;   // the duck's lane, just in front of Leo
 move(duck, [[t[4] - .02, -36, 0, dz], [T('duck') - .3, -27.5, 0, dz], [tStole - .25, -25, 1.5, dz], [T('sandwich'), -20, 0, dz], [t[5] - .05, -6, 0, dz], [t[5], 0, -20, 0, false]], .45);
 move(stolen, [[tStole - .25, -23.2, 3.7, dz], [T('sandwich'), -18.2, 2.2, dz], [t[5] - .05, -4.2, 2.2, dz], [t[5], 0, -20, 0, false]], .45);
@@ -81,12 +81,12 @@ move(welcome, [[t[13] - .02, .4, 0, 16.5]]);
 // L0 hook: a girl laughs at her friend's joke and lifts off the sidewalk; L1 a better joke sticks her to the ceiling
 act(kidA, [{ t: 0, do: 'place', set: 'town', at: [8, 8.6], yaw: 200 }, { t: 0, do: 'idle', face: 'smile', look: [5.6, 4, 8.6] },
   { t: T('laugh') - .05, do: 'laugh', face: 'laugh' }, { t: T('float') - .05, do: 'laugh', face: 'laugh', lift: 1.4, rise: .5 },
-  { t: t[1] - .02, do: 'place', set: 'room', at: [1.5, -1], yaw: -20 }, { t: t[1], do: 'idle', face: 'smile', look: [-2.5, 4, 1] },
+  { t: t[1] - .02, do: 'place', set: 'room', at: [1, -1], yaw: -50 }, { t: t[1], do: 'idle', face: 'smile', look: [-1.4, 4, .6] },
   { t: tBoom - .05, do: 'laugh', face: 'laugh', lift: 6.4, rise: .3 },
   { t: t[7] - .02, do: 'place', set: 'town', at: [-24.6, -9.4], yaw: 175 }, { t: t[7], do: 'reachup', face: 'worried' },
   { t: t[13] - .02, do: 'place', set: 'town', at: [-4.6, 12.2], yaw: 180 }, { t: t[13], do: 'laugh', face: 'laugh', lift: 1.1, rise: .4 }]);
 act(kidB, [{ t: 0, do: 'place', set: 'town', at: [5.6, 8.6], yaw: 120 }, { t: 0, do: 'talk', face: 'smile' }, { t: T('laugh'), do: 'idle', face: 'smile', look: [8, 5, 8.6] },
-  { t: t[1] - .02, do: 'place', set: 'room', at: [-2.5, 1], yaw: 110 }, { t: t[1], do: 'talk', face: 'smile' }, { t: tBoom + .1, do: 'gasp', face: 'worried', look: [1.5, 10, -1] },
+  { t: t[1] - .02, do: 'place', set: 'room', at: [-1.4, .6], yaw: 120 }, { t: t[1], do: 'talk', face: 'smile' }, { t: tBoom + .1, do: 'gasp', face: 'worried', look: [1.5, 10, -1] },
   { t: t[7] - .02, do: 'place', set: 'town', at: [-19.8, -9.2], yaw: 185 }, { t: t[7], do: 'reachup', face: 'worried' },
   { t: t[13] - .02, do: 'place', set: 'town', at: [-2.6, 11.6], yaw: 180 }, { t: t[13], do: 'laugh', face: 'laugh', lift: .8, rise: .4 }]);
 
@@ -108,7 +108,8 @@ act(crumb, [{ t: 0, do: 'place', set: 'town', at: [px, pz], yaw: 180, hidden: tr
   { t: t[3], do: 'idle', face: 'determined' }, { t: T('banned') - .1, do: 'point', face: 'determined', yaw: 136 },
   { t: t[8] - .02, do: 'place', set: 'town', at: [px, pz], yaw: 180 }, { t: t[8], do: 'idle', face: 'determined' },
   { t: t[9], do: 'idle', face: 'determined', noBlink: true }, { t: tTrip, do: 'idle', face: 'determined', look: [bushAt[0], 3, bushAt[1]] },
-  { t: t[11] - .02, do: 'place', set: 'town', at: [px - 1.5, 15.6], yaw: 200 }, { t: tCrumbLaugh - .05, do: 'laugh', face: 'laugh' },   // out from under the porch roof { t: T('first', 2), do: 'laugh', face: 'laugh', lift: 1.6, rise: .5 },
+  { t: t[11] - .02, do: 'place', set: 'town', at: [px - 1.5, 15.6], yaw: 200 }, { t: tCrumbLaugh - .05, do: 'laugh', face: 'laugh' },   // out from under the porch roof
+  { t: T('first', 2), do: 'laugh', face: 'laugh', lift: 1.6, rise: .5 },
   { t: tShot - .05, do: 'fly', face: 'determined', lift: 34, rise: .8 },
   { t: tGrab - .02, do: 'place', set: 'town', at: [leoAt[0] + 2.2, leoAt[1]], yaw: -90 }, { t: tGrab, do: 'hug', face: 'smile', lift: 28 },
   { t: tBrought, do: 'hug', face: 'smile', lift: 0, rise: 1.4 },
@@ -136,15 +137,15 @@ S(0, 'town', { pos: [6.8, 4.4, -3], look: [6.8, 3.4, 8.6], pos2: [6.8, 4.1, -1.2
 S(T('laugh'), 'town', { on: 'kidA', at: 'chest', size: 'medium', side: -15, move: 'push', amt: .08 }, { tag: 'she laughs' });
 S(T('float'), 'town', { pos: [9.6, 1.4, 1.6], look: [8, 3.1, 8.6], pos2: [9.4, 1.3, 2.2], fov: 52 }, { tag: 'her feet leave the sidewalk' });
 // L1 a joke indoors; boom: stuck on the ceiling
-S(t[1], 'room', { pos: [0, 5, 8], look: [-.3, 3.2, 0], pos2: [0, 4.8, 7], fov: 46 }, { ext: 24, lights: roomL, tag: 'joke in the living room' });
-S(tBoom, 'room', { pos: [.6, 1.6, 7], look: [1.4, 7.6, -1], pos2: [.6, 1.6, 6.4], fov: 58 }, { ext: 24, lights: roomL, tag: 'stuck on the ceiling' });
+S(t[1], 'room', { pos: [0, 4.6, 8.6], look: [-.2, 3.4, 0], pos2: [0, 4.5, 7.8], fov: 50 }, { ext: 24, lights: roomL, tag: 'joke in the living room' });
+S(tBoom, 'room', { pos: [.4, 1.6, 7], look: [1, 7.6, -1], pos2: [.4, 1.6, 6.4], fov: 58 }, { ext: 24, lights: roomL, tag: 'stuck on the ceiling' });
 // L2 Leo, who laughs at everything, in heavy boots
 S(t[2], 'town', { on: 'leo', at: 'waist', size: 'full', side: 40, move: 'track' }, { tag: 'Leo walks in his boots' });
 S(T('laughs'), 'town', { on: 'leo', at: 'chest', size: 'medium', side: 0, move: 'push', amt: .08 }, { tag: 'Leo laughs, the boots hold him down' });
-S(T('boots'), 'town', { on: 'leo', at: 'feet', size: 'medium', side: 10, move: 'pull', amt: .12 }, { tag: 'the heavy boots' });
+S(T('boots'), 'town', { pos: [-9.6, 1.1, 4.4], look: [-9, 1.4, 8.6], pos2: [-9.6, 1.2, 4.9], fov: 50 }, { tag: 'the heavy boots' });
 // L3 grumpy Mister Crumb; his NO JOKES sign
-S(t[3], 'town', { on: 'crumb', at: 'head', size: 'close', side: 0, move: 'push', amt: .1 }, { tag: 'Crumb frowns' });
-S(T('banned'), 'town', { pos: [.6, 5, -4], look: [.4, 4, 15.5], pos2: [.6, 4.8, -2.5], fov: 46 }, { tag: 'Crumb points at NO JOKES' });
+S(t[3], 'town', { on: 'crumb', at: 'chest', size: 'medium', side: 0, move: 'push', amt: .1 }, { tag: 'Crumb frowns' });
+S(T('banned'), 'town', { pos: [6, 4, 4.5], look: [1, 3.9, 15], pos2: [5.6, 4, 5.3], fov: 50 }, { tag: 'Crumb points at NO JOKES' });
 // L4 lunch in the park; the duck jumps and takes the sandwich
 S(t[4], 'town', { pos: [-20.5, 4.4, -3.5], look: [-22.4, 3.2, -13], pos2: [-20.8, 4.3, -4.2], fov: 44 }, { ext: 24, tag: 'Leo eats his sandwich in the park' });
 S(tStole - .35, 'town', { pos: [-21.6, 3.4, -1.5], look: [-23, 2.6, -12.4], fov: 54 }, { ext: 24, tag: 'the duck jumps and takes it' });
@@ -156,24 +157,24 @@ S(tWent, 'town', { pos: [-19.6, .9, -6], look: [-22, 3.5, -13], look2: [-22, 13,
 S(tTree, 'town', { pos: [-12, 10, -3], look: [-21, 13, -13], pos2: [-12, 13, -3], look2: [-21, 16.5, -13], fov: 50 }, { ext: 30, tag: 'past the treetops' });
 S(tTower, 'town', { pos: [-12, 29, 2], look: [-24, 28.5, -20], pos2: [-12.6, 29.2, 1], fov: 44 }, { ext: 40, tag: 'level with the clock' });
 // L7 nobody can reach him
-S(t[7], 'town', { pos: [-21, 1.5, 4], look: [-22, 10.5, -13], fov: 62 }, { ext: 30, tag: 'the kids jump, he is far above' });
+S(t[7], 'town', { pos: [-21.5, 1.2, 2], look: [-22, 10.9, -13], fov: 75 }, { ext: 30, tag: 'the kids jump, he is far above' });
 // L8 B runs to Crumb and tells a joke
 S(t[8], 'town', { on: 'B', at: 'waist', size: 'full', side: 80, move: 'track' }, { tag: 'B runs to the porch' });
-S(T('told'), 'town', { pos: [px + 3.2, 5.2, 12.4], look: [px - .3, 4.4, 17.8], pos2: [px + 2.9, 5.1, 13], fov: 42 }, { tag: 'B tells his joke' });
+S(T('told'), 'town', { pos: [px + 1.2, 5, 12], look: [px, 4.2, 18.6], pos2: [px + 1.1, 4.9, 12.6], fov: 46 }, { tag: 'B tells his joke' });
 // L9 not even a blink
-S(t[9], 'town', { on: 'crumb', at: 'head', size: 'close', side: 0, move: 'static' }, { tag: 'stone face' });
+S(t[9], 'town', { on: 'crumb', at: 'head', size: 'medium', side: 0, move: 'static' }, { tag: 'stone face' });
 // L10 the doormat, face first into the roses
-S(tTrip, 'town', { pos: [3.1, 3.4, 1], look: [-5.1, 2.6, 14.7], pos2: [2.2, 3.3, 2.5], fov: 52 }, { tag: 'B trips off the porch' });
+S(tTrip, 'town', { on: 'B', at: 'waist', size: 'full', side: 70, move: 'static' }, { tag: 'B trips off the porch' });
 S(tLand, 'town', { pos: [-1.6, 3, 6.3], look: [-6.2, 2.2, 14.05], pos2: [-2.1, 3, 7.1], fov: 46 }, { tag: 'legs kicking out of the rose bush' });
 // L11 the twist: Crumb laughs for the first time in forty years, his feet leave the porch
 S(t[11], 'town', { on: 'crumb', at: 'chest', size: 'medium', side: 0, move: 'push', amt: .08 }, { tag: 'Crumb laughs' });
-S(T('first', 2), 'town', { on: 'crumb', at: 'waist', size: 'full', side: 15, move: 'static', height: -.6 }, { tag: 'Crumb lifts off the porch' });
+S(T('first', 2), 'town', { on: 'crumb', at: 'waist', size: 'full', side: -25, move: 'static', height: -.6 }, { tag: 'Crumb lifts off the porch' });
 // L12 he shoots up, grabs Leo by the clock tower, floats him down
-S(tShot, 'town', { pos: [px, 1.2, 6.6], look: [px - 1.5, 7, 15.6], look2: [px - 1.5, 30, 15.6], fov: 56 }, { ext: 30, tag: 'Crumb shoots into the sky' });
-S(tGrab, 'town', { pos: [-14, 30, -4], look: [-20.9, 30, -13], pos2: [-15, 30.2, -5], fov: 42 }, { ext: 40, tag: 'Crumb grabs Leo in the sky' });
-S(tBrought, 'town', { pos: [-15.5, 3.5, -1], look: [-21, 20, -13], look2: [-21, 3.6, -13], fov: 56 }, { ext: 30, tag: 'they float down together' });
+S(tShot, 'town', { on: 'crumb', at: 'chest', size: 'full', side: -20, move: 'track', height: -2 }, { ext: 30, tag: 'Crumb shoots into the sky' });
+S(tGrab, 'town', { pos: [-20.4, 31, -2.5], look: [-20.9, 30.6, -13], pos2: [-20.4, 30.8, -3.6], fov: 44 }, { ext: 40, tag: 'Crumb grabs Leo in the sky' });
+S(tBrought, 'town', { pos: [-21, 3.2, -1], look: [-21, 20, -13], look2: [-21, 3.6, -13], fov: 56 }, { ext: 30, tag: 'they float down together' });
 // L13 jokes are welcome now: everyone laughs a little off the ground
 S(t[13], 'town', { pos: [-1.2, 5.4, -4], look: [-1, 4.4, 14], pos2: [-1.2, 5.2, -2.6], fov: 50 }, { ext: 30, tag: 'JOKES WELCOME, everyone floats' });
 // L14 the question to the viewer; B laughs and rises out of the shot
-S(t[14], 'town', { on: 'B', at: 'head', size: 'close', side: 0, move: 'push', amt: .08 }, { tag: 'B asks the viewer' });
+S(t[14], 'town', { on: 'B', at: 'chest', size: 'medium', side: 0, move: 'push', amt: .08 }, { tag: 'B asks the viewer' });
 S(T('float', 2), 'town', { pos: [1, 3.6, .8], look: [1, 4.6, 9.2], fov: 50 }, { tag: 'B floats up' });
