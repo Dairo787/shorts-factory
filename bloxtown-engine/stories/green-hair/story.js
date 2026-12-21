@@ -44,7 +44,7 @@ shop('school', 0, -22, -1, { sign: 'SCHOOL', color: '#e0b84a', awning: '#3d5f8f'
 const sc = sets.school;
 box(sc, plastic('#a8703f'), 0, .75, -12.5, 14, 1.5, 6); sc.userData.floors.push({ x0: -7, x1: 7, z0: -15.5, z1: -9.5, y: 1.5 });   // the stage
 box(sc, plastic('#a8703f'), 2, .375, -8.9, 2.4, .75, 1.2); sc.userData.floors.push({ x0: .8, x1: 3.2, z0: -9.5, z1: -8.3, y: .75 });   // a step
-sign('school', 'POOL SOON!', 9, 2.4, -12, 6, 3, { pool: true });
+sign('school', 'POOL SOON!', 4.6, 2.4, -14.6, 6, 3, { pool: true });   // on the stage, beside the principal
 const gymX = 70; box(sc, plastic('#c8b8a4'), gymX, 6, -34, 24, 12, 14); box(sc, plastic('#ffffff', { map: canvasTex(256, 64, (c, w, h) => { c.fillStyle = '#3d5f8f'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.font = '700 48px Poppins'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('GYM', w / 2, h / 2 + 3); }) }), gymX, 9.5, -26.9, 6, 1.6, .2);
 const puddle = cyl(sc, plastic('#5aa8f0', { rough: .15 }), gymX, .05, -22, 2.4, .06, { seg: 32, cast: false }); puddle.scale.set(1.3, 1, .8);
 sign('school', 'POOL', gymX + 4.2, 1.6, -21.4, 3.2, 1.6, { ry: -.3 });
@@ -84,7 +84,7 @@ move(phone, [...ring, [tBoom - .02, -3.4, 3.25, 2.4]], .03);
 move(dog, [[0, -1.2, 0, 3.6], [tPlayed - .02, 3.2, 0, .6]], .01);
 dog.rotation.y = 0;
 const sx = -14 + 4.5 * (tBlew - t[7]);   // where Sam is when the wind comes
-move(capOn, [[0, 0, 0, 0], [tBlew, 0, 0, 0, false]]);
+move(capOn, [[0, 0, 0, 0, false], [t[7] - .02, 0, 0, 0], [tBlew, 0, 0, 0, false]]);   // only on the windy walk
 move(capFly, [[tBlew, sx, 5.7, 8.6], [tBlew + .25, sx + 2.5, 8, 7.5], [tBlew + .8, sx + 9, 12, 4], [t[8] - .05, sx + 22, 16, 0], [t[8], 0, -30, 0, false]], .5);
 leaves.forEach((g, i) => { const y = 1 + hash(i, 3) * 6, z = 6 + hash(i, 4) * 6, d = hash(i, 5) * .6;
   move(g, [[tBlew - .7 + d, sx - 12, y, z], [tBlew + .9 + d, sx + 14, y + 3, z - 2], [tBlew + 1 + d, 0, -30, 0, false]], 1.5); });
@@ -96,7 +96,7 @@ move(wig, [[tOff - .02, 0, -30, 0, false], [tOff, 0, 6.95, -12.5], [tOff + .35, 
 act(dad, [{ t: 0, do: 'place', set: 'street', at: [2, 8.6], yaw: 205 }, { t: 0, do: 'shrug', face: 'worried' }, { t: T('promise'), do: 'shrug', face: 'worried' },
   { t: tGreen, do: 'gasp', face: 'worried', hair: GREEN }]);
 act(kidA, [{ t: 0, do: 'place', set: 'street', at: [-.4, 8.9], yaw: 110 }, { t: 0, do: 'point', face: 'sad' }, { t: tGreen + .15, do: 'point', face: 'smile' },
-  { t: t[4] - .02, do: 'place', set: 'school', at: [-3.6, -3.8], yaw: 180 }, { t: t[4], do: 'cheer', face: 'smile' }, { t: t[5], do: 'idle', face: 'smile' },
+  { t: t[4] - .02, do: 'place', set: 'school', at: [1.2, -4.2], yaw: 180 }, { t: t[4], do: 'cheer', face: 'smile' }, { t: t[5], do: 'idle', face: 'smile' },
   { t: t[8] - .02, do: 'place', set: 'school', at: [-3.6, -3.8], yaw: 180 }, { t: t[8], do: 'idle', face: 'neutral' }, { t: tStared, do: 'look', face: 'surprised' === 0 ? 0 : 'neutral', look: [3, 4, -2.6], yaw: 100 },
   { t: t[11], do: 'idle', face: 'neutral', yaw: 180 }, { t: tOff + .2, do: 'point', face: 'smile', yaw: 180 }]);
 // L1 the girl ignores grandma's call (the phone shakes); boom: green at breakfast
@@ -107,7 +107,7 @@ act(ava, [...hidden('street', [-6, 9], 180, t[2]), { t: t[2], do: 'wave', face: 
   { t: t[8] - .02, do: 'place', set: 'school', at: [-1.4, -3.4], yaw: 180 }, { t: t[8], do: 'idle', face: 'neutral' }, { t: tStared, do: 'look', face: 'neutral', look: [3, 4, -2.6], yaw: 95 },
   { t: t[11], do: 'idle', face: 'neutral', yaw: 180 }, { t: tOff + .2, do: 'point', face: 'smile', yaw: 180 }]);
 // L3-L4 Principal Stone, his shiny brown hair, the pool he promised; L8 he points at Sam; L11-L13 the wig
-act(stone, [...hidden('school', [0, -12.5], 0, t[3]), { t: t[3], do: 'idle', face: 'smile' }, { t: t[4], do: 'point', face: 'smile', yaw: 60 },
+act(stone, [...hidden('school', [0, -12.5], 0, t[3]), { t: t[3], do: 'idle', face: 'smile' }, { t: t[4], do: 'point', face: 'smile', yaw: 115 },
   { t: t[5], do: 'idle', face: 'smile', yaw: 0 },
   { t: t[8], do: 'point', face: 'determined', yaw: 17 }, { t: tStared, do: 'idle', face: 'determined', yaw: 17 }, { t: t[10], do: 'idle', face: 'smile', yaw: 0 },
   { t: tTug - .05, do: 'idle', face: 'worried', yaw: 0 }, { t: tOff, do: 'gasp', face: 'worried', hair: GREEN }, { t: t[13] + .5, do: 'shrug', face: 'worried' }]);
@@ -127,8 +127,8 @@ act(B, [...hidden('home', [-1.6, 4.2], 160, t[5]), { t: t[5], do: 'idle', face: 
   { t: t[11], do: 'walk', path: [[2, -7.8], [2, -10.2], [1.35, -12.5]], speed: 4.6, face: 'determined', endYaw: -90 },
   { t: tTug - .05, do: 'tug', face: 'determined', yaw: -90 }, { t: tOff + .05, do: 'cheer', face: 'smile', yaw: -90 },
   { t: t[14] - .02, do: 'place', set: 'school', at: [1.6, -11.8], yaw: 0 }, { t: t[14], do: 'hold', face: 'smile' }]);
-act(kidB, [...hidden('school', [-5.4, -2.6], 180, t[4]), { t: t[4], do: 'cheer', face: 'smile' }, { t: t[5], do: 'idle', face: 'smile' },
-  { t: t[8], do: 'idle', face: 'neutral' }, { t: tStared, do: 'look', face: 'neutral', look: [3, 4, -2.6], yaw: 95 },
+act(kidB, [...hidden('school', [3.8, -4.6], 180, t[4]), { t: t[4], do: 'cheer', face: 'smile' }, { t: t[5], do: 'idle', face: 'smile' },
+  { t: t[8] - .02, do: 'place', set: 'school', at: [-5.4, -2.6], yaw: 180 }, { t: t[8], do: 'idle', face: 'neutral' }, { t: tStared, do: 'look', face: 'neutral', look: [3, 4, -2.6], yaw: 95 },
   { t: t[11], do: 'idle', face: 'neutral', yaw: 180 }, { t: tOff + .2, do: 'point', face: 'smile', yaw: 180 }]);
 
 // ------------------------------------------------------------ shots (each starts on a word)
@@ -139,36 +139,36 @@ S(0, 'street', { pos: [1.4, 4.6, -3], look: [.8, 3.6, 8.7], pos2: [1.2, 4.4, -1.
 S(T('promise'), 'street', { on: 'dad', at: 'chest', size: 'medium', side: 0, move: 'push', amt: .08 }, { tag: 'he shrugs: promise broken' });
 S(tGreen - .25, 'street', { on: 'dad', at: 'head', size: 'close', side: 0, move: 'push', amt: .06 }, { tag: 'his hair turns green' });
 // L1 the phone rings, she keeps playing; boom, green at breakfast
-S(t[1], 'home', { pos: [3.2, 5, 8.4], look: [-1.2, 3, 1.6], pos2: [2.9, 4.9, 7.6], fov: 46 }, { ext: 22, lights: homeL, tag: 'grandma calls, she ignores it' });
+S(t[1], 'home', { pos: [3.6, 4.6, 6.4], look: [-1.4, 2.8, 1.8], pos2: [3.3, 4.5, 6], fov: 52 }, { ext: 22, lights: homeL, tag: 'grandma calls, she ignores it' });
 S(tBoom - .15, 'home', { pos: [5, 4.4, 3.6], look: [5, 3.6, -5.2], pos2: [5, 4.3, 3], fov: 40 }, { ext: 22, lights: homeL, tag: 'green at breakfast' });
 // L2 Ava, green since kindergarten
-S(t[2], 'street', { on: 'ava', at: 'chest', size: 'medium', side: 0, move: 'push', amt: .08 }, { tag: 'Ava waves' });
+S(t[2], 'street', { on: 'ava', at: 'head', size: 'medium', side: 0, move: 'push', amt: .08 }, { tag: 'Ava waves' });
 // L3 Principal Stone and his perfect brown hair
 S(t[3], 'school', { pos: [0, 5.4, 3], look: [0, 4.8, -12.5], pos2: [0, 5.3, 1], fov: 40 }, { ext: 30, tag: 'the principal on the stage' });
 S(T('perfect'), 'school', { on: 'stone', at: 'head', size: 'close', side: 0, move: 'push', amt: .08 }, { tag: 'perfect hair, a shine' });
 // L4 he promised a giant swimming pool
-S(t[4], 'school', { pos: [4.5, 5, 9], look: [4.5, 4, -12], pos2: [4.5, 4.8, 7.5], fov: 48 }, { ext: 30, tag: 'POOL SOON, the kids cheer' });
+S(t[4], 'school', { pos: [2.6, 4.6, -.4], look: [2.2, 4.4, -13.4], pos2: [2.6, 4.6, -1.2], fov: 46 }, { ext: 30, tag: 'POOL SOON, the kids cheer' });
 // L5 Sam promises; the dog waits; video games instead
-S(t[5], 'home', { pos: [-2.6, 5, 8.2], look: [.4, 3.6, .2], pos2: [-2.5, 4.9, 7.5], fov: 44 }, { ext: 22, lights: homeL, tag: 'Sam promises (B listens)' });
-S(T('dog'), 'home', { pos: [.4, 2.8, 8.2], look: [-1.2, 1.7, 3.6], pos2: [.3, 2.6, 7.4], fov: 40 }, { ext: 22, lights: homeL, tag: 'the dog with its leash' });
+S(t[5], 'home', { on: 'sam', at: 'chest', size: 'medium', side: -25, move: 'push', amt: .06 }, { ext: 22, lights: homeL, tag: 'Sam promises (B listens)' });
+S(T('dog'), 'home', { pos: [-.3, 2.7, 6.6], look: [-1.2, 1.7, 3.6], pos2: [-.4, 2.6, 6.2], fov: 44 }, { ext: 22, lights: homeL, tag: 'the dog with its leash' });
 S(tPlayed, 'home', { pos: [3, 4.8, 6.6], look: [0, 3, 1.5], pos2: [2.7, 4.7, 6.1], fov: 44 }, { ext: 22, lights: [{ ...homeL[0], i: 14 }, tvL], tag: 'video games, the dog waits' });
 // L6 the next morning he wakes up green as a pickle
 S(t[6], 'home', { pos: [-3.6, 5.2, 3.2], look: [-6, 3.4, -5.4], pos2: [-3.8, 5, 2.4], fov: 44 }, { ext: 22, lights: homeL, tag: 'Sam wakes up green' });
-S(T('pickle'), 'home', { pos: [-2.4, 5, 1.6], look: [-4.6, 4.2, -6], pos2: [-2.6, 4.9, .9], fov: 44 }, { ext: 22, lights: homeL, tag: 'green as the pickle' });
+S(T('pickle'), 'home', { pos: [3, 5, -2], look: [-4.5, 4, -6.2], pos2: [2.4, 4.9, -2.4], fov: 46 }, { ext: 22, lights: homeL, tag: 'green as the pickle' });
 // L7 the cap, the wind
 S(t[7], 'street', { on: 'sam', at: 'waist', size: 'full', side: 30, move: 'track' }, { tag: 'Sam hides under a cap' });
 S(tBlew - .3, 'street', { pos: [sx + 5.5, 5.4, 4.2], look: [sx + .6, 5.6, 8.6], pos2: [sx + 5.5, 6.2, 4.6], look2: [sx + 2, 7.6, 8.2], fov: 50 }, { ext: 26, tag: 'the wind takes the cap' });
 // L8 the assembly: Stone points at Sam
-S(t[8], 'school', { pos: [4.5, 6, 6], look: [1, 5.4, -12], pos2: [4.2, 5.9, 4.6], fov: 46 }, { ext: 30, tag: 'assembly: Stone points at Sam' });
+S(t[8], 'school', { pos: [1.5, 5.4, 4.5], look: [1.6, 4.6, -12.5], pos2: [1.5, 5.3, 3.4], fov: 50 }, { ext: 30, tag: 'assembly: Stone points at Sam' });
 S(T('promises'), 'school', { on: 'stone', at: 'head', size: 'close', side: 0, move: 'push', amt: .08 }, { tag: 'promises matter' });
 S(T('Sam', 2), 'school', { on: 'sam', at: 'head', size: 'close', side: 0, move: 'push', amt: .08 }, { tag: 'Sam on the spot' });
 // L9 everybody stared (from behind Sam)
-S(tStared, 'school', { pos: [7, 6.2, -.8], look: [-2, 4, -3.4], pos2: [6.6, 6.1, -1.2], fov: 46 }, { ext: 26, tag: 'everybody stares at Sam' });
+S(tStared, 'school', { pos: [9, 6.2, -2.8], look: [-1, 3.6, -3.4], pos2: [8.4, 6, -2.8], fov: 46 }, { ext: 26, tag: 'everybody stares at Sam' });
 // L10 B remembers the puddle behind the gym
 S(t[10], 'school', { on: 'B', at: 'head', size: 'close', side: 0, move: 'push', amt: .08 }, { tag: 'B knows' });
-S(T('puddle'), 'school', { pos: [gymX - 5, 4.6, -10], look: [gymX, .8, -22], pos2: [gymX - 4, 4.2, -12], fov: 44 }, { look: 'sunset', grade: 'warm', ext: 26, tag: 'the pool is a puddle' });
+S(T('puddle'), 'school', { pos: [gymX - 3, 3.2, -13], look: [gymX, 4.2, -22.5], pos2: [gymX - 2.6, 3, -14], fov: 56 }, { look: 'sunset', grade: 'warm', ext: 26, tag: 'the pool is a puddle' });
 // L11 B walks up on stage and tugs the perfect hair
-S(t[11], 'school', { pos: [6, 6, 2], look: [1.5, 4.5, -10], pos2: [5, 6, 0], fov: 46 }, { ext: 26, tag: 'B walks up on stage' });
+S(t[11], 'school', { on: 'B', at: 'waist', size: 'full', side: 60, move: 'track' }, { ext: 26, tag: 'B walks up on stage' });
 S(tTug, 'school', { pos: [.8, 6.4, -4], look: [.7, 5.8, -12.5], pos2: [.8, 6.4, -5], fov: 40 }, { ext: 22, tag: 'the tug' });
 // L12 it came right off
 S(tOff - .1, 'school', { pos: [.8, 6.6, -5.6], look: [.7, 6.4, -12.5], pos2: [.8, 6.6, -6.2], fov: 38 }, { ext: 22, tag: 'the wig comes off, green underneath' });
