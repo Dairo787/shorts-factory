@@ -49,3 +49,5 @@
 {"at": "2026-12-21T21:24:27+00:00", "purpose": "caption:low-poly", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_01a750bf7fe0d480006b29990a829887d0a7b5aac90144e1fc", "input_tokens": 563, "output_tokens": 54, "usd": 0.00067}
 {"at": "2026-12-21T22:07:18+00:00", "purpose": "topics:low-poly", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_08302aa0911ba8f2006b29a315658c87d29b3a11e0dfc61520", "input_tokens": 1270, "output_tokens": 105, "usd": 0.00143}
 {"at": "2026-12-21T22:20:01+00:00", "purpose": "caption:low-poly", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_060369ae075dfd0f006b29a610560087d190c2f4e166511c41", "input_tokens": 667, "output_tokens": 56, "usd": 0.00075}
+{"at": "2026-12-21T22:39:51+00:00", "purpose": "caption:low-poly", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_091718ca94973fc8006b29aab5aa6c87d185e0697fc8f76696", "input_tokens": 665, "output_tokens": 55, "usd": 0.00075}
+{"at": "2026-12-21T22:39:53+00:00", "purpose": "caption:low-poly", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_04e3162326e86b02006b29aab7acec87d09a153d7473097201", "input_tokens": 704, "output_tokens": 56, "usd": 0.00078}
