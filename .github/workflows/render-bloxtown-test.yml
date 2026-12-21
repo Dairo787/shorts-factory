@@ -16,7 +16,7 @@ concurrency: { group: 'render-bloxtown-test-${{ inputs.mode }}-${{ inputs.slug }
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 350
     env: { S: '${{ inputs.slug }}', D: 'bloxtown-engine/stories/${{ inputs.slug }}' }
     steps:
       - uses: actions/checkout@v4

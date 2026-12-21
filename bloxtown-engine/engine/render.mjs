@@ -25,7 +25,8 @@ const server = createServer(async (req, res) => {
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ['--hide-scrollbars', '--force-color-profile=srgb', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+const SS = Number(process.env.BT_SS || 1.5);   // supersampling: the page renders at 1.5x and ffmpeg scales down (smooth edges, sharp faces)
+const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: SS });
 let pageErr = null;
 page.on('pageerror', e => { pageErr = e; console.error('page error:', e.message); });
 page.on('console', m => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) { pageErr ??= new Error(m.text()); console.error('console:', m.text().slice(0, 300)); } });
@@ -46,7 +47,7 @@ if (AT) {
   await browser.close(); server.close(); console.log(`wrote ${AT.length} stills to ${out}`); process.exit(pageErr ? 1 : 0);
 }
 const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-  '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', String(FPS), out], { stdio: ['pipe', 'inherit', 'inherit'] });
+  '-vf', 'scale=1080:1920:flags=lanczos', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', String(FPS), out], { stdio: ['pipe', 'inherit', 'inherit'] });
 const t0 = Date.now();
 for (let i = 0; i < N; i++) {
   await seek(i / FPS);

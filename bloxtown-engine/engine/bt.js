@@ -15,10 +15,11 @@
 //             { t, do: 'place', at: [x, z], yaw }                        put down (yaw deg, 0 = facing +z = towards a camera at +z)
 //             { t, do: 'walk'|'run', path: [[x, z], ...], speed }        walks the path (speed studs/s, walk 7, run 13);
 //                                                                         footsteps are emitted as SFX on every foot contact
-//             { t, do: 'idle'|'wave'|'point'|'knock'|'hug'|'sit'|'sad'|'cheer'|'shrug'|'look'|'talk'|'reach'|'stand', yaw, face }
+//             { t, do: 'idle'|'wave'|'point'|'knock'|'hug'|'sit'|'sad'|'cheer'|'shrug'|'look'|'talk'|'reach'|'stand'|'float'|'flail'|'laugh'|
+//               'fall' (tilt: face first)|'tug' (pull overhead)|'reachup' (jumping, arms up)|'fly' (arms overhead)|'eat'|'hold'|'gasp', yaw, face }   lifted actors dangle their legs and bob; a contact shadow stays on the ground
 //             lift: studs above the ground, rise: s to ease there from the previous action's lift (floating, jumping)
 //             face: neutral smile grin laugh sad worried surprised determined sleep cry hopeful   (blinks are automatic)
-//             look: [x, y, z] head turns towards that point; lookUp: deg
+//             look: [x, y, z] head turns towards that point; lookUp: deg; noBlink: true (a stone face)
 //  sets     place(name, { origin: [x, z] }) -> set group (sets are far apart; only the shot's set is drawn)
 //           street(set, { houses: [{ x, side: 1|-1, color, roof, door, id }], len, lamps: [x...], trees: [x...] })
 //           house(set, x, z, side, opts) -> house {door, light, win, porch, pos}; shop(set, x, z, side, opts); room(set, opts)
@@ -64,17 +65,17 @@ const angLerp = (a, b, k) => { let d = ((b - a + PI) % (2 * PI) + 2 * PI) % (2 *
 
 // ------------------------------------------------------------ renderer
 const renderer = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, preserveDrawingBuffer: true });
-renderer.setSize(W, H, false); renderer.setPixelRatio(1);
+renderer.setPixelRatio(window.devicePixelRatio || 1); renderer.setSize(W, H, false);   // render.mjs sets deviceScaleFactor 1.5: supersampled, scaled down in ffmpeg
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.toneMapping = THREE.NeutralToneMapping;   // keeps the plastic colours bright (ACES made them muddy) renderer.toneMappingExposure = 1.0;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 2000);
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.3, 1500);
 
 // fixed light rig (constant light count = no shader recompiles between shots)
 const hemi = new THREE.HemisphereLight(0xbfd8ff, 0x5a6a3a, 1.0); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xffffff, 2.0);
-sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3;
+sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.04; sun.shadow.radius = 2.5;
 scene.add(sun); scene.add(sun.target);
 const pts = [0, 1, 2].map(() => { const l = new THREE.PointLight(0xffc27a, 0, 18, 1.6); scene.add(l); return l; });
 
@@ -95,7 +96,9 @@ sky.renderOrder = -1; scene.add(sky);
 const LOOKS = {
   dusk: { top: '#28408a', mid: '#f4a07a', bot: '#3a3550', sun: [-.6, .08, -.8], sunCol: '#ffb37a', sunI: 1.6, sunLight: '#ffb98a', hemiSky: '#a9b6ff', hemiGround: '#5b4a52', hemiI: 1.15, fog: '#c99a9e', fogD: [80, 420], stars: 0, win: 0.85, lamp: 0.9, exposure: 1.0, moon: false },
   night: { top: '#0c1a44', mid: '#2a4a90', bot: '#14204a', sun: [.5, .55, -.6], sunCol: '#dfe8ff', sunI: 1.1, sunLight: '#9fb6ff', hemiSky: '#6f8fe0', hemiGround: '#2a3352', hemiI: 1.7, fog: '#1d2f60', fogD: [70, 360], stars: 1, win: 1.0, lamp: 1.0, exposure: 1.3, moon: true },
-  morning: { top: '#4f93e6', mid: '#cfe6ff', bot: '#9fb4c8', sun: [.7, .32, .5], sunCol: '#fff1d0', sunI: 2.6, sunLight: '#fff0d8', hemiSky: '#cfe4ff', hemiGround: '#6f7f4a', hemiI: 1.25, fog: '#cfe2f5', fogD: [120, 600], stars: 0, win: 0.15, lamp: 0.3, exposure: 1.0, moon: false },
+  morning: { top: '#4f93e6', mid: '#cfe6ff', bot: '#9fb4c8', sun: [.7, .32, .5], sunCol: '#fff1d0', sunI: 2.6, sunLight: '#fff0d8', hemiSky: '#cfe4ff', hemiGround: '#8f9a6a', hemiI: 1.8, fog: '#cfe2f5', fogD: [120, 600], stars: 0, win: 0.15, lamp: 0.3, exposure: 1.0, moon: false },
+  day: { top: '#2f7fe0', mid: '#a9d4ff', bot: '#a9c2d6', sun: [.45, .85, .5], sunCol: '#fff6e0', sunI: 3.0, sunLight: '#fff8ec', hemiSky: '#d8e9ff', hemiGround: '#a3a37a', hemiI: 2.0, fog: '#cfe4f7', fogD: [150, 700], stars: 0, win: 0.1, lamp: 0.2, exposure: 1.0, moon: false },
+  sunset: { top: '#4f86d8', mid: '#ffd2a0', bot: '#b0a090', sun: [-.5, .35, .7], sunCol: '#ffd9a0', sunI: 2.8, sunLight: '#ffe2bf', hemiSky: '#e8e4ff', hemiGround: '#9a8a68', hemiI: 1.9, fog: '#f2dcc0', fogD: [130, 600], stars: 0, win: 0.35, lamp: 0.4, exposure: 1.0, moon: false },
   golden: { top: '#7fb0e8', mid: '#ffd9a0', bot: '#a08a70', sun: [-.5, .3, .7], sunCol: '#ffd08a', sunI: 2.8, sunLight: '#ffcf8f', hemiSky: '#ffe2b8', hemiGround: '#7a6a40', hemiI: 1.2, fog: '#f0d2a0', fogD: [100, 500], stars: 0, win: 0.2, lamp: 0.3, exposure: 1.05, moon: false },
   interior: { top: '#0a1433', mid: '#1f3a78', bot: '#0d1630', sun: [.5, .55, -.6], sunCol: '#dfe8ff', sunI: 0.0, sunLight: '#9fb6ff', hemiSky: '#ffe0b8', hemiGround: '#6a4a30', hemiI: 0.9, fog: '#18264f', fogD: [60, 340], stars: 1, win: 1.0, lamp: 1.0, exposure: 1.0, moon: true },
 };
@@ -116,8 +119,8 @@ function applyLook(name) {
 
 // ------------------------------------------------------------ textures drawn in code
 function canvasTex(w, h, draw, opt = {}) {
-  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g, w, h);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  const k = opt.scale ?? 1, c = document.createElement('canvas'); c.width = w * k; c.height = h * k; const g = c.getContext('2d'); g.scale(k, k); draw(g, w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   if (opt.repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...opt.repeat); }
   return t;
 }
@@ -135,7 +138,7 @@ const noiseTex = (base, k = 10, scale = [1, 1], lines = 0) => canvasTex(256, 256
   if (lines) { g.fillStyle = 'rgba(0,0,0,.13)'; for (let y = 0; y < h; y += h / lines) g.fillRect(0, y, w, 3); g.fillStyle = 'rgba(255,255,255,.10)'; for (let y = 4; y < h; y += h / lines) g.fillRect(0, y, w, 2); }
 }, { repeat: scale });
 const TEX = {};
-const grassMat = () => TEX.grass ??= plastic('#5c9a3c', { map: noiseTex('#ffffff', 3, [40, 40]), rough: .9 });
+const grassMat = () => TEX.grass ??= plastic('#64a844', { map: noiseTex('#ffffff', 3, [40, 40]), rough: .9 });
 const roadMat = () => TEX.road ??= plastic('#3b3d44', { map: noiseTex('#ffffff', 5, [30, 30]), rough: .85 });
 const walkMat = () => TEX.walk ??= plastic('#b9b6ae', { map: canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(0, 0, w, 4); g.fillRect(0, 0, 4, h); for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(0,0,0,${hash(i, 9) * .06})`; g.fillRect(hash(i, 7) * w, hash(i, 8) * h, 3, 3); } }, { repeat: [1, 1] }), rough: .9 });
 
@@ -154,7 +157,7 @@ function glow(parent, x, y, z, size, color = '#ffd08a') {
   s.position.set(x, y, z); s.scale.set(size, size, 1); parent.add(s); return s;
 }
 function pool(parent, x, y, z, r, color = '#ffcf8a', rot = [-PI / 2, 0, 0]) {   // additive light pool decal (fake lighting, cheap)
-  const m = new THREE.Mesh(new THREE.CircleGeometry(r, 32), new THREE.MeshBasicMaterial({ map: glowTex, color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+  const m = new THREE.Mesh(new THREE.CircleGeometry(r, 32), new THREE.MeshBasicMaterial({ map: glowTex, color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
   m.position.set(x, y, z); m.rotation.set(...rot); parent.add(m); return m;
 }
 
@@ -212,7 +215,7 @@ function house(setName, x, z, side = 1, o = {}) {
   const poolF = pool(g, 1.2, .52, 2.4, 4.2); poolF.material.opacity = 0;
   const poolW = pool(g, .4, 4.2, .32, 3.4, '#ffcf8a', [0, 0, 0]); poolW.material.opacity = 0;
   // path to the sidewalk, lawn mailbox
-  box(g, walkMat(), 2.6, .02, 9.2, 2.6, .1, 7.6, { cast: false });
+  box(g, walkMat(), 2.6, .07, 9.2, 2.6, .1, 7.6, { cast: false });   // top .12
   if (o.mailbox !== false) { box(g, plastic('#6b4a2a'), -4.5, 1.3, 11.5, .25, 2.6, .25); box(g, plastic(o.mailColor || '#3d5f8f'), -4.5, 2.8, 11.5, .8, .7, 1.4); }
   const toSet = (lx, lz) => side === 1 ? [x - lx, z - lz] : [x + lx, z + lz];
   const rect = (lx0, lx1, lz0, lz1, y) => { const a = toSet(lx0, lz0), b = toSet(lx1, lz1); set.userData.floors.push({ x0: Math.min(a[0], b[0]), x1: Math.max(a[0], b[0]), z0: Math.min(a[1], b[1]), z1: Math.max(a[1], b[1]), y }); };
@@ -238,8 +241,8 @@ function shop(setName, x, z, side = 1, o = {}) {
   const signM = plastic('#ffffff', { map: canvasTex(512, 128, (c, w, h) => { c.fillStyle = '#fff6e0'; c.fillRect(0, 0, w, h); c.fillStyle = '#b8322a'; c.font = '700 92px Poppins, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.sign || 'PIZZA', w / 2, h / 2 + 6); }), emissive: '#ffffff', ei: .6 }).clone();
   signM.emissiveMap = signM.map; signM.userData.k = .8; winMats.push(signM);
   box(g, signM, 0, 8.9, .35, 10, 2.5, .3, { cast: false });
-  glow(g, -2.5, 3.6, 1.2, 12, '#ffcf8a'); pool(g, -1, .07, 4, 8, '#ffcf8a');
-  box(g, walkMat(), 0, .02, 4.5, Wd, .1, 9, { cast: false });
+  glow(g, -2.5, 3.6, 1.2, 12, '#ffcf8a'); pool(g, -1, .17, 4, 8, '#ffcf8a');
+  box(g, walkMat(), 0, .07, 4.5, Wd, .1, 9, { cast: false });
   return { g, set, x, z, side };
 }
 function tree(setName, x, z, s = 1, o = {}) {
@@ -256,7 +259,7 @@ function lamp(setName, x, z, side = 1) {
   const m = plastic('#fff6dc', { emissive: '#ffe0a0', ei: 1 }); m.userData.k = 1.2; lampMats.push(m);
   box(g, m, 0, 9.7, side * -1.8, .9, .35, .9, { cast: false });
   const halo = glow(g, 0, 9.5, side * -1.8, 4, '#ffdca0'); halo.userData.lamp = true;
-  const p = pool(g, 0, .07, side * -1.8, 5.5, '#ffd9a0'); p.userData.lamp = true;
+  const p = pool(g, 0, .45, side * -1.8, 5.5, '#ffd9a0');   // on the sidewalk (top .4) p.userData.lamp = true;
   set.userData.lamps = (set.userData.lamps || []).concat([{ halo, pool: p }]);
   return g;
 }
@@ -275,6 +278,7 @@ function car(setName, x, z, color = '#c0392b', yaw = 0) {
 function room(setName, o = {}) {
   // an interior: floor, three walls, a front wall with a window (looking out to the night), skirting, a rug, a lamp
   const set = SET(setName), w = o.w || 22, d = o.d || 18, h = o.h || 11;
+  for (const c of set.children) if (c.userData.ground) c.visible = false;   // no grass under the floor (both tops were y 0: they flickered)
   const wallM = plastic(o.wall || '#e9d8c0', { map: noiseTex('#ffffff', 51, [1, 1], 0), rough: .85 }), floorM = plastic(o.floor || '#9a6b45', { map: noiseTex('#ffffff', 52, [1, 1], 14), rough: .7 });
   box(set, floorM, 0, -.25, 0, w, .5, d, { cast: false }); box(set, plastic('#f2eee6'), 0, h + .25, 0, w, .5, d, { cast: false });
   box(set, wallM, 0, h / 2, d / 2, w, h, .5); box(set, wallM, -w / 2, h / 2, 0, .5, h, d); box(set, wallM, w / 2, h / 2, 0, .5, h, d);
@@ -306,10 +310,10 @@ function tableLamp(setName, x, y, z) {
 function street(setName, o = {}) {
   // a straight street along x: road (z -6..6) with a dashed centre line, kerbs, sidewalks, lawns; houses on both sides
   const set = SET(setName), len = o.len || 220;
-  box(set, roadMat(), 0, .02, 0, len, .1, 12, { cast: false });
+  box(set, roadMat(), 0, .01, 0, len, .1, 12, { cast: false });   // top .06 (grass top 0)
   const dash = plastic('#e8c33a', { rough: .6 });
-  for (let x = -len / 2; x < len / 2; x += 6) box(set, dash, x, .08, 0, 3, .02, .3, { cast: false });
-  for (const s of [1, -1]) { box(set, plastic('#9a978f'), 0, .25, s * 6.3, len, .5, .6, { cast: false }); box(set, walkMat(), 0, .2, s * 8.6, len, .4, 4, { cast: false, uvWorld: 4 }); }
+  for (let x = -len / 2; x < len / 2; x += 6) box(set, dash, x, .09, 0, 3, .02, .3, { cast: false });
+  for (const s of [1, -1]) { box(set, plastic('#9a978f'), 0, .25, s * 6.3, len, .5, .6, { cast: false }); box(set, walkMat(), 0, .2, s * 8.6, len, .4, 4, { cast: false, uvWorld: 4 }); set.userData.floors.push({ x0: -len / 2, x1: len / 2, z0: Math.min(s * 6.6, s * 10.6), z1: Math.max(s * 6.6, s * 10.6), y: .4 }); }   // people stand ON the sidewalk
   const out = [];
   for (const hh of o.houses || []) out.push(house(set, hh.x, hh.side * 22, hh.side, hh));
   for (const lx of o.lamps || []) lamp(set, lx.x ?? lx, (lx.side ?? 1) * 11.2, lx.side ?? 1);
@@ -339,7 +343,8 @@ function drawFace(g, w, h, L, expr, blink) {
   if (expr === 'determined') brow(1, ey - 21, 5);
   if (expr === 'surprised') brow(1, ey - 30, 0);
   g.beginPath(); g.lineWidth = 5.5;
-  if (expr === 'grin' || expr === 'laugh') { g.moveTo(cx - 24, my - 6); g.quadraticCurveTo(cx, my + 4, cx + 24, my - 6); g.quadraticCurveTo(cx, my + 34, cx - 24, my - 6); g.fill(); g.fillStyle = '#d65a5a'; g.beginPath(); g.ellipse(cx, my + 12, 11, 5, 0, 0, 2 * PI); g.fill(); }
+  if (expr === 'laugh') { g.lineWidth = 7; g.moveTo(cx - 26, my - 8); g.quadraticCurveTo(cx, my + 20, cx + 26, my - 8); g.stroke(); }
+  else if (expr === 'grin') { g.moveTo(cx - 24, my - 6); g.quadraticCurveTo(cx, my + 4, cx + 24, my - 6); g.quadraticCurveTo(cx, my + 34, cx - 24, my - 6); g.fill(); g.fillStyle = '#d65a5a'; g.beginPath(); g.ellipse(cx, my + 12, 11, 5, 0, 0, 2 * PI); g.fill(); }
   else if (expr === 'smile' || expr === 'hopeful') { g.moveTo(cx - 18, my - 3); g.quadraticCurveTo(cx, my + 13, cx + 18, my - 3); g.stroke(); }
   else if (expr === 'sad' || expr === 'cry') { g.moveTo(cx - 15, my + 7); g.quadraticCurveTo(cx, my - 5, cx + 15, my + 7); g.stroke(); }
   else if (expr === 'worried') { g.moveTo(cx - 14, my + 4); g.quadraticCurveTo(cx - 5, my - 2, cx, my + 3); g.quadraticCurveTo(cx + 6, my + 7, cx + 14, my); g.stroke(); }
@@ -378,14 +383,20 @@ function clothTex(L, part, face) {
       if (part === 'legU' && front) { g.fillStyle = shade(L.pants, .85); g.fillRect(w * .1, h * .05, w * .25, h * .18); }
       if (part === 'legL') { g.fillStyle = L.shoes; g.fillRect(0, h * .62, w, h * .38); g.fillStyle = '#f4f1ea'; g.fillRect(0, h * .88, w, h * .08); if (face !== 2 && face !== 3) { g.fillStyle = L.shoeMark || '#d33'; g.fillRect(w * .62, h * .72, w * .22, h * .07); } }
     }
-  });
+  }, { scale: 2 });
 }
 function partMats(L, part) { return [0, 1, 2, 3, 4, 5].map((f) => plastic(L.shirt, { map: clothTex(L, part, f), rough: .66 })); }
+const blobTex = canvasTex(128, 128, (g) => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(0,0,0,.85)'); r.addColorStop(.55, 'rgba(0,0,0,.45)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); });
 const actors = {};
 function person(id, look) {
   const L = { skin: SKINS.warm, shirt: '#3d7cc9', shirtStyle: 'tee', pants: '#2f3a52', shoes: '#2a2a2e', hair: 'short', hairColor: '#3b2a20', scale: 1, ...look };
   if (SKINS[L.skin]) L.skin = SKINS[L.skin];
-  const root = new THREE.Group(); root.scale.setScalar(L.scale); scene.add(root);
+  const lift = (hex, k) => { const c = new THREE.Color(hex), y = .2126 * c.r + .7152 * c.g + .0722 * c.b; return y < .045 ? '#' + c.lerp(new THREE.Color('#5c6478'), k).getHexString() : hex; };
+  L.shirt = lift(L.shirt, .45); L.pants = lift(L.pants, .45); L.shoes = lift(L.shoes, .3); L.hairColor = lift(L.hairColor, .25);
+  const root = new THREE.Group(); root.scale.setScalar(L.scale); root.rotation.order = 'YXZ'; scene.add(root);
+  // contact shadow on the ground: stays down when the actor floats, so a lift reads at once
+  const blob = new THREE.Mesh(new THREE.CircleGeometry(1, 32), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
+  blob.rotation.x = -PI / 2; blob.renderOrder = 1; scene.add(blob);
   const hips = new THREE.Group(); hips.position.y = 2; root.add(hips);
   const waist = new THREE.Group(); waist.position.y = .6; hips.add(waist);
   box(hips, partMats(L, 'torsoL'), 0, .3, 0, 2, .6, 1);
@@ -397,7 +408,7 @@ function person(id, look) {
   for (let i = 0; i <= 6; i++) { const a = i / 6 * PI / 2; prof.push(new THREE.Vector2(r - rc + rc * Math.cos(a), hh - rc + rc * Math.sin(a))); } prof.push(new THREE.Vector2(0.001, hh));
   const headGeo = new THREE.LatheGeometry(prof, 40, PI, 2 * PI);
   { const P = headGeo.attributes.position, UV = headGeo.attributes.uv; for (let i = 0; i < P.count; i++) UV.setY(i, clamp((P.getY(i) + hh) / (2 * hh), 0, 1)); }   // cylindrical v: the face fills the side, not 6 % of it
-  const faces = {}; const faceTex = (expr, bl) => faces[expr + bl] ??= canvasTex(512, 256, (g, w, h) => drawFace(g, w, h, L, expr, bl));
+  const faces = {}; const faceTex = (expr, bl) => faces[expr + bl] ??= canvasTex(512, 256, (g, w, h) => drawFace(g, w, h, L, expr, bl), { scale: 3 });   // sharp in close-ups
   const headMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: faceTex('neutral', false), roughness: .55 });
   const head = shadowy(new THREE.Mesh(headGeo, headMat)); head.position.y = .1 + hh; neck.add(head);
   hairFor(head, L);
@@ -411,7 +422,7 @@ function person(id, look) {
   const armR = limb(waist, -1.5, 1.4, 'arm'), armL = limb(waist, 1.5, 1.4, 'arm');
   const legR = limb(hips, -.5, 0, 'leg'), legL = limb(hips, .5, 0, 'leg');
   if (L.prop) propFor(L.prop, armR, armL, waist);
-  const a = { id, L, root, hips, waist, neck, head, headMat, faceTex, armR, armL, legR, legL, acts: [], track: null, blinkSeed: Object.keys(actors).length * 7 + 3, set: null };
+  const a = { id, L, root, blob, hips, waist, neck, head, headMat, faceTex, armR, armL, legR, legL, acts: [], track: null, blinkSeed: Object.keys(actors).length * 7 + 3, set: null };
   actors[id] = a; return a;
 }
 function hairFor(head, L) {
@@ -488,7 +499,7 @@ function actAt(a, t) { let cur = null, prev = null; for (const x of a.acts) { if
 
 function poseFor(a, act, t, r) {
   // joint angles {hips:[x,y], waist:[x,y,z], neck:[x,y], aR:[x,z], eR, aL, eL, lR, kR, lL, kL, y (root lift)}
-  const P = { hx: 0, wx: 0, wy: 0, wz: 0, nx: 0, ny: 0, aRx: 0, aRz: 0, eR: -.1, aLx: 0, aLz: 0, eL: -.1, lR: 0, kR: 0, lL: 0, kL: 0, y: 0 };
+  const P = { hx: 0, wx: 0, wy: 0, wz: 0, nx: 0, ny: 0, aRx: 0, aRz: 0, eR: -.1, aLx: 0, aLz: 0, eL: -.1, lR: 0, kR: 0, lL: 0, kL: 0, y: 0, tilt: 0, roll: 0 };
   const breathe = Math.sin(t * 2.1 + a.blinkSeed) * .025;
   const kind = r.mode === 'walk' || r.mode === 'run' ? r.mode : (act?.do || 'idle');
   const lt = t - (act?.t ?? 0);
@@ -510,19 +521,35 @@ function poseFor(a, act, t, r) {
     case 'sit': { P.lR = -1.57; P.lL = -1.57; P.kR = 1.57; P.kL = 1.57; P.y = -(act.drop ?? 1.15); P.aRx = -.55; P.aLx = -.55; P.eR = -.5; P.eL = -.5; P.wx = act.slump ? .25 : 0; P.nx = act.slump ? .3 : 0; break; }
     case 'shrug': { const k = Math.sin(clamp(lt / .7, 0, 1) * PI); P.aRz = -.45 * k; P.aLz = .45 * k; P.eR = -1.2 * k; P.eL = -1.2 * k; P.nx = -.1 * k; break; }
     case 'talk': { P.aRx = -.5 - Math.sin(lt * 4) * .2; P.eR = -.9; P.aLx = -.2; P.eL = -.3; P.ny = Math.sin(lt * 1.7) * .12; break; }
+    case 'float': { P.aRz = -1.15 + Math.sin(lt * 3) * .2; P.aLz = 1.15 - Math.sin(lt * 3) * .2; P.eR = -.25; P.eL = -.25; P.wz = Math.sin(lt * 1.3) * .05; P.nx = .15; break; }   // arms out, balancing
+    case 'flail': { const w = lt * 7; P.aRx = -1.3 + Math.sin(w) * 1.1; P.aLx = -1.3 + Math.sin(w + PI) * 1.1; P.aRz = -.5; P.aLz = .5; P.eR = -.4; P.eL = -.4;
+      P.lR = -.2 + Math.sin(lt * 6) * .5; P.lL = -.2 - Math.sin(lt * 6) * .5; P.kR = .5; P.kL = .5; P.wz = Math.sin(lt * 3) * .1; P.wx = -.08; break; }
+    case 'laugh': { const q = lt * 15, k = smooth(0, .2, lt); P.wx = (-.2 + Math.sin(q) * .06) * k; P.nx = (-.32 + Math.sin(q) * .08) * k; P.y = Math.abs(Math.sin(lt * 7.5)) * .1 * k;
+      P.aRx = -.5 * k; P.aRz = .3 * k; P.eR = -1.6 * k; P.aLx = -.55 * k; P.aLz = -.25 * k; P.eL = (-1.5 + Math.sin(q) * .12) * k; break; }   // head back, hands on the belly, shaking
+    case 'fall': { const k = easeIO(clamp(lt / .35, 0, 1)); P.tilt = (act.tilt ?? 1.45) * k; P.aRx = -2.8 * k; P.aLx = -2.8 * k; P.lR = .2 * k; P.lL = .3 * k; P.kR = .4 * k; P.kL = .2 * k;
+      if (lt > .45) { P.kR += Math.max(0, Math.sin(lt * 9)) * .6; P.kL += Math.max(0, Math.sin(lt * 9 + 1.5)) * .6; } break; }   // face first, legs kicking
+    case 'tug': { const q = Math.max(0, Math.sin(lt * 7)); P.aRx = -2.7 + q * .5; P.aLx = -2.7 + q * .5; P.aRz = .15; P.aLz = -.15; P.eR = -.3; P.eL = -.3; P.wx = -.1 - q * .08; break; }
+    case 'eat': { P.aRx = -1.25 - Math.max(0, Math.sin(lt * 6)) * .25; P.eR = -1.75; P.aRz = .35; P.nx = .05; break; }
+    case 'reachup': { const k = smooth(0, .2, lt); P.aRx = -2.9 * k; P.aLx = -2.9 * k; P.aRz = .12; P.aLz = -.12; P.eR = -.1; P.eL = -.1; P.nx = -.45 * k; P.y = Math.max(0, Math.sin(lt * 9 + a.blinkSeed)) * .45 * k; break; }   // jumping, arms up
+    case 'fly': { P.aRx = -3.0; P.aLx = -3.0; P.aRz = .1; P.aLz = -.1; P.eR = 0; P.eL = 0; P.lR = .05; P.lL = -.05; P.kR = .1; P.kL = .1; break; }   // shooting up, arms overhead
+    case 'hold': { P.aRx = -1.1; P.aLx = -1.1; P.eR = -.5; P.eL = -.5; P.aRz = .25; P.aLz = -.25; break; }
+    case 'gasp': { const k = smooth(0, .2, lt); P.aRx = -2.2 * k; P.aRz = .55 * k; P.eR = -1.9 * k; P.aLx = -2.2 * k; P.aLz = -.55 * k; P.eL = -1.9 * k; P.wx = -.12 * k; break; }   // hands to the cheeks
     case 'look': case 'stand': case 'idle': default: { P.aRz = .05; P.aLz = -.05; break; }
   }
+  if ((r.lift ?? 0) > .4 && kind !== 'sit' && kind !== 'fall' && kind !== 'flail' && kind !== 'fly') {   // off the ground: legs dangle, the body bobs
+    const w = Math.sin(t * 2.2 + a.blinkSeed); P.lR = -.18 + w * .13; P.lL = -.06 - w * .13; P.kR = .38; P.kL = .26; P.y += Math.sin(t * 2 + a.blinkSeed) * .15; }
   P.wx += breathe * .5; P.aRz += breathe * .4; P.aLz -= breathe * .4;
   if (act?.lookUp) P.nx -= act.lookUp * DEG;
   if (act?.lookDown) P.nx += act.lookDown * DEG;
   return P;
 }
-const POSE_KEYS = ['hx', 'wx', 'wy', 'wz', 'nx', 'ny', 'aRx', 'aRz', 'eR', 'aLx', 'aLz', 'eL', 'lR', 'kR', 'lL', 'kL', 'y'];
+const POSE_KEYS = ['hx', 'wx', 'wy', 'wz', 'nx', 'ny', 'aRx', 'aRz', 'eR', 'aLx', 'aLz', 'eL', 'lR', 'kR', 'lL', 'kL', 'y', 'tilt', 'roll'];
 function updateActor(a, t, setName) {
   const r = rootAt(a, t);
-  a.root.visible = !!r && (r.set || a.homeSet) === setName && !actAt(a, t).cur?.hidden;
+  a.root.visible = !!r && (r.set || a.homeSet) === setName && !actAt(a, t).cur?.hidden; a.blob.visible = a.root.visible;
   if (!a.root.visible) return;
   const { cur, prev } = actAt(a, t);
+  const lift = cur?.rise ? lerp(prev?.lift ?? 0, cur.lift ?? 0, easeIO((t - cur.t) / cur.rise)) : (cur?.lift ?? 0); r.lift = lift;
   let P = poseFor(a, cur, t, r);
   const blendT = cur ? t - cur.t : 9;
   if (prev && blendT < .28 && !(r.mode === 'walk' || r.mode === 'run')) {
@@ -531,9 +558,10 @@ function updateActor(a, t, setName) {
   }
   const set = sets[setName];
   let fy = 0; for (const f of set.userData.floors) if (r.pos.x >= f.x0 && r.pos.x <= f.x1 && r.pos.z >= f.z0 && r.pos.z <= f.z1) fy = Math.max(fy, f.y);
-  const lift = cur?.rise ? lerp(prev?.lift ?? 0, cur.lift ?? 0, easeIO((t - cur.t) / cur.rise)) : (cur?.lift ?? 0);
   a.root.position.set(set.userData.ox + r.pos.x, fy + r.pos.y + P.y * a.L.scale + lift, set.userData.oz + r.pos.z);
-  a.root.rotation.y = r.yaw;
+  a.root.rotation.set(P.tilt, r.yaw, P.roll);
+  const up = Math.max(0, lift + P.y * a.L.scale); a.blob.position.set(a.root.position.x, fy + .03, a.root.position.z); a.blob.scale.setScalar((1.35 + up * .05) * a.L.scale);
+  a.blob.material.opacity = .55 * clamp(1 - up / 22, .15, 1) * (P.tilt > .5 ? 0 : 1);
   a.hips.rotation.x = P.hx; a.waist.rotation.set(P.wx, P.wy, P.wz); a.neck.rotation.set(P.nx, P.ny, 0);
   a.armR.j.rotation.set(P.aRx, 0, P.aRz); a.armR.k.rotation.x = P.eR; a.armL.j.rotation.set(P.aLx, 0, P.aLz); a.armL.k.rotation.x = P.eL;
   a.legR.j.rotation.x = P.lR; a.legR.k.rotation.x = P.kR; a.legL.j.rotation.x = P.lL; a.legL.k.rotation.x = P.kL;
@@ -546,7 +574,7 @@ function updateActor(a, t, setName) {
   }
   // face: the action's face, automatic blinks
   const expr = cur?.face || a.L.face || 'neutral';
-  const bt = (t + hash(a.blinkSeed, 1) * 3) % 3.4; const blink = expr !== 'sleep' && expr !== 'cry' && expr !== 'laugh' && bt < .12;
+  const bt = (t + hash(a.blinkSeed, 1) * 3) % 3.4; const blink = !cur?.noBlink && expr !== 'sleep' && expr !== 'cry' && expr !== 'laugh' && bt < .12;
   const tex = a.faceTex(expr, blink); if (a.headMat.map !== tex) { a.headMat.map = tex; a.headMat.needsUpdate = true; }
 }
 
@@ -646,8 +674,9 @@ function seek(t) {
   if (s.roll) camera.rotateZ(s.roll * DEG);
   // shadow camera fitted around the look point; practical point lights from the shot
   const sd = V(...(L.moon ? [.5, .7, -.4] : L.sun)).normalize();
-  sun.target.position.copy(cm.look); sun.position.copy(cm.look).addScaledVector(sd, 120);
-  const ext = s.ext ?? 26; Object.assign(sun.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext, near: 1, far: 300 }); sun.shadow.camera.updateProjectionMatrix();
+  const ext = s.ext ?? 26, tx = 2 * ext / sun.shadow.mapSize.x, fw = sd.clone().negate(), rt = V(0, 1, 0).cross(fw).normalize(), upv = fw.clone().cross(rt).normalize(), sc = cm.look.clone();
+  sc.addScaledVector(rt, Math.round(sc.dot(rt) / tx) * tx - sc.dot(rt)).addScaledVector(upv, Math.round(sc.dot(upv) / tx) * tx - sc.dot(upv));
+  sun.target.position.copy(sc); sun.position.copy(sc).addScaledVector(sd, 120); Object.assign(sun.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext, near: 1, far: 300 }); sun.shadow.camera.updateProjectionMatrix();
   pts.forEach((p, i) => { const q = s.lights?.[i]; if (q) { const set = sets[s.set]; const lv = q.house ? lightLevel(lightKeys.find((x) => x.h === q.house) || { keys: [] }, t) : 1; p.position.set(set.userData.ox + q.at[0], q.at[1], set.userData.oz + q.at[2]); p.intensity = (q.i ?? 30) * lv; p.distance = q.r ?? 18; p.color.set(q.color || '#ffc27a'); } else p.intensity = 0; });
   sky.position.copy(camera.position);
   // grade, flash, fade
