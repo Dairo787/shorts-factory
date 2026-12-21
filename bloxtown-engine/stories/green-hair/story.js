@@ -112,7 +112,7 @@ act(stone, [...hidden('school', [0, -12.5], 0, t[3]), { t: t[3], do: 'idle', fac
   { t: t[8], do: 'point', face: 'determined', yaw: 17 }, { t: tStared, do: 'idle', face: 'determined', yaw: 17 }, { t: t[10], do: 'idle', face: 'smile', yaw: 0 },
   { t: tTug - .05, do: 'idle', face: 'worried', yaw: 0 }, { t: tOff, do: 'gasp', face: 'worried', hair: GREEN }, { t: t[13] + .5, do: 'shrug', face: 'worried' }]);
 // Sam: promises to walk the dog, plays games instead, wakes up green, the cap in the wind, the assembly
-act(sam, [...hidden('home', [.6, 0], -20, t[5]), { t: t[5], do: 'talk', face: 'smile' },
+act(sam, [...hidden('home', [2.2, -1.6], -20, t[5]), { t: t[5], do: 'talk', face: 'smile' },
   { t: tPlayed - .02, do: 'place', set: 'home', at: [0, 1.5], yaw: 0 }, { t: tPlayed, do: 'sit', drop: .2, face: 'smile', arms: 'hold' },
   { t: t[6] - .02, do: 'place', set: 'home', at: [-6, -5.4], yaw: 0, hair: GREEN, poof: false }, { t: t[6], do: 'sit', legsOut: true, face: 'sleep', arms: 'stretch' },
   { t: T('green', 4) - .1, do: 'sit', legsOut: true, face: 'worried', arms: 'gasp' },
@@ -121,7 +121,7 @@ act(sam, [...hidden('home', [.6, 0], -20, t[5]), { t: t[5], do: 'talk', face: 's
   { t: t[8] - .02, do: 'place', set: 'school', at: [3, -2.6], yaw: 180 }, { t: t[8], do: 'sad', face: 'worried' }, { t: t[11], do: 'idle', face: 'worried' },
   { t: tOff + .2, do: 'cheer', face: 'smile' }]);
 // B, the narrator: watches Sam promise; at the assembly; walks up on stage, tugs, holds the wig, asks the viewer
-act(B, [...hidden('home', [-1.6, 4.2], 160, t[5]), { t: t[5], do: 'idle', face: 'neutral', look: [.6, 4, 0] },
+act(B, [...hidden('home', [-1.6, 4.2], 160, t[5]), { t: t[5], do: 'idle', face: 'neutral', look: [2.2, 4, -1.6] },
   { t: t[8] - .02, do: 'place', set: 'school', at: [1, -4.2], yaw: 180 }, { t: t[8], do: 'idle', face: 'worried' }, { t: tStared, do: 'look', face: 'worried', look: [3, 4, -2.6], yaw: 120 },
   { t: t[10], do: 'idle', face: 'determined', yaw: 180 },
   { t: t[11], do: 'walk', path: [[2, -7.8], [2, -10.2], [1.35, -12.5]], speed: 4.6, face: 'determined', endYaw: -90 },
@@ -149,7 +149,7 @@ S(T('perfect'), 'school', { on: 'stone', at: 'head', size: 'close', side: 0, mov
 // L4 he promised a giant swimming pool
 S(t[4], 'school', { pos: [2.4, 7.2, 1.5], look: [2.2, 4.4, -13.4], pos2: [2.4, 7, .6], fov: 46 }, { ext: 30, tag: 'POOL SOON, the kids cheer' });
 // L5 Sam promises; the dog waits; video games instead
-S(t[5], 'home', { pos: [2.6, 4.6, 5.6], look: [-.2, 3.6, .6], pos2: [2.4, 4.5, 5], fov: 46 }, { ext: 22, lights: homeL, tag: 'Sam promises (B listens)' });
+S(t[5], 'home', { pos: [3.4, 4.6, 5.4], look: [2, 3.6, -1.4], pos2: [3.3, 4.5, 4.8], fov: 46 }, { ext: 22, lights: homeL, tag: 'Sam promises (B listens)' });
 S(T('dog'), 'home', { pos: [4, 3.6, 7.6], look: [-1.2, 1.8, 3.8], pos2: [3.6, 3.4, 7.2], fov: 46 }, { ext: 22, lights: homeL, tag: 'the dog with its leash' });
 S(tPlayed, 'home', { pos: [3, 4.8, 6.6], look: [0, 3, 1.5], pos2: [2.7, 4.7, 6.1], fov: 44 }, { ext: 22, lights: [{ ...homeL[0], i: 14 }, tvL], tag: 'video games, the dog waits' });
 // L6 the next morning he wakes up green as a pickle
