@@ -24,7 +24,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = 'Dairo787/shorts-factory'
 CH = json.loads((HERE / 'channels.json').read_text())['channels']
-YT_SCOPES = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly'
+# yt-analytics.readonly: agents/metrics.py reads each video's numbers with the same token (one consent covers both)
+YT_SCOPES = ('https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly '
+             'https://www.googleapis.com/auth/yt-analytics.readonly')
 
 
 def secret_name(kind, style):
@@ -80,8 +82,13 @@ def yt_title(t):
 
 
 # ---------- YouTube ----------
+def known(style):
+    """Connecting is not posting: every style may be connected; channel() still gates every post."""
+    if style not in CH: sys.exit(f'unknown style {style}')
+
+
 def yt_connect(style, client_file):
-    channel(style, public=False)
+    known(style)
     c = json.loads(Path(client_file).expanduser().read_text())
     c = c.get('installed') or c.get('web') or c
     cid, csec = c['client_id'], c['client_secret']
@@ -141,7 +148,7 @@ IG = 'https://graph.instagram.com'
 
 
 def ig_connect(style):
-    channel(style, public=False)
+    known(style)
     tok = getpass.getpass(f'Paste the Instagram token for {CH[style]["name"]} (it will not be shown): ').strip()
     _, _, me = http('GET', f'{IG}/me?' + urllib.parse.urlencode(dict(fields='user_id,username,account_type', access_token=tok)))
     gh_secret_set(secret_name('IG_TOKEN', style), tok)

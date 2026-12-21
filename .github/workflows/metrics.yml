@@ -1,0 +1,25 @@
+# Daily: stores each posted video's real numbers at 48 h, 7 d and 28 d (agents/metrics.py -> performance/videos.jsonl,
+# format in writing-standard/performance-review.md section 7). Free official APIs only; nothing is estimated.
+name: metrics
+on:
+  schedule: [{ cron: '23 7 * * *' }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: metrics, cancel-in-progress: false }
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SECRETS_JSON: ${{ toJSON(secrets) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: pull the numbers
+        run: python3 agents/metrics.py run
+      - name: keep them
+        if: always()
+        run: |
+          git add performance/videos.jsonl 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git -c user.name=metrics-bot -c user.email=metrics-bot@users.noreply.github.com commit -q -m "Metrics snapshots [skip ci]"
+          for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && exit 0; sleep 5; done; exit 1
