@@ -63,7 +63,7 @@ jobs:
         run: |
           for s in ${{ steps.pick.outputs.videos }}; do rm -f minecraft/$s/narration/voice.wav minecraft/$s/narration/ESTIMATE
             case "$ENGINE" in
-              inworld) python3 agents/narrate.py make minecraft/$s --voice "$VOICE" ;;
+              inworld) python3 agents/narrate.py make minecraft/$s --voice "$VOICE" --one-take ;;
               kokoro) python3 agents/narrate_kokoro.py verify "$VOICE" && python3 agents/narrate_kokoro.py make minecraft/$s --profile "$VOICE" ;;
               *) echo "::error::minecraft/voice.json: unknown engine '$ENGINE'"; exit 1 ;;
             esac
@@ -95,7 +95,9 @@ jobs:
         run: |
           LIVE=$(python3 -c "import json; print(json.load(open('agents/channels.json'))['channels']['minecraft'].get('live', False))")
           MANUAL=$([ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.post }}" != true ] && echo yes || true)
-          if [ "$LIVE" = True ] && [ -z "$MANUAL" ]; then echo "platforms=youtube instagram tiktok" >> "$GITHUB_OUTPUT"; echo "privacy=public" >> "$GITHUB_OUTPUT"; echo "posting publicly"
+          DEAD=""; for s in ${{ steps.pick.outputs.videos }}; do python3 agents/dead_air.py minecraft/$s || DEAD="$DEAD $s"; done
+          if [ -n "$DEAD" ]; then echo "::error::silence over 1 s between words in:$DEAD (agents/dead_air.py): nothing posted; fix the script and re-render"
+          elif [ "$LIVE" = True ] && [ -z "$MANUAL" ]; then echo "platforms=youtube instagram tiktok" >> "$GITHUB_OUTPUT"; echo "privacy=public" >> "$GITHUB_OUTPUT"; echo "posting publicly"
           elif [ "${{ inputs.youtube_private_test }}" = true ]; then echo "platforms=youtube" >> "$GITHUB_OUTPUT"; echo "privacy=private" >> "$GITHUB_OUTPUT"; echo "private YouTube test only"
           elif [ "$LIVE" = True ]; then echo "manual run without post: nothing posted"
           else echo "not live: nothing posted (owner approves the first video, then sets live: true)"; fi

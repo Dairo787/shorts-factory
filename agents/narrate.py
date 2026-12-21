@@ -2,7 +2,7 @@
 """WireFocus narration on GitHub Actions: script.txt -> Jessica (Inworld TTS) voice.wav + words.json. Standard library only.
 
     python3 agents/narrate.py check                 # is INWORLD_API_KEY accepted? (lists voices, no charge)
-    python3 agents/narrate.py make wirefocus/<slug> [--voice Mark]   # narration/{voice.wav,words.json,report.json,lines/}
+    python3 agents/narrate.py make wirefocus/<slug> [--voice Mark] [--one-take]   # narration/{voice.wav,words.json,report.json,lines/}
     python3 agents/narrate.py estimate wirefocus/<slug> # silent stand-in narration for still checks (no API call)
     python3 agents/narrate.py selftest
 
@@ -18,6 +18,7 @@ from pathlib import Path
 
 VOICE, MODEL, DELIVERY, SR, SPEED = 'Jessica', 'inworld-tts-2', 'BALANCED', 48000, 1.0
 PAUSE = {'sentence': 0.45, 'paragraph': 0.65, 'tail': 0.4}
+ONE_TAKE = False  # True (--one-take): ignore <pause> markers and blank lines, so no dead air between takes (owner 2026-12-22)
 EST_WPS = 2.93  # Jessica's measured pace (voices.json, 2026-12-12); used only by `estimate`
 
 
@@ -107,6 +108,7 @@ def make(vd, estimate=False):
     vd = Path(vd); out = vd / 'narration'; (out / 'lines').mkdir(parents=True, exist_ok=True)
     lines, para_after, extra = parse_script((vd / 'script.txt').read_text())
     assert lines, 'script.txt is empty'
+    if ONE_TAKE: para_after, extra = [False] * len(lines), [0.0] * len(lines)
     chunks, pcm, words, t0 = chunk_lines(lines, para_after, extra), [], [], 0.0
     for ci, ch in enumerate(chunks):
         toks = ' '.join(lines[i] for i in ch).split()
@@ -157,6 +159,7 @@ def selftest():
     ln, pa, ex = parse_script('One.\nTwo. <pause 0.4>\nThree.\n\nFour.\n')
     assert (ln, pa, ex) == (['One.', 'Two.', 'Three.', 'Four.'], [False, False, True, True], [0, 0.4, 0, 0])
     assert chunk_lines(ln, pa, ex) == [[0, 1], [2], [3]]
+    assert chunk_lines(ln, [False] * 4, [0.0] * 4) == [[0, 1, 2, 3]]  # ONE_TAKE
     st = script_times('Back in 1938, Roy'.split(), [('Back', 0, .2), ('in', .2, .3), ('Roy', 1.0, 1.2)], 1.3)
     assert st[2] == (0.3, 1.0) and st[3] == (1.0, 1.2), st
     import tempfile
@@ -173,6 +176,7 @@ if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
     if cmd == 'check': check()
     elif cmd == 'make':
+        if '--one-take' in sys.argv: ONE_TAKE = True
         if '--voice' in sys.argv: VOICE = sys.argv[sys.argv.index('--voice') + 1]  # approved: Jessica (default), Mark, Bryce
         assert VOICE in ('Jessica', 'Mark', 'Bryce'), f'voice {VOICE} is not an approved profile'  # owner picks: Changelog 46, 101
         make(sys.argv[2])

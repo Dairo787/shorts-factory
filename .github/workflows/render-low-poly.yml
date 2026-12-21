@@ -73,7 +73,7 @@ jobs:
         run: |
           for s in ${{ steps.pick.outputs.videos }}; do rm -f low-poly/$s/narration/voice.wav low-poly/$s/narration/ESTIMATE
             case "$ENGINE" in
-              inworld) python3 -c "import os, sys; sys.path.insert(0, 'agents'); import narrate; narrate.VOICE = os.environ['VOICE']; narrate.make(sys.argv[1])" low-poly/$s ;;
+              inworld) python3 -c "import os, sys; sys.path.insert(0, 'agents'); import narrate; narrate.VOICE = os.environ['VOICE']; narrate.ONE_TAKE = True; narrate.make(sys.argv[1])" low-poly/$s ;;
               kokoro) python3 agents/narrate_kokoro.py verify "$VOICE" && python3 agents/narrate_kokoro.py make low-poly/$s --profile "$VOICE" ;;
               qwen) python3 low-poly/engine/narrate_qwen.py make low-poly/$s "$VOICE" ;;
               *) echo "::error::low-poly/voice.json: unknown engine '$ENGINE'"; exit 1 ;;
@@ -106,7 +106,9 @@ jobs:
         run: |
           LIVE=$(python3 -c "import json; print(json.load(open('agents/channels.json'))['channels']['low-poly'].get('live', False))")
           MANUAL=$([ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.post }}" != true ] && echo yes || true)
-          if [ "$LIVE" = True ] && [ -z "$MANUAL" ]; then echo "platforms=youtube instagram tiktok" >> "$GITHUB_OUTPUT"; echo "privacy=public" >> "$GITHUB_OUTPUT"; echo "posting publicly"
+          DEAD=""; for s in ${{ steps.pick.outputs.videos }}; do python3 agents/dead_air.py low-poly/$s || DEAD="$DEAD $s"; done
+          if [ -n "$DEAD" ]; then echo "::error::silence over 1 s between words in:$DEAD (agents/dead_air.py): nothing posted; fix the script and re-render"
+          elif [ "$LIVE" = True ] && [ -z "$MANUAL" ]; then echo "platforms=youtube instagram tiktok" >> "$GITHUB_OUTPUT"; echo "privacy=public" >> "$GITHUB_OUTPUT"; echo "posting publicly"
           elif [ "${{ inputs.youtube_private_test }}" = true ]; then echo "platforms=youtube" >> "$GITHUB_OUTPUT"; echo "privacy=private" >> "$GITHUB_OUTPUT"; echo "private YouTube test only"
           elif [ "$LIVE" = True ]; then echo "manual run without post: nothing posted"
           else echo "not live: nothing posted (owner approves the first video, then sets live: true)"; fi
