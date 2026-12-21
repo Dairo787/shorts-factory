@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       channels: { description: 'style ids to check (empty = all 9)', required: false, default: '' }
+      ask: { description: 'look only: style[:n], e.g. low-poly:1 = ask OpenAI and print the answer in the log; no queue change, no replenish', required: false, default: '' }
 permissions: { contents: write }
 concurrency: { group: repo-writes, cancel-in-progress: false }
 jobs:
@@ -18,7 +19,7 @@ jobs:
         env: { OPENAI_API_KEY: '${{ secrets.OPENAI_API_KEY }}' }
         run: |
           if [ -z "$OPENAI_API_KEY" ]; then echo "::warning::OPENAI_API_KEY secret is not set yet: nothing requested"; exit 0; fi
-          python3 agents/topic_intel.py replenish ${{ inputs.channels }}
+          if [ -n "${{ inputs.ask }}" ]; then python3 agents/topic_intel.py ask "${{ inputs.ask }}"; else python3 agents/topic_intel.py replenish ${{ inputs.channels }}; fi
       - name: commit
         if: always()
         run: |

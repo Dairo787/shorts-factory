@@ -10,6 +10,7 @@ candidate: it still has to pass the channel's research, script and creative chec
     python3 agents/topic_intel.py replenish <style>:<n>    # request n for that queue now, however many are unused
     python3 agents/topic_intel.py reserve <style>          # take the oldest unused topic (prints it as JSON)
     python3 agents/topic_intel.py set <style> <topic id> <status> [note]
+    python3 agents/topic_intel.py ask <style>[:n]          # ask OpenAI for n (default 1) and only PRINT the answer: nothing is saved to the queue
     python3 agents/topic_intel.py selftest                 # dedupe and queue logic, no API call
 """
 from __future__ import annotations
@@ -154,6 +155,17 @@ def replenish(styles: list[str]) -> None:
         log('save', style, f"saved {len(keep)} topics; {counts(q)['unused']} unused now", batch=batch)
 
 
+def ask(arg: str) -> None:
+    """Owner's look-only request (2026-12-21): show exactly what OpenAI returns; the queue is never written."""
+    style, _, n = arg.partition(':'); q = load(style)
+    log('ask', style, f"asking for {n or 1} topic(s) to show the owner only; the queue is not changed")
+    proposals = request(style, q, int(n or 1))
+    _, drop = review(q, proposals, style)
+    print(json.dumps({'returned_by_openai': [{k: v for k, v in p.items() if k != '_source'} for p in proposals],
+                      'source': proposals[0]['_source'] if proposals else None,
+                      'duplicate_check': [{'title': p['title'], 'why': why} for p, why in drop]}, indent=1, ensure_ascii=False))
+
+
 def set_status(style: str, tid: str, status: str, note: str = '') -> dict:
     assert status in STATUSES, f'status must be one of {STATUSES}'
     q = load(style); t = next(t for t in q['topics'] if t['id'] == tid)
@@ -189,6 +201,8 @@ if __name__ == '__main__':
             log('check', s, json.dumps(counts(load(s))))
     elif cmd == 'replenish':
         replenish(args)
+    elif cmd == 'ask':
+        ask(args[0])
     elif cmd == 'reserve':
         print(json.dumps(reserve(args[0]), indent=1))
     elif cmd == 'set':
