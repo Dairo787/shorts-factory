@@ -120,8 +120,11 @@ jobs:
           for f in $L; do K=/tmp/keep/$(basename $f)
             if git cat-file -e HEAD:"$f" 2>/dev/null; then git diff --no-color HEAD -- "$f" | sed -n 's/^+\([^+]\)/\1/p' > $K; elif [ -f "$f" ]; then cp "$f" $K; else : > $K; fi
           done
+          # checkout -f below resets TRACKED files, so a re-render's new words.json/report.json would be lost: snapshot and restore them
+          for s in ${{ steps.pick.outputs.videos }}; do mkdir -p /tmp/keep/nar/$s; cp -R low-poly/$s/narration/. /tmp/keep/nar/$s/; done
           for i in 1 2 3; do
             git fetch -q origin main && git checkout -q -f -B main origin/main
+            for s in ${{ steps.pick.outputs.videos }}; do cp -R /tmp/keep/nar/$s/. low-poly/$s/narration/; done
             for f in $L; do mkdir -p "$(dirname $f)"; [ -f "$f" ] || touch "$f"; cat "/tmp/keep/$(basename $f)" >> "$f"; [ -s "$f" ] && git add "$f"; done
             for s in ${{ steps.pick.outputs.videos }}; do git add -f low-poly/$s/narration/words.json low-poly/$s/narration/report.json
               [ "${{ steps.voice.outputs.engine }}" = inworld ] && git add -f low-poly/$s/narration/lines; done
