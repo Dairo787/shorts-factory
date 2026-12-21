@@ -70,20 +70,19 @@ const mask = new Uint8Array(N); for (const w of words) for (let i = Math.round(w
 const pw = (x, m) => { const k = kw(x); let s = 0, n = 0; for (let i = 0; i < k.length; i++) if (!m || m[i]) { s += k[i] * k[i]; n++; } return s / n; };
 const Pv = pw(VO, mask), Pm = pw(music.subarray(0, Math.round(endT * SR)));
 music = gain(music, Math.sqrt(Pv / Pm));
-// near-silent beat in pauses clearly longer than the usual gap between lines (a <pause> in the script; the approved video
-// dipped the pause after L07 to 0.12)
+// no pause dips any more (owner 2026-12-21: dead air between sentences "quickly destroys the engagement"): the music keeps
+// playing through every gap and only ducks under speech. The gaps are still counted for the log line.
 const gaps = []; for (let l = 1; l <= Math.max(...words.map(w => w.line)); l++) { const a = words.filter(w => w.line === l - 1), b = words.filter(w => w.line === l);
   if (a.length && b.length) gaps.push([a[a.length - 1].e, b[0].s]); }
 const med = gaps.map(([a, b]) => b - a).sort((x, y) => x - y)[gaps.length >> 1] ?? 0, dips = gaps.filter(([a, b]) => b - a > med + .2);
-const dipAt = t => dips.reduce((g, [a, b]) => { const r = .15, k = t < a - r || t > b + r ? 0 : t < a ? (t - a + r) / r : t > b ? (b + r - t) / r : 1; return g * (1 - .88 * Math.sin(Math.PI / 2 * k) ** 2); }, 1);
 const env = new Float32Array(N); let e = 0;
 for (let i = 0; i < N; i++) { const a = Math.abs(VO[i]), c = a > e ? 1 - Math.exp(-1 / (.01 * SR)) : 1 - Math.exp(-1 / (.3 * SR)); e += (a - e) * c; env[i] = Math.min(1, e / .05); }
 shape(music, fades(.6, .3, DUR));
-const bed = music.map((x, i) => x * GAIN * dipAt(i / SR) * (1 - (1 - DUCK) * env[i]));
+const bed = music.map((x, i) => x * GAIN * (1 - (1 - DUCK) * env[i]));
 const mix = new Float32Array(N); let pk = 0;
 for (let i = 0; i < N; i++) { mix[i] = VO[i] + bed[i]; pk = Math.max(pk, Math.abs(mix[i])); }
 if (pk > .89) for (let i = 0; i < N; i++) mix[i] *= .89 / pk;  // keep headroom; the final mux normalises loudness anyway
 const under = 10 * Math.log10(Pv / pw(bed, mask));
 if (!mix.every(Number.isFinite) || !(under > 15 && under < 30)) throw new Error(`mix self-check failed: music ${under.toFixed(1)} dB under the voice`);
 writeWav(out, mix);
-console.log(`mix ${DUR.toFixed(2)} s: music ${under.toFixed(1)} dB under the voice while it speaks, ${dips.length} pause dips, music fades from the last word at ${endT.toFixed(2)} s, no end sting`);
+console.log(`mix ${DUR.toFixed(2)} s: music ${under.toFixed(1)} dB under the voice while it speaks, no pause dips (${dips.length} longer gaps keep the music), music fades from the last word at ${endT.toFixed(2)} s, no end sting`);

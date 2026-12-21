@@ -632,10 +632,35 @@ const EMPH = new Set(), EMPHI = new Set();
 // these narration words show in orange in the captions: emph('war', 'claimed') = every occurrence; emph(['pig', 5]) = the 5th only
 const emph = (...ws) => ws.forEach((w) => { if (!Array.isArray(w)) { EMPH.add(norm(w)); return; } const s0 = at(w[0], w[1]); EMPHI.add(words.findIndex((x) => x.s === s0 && norm(x.w) === norm(w[0]))); });
 let CHUNKS = [];
+// spoken years back to digits for the captions (owner 2026-12-21): "fourteen fifty-three," -> "1453,", "seven ninety-three" -> "793",
+// "nineteen hundred" -> "1900", "nineteen oh five" -> "1905". The script keeps years in words so the voice reads them right.
+const N19 = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const bare = (w) => w.toLowerCase().replace(/[^a-z-]/g, '');
+const n19 = (w) => N19.indexOf(bare(w)) + 1;   // 0 = not one..nineteen
+const n2d = (w) => { const b = bare(w), t = N19.indexOf(b) + 1; if (t >= 10) return t;   // a two-digit number word, 10..99, else 0
+  const m = b.match(/^([a-z]+)(?:-([a-z]+))?$/), k = m ? TENS.indexOf(m[1]) : -1, u = m && m[2] ? N19.indexOf(m[2]) + 1 : 0;
+  return k < 0 || (m[2] && !(u >= 1 && u <= 9)) ? 0 : 20 + 10 * k + u; };
+function joinYears(ws) {
+  const out = [];
+  for (let i = 0; i < ws.length; i++) {
+    const a = ws[i], b = ws[i + 1], c = ws[i + 2], h = n19(a.w), open = (w) => !/[,.;:!?]["')]*$/.test(w.w);
+    let y = 0, last = i;
+    if (h && b && open(a)) {
+      if (n2d(b.w)) { y = h * 100 + n2d(b.w); last = i + 1; }
+      else if (h >= 10 && bare(b.w) === 'hundred') { y = h * 100; last = i + 1; }
+      else if (h >= 10 && bare(b.w) === 'oh' && c && open(b) && n19(c.w) >= 1 && n19(c.w) <= 9) { y = h * 100 + n19(c.w); last = i + 2; }
+    }
+    if (!y) { out.push(a); continue; }
+    const z = ws[last]; out.push({ w: String(y) + z.w.replace(/^.*?([,.;:!?"')]*)$/, '$1'), s: a.s, e: z.e, line: a.line }); i = last;
+  }
+  return out;
+}
+if (joinYears([{ w: 'In' }, { w: 'fourteen' }, { w: 'fifty-three,' }, { w: 'nineteen' }, { w: 'oh' }, { w: 'five' }, { w: 'seven' }, { w: 'ninety-three.' }, { w: 'ten' }, { w: 'thousand' }, { w: 'fifteen' }, { w: 'hundred' }].map((x, i) => ({ ...x, s: i, e: i + 1 }))).map((x) => x.w).join(' ') !== 'In 1453, 1905 793. ten thousand 1500') throw new Error('joinYears self-check failed');
 function captions() {   // 1-3 words, at most 18 characters, break after punctuation (the approved video's caption rhythm)
   for (let i = 0; i < nLines; i++) {
     let cur = []; const push = () => { if (cur.length) CHUNKS.push(cur); cur = []; };
-    for (const w of lineWords(i)) {
+    for (const w of joinYears(lineWords(i))) {
       if (cur.length && (cur.length === 3 || [...cur, w].map((x) => x.w).join(' ').length > 18)) push();
       cur.push(w); if (/[,.;:!?]["')]*$/.test(w.w) && (cur.length > 1 || /[.!?]["')]*$/.test(w.w))) push();
     }
