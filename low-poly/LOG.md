@@ -1,6 +1,6 @@
 # Poly Jitter video log (newest last)
 
-Written by the daily Poly Jitter writer (`LOW-POLY.md`). Narration (Kokoro daniel), render and caption happen on GitHub; the owner gives the creative GO when watching. Areas: ancient civilizations, rulers, fallen empires, pirates, Vikings, wars and battles, everyday life, mysteries and remarkable moments (never 3 in a row from one).
+Written by the daily Poly Jitter writer (`LOW-POLY.md`). Narration (Inworld Bryce since 2026-12-21; Kokoro daniel before), render and caption happen on GitHub; the owner gives the creative GO when watching. Areas: ancient civilizations, rulers, fallen empires, pirates, Vikings, wars and battles, everyday life, mysteries and remarkable moments (never 3 in a row from one).
 
 | Date | Slug | Title | Area | Length | Topic | Review | Notes |
 |---|---|---|---|---|---|---|---|

@@ -1,5 +1,5 @@
-# Poly Jitter (low-poly style): narration by the voice in low-poly/voice.json (Kokoro daniel = bm_daniel 1.05, the owner's pick of
-# 2026-12-19, free on the runner; or an Inworld voiceId with secret INWORLD_API_KEY; or qwen:<speaker> = Qwen3-TTS CustomVoice,
+# Poly Jitter (low-poly style): narration by the voice in low-poly/voice.json (Inworld Bryce, the Cubic Curious voice, the owner's
+# pick of 2026-12-21, secret INWORLD_API_KEY, about $0.02 a minute; or a Kokoro profile, free on the runner; or qwen:<speaker> = Qwen3-TTS CustomVoice,
 # low-poly/engine/narrate_qwen.py; the dispatch input "voice" overrides it for one run), render (three.js through SwiftShader in
 # headless Chrome), caption, GitHub Release, the narration timing committed back, then posting through publish.yml. Posting happens
 # only when agents/channels.json marks low-poly "live" (the owner flips it after approving the first video); before that, only an

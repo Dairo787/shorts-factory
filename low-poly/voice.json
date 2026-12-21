@@ -1,5 +1,5 @@
 {
- "_note": "Poly Jitter narrator, read by render-low-poly.yml. Owner's pick 2026-12-19 (Changelog 106): Kokoro bm_daniel at 1.05 = profile 'daniel' in agents/narrate_kokoro.py, free on the runner; the run first checks that it reproduces the approved audition take. Switch without code changes: {\"engine\": \"kokoro\", \"voice\": \"<profile in agents/narrate_kokoro.py PROFILES>\"} or {\"engine\": \"inworld\", \"voice\": \"<Inworld voiceId>\"} (agents/narrate.py settings; paid from the Inworld credit).",
- "engine": "kokoro",
- "voice": "daniel"
+ "_note": "Poly Jitter narrator, read by render-low-poly.yml. Owner's pick 2026-12-21: Inworld Bryce, the Cubic Curious voice (agents/narrate.py settings: inworld-tts-2, BALANCED, rate 1.0, 48 kHz; paid from the Inworld credit, about $0.02 a minute; a take already in narration/lines is reused, never paid twice). Replaced Kokoro daniel (bm_daniel 1.05, owner's pick 2026-12-19). Switch without code changes: {\"engine\": \"inworld\", \"voice\": \"<Inworld voiceId>\"}, {\"engine\": \"kokoro\", \"voice\": \"<profile in agents/narrate_kokoro.py PROFILES>\"} or {\"engine\": \"qwen\", \"voice\": \"ryan\"} (low-poly/engine/narrate_qwen.py, free, about 12 min of runner CPU).",
+ "engine": "inworld",
+ "voice": "Bryce"
 }
