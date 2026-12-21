@@ -1,4 +1,4 @@
-# Posts one finished video to YouTube Shorts, Instagram Reels and/or TikTok (via Zernio) (agents/publish.py). Styles with auto_publish false
+# Posts one finished video to YouTube Shorts, Instagram Reels and/or TikTok (via Zernio, or to the owner's Telegram to post by hand) (agents/publish.py). Styles with auto_publish false
 # in agents/channels.json are refused (Zach 3D). Instagram fetches the video from a public URL, so the
 # file is put on a short-lived release in the public repo Dairo787/shorts-public and deleted after posting.
 name: publish
@@ -36,10 +36,10 @@ jobs:
           mkdir -p pub && gh release download "$T" -p "$SLUG.mp4" -p "$SLUG.txt" -D pub
           ls -l pub
       - name: youtube
-        if: contains(inputs.platforms, 'youtube')
+        if: ${{ !cancelled() && contains(inputs.platforms, 'youtube') }}
         run: python3 agents/publish.py youtube "$S" "pub/$SLUG.mp4" "pub/$SLUG.txt" --privacy "${{ inputs.privacy }}" | tee -a pub/result.jsonl
       - name: instagram
-        if: contains(inputs.platforms, 'instagram')
+        if: ${{ !cancelled() && contains(inputs.platforms, 'instagram') }}
         env: { PUB_TOKEN: '${{ secrets.GH_PAT }}' }
         run: |
           T="tmp-${{ github.run_id }}"
@@ -48,9 +48,12 @@ jobs:
           D=$(curl -s -o /dev/null -w '%{redirect_url}' "$URL"); [ -n "$D" ] && URL="$D"   # Meta may not follow redirects
           trap 'GH_TOKEN="$PUB_TOKEN" gh release delete "$T" -R Dairo787/shorts-public --yes --cleanup-tag' EXIT
           python3 agents/publish.py instagram "$S" "$URL" "pub/$SLUG.txt" | tee -a pub/result.jsonl
-      - name: tiktok (through Zernio)
-        if: contains(inputs.platforms, 'tiktok')
-        run: python3 agents/publish.py tiktok "$S" "pub/$SLUG.mp4" "pub/$SLUG.txt" | tee -a pub/result.jsonl
+      - name: tiktok (Zernio for the 4 channels with tiktok_via zernio; every other channel to the owner's Telegram, posted by hand)
+        if: ${{ !cancelled() && contains(inputs.platforms, 'tiktok') }}
+        run: |
+          # Telegram takes at most 50 MB; a bigger video gets a smaller copy, which needs ffmpeg
+          [ "$(stat -c%s "pub/$SLUG.mp4")" -gt 51380224 ] && ! which ffmpeg >/dev/null && sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          python3 agents/publish.py tiktok "$S" "pub/$SLUG.mp4" "pub/$SLUG.txt" | tee -a pub/result.jsonl
       - name: log
         if: always()
         run: |

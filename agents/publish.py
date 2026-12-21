@@ -8,7 +8,9 @@ secret, it is never printed or saved on disk):
 GitHub Actions (publish.yml, ig-refresh.yml):
     python3 agents/publish.py youtube <style> <video.mp4> <text.txt> [--privacy public|unlisted|private]
     python3 agents/publish.py instagram <style> <public video url> <text.txt>
-    python3 agents/publish.py tiktok <style> <video.mp4> <text.txt>     # via Zernio (approved TikTok app), public
+    python3 agents/publish.py tiktok <style> <video.mp4> <text.txt>     # via Zernio if tiktok_via is zernio, else to the owner's Telegram
+    python3 agents/publish.py telegram <style> <video.mp4> <text.txt>   # video + tap-to-copy caption to the owner's Telegram (post by hand)
+    python3 agents/publish.py telegram-connect            # stores the chat id of whoever just sent /start to the bot
     python3 agents/publish.py tiktok-accounts             # lists the TikTok accounts connected in Zernio (ids for channels.json)
     python3 agents/publish.py ig-refresh                  # renews every Instagram token (60-day tokens)
     python3 agents/publish.py selftest
@@ -89,7 +91,12 @@ def known(style):
 
 def yt_connect(style, client_file):
     known(style)
-    c = json.loads(Path(client_file).expanduser().read_text())
+    f = Path(client_file).expanduser()
+    if not f.exists():  # Google names the download client_secret_<id>.json: take the newest one in Downloads
+        found = sorted(Path('~/Downloads').expanduser().glob('client_secret*.json'), key=lambda x: x.stat().st_mtime)
+        if not found: sys.exit(f'{f} not found: download the Desktop client JSON from Google Cloud first')
+        f = found[-1]
+    c = json.loads(f.read_text())
     c = c.get('installed') or c.get('web') or c
     cid, csec = c['client_id'], c['client_secret']
     state, got = secrets.token_urlsafe(16), {}
@@ -195,9 +202,12 @@ def tiktok_accounts():
 
 
 def tiktok(style, video, text):
+    known(style)
+    if CH[style].get('tiktok_via') != 'zernio': return telegram(style, video, text)  # manual TikTok channels (owner 2026-12-21)
     c = channel(style); _, caption = read_text(text)
     acct = c.get('tiktok_account')
-    if not acct: sys.exit(f'{style}: no tiktok_account in channels.json (run tiktok-accounts after connecting it in Zernio)')
+    if not acct:  # Zernio not connected yet: the owner still gets the video to post by hand
+        print(f'{style}: no tiktok_account yet; sent to Telegram instead', file=sys.stderr); return telegram(style, video, text)
     size = os.path.getsize(video)
     _, _, ps = http('POST', f'{ZN}/media/presign', data=json.dumps(dict(filename=Path(video).name, contentType='video/mp4', size=size)).encode(),
                     headers={**zn_auth(), 'Content-Type': 'application/json'})
@@ -214,6 +224,59 @@ def tiktok(style, video, text):
         sys.exit(f'TikTok post failed: {pl.get("errorMessage") or post}')
     out = dict(platform='tiktok', style=style, id=post.get('_id'), status=pl.get('status') or post.get('status'), url=pl.get('platformPostUrl'))
     print(json.dumps(out)); return out
+
+
+# ---------- Telegram: TikTok by hand for channels without Zernio (free Bot API, no Mac needed) ----------
+TG_LIMIT = 49 * 1024 * 1024  # bots upload at most 50 MB (core.telegram.org/bots/faq)
+
+
+def tg(method, fields=None, files=None):
+    url = f'https://api.telegram.org/bot{get_secret("TELEGRAM_BOT_TOKEN")}/{method}'
+    if not files:
+        _, _, r = http('POST', url, data=json.dumps(fields or {}).encode(), headers={'Content-Type': 'application/json'})
+    else:  # multipart/form-data by hand (standard library only)
+        b = secrets.token_hex(16); parts = []
+        for k, v in (fields or {}).items():
+            parts.append(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+        for k, path in files.items():
+            parts.append(f'--{b}\r\nContent-Disposition: form-data; name="{k}"; filename="{Path(path).name}"\r\n'
+                         f'Content-Type: video/mp4\r\n\r\n'.encode() + Path(path).read_bytes() + b'\r\n')
+        parts.append(f'--{b}--\r\n'.encode())
+        try: _, _, r = http('POST', url, data=b''.join(parts), headers={'Content-Type': f'multipart/form-data; boundary={b}'})
+        except SystemExit as e: raise SystemExit(str(e).replace(get_secret('TELEGRAM_BOT_TOKEN'), '***'))
+    if not r.get('ok'): sys.exit(f'Telegram {method}: {r.get("description")}')
+    return r['result']
+
+
+def tg_small(video):
+    """A copy under the bot limit (TikTok re-encodes anyway); the original is used when it already fits."""
+    if os.path.getsize(video) <= TG_LIMIT: return video
+    from metrics import length
+    out = str(Path(video).with_suffix('.tg.mp4')); kbps = max(300, int(TG_LIMIT * 8 * 0.9 / length(video) / 1000) - 128)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', video, '-c:v', 'libx264', '-b:v', f'{kbps}k', '-maxrate', f'{kbps}k',
+                    '-bufsize', f'{2 * kbps}k', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', out], check=True)
+    return out
+
+
+def telegram(style, video, text):
+    known(style); title, caption = read_text(text); name = CH[style]['name']
+    v = tg_small(video); chat = get_secret('TELEGRAM_CHAT_ID')
+    tg('sendVideo', {'chat_id': chat, 'caption': f'{name} \u00b7 {title}'[:1024], 'supports_streaming': 'true'}, {'video': v})
+    esc = caption[:2200].replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    m = tg('sendMessage', {'chat_id': chat, 'parse_mode': 'HTML',
+                           'text': f'TikTok caption for <b>{name}</b> (tap to copy):\n\n<code>{esc}</code>'})
+    out = dict(platform='telegram', style=style, id=m.get('message_id'), note='sent to the owner for TikTok by hand')
+    print(json.dumps(out)); return out
+
+
+def telegram_connect():
+    """Run right after the owner sends /start to the bot: stores that chat id as TELEGRAM_CHAT_ID (never printed)."""
+    ups = tg('getUpdates', {'allowed_updates': ['message']})
+    msgs = [u['message'] for u in ups if u.get('message', {}).get('text', '').startswith('/start') and u['message']['chat']['type'] == 'private']
+    if not msgs: sys.exit('no /start message found: open the bot in Telegram, press Start (or send /start), then run this again')
+    m = msgs[-1]; gh_secret_set('TELEGRAM_CHAT_ID', str(m['chat']['id']))
+    print(f'Connected the Telegram chat of {m["chat"].get("first_name", "?")}. Stored as TELEGRAM_CHAT_ID.')
+    tg('sendMessage', {'chat_id': m['chat']['id'], 'text': 'Connected. Videos for TikTok will arrive here, each with its caption.'})
 
 
 def ig_refresh():
@@ -237,6 +300,7 @@ def selftest():
     assert read_text(f.name) == ('The Title', 'A caption.\nSources: x')
     assert len(yt_title('word ' * 40)) <= 100
     assert not CH['zach-3d-films']['auto_publish']
+    assert sorted(s for s, c in CH.items() if c.get('tiktok_via') == 'zernio') == ['dan-koe', 'kurzgesagt', 'minimalistic-graphics', 'stick-figure']
     for st, pub in (('zach-3d-films', False), ('stick-figure', True)):
         if CH.get(st, {}).get('live') and pub: continue
         try: channel(st, public=pub); raise AssertionError(f'{st} must be refused')
@@ -254,6 +318,8 @@ if __name__ == '__main__':
     elif cmd == 'instagram': instagram(a[1], a[2], a[3])
     elif cmd == 'tiktok': tiktok(a[1], a[2], a[3])
     elif cmd == 'tiktok-accounts': tiktok_accounts()
+    elif cmd == 'telegram': telegram(a[1], a[2], a[3])
+    elif cmd == 'telegram-connect': telegram_connect()
     elif cmd == 'ig-refresh': ig_refresh()
     elif cmd == 'selftest': selftest()
     else: sys.exit(__doc__)

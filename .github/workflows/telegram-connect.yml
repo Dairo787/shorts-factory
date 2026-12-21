@@ -1,0 +1,13 @@
+# Manual, once: run right after the owner presses Start on their bot in Telegram. Stores that chat's id as the secret
+# TELEGRAM_CHAT_ID (never printed), so publish.yml can send TikTok videos + captions there. Needs TELEGRAM_BOT_TOKEN and GH_PAT.
+name: telegram-connect
+on: workflow_dispatch
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 agents/publish.py telegram-connect
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
