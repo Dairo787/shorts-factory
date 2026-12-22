@@ -136,7 +136,7 @@
    "idea": "Show a pawn pushing one extra dollar toward a loan stack while the interest bars shrink. The payoff is an illustrative loan calculation showing how a small extra payment can shorten the payoff timeline.",
    "hook": "One extra payment can change the whole loan.",
    "subarea": "debt payoff",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:47:26+00:00",
    "source": {
     "provider": "openai",
@@ -159,6 +159,16 @@
      "at": "2026-12-19T18:51:27+00:00",
      "status": "unused",
      "note": "returned: research blocked (session network denies every source site), no script written"
+    },
+    {
+     "at": "2026-12-22T04:03:07+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-22T04:10:45+00:00",
+     "status": "in_production",
+     "note": "video where-the-payment-goes"
     }
    ]
   },

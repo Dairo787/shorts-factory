@@ -1,0 +1,21 @@
+# 02 Claim ledger (Gate A): Where the Payment Goes
+
+No fact about the world is narrated. Every number is example maths (type D) from stated assumptions (type A), computed in `amortization-example.py` (month-by-month simulation) and cross-checked with the closed-form formulas (payment = P r / (1 - (1+r)^-n); term = -ln(1 - rP/m) / ln(1+r)). Labelled "Example" on screen; "Example only ... Not financial advice." in `caption.txt`.
+
+| ID | Claim (as narrated or shown) | Type | Sources | Evidence | Uncertainty | Safe to narrate | Used in |
+|---|---|---|---|---|---|---|---|
+| A1 | Example loan: $300,000, fixed 6.5% a year, 30 years, monthly payments | A | our assumption | stated on screen (pill) and in the description | none (it is an assumption) | Yes, labelled as example on screen | S1 pill, caption.txt |
+| A2 | The extra payment goes entirely to the balance; no fees or penalty | A | our assumption | in the description and on screen in S5 (round 2) | none (assumption); real loans may differ, said in the description | Yes as an assumption | L07-L08, caption.txt |
+| C01 | The monthly payment is almost $1,900 | D | formula | 300000 x 0.0054167 / (1 - 1.0054167^-360) = $1,896.20 | Low | Yes: "almost nineteen hundred dollars" | L01, S1 |
+| C02 | In the first month the balance goes down by about $270 | D | simulation | interest 300000 x 0.065/12 = $1,625.00; to balance $271.20 | Low | Yes: "about two hundred and seventy" | L02, S2 |
+| C03 | The other ~$1,600 goes to interest, paid first | D + model | simulation; standard amortization (A1) | $1,625.00 interest; the model applies the payment to that month's interest before the balance | Low within the model | Yes: "the other sixteen hundred went to interest, and interest gets paid first" (round 2: "Interest takes the other sixteen hundred, and interest gets paid first") | L03 |
+| C04 | Interest is charged on what you still owe; early on you owe almost all of it | D + model | A1 | month 1 balance $300,000; after 12 months $296,647 (98.9% still owed) | Low | Yes | L04 |
+| C05 | A year of payments (~$23,000) takes only about $3,000 off the balance | D | simulation | 12 x 1,896.20 = $22,754; balance falls 300,000 -> 296,647 = $3,353 | Low | Yes: "about twenty-three thousand dollars" / "a little over three thousand" (round 2; round 1 said "only about three thousand", which rounded down) | L05, L06, S4 |
+| C06 | None of an extra payment goes to interest; every dollar lands on the balance | D + A2 | model | interest is already covered by the regular payment; the extra reduces the balance 1:1 | Low within the assumptions | Yes; assumption A2 shown on screen during L07-L08 ("If all of it goes to the balance", round 2) | L07-L08, S5 |
+| C07 | A smaller balance means less interest the next month and every month after | D | model | interest each month = balance x r; balance is lower in every later month | Low | Yes | L09 |
+| C08 | One extra payment a year ends the 30-year loan almost six years early | D | simulation; closed form | simulation: 292 months (24 y 4 m), 5 y 8 m early; closed form with 13/12 of the payment monthly: 289.8 months (cross-check) | Low | Yes: "almost six years early"; on screen "Paid off: 24 yrs 4 mo" | L10, S6 |
+| C09 | You'd skip about $84,000 of interest | D | simulation | total interest $382,633 without extra vs $298,649 with = $83,985 | Low (depends on timing of the extra: 87,256 if spread monthly) | Yes: "about eighty-four thousand dollars" | L11, S4 |
+| C10 | The extra payment buys nothing but house (all of it goes to the part of the home you own outright) | D + A2 | model | the extra is 100% principal under A2; principal paid = loan paid down = home owned outright (when the loan is on the home) | Low within the assumptions; a figure of speech | Yes, as worded | L12 |
+
+Sources opened: none on the web (all tried hosts refused by the session's network policy; see `01-research.md`). The basis is our own arithmetic, kept in `amortization-example.py`.
+Looked for and not used: any statistic on how many borrowers prepay, average mortgage rates, CFPB guidance on prepayment penalties and on telling the lender to apply extra to principal (pages could not be opened; nothing narrated depends on them).
