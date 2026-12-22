@@ -16,6 +16,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#6a9cd0}
 #cap .em{color:#ff8a24}
 #label{position:absolute;left:108px;top:346px;font:700 54px/1 'Inter';color:#fff6dc;white-space:pre;letter-spacing:.02em;
   text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000,0 -3px 0 #000,0 3px 0 #000,-3px 0 0 #000,3px 0 0 #000,0 5px 0 #000}
+/* the year: big, above the name label (owner 2026-12-22) */
+#year{position:absolute;left:108px;top:180px;font:700 104px/1 'Inter';color:#fff21a;white-space:pre;letter-spacing:.02em;
+  text-shadow:-5px -5px 0 #000,5px -5px 0 #000,-5px 5px 0 #000,5px 5px 0 #000,0 -5px 0 #000,0 5px 0 #000,-5px 0 0 #000,5px 0 0 #000,0 8px 0 #000}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head>
@@ -23,6 +26,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#6a9cd0}
 <div id="root">
 <canvas id="c" width="360" height="640"></canvas>
 <div id="ov"></div>
+<div id="year"></div>
 <div id="label"></div>
 <div id="cap"></div>
 </div>

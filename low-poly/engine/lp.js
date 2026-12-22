@@ -628,6 +628,10 @@ const FLASH = [], LABELS = [];
 const flash = (t, { d = 0.15, o = 1 } = {}) => FLASH.push([t, d, o]);   // a white flash centred on t (a cut between sets)
 // a name label (typed on), screen position as fractions of the frame; keep y between 0.12 and 0.5 (captions sit at 0.58)
 const label = (text, t0, t1, { x = 0.1, y = 0.18 } = {}) => { if (/[^ -~À-ſ]/.test(text)) throw new Error(`label "${text}": plain Latin text only`); LABELS.push({ text, s: t0, e: t1, x, y }); };
+// the year, big at the top of the frame (owner 2026-12-22: on screen, not only in the captions). Spoken years are found and shown by
+// captions(); call year('about 2000 BC', t0, t1) only for a date the narration says another way ("four thousand years ago").
+const YEARS = [];
+const year = (text, t0, t1 = t0 + 3) => { if (!/\d/.test(text) || /[^ -~]/.test(text)) throw new Error(`year "${text}": digits and plain text only`); YEARS.push({ text, s: t0, e: Math.min(t1, DUR) }); };
 const EMPH = new Set(), EMPHI = new Set();
 // these narration words show in orange in the captions: emph('war', 'claimed') = every occurrence; emph(['pig', 5]) = the 5th only
 const emph = (...ws) => ws.forEach((w) => { if (!Array.isArray(w)) { EMPH.add(norm(w)); return; } const s0 = at(w[0], w[1]); EMPHI.add(words.findIndex((x) => x.s === s0 && norm(x.w) === norm(w[0]))); });
@@ -651,16 +655,22 @@ function joinYears(ws) {
       else if (h >= 10 && bare(b.w) === 'hundred') { y = h * 100; last = i + 1; }
       else if (h >= 10 && bare(b.w) === 'oh' && c && open(b) && n19(c.w) >= 1 && n19(c.w) <= 9) { y = h * 100 + n19(c.w); last = i + 2; }
     }
+    const bc = !y && b && bare(b.w) === 'bc'; if (bc) y = n2d(a.w) || h;   // "forty-eight BC" -> "48 BC"
     if (!y) { out.push(a); continue; }
-    const z = ws[last]; out.push({ w: String(y) + z.w.replace(/^.*?([,.;:!?"')]*)$/, '$1'), s: a.s, e: z.e, line: a.line }); i = last;
+    // "fifteen hundred" is a year only after in/by/since/until/year, else it is a count ("fifteen hundred men")
+    const isYear = bc || bare(ws[last].w) !== 'hundred' || (i > 0 && /^(in|by|since|until|year)$/.test(bare(ws[i - 1].w)));
+    const z = ws[last]; out.push({ year: isYear ? `${y}${bc ? ' BC' : y < 1000 ? ' AD' : ''}` : '', w: String(y) + z.w.replace(/^.*?([,.;:!?"')]*)$/, '$1'), s: a.s, e: z.e, line: a.line }); i = last;
   }
   return out;
 }
 if (joinYears([{ w: 'In' }, { w: 'fourteen' }, { w: 'fifty-three,' }, { w: 'nineteen' }, { w: 'oh' }, { w: 'five' }, { w: 'seven' }, { w: 'ninety-three.' }, { w: 'ten' }, { w: 'thousand' }, { w: 'fifteen' }, { w: 'hundred' }].map((x, i) => ({ ...x, s: i, e: i + 1 }))).map((x) => x.w).join(' ') !== 'In 1453, 1905 793. ten thousand 1500') throw new Error('joinYears self-check failed');
+const yearsIn = (t) => joinYears(t.split(' ').map((w, i) => ({ w, s: i, e: i + 1 }))).map((x) => x.year).filter(Boolean).join();
+if (yearsIn('in four ten, fifteen hundred men left in fifteen hundred. In forty-eight BC, by eighteen fifty-nine three hundred') !== '410 AD,1500,48 BC,1859') throw new Error('on-screen year self-check failed');
 function captions() {   // 1-3 words, at most 18 characters, break after punctuation (the approved video's caption rhythm)
   for (let i = 0; i < nLines; i++) {
     let cur = []; const push = () => { if (cur.length) CHUNKS.push(cur); cur = []; };
     for (const w of joinYears(lineWords(i))) {
+      if (w.year) year(w.year, w.s);
       if (cur.length && (cur.length === 3 || [...cur, w].map((x) => x.w).join(' ').length > 18)) push();
       cur.push(w); if (/[,.;:!?]["')]*$/.test(w.w) && (cur.length > 1 || /[.!?]["')]*$/.test(w.w))) push();
     }
@@ -669,13 +679,14 @@ function captions() {   // 1-3 words, at most 18 characters, break after punctua
   CHUNKS = CHUNKS.map((ws, k) => { const nx = CHUNKS[k + 1], e = nx ? Math.min(nx[0].s, ws[ws.length - 1].e + 1.2) : DUR;
     return { s: ws[0].s, e, html: ws.map((w) => { const h = w.w.replace(/[&<>]/g, ''); return EMPH.has(norm(w.w)) || EMPHI.has(words.indexOf(w)) ? `<span class="em">${h}</span>` : h; }).join(' ') }; });
 }
-const ov = $('ov'), cap = $('cap'), lab = $('label');
+const ov = $('ov'), cap = $('cap'), lab = $('label'), yr = $('year');
 function overlayAt(t) {
   let o = 0; for (const [c, d, oo] of FLASH) if (Math.abs(t - c) < d) o = Math.max(o, oo * (1 - Math.abs(t - c) / d));
   ov.style.opacity = o.toFixed(3);
   const L = LABELS.find((l) => t >= l.s && t < l.e);
   if (L) { lab.style.left = `${Math.round(L.x * 1080)}px`; lab.style.top = `${Math.round(L.y * 1920)}px`; lab.textContent = L.text.slice(0, Math.ceil(clamp((t - L.s) / 0.45, 0, 1) * L.text.length)); }
   else lab.textContent = '';
+  const Y = YEARS.findLast((y) => t >= y.s && t < y.e); yr.textContent = Y ? Y.text : '';
   const c = CHUNKS.find((x) => t >= x.s && t < x.e), html = c ? c.html : '';
   if (cap.innerHTML !== html) cap.innerHTML = html;
 }
@@ -698,8 +709,9 @@ function finish() {
   const short = SHOTS.filter((s) => s.t1 - s.t0 < 0.5);
   if (short.length) console.warn(`shots under 0.5 s at ${short.map((s) => s.t0.toFixed(2)).join(', ')}`);
   captions();
+  if (!YEARS.length) throw new Error("no year on screen: say the year in the narration, or call year('about 2000 BC', t0) in story.js");
   window.__timelines = { main: { seek: (t) => renderAt(t), duration: () => DUR } };
-  window.__stats = { shots: SHOTS.length, captions: CHUNKS.length, dur: DUR, longest: Math.max(...SHOTS.map((s) => s.t1 - s.t0)) };
+  window.__stats = { shots: SHOTS.length, captions: CHUNKS.length, years: YEARS.map((y) => y.text), dur: DUR, longest: Math.max(...SHOTS.map((s) => s.t1 - s.t0)) };
   renderAt(0);
 }
 
@@ -707,4 +719,4 @@ window.LP = { THREE, DUR, words, at, lineStart, lineEnd, lineWords, nLines, PI, 
   renderer, camera, ps1, lam, basic, tex, col, px, noise, T, uvs, box, plane, cyl, ball, prism, flatShape, shapeUV, inside, group, each,
   set, hills, forest, scatter, person, walkPose, OUTFIT, SKIN, pig, sheep, horse, gallop, bird, cabin, house, hut, tent, fence, wall, tower, fort,
   temple, pyramid, ship, longship, row, rowboat, cannon, crate, barrel, chest, coins, table, notice, scroll, spear, sword, shield, rifle, torch,
-  telescope, flag, puff, smokeColumn, fire, campfire, splash, weather, crowd, mapTable, shot, flash, label, emph, finish };
+  telescope, flag, puff, smokeColumn, fire, campfire, splash, weather, crowd, mapTable, shot, flash, label, year, emph, finish };

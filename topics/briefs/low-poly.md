@@ -5,7 +5,8 @@
 - One narrator and a game-style music bed.
 - Length: no fixed length; the story decides, up to the 180 s Shorts ceiling (owner 2026-12-20).
 - At most 3 generic period-dressed figures, never a real person's likeness. Sets the engine can build: map, ship, camp, fort, field, town.
-- The narration names the person, place and year. The title is a plain statement of 3-6 words.
+- The narration names the person, place and year; the year also shows on screen as text (owner 2026-12-22).
+- Suspense storytelling: one question, the viewer knows the danger first, facts as blows (`LOW-POLY.md`, Channel rules). The title is a plain statement of 3-6 words.
 
 ## Niche and direction
 Serious historical storytelling, one story at a time: the people, battles and events that shaped our world. Famous or obscure. There are 8 areas:
