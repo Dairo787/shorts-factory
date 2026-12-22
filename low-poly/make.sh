@@ -9,7 +9,7 @@ cd "$(dirname "$0")/.."; mkdir -p out
 S="$1"; D=low-poly/$S; O=out/$S
 DUR=$(python3 low-poly/engine/build.py "$D")
 node low-poly/engine/render.mjs "$D/work" "$O-silent.mp4" "$DUR" 30
-node low-poly/engine/music.mjs "$D/narration/voice.wav" "$D/narration/words.json" "$O-audio.wav" "$DUR"
+node low-poly/engine/music.mjs "$D/narration/voice.wav" "$D/narration/words.json" "$O-audio.wav" "$DUR" $(cat "$D/music.txt" 2>/dev/null || true)
 ffmpeg -v error -y -i "$O-silent.mp4" -i "$O-audio.wav" -map 0:v -map 1:a -c:v libx264 -crf 24 -preset medium -pix_fmt yuv420p \
   -movflags +faststart -af loudnorm=I=-14:TP=-1.5:LRA=11,apad -ar 48000 -c:a aac -b:a 192k -shortest "$O.mp4"
 rm -f "$O-silent.mp4" "$O-audio.wav"

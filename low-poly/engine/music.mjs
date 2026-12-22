@@ -5,9 +5,11 @@
 // speaks, set 16.5 dB under it (gain 0.15), ducked -6 dB under speech and dipped in longer pauses between lines; voice at unity.
 // Made general: the music fades out over FADE_END s from the narration's LAST word. The chiptune end sting of the approved video
 // was removed on the owner's request (2026-12-20: "loud and annoying"); sting() is kept unused for reference. Not ported: the ambience beds and sound effects (they were cued to that video's scenes).
-//   node music.mjs <voice.wav 48 kHz> <words.json> <out.wav> <duration s>
+//   node music.mjs <voice.wav 48 kHz> <words.json> <out.wav> <duration s> [tense <cue word>]
+// "tense" (low-poly/<slug>/music.txt, 2026-12-22 suspense test): a low minor drone with a pulse that speeds up to the cue word, stops just
+// before it, and one low note on it. Without music.txt: the jig, unchanged.
 import fs from 'node:fs';
-const [vIn, wIn, out, durS] = process.argv.slice(2);
+const [vIn, wIn, out, durS, MOOD = '', CUE = ''] = process.argv.slice(2);
 const SR = 48000, TAU = Math.PI * 2, GAIN = .15, DUCK = .5;
 const len = s => Math.max(1, Math.round(s * SR));
 const shape = (x, fn) => { for (let i = 0; i < x.length; i++) x[i] *= fn(i / SR); return x; };
@@ -59,7 +61,18 @@ const endT = Math.min(DUR - 1.1, words[words.length - 1].s), beat = 60 / 198, B 
 const CH = [[50, [62, 66, 69]], [48, [60, 64, 67]], [43, [62, 67, 71]], [50, [62, 66, 69]]];
 const MEL = [[74, 74, 76, 78, 76, 74], [72, 74, 76, 79, 76, 72], [71, 74, 79, 78, 76, 74], [76, 78, 74, 69, 0, 0]];
 let music = new Float32Array(N);
-for (let b = 0; b < nBars; b++) { const t = b * B, [root, ch] = CH[b % 4];
+if (MOOD === 'tense') {
+  const cw = words.find(w => w.w.toLowerCase().replace(/[^a-z]/g, '') === CUE); if (!cw) throw new Error(`music cue word not in the narration: ${CUE}`);
+  const C = cw.s, pad = (m, d, g) => gain(lp(shape(tone(len(d), t => midi(m) * (1 + .002 * Math.sin(TAU * .3 * t)), saw), fades(1.2, 1.2, d)), 700), g);
+  const thump = () => add(shape(tone(len(.35), t => 52 + 60 * Math.exp(-t * 30)), att(.004, 11)), gain(shape(tone(len(.2), () => 110, tri), att(.004, 20)), .5));
+  const tick = () => hp(shape(bp(noise(len(.05)), 3200, 2), dec(90)), 1500);
+  const NOTES = [[38, 45, 53], [38, 45, 53], [36, 43, 51], [37, 45, 52]];                                  // D minor, slipping down a half step
+  for (let t = 0, b = 0; t < endT; t += 5, b++) NOTES[b % 4].forEach((n, k) => place(music, pad(n + 12 * (k === 0 ? 0 : 0), 6.2, [.5, .3, .22][k]), t));
+  for (let t = .4; t < C - .7;) { const p = t / C, gap = 1.15 - .65 * p * p; place(music, thump(), t, .7 + .3 * p); place(music, thump(), t + gap * .28, .4); if (p > .4) place(music, tick(), t + gap * .5, .25 + .5 * p); t += gap; }
+  const i0 = Math.round((C - .7) * SR), i1 = Math.round(C * SR); for (let i = i0; i < i1 && i < N; i++) music[i] *= Math.max(.08, 1 - (i - i0) / (i1 - i0) * 1.6);   // the floor drops out before the cue
+  place(music, add(shape(tone(len(2.4), t => 48 + 40 * Math.exp(-t * 9)), att(.006, 1.8)), gain(shape(tone(len(2.4), () => midi(38), tri), att(.006, 1.6)), .7)), C, 1);
+  for (let t = C + 2.4; t < endT - .5; t += 1.6) place(music, thump(), t, .5);
+} else for (let b = 0; b < nBars; b++) { const t = b * B, [root, ch] = CH[b % 4];
   place(music, bass(root - 12, .5, 5), t, .8); place(music, bass(root - 5, .5, 5), t + 3 * beat, .6);
   for (let e = 0; e < 6; e++) { if (e !== 0 && e !== 3) place(music, chip(ch[e % 3], .12, .5, 18, 3500), t + e * beat, .18); if (e === 3) place(music, lp(snare(), 4000), t + e * beat, .15); }
   if (Math.floor(b / 4) % 2 === 1) MEL[b % 4].forEach((n, e) => n && place(music, chip(n, .26, .25, 6, 4000), t + e * beat, .3)); }
