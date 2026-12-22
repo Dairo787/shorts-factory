@@ -682,29 +682,48 @@ function fitCam(s, c, t, e) {
   const look = ctr.clone(); look.y += c.lookY ?? 0;
   return { pos: ctr.clone().addScaledVector(d, dist).add(V(0, c.height ?? 0, 0)), look, fov };
 }
-// Owner rule (2026-12-22): a sign on screen is shown whole. Any sign board (userData.sign) that the frame edge cuts is listed
-// in window.__signCut; render.mjs refuses a full render while the list is not empty. A shot may opt out with allowCut: true.
+// Owner rule (2026-12-22): a sign on screen is shown whole. Any sign board (userData.sign) that the frame edge cuts, or
+// that something in front of it hides (a person, an umbrella, a tree: rays from the camera to 15 points across the board),
+// is listed in window.__signCut; render.mjs refuses a full render while the list is not empty. A shot may opt out with
+// allowCut: true (only for a sign that is not part of the story).
 function signCheck() {
-  const cam = new THREE.PerspectiveCamera(40, W / H, .3, 1500), cut = [], seen = new Set();
-  scene.updateMatrixWorld(true);
+  const cam = new THREE.PerspectiveCamera(40, W / H, .3, 1500), cut = [], seen = new Set(), ray = new THREE.Raycaster();
+  const shown = (o, top) => { for (; o && o !== top; o = o.parent) if (!o.visible) return false; return true; };
+  const solid = (o) => o.isMesh && !o.material.transparent && !(Array.isArray(o.material) && o.material.some((m) => m.transparent));
   for (const s of shots) {
     if (s.allowCut) continue;
     const boards = []; sets[s.set].traverse((o) => { if (o.userData.sign) boards.push(o); });
     if (!boards.length) continue;
     for (let t = s.t + .02; t < s.t + s.dur; t += .2) {
-      updateProps(t); if (s.each) s.each(t, s);   // moved, hidden and swapped signs as they are at t
+      for (const n in actors) updateActor(actors[n], t, s.set);
+      updateProps(t); if (s.each) s.each(t, s);   // people, moved, hidden and swapped signs as they are at t
+      scene.updateMatrixWorld(true);
       const cm = camFor(s, t); cam.position.copy(cm.pos); cam.lookAt(cm.look); cam.fov = cm.fov; cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+      let occ = null;
       for (const b of boards) {
-        let vis = true; for (let o = b; o; o = o.parent) if (!o.visible && o !== sets[s.set]) vis = false;
-        if (!vis) continue;
-        b.updateWorldMatrix(true, false); const bb = new THREE.Box3().setFromObject(b); let inside = 0, n = 0, y0 = 9, y1 = -9;
+        if (!shown(b, sets[s.set])) continue;
+        const key = s.t + b.userData.sign; if (seen.has(key)) continue;
+        const bb = new THREE.Box3().setFromObject(b); let inside = 0, n = 0, y0 = 9, y1 = -9;
         for (const x of [bb.min.x, bb.max.x]) for (const yy of [bb.min.y, bb.max.y]) for (const z of [bb.min.z, bb.max.z]) {
           const q = V(x, yy, z), front = q.clone().applyMatrix4(cam.matrixWorldInverse).z < 0; q.project(cam); n++;
           if (front && Math.abs(q.x) <= 1 && Math.abs(q.y) <= 1) inside++;
           if (front) { y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); }
         }
-        const key = s.t + b.userData.sign;
-        if (inside > 0 && inside < n && y1 - y0 > .06 && !seen.has(key)) { seen.add(key); cut.push({ shot: +s.t.toFixed(2), tag: s.tag || '', sign: b.userData.sign, at: +t.toFixed(2) }); }
+        if (y1 - y0 <= .06 || inside === 0) continue;   // off screen or far in the distance
+        let why = inside < n ? 'cut by the frame edge' : null;
+        if (!why) {
+          occ ??= (() => { const L = []; sets[s.set].traverse((o) => { if (solid(o) && shown(o, sets[s.set])) L.push(o); });
+            for (const k in actors) if (actors[k].root.visible) actors[k].root.traverse((o) => { if (solid(o) && shown(o, null)) L.push(o); }); return L; })();
+          const P = b.geometry.parameters, cl = b.worldToLocal(cam.position.clone()), sz = Math.sign(cl.z) || 1;
+          let blocked = 0;
+          for (const u of [-1, -.5, 0, .5, 1]) for (const v of [-1, 0, 1]) {
+            const p = b.localToWorld(V(u * P.width / 2 * .88, v * P.height / 2 * .8, sz * (P.depth / 2 + .02))), d = p.clone().sub(cam.position), dist = d.length();
+            ray.set(cam.position, d.normalize()); ray.far = dist - .05;
+            if (ray.intersectObjects(occ, false).some((h) => h.object !== b)) blocked++;
+          }
+          if (blocked) why = `hidden behind something (${blocked}/15 points)`;
+        }
+        if (why) { seen.add(key); cut.push({ shot: +s.t.toFixed(2), tag: s.tag || '', sign: b.userData.sign, at: +t.toFixed(2), why }); }
       }
     }
   }

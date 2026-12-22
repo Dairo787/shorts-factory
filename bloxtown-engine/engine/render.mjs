@@ -40,8 +40,8 @@ if (!pageErr) await writeFile(path.join(DIR, 'events.json'), JSON.stringify(awai
 if (!pageErr) console.log('page:', JSON.stringify(await page.evaluate(() => ({ ...window.__stats, gl: (() => { const g = document.getElementById('c').getContext('webgl2'); const e = g && g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'unknown'; })() }))));
 if (pageErr) { console.error('page failed to build:', pageErr.message); process.exit(1); }
 const signCut = await page.evaluate(() => window.__signCut || []);
-for (const c of signCut) console.log(`SIGN CUT: "${c.sign.replace(/\n/g, ' ')}" is cut by the frame edge in the shot at ${c.shot} s (${c.tag}), first at ${c.at} s`);
-if (signCut.length && !AT) { console.error(`${signCut.length} sign(s) cut by the frame: fix those shots (cam.fit) or mark them allowCut; no full render`); process.exit(1); }
+for (const c of signCut) console.log(`SIGN CUT: "${c.sign.replace(/\n/g, ' ')}" is ${c.why} in the shot at ${c.shot} s (${c.tag}), first at ${c.at} s`);
+if (signCut.length && !AT) { console.error(`${signCut.length} sign(s) cut or hidden: fix those shots (cam.fit) or mark them allowCut; no full render`); process.exit(1); }
 const seek = t => page.evaluate(t => { window.__timelines.main.seek(t); return new Promise(r => requestAnimationFrame(() => r())); }, t);
 if (AT) {
   AT = AT === 'shots' ? await page.evaluate(() => window.__shots.map((s, i, a) => s.t + ((a[i + 1]?.t ?? window.DATA.dur) - s.t) * .6)) : AT.split(',').map(Number);
