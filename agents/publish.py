@@ -20,8 +20,9 @@ Refuses styles whose channels.json entry has "auto_publish": false (Zach 3D; Dan
 Every post is logged to publish/log.jsonl by the workflow.
 """
 from __future__ import annotations
-import getpass, http.server, shutil, json, os, re, secrets, subprocess, sys, time, urllib.error, urllib.parse, urllib.request, webbrowser
+import getpass, shutil, json, os, re, secrets, subprocess, sys, time, urllib.error, urllib.parse, urllib.request, webbrowser
 from pathlib import Path
+from http.server import BaseHTTPRequestHandler, HTTPServer  # not "import http.server": def http() below would hide it
 
 HERE = Path(__file__).resolve().parent
 REPO = 'Dairo787/shorts-factory'
@@ -105,7 +106,7 @@ def yt_connect(style, client_file):
     cid, csec = c['client_id'], c['client_secret']
     state, got = secrets.token_urlsafe(16), {}
 
-    class H(http.server.BaseHTTPRequestHandler):
+    class H(BaseHTTPRequestHandler):
         def do_GET(self):
             q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
             if q.get('state', [''])[0] == state: got.update({k: v[0] for k, v in q.items()})
@@ -113,7 +114,7 @@ def yt_connect(style, client_file):
             self.wfile.write(b'<h2>Done. You can close this tab and go back to the Terminal.</h2>')
         def log_message(self, *a): pass
 
-    srv = http.server.HTTPServer(('127.0.0.1', 0), H)
+    srv = HTTPServer(('127.0.0.1', 0), H)
     redirect = f'http://127.0.0.1:{srv.server_port}'
     url = 'https://accounts.google.com/o/oauth2/v2/auth?' + urllib.parse.urlencode(dict(
         client_id=cid, redirect_uri=redirect, response_type='code', scope=YT_SCOPES, access_type='offline',
