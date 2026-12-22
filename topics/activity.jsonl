@@ -380,3 +380,4 @@
 {"at": "2026-12-22T05:04:29+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0001 \"What If Earth Stopped Spinning For One Hour?\" -> unused", "topic": "kurzgesagt-0001"}
 {"at": "2026-12-22T05:31:19+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0003 \"Ashoka Changed After Kalinga\" -> reserved", "topic": "low-poly-0003"}
 {"at": "2026-12-22T05:31:55+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0003 \"Ashoka Changed After Kalinga\" -> unused", "topic": "low-poly-0003"}
+{"at": "2026-12-22T07:25:09+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "low-poly", "message": "caption saved for the-gift-sent-to-rome.mp4: \"Rome fell not to a siege, but to a hidden gift.\"", "usd": 0.00072}
