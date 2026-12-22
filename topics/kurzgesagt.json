@@ -41,6 +41,16 @@
      "at": "2026-12-21T05:04:57+00:00",
      "status": "unused",
      "note": "returned: session network blocks all source sites (nasa.gov, noaa.gov, arxiv, wikipedia, news sites: 403/ENOTFOUND), could not open sources"
+    },
+    {
+     "at": "2026-12-22T05:04:07+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-22T05:04:29+00:00",
+     "status": "unused",
+     "note": "returned: session network blocks all source sites again (nasa.gov, noaa.gov, si.edu, arxiv, wikipedia, usgs: 403/ENOTFOUND); WebSearch works but snippets are not sources"
     }
    ]
   },
