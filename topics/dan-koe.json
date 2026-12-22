@@ -488,7 +488,7 @@
    "idea": "A hidden box under the bed glows faintly every time the character adds a little to it instead of spending. The payoff is a quiet secret reserve that turns a dark room into a safer one.",
    "hook": "A hand slides a small envelope under the bed, and it lights up.",
    "subarea": "hidden savings / consistency",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -501,6 +501,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-22T03:02:19+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-22T03:02:24+00:00",
+     "status": "rejected",
+     "note": "too close to the-umbrella (emergency fund that saves him) and two-jars / the-loop (glowing savings jar filling)"
     }
    ]
   },
@@ -510,7 +520,7 @@
    "idea": "The character drops bills into a jar meant for savings, but each bill turns the jar colder and heavier. The final twist shows the jar is not saving at all, but trapping money in the wrong place and forcing a better system.",
    "hook": "A bill falls into a jar and the glow inside dims instantly.",
    "subarea": "budget structure / money organization",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -523,6 +533,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-22T03:02:25+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-22T03:02:28+00:00",
+     "status": "rejected",
+     "note": "not instantly clear: a savings jar that turns cold and 'traps money in the wrong place' needs explaining; also another savings-jar story"
     }
    ]
   },
@@ -532,7 +552,7 @@
    "idea": "A faceless figure reaches for a glowing phone and an always-open app, but instead presses an off button on the room’s distractions. The extra quiet becomes the opening for reading, planning, and building something valuable.",
    "hook": "A thumb hovers over a bright phone screen, then clicks it dark.",
    "subarea": "focus / attention control",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -545,6 +565,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-22T03:02:28+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-22T03:02:50+00:00",
+     "status": "rejected",
+     "note": "too close to one-good-hour (phone face down, desk lamp on, the quiet hour turns into work)"
     }
    ]
   },
@@ -554,7 +584,7 @@
    "idea": "Free samples, free trials, and “just one more” offers line the path like glowing bait. By the end, the character sees the real cost in clutter, subscriptions, and lost money, and walks past the trap with empty hands.",
    "hook": "A trail of glowing “free” tags leads into a dark hallway.",
    "subarea": "subscriptions / hidden costs",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -567,6 +597,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-22T03:02:50+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-22T03:21:42+00:00",
+     "status": "in_production",
+     "note": "story free-for-now"
     }
    ]
   },
@@ -576,7 +616,7 @@
    "idea": "Each shopping bag the character brings home casts a bigger black shadow across the apartment. The final shot shows the bags gone, the shadow gone, and the room lit by a single savings jar instead.",
    "hook": "A shopping bag’s shadow grows bigger than the bag itself.",
    "subarea": "overspending / clutter",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -589,6 +629,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-22T03:04:09+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-22T03:04:09+00:00",
+     "status": "rejected",
+     "note": "too close to the-upgrade-trap and the-loop (purchases piling up in the room, savings jar payoff)"
     }
    ]
   },
@@ -598,7 +648,7 @@
    "idea": "While the character sleeps, a small savings account on a tablet slowly gains amber light from automatic transfers. The payoff is a calm morning where money grew without effort because the system was built first.",
    "hook": "A tiny balance on a screen flickers, then glows brighter overnight.",
    "subarea": "automated saving / systems",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -611,6 +661,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-22T03:04:09+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-22T03:04:09+00:00",
+     "status": "rejected",
+     "note": "its payoff (money growing on its own while he sleeps) is the ending of the-second-light"
     }
    ]
   },
@@ -620,7 +680,7 @@
    "idea": "A character spends the night buying clothes, lights, and props just to look successful for one dinner scene. The next morning, the props are gone and only the debt remains, proving appearances can drain the future.",
    "hook": "A mirror reflects a stylish outfit while the wallet sits cold beside it.",
    "subarea": "status / image spending",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -633,6 +693,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-22T03:04:09+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-22T03:21:42+00:00",
+     "status": "in_production",
+     "note": "story looking-rich"
     }
    ]
   },
