@@ -20,8 +20,8 @@ cd "/Users/dairosilvaboldescu/AI Automation/shorts-factory-setup"
 |---|---|---|---|
 | `stick-figure` | StickFolkFacts | posts automatically | automatic (Zernio) |
 | `kurzgesagt` | Explainer Atlas | posts automatically | automatic (Zernio) |
-| `dan-koe` | Glow of Wealth | posts automatically | automatic (Zernio) |
-| `minimalistic-graphics` | WireFocus | posts automatically | automatic (Zernio) |
+| `dan-koe` | Glow of Wealth | you post by hand (release only) | you post by hand |
+| `minimalistic-graphics` | WireFocus | you post by hand (release only) | you post by hand |
 | `motion-graphics` | InfoMotion Daily | posts automatically | by hand (Telegram) |
 | `minecraft` | Cubic Curious | posts automatically | by hand (Telegram) |
 | `low-poly` | Poly Jitter | after you approve the channel | by hand (Telegram) |
@@ -30,13 +30,13 @@ cd "/Users/dairosilvaboldescu/AI Automation/shorts-factory-setup"
 
 **Costs:**
 - YouTube, Instagram, GitHub and Telegram are free.
-- Zernio: first 2 TikTok accounts free, then $6 a month each. 4 accounts = **$12 a month**. You pay Zernio yourself.
+- Zernio: the first 2 TikTok accounts are free and need no card. You connect only 2, so it costs **$0**.
 
 ---
 
 ## Part A: YouTube (all channels)
 
-**A1. Tell Claude which channels already have a YouTube channel.** For example: "all 9" or "StickFolkFacts and WireFocus".
+**A1. Tell Claude which channels already have a YouTube channel.** For example: "all 9" or "StickFolkFacts and Cubic Curious".
 - Claude never creates accounts. Make any missing channel yourself on youtube.com: profile picture → Settings → **Add or manage your channel(s)** → **Create a channel**.
 
 **A2. Create the Google project (free, about 3 minutes).**
@@ -73,8 +73,6 @@ cd "/Users/dairosilvaboldescu/AI Automation/shorts-factory-setup"
 ```
 python3 agents/publish.py yt-connect stick-figure
 python3 agents/publish.py yt-connect kurzgesagt
-python3 agents/publish.py yt-connect dan-koe
-python3 agents/publish.py yt-connect minimalistic-graphics
 python3 agents/publish.py yt-connect motion-graphics
 python3 agents/publish.py yt-connect minecraft
 python3 agents/publish.py yt-connect low-poly
@@ -134,8 +132,6 @@ python3 agents/publish.py yt-connect zach-3d-films
 ```
 python3 agents/publish.py ig-connect stick-figure
 python3 agents/publish.py ig-connect kurzgesagt
-python3 agents/publish.py ig-connect dan-koe
-python3 agents/publish.py ig-connect minimalistic-graphics
 python3 agents/publish.py ig-connect motion-graphics
 python3 agents/publish.py ig-connect minecraft
 python3 agents/publish.py ig-connect low-poly
@@ -148,16 +144,16 @@ Instagram tokens last 60 days. GitHub renews them every Monday by itself (`ig-re
 
 ## Part D: TikTok
 
-### D1. Zernio: automatic TikTok for 4 channels ($12 a month)
-For StickFolkFacts, Explainer Atlas, Glow of Wealth and WireFocus.
-1. Sign up at https://zernio.com. No card is needed for the first 2 accounts. Zernio asks for a card at the 3rd account; that is when the $12 a month starts.
-2. Connect the 4 TikTok accounts in Zernio. Log in to each one when Zernio asks.
+### D1. Zernio: automatic TikTok for 2 channels (free)
+For StickFolkFacts and Explainer Atlas. Glow of Wealth and WireFocus are not connected: you post them by hand and choose the sound.
+1. Sign up at https://zernio.com. No card is needed for 2 accounts. If Zernio asks for a card, you are adding a 3rd account: stop.
+2. Connect the 2 TikTok accounts in Zernio. Log in to each one when Zernio asks.
 3. In Zernio's settings, create an **API key** and copy it.
 4. In Terminal run this, paste, press Enter:
 ```
 ~/.local/bin/gh secret set ZERNIO_API_KEY -R Dairo787/shorts-factory
 ```
-5. Send Claude: **"D1 done"**. Claude runs `zernio-accounts`, which stores the 4 account ids as secrets (GH_PAT from Part B is needed). Each TikTok name or display name must contain the channel name.
+5. Send Claude: **"D1 done"**. Claude runs `zernio-accounts`, which stores the 2 account ids as secrets (GH_PAT from Part B is needed). Each TikTok name or display name must contain the channel name.
 
 ### D2. Telegram: TikTok by hand for every other channel (free)
 Each new video for InfoMotion, Cubic Curious, Poly Jitter, BloxTown and Zany arrives in your Telegram, with its TikTok caption ready to copy.
