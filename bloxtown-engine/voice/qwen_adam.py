@@ -37,6 +37,8 @@ def model():
         t = time.time()
         _m['m'] = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-0.6B-Base', device_map='cpu', dtype=torch.float32)
         ref = json.loads((HERE / 'adam-reference.json').read_text())
+        if not (HERE / ref['file']).exists():
+            sys.exit(f"MISSING VOICE REFERENCE: {HERE / ref['file']} (private file, not in git: copy it from the private repo Dairo787/shorts-factory-assets)")
         _m['p'] = _m['m'].create_voice_clone_prompt(ref_audio=str(HERE / ref['file']), ref_text=ref['transcript'], x_vector_only_mode=False)
         print(f'model + voice prompt ready in {time.time() - t:.0f} s', file=sys.stderr)
     return _m['m'], _m['p']

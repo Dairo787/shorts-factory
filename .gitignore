@@ -2,3 +2,7 @@ node_modules
 out/
 wirefocus/*/work/
 __pycache__/
+# private audio, kept in the private repo Dairo787/shorts-factory-assets (never commit: copyright / licence)
+bloxtown-engine/music/numbers-loop.m4a
+bloxtown-engine/music/numbers-temporex.m4a
+bloxtown-engine/voice/adam-reference.mp3

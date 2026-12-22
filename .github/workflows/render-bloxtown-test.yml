@@ -20,6 +20,16 @@ jobs:
     env: { S: '${{ inputs.slug }}', D: 'bloxtown-engine/stories/${{ inputs.slug }}' }
     steps:
       - uses: actions/checkout@v4
+      # The song "Numbers" (copyrighted) and the ElevenLabs Adam reference clip are not in this public repo: they live in
+      # the private Dairo787/shorts-factory-assets, read with a read-only deploy key (secret ASSETS_DEPLOY_KEY).
+      - name: private audio (Numbers loop, Adam reference)
+        uses: actions/checkout@v4
+        with: { repository: Dairo787/shorts-factory-assets, ssh-key: '${{ secrets.ASSETS_DEPLOY_KEY }}', path: .private-assets, persist-credentials: false }
+      - name: place private audio
+        run: |
+          cp .private-assets/bloxtown-engine/music/numbers-loop.m4a bloxtown-engine/music/numbers-loop.m4a
+          cp .private-assets/bloxtown-engine/voice/adam-reference.mp3 bloxtown-engine/voice/adam-reference.mp3
+          rm -rf .private-assets
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - uses: actions/setup-node@v4

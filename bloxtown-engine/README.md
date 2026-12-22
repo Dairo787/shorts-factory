@@ -14,7 +14,7 @@ owner-supplied soundtrack "Numbers" by TEMPOREX (`music/`).
   - one-word captions
   - looks: dusk, night, morning, golden and interior
 - `engine/audio.py`: the narration plus the mandatory soundtrack "Numbers" by TEMPOREX (owner rule), nothing else: no sound
-  effects, no ambiences. The song is `music/numbers-temporex.mp3` (supplied by the owner, named in `music/music.json`); it
+  effects, no ambiences. The song is `music/numbers-loop.m4a` (supplied by the owner, named in `music/music.json`; private, kept in Dairo787/shorts-factory-assets, not in git); it
   sits 11 dB under the speech level and ducks 6 dB more while the voice speaks. Without the file the render stops with
   `MISSING SOUNDTRACK`. `audio_report.json` holds the measured voice-over-song margin.
 - `engine/render.mjs`: headless Chrome (SwiftShader) to ffmpeg, the same pattern as minecraft and low-poly. With
