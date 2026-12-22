@@ -284,6 +284,8 @@ def tg_small(video):
 
 def telegram(style, video, text):
     known(style); title, caption = read_text(text); name = CH[style]['name']
+    if not (os.environ.get('TELEGRAM_BOT_TOKEN') or json.loads(os.environ.get('SECRETS_JSON') or '{}').get('TELEGRAM_BOT_TOKEN')):
+        print('::warning::Telegram is not connected yet (PUBLISHING.md D2): nothing sent', file=sys.stderr); return None
     v = tg_small(video); chat = get_secret('TELEGRAM_CHAT_ID')
     tg('sendVideo', {'chat_id': chat, 'caption': f'{name} \u00b7 {title}'[:1024], 'supports_streaming': 'true'}, {'video': v})
     esc = caption[:2200].replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
@@ -323,6 +325,7 @@ def selftest():
     wf = {f.name: f.read_text() for f in (HERE.parent / '.github' / 'workflows').glob('*.yml')}
     assert not [n for n, t in wf.items() if 'toJSON(secrets)' in t], 'pass secrets one by one (GitHub blocks the run)'
     assert all(secret_name(k, s) in wf['publish.yml'] and secret_name(k, s) in wf['metrics.yml'] for k in ('YT_TOKEN', 'IG_TOKEN') for s in CH)
+    assert all(CH[s].get('send_to_phone') and not CH[s]['auto_publish'] for s in ('dan-koe', 'minimalistic-graphics'))
     assert norm('Glow of Wealth!') == 'glowofwealth'
     assert secret_name('YT_TOKEN', 'roblox-in-this-town') == 'YT_TOKEN_ROBLOX_IN_THIS_TOWN'
     import tempfile

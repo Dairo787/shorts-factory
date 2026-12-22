@@ -51,16 +51,18 @@ jobs:
         if: steps.pick.outputs.videos != ''
         env: { GH_TOKEN: '${{ github.token }}' }
         run: for v in ${{ steps.pick.outputs.videos }}; do s=${v#*:}; python3 agents/release.py put "${v%%:*}" "$s" out/$s.mp4 out/$s.txt; done
-      - name: posting plan (only live channels; a manual run posts only with post=yes)
+      - name: posting plan (live channels post, a manual run only with post=yes; send_to_phone channels always go to Telegram)
         id: post
         if: steps.pick.outputs.videos != ''
         run: |
           J='[]'
-          if [ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.post }}" != yes ]; then echo "manual run: not posted"
-          else for v in ${{ steps.pick.outputs.videos }}; do st=${v%%:*}; sl=${v#*:}
-            if [ "$(jq -r --arg s "$st" '.channels[$s] | (.auto_publish == true and .live == true)' agents/channels.json)" = true ]; then
-              J=$(echo "$J" | jq -c --arg s "$st" --arg l "$sl" '. + [{style: $s, slug: $l}]'); else echo "$v: channel not live, not posted"; fi
-          done; fi
+          MANUAL=$([ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.post }}" != yes ] && echo yes || true)
+          for v in ${{ steps.pick.outputs.videos }}; do st=${v%%:*}; sl=${v#*:}
+            P=$(jq -r --arg s "$st" '.channels[$s] | if .send_to_phone == true then "tiktok" elif .auto_publish == true and .live == true then "youtube instagram tiktok" else "" end' agents/channels.json)
+            if [ -z "$P" ]; then echo "$v: channel not live, not posted"
+            elif [ -n "$MANUAL" ] && [ "$P" != tiktok ]; then echo "$v: manual run, not posted"
+            else J=$(echo "$J" | jq -c --arg s "$st" --arg l "$sl" --arg p "$P" '. + [{style: $s, slug: $l, platforms: $p}]'); fi
+          done
           echo "posts=$J" >> "$GITHUB_OUTPUT"; echo "posts: $J"
       - name: keep the narration takes (paid audio is never made twice)
         if: steps.pick.outputs.videos != ''
@@ -78,4 +80,5 @@ jobs:
     with:
       style: ${{ matrix.style }}
       slug: ${{ matrix.slug }}
+      platforms: ${{ matrix.platforms }}
     secrets: inherit

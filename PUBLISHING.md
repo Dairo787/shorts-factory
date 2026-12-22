@@ -20,13 +20,13 @@ cd "/Users/dairosilvaboldescu/AI Automation/shorts-factory-setup"
 |---|---|---|---|
 | `stick-figure` | StickFolkFacts | posts automatically | automatic (Zernio) |
 | `kurzgesagt` | Explainer Atlas | posts automatically | automatic (Zernio) |
-| `dan-koe` | Glow of Wealth | you post by hand (release only) | you post by hand |
-| `minimalistic-graphics` | WireFocus | you post by hand (release only) | you post by hand |
+| `dan-koe` | Glow of Wealth | you post by hand | by hand (Telegram) |
+| `minimalistic-graphics` | WireFocus | you post by hand | by hand (Telegram) |
 | `motion-graphics` | InfoMotion Daily | posts automatically | by hand (Telegram) |
 | `minecraft` | Cubic Curious | posts automatically | by hand (Telegram) |
 | `low-poly` | Poly Jitter | after you approve the channel | by hand (Telegram) |
 | `roblox-in-this-town` | BloxTown | after you approve the channel | by hand (Telegram) |
-| `zach-3d-films` | Zany Experiments | never automatically | by hand (Telegram) |
+| `zach-3d-films` | Zany Experiments | never automatically | by hand (release) |
 
 **Costs:**
 - YouTube, Instagram, GitHub and Telegram are free.
@@ -156,7 +156,7 @@ For StickFolkFacts and Explainer Atlas. Glow of Wealth and WireFocus are not con
 5. Send Claude: **"D1 done"**. Claude runs `zernio-accounts`, which stores the 2 account ids as secrets (GH_PAT from Part B is needed). Each TikTok name or display name must contain the channel name.
 
 ### D2. Telegram: TikTok by hand for every other channel (free)
-Each new video for InfoMotion, Cubic Curious, Poly Jitter, BloxTown and Zany arrives in your Telegram, with its TikTok caption ready to copy.
+Each new video for Glow of Wealth and WireFocus arrives in your Telegram with its caption, so you can post it and pick the sound. TikTok copies for InfoMotion, Cubic Curious, Poly Jitter and BloxTown arrive there too, once those channels post. Zany is not sent.
 1. Install Telegram on your phone, and open https://web.telegram.org on the Mac (log in with your phone).
 2. On the Mac, in Telegram, search **@BotFather** (blue check mark) → **Start**.
 3. Send `/newbot`. Name: `AI Town Posts`. Username: anything ending in `bot`, for example `aitown_posts_bot`.
