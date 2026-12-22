@@ -22,3 +22,11 @@ Rules of thumb taken from the owner's example script:
 
 Music: the video length is rounded up to whole bars of the Numbers loop and has no fade, so a replay carries the melody
 on from its start (build.py, audio.py).
+
+Signs (owner rule, 2026-12-22): a sign on screen is shown whole, never cut by the frame edge. Use the engine's
+`sign()` and frame the shot that is about a sign with `cam: { fit: [sign, 'actor', ...], yaw }`. render.mjs lists every
+sign the frame cuts (SIGN CUT lines, also in stills runs) and refuses a full render while any is left; a shot may opt
+out with `allowCut: true` only when the sign is not part of the story.
+
+Look (owner approved, 2026-12-22): the v2 look of laugh-float and green-hair is the standard for every new video:
+bright `day` light, contact shadows, supersampled render, each line acted in frame by the character it names.

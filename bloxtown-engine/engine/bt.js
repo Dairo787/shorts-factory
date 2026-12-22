@@ -692,9 +692,12 @@ function signCheck() {
     const boards = []; sets[s.set].traverse((o) => { if (o.userData.sign) boards.push(o); });
     if (!boards.length) continue;
     for (let t = s.t + .02; t < s.t + s.dur; t += .2) {
+      updateProps(t); if (s.each) s.each(t, s);   // moved, hidden and swapped signs as they are at t
       const cm = camFor(s, t); cam.position.copy(cm.pos); cam.lookAt(cm.look); cam.fov = cm.fov; cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
       for (const b of boards) {
-        const bb = new THREE.Box3().setFromObject(b); let inside = 0, n = 0, y0 = 9, y1 = -9;
+        let vis = true; for (let o = b; o; o = o.parent) if (!o.visible && o !== sets[s.set]) vis = false;
+        if (!vis) continue;
+        b.updateWorldMatrix(true, false); const bb = new THREE.Box3().setFromObject(b); let inside = 0, n = 0, y0 = 9, y1 = -9;
         for (const x of [bb.min.x, bb.max.x]) for (const yy of [bb.min.y, bb.max.y]) for (const z of [bb.min.z, bb.max.z]) {
           const q = V(x, yy, z), front = q.clone().applyMatrix4(cam.matrixWorldInverse).z < 0; q.project(cam); n++;
           if (front && Math.abs(q.x) <= 1 && Math.abs(q.y) <= 1) inside++;
