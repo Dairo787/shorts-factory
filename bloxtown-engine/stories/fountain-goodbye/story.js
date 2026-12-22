@@ -94,7 +94,7 @@ function bubble(text, x, y, z, w, h, ry, t0, t1) {
     ls.forEach((l, i) => c.fillText(l, W / 2, 124 + (i - (ls.length - 1) / 2) * fs * 1.05));
   }, { scale: 2 });
   const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry * DEG; P.add(g);
-  const b = box(g, new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: .4, fog: false }), 0, 0, 0, w, h, .08, { cast: false });
+  const b = box(g, new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: .4, fog: false }), 0, 0, 0, w, h, .08, { cast: false }); b.renderOrder = 5;   // drawn after the see-through water
   b.userData.sign = text.replace('\n', ' '); g.userData.board = b; bubbles.push({ g, t0, t1 }); return g;
 }
 
@@ -178,7 +178,7 @@ function tick(tt) {
     h.position.set(Math.sign(Math.cos(a) || 1) * (1.6 + u * 1.4), (hz[0] === wCoach ? 7.4 : 6.2) + u * 2.4, Math.sin(a) * .8 + .8); h.scale.setScalar(.5 * Math.sin(Math.PI * u) + .05); h.rotation.y = Math.sin(tt * 3 + i) * .5; });
   // the coach: whistle toots, the kick, the red face, the kitten
   const blowing = win(tt, tWhistle1 - .1, tWhistle1 + .5) || win(tt, tWhistle2 - .1, tWhistle2 + .5);
-  toot.material.opacity = blowing ? .55 + Math.sin(tt * 40) * .3 : 0; for (const l of tootLines) l.visible = blowing && Math.sin(tt * 30) > -.3;
+  toot.material.opacity = blowing ? .6 + Math.sin(tt * 12) * .2 : 0; for (const l of tootLines) l.visible = blowing;
   if (win(tt, tKick - .35, tKick + .45)) { const u = (tt - tKick + .35) / .8; coach.legR.j.rotation.x = u < .35 ? .7 * easeIO(u / .35) : u < .65 ? lerp(.7, -1.5, easeIO((u - .35) / .3)) : lerp(-1.5, 0, easeIO((u - .65) / .35)); coach.legR.k.rotation.x = u < .35 ? .7 : .05; }
   const red = tt < tSmiled ? smoothU(tRed - .3, tRed + .3, tt) : 1 - smoothU(tSmiled, tSmiled + .8, tt);
   coach.headMat.color.set('#ffffff').lerp(new THREE.Color('#ff6a5a'), red);
@@ -188,9 +188,9 @@ function tick(tt) {
 function smoothU(a, b, x) { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
 
 // ------------------------------------------------------------ bubbles (each faces its shot's camera)
-bubble('BYE,\nGRANDPA!', .7, 10.4, .3, 4.6, 2.7, -14, tBoom + .25, L(2));
-bubble('BYE, MOMMY!\nSMOOCHY\nSMOOCH!', .7, 10.9, .3, 5.0, 3.0, -14, tYell + .02, L(3));
-bubble('BYE BYE,\nMR. FLUFFLES!\nDADDY LOVES YOU!', .7, 12.6, .3, 5.8, 3.3, -14, tBye2 - .1, L(11));
+bubble('BYE,\nGRANDPA!', .7, 10.4, 2.2, 4.6, 2.7, -14, tBoom + .25, L(2));
+bubble('BYE, MOMMY!\nSMOOCHY\nSMOOCH!', .7, 10.9, 2.2, 5.0, 3.0, -14, tYell + .02, L(3));
+bubble('BYE BYE,\nMR. FLUFFLES!\nDADDY LOVES YOU!', .7, 12.6, 2.2, 5.8, 3.3, -14, tBye2 - .1, L(11));
 
 // ------------------------------------------------------------ action
 const C = [.5, -25];   // the coach's spot on the field
@@ -256,7 +256,7 @@ const S = (time, cam, o = {}) => shot({ t: time, set: 'park', look: 'day', cam, 
 S(0, { pos: [-3.2, 6.6, 15.5], look: [0, 6.6, 0], pos2: [-2.8, 6.5, 14.2], fov: 44 }, { ext: 22, tag: 'hook: a water copy of gran waves from the fountain' });
 S(tGives, { fit: ['gran', 'wGran'], yaw: 30, height: 1.5, fov: 46, move: 'push' }, { ext: 30, tag: 'gran waves back at her water copy' });
 // L1 Max tosses a coin; boom: the jet, his water copy, "BYE, GRANDPA!"; the whole park looks
-S(L(1), { fit: ['max', splashes[0].ring], yaw: 75, height: 2.2, fov: 44, move: 'push' }, { ext: 22, tag: 'Max tosses a coin in' });
+S(L(1), { fit: ['max', splashes[0].ring], yaw: 95, height: 2.2, fov: 44, move: 'push' }, { ext: 22, tag: 'Max tosses a coin in' });
 S(tBoom - .08, { pos: [-4.2, 6.8, 17], look: [.4, 7.8, 0], fov: 48 }, { ext: 26, tag: 'boom: water Max waves, BYE GRANDPA' });
 S(tLoud, { pos: [0, 7.4, 25], look: [0, 6.6, 0], pos2: [0, 7.3, 23.5], fov: 50 }, { ext: 34, tag: 'the whole park turns to look' });
 S(tWhole, { on: 'gran', at: 'chest', size: 'medium', side: -20, move: 'push', amt: .08, height: .8 }, { tag: 'gran gasps' });
