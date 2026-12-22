@@ -69,7 +69,7 @@ const umb = umbrella(mayor.waist, '#4a5ad0'); umb.position.set(0, -.3, 1.35);
 place('town');
 const [hB, , hM] = street('town', { len: 300, houses: [{ x: 0, side: 1, id: 'B', color: '#bfe0b2', door: '#3d5f8f' }, { x: 26, side: 1, color: '#f2c7c0' }, { x: -28, side: 1, id: 'M', color: '#ece6f4', roof: '#6a3a3a', door: '#6a3a3a' },
   { x: 54, side: 1 }, { x: -56, side: 1, color: '#f4e3b0' }, { x: 14, side: -1 }, { x: -14, side: -1, color: '#cfe0f4' }, { x: 40, side: -1 }], lamps: [-40, 62, { x: 0, side: -1 }],
-  trees: [13, -13.5, 39, { x: 27, side: -1 }, { x: -27, side: -1 }] });
+  trees: [13, 39, { x: 27, side: -1 }, { x: -27, side: -1 }] });
 const town = sets.town;
 const noPets = sign('town', 'NO NEW\nPETS!', -19.5, 3.6, 12.6, 5.4, 3.0, { size: 78 });
 const welcome = sign('town', 'PETS\nWELCOME!', -19.5, 3.6, 12.6, 5.4, 3.0, { size: 78, ink: '#2f8a4a', bg: '#f4fff0' });
@@ -199,10 +199,10 @@ S(t[2], 'town', { on: 'mia', at: 'chest', size: 'full', zoom: 1.4, side: 0, move
 S(T('cats'), 'town', { pos: [26, 3.4, .6], look: [26, 2.4, 8.6], pos2: [26, 3.3, 1.4], fov: 54 }, { tag: 'five cats around Mia' });
 S(T('raincoat'), 'town', { on: 'mia', at: 'chest', size: 'full', zoom: 1.5, side: -25, move: 'static', lookY: 2.4 }, { tag: 'raincoat in the drizzle' });
 // L3 Mayor Grimsby, umbrella on a sunny day; his NO NEW PETS sign, whole in frame
-S(t[3], 'town', { on: 'mayor', at: 'chest', size: 'full', zoom: 1.35, side: -30, move: 'push', amt: .06, lookY: 1.6 }, { tag: 'the mayor under his umbrella' });
+S(t[3], 'town', { pos: [-17.2, 4.4, 2.6], look: [-24.2, 5.0, 9.4], pos2: [-17.8, 4.4, 3.4], fov: 44 }, { tag: 'the mayor under his umbrella' });
 S(T('banned'), 'town', { fit: [noPets, 'mayor'], yaw: 200, height: .8, fov: 46, move: 'push' }, { tag: 'the mayor points at NO NEW PETS' });
 // L4 the muddy dog follows B home
-S(t[4], 'town', { on: 'B', at: 'waist', size: 'full', zoom: 1.25, side: 55, move: 'track' }, { tag: 'B walks home, the dog behind' });
+S(t[4], 'town', { on: 'B', at: 'waist', size: 'full', zoom: 1.25, side: -50, move: 'track' }, { tag: 'B walks home, the dog behind' });
 S(T('dog'), 'town', { on: 'B', at: 'feet', size: 'full', zoom: 1.3, side: 125, move: 'track', height: -.2 }, { tag: 'the muddy dog trots after him' });
 // L5 the tiny cloud pops up over B
 S(t[5], 'town', { on: 'B', at: 'chest', size: 'full', zoom: 1.5, side: 0, move: 'static', lookY: 2.2 }, { tag: 'B stops, the dog beside him' });
@@ -222,7 +222,7 @@ S(t[9], 'town', { on: 'mayor', at: 'head', size: 'medium', side: 15, move: 'push
 S(tHuge, 'town', { pos: [8.4, 2.4, 5.2], look: [-1.8, 7.6, 13.6], fov: 58 }, { ext: 34, tag: 'a huge cloud rolls over the mayor' });
 // L11 B's little cloud is gone; the dog picked the mayor
 S(t[11], 'town', { on: 'B', at: 'head', size: 'medium', zoom: 1.3, side: -70, move: 'static', height: 1.4, lookY: 2 }, { tag: "B's cloud shrinks away" });
-S(tPicked, 'town', { on: 'mayor', at: 'chest', size: 'full', zoom: 1.5, side: 20, move: 'push', amt: .05, lookY: 2.4 }, { ext: 30, tag: 'the mayor hugs the dog in the rain' });
+S(tPicked, 'town', { pos: [-.6, 4.6, 1.2], look: [-2.6, 6.2, 12.6], pos2: [-.8, 4.6, 2.2], fov: 50 }, { ext: 30, tag: 'the mayor hugs the dog in the rain' });
 // L12 every morning: the mayor walks his dog under his own storm
 S(t[12], 'town', { on: 'mayor', at: 'waist', size: 'full', zoom: 1.6, side: 70, move: 'track', lookY: 2.8 }, { ext: 34, look: 'morning', tag: 'the morning walk in the rain' });
 S(T('soaking'), 'town', { on: 'mayor', at: 'chest', size: 'medium', zoom: 1.4, side: 25, move: 'track', lookY: 1.6 }, { ext: 34, look: 'morning', tag: 'soaking wet and smiling' });
