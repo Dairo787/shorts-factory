@@ -67,6 +67,7 @@ jobs:
           OK=$(echo $OK); echo "videos=$OK" >> "$GITHUB_OUTPUT"
           echo "json=$(python3 -c 'import json,sys; print(json.dumps(sys.argv[1:]))' $OK)" >> "$GITHUB_OUTPUT"; echo "videos: $OK"
       - name: narrate (${{ steps.voice.outputs.engine }} ${{ steps.voice.outputs.voice }}; an Inworld take already in narration/lines is reused, never paid twice)
+        id: narrate
         if: steps.pick.outputs.videos != ''
         env: { INWORLD_API_KEY: '${{ secrets.INWORLD_API_KEY }}', ENGINE: '${{ steps.voice.outputs.engine }}', VOICE: '${{ steps.voice.outputs.voice }}' }
         # Inworld: narrate.py's settings with the chosen voiceId (its own --voice list predates Bryce, so it is set directly).
@@ -113,7 +114,8 @@ jobs:
           elif [ "$LIVE" = True ]; then echo "manual run without post: nothing posted"
           else echo "not live: nothing posted (owner approves the first video, then sets live: true)"; fi
       - name: keep the paid narration takes, timing and captions
-        if: steps.pick.outputs.videos != ''
+        # also after a failed render: the take is paid for and a retry must reuse it (2026-12-22)
+        if: ${{ !cancelled() && steps.narrate.outcome == 'success' }}
         env: { GIT_AUTHOR_NAME: narration-bot, GIT_AUTHOR_EMAIL: narration-bot@users.noreply.github.com, GIT_COMMITTER_NAME: narration-bot, GIT_COMMITTER_EMAIL: narration-bot@users.noreply.github.com }
         run: |
           # The logs are append-only and other workflows append too: keep only the lines this run added, then re-apply them
