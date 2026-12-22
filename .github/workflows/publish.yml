@@ -24,7 +24,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      SECRETS_JSON: ${{ toJSON(secrets) }}
       GH_TOKEN: ${{ github.token }}
       S: ${{ inputs.style }}
       SLUG: ${{ inputs.slug }}
@@ -37,10 +36,32 @@ jobs:
           ls -l pub
       - name: youtube
         if: ${{ !cancelled() && contains(inputs.platforms, 'youtube') }}
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKEN_STICK_FIGURE: ${{ secrets.YT_TOKEN_STICK_FIGURE }}
+          YT_TOKEN_KURZGESAGT: ${{ secrets.YT_TOKEN_KURZGESAGT }}
+          YT_TOKEN_LOW_POLY: ${{ secrets.YT_TOKEN_LOW_POLY }}
+          YT_TOKEN_MINECRAFT: ${{ secrets.YT_TOKEN_MINECRAFT }}
+          YT_TOKEN_MOTION_GRAPHICS: ${{ secrets.YT_TOKEN_MOTION_GRAPHICS }}
+          YT_TOKEN_ROBLOX_IN_THIS_TOWN: ${{ secrets.YT_TOKEN_ROBLOX_IN_THIS_TOWN }}
+          YT_TOKEN_DAN_KOE: ${{ secrets.YT_TOKEN_DAN_KOE }}
+          YT_TOKEN_MINIMALISTIC_GRAPHICS: ${{ secrets.YT_TOKEN_MINIMALISTIC_GRAPHICS }}
+          YT_TOKEN_ZACH_3D_FILMS: ${{ secrets.YT_TOKEN_ZACH_3D_FILMS }}
         run: python3 agents/publish.py youtube "$S" "pub/$SLUG.mp4" "pub/$SLUG.txt" --privacy "${{ inputs.privacy }}" | tee -a pub/result.jsonl
       - name: instagram
         if: ${{ !cancelled() && contains(inputs.platforms, 'instagram') }}
-        env: { PUB_TOKEN: '${{ secrets.GH_PAT }}' }
+        env:
+          PUB_TOKEN: ${{ secrets.GH_PAT }}
+          IG_TOKEN_STICK_FIGURE: ${{ secrets.IG_TOKEN_STICK_FIGURE }}
+          IG_TOKEN_KURZGESAGT: ${{ secrets.IG_TOKEN_KURZGESAGT }}
+          IG_TOKEN_LOW_POLY: ${{ secrets.IG_TOKEN_LOW_POLY }}
+          IG_TOKEN_MINECRAFT: ${{ secrets.IG_TOKEN_MINECRAFT }}
+          IG_TOKEN_MOTION_GRAPHICS: ${{ secrets.IG_TOKEN_MOTION_GRAPHICS }}
+          IG_TOKEN_ROBLOX_IN_THIS_TOWN: ${{ secrets.IG_TOKEN_ROBLOX_IN_THIS_TOWN }}
+          IG_TOKEN_DAN_KOE: ${{ secrets.IG_TOKEN_DAN_KOE }}
+          IG_TOKEN_MINIMALISTIC_GRAPHICS: ${{ secrets.IG_TOKEN_MINIMALISTIC_GRAPHICS }}
+          IG_TOKEN_ZACH_3D_FILMS: ${{ secrets.IG_TOKEN_ZACH_3D_FILMS }}
         run: |
           T="tmp-${{ github.run_id }}"
           GH_TOKEN="$PUB_TOKEN" gh release create "$T" "pub/$SLUG.mp4" -R Dairo787/shorts-public --title "$T" --notes "temporary, deleted after posting"
@@ -50,6 +71,14 @@ jobs:
           python3 agents/publish.py instagram "$S" "$URL" "pub/$SLUG.txt" | tee -a pub/result.jsonl
       - name: tiktok (Zernio for the 4 channels with tiktok_via zernio; every other channel to the owner's Telegram, posted by hand)
         if: ${{ !cancelled() && contains(inputs.platforms, 'tiktok') }}
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          TIKTOK_ACCOUNT_STICK_FIGURE: ${{ secrets.TIKTOK_ACCOUNT_STICK_FIGURE }}
+          TIKTOK_ACCOUNT_KURZGESAGT: ${{ secrets.TIKTOK_ACCOUNT_KURZGESAGT }}
+          TIKTOK_ACCOUNT_DAN_KOE: ${{ secrets.TIKTOK_ACCOUNT_DAN_KOE }}
+          TIKTOK_ACCOUNT_MINIMALISTIC_GRAPHICS: ${{ secrets.TIKTOK_ACCOUNT_MINIMALISTIC_GRAPHICS }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           # Telegram takes at most 50 MB; a bigger video gets a smaller copy, which needs ffmpeg
           [ "$(stat -c%s "pub/$SLUG.mp4")" -gt 51380224 ] && ! which ffmpeg >/dev/null && sudo apt-get update -q && sudo apt-get install -y -q ffmpeg

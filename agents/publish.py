@@ -320,6 +320,9 @@ def selftest():
     assert redact('https://api.telegram.org/bot1:abc/sendMessage?x=1') == 'https://api.telegram.org/***/sendMessage'
     assert redact('https://graph.instagram.com/17841400000/media') == 'https://graph.instagram.com/***/media'
     assert wrong_slot('stick-figure', ['Explainer Atlas.']) == 'Explainer Atlas' and wrong_slot('kurzgesagt', ['Explainer Atlas']) is None
+    wf = {f.name: f.read_text() for f in (HERE.parent / '.github' / 'workflows').glob('*.yml')}
+    assert not [n for n, t in wf.items() if 'toJSON(secrets)' in t], 'pass secrets one by one (GitHub blocks the run)'
+    assert all(secret_name(k, s) in wf['publish.yml'] and secret_name(k, s) in wf['metrics.yml'] for k in ('YT_TOKEN', 'IG_TOKEN') for s in CH)
     assert norm('Glow of Wealth!') == 'glowofwealth'
     assert secret_name('YT_TOKEN', 'roblox-in-this-town') == 'YT_TOKEN_ROBLOX_IN_THIS_TOWN'
     import tempfile

@@ -11,5 +11,13 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 agents/publish.py ig-refresh
         env:
-          SECRETS_JSON: ${{ toJSON(secrets) }}
+          IG_TOKEN_STICK_FIGURE: ${{ secrets.IG_TOKEN_STICK_FIGURE }}
+          IG_TOKEN_KURZGESAGT: ${{ secrets.IG_TOKEN_KURZGESAGT }}
+          IG_TOKEN_LOW_POLY: ${{ secrets.IG_TOKEN_LOW_POLY }}
+          IG_TOKEN_MINECRAFT: ${{ secrets.IG_TOKEN_MINECRAFT }}
+          IG_TOKEN_MOTION_GRAPHICS: ${{ secrets.IG_TOKEN_MOTION_GRAPHICS }}
+          IG_TOKEN_ROBLOX_IN_THIS_TOWN: ${{ secrets.IG_TOKEN_ROBLOX_IN_THIS_TOWN }}
+          IG_TOKEN_DAN_KOE: ${{ secrets.IG_TOKEN_DAN_KOE }}
+          IG_TOKEN_MINIMALISTIC_GRAPHICS: ${{ secrets.IG_TOKEN_MINIMALISTIC_GRAPHICS }}
+          IG_TOKEN_ZACH_3D_FILMS: ${{ secrets.IG_TOKEN_ZACH_3D_FILMS }}
           GH_PAT: ${{ secrets.GH_PAT }}

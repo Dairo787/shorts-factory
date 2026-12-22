@@ -10,11 +10,31 @@ jobs:
   metrics:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      SECRETS_JSON: ${{ toJSON(secrets) }}
     steps:
       - uses: actions/checkout@v4
       - name: pull the numbers
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKEN_STICK_FIGURE: ${{ secrets.YT_TOKEN_STICK_FIGURE }}
+          YT_TOKEN_KURZGESAGT: ${{ secrets.YT_TOKEN_KURZGESAGT }}
+          YT_TOKEN_LOW_POLY: ${{ secrets.YT_TOKEN_LOW_POLY }}
+          YT_TOKEN_MINECRAFT: ${{ secrets.YT_TOKEN_MINECRAFT }}
+          YT_TOKEN_MOTION_GRAPHICS: ${{ secrets.YT_TOKEN_MOTION_GRAPHICS }}
+          YT_TOKEN_ROBLOX_IN_THIS_TOWN: ${{ secrets.YT_TOKEN_ROBLOX_IN_THIS_TOWN }}
+          YT_TOKEN_DAN_KOE: ${{ secrets.YT_TOKEN_DAN_KOE }}
+          YT_TOKEN_MINIMALISTIC_GRAPHICS: ${{ secrets.YT_TOKEN_MINIMALISTIC_GRAPHICS }}
+          YT_TOKEN_ZACH_3D_FILMS: ${{ secrets.YT_TOKEN_ZACH_3D_FILMS }}
+          IG_TOKEN_STICK_FIGURE: ${{ secrets.IG_TOKEN_STICK_FIGURE }}
+          IG_TOKEN_KURZGESAGT: ${{ secrets.IG_TOKEN_KURZGESAGT }}
+          IG_TOKEN_LOW_POLY: ${{ secrets.IG_TOKEN_LOW_POLY }}
+          IG_TOKEN_MINECRAFT: ${{ secrets.IG_TOKEN_MINECRAFT }}
+          IG_TOKEN_MOTION_GRAPHICS: ${{ secrets.IG_TOKEN_MOTION_GRAPHICS }}
+          IG_TOKEN_ROBLOX_IN_THIS_TOWN: ${{ secrets.IG_TOKEN_ROBLOX_IN_THIS_TOWN }}
+          IG_TOKEN_DAN_KOE: ${{ secrets.IG_TOKEN_DAN_KOE }}
+          IG_TOKEN_MINIMALISTIC_GRAPHICS: ${{ secrets.IG_TOKEN_MINIMALISTIC_GRAPHICS }}
+          IG_TOKEN_ZACH_3D_FILMS: ${{ secrets.IG_TOKEN_ZACH_3D_FILMS }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
         run: python3 agents/metrics.py run
       - name: keep them
         if: always()
