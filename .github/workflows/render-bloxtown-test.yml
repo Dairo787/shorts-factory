@@ -96,7 +96,8 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           T=bloxtown-test-$(date -u +%Y%m%d-%H%M)-${{ github.run_id }}
-          F=$(ls out/$S.mp4 out/$S.sheet.jpg out/$S.stills.jpg out/$S.report.json out/$S.loop.json out/$S.loop-preview.m4a out/$S.instrumental.m4a 2>/dev/null | tr '\n' ' ')
+          # never the song itself (loop-preview / instrumental): releases of this public repo are public
+          F=$(ls out/$S.mp4 out/$S.sheet.jpg out/$S.stills.jpg out/$S.report.json out/$S.loop.json 2>/dev/null | tr '\n' ' ')
           cp $D/narration/report.json out/$S.narration.json 2>/dev/null && F="$F out/$S.narration.json"
           gh release create "$T" $F --prerelease --title "BloxTown engine test $(date -u +%Y-%m-%d) ($S, ${{ inputs.mode }})" \
             --notes "BloxTown engine test (three.js, no Roblox Studio, no Mac). Voice: ${{ inputs.voice }}. Not posted anywhere."
