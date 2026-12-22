@@ -69,7 +69,7 @@ const umb = umbrella(mayor.waist, '#4a5ad0'); umb.position.set(0, -.3, 1.35);
 place('town');
 const [hB, , hM] = street('town', { len: 300, houses: [{ x: 0, side: 1, id: 'B', color: '#bfe0b2', door: '#3d5f8f' }, { x: 26, side: 1, color: '#f2c7c0' }, { x: -28, side: 1, id: 'M', color: '#ece6f4', roof: '#6a3a3a', door: '#6a3a3a' },
   { x: 54, side: 1 }, { x: -56, side: 1, color: '#f4e3b0' }, { x: 14, side: -1 }, { x: -14, side: -1, color: '#cfe0f4' }, { x: 40, side: -1 }], lamps: [-40, 62, { x: 0, side: -1 }],
-  trees: [13, 39, { x: 27, side: -1 }, { x: -27, side: -1 }] });
+  trees: [13, 39, { x: 27, side: -1 }] });
 const town = sets.town;
 const noPets = sign('town', 'NO NEW\nPETS!', -19.5, 3.6, 12.6, 5.4, 3.0, { size: 78 });
 const welcome = sign('town', 'PETS\nWELCOME!', -19.5, 3.6, 12.6, 5.4, 3.0, { size: 78, ink: '#2f8a4a', bg: '#f4fff0' });
