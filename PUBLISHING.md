@@ -175,6 +175,12 @@ Each new video for Glow of Wealth and WireFocus arrives in your Telegram with it
 
 ---
 
+## When videos go out (YouTube)
+- A public post is **scheduled**, not instant: YouTube makes it public at **12:00 US Eastern (18:00 Copenhagen)**, at most one video per channel per day. Extra videos queue on the following days. This needs no Mac.
+- A title that is already public or scheduled on the channel is not uploaded again.
+- To move or cancel one: YouTube Studio (signed in as that channel) → Content → the video → Visibility.
+- To pick a date: run `publish.yml` with `publish_at`, for example `2026-12-27T17:00:00Z`.
+
 ## After setup
 - **Checks:** Claude checks each channel and platform: a private YouTube test, reading each Instagram account, a test message on Telegram. The first public post of each kind happens only after you approve that exact post.
 - **Numbers:** every day (`metrics.yml`), GitHub saves each post's real numbers at 48 hours, 7 days and 28 days in `performance/videos.jsonl`. It uses YouTube Analytics, Instagram insights and Zernio for TikTok. Missing numbers stay empty; nothing is estimated. Telegram (by-hand) TikTok posts have no automatic numbers.
