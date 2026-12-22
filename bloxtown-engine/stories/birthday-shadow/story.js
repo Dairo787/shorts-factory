@@ -285,7 +285,7 @@ S(tOver - .3, 'town', { on: 'mayor', at: 'head', size: 'medium', side: -50, dist
 S(t[9], 'town', { fit: ['me', 'mayor'], yaw: -60, height: 2.4, fov: 46, lookY: 1.4, move: 'track' }, { tag: 'I run over with the balloons' });
 S(tUmb2 - .25, 'town', { on: 'mayor', at: 'head', size: 'medium', zoom: 2.0, side: -45, height: -1.5, lookY: 4.2 }, { tag: 'balloons tied to the umbrella' });
 // L10 up it went
-S(tUp, 'town', { on: 'mayor', at: 'head', size: 'full', zoom: 1.4, side: 20, height: -3, lookY: 5.5, move: 'push', amt: .06 }, { tag: 'the umbrella flies up' });
+S(tUp, 'town', { pos: [35.6, 2.8, 24.6], look: [43, 8.5, 20.2], pos2: [35.9, 2.6, 24.3], look2: [43.3, 10, 20.2], fov: 62 }, { tag: 'the umbrella flies up' });
 // L11 a hundred shadows spill across the yard
 S(t[11], 'town', { pos: [43, 34, 2], look: [43, 0, 22], fov: 50 }, { tag: 'a hundred shadows spill out' });
 // L12 he was a hundred
