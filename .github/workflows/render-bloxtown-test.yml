@@ -1,7 +1,7 @@
 # BloxTown engine TEST (manual only; nothing is posted). Narration in the approved Adam voice (Qwen3-TTS 0.6B Base clone,
 # CPU, bloxtown-engine/voice/qwen_adam.py) or a stand-in Kokoro profile, then the three.js blocky-town render (SwiftShader in
-# headless Chrome) with the narration and the soundtrack "Numbers" only (bloxtown-engine/make.sh). Result: a GitHub Release
-# bloxtown-test-<date>-<run> with the MP4, a contact sheet and the narration report. The narration is committed back
+# headless Chrome) with the narration and the soundtrack "Numbers" only (bloxtown-engine/make.sh). Result: a run artifact (kept
+# 2 days, never a public release) with the MP4, a contact sheet and the narration report. The narration is committed back
 # ([skip ci]) so a re-render of the same script.txt does not synthesise it again.
 name: render-bloxtown-test
 on:
@@ -91,16 +91,19 @@ jobs:
         if: inputs.mode == 'full'
         env: { CHROME_PATH: /usr/bin/google-chrome }
         run: bash bloxtown-engine/make.sh $S
-      - name: release (test only; nothing is posted)
+      # The repo is public: results are NOT put in a public release (the video carries the song "Numbers"). They go to a
+      # run artifact that only lives 2 days (download: gh run download <run> -R Dairo787/shorts-factory). The song-only
+      # files of mode=music (loop preview, instrumental) are never uploaded.
+      - name: collect results (test only; nothing is posted)
         if: success() && inputs.mode != 'bench' && inputs.mode != 'narrate'
-        env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          T=bloxtown-test-$(date -u +%Y%m%d-%H%M)-${{ github.run_id }}
-          # never the song itself (loop-preview / instrumental): releases of this public repo are public
-          F=$(ls out/$S.mp4 out/$S.sheet.jpg out/$S.stills.jpg out/$S.report.json out/$S.loop.json 2>/dev/null | tr '\n' ' ')
-          cp $D/narration/report.json out/$S.narration.json 2>/dev/null && F="$F out/$S.narration.json"
-          gh release create "$T" $F --prerelease --title "BloxTown engine test $(date -u +%Y-%m-%d) ($S, ${{ inputs.mode }})" \
-            --notes "BloxTown engine test (three.js, no Roblox Studio, no Mac). Voice: ${{ inputs.voice }}. Not posted anywhere."
+          mkdir -p result
+          cp out/$S.mp4 out/$S.sheet.jpg out/$S.stills.jpg out/$S.report.json out/$S.loop.json result/ 2>/dev/null || true
+          cp $D/narration/report.json result/$S.narration.json 2>/dev/null || true
+          ls -la result
+      - uses: actions/upload-artifact@v4
+        if: success() && inputs.mode != 'bench' && inputs.mode != 'narrate'
+        with: { name: 'bloxtown-${{ inputs.slug }}-${{ inputs.mode }}', path: result, retention-days: 2, if-no-files-found: error }
       - name: keep the narration (so a re-render reuses it, also when the render failed)
         if: always() && (inputs.mode == 'full' || inputs.mode == 'narrate') && steps.narr.outputs.reuse == ''
         env: { GIT_AUTHOR_NAME: narration-bot, GIT_AUTHOR_EMAIL: narration-bot@users.noreply.github.com, GIT_COMMITTER_NAME: narration-bot, GIT_COMMITTER_EMAIL: narration-bot@users.noreply.github.com }
