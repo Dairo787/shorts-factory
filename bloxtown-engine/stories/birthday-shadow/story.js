@@ -98,7 +98,7 @@ function umbrella(parent) {
 function partyHat(a, color, t0, t1) {
   const h = cyl(a.head, plastic(color, { map: canvasTex(64, 64, (c, w, hh) => { c.fillStyle = color; c.fillRect(0, 0, w, hh); c.fillStyle = '#fff'; for (let i = 0; i < 5; i++) { c.beginPath(); c.arc(8 + i * 13, 14 + (i % 2) * 24, 4, 0, 7); c.fill(); } }) }), 0, 1.16, .05, .46, 1.05, { r2: .02, seg: 16 });
   sph(h, plastic('#ffffff'), 0, .55, 0, .14, { seg: 8 });
-  move(h, [[t0, 0, 1.16, .05], ...(t1 ? [[t1, 0, 1.16, .05, false]] : [])], 0);
+  move(h, [[t0, 0, 1.16, .05], ...(t1 ? [[t1, 0, 1.16, .05, false]] : [])], .001);
   return h;
 }
 
