@@ -13,7 +13,7 @@ function sign(set, text, x, y, z, w, h, o = {}) {   // a painted board on a post
     c.fillStyle = o.ink || '#b8322a'; c.font = `700 ${o.size || 96}px Poppins, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
     const ls = text.split('\n'); ls.forEach((l, i) => c.fillText(l, W / 2, H / 2 + 4 + (i - (ls.length - 1) / 2) * (o.size || 96) * 1.05)); }, { scale: 2 }) });
   const g = new THREE.Group(); g.position.set(x, 0, z); sets[set].add(g);
-  box(g, plastic('#7a5a3a'), 0, y / 2, 0, .4, y, .4); box(g, m, 0, y + h / 2, .25, w, h, .25); return g;
+  box(g, plastic('#7a5a3a'), 0, y / 2, 0, .4, y, .4); const b = box(g, m, 0, y + h / 2, .25, w, h, .25); b.userData.sign = text; g.userData.board = b; return g;
 }
 
 // ------------------------------------------------------------ cast
@@ -145,7 +145,7 @@ S(T('laughs'), 'town', { on: 'leo', at: 'chest', size: 'medium', side: 0, move: 
 S(T('boots'), 'town', { pos: [-9.8, 1.6, 2.4], look: [-9, 2.3, 8.6], pos2: [-9.7, 1.5, 3.2], fov: 50 }, { tag: 'the heavy boots' });
 // L3 grumpy Mister Crumb; his NO JOKES sign
 S(t[3], 'town', { on: 'crumb', at: 'chest', size: 'medium', side: 0, move: 'push', amt: .1 }, { tag: 'Crumb frowns' });
-S(T('banned'), 'town', { pos: [0, 4, 4], look: [1.25, 3.9, 15.9], pos2: [0, 4, 4.8], fov: 58 }, { tag: 'Crumb points at NO JOKES' });
+S(T('banned'), 'town', { fit: [noJokes, 'crumb'], yaw: 192, height: .6, fov: 50, move: 'push' }, { tag: 'Crumb points at NO JOKES' });
 // L4 lunch in the park; the duck jumps and takes the sandwich
 S(t[4], 'town', { pos: [-20.5, 4.4, -3.5], look: [-22.4, 3.2, -13], pos2: [-20.8, 4.3, -4.2], fov: 44 }, { ext: 24, tag: 'Leo eats his sandwich in the park' });
 S(tStole - .35, 'town', { pos: [-21.6, 3.4, -1.5], look: [-23, 2.6, -12.4], fov: 54 }, { ext: 24, tag: 'the duck jumps and takes it' });

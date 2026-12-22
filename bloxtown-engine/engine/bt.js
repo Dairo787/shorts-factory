@@ -34,6 +34,9 @@
 //           'close'|'xclose'|'full', side: deg (0 = in front of the actor), height: studs above the target, dist, fov,
 //           move: 'push'|'pull'|'drift'|'track'|'static'|'rise'|'orbit', amt }, grade: 'warm'|'cold'|null, flash: true })
 //           or cam: { pos: [x,y,z], look: [x,y,z], pos2, look2 } (raw, world coords of the set). A shot runs until the next.
+//           or cam: { fit: [sign, 'actor', ...], yaw, height, fov } frames all of them whole (use it whenever a sign is the point).
+//  signs    sign(set, text, x, y, z, w, h, { ink, bg, size, posts, ry, draw }) a painted board. Owner rule: a sign on screen is
+//           shown whole; render.mjs stops a full render if any shot cuts a sign with the frame edge (shot option allowCut: true).
 //  sound    (NOT in the mix since 2026-12-20: owner rule, only the narration and the Numbers loop. Kept for timing only.)
 //           sfx(t, kind, gain=1) kinds: step-grass step-wood step-path knock creak click hum bell whoosh pop birds crickets
 //           (ambiences by look are automatic: crickets at night, birds in the morning). __sfx is read by render.mjs.
@@ -645,6 +648,7 @@ function camFor(s, t) {
     const p1 = c.pos2 ? V(ox + c.pos2[0], c.pos2[1], oz + c.pos2[2]) : p0, l1 = c.look2 ? V(ox + c.look2[0], c.look2[1], oz + c.look2[2]) : l0;
     return { pos: p0.lerp(p1, e), look: l0.lerp(l1, e), fov: lerp(c.fov ?? 40, c.fov2 ?? c.fov ?? 40, e) };
   }
+  if (c.fit) return fitCam(s, c, t, e);
   const tgt = targetOf(c, c.move === 'track' ? t : s.t, s.set), base = typeof c.on === 'string' || (c.on && c.on.root) ? tgt.yaw : 0;
   const fov = c.fov ?? ({ wide: 46, full: 40, medium: 36, close: 32, xclose: 28 }[c.size || 'medium']);
   const frameH = { wide: 22, full: 9, medium: 5.2, close: 2.6, xclose: 1.6 }[c.size || 'medium'] * (c.zoom ?? 1);
@@ -657,6 +661,61 @@ function camFor(s, t) {
   const pos = V(tgt.x + Math.sin(ang) * dist, tgt.y + hgt + rise, tgt.z + Math.cos(ang) * dist);
   const look = tgt.clone(); if (c.lookY) look.y += c.lookY;
   return { pos, look, fov };
+}
+// cam: { fit: [sign, 'crumb', ...], yaw: deg (world direction from the subjects to the camera), height, lookY, fov, margin, move: 'push'|'pull', amt }
+// frames every listed actor (whole body) and object (whole board of a sign) inside the portrait frame, with a margin.
+function fitCam(s, c, t, e) {
+  const bb = new THREE.Box3(), tmp = new THREE.Box3(), tt = c.move === 'track' ? t : s.t;
+  for (const f of c.fit) {
+    if (typeof f === 'string') { const p = targetOf({ on: f, at: 'feet' }, tt, s.set), sc = actors[f].L.scale; tmp.set(V(p.x - 1.4 * sc, p.y - .8 * sc, p.z - 1.4 * sc), V(p.x + 1.4 * sc, p.y + 4.9 * sc, p.z + 1.4 * sc)); }
+    else { f.updateWorldMatrix(true, true); tmp.setFromObject(f.userData.board || f); }
+    bb.union(tmp);
+  }
+  const ctr = bb.getCenter(V()), y = (c.yaw ?? 0) * DEG, d = V(Math.sin(y), 0, Math.cos(y)), rt = V(Math.cos(y), 0, -Math.sin(y));
+  const fov = c.fov ?? 40, tv = Math.tan(fov * DEG / 2), th = tv * W / H, m = 1 / (1 + (c.margin ?? .12));
+  let dist = 0;
+  for (const x of [bb.min.x, bb.max.x]) for (const yy of [bb.min.y, bb.max.y]) for (const z of [bb.min.z, bb.max.z]) {
+    const k = V(x, yy, z).sub(ctr), dz = k.dot(d);
+    dist = Math.max(dist, dz + Math.abs(k.dot(rt)) / (th * m), dz + Math.abs(k.y) / (tv * m));
+  }
+  const amt = c.amt ?? .06; if (c.move === 'push') dist *= 1 + amt - amt * e; else if (c.move === 'pull') dist *= 1 + amt * e;
+  const look = ctr.clone(); look.y += c.lookY ?? 0;
+  return { pos: ctr.clone().addScaledVector(d, dist).add(V(0, c.height ?? 0, 0)), look, fov };
+}
+// Owner rule (2026-12-22): a sign on screen is shown whole. Any sign board (userData.sign) that the frame edge cuts is listed
+// in window.__signCut; render.mjs refuses a full render while the list is not empty. A shot may opt out with allowCut: true.
+function signCheck() {
+  const cam = new THREE.PerspectiveCamera(40, W / H, .3, 1500), cut = [], seen = new Set();
+  scene.updateMatrixWorld(true);
+  for (const s of shots) {
+    if (s.allowCut) continue;
+    const boards = []; sets[s.set].traverse((o) => { if (o.userData.sign) boards.push(o); });
+    if (!boards.length) continue;
+    for (let t = s.t + .02; t < s.t + s.dur; t += .2) {
+      const cm = camFor(s, t); cam.position.copy(cm.pos); cam.lookAt(cm.look); cam.fov = cm.fov; cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+      for (const b of boards) {
+        const bb = new THREE.Box3().setFromObject(b); let inside = 0, n = 0, y0 = 9, y1 = -9;
+        for (const x of [bb.min.x, bb.max.x]) for (const yy of [bb.min.y, bb.max.y]) for (const z of [bb.min.z, bb.max.z]) {
+          const q = V(x, yy, z), front = q.clone().applyMatrix4(cam.matrixWorldInverse).z < 0; q.project(cam); n++;
+          if (front && Math.abs(q.x) <= 1 && Math.abs(q.y) <= 1) inside++;
+          if (front) { y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); }
+        }
+        const key = s.t + b.userData.sign;
+        if (inside > 0 && inside < n && y1 - y0 > .06 && !seen.has(key)) { seen.add(key); cut.push({ shot: +s.t.toFixed(2), tag: s.tag || '', sign: b.userData.sign, at: +t.toFixed(2) }); }
+      }
+    }
+  }
+  return cut;
+}
+// shared sign: a painted board on one or two posts; text lines split by \n; o: { ink, bg, size, posts: 1|2, ry, draw(c, W, H) }
+function sign(set, text, x, y, z, w, h, o = {}) {
+  const ink = o.ink || '#b8322a', size = o.size || 96;
+  const m = plastic('#ffffff', { map: canvasTex(512, 256, (c, CW, CH) => { c.fillStyle = o.bg || '#fff6e0'; c.fillRect(0, 0, CW, CH); c.strokeStyle = ink; c.lineWidth = 18; c.strokeRect(9, 9, CW - 18, CH - 18);
+    c.fillStyle = ink; c.font = `700 ${size}px Poppins, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    const ls = text.split('\n'); ls.forEach((l, i) => c.fillText(l, CW / 2, CH / 2 + 4 + (i - (ls.length - 1) / 2) * size * 1.05)); if (o.draw) o.draw(c, CW, CH); }, { scale: 2 }) });
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = o.ry || 0; sets[set].add(g);
+  for (const sx of (o.posts === 2 ? [-(w / 2 - .3), w / 2 - .3] : [0])) box(g, plastic('#7a5a3a'), sx, y / 2, 0, .38, y, .38);
+  const b = box(g, m, 0, y + h / 2, .25, w, h, .25); b.userData.sign = text; g.userData.board = b; return g;
 }
 function activeShot(t) { let s = shots[0]; for (const x of shots) if (x.t <= t) s = x; return s; }
 
@@ -712,10 +771,11 @@ function finish() {
   window.__amb = spans;
   window.__shots = shots.map((s) => ({ t: +s.t.toFixed(3), set: s.set, look: s.look, tag: s.tag || '' }));
   window.__stats = { shots: shots.length, meanShot: +(DUR / shots.length).toFixed(2), sfx: window.__sfx.length, actors: Object.keys(actors).length, sets: Object.keys(sets).length };
+  window.__signCut = signCheck();
   window.__timelines = { main: { seek, duration: DUR } };
   seek(0);
 }
 
 window.BT = { THREE, scene, camera, renderer, words, DUR, at, lineStart, lineEnd, lineWords, nLines, clamp, lerp, smooth, easeIO, hash, rnd, V, DEG,
   plastic, canvasTex, noiseTex, box, cyl, sph, glow, pool, place, sets, street, house, shop, tree, lamp, fence, car, room, armchair, tableLamp, person, actors, act, porchLight, door, windowLight, move,
-  shot, flash, sfx, LOOKS, finish, walkMat, roadMat, grassMat, shade };
+  shot, flash, sfx, LOOKS, finish, sign, walkMat, roadMat, grassMat, shade };

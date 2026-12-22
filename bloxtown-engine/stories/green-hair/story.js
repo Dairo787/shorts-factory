@@ -13,7 +13,7 @@ function sign(set, text, x, y, z, w, h, o = {}) {   // a painted board on two po
     if (o.pool) { c.fillStyle = '#7fc8ff'; c.fillRect(60, 178, 392, 40); c.fillStyle = '#ffffff'; for (let i = 0; i < 6; i++) c.fillRect(80 + i * 64, 190, 30, 6); } }, { scale: 2 }) });
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = o.ry || 0; sets[set].add(g);
   for (const s of [-1, 1]) box(g, plastic('#7a5a3a'), s * (w / 2 - .3), y / 2, 0, .35, y, .35);
-  box(g, m, 0, y + h / 2, .25, w, h, .25); return g;
+  const b = box(g, m, 0, y + h / 2, .25, w, h, .25); b.userData.sign = text; g.userData.board = b; return g;
 }
 const hidden = (set, pos, yaw, t0) => [{ t: 0, do: 'place', set, at: pos, yaw, hidden: true }, { t: t0 - .02, do: 'place', set, at: pos, yaw }];
 
