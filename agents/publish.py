@@ -22,6 +22,8 @@ Every post is logged to publish/log.jsonl by the workflow.
 from __future__ import annotations
 import getpass, shutil, json, os, re, secrets, subprocess, sys, time, urllib.error, urllib.parse, urllib.request, webbrowser
 from pathlib import Path
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from http.server import BaseHTTPRequestHandler, HTTPServer  # not "import http.server": def http() below would hide it
 
 HERE = Path(__file__).resolve().parent
@@ -149,17 +151,58 @@ def yt_access(style):
     return t['access_token']
 
 
-def youtube(style, video, text, privacy='public'):
+SLOT_ZONE, SLOT_HOUR = ZoneInfo('America/New_York'), 12  # public at 12:00 US Eastern (18:00 Copenhagen), owner 2026-12-22
+
+
+def yt_uploads(auth):
+    """The channel's last 50 uploads as (title, when it is or will be public); private without a date is left out."""
+    api = 'https://www.googleapis.com/youtube/v3/'
+    _, _, ch = http('GET', api + 'channels?part=contentDetails&mine=true', headers=auth)
+    pl = ch['items'][0]['contentDetails']['relatedPlaylists']['uploads']
+    try: _, _, items = http('GET', api + f'playlistItems?part=contentDetails&maxResults=50&playlistId={pl}', headers=auth)
+    except SystemExit as e:
+        if 'HTTP 404' in str(e): return []  # a channel with no uploads yet has no playlist
+        raise
+    ids = ','.join(i['contentDetails']['videoId'] for i in items.get('items', []))
+    if not ids: return []
+    _, _, vs = http('GET', api + f'videos?part=snippet,status&id={ids}', headers=auth)
+    out = []
+    for v in vs.get('items', []):
+        st = v['status']
+        when = st.get('publishAt') or (v['snippet']['publishedAt'] if st['privacyStatus'] == 'public' else None)
+        if when: out.append((v['snippet']['title'], datetime.fromisoformat(when.replace('Z', '+00:00'))))
+    return out
+
+
+def next_slot(taken, now):
+    """The first daily slot, at least 15 minutes ahead, on a US day with no video yet (one per channel per day)."""
+    days = {t.astimezone(SLOT_ZONE).date() for t in taken}
+    d = now.astimezone(SLOT_ZONE).date()
+    while True:
+        slot = datetime(d.year, d.month, d.day, SLOT_HOUR, tzinfo=SLOT_ZONE)
+        if slot > now + timedelta(minutes=15) and d not in days: return slot.astimezone(timezone.utc)
+        d += timedelta(days=1)
+
+
+def youtube(style, video, text, privacy='public', at=None):
     c = channel(style, public=privacy != 'private'); title, caption = read_text(text)
     body = dict(snippet=dict(title=yt_title(title), description=caption, categoryId=str(c.get('youtube_category', 27))),
                 status=dict(privacyStatus=privacy, selfDeclaredMadeForKids=False, containsSyntheticMedia=bool(c.get('ai_label', True))))
     size, auth = os.path.getsize(video), {'Authorization': 'Bearer ' + yt_access(style)}
+    when = None
+    if privacy == 'public':  # scheduled, not instant: YouTube itself makes it public at the slot
+        ups = yt_uploads(auth)
+        if body['snippet']['title'] in {t for t, _ in ups}:
+            print(f'::warning::{style}: a public or scheduled video already has this title: not uploaded again', file=sys.stderr); return None
+        when = (datetime.fromisoformat(at.replace('Z', '+00:00')) if at else next_slot([w for _, w in ups], datetime.now(timezone.utc))).strftime('%Y-%m-%dT%H:%M:%SZ')
+        body['status'].update(privacyStatus='private', publishAt=when)
     _, h, _ = http('POST', 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
                    data=json.dumps(body).encode(), headers={**auth, 'Content-Type': 'application/json; charset=UTF-8',
                                                             'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': str(size)})
     loc = h.get('Location') or h.get('location')
     _, _, v = http('PUT', loc, data=Path(video).read_bytes(), headers={**auth, 'Content-Type': 'video/mp4'})
     out = dict(platform='youtube', style=style, id=v['id'], url=f'https://youtube.com/shorts/{v["id"]}', privacy=privacy, title=body['snippet']['title'])
+    if when: out['publish_at'] = when
     print(json.dumps(out)); return out
 
 
@@ -176,7 +219,10 @@ def ig_connect(style):
 
 
 def instagram(style, video_url, text):
-    channel(style); _, caption = read_text(text); tok = get_secret(secret_name('IG_TOKEN', style))
+    channel(style); _, caption = read_text(text); name = secret_name('IG_TOKEN', style)
+    if not (os.environ.get(name) or json.loads(os.environ.get('SECRETS_JSON') or '{}').get(name)):
+        print(f'::warning::{style}: Instagram is not connected yet: nothing posted there', file=sys.stderr); return None
+    tok = get_secret(name)
     _, _, me = http('GET', f'{IG}/me?' + urllib.parse.urlencode(dict(fields='user_id,username', access_token=tok)))
     form = dict(media_type='REELS', video_url=video_url, caption=caption[:2200], share_to_feed='true', access_token=tok)
     if CH[style].get('ai_label', True): form['is_ai_generated'] = 'true'
@@ -326,6 +372,9 @@ def selftest():
     assert not [n for n, t in wf.items() if 'toJSON(secrets)' in t], 'pass secrets one by one (GitHub blocks the run)'
     assert all(secret_name(k, s) in wf['publish.yml'] and secret_name(k, s) in wf['metrics.yml'] for k in ('YT_TOKEN', 'IG_TOKEN') for s in CH)
     assert all(CH[s].get('send_to_phone') and not CH[s]['auto_publish'] for s in ('dan-koe', 'minimalistic-graphics'))
+    noon = lambda d, h=17: datetime(2026, 12, d, h, tzinfo=timezone.utc)
+    assert next_slot([], noon(22, 9)) == noon(22) and next_slot([], noon(22)) == noon(23)
+    assert next_slot([noon(22, 8), noon(23)], noon(22, 9)) == noon(24)
     assert norm('Glow of Wealth!') == 'glowofwealth'
     assert secret_name('YT_TOKEN', 'roblox-in-this-town') == 'YT_TOKEN_ROBLOX_IN_THIS_TOWN'
     import tempfile
@@ -349,7 +398,7 @@ if __name__ == '__main__':
     cmd = a[0] if a else ''
     if cmd == 'yt-connect': yt_connect(a[1], opt('--client', '~/Downloads/client_secret.json'))
     elif cmd == 'ig-connect': ig_connect(a[1])
-    elif cmd == 'youtube': youtube(a[1], a[2], a[3], opt('--privacy', 'public'))
+    elif cmd == 'youtube': youtube(a[1], a[2], a[3], opt('--privacy', 'public'), opt('--at') or None)
     elif cmd == 'instagram': instagram(a[1], a[2], a[3])
     elif cmd == 'tiktok': tiktok(a[1], a[2], a[3])
     elif cmd == 'tiktok-accounts': tiktok_accounts()

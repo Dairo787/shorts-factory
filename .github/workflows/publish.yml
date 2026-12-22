@@ -10,6 +10,7 @@ on:
       slug: { description: 'video file name without .mp4', required: true }
       platforms: { description: 'youtube instagram tiktok', default: 'youtube instagram tiktok' }
       privacy: { description: 'YouTube privacy: public, unlisted or private', default: 'public' }
+      publish_at: { description: 'public YouTube only: UTC time like 2026-12-27T17:00:00Z; empty = next free daily slot', required: false, default: '' }
   workflow_call:
     inputs:
       style: { type: string, required: true }
@@ -48,7 +49,7 @@ jobs:
           YT_TOKEN_DAN_KOE: ${{ secrets.YT_TOKEN_DAN_KOE }}
           YT_TOKEN_MINIMALISTIC_GRAPHICS: ${{ secrets.YT_TOKEN_MINIMALISTIC_GRAPHICS }}
           YT_TOKEN_ZACH_3D_FILMS: ${{ secrets.YT_TOKEN_ZACH_3D_FILMS }}
-        run: python3 agents/publish.py youtube "$S" "pub/$SLUG.mp4" "pub/$SLUG.txt" --privacy "${{ inputs.privacy }}" | tee -a pub/result.jsonl
+        run: python3 agents/publish.py youtube "$S" "pub/$SLUG.mp4" "pub/$SLUG.txt" --privacy "${{ inputs.privacy }}" --at "${{ inputs.publish_at }}" | tee -a pub/result.jsonl
       - name: instagram
         if: ${{ !cancelled() && contains(inputs.platforms, 'instagram') }}
         env:
@@ -89,7 +90,7 @@ jobs:
           [ -s pub/result.jsonl ] || exit 0
           mkdir -p publish
           LEN=$(python3 agents/metrics.py length "pub/$SLUG.mp4" 2>/dev/null || echo null)   # agents/metrics.py needs the length
-          jq -c --arg at "$(date -u +%FT%TZ)" --arg tag "$TAG" --arg slug "$SLUG" --argjson len "$LEN" '. + {at:$at, tag:$tag, slug:$slug, length_s:$len}' pub/result.jsonl >> publish/log.jsonl
+          jq -c --arg at "$(date -u +%FT%TZ)" --arg tag "$TAG" --arg slug "$SLUG" --argjson len "$LEN" '. + {at:(.publish_at // $at), tag:$tag, slug:$slug, length_s:$len}' pub/result.jsonl >> publish/log.jsonl
           git add publish/log.jsonl
           git -c user.name=publish-bot -c user.email=publish-bot@users.noreply.github.com commit -q -m "Posted $SLUG [skip ci]"
           for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && exit 0; sleep 5; done; exit 1
