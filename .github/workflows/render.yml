@@ -67,8 +67,9 @@ jobs:
         run: |
           git add wirefocus/*/narration 2>/dev/null || true
           git diff --cached --quiet && exit 0
-          git -c user.name=narration-bot -c user.email=narration-bot@users.noreply.github.com commit -q -m "Narration takes [skip ci]"
-          for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && exit 0; sleep 5; done; exit 1
+          git config user.name narration-bot; git config user.email narration-bot@users.noreply.github.com
+          git commit -q -m "Narration takes [skip ci]"
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1
   publish:
     needs: render
     if: needs.render.outputs.posts != '' && needs.render.outputs.posts != '[]'

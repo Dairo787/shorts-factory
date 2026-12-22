@@ -1,5 +1,5 @@
 {
-  "_about": "Posting settings per style. auto_publish false = never posted automatically (Zach 3D; owner 2026-12-20 switched Dan Koe/Glow of Wealth and WireFocus on). Secrets are named YT_TOKEN_<STYLE> and IG_TOKEN_<STYLE> (style upper-case, hyphens as underscores); values only in GitHub secrets. live false = only private YouTube test uploads; the owner flips it to true after approving the channel's first video. tiktok_via zernio = TikTok auto-posts through Zernio (owner 2026-12-21: StickFolkFacts, Explainer Atlas, Glow of Wealth, WireFocus; $12/month, owner pays); every other channel's TikTok copy goes to the owner's Telegram to post by hand. Zernio account ids are secrets TIKTOK_ACCOUNT_<STYLE> (zernio-accounts workflow). YouTube categories: 20 Gaming, 24 Entertainment, 27 Education.",
+  "_about": "Posting settings per style. auto_publish false = never posted automatically (Zach 3D; Dan Koe/Glow of Wealth and WireFocus: owner 2026-12-22 posts these two by hand to choose the sound, so they only get a release). Secrets are named YT_TOKEN_<STYLE> and IG_TOKEN_<STYLE> (style upper-case, hyphens as underscores); values only in GitHub secrets. live false = only private YouTube test uploads; the owner flips it to true after approving the channel's first video. tiktok_via zernio = TikTok auto-posts through Zernio (owner 2026-12-21: StickFolkFacts, Explainer Atlas, Glow of Wealth, WireFocus; 2026-12-22 Glow of Wealth and WireFocus taken off, posted by hand); every other channel's TikTok copy goes to the owner's Telegram to post by hand. Zernio account ids are secrets TIKTOK_ACCOUNT_<STYLE> (zernio-accounts workflow). YouTube categories: 20 Gaming, 24 Entertainment, 27 Education.",
   "channels": {
     "stick-figure":        {"name": "StickFolkFacts",    "auto_publish": true,  "live": true,  "youtube_category": 27, "ai_label": true, "tiktok_via": "zernio"},
     "kurzgesagt":          {"name": "Explainer Atlas",   "auto_publish": true,  "live": true,  "youtube_category": 27, "ai_label": true, "tiktok_via": "zernio"},
@@ -7,8 +7,8 @@
     "minecraft":           {"name": "Cubic Curious",     "auto_publish": true,  "live": true,   "youtube_category": 27, "ai_label": true},
     "motion-graphics":     {"name": "InfoMotion Daily",  "auto_publish": true,  "live": true,  "youtube_category": 27, "ai_label": true},
     "roblox-in-this-town": {"name": "BloxTown",          "auto_publish": true,  "live": false,  "youtube_category": 20, "ai_label": true},
-    "dan-koe":             {"name": "Glow of Wealth",    "auto_publish": true, "live": true, "tiktok_via": "zernio"},
-    "minimalistic-graphics": {"name": "WireFocus",       "auto_publish": true, "live": true, "tiktok_via": "zernio"},
+    "dan-koe":             {"name": "Glow of Wealth",    "auto_publish": false, "live": true},
+    "minimalistic-graphics": {"name": "WireFocus",       "auto_publish": false, "live": true},
     "zach-3d-films":       {"name": "Zany Experiments",  "auto_publish": false}
   }
 }

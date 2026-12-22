@@ -332,7 +332,7 @@ def selftest():
     assert read_text(f.name) == ('The Title', 'A caption.\nSources: x')
     assert len(yt_title('word ' * 40)) <= 100
     assert not CH['zach-3d-films']['auto_publish']
-    assert sorted(s for s, c in CH.items() if c.get('tiktok_via') == 'zernio') == ['dan-koe', 'kurzgesagt', 'minimalistic-graphics', 'stick-figure']
+    assert sorted(s for s, c in CH.items() if c.get('tiktok_via') == 'zernio') == ['kurzgesagt', 'stick-figure']
     for st, pub in (('zach-3d-films', False), ('stick-figure', True)):
         if CH.get(st, {}).get('live') and pub: continue
         try: channel(st, public=pub); raise AssertionError(f'{st} must be refused')
