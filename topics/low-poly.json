@@ -105,6 +105,16 @@
      "at": "2026-12-20T19:23:52+00:00",
      "status": "unused",
      "note": "returned unread: fit not judged; skipped only so the owner's 3 test videos cover 3 different areas (rulers, fallen empires, Vikings)"
+    },
+    {
+     "at": "2026-12-22T05:31:19+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-22T05:31:55+00:00",
+     "status": "unused",
+     "note": "returned unread: research sites blocked by the session network policy on 2026-12-22 (livius, colostate, ebsco, fordham, wikipedia all refused); fit looked good (rulers, Rock Edict XIII), retry when research works"
     }
    ]
   },
