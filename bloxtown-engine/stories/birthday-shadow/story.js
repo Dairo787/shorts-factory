@@ -163,7 +163,8 @@ const mayorMeshes = []; mayor.root.traverse((o) => { if (o.isMesh) mayorMeshes.p
 // ------------------------------------------------------------ places
 const L = [44, 24], MZ = 12.8;   // Leo at the party; the grass strip outside the fence
 const M8 = [[40, MZ], [43, 13.8], [43, 19.4]];   // the mayor follows the runaway shadow through the gate
-const d8 = Math.hypot(40 - 26, 0) + Math.hypot(3, 1) + Math.hypot(0, 5.6), sp8 = d8 / Math.max(2.2, tUs + .3 - t[8]);
+const t8end = Math.max(t[8] + 1.6, tOver - .35);   // he runs in and stops before "This party is over!"
+const d8 = (40 - 28) + Math.hypot(3, 1) + 5.6, sp8 = Math.min(13, d8 / (t8end - t[8]));
 const ME9 = [40.4, 20.8];
 
 // ------------------------------------------------------------ shadows
@@ -174,9 +175,9 @@ const gFree = fan('park', girl, 5, 6); shadow('park', girl, gFree[0], { t0: tPop
 { const [f] = fan('park', B, 9, 10); shadow('park', B, f, { t0: t[13] - .05 }); }   // ten after the party
 const [lFree] = fan('town', B, 9, 10);
 const runaway = shadow('town', B, lFree, { mat: new THREE.MeshBasicMaterial({ map: shTex, color: '#000', transparent: true, opacity: .62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }), t0: tNew, grow: .35, len: 1.05, path: (() => {
-  const u = (f) => t[8] + f * (tUs + .3 - t[8]);
-  return [[tSlid - .15, L[0], L[1], lFree], [tSlid + .55, 40.5, 20.2, 42], [tFence + .25, 36.4, 15.6, 40], [t[8] - .05, 33, MZ, 90],
-    [u(.12), 33, MZ, 270], [u(.45), 40.2, MZ, 270], [u(.62), 43, 14.2, 180], [u(.85), 43.4, 20.4, 180], [u(1) + .15, L[0], L[1], lFree]]; })() });
+  const u = (f) => t[8] + f * (t8end - t[8]);
+  return [[tSlid - .15, L[0], L[1], lFree], [tSlid + .55, 40.5, 20.2, 42], [tFence + .25, 36.4, 15.6, 40], [t[8] - .05, 36.6, MZ, 90],
+    [u(.1), 36.6, MZ, 270], [u(.45), 40.2, MZ, 270], [u(.62), 43, 14.2, 180], [u(.85), 43.4, 20.4, 180], [u(1), L[0], L[1], lFree]]; })() });
 fan('town', me, 9); fan('park', me, 9); fan('town', kidC, 10); fan('park', kidC, 10);
 // the mayor: none while the umbrella is over him; a hundred pour out when it flies away (and stay, in the park, as shade)
 for (let i = 0; i < 100; i++) {
@@ -246,7 +247,7 @@ act(kidC, [...hidden('town', [50.2, 21.4], 245, t[6]), { t: t[6], do: 'cheer', f
 act(mayor, [...hidden('town', [20, MZ], 180, t[3]), { t: t[3], do: 'hold', face: 'smile' }, { t: T('umbrella') - .1, do: 'hold', face: 'smile', lookUp: 12 },
   { t: t[5], do: 'hold', face: 'determined' },
   { t: t[6] - .02, do: 'place', set: 'town', at: [20, MZ], yaw: 180, hidden: true },
-  { t: t[8] - .02, do: 'place', set: 'town', at: [26, MZ], yaw: 90 }, { t: t[8], do: 'walk', path: M8, speed: sp8, face: 'determined', endYaw: 0 },
+  { t: t[8] - .02, do: 'place', set: 'town', at: [28, MZ], yaw: 90 }, { t: t[8], do: 'run', path: M8, speed: sp8, face: 'determined', endYaw: 0 },
   { t: tOver - .1, do: 'hold', face: 'determined' }, { t: tUp, do: 'reachup', face: 'surprised' }, { t: t[11], do: 'gasp', face: 'worried', look: [43, 0, 24] },
   { t: t[12], do: 'shrug', face: 'worried' }, { t: T('years') - .1, do: 'idle', face: 'sad' },
   { t: t[13] - .02, do: 'place', set: 'park', at: [0, 16], yaw: 180 }, { t: t[13], do: 'cheer', face: 'laugh' }, { t: T('picnic') - .1, do: 'wave', face: 'laugh' }]);
