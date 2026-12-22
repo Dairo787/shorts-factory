@@ -22,10 +22,10 @@ cd "/Users/dairosilvaboldescu/AI Automation/shorts-factory-setup"
 | `kurzgesagt` | Explainer Atlas | posts automatically | automatic (Zernio) |
 | `dan-koe` | Glow of Wealth | you post by hand | by hand (Telegram) |
 | `minimalistic-graphics` | WireFocus | you post by hand | by hand (Telegram) |
-| `motion-graphics` | InfoMotion Daily | posts automatically | by hand (Telegram) |
-| `minecraft` | Cubic Curious | posts automatically | by hand (Telegram) |
-| `low-poly` | Poly Jitter | after you approve the channel | by hand (Telegram) |
-| `roblox-in-this-town` | BloxTown | after you approve the channel | by hand (Telegram) |
+| `motion-graphics` | InfoMotion Daily | posts automatically | not set up yet |
+| `minecraft` | Cubic Curious | posts automatically | not set up yet |
+| `low-poly` | Poly Jitter | after you approve the channel | not set up yet |
+| `roblox-in-this-town` | BloxTown | after you approve the channel | not set up yet |
 | `zach-3d-films` | Zany Experiments | never automatically | by hand (release) |
 
 **Costs:**
@@ -155,8 +155,8 @@ For StickFolkFacts and Explainer Atlas. Glow of Wealth and WireFocus are not con
 ```
 5. Send Claude: **"D1 done"**. Claude runs `zernio-accounts`, which stores the 2 account ids as secrets (GH_PAT from Part B is needed). Each TikTok name or display name must contain the channel name.
 
-### D2. Telegram: TikTok by hand for every other channel (free)
-Each new video for Glow of Wealth and WireFocus arrives in your Telegram with its caption, so you can post it and pick the sound. TikTok copies for InfoMotion, Cubic Curious, Poly Jitter and BloxTown arrive there too, once those channels post. Zany is not sent.
+### D2. Telegram: the two channels you post by hand (free)
+Each new video for Glow of Wealth and WireFocus arrives in your Telegram with its caption, so you can post it and pick the sound. No other channel is sent to Telegram. The caption there has the message and up to 5 hashtags, without sources.
 1. Install Telegram on your phone, and open https://web.telegram.org on the Mac (log in with your phone).
 2. On the Mac, in Telegram, search **@BotFather** (blue check mark) → **Start**.
 3. Send `/newbot`. Name: `AI Town Posts`. Username: anything ending in `bot`, for example `aitown_posts_bot`.
@@ -187,8 +187,8 @@ Each new video for Glow of Wealth and WireFocus arrives in your Telegram with it
 
 ## Reference (for Claude)
 - A channel posts only if `agents/channels.json` has `"auto_publish": true` and `"live": true`.
-- TikTok goes through Zernio when the channel has `"tiktok_via": "zernio"` and a `TIKTOK_ACCOUNT_<STYLE>` secret. Otherwise `publish.py tiktok` sends the video and caption to Telegram (secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`). A video over 49 MB gets a smaller copy for Telegram.
-- To send any finished video to Telegram on demand: run `publish.yml` with `platforms=tiktok`.
+- TikTok goes through Zernio when the channel has `"tiktok_via": "zernio"` and a `TIKTOK_ACCOUNT_<STYLE>` secret. For a `send_to_phone` channel, `publish.py tiktok` sends the video and caption to Telegram (secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`). Every other channel posts no TikTok copy. A video over 49 MB gets a smaller copy for Telegram.
+- To send a Glow of Wealth or WireFocus video to Telegram again: run `publish.yml` with `platforms=tiktok`.
 - `metrics.py` snapshot windows: 48 h is taken up to 96 h, 7 d up to 10 days, 28 d up to 35 days. A missed window is skipped. "Stayed to watch" and the retention curve stay a manual YouTube Studio reading.
 - Checked 2026-12-21:
   - YouTube: 100 uploads a day per project; no private lock for unverified projects since 2026-11-02.

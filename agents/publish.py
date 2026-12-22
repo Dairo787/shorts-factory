@@ -8,7 +8,7 @@ secret, it is never printed or saved on disk):
 GitHub Actions (publish.yml, ig-refresh.yml):
     python3 agents/publish.py youtube <style> <video.mp4> <text.txt> [--privacy public|unlisted|private]
     python3 agents/publish.py instagram <style> <public video url> <text.txt>
-    python3 agents/publish.py tiktok <style> <video.mp4> <text.txt>     # via Zernio if tiktok_via is zernio, else to the owner's Telegram
+    python3 agents/publish.py tiktok <style> <video.mp4> <text.txt>     # via Zernio if tiktok_via is zernio; send_to_phone channels go to Telegram
     python3 agents/publish.py telegram <style> <video.mp4> <text.txt>   # video + tap-to-copy caption to the owner's Telegram (post by hand)
     python3 agents/publish.py telegram-connect            # stores the chat id of whoever just sent /start to the bot
     python3 agents/publish.py tiktok-accounts             # stores the Zernio TikTok account ids as secrets (nothing printed)
@@ -83,6 +83,16 @@ def read_text(path):
         msg = re.sub(r'(\s#\w+)+\s*$', '', lines[0]).strip()
         return msg, lines[0]
     return lines[0], '\n'.join(lines[1:])
+
+
+def social(caption):
+    """TikTok/Instagram/by-hand caption: the message and up to 5 hashtags (both apps' limit), without the sources."""
+    head = re.split(r'(?im)^sources?\b', caption)[0]
+    tag = r'#[^\W\d]\w*'
+    tags = list(dict.fromkeys(t for t in re.findall(tag, head) if t.lower() != '#shorts'))[:5]
+    msg = next((m for m in (re.sub(tag, '', l).strip() for l in head.splitlines()) if m), '')
+    tail = ' '.join(tags)
+    return f'{msg[:2199 - len(tail)].strip()} {tail}'.strip()
 
 
 def yt_title(t):
@@ -186,7 +196,7 @@ def next_slot(taken, now):
 
 def youtube(style, video, text, privacy='public', at=None):
     c = channel(style, public=privacy != 'private'); title, caption = read_text(text)
-    body = dict(snippet=dict(title=yt_title(title), description=caption, categoryId=str(c.get('youtube_category', 27))),
+    body = dict(snippet=dict(title=yt_title(title), description=caption[:5000], categoryId=str(c.get('youtube_category', 27))),
                 status=dict(privacyStatus=privacy, selfDeclaredMadeForKids=False, containsSyntheticMedia=bool(c.get('ai_label', True))))
     size, auth = os.path.getsize(video), {'Authorization': 'Bearer ' + yt_access(style)}
     when = None
@@ -224,7 +234,7 @@ def instagram(style, video_url, text):
         print(f'::warning::{style}: Instagram is not connected yet: nothing posted there', file=sys.stderr); return None
     tok = get_secret(name)
     _, _, me = http('GET', f'{IG}/me?' + urllib.parse.urlencode(dict(fields='user_id,username', access_token=tok)))
-    form = dict(media_type='REELS', video_url=video_url, caption=caption[:2200], share_to_feed='true', access_token=tok)
+    form = dict(media_type='REELS', video_url=video_url, caption=social(caption), share_to_feed='true', access_token=tok)
     if CH[style].get('ai_label', True): form['is_ai_generated'] = 'true'
     try:
         _, _, ct = http('POST', f'{IG}/{me["user_id"]}/media', form=form)
@@ -272,17 +282,19 @@ def tiktok_accounts():
 
 def tiktok(style, video, text):
     known(style)
-    if CH[style].get('tiktok_via') != 'zernio': return telegram(style, video, text)  # manual TikTok channels (owner 2026-12-21)
+    if CH[style].get('send_to_phone'): return telegram(style, video, text)  # posted by hand (owner 2026-12-22)
+    if CH[style].get('tiktok_via') != 'zernio':
+        print(f'{style}: TikTok is not set up: nothing posted there', file=sys.stderr); return None
     c = channel(style); _, caption = read_text(text)
     name = secret_name('TIKTOK_ACCOUNT', style)
     acct = os.environ.get(name) or json.loads(os.environ.get('SECRETS_JSON') or '{}').get(name)
-    if not acct:  # Zernio not connected yet: the owner still gets the video to post by hand
-        print(f'{style}: no TikTok account id yet; sent to Telegram instead', file=sys.stderr); return telegram(style, video, text)
+    if not acct:
+        print(f'::warning::{style}: TikTok is not connected yet: nothing posted there', file=sys.stderr); return None
     size = os.path.getsize(video)
     _, _, ps = http('POST', f'{ZN}/media/presign', data=json.dumps(dict(filename=Path(video).name, contentType='video/mp4', size=size)).encode(),
                     headers={**zn_auth(), 'Content-Type': 'application/json'})
     http('PUT', ps['uploadUrl'], data=Path(video).read_bytes(), headers={'Content-Type': 'video/mp4'})  # no auth header (presigned)
-    body = dict(content=caption[:2200], mediaItems=[dict(type='video', url=ps['publicUrl'])],
+    body = dict(content=social(caption), mediaItems=[dict(type='video', url=ps['publicUrl'])],
                 platforms=[dict(platform='tiktok', accountId=acct)], publishNow=True,
                 tiktokSettings=dict(privacy_level='PUBLIC_TO_EVERYONE', allow_comment=True, allow_duet=True, allow_stitch=True,
                                     content_preview_confirmed=True, express_consent_given=True,
@@ -296,7 +308,7 @@ def tiktok(style, video, text):
     print(json.dumps(out)); return out
 
 
-# ---------- Telegram: TikTok by hand for channels without Zernio (free Bot API, no Mac needed) ----------
+# ---------- Telegram: the send_to_phone channels, posted by hand (free Bot API, no Mac needed) ----------
 TG_LIMIT = 49 * 1024 * 1024  # bots upload at most 50 MB (core.telegram.org/bots/faq)
 
 
@@ -334,10 +346,10 @@ def telegram(style, video, text):
         print('::warning::Telegram is not connected yet (PUBLISHING.md D2): nothing sent', file=sys.stderr); return None
     v = tg_small(video); chat = get_secret('TELEGRAM_CHAT_ID')
     tg('sendVideo', {'chat_id': chat, 'caption': f'{name} \u00b7 {title}'[:1024], 'supports_streaming': 'true'}, {'video': v})
-    esc = caption[:2200].replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    esc = social(caption).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
     m = tg('sendMessage', {'chat_id': chat, 'parse_mode': 'HTML',
-                           'text': f'TikTok caption for <b>{name}</b> (tap to copy):\n\n<code>{esc}</code>'})
-    out = dict(platform='telegram', style=style, id=m.get('message_id'), note='sent to the owner for TikTok by hand')
+                           'text': f'Caption for <b>{name}</b> (tap to copy):\n\n<code>{esc}</code>'})
+    out = dict(platform='telegram', style=style, id=m.get('message_id'), note='sent to the owner to post by hand')
     print(json.dumps(out)); return out
 
 
@@ -349,7 +361,7 @@ def telegram_connect():
     if len({x['chat']['id'] for x in msgs}) > 1: sys.exit('more than one chat sent /start to this bot: not choosing one')
     m = msgs[-1]; gh_secret_set('TELEGRAM_CHAT_ID', str(m['chat']['id']))
     print('Connected the Telegram chat. Stored as TELEGRAM_CHAT_ID.')
-    tg('sendMessage', {'chat_id': m['chat']['id'], 'text': 'Connected. Videos for TikTok will arrive here, each with its caption.'})
+    tg('sendMessage', {'chat_id': m['chat']['id'], 'text': 'Connected. Videos to post by hand will arrive here, each with its caption.'})
 
 
 def ig_refresh():
@@ -383,6 +395,9 @@ def selftest():
     Path(f.name).write_text('The Title\nA caption.\n\nSources: x\n')
     assert read_text(f.name) == ('The Title', 'A caption.\nSources: x')
     assert len(yt_title('word ' * 40)) <= 100
+    assert social('A #1 fact. #a #b #c #d #e #f #Shorts\nNote.\nSources:\n#x http://y') == 'A #1 fact. #a #b #c #d #e'
+    assert len(social('word ' * 900 + '#a')) <= 2200
+    assert tiktok('low-poly', 'no.mp4', 'no.txt') is None  # only send_to_phone channels reach Telegram
     assert not CH['zach-3d-films']['auto_publish']
     assert sorted(s for s, c in CH.items() if c.get('tiktok_via') == 'zernio') == ['kurzgesagt', 'stick-figure']
     for st, pub in (('zach-3d-films', False), ('stick-figure', True)):

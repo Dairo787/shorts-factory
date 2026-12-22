@@ -1,4 +1,4 @@
-# Posts one finished video to YouTube Shorts, Instagram Reels and/or TikTok (via Zernio, or to the owner's Telegram to post by hand) (agents/publish.py). Styles with auto_publish false
+# Posts one finished video to YouTube Shorts, Instagram Reels and/or TikTok (via Zernio; send_to_phone channels go to the owner's Telegram) (agents/publish.py). Styles with auto_publish false
 # in agents/channels.json are refused (Zach 3D). Instagram fetches the video from a public URL, so the
 # file is put on a short-lived release in the public repo Dairo787/shorts-public and deleted after posting.
 name: publish
@@ -70,7 +70,7 @@ jobs:
           D=$(curl -s -o /dev/null -w '%{redirect_url}' "$URL"); [ -n "$D" ] && URL="$D"   # Meta may not follow redirects
           trap 'GH_TOKEN="$PUB_TOKEN" gh release delete "$T" -R Dairo787/shorts-public --yes --cleanup-tag' EXIT
           python3 agents/publish.py instagram "$S" "$URL" "pub/$SLUG.txt" | tee -a pub/result.jsonl
-      - name: tiktok (Zernio for the 4 channels with tiktok_via zernio; every other channel to the owner's Telegram, posted by hand)
+      - name: tiktok (Zernio where tiktok_via is zernio; send_to_phone channels to Telegram; others skipped)
         if: ${{ !cancelled() && contains(inputs.platforms, 'tiktok') }}
         env:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
