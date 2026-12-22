@@ -30,3 +30,8 @@ out with `allowCut: true` only when the sign is not part of the story.
 
 Look (owner approved, 2026-12-22): the v2 look of laugh-float and green-hair is the standard for every new video:
 bright `day` light, contact shadows, supersampled render, each line acted in frame by the character it names.
+- Signs, part 2 (owner 2026-12-22, "you made the mistake again"): the check now also flags a board hidden behind a person
+  or prop, a board behind the caption band (y 1058-1142 px), and a board wider than the frame. Sign text shrinks to fit its
+  board (`fitText`), so "POOL SOON!" can no longer read "OOL SOON". A close-up in front of a building with a banner: put the
+  camera higher than the faces and look down more than half the vertical FOV (fov 36 → over 18°), then the banner cannot be
+  in frame; or film from the side. Never send a video whose check listed a sign.

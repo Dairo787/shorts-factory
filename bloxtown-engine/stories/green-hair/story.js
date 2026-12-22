@@ -3,13 +3,13 @@
 // v2 (owner 2026-12-21: "each clip must clearly show what's going on"): the hair turns green ON the actor, on the word, with a
 // puff of green; every line is acted in frame (the ringing phone, the dog with its leash, the bed and the pickle, the cap in
 // the wind, the wig in B's hands). Bright day light; faces stay closed-mouthed (owner rule).
-const { THREE, at, lineStart, place, sets, street, shop, room, armchair, person, act, shot, box, cyl, sph, glow, plastic, canvasTex, move, flash, hash } = window.BT;
+const { fitText, THREE, at, lineStart, place, sets, street, shop, room, armchair, person, act, shot, box, cyl, sph, glow, plastic, canvasTex, move, flash, hash } = window.BT;
 
 const T = (w, n = 1) => at(w, n);
 const GREEN = '#3fe04a';
 function sign(set, text, x, y, z, w, h, o = {}) {   // a painted board on two posts
   const m = plastic('#ffffff', { map: canvasTex(512, 256, (c, W, H) => { c.fillStyle = '#fff6e0'; c.fillRect(0, 0, W, H); c.strokeStyle = o.ink || '#2f6fb8'; c.lineWidth = 18; c.strokeRect(9, 9, W - 18, H - 18);
-    c.fillStyle = o.ink || '#2f6fb8'; c.font = `700 ${o.size || 92}px Poppins, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, W / 2, H / 2 + 4);
+    fitText(c, [text], W - 80, H - 60, o.size || 92); c.fillStyle = o.ink || '#2f6fb8'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, W / 2, H / 2 + 4);
     if (o.pool) { c.fillStyle = '#7fc8ff'; c.fillRect(60, 178, 392, 40); c.fillStyle = '#ffffff'; for (let i = 0; i < 6; i++) c.fillRect(80 + i * 64, 190, 30, 6); } }, { scale: 2 }) });
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = o.ry || 0; sets[set].add(g);
   for (const s of [-1, 1]) box(g, plastic('#7a5a3a'), s * (w / 2 - .3), y / 2, 0, .35, y, .35);
@@ -40,14 +40,15 @@ const leaves = [...Array(10)].map((_, i) => { const g = new THREE.Group(); sets.
 
 place('school');   // the school with its stage for the assembly; the "pool" behind the gym, far down the road
 street('school', { len: 260, houses: [{ x: -40, side: -1 }, { x: 40, side: -1 }, { x: -24, side: 1 }, { x: 24, side: 1 }], lamps: [-16, 16], trees: [-30, 30, { x: 24, side: -1 }] });
-shop('school', 0, -22, -1, { sign: 'SCHOOL', color: '#e0b84a', awning: '#3d5f8f', w: 22 });
+shop('school', 0, -25, -1, { sign: 'SCHOOL', color: '#e0b84a', awning: '#3d5f8f', w: 22, bannerW: 7 });
 const sc = sets.school;
 box(sc, plastic('#a8703f'), 0, .75, -12.5, 14, 1.5, 6); sc.userData.floors.push({ x0: -7, x1: 7, z0: -15.5, z1: -9.5, y: 1.5 });   // the stage
 box(sc, plastic('#a8703f'), 2, .375, -8.9, 2.4, .75, 1.2); sc.userData.floors.push({ x0: .8, x1: 3.2, z0: -9.5, z1: -8.3, y: .75 });   // a step
-sign('school', 'POOL SOON!', 4.6, 2.4, -14.6, 6, 3, { pool: true });   // on the stage, beside the principal
-const gymX = 70; box(sc, plastic('#c8b8a4'), gymX, 6, -34, 24, 12, 14); box(sc, plastic('#ffffff', { map: canvasTex(256, 64, (c, w, h) => { c.fillStyle = '#3d5f8f'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.font = '700 48px Poppins'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('GYM', w / 2, h / 2 + 3); }) }), gymX, 5.5, -26.9, 6, 1.6, .2);
+const poolSoon = sign('school', 'POOL SOON!', 7.4, 3.6, -14.8, 6, 3, { pool: true });   // on the stage, beside the principal
+const gymX = 70; box(sc, plastic('#c8b8a4'), gymX, 6, -34, 24, 12, 14); box(sc, plastic('#ffffff', { map: canvasTex(256, 64, (c, w, h) => { c.fillStyle = '#3d5f8f'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.font = '700 48px Poppins'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('GYM', w / 2, h / 2 + 3); }) }), gymX, 5.5, -26.9, 6, 1.6, .2); const gymSign = sc.children[sc.children.length - 1]; gymSign.userData.sign = 'GYM';
 const puddle = cyl(sc, plastic('#5aa8f0', { rough: .15 }), gymX, .05, -22, 2.4, .06, { seg: 32, cast: false }); puddle.scale.set(1.3, 1, .8);
-sign('school', 'POOL', gymX + 2.4, 1.6, -23.6, 3.2, 1.6, { ry: -.3 });
+const poolSign = sign('school', 'POOL', gymX + 2.4, 2.6, -23.6, 3.2, 1.6, { ry: -.3 });
+let schoolSign; sets.school.traverse((o) => { if (o.userData.sign === 'SCHOOL') schoolSign = o; });
 { const dk = new THREE.Group(); dk.position.set(gymX - .6, .1, -22); sc.add(dk); box(dk, plastic('#f4d03f'), 0, .3, 0, .6, .45, .8); box(dk, plastic('#f4d03f'), 0, .7, .3, .4, .4, .4); box(dk, plastic('#f0a020'), 0, .66, .6, .22, .1, .25); }
 const shine = glow(sc, .5, 7.3, -12, 2.4, '#ffffff'); shine.material.opacity = .9;
 const wig = new THREE.Group(); sc.add(wig); { const m = plastic('#7a4a28'); box(wig, m, 0, 0, 0, 1.4, .36, 1.36); box(wig, m, 0, -.5, -.55, 1.38, 1, .36); box(wig, m, .2, -.12, .5, 1.0, .36, .34); }
@@ -127,7 +128,7 @@ act(B, [...hidden('home', [-1.6, 4.2], 160, t[5]), { t: t[5], do: 'idle', face: 
   { t: t[11], do: 'walk', path: [[2, -7.8], [2, -10.2], [1.35, -12.5]], speed: 4.6, face: 'determined', endYaw: -90 },
   { t: tTug - .05, do: 'tug', face: 'determined', yaw: -90 }, { t: tOff + .05, do: 'cheer', face: 'smile', yaw: -90 },
   { t: t[14] - .02, do: 'place', set: 'school', at: [1.6, -11.8], yaw: 0 }, { t: t[14], do: 'hold', face: 'smile' }]);
-act(kidB, [...hidden('school', [3.8, -4.6], 180, t[4]), { t: t[4], do: 'cheer', face: 'smile' }, { t: t[5], do: 'idle', face: 'smile' },
+act(kidB, [...hidden('school', [3.0, -4.8], 180, t[4]), { t: t[4], do: 'cheer', face: 'smile' }, { t: t[5], do: 'idle', face: 'smile' },
   { t: t[8] - .02, do: 'place', set: 'school', at: [-5.4, -2.6], yaw: 180 }, { t: t[8], do: 'idle', face: 'neutral' }, { t: tStared, do: 'look', face: 'neutral', look: [3, 4, -2.6], yaw: 95 },
   { t: t[11], do: 'idle', face: 'neutral', yaw: 180 }, { t: tOff + .2, do: 'point', face: 'smile', yaw: 180 }]);
 
@@ -144,10 +145,10 @@ S(tBoom - .15, 'home', { pos: [5, 4.4, 3.6], look: [5, 3.6, -5.2], pos2: [5, 4.3
 // L2 Ava, green since kindergarten
 S(t[2], 'street', { on: 'ava', at: 'head', size: 'medium', side: 0, move: 'push', amt: .08 }, { tag: 'Ava waves' });
 // L3 Principal Stone and his perfect brown hair
-S(t[3], 'school', { pos: [0, 5.4, 3], look: [0, 4.8, -12.5], pos2: [0, 5.3, 1], fov: 40 }, { ext: 30, tag: 'the principal on the stage' });
-S(T('perfect'), 'school', { on: 'stone', at: 'head', size: 'close', side: 0, move: 'push', amt: .08 }, { tag: 'perfect hair, a shine' });
+S(t[3], 'school', { fit: ['stone', poolSoon, schoolSign], yaw: 0, height: 1.2, lookY: -1.6, fov: 44, move: 'push' }, { ext: 30, tag: 'the principal on the stage' });
+S(T('perfect'), 'school', { on: 'stone', at: 'head', size: 'close', side: 45, move: 'push', amt: .08 }, { tag: 'perfect hair, a shine' });
 // L4 he promised a giant swimming pool
-S(t[4], 'school', { pos: [2.4, 7.2, 1.5], look: [2.2, 4.4, -13.4], pos2: [2.4, 7, .6], fov: 46 }, { ext: 30, tag: 'POOL SOON, the kids cheer' });
+S(t[4], 'school', { fit: ['stone', poolSoon, 'kidA', 'kidB'], yaw: 18, height: 5.5, fov: 46, move: 'push' }, { ext: 30, tag: 'POOL SOON, the kids cheer' });
 // L5 Sam promises; the dog waits; video games instead
 S(t[5], 'home', { pos: [3.4, 4.6, 5.4], look: [2, 3.6, -1.4], pos2: [3.3, 4.5, 4.8], fov: 46 }, { ext: 22, lights: homeL, tag: 'Sam promises (B listens)' });
 S(T('dog'), 'home', { pos: [4, 3.6, 7.6], look: [-1.2, 1.8, 3.8], pos2: [3.6, 3.4, 7.2], fov: 46 }, { ext: 22, lights: homeL, tag: 'the dog with its leash' });
@@ -159,21 +160,21 @@ S(T('pickle'), 'home', { pos: [3, 5, -2], look: [-4.5, 4, -6.2], pos2: [2.4, 4.9
 S(t[7], 'street', { on: 'sam', at: 'waist', size: 'full', side: 30, move: 'track' }, { tag: 'Sam hides under a cap' });
 S(tBlew - .3, 'street', { pos: [sx + 5.5, 5.4, 4.2], look: [sx + .6, 5.6, 8.6], pos2: [sx + 5.5, 6.2, 4.6], look2: [sx + 2, 7.6, 8.2], fov: 50 }, { ext: 26, tag: 'the wind takes the cap' });
 // L8 the assembly: Stone points at Sam
-S(t[8], 'school', { pos: [1.5, 5.4, 4.5], look: [1.6, 4.6, -12.5], pos2: [1.5, 5.3, 3.4], fov: 50 }, { ext: 30, tag: 'assembly: Stone points at Sam' });
-S(T('promises'), 'school', { on: 'stone', at: 'head', size: 'close', side: 0, move: 'push', amt: .08 }, { tag: 'promises matter' });
+S(t[8], 'school', { fit: ['stone', 'sam', poolSoon], yaw: 6, height: 4, fov: 46, move: 'push' }, { ext: 30, tag: 'assembly: Stone points at Sam' });
+S(T('promises'), 'school', { on: 'stone', at: 'head', size: 'close', side: 45, move: 'push', amt: .08 }, { tag: 'promises matter' });
 S(T('Sam', 2), 'school', { on: 'sam', at: 'head', size: 'close', side: 0, move: 'push', amt: .08 }, { tag: 'Sam on the spot' });
 // L9 everybody stared (from behind Sam)
 S(tStared, 'school', { pos: [8, 5.2, -6.5], look: [-1.1, 4, -2.4], pos2: [7.6, 5.1, -6.3], fov: 58 }, { ext: 26, tag: 'everybody stares at Sam' });
 // L10 B remembers the puddle behind the gym
 S(t[10], 'school', { on: 'B', at: 'head', size: 'close', side: 0, move: 'push', amt: .08 }, { tag: 'B knows' });
-S(T('puddle'), 'school', { pos: [gymX + 1.5, 3.4, -13.5], look: [gymX + 1.2, 2.4, -22], pos2: [gymX + 1.4, 3.2, -14.3], fov: 56 }, { look: 'sunset', grade: 'warm', ext: 26, tag: 'the pool is a puddle' });
+S(T('puddle'), 'school', { fit: [puddle, poolSign, gymSign], yaw: 4, height: 1, fov: 50, move: 'push' }, { look: 'sunset', grade: 'warm', ext: 26, tag: 'the pool is a puddle' });
 // L11 B walks up on stage and tugs the perfect hair
 S(t[11], 'school', { pos: [7.5, 4.6, -8.5], look: [1.2, 3.6, -10.4], fov: 56 }, { ext: 26, tag: 'B walks up on stage' });
-S(tTug, 'school', { pos: [.8, 6.4, -4], look: [.7, 5.8, -12.5], pos2: [.8, 6.4, -5], fov: 40 }, { ext: 22, tag: 'the tug' });
+S(tTug, 'school', { pos: [1.0, 9.8, -4.2], look: [1.0, 5.2, -12.5], pos2: [1.0, 9.5, -4.8], fov: 46 }, { ext: 22, tag: 'the tug' });
 // L12 it came right off
-S(tOff - .1, 'school', { pos: [.8, 6.6, -5.6], look: [.7, 6.4, -12.5], pos2: [.8, 6.6, -6.2], fov: 38 }, { ext: 22, tag: 'the wig comes off, green underneath' });
+S(tOff - .1, 'school', { pos: [.8, 9.4, -5.0], look: [.8, 5.4, -12.5], pos2: [.8, 9.2, -5.5], fov: 44 }, { ext: 22, tag: 'the wig comes off, green underneath' });
 // L13 the greenest man in town; everyone points
-S(t[13], 'school', { on: 'stone', at: 'head', size: 'close', side: 0, move: 'push', amt: .08 }, { tag: 'the greenest man' });
-S(T('town', 2), 'school', { pos: [0, 5.6, 4], look: [0, 4.6, -12], pos2: [0, 5.4, 2.4], fov: 46 }, { ext: 30, tag: 'everyone points and laughs' });
+S(t[13], 'school', { on: 'stone', at: 'head', size: 'close', side: 45, move: 'push', amt: .08 }, { tag: 'the greenest man' });
+S(T('town', 2), 'school', { fit: ['stone', 'B', poolSoon], yaw: 18, height: 6.5, fov: 46, move: 'push' }, { ext: 30, tag: 'everyone points and laughs' });
 // L14 the question; B holds up the wig
-S(t[14], 'school', { on: 'B', at: 'chest', size: 'medium', side: 0, move: 'push', amt: .08 }, { tag: 'B with the wig asks the viewer' });
+S(t[14], 'school', { pos: [.9, 9.2, -3.6], look: [.9, 4.8, -11.8], pos2: [.9, 8.9, -4.3], fov: 44 }, { tag: 'B with the wig asks the viewer' });

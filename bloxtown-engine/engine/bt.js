@@ -242,9 +242,9 @@ function shop(setName, x, z, side = 1, o = {}) {
   box(g, doorM, 5.6, 3.3, .1, 3, 6.2, .2, { cast: false });
   const aw = canvasTex(256, 64, (c, w, h) => { for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? '#f7f4ee' : (o.awning || '#2f8a4a'); c.fillRect(i * w / 8, 0, w / 8, h); } });
   const a = box(g, plastic('#ffffff', { map: aw }), 0, 7.2, 1.4, Wd, .3, 3.2); a.rotation.x = .35;
-  const signM = plastic('#ffffff', { map: canvasTex(512, 128, (c, w, h) => { c.fillStyle = '#fff6e0'; c.fillRect(0, 0, w, h); c.fillStyle = '#b8322a'; c.font = '700 92px Poppins, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.sign || 'PIZZA', w / 2, h / 2 + 6); }), emissive: '#ffffff', ei: .6 }).clone();
+  const signM = plastic('#ffffff', { map: canvasTex(512, 128, (c, w, h) => { c.fillStyle = '#fff6e0'; c.fillRect(0, 0, w, h); fitText(c, [o.sign || 'PIZZA'], w - 50, h - 20, 92); c.fillStyle = '#b8322a'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.sign || 'PIZZA', w / 2, h / 2 + 6); }), emissive: '#ffffff', ei: .6 }).clone();
   signM.emissiveMap = signM.map; signM.userData.k = .8; winMats.push(signM);
-  box(g, signM, 0, 8.9, .35, 10, 2.5, .3, { cast: false }).userData.sign = o.sign || 'PIZZA';   // shop banners count as signs (shown whole)
+  box(g, signM, 0, 8.9, .35, o.bannerW || 10, 2.5 * (o.bannerW || 10) / 10, .3, { cast: false }).userData.sign = o.sign || 'PIZZA';   // shop banners count as signs (shown whole)
   glow(g, -2.5, 3.6, 1.2, 12, '#ffcf8a'); pool(g, -1, .17, 4, 8, '#ffcf8a');
   box(g, walkMat(), 0, .07, 4.5, Wd, .1, 9, { cast: false });
   return { g, set, x, z, side };
@@ -684,6 +684,7 @@ function fitCam(s, c, t, e) {
 }
 // Owner rule (2026-12-22): a sign on screen is shown whole. Any sign board (userData.sign) that the frame edge cuts, or
 // that something in front of it hides (a person, an umbrella, a tree: rays from the camera to 15 points across the board),
+// or that sits behind the caption band,
 // is listed in window.__signCut; render.mjs refuses a full render while the list is not empty. A shot may opt out with
 // allowCut: true (only for a sign that is not part of the story).
 function signCheck() {
@@ -703,14 +704,18 @@ function signCheck() {
       for (const b of boards) {
         if (!shown(b, sets[s.set])) continue;
         const key = s.t + b.userData.sign; if (seen.has(key)) continue;
-        const bb = new THREE.Box3().setFromObject(b); let inside = 0, n = 0, y0 = 9, y1 = -9;
+        const bb = new THREE.Box3().setFromObject(b); let inside = 0, n = 0, y0 = 9, y1 = -9, x0 = 9, x1 = -9;
         for (const x of [bb.min.x, bb.max.x]) for (const yy of [bb.min.y, bb.max.y]) for (const z of [bb.min.z, bb.max.z]) {
           const q = V(x, yy, z), front = q.clone().applyMatrix4(cam.matrixWorldInverse).z < 0; q.project(cam); n++;
           if (front && Math.abs(q.x) <= 1 && Math.abs(q.y) <= 1) inside++;
-          if (front) { y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); }
+          if (front) { y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); }
         }
-        if (y1 - y0 <= .06 || inside === 0) continue;   // off screen or far in the distance
+        // off screen (its outline misses the frame) or far in the distance; a board wider than the frame has every corner
+        // outside it and is still on screen, so test the outline, not the corners
+        if (y1 < y0 || x1 <= -1 || x0 >= 1 || y1 <= -1 || y0 >= 1 || y1 - y0 <= .06) continue;
         let why = inside < n ? 'cut by the frame edge' : null;
+        // the one-word caption (template #cap: centre y 1100 px of 1920, 84 px tall) must not sit on a board
+        if (!why && x0 < .4 && x1 > -.4 && y0 < -.085 && y1 > -.205) why = 'behind the caption';
         if (!why) {
           occ ??= (() => { const L = []; sets[s.set].traverse((o) => { if (solid(o) && shown(o, sets[s.set])) L.push(o); });
             for (const k in actors) if (actors[k].root.visible) actors[k].root.traverse((o) => { if (solid(o) && shown(o, null)) L.push(o); }); return L; })();
@@ -729,12 +734,18 @@ function signCheck() {
   }
   return cut;
 }
+// sign text never runs off its board (owner 2026-12-22: "POOL SOON!" read "OOL SOON"): shrink the font until every line
+// fits inside the border with a margin; returns the size used and leaves c.font set
+function fitText(c, lines, maxW, maxH, size, weight = 700) {
+  for (; size > 20; size -= 2) { c.font = `${weight} ${size}px Poppins, sans-serif`; if (lines.length * size * 1.05 <= maxH && lines.every((l) => c.measureText(l).width <= maxW)) break; }
+  return size;
+}
 // shared sign: a painted board on one or two posts; text lines split by \n; o: { ink, bg, size, posts: 1|2, ry, draw(c, W, H) }
 function sign(set, text, x, y, z, w, h, o = {}) {
   const ink = o.ink || '#b8322a', size = o.size || 96;
   const m = plastic('#ffffff', { map: canvasTex(512, 256, (c, CW, CH) => { c.fillStyle = o.bg || '#fff6e0'; c.fillRect(0, 0, CW, CH); c.strokeStyle = ink; c.lineWidth = 18; c.strokeRect(9, 9, CW - 18, CH - 18);
-    c.fillStyle = ink; c.font = `700 ${size}px Poppins, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
-    const ls = text.split('\n'); ls.forEach((l, i) => c.fillText(l, CW / 2, CH / 2 + 4 + (i - (ls.length - 1) / 2) * size * 1.05)); if (o.draw) o.draw(c, CW, CH); }, { scale: 2 }) });
+    const ls = text.split('\n'), fs = fitText(c, ls, CW - 80, CH - 60, size); c.fillStyle = ink; c.textAlign = 'center'; c.textBaseline = 'middle';
+    ls.forEach((l, i) => c.fillText(l, CW / 2, CH / 2 + 4 + (i - (ls.length - 1) / 2) * fs * 1.05)); if (o.draw) o.draw(c, CW, CH); }, { scale: 2 }) });
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = o.ry || 0; sets[set].add(g);
   for (const sx of (o.posts === 2 ? [-(w / 2 - .3), w / 2 - .3] : [0])) box(g, plastic('#7a5a3a'), sx, y / 2, 0, .38, y, .38);
   const b = box(g, m, 0, y + h / 2, .25, w, h, .25); b.userData.sign = text; g.userData.board = b; return g;
@@ -798,6 +809,6 @@ function finish() {
   seek(0);
 }
 
-window.BT = { THREE, scene, camera, renderer, words, DUR, at, lineStart, lineEnd, lineWords, nLines, clamp, lerp, smooth, easeIO, hash, rnd, V, DEG,
+window.BT = { fitText, THREE, scene, camera, renderer, words, DUR, at, lineStart, lineEnd, lineWords, nLines, clamp, lerp, smooth, easeIO, hash, rnd, V, DEG,
   plastic, canvasTex, noiseTex, box, cyl, sph, glow, pool, place, sets, street, house, shop, tree, lamp, fence, car, room, armchair, tableLamp, person, actors, act, porchLight, door, windowLight, move,
   shot, flash, sfx, LOOKS, finish, sign, walkMat, roadMat, grassMat, shade };

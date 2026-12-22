@@ -71,8 +71,8 @@ const [hB, , hM] = street('town', { len: 300, houses: [{ x: 0, side: 1, id: 'B',
   { x: 54, side: 1 }, { x: -56, side: 1, color: '#f4e3b0' }, { x: 14, side: -1 }, { x: -14, side: -1, color: '#cfe0f4' }, { x: 40, side: -1 }], lamps: [-40, 62, { x: 0, side: -1 }],
   trees: [13, 39, { x: 27, side: -1 }] });
 const town = sets.town;
-const noPets = sign('town', 'NO NEW\nPETS!', -19.5, 3.6, 12.6, 5.4, 3.0, { size: 78 });
-const welcome = sign('town', 'PETS\nWELCOME!', -19.5, 3.6, 12.6, 5.4, 3.0, { size: 78, ink: '#2f8a4a', bg: '#f4fff0' });
+const noPets = sign('town', 'NO NEW\nPETS!', -19.5, 3.6, 12.6, 5.4, 3.0, { size: 68 });
+const welcome = sign('town', 'PETS\nWELCOME!', -19.5, 3.6, 12.6, 5.4, 3.0, { size: 68, ink: '#2f8a4a', bg: '#f4fff0' });
 place('kitchen');
 room('kitchen', { wall: '#f6ecd6', floor: '#c9a27a', rug: '#e8b04a', curtain: '#e86a5a' });
 const kit = sets.kitchen;
@@ -115,7 +115,7 @@ const kitten = cat(B.waist, '#f0a040', 0, 0, 0, .8); kitten.visible = false;
 const kidCat = cat(town, '#2a2a2e', -25.2, 8.4, 170);
 move(kidCat, [[tGone2 - .02, -25.2, 0, 8.4]]);
 move(kitten, [[0, 0, -.1, 1.45, false], [t[14] - .02, 0, -.1, 1.45]]);
-move(umb, [[0, 0, -.3, 1.35], [t[4] - .02, 0, -.3, 1.35, false]]);
+move(umb, [[0, 0, -.3, 1.35], [T('banned') - .12, 0, -.3, 1.35, false]]);   // he lowers it to point at his sign
 move(noPets, [[0, -19.5, 0, 12.6], [tGone2 - .02, 0, -30, 0, false]]);
 move(welcome, [[tGone2 - .02, -19.5, 0, 12.6]]);
 door(hB, [[0, 0], [T('door') + .2, 70]]);
@@ -165,8 +165,8 @@ act(kidB, [...hidden('kitchen', [0, -3.6], 0, t[1]), { t: t[1], do: 'idle', face
 act(mia, [...hidden('town', [26, 9.6], 180, t[2]), { t: t[2], do: 'wave', face: 'smile' }, { t: T('cats') - .05, do: 'idle', face: 'smile', lookDown: 20 },
   { t: T('raincoat') - .1, do: 'shrug', face: 'smile' }]);
 // the mayor: umbrella on a sunny day; points at his sign; knocks; grabs the dog; the dog licks him; he smiles; the storm; the walk
-act(mayor, [...hidden('town', [-24.2, 9.4], 170, t[3]), { t: t[3], do: 'hold', face: 'determined' }, { t: T('banned') - .1, do: 'point', face: 'determined', yaw: 56 },
-  { t: t[4] - .02, do: 'place', set: 'town', at: [-24.2, 9.4], yaw: 170, hidden: true },
+act(mayor, [...hidden('town', [-27.0, 9.0], 170, t[3]), { t: t[3], do: 'hold', face: 'determined' }, { t: T('banned') - .1, do: 'point', face: 'determined', yaw: 62 },
+  { t: t[4] - .02, do: 'place', set: 'town', at: [-27.0, 9.0], yaw: 170, hidden: true },
   { t: t[7] - .02, do: 'place', set: 'town', at: [-2.6, 19.2], yaw: 0 }, { t: t[7], do: 'knock', face: 'determined' },
   { t: tThat - .02, do: 'place', set: 'town', at: [mdx, mdz], yaw: 0 }, { t: tThat, do: 'point', face: 'determined' },
   { t: tGrab - .05, do: 'hold', face: 'determined' }, { t: tLick - .05, do: 'hold', face: 'worried' },
@@ -199,7 +199,7 @@ S(t[2], 'town', { on: 'mia', at: 'chest', size: 'full', zoom: 1.4, side: 0, move
 S(T('cats'), 'town', { pos: [26, 3.4, .6], look: [26, 2.4, 8.6], pos2: [26, 3.3, 1.4], fov: 54 }, { tag: 'five cats around Mia' });
 S(T('raincoat'), 'town', { on: 'mia', at: 'chest', size: 'full', zoom: 1.5, side: -25, move: 'static', lookY: 2.4 }, { tag: 'raincoat in the drizzle' });
 // L3 Mayor Grimsby, umbrella on a sunny day; his NO NEW PETS sign, whole in frame
-S(t[3], 'town', { pos: [-17.2, 4.4, 2.6], look: [-24.2, 5.0, 9.4], pos2: [-17.8, 4.4, 3.4], fov: 44 }, { tag: 'the mayor under his umbrella' });
+S(t[3], 'town', { pos: [-18.8, 4.4, 2.2], look: [-26.6, 5.0, 9.0], pos2: [-19.4, 4.4, 3.0], fov: 44 }, { tag: 'the mayor under his umbrella' });
 S(T('banned'), 'town', { fit: [noPets, 'mayor'], yaw: 200, height: .8, fov: 46, move: 'push' }, { tag: 'the mayor points at NO NEW PETS' });
 // L4 the muddy dog follows B home
 S(t[4], 'town', { on: 'B', at: 'waist', size: 'full', zoom: 1.25, side: -50, move: 'track' }, { tag: 'B walks home, the dog behind' });
@@ -212,7 +212,7 @@ S(t[6], 'bedroom', { pos: [3.8, 5.4, 7.2], look: [-2.8, 3.2, -2.2], pos2: [3.4, 
 S(tRain, 'bedroom', { pos: [3.2, 4.4, 7.8], look: [-1.8, 5.0, -1.6], fov: 62 }, { ext: 22, lights: inL, tag: 'his room rains, a puddle grows' });
 // L7 the mayor knocks; on the path: "That dog goes to the pound!"
 S(t[7], 'town', { pos: [4.6, 4.4, 12.4], look: [-2.6, 4.2, 19.6], pos2: [4.2, 4.3, 13.2], fov: 46 }, { tag: 'the mayor knocks on the door' });
-S(tThat, 'town', { fit: ['mayor', 'B'], yaw: 78, height: .6, fov: 46, move: 'push' }, { tag: 'the mayor points at the dog' });
+S(tThat, 'town', { fit: ['mayor', 'B'], yaw: -100, height: .6, fov: 46, move: 'push' }, { tag: 'the mayor points at the dog' });
 // L8 he grabs the dog; it licks his face
 S(tGrab, 'town', { on: 'mayor', at: 'chest', size: 'medium', zoom: 1.2, side: 55, move: 'push', amt: .06 }, { tag: 'the mayor grabs the dog' });
 S(tLick, 'town', { on: 'mayor', at: 'head', size: 'medium', side: 40, move: 'push', amt: .08, height: -.2 }, { tag: 'the dog licks his face' });
