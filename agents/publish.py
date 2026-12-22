@@ -11,7 +11,7 @@ GitHub Actions (publish.yml, ig-refresh.yml):
     python3 agents/publish.py tiktok <style> <video.mp4> <text.txt>     # via Zernio if tiktok_via is zernio, else to the owner's Telegram
     python3 agents/publish.py telegram <style> <video.mp4> <text.txt>   # video + tap-to-copy caption to the owner's Telegram (post by hand)
     python3 agents/publish.py telegram-connect            # stores the chat id of whoever just sent /start to the bot
-    python3 agents/publish.py tiktok-accounts             # lists the TikTok accounts connected in Zernio (ids for channels.json)
+    python3 agents/publish.py tiktok-accounts             # stores the Zernio TikTok account ids as secrets (nothing printed)
     python3 agents/publish.py ig-refresh                  # renews every Instagram token (60-day tokens)
     python3 agents/publish.py selftest
 
@@ -50,6 +50,10 @@ def gh_secret_set(name, value):
     if r.returncode: sys.exit(f'could not store {name}: {r.stderr.strip()[-300:]}')
 
 
+def redact(url):
+    return re.sub(r'/(bot[^/]+|\d{6,})(?=/|$)', '/***', url.split('?')[0])
+
+
 def http(method, url, data=None, headers=None, form=None):
     if form is not None: data = urllib.parse.urlencode(form).encode(); headers = {**(headers or {}), 'Content-Type': 'application/x-www-form-urlencoded'}
     req = urllib.request.Request(url, data=data, headers=headers or {}, method=method)
@@ -57,7 +61,7 @@ def http(method, url, data=None, headers=None, form=None):
         with urllib.request.urlopen(req, timeout=600) as r:
             body = r.read(); return r.status, dict(r.headers), (json.loads(body) if body.strip() else {})
     except urllib.error.HTTPError as e:
-        raise SystemExit(f'{method} {url.split("?")[0]} -> HTTP {e.code}: {e.read().decode(errors="replace")[:500]}')
+        raise SystemExit(f'{method} {redact(url)} -> HTTP {e.code}: {e.read().decode(errors="replace")[:500]}')
 
 
 def channel(style, public=True):
@@ -182,7 +186,7 @@ def instagram(style, video_url, text):
         sys.exit('Instagram did not finish processing in 10 minutes')
     _, _, p = http('POST', f'{IG}/{me["user_id"]}/media_publish', form=dict(creation_id=ct['id'], access_token=tok))
     _, _, m = http('GET', f'{IG}/{p["id"]}?' + urllib.parse.urlencode(dict(fields='permalink', access_token=tok)))
-    out = dict(platform='instagram', style=style, id=p['id'], url=m.get('permalink'), account=me.get('username'))
+    out = dict(platform='instagram', style=style, id=p['id'], url=m.get('permalink'))
     print(json.dumps(out)); return out
 
 
@@ -194,20 +198,31 @@ def zn_auth():
     return {'Authorization': 'Bearer ' + get_secret('ZERNIO_API_KEY')}
 
 
+def norm(s):
+    return re.sub(r'[^a-z0-9]', '', str(s or '').lower())
+
+
 def tiktok_accounts():
+    """Stores each Zernio channel's account id as secret TIKTOK_ACCOUNT_<STYLE>. Run logs are public: no names, no ids."""
     _, _, r = http('GET', f'{ZN}/accounts', headers=zn_auth())
-    for a in r.get('accounts', []):
-        if a.get('platform') == 'tiktok':
-            print(json.dumps({k: a.get(k) for k in ('_id', 'id', 'accountId', 'username', 'displayName', 'name') if a.get(k)}))
+    accts = [a for a in r.get('accounts', []) if a.get('platform') == 'tiktok']
+    print(f'{len(accts)} TikTok account(s) in Zernio')
+    for style, c in CH.items():
+        if c.get('tiktok_via') != 'zernio': continue
+        hit = [a for a in accts if any(norm(c['name']) in norm(a.get(k)) for k in ('username', 'displayName', 'name'))]
+        if len(hit) == 1:
+            gh_secret_set(secret_name('TIKTOK_ACCOUNT', style), hit[0].get('_id') or hit[0].get('accountId') or hit[0]['id'])
+        print(f'{style}: ' + ('connected' if len(hit) == 1 else f'{len(hit)} matches: the TikTok name must contain "{c["name"]}"'))
 
 
 def tiktok(style, video, text):
     known(style)
     if CH[style].get('tiktok_via') != 'zernio': return telegram(style, video, text)  # manual TikTok channels (owner 2026-12-21)
     c = channel(style); _, caption = read_text(text)
-    acct = c.get('tiktok_account')
+    name = secret_name('TIKTOK_ACCOUNT', style)
+    acct = os.environ.get(name) or json.loads(os.environ.get('SECRETS_JSON') or '{}').get(name)
     if not acct:  # Zernio not connected yet: the owner still gets the video to post by hand
-        print(f'{style}: no tiktok_account yet; sent to Telegram instead', file=sys.stderr); return telegram(style, video, text)
+        print(f'{style}: no TikTok account id yet; sent to Telegram instead', file=sys.stderr); return telegram(style, video, text)
     size = os.path.getsize(video)
     _, _, ps = http('POST', f'{ZN}/media/presign', data=json.dumps(dict(filename=Path(video).name, contentType='video/mp4', size=size)).encode(),
                     headers={**zn_auth(), 'Content-Type': 'application/json'})
@@ -221,7 +236,7 @@ def tiktok(style, video, text):
                    headers={**zn_auth(), 'Content-Type': 'application/json', 'Idempotency-Key': f'{style}-{Path(video).stem}'})
     post = r.get('post', r); pl = (post.get('platforms') or [{}])[0]
     if post.get('status') in ('failed', 'partial') or pl.get('status') == 'failed':
-        sys.exit(f'TikTok post failed: {pl.get("errorMessage") or post}')
+        sys.exit(f'TikTok post failed: {pl.get("errorMessage") or post.get("status")}')
     out = dict(platform='tiktok', style=style, id=post.get('_id'), status=pl.get('status') or post.get('status'), url=pl.get('platformPostUrl'))
     print(json.dumps(out)); return out
 
@@ -233,7 +248,7 @@ TG_LIMIT = 49 * 1024 * 1024  # bots upload at most 50 MB (core.telegram.org/bots
 def tg(method, fields=None, files=None):
     url = f'https://api.telegram.org/bot{get_secret("TELEGRAM_BOT_TOKEN")}/{method}'
     if not files:
-        _, _, r = http('POST', url, data=json.dumps(fields or {}).encode(), headers={'Content-Type': 'application/json'})
+        _, _, r = http('POST', url, data=json.dumps(fields or {}).encode(), headers={'Content-Type': 'application/json'})  # http() redacts the token
     else:  # multipart/form-data by hand (standard library only)
         b = secrets.token_hex(16); parts = []
         for k, v in (fields or {}).items():
@@ -274,8 +289,9 @@ def telegram_connect():
     ups = tg('getUpdates', {'allowed_updates': ['message']})
     msgs = [u['message'] for u in ups if u.get('message', {}).get('text', '').startswith('/start') and u['message']['chat']['type'] == 'private']
     if not msgs: sys.exit('no /start message found: open the bot in Telegram, press Start (or send /start), then run this again')
+    if len({x['chat']['id'] for x in msgs}) > 1: sys.exit('more than one chat sent /start to this bot: not choosing one')
     m = msgs[-1]; gh_secret_set('TELEGRAM_CHAT_ID', str(m['chat']['id']))
-    print(f'Connected the Telegram chat of {m["chat"].get("first_name", "?")}. Stored as TELEGRAM_CHAT_ID.')
+    print('Connected the Telegram chat. Stored as TELEGRAM_CHAT_ID.')
     tg('sendMessage', {'chat_id': m['chat']['id'], 'text': 'Connected. Videos for TikTok will arrive here, each with its caption.'})
 
 
@@ -292,6 +308,9 @@ def ig_refresh():
 
 
 def selftest():
+    assert redact('https://api.telegram.org/bot1:abc/sendMessage?x=1') == 'https://api.telegram.org/***/sendMessage'
+    assert redact('https://graph.instagram.com/17841400000/media') == 'https://graph.instagram.com/***/media'
+    assert norm('Glow of Wealth!') == 'glowofwealth'
     assert secret_name('YT_TOKEN', 'roblox-in-this-town') == 'YT_TOKEN_ROBLOX_IN_THIS_TOWN'
     import tempfile
     with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as f: f.write('One pig, one island. #History #PigWar #Shorts\n')

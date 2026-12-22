@@ -1,4 +1,4 @@
-# Manual: lists the TikTok accounts connected in Zernio, so their ids can go into agents/channels.json (ids are not secret).
+# Manual: stores the Zernio TikTok account ids as secrets TIKTOK_ACCOUNT_<STYLE> (needs GH_PAT). Run logs are public: nothing printed.
 name: zernio-accounts
 on: workflow_dispatch
 jobs:
@@ -7,4 +7,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 agents/publish.py tiktok-accounts
-        env: { ZERNIO_API_KEY: '${{ secrets.ZERNIO_API_KEY }}' }
+        env: { ZERNIO_API_KEY: '${{ secrets.ZERNIO_API_KEY }}', GH_PAT: '${{ secrets.GH_PAT }}' }

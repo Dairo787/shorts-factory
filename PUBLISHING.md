@@ -157,7 +157,7 @@ For StickFolkFacts, Explainer Atlas, Glow of Wealth and WireFocus.
 ```
 ~/.local/bin/gh secret set ZERNIO_API_KEY -R Dairo787/shorts-factory
 ```
-5. Send Claude: **"D1 done"**. Claude reads the 4 account ids from Zernio and puts them in place.
+5. Send Claude: **"D1 done"**. Claude runs `zernio-accounts`, which stores the 4 account ids as secrets (GH_PAT from Part B is needed). Each TikTok name or display name must contain the channel name.
 
 ### D2. Telegram: TikTok by hand for every other channel (free)
 Each new video for InfoMotion, Cubic Curious, Poly Jitter, BloxTown and Zany arrives in your Telegram, with its TikTok caption ready to copy.
@@ -185,7 +185,7 @@ Each new video for InfoMotion, Cubic Curious, Poly Jitter, BloxTown and Zany arr
 
 ## Reference (for Claude)
 - A channel posts only if `agents/channels.json` has `"auto_publish": true` and `"live": true`.
-- TikTok goes through Zernio when the channel has `"tiktok_via": "zernio"` and a `tiktok_account`. Otherwise `publish.py tiktok` sends the video and caption to Telegram (secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`). A video over 49 MB gets a smaller copy for Telegram.
+- TikTok goes through Zernio when the channel has `"tiktok_via": "zernio"` and a `TIKTOK_ACCOUNT_<STYLE>` secret. Otherwise `publish.py tiktok` sends the video and caption to Telegram (secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`). A video over 49 MB gets a smaller copy for Telegram.
 - To send any finished video to Telegram on demand: run `publish.yml` with `platforms=tiktok`.
 - `metrics.py` snapshot windows: 48 h is taken up to 96 h, 7 d up to 10 days, 28 d up to 35 days. A missed window is skipped. "Stayed to watch" and the retention curve stay a manual YouTube Studio reading.
 - Checked 2026-12-21:
