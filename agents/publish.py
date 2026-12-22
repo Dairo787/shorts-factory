@@ -94,6 +94,12 @@ def known(style):
     if style not in CH: sys.exit(f'unknown style {style}')
 
 
+def wrong_slot(style, names):
+    """-> the other configured channel that was signed in, or None. Names we don't know are accepted."""
+    got = {norm(n) for n in names}
+    return next((c['name'] for k, c in CH.items() if k != style and norm(c['name']) in got), None)
+
+
 def yt_connect(style, client_file):
     known(style)
     f = Path(client_file).expanduser()
@@ -129,6 +135,8 @@ def yt_connect(style, client_file):
     _, _, me = http('GET', 'https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true',
                     headers={'Authorization': 'Bearer ' + tok['access_token']})
     names = [i['snippet']['title'] for i in me.get('items', [])]
+    other = wrong_slot(style, names)  # signed in as another channel: store nothing
+    if other: sys.exit(f'NOT saved: you signed in as {other}, but the command says {style} ({CH[style]["name"]}). Run it again.')
     gh_secret_set('YT_CLIENT_ID', cid); gh_secret_set('YT_CLIENT_SECRET', csec)
     gh_secret_set(secret_name('YT_TOKEN', style), tok['refresh_token'])
     print(f'Connected {style} to YouTube channel: {", ".join(names) or "(none found!)"}. Stored as {secret_name("YT_TOKEN", style)}.')
@@ -311,6 +319,7 @@ def ig_refresh():
 def selftest():
     assert redact('https://api.telegram.org/bot1:abc/sendMessage?x=1') == 'https://api.telegram.org/***/sendMessage'
     assert redact('https://graph.instagram.com/17841400000/media') == 'https://graph.instagram.com/***/media'
+    assert wrong_slot('stick-figure', ['Explainer Atlas.']) == 'Explainer Atlas' and wrong_slot('kurzgesagt', ['Explainer Atlas']) is None
     assert norm('Glow of Wealth!') == 'glowofwealth'
     assert secret_name('YT_TOKEN', 'roblox-in-this-town') == 'YT_TOKEN_ROBLOX_IN_THIS_TOWN'
     import tempfile
