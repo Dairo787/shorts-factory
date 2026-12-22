@@ -244,7 +244,7 @@ function shop(setName, x, z, side = 1, o = {}) {
   const a = box(g, plastic('#ffffff', { map: aw }), 0, 7.2, 1.4, Wd, .3, 3.2); a.rotation.x = .35;
   const signM = plastic('#ffffff', { map: canvasTex(512, 128, (c, w, h) => { c.fillStyle = '#fff6e0'; c.fillRect(0, 0, w, h); c.fillStyle = '#b8322a'; c.font = '700 92px Poppins, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.sign || 'PIZZA', w / 2, h / 2 + 6); }), emissive: '#ffffff', ei: .6 }).clone();
   signM.emissiveMap = signM.map; signM.userData.k = .8; winMats.push(signM);
-  box(g, signM, 0, 8.9, .35, 10, 2.5, .3, { cast: false });
+  box(g, signM, 0, 8.9, .35, 10, 2.5, .3, { cast: false }).userData.sign = o.sign || 'PIZZA';   // shop banners count as signs (shown whole)
   glow(g, -2.5, 3.6, 1.2, 12, '#ffcf8a'); pool(g, -1, .17, 4, 8, '#ffcf8a');
   box(g, walkMat(), 0, .07, 4.5, Wd, .1, 9, { cast: false });
   return { g, set, x, z, side };
