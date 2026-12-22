@@ -68,11 +68,11 @@ const umb = umbrella(mayor.waist, '#4a5ad0'); umb.position.set(0, -.3, 1.35);
 // ------------------------------------------------------------ sets
 place('town');
 const [hB, , hM] = street('town', { len: 300, houses: [{ x: 0, side: 1, id: 'B', color: '#bfe0b2', door: '#3d5f8f' }, { x: 26, side: 1, color: '#f2c7c0' }, { x: -28, side: 1, id: 'M', color: '#ece6f4', roof: '#6a3a3a', door: '#6a3a3a' },
-  { x: 54, side: 1 }, { x: -56, side: 1, color: '#f4e3b0' }, { x: 14, side: -1 }, { x: -14, side: -1, color: '#cfe0f4' }, { x: 40, side: -1 }], lamps: [-40, 40, { x: 0, side: -1 }],
+  { x: 54, side: 1 }, { x: -56, side: 1, color: '#f4e3b0' }, { x: 14, side: -1 }, { x: -14, side: -1, color: '#cfe0f4' }, { x: 40, side: -1 }], lamps: [-40, 62, { x: 0, side: -1 }],
   trees: [13, -13.5, 39, { x: 27, side: -1 }, { x: -27, side: -1 }] });
 const town = sets.town;
-const noPets = sign('town', 'NO NEW\nPETS!', -19.5, 2.8, 12.6, 5.4, 3.0, { size: 78 });
-const welcome = sign('town', 'PETS\nWELCOME!', -19.5, 2.8, 12.6, 5.4, 3.0, { size: 78, ink: '#2f8a4a', bg: '#f4fff0' });
+const noPets = sign('town', 'NO NEW\nPETS!', -19.5, 3.6, 12.6, 5.4, 3.0, { size: 78 });
+const welcome = sign('town', 'PETS\nWELCOME!', -19.5, 3.6, 12.6, 5.4, 3.0, { size: 78, ink: '#2f8a4a', bg: '#f4fff0' });
 place('kitchen');
 room('kitchen', { wall: '#f6ecd6', floor: '#c9a27a', rug: '#e8b04a', curtain: '#e86a5a' });
 const kit = sets.kitchen;
@@ -105,15 +105,15 @@ move(big.g, [[tHuge - .1, -14, 9.6, 0], [tHuge + .05, 0, 9.6, 0]], 1.4);
 cloud(kidB.root, 0, 8.8, 0, .7, { keys: [[0, 0], [tGone2 + .15, 1]] });
 
 const [bdx, bdz] = [-2.6, 15.4], [mdx, mdz] = [-2.6, 12.6];   // B on his front path; the mayor in front of him (outside the porch roof)
-dog(town, { color: '#f4f1ea', dark: '#d8c8b0', light: '#ffffff', mud: false, scale: .95, plan: [[0, t[1], { follow: kidA, back: 2.4, side: -1.3 }], [t[13] - .02, 99, { at: [-15.2, 8.4], yaw: 200 }]], walk: [[0, t[1]]] });
-const muddy = dog(town, { plan: [[t[4] - .02, t[5] + .02, { follow: B, back: 3.2, side: .8 }], [t[5] + .02, t[6], { at: [-4.2, 7.4], yaw: 160 }], [tThat - .02, tGrab - .05, { at: [-.9, 14.4], yaw: 200 }],
+dog(town, { color: '#f4f1ea', dark: '#d8c8b0', light: '#ffffff', mud: false, scale: .95, plan: [[0, t[1], { follow: kidA, back: 2.4, side: -1.3 }], [t[13] - .02, 99, { at: [-13.6, 8.4], yaw: 200 }]], walk: [[0, t[1]]] });
+const muddy = dog(town, { plan: [[t[4] - .02, t[5] + .02, { follow: B, back: 3.2, side: .8 }], [t[5] + .02, t[6], { at: [-4.2, 7.4], yaw: 160 }], [tThat - .02, tGrab - .05, { at: [-4.6, 14.8], yaw: 160 }],
   [t[12] - .02, t[13], { follow: mayor, back: -.6, side: -2.3 }]], walk: [[t[4], t[5] + .3], [t[12], t[13]]] });
 dog(bed, { plan: [[0, 99, { at: [-5.6, -2.8], yaw: 50, y: 2.0 }]] });
 dog(mayor.waist, { scale: .8, plan: [[tGrab - .05, t[12] - .02, { local: [0, .1, 1.45], yaw: 90 }]], lick: [[tLick - .05, tLick + 1.1]] });
 const cats = [['#f0a040', 23.4, 8.0, 230], ['#2a2a2e', 24.6, 7.1, 200], ['#f4f1ea', 26, 6.8, 180], ['#9a9aa6', 27.4, 7.1, 160], ['#e8c48a', 28.6, 8.0, 130]].map(([c, x, z, y]) => cat(town, c, x, z, y));
 const kitten = cat(B.waist, '#f0a040', 0, 0, 0, .8); kitten.visible = false;
-const kidCat = cat(town, '#2a2a2e', -22.8, 8.4, 170);
-move(kidCat, [[tGone2 - .02, -22.8, 0, 8.4]]);
+const kidCat = cat(town, '#2a2a2e', -25.2, 8.4, 170);
+move(kidCat, [[tGone2 - .02, -25.2, 0, 8.4]]);
 move(kitten, [[0, 0, -.1, 1.45, false], [t[14] - .02, 0, -.1, 1.45]]);
 move(umb, [[0, 0, -.3, 1.35], [t[4] - .02, 0, -.3, 1.35, false]]);
 move(noPets, [[0, -19.5, 0, 12.6], [tGone2 - .02, 0, -30, 0, false]]);
@@ -155,11 +155,11 @@ function tick(tt) {
 // ------------------------------------------------------------ action
 // L0 hook: a girl walks home with her new puppy; a little rain cloud follows her. L13: her puppy at the new sign
 act(kidA, [{ t: 0, do: 'place', set: 'town', at: [46, 8.6], yaw: -90 }, { t: 0, do: 'walk', path: [[30, 8.6]], speed: 4.2, face: 'smile', endYaw: 200 }, { t: t[1] - .02, do: 'place', set: 'town', at: [30, 8.6], yaw: 200, hidden: true },
-  { t: t[13] - .02, do: 'place', set: 'town', at: [-16.4, 9.4], yaw: 200 }, { t: t[13], do: 'idle', face: 'hopeful', look: [-19.5, 4.4, 12.6] },
+  { t: t[13] - .02, do: 'place', set: 'town', at: [-15, 9.4], yaw: 200 }, { t: t[13], do: 'idle', face: 'hopeful', look: [-19.5, 4.4, 12.6] },
   { t: tGone2 + .05, do: 'cheer', face: 'laugh' }]);
 // L1 the goldfish: boom, rain over the kitchen table
 act(kidB, [...hidden('kitchen', [0, -3.6], 0, t[1]), { t: t[1], do: 'idle', face: 'smile', look: [-.6, 4, -.6] }, { t: tBoom + .05, do: 'gasp', face: 'worried', lookUp: 30 },
-  { t: t[13] - .02, do: 'place', set: 'town', at: [-21.8, 9.6], yaw: 170 }, { t: t[13], do: 'idle', face: 'hopeful', look: [-19.5, 4.4, 12.6] },
+  { t: t[13] - .02, do: 'place', set: 'town', at: [-24, 9.6], yaw: 160 }, { t: t[13], do: 'idle', face: 'hopeful', look: [-19.5, 4.4, 12.6] },
   { t: tGone2 + .05, do: 'cheer', face: 'laugh' }]);
 // L2 Mia, five cats, a raincoat, a drizzle
 act(mia, [...hidden('town', [26, 9.6], 180, t[2]), { t: t[2], do: 'wave', face: 'smile' }, { t: T('cats') - .05, do: 'idle', face: 'smile', lookDown: 20 },
@@ -171,13 +171,13 @@ act(mayor, [...hidden('town', [-24.2, 9.4], 170, t[3]), { t: t[3], do: 'hold', f
   { t: tThat - .02, do: 'place', set: 'town', at: [mdx, mdz], yaw: 0 }, { t: tThat, do: 'point', face: 'determined' },
   { t: tGrab - .05, do: 'hold', face: 'determined' }, { t: tLick - .05, do: 'hold', face: 'worried' },
   { t: t[9], do: 'hold', face: 'smile' }, { t: T('years') - .05, do: 'hold', face: 'laugh' },
-  { t: tHuge, do: 'hold', face: 'smile', lookUp: 18 }, { t: tPicked - .05, do: 'hug', face: 'laugh' },
+  { t: tHuge, do: 'hold', face: 'smile', lookUp: 18 }, { t: tPicked - .05, do: 'hug', face: 'laugh', yaw: 170 },
   { t: t[12] - .02, do: 'place', set: 'town', at: [-40, 8.4], yaw: 90 }, { t: t[12], do: 'walk', path: [[-22, 8.4]], speed: 4.6, face: 'smile' },
   { t: t[13] - .02, do: 'place', set: 'town', at: [-40, 8.4], yaw: 90, hidden: true }]);
 // B: walks home, the dog behind; the cloud pops up; hides him in his room; the rain inside; the mayor at the door; his cloud goes
-act(B, [...hidden('town', [-21, 8.6], 90, t[4]), { t: t[4], do: 'walk', path: [[-5, 8.6]], speed: 6, face: 'smile', endYaw: 180 },
-  { t: t[5] + .05, do: 'idle', face: 'smile' }, { t: tPop - .05, do: 'gasp', face: 'worried', lookUp: 35 },
-  { t: t[6] - .02, do: 'place', set: 'bedroom', at: [-1.2, -.8], yaw: -60 }, { t: t[6], do: 'idle', face: 'hopeful', look: [-5.6, 3, -2.8] },
+act(B, [...hidden('town', [-13, 8.6], 90, t[4]), { t: t[4], do: 'walk', path: [[-5, 8.6]], speed: 6, face: 'smile', endYaw: 180 },
+  { t: t[5] + .05, do: 'idle', face: 'smile' }, { t: tPop - .05, do: 'idle', face: 'worried', lookUp: 35 },
+  { t: t[6] - .02, do: 'place', set: 'bedroom', at: [-1.2, -.8], yaw: -25 }, { t: t[6], do: 'idle', face: 'hopeful', look: [-5.6, 3, -2.8] },
   { t: tRain - .1, do: 'gasp', face: 'worried', lookUp: 35 },
   { t: t[7] - .02, do: 'place', set: 'town', at: [bdx, bdz], yaw: 180, hidden: true }, { t: tThat - .02, do: 'place', set: 'town', at: [bdx, bdz], yaw: 180 },
   { t: tThat, do: 'idle', face: 'worried' }, { t: tHuge, do: 'idle', face: 'hopeful', look: [mdx, 9, mdz] },
@@ -189,7 +189,7 @@ const S = (time, set, cam, o = {}) => shot({ t: time, set, look: 'day', cam, eac
 const inL = [{ at: [0, 9.5, 1], i: 40, r: 22, color: '#fff1dc' }];
 // L0 hook: the new puppy, the little cloud, it follows her home
 S(0, 'town', { on: 'kidA', at: 'waist', size: 'full', zoom: 1.5, side: -30, move: 'track', lookY: 2.2 }, { ext: 30, tag: 'hook: girl walks her new puppy, a rain cloud above' });
-S(T('storm'), 'town', { on: 'kidA', at: 'head', size: 'medium', side: 20, move: 'track', height: 1.6, lookY: 2.6 }, { tag: 'the storm cloud over her' });
+S(T('storm'), 'town', { on: 'kidA', at: 'chest', size: 'full', zoom: 1.25, side: 20, move: 'track', height: .8, lookY: 2.6 }, { tag: 'the storm cloud over her' });
 S(T('follows'), 'town', { on: 'kidA', at: 'waist', size: 'full', zoom: 1.7, side: -95, move: 'track', lookY: 2.6 }, { ext: 30, tag: 'the cloud follows her home' });
 // L1 a goldfish; boom, rain in the kitchen
 S(t[1], 'kitchen', { pos: [2.6, 5.0, 6.8], look: [-.4, 3.8, -1.2], pos2: [2.4, 4.9, 6.0], fov: 48 }, { ext: 22, lights: inL, tag: 'kid with a goldfish bowl' });
@@ -199,7 +199,7 @@ S(t[2], 'town', { on: 'mia', at: 'chest', size: 'full', zoom: 1.4, side: 0, move
 S(T('cats'), 'town', { pos: [26, 3.4, .6], look: [26, 2.4, 8.6], pos2: [26, 3.3, 1.4], fov: 54 }, { tag: 'five cats around Mia' });
 S(T('raincoat'), 'town', { on: 'mia', at: 'chest', size: 'full', zoom: 1.5, side: -25, move: 'static', lookY: 2.4 }, { tag: 'raincoat in the drizzle' });
 // L3 Mayor Grimsby, umbrella on a sunny day; his NO NEW PETS sign, whole in frame
-S(t[3], 'town', { on: 'mayor', at: 'chest', size: 'full', zoom: 1.35, side: 10, move: 'push', amt: .06, lookY: 1.6 }, { tag: 'the mayor under his umbrella' });
+S(t[3], 'town', { on: 'mayor', at: 'chest', size: 'full', zoom: 1.35, side: -30, move: 'push', amt: .06, lookY: 1.6 }, { tag: 'the mayor under his umbrella' });
 S(T('banned'), 'town', { fit: [noPets, 'mayor'], yaw: 200, height: .8, fov: 46, move: 'push' }, { tag: 'the mayor points at NO NEW PETS' });
 // L4 the muddy dog follows B home
 S(t[4], 'town', { on: 'B', at: 'waist', size: 'full', zoom: 1.25, side: 55, move: 'track' }, { tag: 'B walks home, the dog behind' });
@@ -219,10 +219,10 @@ S(tLick, 'town', { on: 'mayor', at: 'head', size: 'medium', side: 40, move: 'pus
 // L9 his first smile in years
 S(t[9], 'town', { on: 'mayor', at: 'head', size: 'medium', side: 15, move: 'push', amt: .1 }, { tag: 'the mayor smiles' });
 // L10 the huge black cloud rolls over him; thunder
-S(tHuge, 'town', { pos: [9.5, 2.4, 4.6], look: [-3.6, 7.6, 13.6], fov: 64 }, { ext: 34, tag: 'a huge cloud rolls over the mayor' });
+S(tHuge, 'town', { pos: [8.4, 2.4, 5.2], look: [-1.8, 7.6, 13.6], fov: 58 }, { ext: 34, tag: 'a huge cloud rolls over the mayor' });
 // L11 B's little cloud is gone; the dog picked the mayor
-S(t[11], 'town', { on: 'B', at: 'head', size: 'medium', zoom: 1.3, side: -10, move: 'static', height: 1.4, lookY: 2 }, { tag: "B's cloud shrinks away" });
-S(tPicked, 'town', { on: 'mayor', at: 'chest', size: 'full', zoom: 1.5, side: 35, move: 'push', amt: .05, lookY: 2.4 }, { ext: 30, tag: 'the mayor hugs the dog in the rain' });
+S(t[11], 'town', { on: 'B', at: 'head', size: 'medium', zoom: 1.3, side: -70, move: 'static', height: 1.4, lookY: 2 }, { tag: "B's cloud shrinks away" });
+S(tPicked, 'town', { on: 'mayor', at: 'chest', size: 'full', zoom: 1.5, side: 20, move: 'push', amt: .05, lookY: 2.4 }, { ext: 30, tag: 'the mayor hugs the dog in the rain' });
 // L12 every morning: the mayor walks his dog under his own storm
 S(t[12], 'town', { on: 'mayor', at: 'waist', size: 'full', zoom: 1.6, side: 70, move: 'track', lookY: 2.8 }, { ext: 34, look: 'morning', tag: 'the morning walk in the rain' });
 S(T('soaking'), 'town', { on: 'mayor', at: 'chest', size: 'medium', zoom: 1.4, side: 25, move: 'track', lookY: 1.6 }, { ext: 34, look: 'morning', tag: 'soaking wet and smiling' });
@@ -230,5 +230,5 @@ S(T('soaking'), 'town', { on: 'mayor', at: 'chest', size: 'medium', zoom: 1.4, s
 S(t[13], 'town', { fit: [noPets, 'kidA', 'kidB'], yaw: 190, height: .6, fov: 46, move: 'push' }, { tag: 'kids at the NO NEW PETS sign' });
 S(tGone2, 'town', { fit: [welcome, 'kidA', 'kidB'], yaw: 190, height: .6, fov: 46, move: 'pull' }, { tag: 'PETS WELCOME, the kids cheer' });
 // L14 the question: B with a kitten, a little cloud pops over him
-S(t[14], 'town', { on: 'B', at: 'head', size: 'medium', zoom: 1.35, side: 0, move: 'push', amt: .06, height: 1.0, lookY: 1.8 }, { tag: 'B asks the viewer, holding a kitten' });
+S(t[14], 'town', { on: 'B', at: 'chest', size: 'full', zoom: 1.3, side: 0, move: 'push', amt: .06, height: .6, lookY: 2.2 }, { tag: 'B asks the viewer, holding a kitten' });
 
