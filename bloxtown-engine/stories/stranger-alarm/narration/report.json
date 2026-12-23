@@ -15,16 +15,16 @@
   "wps_max": 4.4,
   "runaway": 2.2
  },
- "duration": 49.75,
- "wps_overall": 3.42,
- "wall_s": 1478,
+ "duration": 50.65,
+ "wps_overall": 3.36,
+ "wall_s": 2506,
  "flagged": [
   4,
-  5,
   8,
   12,
   15,
-  21
+  21,
+  22
  ],
  "sentences": [
   {
@@ -38,8 +38,8 @@
    "heard": "In this town, the school fire alarm only rings for strangers.",
    "file": "00-0-try0.wav",
    "seed": 1000,
-   "gen_s": 54.1,
-   "rtf": 17.7,
+   "gen_s": 74.5,
+   "rtf": 24.41,
    "tries": 1
   },
   {
@@ -53,8 +53,8 @@
    "heard": "A pizza guy walks in, and boom, the whole school is ringing.",
    "file": "01-0-try0.wav",
    "seed": 1097,
-   "gen_s": 41.5,
-   "rtf": 12.53,
+   "gen_s": 58.1,
+   "rtf": 17.54,
    "tries": 1
   },
   {
@@ -68,24 +68,24 @@
    "heard": "My best friend Leo walks under it every day, and it never makes a sound.",
    "file": "02-0-try0.wav",
    "seed": 1194,
-   "gen_s": 42.6,
-   "rtf": 12.22,
+   "gen_s": 61.4,
+   "rtf": 17.58,
    "tries": 1
   },
   {
-   "dur": 1.757,
-   "wps": 2.85,
+   "dur": 1.477,
+   "wps": 3.39,
    "wer": 0.0,
-   "gap": 0.26,
+   "gap": 0.0,
    "flags": [],
    "score": 0.0,
    "text": "Principal Hart loves that alarm.",
    "heard": "Principal Hart loves that alarm.",
-   "file": "03-0-try0.wav",
-   "seed": 1291,
-   "gen_s": 32.3,
-   "rtf": 18.37,
-   "tries": 1
+   "file": "03-0-try2.wav",
+   "seed": 1293,
+   "gen_s": 46.4,
+   "rtf": 31.45,
+   "tries": 3
   },
   {
    "dur": 1.854,
@@ -100,30 +100,28 @@
    "heard": "He watches it all day from his office window.",
    "file": "03-1-try0.wav",
    "seed": 1304,
-   "gen_s": 31.6,
-   "rtf": 17.05,
+   "gen_s": 48.8,
+   "rtf": 26.32,
    "tries": 1
   },
   {
-   "dur": 2.644,
-   "wps": 5.29,
+   "dur": 3.48,
+   "wps": 4.02,
    "wer": 0.0,
-   "gap": 0.28,
-   "flags": [
-    "fast"
-   ],
-   "score": 1.0,
+   "gap": 0.5,
+   "flags": [],
+   "score": 0.0,
    "text": "Then on Friday, my mom came to pick me up at the front door.",
    "heard": "Then on Friday, my mom came to pick me up at the front door.",
-   "file": "04-0-try0.wav",
-   "seed": 1388,
-   "gen_s": 39.0,
-   "rtf": 14.74,
-   "tries": 1
+   "file": "04-0-try3.wav",
+   "seed": 1391,
+   "gen_s": 61.7,
+   "rtf": 17.72,
+   "tries": 4
   },
   {
-   "dur": 2.358,
-   "wps": 3.82,
+   "dur": 2.282,
+   "wps": 3.94,
    "wer": 0.0,
    "gap": 0.42,
    "flags": [],
@@ -132,8 +130,8 @@
    "heard": "The second she got there, the alarm went crazy.",
    "file": "05-0-try0.wav",
    "seed": 1485,
-   "gen_s": 37.7,
-   "rtf": 16.01,
+   "gen_s": 52.2,
+   "rtf": 22.87,
    "tries": 1
   },
   {
@@ -147,8 +145,8 @@
    "heard": "Principal Hart pointed right at her.",
    "file": "06-0-try0.wav",
    "seed": 1582,
-   "gen_s": 30.3,
-   "rtf": 21.83,
+   "gen_s": 45.0,
+   "rtf": 32.38,
    "tries": 1
   },
   {
@@ -164,8 +162,8 @@
    "heard": "stranger",
    "file": "06-1-try0.wav",
    "seed": 1595,
-   "gen_s": 29.3,
-   "rtf": 56.62,
+   "gen_s": 43.1,
+   "rtf": 83.24,
    "tries": 1
   },
   {
@@ -179,8 +177,8 @@
    "heard": "off my school.",
    "file": "06-2-try0.wav",
    "seed": 1608,
-   "gen_s": 27.6,
-   "rtf": 37.46,
+   "gen_s": 43.3,
+   "rtf": 58.71,
    "tries": 1
   },
   {
@@ -194,8 +192,8 @@
    "heard": "Mom gave me a big hug",
    "file": "07-0-try1.wav",
    "seed": 1680,
-   "gen_s": 28.6,
-   "rtf": 20.82,
+   "gen_s": 45.7,
+   "rtf": 33.26,
    "tries": 2
   },
   {
@@ -206,11 +204,11 @@
    "flags": [],
    "score": 0.0,
    "text": "Still ringing.",
-   "heard": "Still ringing?",
+   "heard": "still ringing",
    "file": "07-1-try0.wav",
    "seed": 1692,
-   "gen_s": 27.8,
-   "rtf": 39.17,
+   "gen_s": 45.6,
+   "rtf": 64.26,
    "tries": 1
   },
   {
@@ -226,8 +224,8 @@
    "heard": "She walked all the way back to her car.",
    "file": "08-0-try0.wav",
    "seed": 1776,
-   "gen_s": 29.9,
-   "rtf": 17.47,
+   "gen_s": 48.1,
+   "rtf": 28.15,
    "tries": 1
   },
   {
@@ -241,8 +239,8 @@
    "heard": "Still ringing.",
    "file": "08-1-try0.wav",
    "seed": 1789,
-   "gen_s": 27.0,
-   "rtf": 46.13,
+   "gen_s": 41.4,
+   "rtf": 70.66,
    "tries": 1
   },
   {
@@ -256,8 +254,8 @@
    "heard": "It wasn't ringing for Mom.",
    "file": "09-0-try0.wav",
    "seed": 1873,
-   "gen_s": 29.3,
-   "rtf": 24.92,
+   "gen_s": 44.7,
+   "rtf": 38.12,
    "tries": 1
   },
   {
@@ -273,8 +271,8 @@
    "heard": "It was ringing for principal heart.",
    "file": "09-1-try1.wav",
    "seed": 1887,
-   "gen_s": 29.7,
-   "rtf": 21.2,
+   "gen_s": 45.8,
+   "rtf": 32.72,
    "tries": 2
   },
   {
@@ -288,8 +286,8 @@
    "heard": "He hadn't left his office in 10 years.",
    "file": "10-0-try3.wav",
    "seed": 1973,
-   "gen_s": 32.3,
-   "rtf": 17.55,
+   "gen_s": 50.9,
+   "rtf": 27.65,
    "tries": 4
   },
   {
@@ -303,8 +301,8 @@
    "heard": "Not one kid knew his face.",
    "file": "10-1-try0.wav",
    "seed": 1983,
-   "gen_s": 29.0,
-   "rtf": 20.81,
+   "gen_s": 46.4,
+   "rtf": 33.31,
    "tries": 1
   },
   {
@@ -318,8 +316,8 @@
    "heard": "On Monday, he walked around the school to meet everyone.",
    "file": "11-0-try0.wav",
    "seed": 2067,
-   "gen_s": 34.4,
-   "rtf": 14.83,
+   "gen_s": 54.2,
+   "rtf": 23.37,
    "tries": 1
   },
   {
@@ -333,8 +331,8 @@
    "heard": "Every alarm he walked past went off one after another.",
    "file": "12-0-try0.wav",
    "seed": 2164,
-   "gen_s": 36.8,
-   "rtf": 14.84,
+   "gen_s": 55.9,
+   "rtf": 22.55,
    "tries": 1
   },
   {
@@ -348,26 +346,43 @@
    "heard": "Back in his office, even his own camera screen said, unknown person.",
    "file": "13-0-try0.wav",
    "seed": 2261,
-   "gen_s": 36.7,
-   "rtf": 11.46,
+   "gen_s": 57.2,
+   "rtf": 17.88,
    "tries": 1
   },
   {
-   "dur": 1.519,
-   "wps": 5.93,
+   "dur": 0.541,
+   "wps": 5.54,
    "wer": 0.0,
    "gap": 0.02,
    "flags": [
     "fast"
    ],
    "score": 1.0,
-   "text": "So tell me, would the alarm ring for you?",
-   "heard": "So tell me, would the alarm ring for you?",
-   "file": "14-0-try1.wav",
-   "seed": 2359,
-   "gen_s": 28.6,
-   "rtf": 18.84,
-   "tries": 2
+   "text": "So tell me.",
+   "heard": "So, tell me.",
+   "file": "14-0-try0.wav",
+   "seed": 2358,
+   "gen_s": 43.5,
+   "rtf": 80.44,
+   "tries": 1
+  },
+  {
+   "dur": 1.095,
+   "wps": 5.48,
+   "wer": 0.0,
+   "gap": 0.0,
+   "flags": [
+    "fast"
+   ],
+   "score": 1.0,
+   "text": "Would the alarm ring for you?",
+   "heard": "Would the alarm ring for you?",
+   "file": "14-1-try0.wav",
+   "seed": 2371,
+   "gen_s": 43.6,
+   "rtf": 39.83,
+   "tries": 1
   }
  ]
 }
