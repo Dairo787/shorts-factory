@@ -76,13 +76,15 @@ def channel(style, public=True):
 
 
 def read_text(path):
-    """-> (title, caption). Caption writer file: one line 'message #tag #tag'; else line 1 title, line 2 caption."""
+    """-> (title, caption). Caption writer file: one line 'message #tag #tag'; else line 1 title, rest caption.
+    A line 1 that ends like a sentence is the hook, not a title, so it stays in the caption too."""
     lines = [l.strip() for l in Path(path).read_text().splitlines() if l.strip()]
     if not lines: sys.exit(f'{path} is empty')
     if len(lines) == 1:
         msg = re.sub(r'(\s#\w+)+\s*$', '', lines[0]).strip()
         return msg, lines[0]
-    return lines[0], '\n'.join(lines[1:])
+    hook = lines[0].endswith(('.', '!', '?'))
+    return lines[0], '\n'.join(lines if hook else lines[1:])
 
 
 def social(caption, extra=()):
@@ -92,7 +94,7 @@ def social(caption, extra=()):
     tag = r'#[^\W\d]\w*'
     found = [*re.findall(tag, head), *extra]
     tags = list({t.lower(): t for t in found if t.lower() != '#shorts'}.values())[:5]
-    msg = next((m for m in (re.sub(tag, '', l).strip() for l in head.splitlines()) if m), '')
+    msg = '\n'.join(m for m in (re.sub(tag, '', l).strip() for l in head.splitlines()) if m)
     tail = ' '.join(tags)
     return f'{msg[:2199 - len(tail)].strip()} {tail}'.strip()
 
@@ -396,8 +398,10 @@ def selftest():
     assert read_text(f.name) == ('One pig, one island.', 'One pig, one island. #History #PigWar #Shorts')
     Path(f.name).write_text('The Title\nA caption.\n\nSources: x\n')
     assert read_text(f.name) == ('The Title', 'A caption.\nSources: x')
+    Path(f.name).write_text('A hook.\n\nExample only.\n')
+    assert read_text(f.name) == ('A hook.', 'A hook.\nExample only.')
     assert len(yt_title('word ' * 40)) <= 100
-    assert social('A #1 fact. #a #b #c #d #e #f #Shorts\nNote.\nSources:\n#x http://y') == 'A #1 fact. #a #b #c #d #e'
+    assert social('A #1 fact. #a #b #c #d #e #f #Shorts\nNote.\nSources:\n#x http://y') == 'A #1 fact.\nNote. #a #b #c #d #e'
     assert len(social('word ' * 900 + '#a')) <= 2200
     assert social('Hi. #Money', ('#money', '#goals')) == 'Hi. #money #goals'
     assert all(CH[s].get('hashtags') for s, c in CH.items() if c.get('send_to_phone'))
