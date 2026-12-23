@@ -38,6 +38,7 @@ owner-supplied soundtrack "Numbers" by TEMPOREX (`music/`).
   log). No check.json = BLOCK. It never cancels or changes the render.
 - It cannot judge: whether a prop reads as what it is, whether the story works, facts, how the voice sounds to a person.
   The head and view limits rest on one known bad shot each.
+- A `story.js` that paints its own sign boards without `userData.sign` is a BLOCK: the sign check cannot see them.
 - `python3 bloxtown-engine/collect.py <dest> <run id>...` fetches finished renders all-or-nothing (skips and reports a
   failed run, a broken file or a full disk) and deletes the run artifacts.
 - `precheck-traps.py <cases> <final renders>` is the trap test; `precheck.py selftest` the self-check.
