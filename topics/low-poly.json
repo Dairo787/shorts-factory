@@ -82,7 +82,7 @@
    "idea": "Show Emperor Ashoka after the brutal Kalinga war, faced with the cost of conquest in the 3rd century BCE. The payoff is his turn toward Buddhist patronage and messages carved into stone that still survive today.",
    "hook": "Smoke hangs over a battlefield while a king stands still on a ridge.",
    "subarea": "rulers and leaders",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -115,6 +115,16 @@
      "at": "2026-12-22T05:31:55+00:00",
      "status": "unused",
      "note": "returned unread: research sites blocked by the session network policy on 2026-12-22 (livius, colostate, ebsco, fordham, wikipedia all refused); fit looked good (rulers, Rock Edict XIII), retry when research works"
+    },
+    {
+     "at": "2026-12-23T08:52:00+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-23T09:07:57+00:00",
+     "status": "in_production",
+     "note": "video the-missing-confession"
     }
    ]
   },
