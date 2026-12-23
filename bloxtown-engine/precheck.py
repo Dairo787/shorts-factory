@@ -1,0 +1,320 @@
+#!/usr/bin/env python3
+"""Pre-publish check for one finished BloxTown video: prints PASS or BLOCK with reasons (exit 0 / 1).
+
+    python3 bloxtown-engine/precheck.py <video.mp4> [--story <story dir>] [--json out.json]
+    python3 bloxtown-engine/precheck.py --transcribe <voice.wav> <heard.json>   # whisper; GitHub runner only
+    python3 bloxtown-engine/precheck.py selftest
+
+The story dir (default bloxtown-engine/stories/<video name>) holds what made the video: script.txt, story.js,
+narration/{voice.wav,words.json,heard.json}. heard.json is the whisper transcript of that voice.wav (made on the runner:
+no whisper on the Mac). Fails closed: a missing input, a stale transcript or any error inside a check is a BLOCK.
+Checks: file, sound, narration, picture (the video's frames), scene (signs, heads, view, and proof that this code made
+this video), captions. It reuses the owners' code: the engine's sign check, qwen_adam.py's sentence-pause rules.
+It cannot judge whether a prop reads as what it is, whether the story works, or how the voice sounds to a person.
+"""
+from __future__ import annotations
+import argparse, difflib, hashlib, json, math, re, shutil, subprocess, sys, tempfile
+from pathlib import Path
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE / 'voice'))
+import qwen_adam as q                       # joins, bad_joins, sentence_end, ABBR (read-only reuse)
+nk = q.nk                                   # norm_words, transcribe
+
+# limits: chosen so the owner-approved videos of 2026-12-21..23 sit inside and the known bad ones fall outside
+LUFS = (-16.0, -12.0)
+MARGIN_MIN = 10.0        # dB, voice over everything else while speaking (approved videos measure ~17)
+CARRY_MIN = 0.9          # correlation of the narration with the video's audio: below this it is another take
+ABBR_PAUSE, MID_PAUSE = 200, 300            # ms of silence inside a sentence ("Old Mr." was 330; approved max 220)
+WORD_RATIO = 0.7         # how alike a mis-written stretch must be ("Hart"/"heart" 0.89, "three"/"thirty" 0.55)
+STILL_DIFF_MAX = 4.0     # mean grey difference (0..255) between a still of the code and the video frame
+HEAD_CUT = (0.2, 0.95)   # share of a head outside the frame that counts as cut off
+HEAD_PX = 70             # smaller heads are background figures
+NEAR_MAX = 0.35          # share of the view filled by something within 1.6 studs of the lens
+W, H = 270, 480          # analysis size
+
+
+def run(cmd, **kw):
+    p = subprocess.run([str(c) for c in cmd], capture_output=True, text=True, **kw)
+    return p.returncode, p.stdout + p.stderr
+
+
+def audio(path, sr):
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-ac', '1', '-ar', str(sr), '-f', 'f32le', '-'], capture_output=True)
+    if p.returncode or not p.stdout: raise RuntimeError(f'cannot read audio from {path}: {p.stderr.decode()[-200:]}')
+    return np.frombuffer(p.stdout, np.float32)
+
+
+def sha1(path): return hashlib.sha1(Path(path).read_bytes()).hexdigest()
+
+
+# ---------- words ----------
+ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+TENS = dict(zip(range(2, 10), 'twenty thirty forty fifty sixty seventy eighty ninety'.split()))
+
+
+def spell(n):
+    if n < 20: return [ONES[n]]
+    if n < 100: return [TENS[n // 10]] + ([ONES[n % 10]] if n % 10 else [])
+    if n < 1000: return [ONES[n // 100], 'hundred'] + (spell(n % 100) if n % 100 else [])
+    if n < 1_000_000: return spell(n // 1000) + ['thousand'] + (spell(n % 1000) if n % 1000 else [])
+    return [str(n)]
+
+
+def canon(text):
+    out = []
+    for w in nk.norm_words(re.sub(r'(?<=\d),(?=\d)', '', text)):
+        out += spell(int(w)) if w.isdigit() else [w.replace("'", '')]
+    return out
+
+
+def misheard(script, heard):
+    """Stretches of the script the recogniser heard as something else: [(script words, heard words)]."""
+    a, b = canon(script), canon(heard); bad = []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op == 'equal': continue
+        x, y = a[i1:i2], b[j1:j2]
+        if op != 'replace' and all(w in ('a', 'the', 'and') for w in x + y): continue
+        if difflib.SequenceMatcher(None, ''.join(x), ''.join(y), autojunk=False).ratio() < WORD_RATIO or ('not' in x) != ('not' in y):
+            bad.append((' '.join(x), ' '.join(y)))
+    return bad
+
+
+class Video:
+    def __init__(self, video, story, tmp):
+        self.video, self.story, self.tmp = Path(video).resolve(), Path(story).resolve(), Path(tmp)
+        self.narr = self.story / 'narration'
+        for p in (self.video, self.story / 'script.txt', self.story / 'story.js', self.narr / 'voice.wav', self.narr / 'words.json'):
+            if not p.is_file(): raise FileNotFoundError(f'missing input: {p}')
+        self.lines = [l.strip() for l in (self.story / 'script.txt').read_text().splitlines() if l.strip()]
+        self.words = json.loads((self.narr / 'words.json').read_text())['words']
+        self.notes = []
+
+
+# ---------- checks: each returns a list of BLOCK reasons ----------
+def probe(path):
+    rc, out = run(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', path])
+    if rc: raise RuntimeError(f'ffprobe failed: {out[-200:]}')
+    d = json.loads(out)
+    return (next(s for s in d['streams'] if s['codec_type'] == 'video'), next(s for s in d['streams'] if s['codec_type'] == 'audio'))
+
+
+def check_file(v):
+    vs, au = probe(v.video); bad = []
+    if (vs['width'], vs['height']) != (1080, 1920): bad.append(f"picture is {vs['width']}x{vs['height']}, not 1080x1920")
+    if vs['r_frame_rate'] != '30/1': bad.append(f"frame rate {vs['r_frame_rate']}, not 30 fps")
+    rc, out = run(['ffmpeg', '-v', 'error', '-xerror', '-i', v.video, '-f', 'null', '-'])
+    if rc or out.strip(): bad.append(f'file does not decode cleanly: {out.strip()[-200:]}')
+    vd, ad, vod = float(vs['duration']), float(au['duration']), len(audio(v.narr / 'voice.wav', 16000)) / 16000
+    if not 20 <= vd <= 180: bad.append(f'length {vd:.1f} s is outside 20-180 s')
+    if abs(vd - ad) > 0.15: bad.append(f'picture {vd:.2f} s and sound {ad:.2f} s differ')
+    mc = json.loads((HERE / 'music' / 'music.json').read_text()); bar = (mc['end_s'] - mc.get('start_s', 0)) / mc.get('bars', 8)
+    want = math.ceil((vod + 0.4) / bar) * bar
+    if abs(vd - want) > 0.15 and abs(vd - vod) > 0.15:
+        bad.append(f'video is {vd:.2f} s; a {vod:.2f} s narration gives {want:.2f} s (cut short or made from another take)')
+    return bad
+
+
+def check_sound(v):
+    bad = []
+    rc, out = run(['ffmpeg', '-hide_banner', '-nostats', '-i', v.video, '-af', 'ebur128=peak=true', '-vn', '-f', 'null', '-'])
+    i = float(re.findall(r'I:\s+([-\d.]+) LUFS', out)[-1]); peak = float(re.findall(r'Peak:\s+([-\d.]+) dBFS', out)[-1])
+    if not LUFS[0] <= i <= LUFS[1]: bad.append(f'loudness {i} LUFS, want about -14')
+    if peak > 0: bad.append(f'audio clips: true peak {peak} dBTP')
+    sr = 16000; a, vo = audio(v.video, sr).astype(np.float64), audio(v.narr / 'voice.wav', sr).astype(np.float64)
+    n = min(len(a), len(vo)); vo_full, a_full = vo[:n], a[:n]
+    # best alignment within +-100 ms (AAC priming, resampling)
+    size = 1 << int(np.ceil(np.log2(2 * n)))
+    xc = np.fft.irfft(np.fft.rfft(a_full, size) * np.conj(np.fft.rfft(vo_full, size)), size)
+    lags = np.r_[0:1600, -1600:0]; lag = int(lags[np.argmax(xc[lags])])
+    vo_full = np.r_[np.zeros(max(lag, 0)), vo_full[max(-lag, 0):]][:n]; vo_full = np.pad(vo_full, (0, n - len(vo_full)))
+    win = int(.4 * sr); corr, margin, rest = [], [], []
+    loud = 20 * np.log10(np.sqrt((vo_full ** 2).mean()) + 1e-12)
+    for s in range(0, n - win, win):
+        x, y = vo_full[s:s + win], a_full[s:s + win]
+        if 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-12) < loud - 8: continue
+        g = (x @ y) / (x @ x); r = y - g * x
+        corr.append((x @ y) / (np.linalg.norm(x) * np.linalg.norm(y) + 1e-12))
+        margin.append(10 * np.log10(((g * x) ** 2).sum() / ((r ** 2).sum() + 1e-12) + 1e-12)); rest.append(np.sqrt((r ** 2).mean()))
+    if not corr: return bad + ['no speech found in the narration']
+    c, m = float(np.median(corr)), float(np.median(margin))
+    v.notes.append(f'measured: {i} LUFS, true peak {peak} dBTP, voice {m:.1f} dB over the rest, narration match {c:.3f}')
+    if c < CARRY_MIN: bad.append(f'the video does not carry this narration (match {c:.2f}): wrong take, missing or late voice')
+    elif m < MARGIN_MIN: bad.append(f'voice only {m:.1f} dB over the other sound (min {MARGIN_MIN})')
+    if 20 * np.log10(float(np.median(rest)) + 1e-12) < -55: bad.append('no soundtrack under the voice')
+    return bad
+
+
+def check_narration(v):
+    bad = []
+    if not v.lines or not v.lines[0].lower().startswith('in this town'): bad.append('the script does not start with "In this town"')
+    for i, line in enumerate(v.lines):
+        got = ' '.join(w['w'] for w in v.words if w['line'] == i)
+        if got.split() != line.split(): bad.append(f'words.json line {i} is not the script line: {got!r} != {line!r}')
+    if max(w['line'] for w in v.words) != len(v.lines) - 1: bad.append('words.json and script.txt have different line counts')
+    h = v.narr / 'heard.json'
+    if not h.is_file(): bad.append('no transcript of the narration (narration/heard.json): words not verified')
+    else:
+        heard = json.loads(h.read_text())
+        if heard.get('sha1') != sha1(v.narr / 'voice.wav'): bad.append('the transcript is of another narration file (stale heard.json)')
+        else:
+            for x, y in misheard(' '.join(v.lines), heard['text']): bad.append(f'script says "{x or "-"}", voice heard as "{y or "-"}"')
+    import wave
+    with wave.open(str(v.narr / 'voice.wav')) as f: sr = f.getframerate()
+    a = audio(v.narr / 'voice.wav', sr)
+    for j in q.bad_joins(q.joins(a, sr, v.words)):
+        bad.append(f"sentences run together: '{j['join']}' at {j['t']} s, pause {j['ms'] if j['located'] else 0} ms (min {j['min_ms']})")
+    every = [dict(w, w=w['w'] if q.sentence_end(w['w']) else 'x.') for w in v.words]   # measure every word pair
+    for j in q.joins(a, sr, every):
+        A, B = v.words[j['k']], v.words[j['k'] + 1]; tail = A['w'].rstrip('"\u201d\')')
+        abbr = tail.endswith('.') and tail[:-1].lower().strip('"\u201c(') in q.ABBR
+        if q.sentence_end(A['w']) or (not abbr and (tail[-1:] in ',;:\u2014-' or A['line'] != B['line'])): continue
+        if j['ms'] > (ABBR_PAUSE if abbr else MID_PAUSE): bad.append(f"hard pause inside a sentence: '{A['w']} {B['w']}' at {j['t']} s, {j['ms']} ms")
+    return bad
+
+
+def frames(path, size=(W, H)):
+    """All video frames, grey, small."""
+    n = size[0] * size[1]
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', str(path), '-vf', f'scale={size[0]}:{size[1]}:flags=area,format=gray', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
+    while True:
+        b = p.stdout.read(n)
+        if len(b) < n: break
+        yield np.frombuffer(b, np.uint8).reshape(size[1], size[0]).astype(np.int16)
+    if p.wait(): raise RuntimeError(f'cannot decode {path}')
+
+
+def check_picture(v):
+    bad, prev2, prev, black, still, i = [], None, None, [], 0, 0
+    cap = {int((w['s'] + min(w['e'], w['s'] + .2)) / 2 * 30): w['w'] for w in v.words}; v.no_caption = []
+    d_prev = 0.0
+    for f in frames(v.video):
+        if i > 3 and f.mean() < 12: black.append(i / 30)
+        if i in cap and (f[int(H * .573) - 12: int(H * .573) + 12, 20:250] > 235).sum() < 25: v.no_caption.append((cap[i], i / 30))
+        if prev is not None:
+            d = float(np.abs(f - prev).mean())
+            still = still + 1 if d < 0.05 else 0
+            if still == 45: bad.append(f'picture frozen 1.5 s or more from {(i - 45) / 30:.1f} s')
+            # one frame unlike both neighbours while those two match: a flash or a popped object
+            if prev2 is not None and d > 8 and d_prev > 8 and float(np.abs(f - prev2).mean()) < min(d, d_prev) / 4:
+                bad.append(f'one-frame glitch at {(i - 1) / 30:.2f} s')
+            d_prev = d
+        prev2, prev, i = prev, f, i + 1
+    if black: bad.append(f'black frames at {black[0]:.2f} s ({len(black)} frames)')
+    if not i: bad.append('no frames')
+    return bad
+
+
+def check_scene(v):
+    work = v.tmp / 'story'; shutil.copytree(v.story, work, ignore=shutil.ignore_patterns('work', 'heard.json'))
+    rc, out = run([sys.executable, HERE / 'engine' / 'build.py', work])
+    if rc: return [f'story does not build: {out.strip()[-300:]}']
+    rc, out = run(['node', HERE / 'precheck.mjs', work / 'work', v.tmp / 'scene'], cwd=HERE.parent, timeout=1500)
+    if rc or not (v.tmp / 'scene' / 'scene.json').exists(): return [f'scene code does not load: {out.strip()[-300:]}']
+    scene = json.loads((v.tmp / 'scene' / 'scene.json').read_text())
+    bad = []
+    diffs = []
+    for i, t in enumerate(scene['times']):
+        a = one_frame(v.video, t); b = one_frame(v.tmp / 'scene' / f'still_{i}.png', None)
+        diffs.append(float(np.abs(a - b).mean()))
+    v.still_diffs = [round(d, 2) for d in diffs]
+    off = [f'{t:.1f} s ({d:.1f})' for t, d in zip(scene['times'], diffs) if d > STILL_DIFF_MAX]
+    if len(off) > len(diffs) // 5: bad.append(f'video does not match the scene code at {", ".join(off[:4])}: the framing checks would not be about this video')
+    for c in scene['signCut']: bad.append(f"sign \"{c['sign']}\" is {c['why']} at {c['at']} s".replace('\n', ' '))
+    bad += head_cuts(scene['samples']) + blocked(scene['samples'])
+    return bad
+
+
+def head_cuts(samples):
+    hits = {}
+    for s in samples:
+        for h in s['heads']:
+            out = max(h['outX'], h['outY'])
+            if HEAD_CUT[0] <= out <= HEAD_CUT[1] and h['px'] >= HEAD_PX and h['hidden'] <= .4:
+                hits.setdefault((s['shot'], h['who']), []).append((s['t'], out))
+    return [f"head of \"{who}\" cut by the frame edge at {x[0][0]:.1f} s ({max(o for _, o in x):.0%} outside)" for (_, who), x in sorted(hits.items()) if len(x) >= 3]
+
+
+def blocked(samples):
+    hits = {}
+    for s in samples:
+        if s['near'] >= NEAR_MAX: hits.setdefault(s['shot'], []).append(s)
+    return [f"view blocked right in front of the camera at {x[0]['t']:.1f} s ({max(e['near'] for e in x):.0%} of the picture)" for x in hits.values() if len(x) >= 2]
+
+
+def one_frame(path, t):
+    cmd = ['ffmpeg', '-v', 'error'] + ([] if t is None else ['-ss', f'{max(0, t - 0.001):.4f}']) + ['-i', str(path), '-frames:v', '1', '-vf', f'scale={W}:{H}:flags=area,format=gray', '-f', 'rawvideo', '-']
+    p = subprocess.run(cmd, capture_output=True)
+    if len(p.stdout) != W * H: raise RuntimeError(f'no frame at {t} in {path}')
+    return np.frombuffer(p.stdout, np.uint8).astype(np.float32)
+
+
+def check_captions(v):
+    short, bad = [], []
+    for w, n in zip(v.words, v.words[1:] + [None]):
+        end = min(n['s'], w['e'] + .35) if n else w['e'] + .4
+        if end - w['s'] < 1 / 30: short.append(f"\"{w['w']}\" at {w['s']:.1f} s")
+        if len(w['w'].strip('",.;:!?')) > 16: bad.append(f"caption \"{w['w']}\" is too long for one line")
+    if not hasattr(v, 'no_caption'): return bad + ['the picture was not read: captions not verified']
+    # a word the aligner gave no time is a known small flaw of the approved videos: a few are a note, many are a fault
+    allow = max(3, len(v.words) * 3 // 100)
+    if short: v.notes.append(f"{len(short)} caption words are never on screen: {', '.join(short[:4])}")
+    if len(short) > allow: bad.append(f'{len(short)} caption words are never on screen (max {allow})')
+    if len(v.no_caption) > 3: bad.append(f"no caption on screen at {len(v.no_caption)} words, first \"{v.no_caption[0][0]}\" at {v.no_caption[0][1]:.1f} s")
+    return bad
+
+
+CHECKS = [('file', check_file), ('sound', check_sound), ('narration', check_narration), ('picture', check_picture),
+          ('scene', check_scene), ('captions', check_captions)]
+
+
+def precheck(video, story):
+    """-> (dict check name -> reasons, the Video or None). Any exception becomes a reason."""
+    results = {}
+    with tempfile.TemporaryDirectory(prefix='bt-precheck-') as tmp:
+        try: v = Video(video, story, tmp)
+        except Exception as e: return {'input': [f'{type(e).__name__}: {e}']}, None
+        for name, fn in CHECKS:
+            try: results[name] = fn(v)
+            except (Exception, SystemExit) as e: results[name] = [f'check could not run: {type(e).__name__}: {str(e)[-300:]}']
+    return results, v
+
+
+def transcribe(wav, out):
+    h = nk.transcribe([wav])[0]
+    Path(out).write_text(json.dumps(dict(sha1=sha1(wav), model='faster-whisper base.en', text=h['text'], words=h['words']), indent=1))
+
+
+def selftest():
+    assert not misheard('Hart gave 100 coins in the park.', 'heart gave one hundred coins in park')
+    assert misheard('only three inches tall', 'only thirty inches tall') == [('three', 'thirty')]
+    assert misheard('I have not lied', 'I have lied') == [('not', '')]
+    s = [dict(shot=1.0, t=1 + i * .2, near=.5, heads=[dict(who='hart', outX=.5, outY=0, px=200, hidden=0)]) for i in range(3)]
+    assert len(head_cuts(s)) == 1 and len(blocked(s)) == 1 and not head_cuts(s[:2])
+    with tempfile.TemporaryDirectory() as d:
+        r, v = precheck(Path(d) / 'nothing.mp4', d); assert v is None and r['input'], r
+    print('selftest ok')
+
+
+def main():
+    if sys.argv[1:2] == ['selftest']: return selftest()
+    if sys.argv[1:2] == ['--transcribe']: return transcribe(sys.argv[2], sys.argv[3])
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('video'); ap.add_argument('--story'); ap.add_argument('--json')
+    a = ap.parse_args()
+    results, v = precheck(a.video, a.story or HERE / 'stories' / Path(a.video).stem)
+    blocked_ = not results or any(results.values())
+    for name, reasons in results.items():
+        print(f"  {name:<10} {'ok' if not reasons else 'BLOCK'}")
+        for r in reasons[:12]: print(f'      - {r}')
+        if len(reasons) > 12: print(f'      - ... and {len(reasons) - 12} more')
+    for n in (v.notes if v else []): print(f'  note: {n}')
+    print(f"{'BLOCK' if blocked_ else 'PASS'}  {Path(a.video).name}")
+    if a.json: Path(a.json).write_text(json.dumps(dict(video=str(a.video), verdict='BLOCK' if blocked_ else 'PASS', checks=results,
+                                                       notes=getattr(v, 'notes', []), still_diffs=getattr(v, 'still_diffs', None)), indent=1))
+    sys.exit(1 if blocked_ else 0)
+
+
+if __name__ == '__main__':
+    main()

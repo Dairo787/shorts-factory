@@ -805,6 +805,7 @@ function finish() {
   window.__shots = shots.map((s) => ({ t: +s.t.toFixed(3), set: s.set, look: s.look, tag: s.tag || '' }));
   window.__stats = { shots: shots.length, meanShot: +(DUR / shots.length).toFixed(2), sfx: window.__sfx.length, actors: Object.keys(actors).length, sets: Object.keys(sets).length };
   window.__signCut = signCheck();
+  window.__bt = { shots, camFor, updateActor, updateProps };   // read by precheck.mjs (framing checks)
   window.__timelines = { main: { seek, duration: DUR } };
   seek(0);
 }
