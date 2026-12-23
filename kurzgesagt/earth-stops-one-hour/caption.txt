@@ -1,0 +1,16 @@
+If Earth stopped spinning for just one hour, would the hour be the problem?
+
+Sources:
+NASA NSSDC, "Earth Fact Sheet" (equatorial radius 6,378.137 km; sidereal rotation period 23.9345 h): https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
+NASA Glenn Research Center, "Speed of Sound" (about 761 mph at sea level on a standard day): https://www.grc.nasa.gov/WWW/K-12/BGP/sound.html
+NASA Glenn Research Center, "Newton's Laws of Motion" (an object at rest stays at rest, an object in motion stays in motion): https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/
+WMO Weather and Climate Extremes Archive, "Maximum Surface Wind Gust" (113.2 m/s, Barrow Island, Australia, 10 April 1996): https://wmo.int/asu-map?map=Wind_028
+Guinness World Records, "Fastest wind speed (recorded by an anemometer)" (408 km/h, not associated with a tornado): https://www.guinnessworldrecords.com/world-records/93573-fastest-wind-speed-recorded-by-an-anemometer
+Live Science, "What would happen if Earth suddenly stopped spinning?" (Stacy Kish, 2021, with geologist James Zimbelman, Smithsonian National Air and Space Museum: air, water and rocks would keep the old speed; speed falls to zero at the poles; no natural force could stop the spin): https://www.livescience.com/what-if-earth-stopped-spinning.html
+Astronomy, "What would happen if Earth stopped spinning?" (we move with the planet without feeling it; everything on top would fly eastward; the Sun's motion across the sky comes from the spin): https://www.astronomy.com/science/what-would-happen-if-earth-stopped-spinning/
+Keele University / The Conversation, "Curious Kids: could the Earth ever stop spinning?" (gravity would still hold you to the ground): https://www.keele.ac.uk/about/news/2022/january/keele-comment/earth-stop-spinning.php
+Equator speed: 2 x pi x 6,378 km = 40,075 km per turn, divided by 23.93 h = about 1,674 km/h, shown as 1,670 km/h.
+Speed of sound: 761 mph x 1.609 = about 1,225 km/h.
+Record gust: 113.2 m/s x 3.6 = about 408 km/h; 1,674 / 408 = about 4.1, said as "about four times".
+At 60 degrees north: 1,674 km/h x cos 60 degrees = about 837 km/h, half the equator's speed.
+The restart is our own reasoning from Newton's first law: things at rest stay at rest while the ground jumps back to its old speed under them.
