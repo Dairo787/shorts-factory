@@ -104,7 +104,7 @@ jobs:
           case "${{ inputs.fault }}" in
             render) echo 'throw new Error("breakdown test: forced render failure");' >> $D/story.js ;;
             sound) rm bloxtown-engine/music/numbers-loop.m4a ;;
-            disk) free=$(df --output=avail -B1M . | tail -1); sudo fallocate -l $((free - 20))M /fill.bin; df -h . ;;
+            disk) mkdir -p out; sudo mount -t tmpfs -o size=2M,mode=777 tmpfs out; df -h out ;;   # output folder only: a full runner disk cannot even log
             *) echo "::error::unknown fault"; exit 1 ;;
           esac
       - name: render (length, loudness, peak, sync checks)
