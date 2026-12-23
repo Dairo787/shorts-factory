@@ -9,7 +9,8 @@ The story dir (default bloxtown-engine/stories/<video name>) holds what made the
 narration/{voice.wav,words.json,heard.json}. heard.json is the whisper transcript of that voice.wav (made on the runner:
 no whisper on the Mac). Fails closed: a missing input, a stale transcript or any error inside a check is a BLOCK.
 Checks: file, sound, narration, picture (the video's frames), scene (signs, heads, view, and proof that this code made
-this video), captions. It reuses the owners' code: the engine's sign check, qwen_adam.py's sentence-pause rules.
+this video), captions. It reuses the owners' code: the engine's sign check, qwen_adam.py's sentence-end rule.
+Pauses are measured here; the audio is never edited.
 It cannot judge whether a prop reads as what it is, whether the story works, or how the voice sounds to a person.
 """
 from __future__ import annotations
@@ -19,7 +20,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / 'voice'))
-import qwen_adam as q                       # joins, bad_joins, sentence_end, ABBR (read-only reuse)
+import qwen_adam as q                       # sentence_end, ABBR (read-only reuse)
 nk = q.nk                                   # norm_words, transcribe
 
 # limits: chosen so the owner-approved videos of 2026-12-21..23 sit inside and the known bad ones fall outside
@@ -27,6 +28,8 @@ LUFS = (-16.0, -12.0)
 MARGIN_MIN = 10.0        # dB, voice over everything else while speaking (approved videos measure ~17)
 CARRY_MIN = 0.9          # correlation of the narration with the video's audio: below this it is another take
 ABBR_PAUSE, MID_PAUSE = 200, 300            # ms of silence inside a sentence ("Old Mr." was 330; approved max 220)
+# least silence after a sentence end: new script line / inside a line; db under the file's 95th-percentile 10 ms level
+JOIN = dict(line=.35, inline=.25, db=-30)
 WORD_RATIO = 0.7         # how alike a mis-written stretch must be ("Hart"/"heart" 0.89, "three"/"thirty" 0.55)
 STILL_DIFF_MAX = 4.0     # mean grey difference (0..255) between a still of the code and the video frame
 # a mid-distance head sliced by the side edge in a shot with no whole face. Big foreground heads, heads mostly outside
@@ -176,15 +179,39 @@ def check_narration(v):
     import wave
     with wave.open(str(v.narr / 'voice.wav')) as f: sr = f.getframerate()
     a = audio(v.narr / 'voice.wav', sr)
-    for j in q.bad_joins(q.joins(a, sr, v.words)):
-        bad.append(f"sentences run together: '{j['join']}' at {j['t']} s, pause {j['ms'] if j['located'] else 0} ms (min {j['min_ms']})")
+    for j in joins(a, sr, v.words):
+        if j['ms'] < j['min_ms']: bad.append(f"sentences run together: '{j['join']}' at {j['t']} s, pause {j['ms']} ms (min {j['min_ms']})")
     every = [dict(w, w=w['w'] if q.sentence_end(w['w']) else 'x.') for w in v.words]   # measure every word pair
-    for j in q.joins(a, sr, every):
+    for j in joins(a, sr, every):
         A, B = v.words[j['k']], v.words[j['k'] + 1]; tail = A['w'].rstrip('"\u201d\')')
         abbr = tail.endswith('.') and tail[:-1].lower().strip('"\u201c(') in q.ABBR
         if q.sentence_end(A['w']) or (not abbr and (tail[-1:] in ',;:\u2014-' or A['line'] != B['line'])): continue
         if j['ms'] > (ABBR_PAUSE if abbr else MID_PAUSE): bad.append(f"hard pause inside a sentence: '{A['w']} {B['w']}' at {j['t']} s, {j['ms']} ms")
     return bad
+
+
+def joins(a, sr, words):
+    """Every sentence end in words (dicts w, s, e, line; times in a's seconds) with the silence after it: the longest run
+    of 10 ms frames under JOIN['db'] between the middles of the two words, starting within the whisper boundary +-0.15 s."""
+    fr = sr // 100; n = len(a) // fr
+    r = np.sqrt((a[:n * fr].reshape(n, fr) ** 2).mean(1)); quiet = 20 * np.log10(r / (np.percentile(r, 95) + 1e-12) + 1e-9) < JOIN['db']
+    out = []
+    for k in range(len(words) - 1):
+        A, B = words[k], words[k + 1]
+        if not q.sentence_end(A['w']): continue
+        m0, m1 = int((A['s'] + A['e']) / 2 * 100), int((B['s'] + B['e']) / 2 * 100)
+        lo, hi = max(m0, int((A['e'] - .15) * 100)), min(m1, int((B['s'] + .15) * 100))
+        m0, m1, lo, hi = max(m0, 0), min(m1, n), max(lo, 0), min(hi, n)
+        run, i = 0, lo
+        while i < hi:
+            if not quiet[i]: i += 1; continue
+            j, s = i, i
+            while j < m1 and quiet[j]: j += 1
+            while s > m0 and quiet[s - 1]: s -= 1
+            run, i = max(run, j - s), j
+        need = JOIN['line'] if A['line'] != B['line'] else JOIN['inline']
+        out.append(dict(k=k, join=f"{A['w']} {B['w']}", t=round(A['e'], 2), ms=run * 10, min_ms=round(need * 1000)))
+    return out
 
 
 def frames(path, size=(W, H)):
@@ -319,6 +346,10 @@ def selftest():
     assert confirmed('she hid it', ['she hit it', 'she hid it']) == [] and confirmed('she hid it', ['she hat it', 'she hot it'])
     s = [dict(shot=1.0, t=1 + i * .2, near=.5, heads=[dict(who='hart', outX=.5, outY=0, px=150, hidden=0)]) for i in range(3)]
     assert len(head_cuts(s)) == 1 and len(blocked(s)) == 1 and not head_cuts(s[:2])
+    sr, tone = 16000, np.sin(np.arange(16000, dtype=np.float32) * .3)   # 1 s of sound, then quiet, then 1 s of sound
+    two = [dict(w='Max.', s=0, e=1, line=0), dict(w='And', s=1.3, e=2.3, line=0)]
+    assert [j['ms'] for j in joins(np.concatenate([tone, tone[:4800] * 0, tone]), sr, two)] == [300]
+    assert [j['ms'] for j in joins(np.concatenate([tone, tone[:4800], tone]), sr, two)] == [0]
     assert own_boards('function sign(a) {\n  box(a);\n}\n') and not own_boards('function sign(a) {\n  b.userData.sign = 1;\n}\n')
     with tempfile.TemporaryDirectory() as d:
         r, v = precheck(Path(d) / 'nothing.mp4', d); assert v is None and r['input'], r
