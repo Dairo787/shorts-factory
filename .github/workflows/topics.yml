@@ -8,7 +8,7 @@ on:
       channels: { description: 'style ids to check (empty = all 9)', required: false, default: '' }
       ask: { description: 'look only: style[:n], e.g. low-poly:1 = ask OpenAI and print the answer in the log; no queue change, no replenish', required: false, default: '' }
 permissions: { contents: write }
-concurrency: { group: repo-writes, cancel-in-progress: false }
+concurrency: { group: repo-writes, cancel-in-progress: false, queue: max }
 jobs:
   topics:
     runs-on: ubuntu-latest

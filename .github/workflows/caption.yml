@@ -8,7 +8,7 @@ on:
       video: { description: 'video file name the caption belongs to', required: true }
       topic: { description: 'topic (optional)', required: false, default: '' }
 permissions: { contents: write }
-concurrency: { group: repo-writes, cancel-in-progress: false }
+concurrency: { group: repo-writes, cancel-in-progress: false, queue: max }
 jobs:
   caption:
     runs-on: ubuntu-latest

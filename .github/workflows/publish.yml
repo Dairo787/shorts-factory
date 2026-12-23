@@ -19,7 +19,7 @@ on:
       platforms: { type: string, default: 'youtube instagram tiktok' }
       privacy: { type: string, default: 'public' }
 permissions: { contents: write }
-concurrency: { group: publish, cancel-in-progress: false }
+concurrency: { group: publish, cancel-in-progress: false, queue: max }
 jobs:
   publish:
     runs-on: ubuntu-latest

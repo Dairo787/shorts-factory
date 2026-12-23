@@ -14,7 +14,7 @@ on:
       slugs: { description: 'space-separated folder names under motion-graphics/', required: true }
       publish: { description: 'call publish.yml after the release (posts publicly when the channel is live)', type: boolean, default: false }
 permissions: { contents: write }
-concurrency: { group: render-motion-graphics, cancel-in-progress: false }
+concurrency: { group: render-motion-graphics, cancel-in-progress: false, queue: max }
 jobs:
   render:
     runs-on: ubuntu-latest

@@ -5,7 +5,7 @@ on:
   schedule: [{ cron: '23 7 * * *' }]
   workflow_dispatch:
 permissions: { contents: write }
-concurrency: { group: metrics, cancel-in-progress: false }
+concurrency: { group: metrics, cancel-in-progress: false, queue: max }
 jobs:
   metrics:
     runs-on: ubuntu-latest

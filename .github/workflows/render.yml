@@ -11,7 +11,7 @@ on:
       videos: { description: 'space-separated style:slug, e.g. dan-koe:the-weight', required: true }
       post: { description: 'hand the videos of live channels to publish.yml (yes/no)', default: 'no' }
 permissions: { contents: write }
-concurrency: { group: render, cancel-in-progress: false }
+concurrency: { group: render, cancel-in-progress: false, queue: max }
 jobs:
   render:
     runs-on: ubuntu-latest

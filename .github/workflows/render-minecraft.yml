@@ -14,7 +14,7 @@ on:
       youtube_private_test: { description: 'also upload a PRIVATE YouTube test (needs the YouTube secrets)', type: boolean, default: false }
       post: { description: 'post publicly if the channel is live (a manual re-render never posts otherwise)', type: boolean, default: false }
 permissions: { contents: write }
-concurrency: { group: render-minecraft, cancel-in-progress: false }
+concurrency: { group: render-minecraft, cancel-in-progress: false, queue: max }
 jobs:
   render:
     runs-on: ubuntu-latest
