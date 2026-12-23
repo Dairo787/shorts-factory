@@ -770,7 +770,7 @@
    "idea": "A figure stares at a laptop with ten glowing browser tabs while one tab is centered and bright. The payoff is that finishing starts when you stop letting every open loop borrow your attention.",
    "hook": "Ten glowing tabs. One centered task lit up.",
    "subarea": "Motivation: focus and finishing what you start",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-20T04:36:30+00:00",
    "source": {
     "provider": "openai",
@@ -783,6 +783,16 @@
      "at": "2026-12-20T04:36:30+00:00",
      "status": "unused",
      "note": "added from batch b-20261220-043630"
+    },
+    {
+     "at": "2026-12-23T04:03:22+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-23T04:12:55+00:00",
+     "status": "in_production",
+     "note": "video one-tab-left"
     }
    ]
   },
