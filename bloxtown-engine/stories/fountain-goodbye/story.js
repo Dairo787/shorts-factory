@@ -65,8 +65,12 @@ const bench = new THREE.Group(); bench.position.set(6, 0, -17.5); P.add(bench);
 { const wood = plastic('#b07a44'), leg = plastic('#4a4a52'); box(bench, wood, 0, 1.3, 0, 6, .3, 1.4); box(bench, wood, 0, 2.4, .75, 6, 1.0, .25);
   for (const x of [-2.6, 2.6]) { box(bench, leg, x, .65, -.5, .25, 1.3, .25); box(bench, leg, x, .65, .5, .25, 1.3, .25); box(bench, leg, x, 1.9, .75, .25, 1.0, .25); } }
 const bag = new THREE.Group(); bag.position.set(7.7, 1.45, -17.6); P.add(bag);
-{ const nv = plastic('#2c4a8a'); box(bag, nv, 0, .55, 0, 2.3, 1.1, 1.2); box(bag, plastic('#f4f1ea'), 0, .55, -.61, 2.0, .16, .02, { cast: false }); box(bag, plastic('#1e2a44'), 0, 1.12, 0, 2.2, .06, .5, { cast: false });
-  for (const s of [-1, 1]) box(bag, nv, s * .7, 1.35, 0, .14, .5, .14); box(bag, nv, 0, 1.6, 0, 1.54, .14, .14); }
+{ const nv = plastic('#2c4a8a'), wh = plastic('#f4f1ea'), dk = plastic('#1e2a44');   // a duffel: a rounded tube on its side, dark ends, a white stripe, a zip, two handles
+  const tube = cyl(bag, nv, 0, .62, 0, .62, 2.0, { seg: 24 }); tube.rotation.z = Math.PI / 2; tube.scale.set(1, 1, .82);   // a soft, slightly flat tube: a bag, not a pipe
+  for (const s of [-1, 1]) { const e = sph(bag, nv, s * 1.0, .62, 0, .62, { seg: 18, s: [.28, 1, .82] }); }   // rounded, stuffed ends
+  box(bag, wh, 0, .62, -.52, 1.7, .16, .06, { cast: false });   // a white stripe along the side
+  box(bag, wh, 0, 1.24, 0, 1.8, .05, .1, { cast: false });   // the zip
+  for (const s of [-1, 1]) { const h = new THREE.Mesh(new THREE.TorusGeometry(.42, .08, 8, 16, Math.PI), wh); h.position.set(s * .32, 1.18, 0); bag.add(h); } }
 
 // ------------------------------------------------------------ small props
 function catModel(parent, color, s = 1, o = {}) {   // a blocky kitten (faces +z); o.mat replaces every material (the water copy)
@@ -115,10 +119,22 @@ const wGran = toWater(person('wGran', waterLook('bun', 1))), wMax = toWater(pers
   wZoe = toWater(person('wZoe', waterLook('curly', .8))), wCoach = toWater(person('wCoach', waterLook('cap', 1.08)));
 const wKitty = catModel(wCoach.waist, null, .85, { mat: new THREE.MeshStandardMaterial({ color: '#c8ecff', transparent: true, opacity: .75, emissive: '#3a9ee8', emissiveIntensity: .3 }) });
 wKitty.position.set(0, .2, 1.25);
-// the coach's whistle (in his right hand), with a toot puff
-const whistle = new THREE.Group(); coach.armR.k.add(whistle); whistle.position.set(0, -1.05, .5);
-box(whistle, plastic('#d8dde4', { rough: .2 }), 0, 0, 0, .3, .26, .5); const toot = glow(whistle, 0, .3, .5, 2.2, '#ffffff'); toot.material.opacity = 0;
-const tootLines = [0, 1, 2].map((i) => { const l = box(whistle, plastic('#ffffff', { emissive: '#ffffff', ei: .8 }), (i - 1) * .45, .5, .9, .1, .5, .1, { cast: false }); l.rotation.z = (i - 1) * .5; return l; });
+// the coach's whistle (owner 2026-12-23: the old flat grey box read as a phone): a referee whistle, round barrel (axis = x),
+// square mouthpiece toward -z, a ring at the back, bright orange; on a white lanyard round his neck. It hangs on his chest,
+// and sits in his mouth (side view: the known "P" shape) while he blows, with a toot puff and lines from the barrel
+function whistleModel(parent) {
+  const g = new THREE.Group(); parent.add(g); const o = plastic('#ff8a12', { rough: .28, emissive: '#ff6a00', ei: .18 }), ink = plastic('#2a1a10');
+  const bar = cyl(g, o, 0, 0, 0, .22, .3, { seg: 20 }); bar.rotation.z = Math.PI / 2;
+  box(g, o, 0, .1, -.32, .24, .18, .46); box(g, ink, 0, .2, -.06, .16, .02, .12, { cast: false }); box(g, ink, 0, .1, -.555, .16, .07, .02, { cast: false });
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.09, .03, 6, 12), plastic('#d8dde4', { rough: .2 })); ring.position.set(0, -.12, .24); ring.rotation.y = Math.PI / 2; g.add(ring);
+  return g;
+}
+const whistleMouth = whistleModel(coach.head); whistleMouth.position.set(0, -.22, 1.2); whistleMouth.scale.setScalar(1.4); whistleMouth.visible = false;
+const whistleChest = whistleModel(coach.waist); whistleChest.position.set(0, .5, .66); whistleChest.rotation.set(0, Math.PI / 2, .9); whistleChest.scale.setScalar(1.2);
+const lanyardM = plastic('#f4f1ea'); const neckLoop = new THREE.Mesh(new THREE.TorusGeometry(.52, .045, 6, 24), lanyardM); neckLoop.position.set(0, 1.42, .02); neckLoop.rotation.x = Math.PI / 2; coach.waist.add(neckLoop);
+const cords = [-1, 1].map(() => box(coach.waist, lanyardM, 0, 0, 0, .07, .07, 1, { cast: false }));
+const toot = glow(whistleMouth, 0, .45, .05, 1.6, '#ffffff'); toot.material.opacity = 0;
+const tootLines = [0, 1, 2].map((i) => { const l = box(whistleMouth, plastic('#ffffff', { emissive: '#ffffff', ei: .8 }), (i - 1) * .3, .75, .2, .08, .36, .08, { cast: false }); l.rotation.z = (i - 1) * -.5; return l; });
 // coins held in hands
 const handCoin = (a) => { const c = coinMesh(a.armR.k); c.position.set(0, -1.1, .3); c.visible = false; return c; };
 const hcMax = handCoin(max), hcZoe = handCoin(zoe), hcB = handCoin(B);
@@ -136,8 +152,7 @@ fly([2.45, 3.0, 5.05], [1.2, 1.22, 2.5], 2.2, [[tCoin1 - .02, 0], [tMaxLand, 1]]
 fly([-1.1, 2.9, 4.75], [-.6, 1.22, 2.6], 2.4, [[tTried + .1, 0], [tZoeLand, 1]]);
 fly([.45, 2.9, -23.1], [1.3, .15, -23.6], 1.1, [[tCoach2 + .12, 0], [tCoach2 + .62, 1]]);
 const pFeet = [1.3, .15, -23.6], pBench = [5.8, 1.5, -17.6], pWater = [1.6, 1.22, -1.9];
-fly(pFeet, pBench, 9, [[tKick, 0], [tBench, 1]]);
-fly(pBench, pWater, 8, [[tBench, 0], [tFence, .228], [tPlop, 1]]);
+for (const f of [fly(pFeet, pBench, 9, [[tKick, 0], [tBench, 1]]), fly(pBench, pWater, 8, [[tBench, 0], [tFence, .228], [tPlop, 1]])]) f.scale.setScalar(2);   // the kicked coin: big enough to follow in the sky
 const footCoin = coinMesh(P); footCoin.position.set(...pFeet); footCoin.rotation.x = -Math.PI / 2;   // lying at his feet until the kick
 const splashes = [[tMaxLand, 1.2, 2.5], [tZoeLand, -.6, 2.6], [tPlop, 1.6, -1.9]].map(([t0, x, z]) => {
   const ring = new THREE.Mesh(new THREE.TorusGeometry(1, .07, 6, 32), sprayM); ring.rotation.x = Math.PI / 2; ring.position.set(x, 1.25, z); P.add(ring);
@@ -179,6 +194,10 @@ function tick(tt) {
   // the coach: whistle toots, the kick, the red face, the kitten
   const blowing = win(tt, tWhistle1 - .1, tWhistle1 + .5) || win(tt, tWhistle2 - .1, tWhistle2 + .5);
   toot.material.opacity = blowing ? .6 + Math.sin(tt * 12) * .2 : 0; for (const l of tootLines) l.visible = blowing;
+  whistleMouth.visible = blowing; whistleChest.visible = !blowing; coach.root.updateMatrixWorld(true);
+  const ringAt = (wObj) => coach.waist.worldToLocal(wObj.localToWorld(new THREE.Vector3(0, -.12, .24)));
+  const tip = ringAt(blowing ? whistleMouth : whistleChest);
+  cords.forEach((m, i) => { const a = new THREE.Vector3((i ? .4 : -.4), 1.38, .52); m.position.copy(a).add(tip).multiplyScalar(.5); m.scale.z = a.distanceTo(tip); m.lookAt(coach.waist.localToWorld(tip.clone())); });
   if (win(tt, tKick - .35, tKick + .45)) { const u = (tt - tKick + .35) / .8; coach.legR.j.rotation.x = u < .35 ? .7 * easeIO(u / .35) : u < .65 ? lerp(.7, -1.5, easeIO((u - .35) / .3)) : lerp(-1.5, 0, easeIO((u - .65) / .35)); coach.legR.k.rotation.x = u < .35 ? .7 : .05; }
   const red = tt < tSmiled ? smoothU(tRed - .3, tRed + .3, tt) : 1 - smoothU(tSmiled, tSmiled + .8, tt);
   coach.headMat.color.set('#ffffff').lerp(new THREE.Color('#ff6a5a'), red);
@@ -240,11 +259,11 @@ act(wZoe, [...hidden('park', [0, 0], -18, tZoeLand), { t: tZoeLand, do: 'wave', 
 const ring = [[-11, 3.2], [-9.4, -4.6], [-4.6, -9.6], [2.6, -10.6], [8.6, -7.4], [11.2, -1], [11.6, 6], [16, 9]];
 act(coach, [...hidden('park', [-14.5, 4], 100, L(4)), { t: L(4), do: 'walk', path: ring, speed: 12.5, face: 'determined' },
   { t: tCoach1 - .02, do: 'place', set: 'park', at: [11.4, 3.6], yaw: 225 }, { t: tCoach1, do: 'idle', face: 'determined' },
-  { t: L(5) - .02, do: 'place', set: 'park', at: C, yaw: 0 }, { t: L(5), do: 'talk', face: 'determined' }, { t: tWhistle1 - .3, do: 'eat', face: 'determined' },
+  { t: L(5) - .02, do: 'place', set: 'park', at: C, yaw: 0 }, { t: L(5), do: 'talk', face: 'determined' }, { t: tWhistle1 - .3, do: 'idle', face: 'determined' },
   { t: tWalks, do: 'walk', path: [[-6, -31], [-16, -36]], speed: 6.5, face: 'determined' },
   { t: L(6) - .02, do: 'place', set: 'park', at: C, yaw: 0 }, { t: L(6), do: 'idle', face: 'determined', look: [0, 3, -29] },
   { t: tZoe2, do: 'idle', face: 'determined', look: [.45, 3.5, -21.9] }, { t: tCoach2 + .2, do: 'idle', face: 'determined', look: [1.3, 0, -23.6] },
-  { t: tBlew - .25, do: 'eat', face: 'determined' }, { t: tWhistle2 + .45, do: 'idle', face: 'determined', yaw: 35 },
+  { t: tBlew - .25, do: 'idle', face: 'determined' }, { t: tWhistle2 + .45, do: 'idle', face: 'determined', yaw: 35 },
   { t: T('kick') - .1, do: 'gasp', face: 'worried', look: [0, 6, 0], yaw: 20 }, { t: L(10), do: 'idle', face: 'worried', look: [0, 8, 0], yaw: 10 },
   { t: L(12) - .02, do: 'place', set: 'park', at: C, yaw: 0 }, { t: L(12), do: 'idle', face: 'worried', look: [0, 6, 0] }, { t: tCoach3, do: 'idle', face: 'worried' },
   { t: tSmiled, do: 'idle', face: 'smile' }, { t: tWaved, do: 'wave', face: 'laugh' }]);
@@ -284,8 +303,8 @@ S(tBooted - .12, { fit: ['coach', footCoin], yaw: 120, height: .4, fov: 46 }, { 
 S(tAway, { pos: [8.4, 1.4, -28.5], look: [3.6, 9.4, -20.8], fov: 54 }, { ext: 30, tag: 'the coin high in the sky' });
 // L8 the bench, the fence, the fountain
 S(L(8), { pos: [11.6, 3.4, -22.2], look: [5.8, 2.0, -17.4], fov: 46 }, { ext: 26, tag: 'the coin bounces off the bench' });
-S(tFlew, { pos: [3.4, 1.8, -8.2], look: [4.8, 5.2, -14.4], fov: 56 }, { ext: 30, tag: 'the coin flies over the fence' });
-S(tPlopped, { pos: [5.8, 5.0, 8.8], look: [1.3, 1.8, -1.2], pos2: [5.2, 4.7, 7.8], fov: 44 }, { ext: 26, tag: 'plop: into the fountain' });
+S(tFlew, { pos: [3.4, 1.8, -8.2], look: [4.8, 5.2, -14.4], pos2: [3.0, 1.4, -5.4], look2: [4.0, 7.6, -12.4], fov: 56 }, { ext: 30, tag: 'the coin flies over the fence' });
+S(tPlopped - .35, { pos: [5.8, 5.0, 8.8], look: [1.3, 1.8, -1.2], pos2: [5.2, 4.7, 7.8], fov: 44 }, { ext: 26, tag: 'plop: into the fountain' });
 // L9 his kick, his coin
 S(L(9), { on: 'coach', at: 'head', size: 'close', side: 5, move: 'push', amt: .08 }, { tag: 'the coach: uh-oh' });
 // L10 the water shoots up; water coach hugs a water kitten: "BYE BYE, MR. FLUFFLES! DADDY LOVES YOU!"
