@@ -16,6 +16,13 @@ Rules of thumb taken from the owner's example script:
 - Named, specific characters (best friend, a grumpy neighbour, a powerful adult); the narrator is a kid ("my best friend").
 - Short quoted dialogue at turning points.
 - The twist turns the rule back on the most powerful or most suspicious character.
+- Endings (owner 2026-12-23): the main twist is not automatically the last beat. After it, look for one more memorable
+  moment (a second twist, an ironic consequence, a callback, an unexpected escalation) that stays tied to the story; or a
+  really funny or satisfying ending. Never resolve the twist simply and stop: a weak ending costs the like.
+- Rules (owner 2026-12-23): mix relatable rules (everyday situations, frustrations, social life, exaggerated: money you
+  can see, parents notified of lies, popularity sets your status) with strange ones; each needs room for a payoff.
+- Every prop reads at once (owner 2026-12-23: a whistle that looked like a phone). Give an object its known silhouette and
+  colour, and show it close enough to recognise in about one second.
 - No fixed length (owner 2026-12-20: "If it fits the story to be longer, then make it longer, if not, then make it shorter.").
   Let each story take the length its beats need: no padding, no cutting good beats. The section times above are a guide
   for pacing, not a limit. Qwen Adam reads 3.6-3.8 words/s. Original stories only.
