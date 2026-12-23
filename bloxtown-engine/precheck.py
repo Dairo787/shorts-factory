@@ -29,8 +29,10 @@ CARRY_MIN = 0.9          # correlation of the narration with the video's audio: 
 ABBR_PAUSE, MID_PAUSE = 200, 300            # ms of silence inside a sentence ("Old Mr." was 330; approved max 220)
 WORD_RATIO = 0.7         # how alike a mis-written stretch must be ("Hart"/"heart" 0.89, "three"/"thirty" 0.55)
 STILL_DIFF_MAX = 4.0     # mean grey difference (0..255) between a still of the code and the video frame
-HEAD_CUT = (0.2, 0.95)   # share of a head outside the frame that counts as cut off
-HEAD_PX = 70             # smaller heads are background figures
+# a mid-distance head sliced by the side edge in a shot with no whole face. Big foreground heads, heads mostly outside
+# and top crops are deliberate framing in the approved videos; the limits rest on ONE known bad shot (Hart, 156 px, 53 %).
+HEAD_CUT = (0.2, 0.8)    # share of the head outside the left or right edge
+HEAD_PX = (70, 200)      # head height in pixels of 1920
 NEAR_MAX = 0.35          # share of the view filled by something within 1.6 studs of the lens
 W, H = 270, 480          # analysis size
 
@@ -240,11 +242,12 @@ def check_scene(v):
 def head_cuts(samples):
     hits = {}
     for s in samples:
+        if any(max(h['outX'], h['outY']) < .05 and h['hidden'] <= .4 and h['px'] >= HEAD_PX[0] for h in s['heads']): continue
         for h in s['heads']:
-            out = max(h['outX'], h['outY'])
-            if HEAD_CUT[0] <= out <= HEAD_CUT[1] and h['px'] >= HEAD_PX and h['hidden'] <= .4:
-                hits.setdefault((s['shot'], h['who']), []).append((s['t'], out))
-    return [f"head of \"{who}\" cut by the frame edge at {x[0][0]:.1f} s ({max(o for _, o in x):.0%} outside)" for (_, who), x in sorted(hits.items()) if len(x) >= 3]
+            if HEAD_CUT[0] <= h['outX'] <= HEAD_CUT[1] and HEAD_PX[0] <= h['px'] < HEAD_PX[1] and h['hidden'] <= .4:
+                hits.setdefault((s['shot'], h['who']), []).append((s['t'], h['outX']))
+    return [f"head of \"{who}\" cut by the side of the frame at {x[0][0]:.1f} s ({max(o for _, o in x):.0%} outside), no whole face in the shot"
+            for (_, who), x in sorted(hits.items()) if len(x) >= 3]
 
 
 def blocked(samples):
@@ -307,7 +310,7 @@ def selftest():
     assert misheard('I have not lied', 'I have lied')[0][2:] == ('not', '')
     assert not misheard('Bye, Mister Lee', 'buy Mr. Lee')
     assert confirmed('she hid it', ['she hit it', 'she hid it']) == [] and confirmed('she hid it', ['she hat it', 'she hot it'])
-    s = [dict(shot=1.0, t=1 + i * .2, near=.5, heads=[dict(who='hart', outX=.5, outY=0, px=200, hidden=0)]) for i in range(3)]
+    s = [dict(shot=1.0, t=1 + i * .2, near=.5, heads=[dict(who='hart', outX=.5, outY=0, px=150, hidden=0)]) for i in range(3)]
     assert len(head_cuts(s)) == 1 and len(blocked(s)) == 1 and not head_cuts(s[:2])
     with tempfile.TemporaryDirectory() as d:
         r, v = precheck(Path(d) / 'nothing.mp4', d); assert v is None and r['input'], r

@@ -29,6 +29,19 @@ owner-supplied soundtrack "Numbers" by TEMPOREX (`music/`).
 - `make.sh <slug>`: build, render at 30 fps, mix, mux with loudnorm -14 LUFS, then the contact sheet and checks. Output
   goes to `out/<slug>.mp4`, `.sheet.jpg` and `.report.json`.
 
+## Pre-publish check
+- `python3 bloxtown-engine/precheck.py <video.mp4> [--story <dir>]` prints PASS or BLOCK with reasons (exit 0 / 1) and
+  fails closed: a missing input, a missing or stale `narration/heard.json`, or an error in a check is a BLOCK. It checks
+  file, sound, narration (words heard by two whisper models, sentence pauses, hard pauses), picture, scene (signs, cut
+  heads, blocked view, stills proving this code made the video) and captions.
+- A full render on GitHub runs it and puts `<slug>.check.json` and `<slug>.heard.json` in the artifact (not in the public
+  log). No check.json = BLOCK. It never cancels or changes the render.
+- It cannot judge: whether a prop reads as what it is, whether the story works, facts, how the voice sounds to a person.
+  The head and view limits rest on one known bad shot each.
+- `python3 bloxtown-engine/collect.py <dest> <run id>...` fetches finished renders all-or-nothing (skips and reports a
+  failed run, a broken file or a full disk) and deletes the run artifacts.
+- `precheck-traps.py <cases> <final renders>` is the trap test; `precheck.py selftest` the self-check.
+
 ## Run (GitHub only)
 - Workflow `render-bloxtown-test.yml`, manual. Inputs:
   - slug

@@ -51,7 +51,9 @@ const scene = await page.evaluate(() => {
       // a view filled by something right in front of the lens (camera inside a hedge, a wall, a person)
       let near = 0, total = 0;
       for (const x of [-.8, -.4, 0, .4, .8]) for (const y of [-.75, -.45, -.15, .15, .45, .75]) {
-        ray.setFromCamera(new T.Vector2(x, y), cam); ray.near = 0; ray.far = 1.6; total++;
+        ray.setFromCamera(new T.Vector2(x, y), cam); total++;
+        // closer than the near plane is not drawn; relative to the look point, so a macro shot of a tiny figure is not 'blocked'
+        ray.near = .3; ray.far = Math.max(.3, Math.min(1.6, .5 * c.pos.distanceTo(c.look)));
         if (ray.intersectObjects(L, false).length) near++;
       }
       // every head that reaches into the frame: how much of it is outside, how tall it is, is it hidden anyway
@@ -73,7 +75,7 @@ const scene = await page.evaluate(() => {
         const own = new Set(); a.root.traverse((o) => own.add(o));
         let hid = 0;
         for (const [px, py] of [[cx, cy], [cx - w, cy], [cx + w, cy], [cx, cy - hh], [cx, cy + hh]]) {
-          ray.setFromCamera(new T.Vector2(px, py), cam); ray.far = cam.position.distanceTo(h) - r;
+          ray.setFromCamera(new T.Vector2(px, py), cam); ray.near = 0; ray.far = cam.position.distanceTo(h) - r;
           if (ray.intersectObjects(L, false).some((q) => !own.has(q.object))) hid++;
         }
         heads.push({ who: n, subject: subjects.includes(n), outX: +(1 - inX).toFixed(2), outY: +(1 - inY).toFixed(2), px: Math.round((y1 - y0) / 2 * 1920), hidden: hid / 5 });
