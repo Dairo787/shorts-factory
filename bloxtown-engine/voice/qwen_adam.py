@@ -9,9 +9,9 @@ ElevenLabs Adam reference (adam-reference.mp3 + its transcript), the same recipe
 
 The script lines go in joined by newlines; the voice makes its own pauses (the owner heard our fixed per-sentence gaps
 and a stop after "Old Mr." as a sentence end, 2026-12-23). Each take: seed 1000+take; quiet runs over 0.8 s become 0.45 s
-(roblox-town voice.py rule); kept when whisper's word error <= 0.08, pace 2.0-4.4 words/s, length < 2.2x expected.
-Otherwise the best take is kept and flagged. Takes are ranked by those plus run-ons (a sentence end without a pause;
-"Mr." etc. are not sentence ends) and lines faster than 1.5x the median line. Silence only around the take: lead 0.25 s, tail 0.7 s.
+(roblox-town voice.py rule); kept when whisper's word error <= 0.08, pace 2.0-4.4 words/s, length < 2.2x expected and
+at most 1 run-on (a sentence end without a 0.12 s pause; "Mr." etc. are not sentence ends; the old Inch take has 1).
+Otherwise the best take is kept and flagged. Lines faster than 1.5x the median line only rank takes. Silence only around the take: lead 0.25 s, tail 0.7 s.
 Word times: faster-whisper base.en over the whole take, matched to the WRITTEN words (helpers from agents/narrate_kokoro.py,
 imported read-only). Output format = agents/narrate.py (words: w, s, e, line; lines: text, s, e).
 Model: Qwen/Qwen3-TTS-12Hz-0.6B-Base (Apache-2.0), float32 on CPU, cached in ~/.cache/huggingface.
@@ -26,7 +26,7 @@ import narrate_kokoro as nk  # transcribe, script_times, wer, norm_words, write_
 
 SR = 24000
 P = dict(lead=.25, tail=.7)   # only around the take: the voice makes its own pauses inside
-LIM = dict(wer_take=.08, wps_min=2.0, wps_max=4.4, runaway=2.2)
+LIM = dict(wer_take=.08, wps_min=2.0, wps_max=4.4, runaway=2.2, runon=1)
 EST_WPS = 3.3          # expected pace of the Adam clone (roblox-town takes: 3.6-3.8 words/s whole-script; per sentence slower)
 TRIES = 3
 BUDGET_S = 150 * 60   # no new take after 2.5 h (the job also renders, 350 min limit)
@@ -107,8 +107,8 @@ def check(lines, a, heard):
     rushed = [i for i, w in lw.items() if w > 1.5 * med]
     m.update(runon=runon, rushed_lines=rushed)
     m['flags'] = [f for f, bad in (('words', m['wer'] > LIM['wer_take']), ('slow', m['wps'] < LIM['wps_min']), ('fast', m['wps'] > LIM['wps_max']),
-                                   ('runaway', d > LIM['runaway'] * n / EST_WPS + .6)) if bad]
-    # run-on and rushed only rank takes: the owner's approved one-take Inch voice has 1 run-on and 2 fast lines by this measure
+                                   ('runaway', d > LIM['runaway'] * n / EST_WPS + .6), ('runon', len(runon) > LIM['runon'])) if bad]
+    # rushed only ranks takes: the owner's approved one-take Inch voice has 1 run-on and 2 fast lines by this measure
     m['score'] = m['wer'] * 10 + len(m['flags']) + .3 * len(runon) + .3 * len(rushed)
     return m, tt
 
