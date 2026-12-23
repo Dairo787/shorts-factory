@@ -78,6 +78,16 @@
      "at": "2026-12-20T21:14:57+00:00",
      "status": "unused",
      "note": "direction 2026-12-20: kept; anchor on a real floating (pontoon) bridge, e.g. one built from concrete pontoons towed into place; sources first"
+    },
+    {
+     "at": "2026-12-23T06:03:43+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-23T06:03:48+00:00",
+     "status": "unused",
+     "note": "run 2026-12-23 stopped before writing: session network blocks research sites (proxy 403 for nps/britannica/asce/loc/wikipedia; WebFetch cannot resolve usbr.gov, home.nps.gov, web.mst.edu); web search works but no source page can be opened"
     }
    ]
   },
