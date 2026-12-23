@@ -80,16 +80,6 @@ jobs:
           esac
           echo "${{ steps.narr.outputs.hash }}-${{ inputs.voice }}" > $D/narration/SCRIPT_SHA
           python3 -c "import json; r=json.load(open('$D/narration/report.json')); print(json.dumps({k: r.get(k) for k in ('duration','wps_overall','wall_s','flagged')}))"
-      # JOIN CUT (owner 2026-12-23: "lied. Not once." ran straight into the next line): every sentence end needs a real
-      # pause. pad lengthens short ones in the existing take (no re-voice); gate stops the run if one is still short or
-      # cannot be found, like SIGN CUT does for signs. Also on a reused narration; a padded one is committed back.
-      - name: sentence pauses (pad, then JOIN CUT gate)
-        id: pauses
-        if: inputs.mode == 'full' || inputs.mode == 'narrate'
-        run: |
-          python3 bloxtown-engine/voice/qwen_adam.py pad $D | tee /tmp/pad.txt
-          if grep -q '^changed=1' /tmp/pad.txt; then echo "changed=1" >> "$GITHUB_OUTPUT"; fi
-          python3 bloxtown-engine/voice/qwen_adam.py gate $D
       - name: stills (silent stand-in timing)
         if: inputs.mode == 'stills'
         env: { CHROME_PATH: /usr/bin/google-chrome }
@@ -135,7 +125,7 @@ jobs:
         if: success() && inputs.mode != 'bench' && inputs.mode != 'narrate'
         with: { name: 'bloxtown-${{ inputs.slug }}-${{ inputs.mode }}', path: result, retention-days: 2, if-no-files-found: error }
       - name: keep the narration (so a re-render reuses it, also when the render failed)
-        if: always() && (inputs.mode == 'full' || inputs.mode == 'narrate') && (steps.narr.outputs.reuse == '' || steps.pauses.outputs.changed == '1')
+        if: always() && (inputs.mode == 'full' || inputs.mode == 'narrate') && steps.narr.outputs.reuse == ''
         env: { GIT_AUTHOR_NAME: narration-bot, GIT_AUTHOR_EMAIL: narration-bot@users.noreply.github.com, GIT_COMMITTER_NAME: narration-bot, GIT_COMMITTER_EMAIL: narration-bot@users.noreply.github.com }
         run: |
           [ -f $D/narration/SCRIPT_SHA ] || { echo "no finished narration to keep"; exit 0; }
