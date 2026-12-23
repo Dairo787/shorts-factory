@@ -438,3 +438,5 @@
 {"at": "2026-12-23T08:51:58+00:00", "agent": "topic-intelligence", "action": "check", "channel": "minimalistic-graphics", "message": "{\"unused\": 50, \"reserved\": 0, \"in_production\": 4, \"published\": 0, \"rejected\": 4}"}
 {"at": "2026-12-23T08:52:00+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0003 \"Ashoka Changed After Kalinga\" -> reserved", "topic": "low-poly-0003"}
 {"at": "2026-12-23T09:07:57+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0003 \"Ashoka Changed After Kalinga\" -> in_production", "topic": "low-poly-0003"}
+{"at": "2026-12-23T08:51:55+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0001 \"What If Earth Stopped Spinning For One Hour?\" -> reserved", "topic": "kurzgesagt-0001"}
+{"at": "2026-12-23T09:09:26+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0001 \"What If Earth Stopped Spinning For One Hour?\" -> unused", "topic": "kurzgesagt-0001"}

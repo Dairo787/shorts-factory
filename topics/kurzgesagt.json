@@ -51,6 +51,16 @@
      "at": "2026-12-22T05:04:29+00:00",
      "status": "unused",
      "note": "returned: session network blocks all source sites again (nasa.gov, noaa.gov, si.edu, arxiv, wikipedia, usgs: 403/ENOTFOUND); WebSearch works but snippets are not sources"
+    },
+    {
+     "at": "2026-12-23T08:51:55+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-23T09:09:26+00:00",
+     "status": "unused",
+     "note": "script failed review: 3 rounds; round 3 blocked on M1 (last line 'whatever the length of the pause' overstated the ledger); draft kept on branch claude/keen-cannon-3tfodh"
     }
    ]
   },
