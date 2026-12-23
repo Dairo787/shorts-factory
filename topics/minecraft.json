@@ -50,7 +50,7 @@
    "idea": "Show a bridge span assembling itself over open water with each section bouncing into place, then locking into a straight line. The payoff is a vehicle crossing the finished bridge while the last support block lands behind it.",
    "hook": "Two shores face each other with a gap in between as the first bridge segment falls from above.",
    "subarea": "Real things built block by block",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -88,6 +88,16 @@
      "at": "2026-12-23T06:03:48+00:00",
      "status": "unused",
      "note": "run 2026-12-23 stopped before writing: session network blocks research sites (proxy 403 for nps/britannica/asce/loc/wikipedia; WebFetch cannot resolve usbr.gov, home.nps.gov, web.mst.edu); web search works but no source page can be opened"
+    },
+    {
+     "at": "2026-12-23T08:51:58+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-23T09:15:18+00:00",
+     "status": "in_production",
+     "note": "video concrete-bridge-floats"
     }
    ]
   },
