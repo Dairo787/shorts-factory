@@ -1,3 +1,4 @@
 # Append-only logs: several cloud writers and bots push at once; keep both sides instead of a rebase conflict.
 topics/activity.jsonl merge=union
 agents/usage.jsonl merge=union
+publish/log.jsonl merge=union
