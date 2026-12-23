@@ -40,7 +40,7 @@
    "idea": "Animate a building and its shadow length changing through the day, with the sun angle and shadow length updating step by step. The payoff is the moment the shadow becomes longer than the building is tall.",
    "hook": "A tower and its shadow start with the shadow already stretching away.",
    "subarea": "data over time",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -93,6 +93,16 @@
      "at": "2026-12-23T04:34:08+00:00",
      "status": "unused",
      "note": "run 2026-12-23 stopped before writing: session network still blocks research sites (proxy 403 for noaa/nasa/nist/usno/wikipedia/arxiv/usgs; WebFetch cannot resolve gml.noaa.gov); no source page can be opened"
+    },
+    {
+     "at": "2026-12-23T08:51:49+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-23T09:07:44+00:00",
+     "status": "in_production",
+     "note": "video midday-shadow-outgrows-tower"
     }
    ]
   },

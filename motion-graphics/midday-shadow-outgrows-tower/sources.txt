@@ -1,0 +1,8 @@
+Sources:
+U.S. Naval Observatory, Astronomical Applications Department, Complete Sun and Moon Data for One Day (sun transit times, New York, 40.78 N 73.97 W, 2026): https://aa.usno.navy.mil/api/rstt/oneday
+U.S. Naval Observatory, Astronomical Applications Department, Celestial Navigation Data (sun altitude at transit: 72.66 deg on 21 June, 49.34 deg on 22 September, 45.07 deg on 3 October, 44.68 deg on 4 October, 25.78 deg on 21 December 2026, 44.92 deg on 9 March): https://aa.usno.navy.mil/api/celnav (documentation: https://aa.usno.navy.mil/data/api)
+U.S. Naval Observatory, Earth's Seasons, 2026 (equinox and solstice dates): https://aa.usno.navy.mil/api/seasons?year=2026&tz=-5
+NOAA Global Monitoring Laboratory, Solar Calculation Details (solar position equations, used as an independent cross-check): https://gml.noaa.gov/grad/solcalc/calcdetails.html
+Sam Houston State University, Sun altitude activity (tan of the sun's altitude = height / shadow length): https://profiles.shsu.edu/stm009/ACL/sunaltitude.html
+NASA Space Place, What Causes the Seasons?: https://spaceplace.nasa.gov/seasons/en/
+The 1,000-foot tower is an example height on flat, level ground; shadow lengths are computed from the sun altitudes above (shadow = height / tan(altitude)). The year curve is computed from NOAA's solar equations.
