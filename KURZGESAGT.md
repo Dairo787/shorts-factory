@@ -38,7 +38,7 @@ Work in `kurzgesagt/<slug>/writing/` (lower-case words joined by hyphens):
 - `05-scorecard.md` (Gate C): **the review is done by a separate agent, not by you.** Start one with the Agent tool. Give it only the folder path and the standard files to read, and ask it to check, with line ids: the mandatory requirements M1 to M5 and rejections R1 to R9 (`qc-scorecard.md`), the channel rules above, the advisory score, and a creative review **pre-read** (`creative-review.md`). Revise and have it re-check; at most 3 rounds. The score is advisory and is never adjusted.
 - **The creative GO belongs to the owner**, never to an agent. Write in `05-scorecard.md`: "Creative review: pre-read only; owner decision pending (on the rendered video)".
 
-Then the final narration goes in `kurzgesagt/<slug>/script.txt`: one sentence per line, a blank line only where a longer paragraph pause is wanted, no markup other than an optional `<pause 0.4>` at the end of a line.
+Then the final narration goes in `kurzgesagt/<slug>/script.txt`: one sentence per line, no markup. Do NOT use `<pause>` or blank lines (owner 2026-12-23: they make hard pauses).
 - **Say-it-as-written:** write anything the voice could misread the way it should be said. Write **years as words** ("nineteen sixty-nine"), and anything else that could be misread (ranges, fractions, symbols, units like "km/h") as words. Plain numbers with commas or one decimal ("384,000", "3.8") and "Apollo 11" are fine. Captions show the words exactly as written; the pills show the digits.
 - American or British spelling, but the same throughout one video.
 
