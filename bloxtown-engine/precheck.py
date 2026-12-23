@@ -62,23 +62,33 @@ def spell(n):
     return [str(n)]
 
 
+SAME = {'mr': 'mister', 'mrs': 'missus', 'dr': 'doctor', 'buy': 'bye', 'by': 'bye'}   # one sound, two spellings
+
+
 def canon(text):
     out = []
     for w in nk.norm_words(re.sub(r'(?<=\d),(?=\d)', '', text)):
-        out += spell(int(w)) if w.isdigit() else [w.replace("'", '')]
+        w = w.replace("'", '')
+        out += spell(int(w)) if w.isdigit() else [SAME.get(w, w)]
     return out
 
 
 def misheard(script, heard):
-    """Stretches of the script the recogniser heard as something else: [(script words, heard words)]."""
+    """Stretches of the script the recogniser heard as something else: [(start, end, script words, heard words)]."""
     a, b = canon(script), canon(heard); bad = []
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
         if op == 'equal': continue
         x, y = a[i1:i2], b[j1:j2]
         if op != 'replace' and all(w in ('a', 'the', 'and') for w in x + y): continue
         if difflib.SequenceMatcher(None, ''.join(x), ''.join(y), autojunk=False).ratio() < WORD_RATIO or ('not' in x) != ('not' in y):
-            bad.append((' '.join(x), ' '.join(y)))
+            bad.append((i1, i2, ' '.join(x), ' '.join(y)))
     return bad
+
+
+def confirmed(script, texts):
+    """A mishear counts only when every recogniser stumbles at the same place (one model alone flags approved videos)."""
+    first, *others = [misheard(script, t) for t in texts]
+    return [b for b in first if all(any(b[0] <= c[1] and c[0] <= b[1] for c in o) for o in others)]
 
 
 class Video:
@@ -159,7 +169,8 @@ def check_narration(v):
         heard = json.loads(h.read_text())
         if heard.get('sha1') != sha1(v.narr / 'voice.wav'): bad.append('the transcript is of another narration file (stale heard.json)')
         else:
-            for x, y in misheard(' '.join(v.lines), heard['text']): bad.append(f'script says "{x or "-"}", voice heard as "{y or "-"}"')
+            for _, _, x, y in confirmed(' '.join(v.lines), [t['text'] for t in heard['takes']]):
+                bad.append(f'script says "{x or "-"}", voice heard as "{y or "-"}"')
     import wave
     with wave.open(str(v.narr / 'voice.wav')) as f: sr = f.getframerate()
     a = audio(v.narr / 'voice.wav', sr)
@@ -282,14 +293,20 @@ def precheck(video, story):
 
 
 def transcribe(wav, out):
-    h = nk.transcribe([wav])[0]
-    Path(out).write_text(json.dumps(dict(sha1=sha1(wav), model='faster-whisper base.en', text=h['text'], words=h['words']), indent=1))
+    takes = []
+    for model in ('base.en', 'small.en'):
+        from faster_whisper import WhisperModel
+        nk._eng['w'] = WhisperModel(model, device='cpu', compute_type='int8')
+        takes.append(dict(model=model, text=nk.transcribe([wav])[0]['text']))
+    Path(out).write_text(json.dumps(dict(sha1=sha1(wav), takes=takes), indent=1))
 
 
 def selftest():
     assert not misheard('Hart gave 100 coins in the park.', 'heart gave one hundred coins in park')
-    assert misheard('only three inches tall', 'only thirty inches tall') == [('three', 'thirty')]
-    assert misheard('I have not lied', 'I have lied') == [('not', '')]
+    assert misheard('only three inches tall', 'only thirty inches tall')[0][2:] == ('three', 'thirty')
+    assert misheard('I have not lied', 'I have lied')[0][2:] == ('not', '')
+    assert not misheard('Bye, Mister Lee', 'buy Mr. Lee')
+    assert confirmed('she hid it', ['she hit it', 'she hid it']) == [] and confirmed('she hid it', ['she hat it', 'she hot it'])
     s = [dict(shot=1.0, t=1 + i * .2, near=.5, heads=[dict(who='hart', outX=.5, outY=0, px=200, hidden=0)]) for i in range(3)]
     assert len(head_cuts(s)) == 1 and len(blocked(s)) == 1 and not head_cuts(s[:2])
     with tempfile.TemporaryDirectory() as d:
