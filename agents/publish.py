@@ -85,11 +85,13 @@ def read_text(path):
     return lines[0], '\n'.join(lines[1:])
 
 
-def social(caption):
-    """TikTok/Instagram/by-hand caption: the message and up to 5 hashtags (both apps' limit), without the sources."""
+def social(caption, extra=()):
+    """TikTok/Instagram/by-hand caption: the message and up to 5 hashtags (both apps' limit), without the sources.
+    extra: the channel's own hashtags, filling the places the caption leaves free."""
     head = re.split(r'(?im)^sources?\b', caption)[0]
     tag = r'#[^\W\d]\w*'
-    tags = list(dict.fromkeys(t for t in re.findall(tag, head) if t.lower() != '#shorts'))[:5]
+    found = [*re.findall(tag, head), *extra]
+    tags = list({t.lower(): t for t in found if t.lower() != '#shorts'}.values())[:5]
     msg = next((m for m in (re.sub(tag, '', l).strip() for l in head.splitlines()) if m), '')
     tail = ' '.join(tags)
     return f'{msg[:2199 - len(tail)].strip()} {tail}'.strip()
@@ -346,7 +348,7 @@ def telegram(style, video, text):
         print('::warning::Telegram is not connected yet (PUBLISHING.md D2): nothing sent', file=sys.stderr); return None
     v = tg_small(video); chat = get_secret('TELEGRAM_CHAT_ID')
     tg('sendVideo', {'chat_id': chat, 'caption': f'{name} \u00b7 {title}'[:1024], 'supports_streaming': 'true'}, {'video': v})
-    esc = social(caption).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    esc = social(caption, CH[style].get('hashtags', ())).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
     m = tg('sendMessage', {'chat_id': chat, 'parse_mode': 'HTML',
                            'text': f'Caption for <b>{name}</b> (tap to copy):\n\n<code>{esc}</code>'})
     out = dict(platform='telegram', style=style, id=m.get('message_id'), note='sent to the owner to post by hand')
@@ -397,6 +399,8 @@ def selftest():
     assert len(yt_title('word ' * 40)) <= 100
     assert social('A #1 fact. #a #b #c #d #e #f #Shorts\nNote.\nSources:\n#x http://y') == 'A #1 fact. #a #b #c #d #e'
     assert len(social('word ' * 900 + '#a')) <= 2200
+    assert social('Hi. #Money', ('#money', '#goals')) == 'Hi. #money #goals'
+    assert all(CH[s].get('hashtags') for s, c in CH.items() if c.get('send_to_phone'))
     assert tiktok('low-poly', 'no.mp4', 'no.txt') is None  # only send_to_phone channels reach Telegram
     assert not CH['zach-3d-films']['auto_publish']
     assert sorted(s for s, c in CH.items() if c.get('tiktok_via') == 'zernio') == ['kurzgesagt', 'stick-figure']

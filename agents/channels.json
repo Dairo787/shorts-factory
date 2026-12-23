@@ -7,8 +7,8 @@
     "minecraft":           {"name": "Cubic Curious",     "auto_publish": true,  "live": true,   "youtube_category": 27, "ai_label": true},
     "motion-graphics":     {"name": "InfoMotion Daily",  "auto_publish": true,  "live": true,  "youtube_category": 27, "ai_label": true},
     "roblox-in-this-town": {"name": "BloxTown",          "auto_publish": true,  "live": false,  "youtube_category": 20, "ai_label": true},
-    "dan-koe":             {"name": "Glow of Wealth",    "auto_publish": false, "live": true, "send_to_phone": true},
-    "minimalistic-graphics": {"name": "WireFocus",       "auto_publish": false, "live": true, "send_to_phone": true},
+    "dan-koe":             {"name": "Glow of Wealth", "hashtags": ["#money", "#wealth", "#personalfinance", "#moneytips", "#financialfreedom"],    "auto_publish": false, "live": true, "send_to_phone": true},
+    "minimalistic-graphics": {"name": "WireFocus", "hashtags": ["#motivation", "#discipline", "#goals", "#mindset", "#success"],       "auto_publish": false, "live": true, "send_to_phone": true},
     "zach-3d-films":       {"name": "Zany Experiments",  "auto_publish": false}
   }
 }
