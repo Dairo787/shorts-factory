@@ -136,7 +136,7 @@
    "idea": "Napoleon is shown preparing for a harmless-looking hunt that turns into total chaos when the animals charge the wrong way. The payoff is the ridiculous image of an emperor backed into retreat by a flood of rabbits.",
    "hook": "A field of rabbits surges straight at a man in a bicorne.",
    "subarea": "Entertaining history - Napoleon and odd incidents",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -169,6 +169,16 @@
      "at": "2026-12-23T05:07:56+00:00",
      "status": "unused",
      "note": "run stopped 2026-12-23: source pages could not be opened (network policy blocks web hosts); not researched"
+    },
+    {
+     "at": "2026-12-23T08:52:08+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-23T09:07:03+00:00",
+     "status": "in_production",
+     "note": "video the-rabbits-that-charged-napoleon"
     }
    ]
   },

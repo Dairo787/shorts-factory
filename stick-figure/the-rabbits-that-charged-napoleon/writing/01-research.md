@@ -1,0 +1,28 @@
+# 01 Research: the-rabbits-that-charged-napoleon
+
+Writer: cloud writer (daily StickFolkFacts run), 2026-12-23. Topic: stick-figure-0005 (queue title "The Emperor Who Locked Himself In With Rabbits"; the "locked himself in" angle is not in any source and is dropped).
+
+## Step 0. Topic check
+The single surprising thing: in his memoirs, General Paul Thiébault tells how Marshal Berthier laid on a rabbit shoot for Napoleon, and the thousand rabbits, instead of fleeing, charged the Emperor, swarmed his legs and drove him off the field, because Berthier's buyer had bought tame hutch rabbits that took the hunters for the people who brought their cabbage.
+- Why it can be shown: rabbits surging at a man in a bicorne, coachmen with whips, rabbits round his legs, a hutch, a cabbage. Every line is a picture.
+- Why it can be sourced: the memoir text itself is on archive.org, in the 1896 English translation and the 1893-94 French original; both were opened and read. The story rests on that one account, so the script says so ("according to one of his own generals").
+- Not retelling another creator: many web articles retell it; we built the beat order from the memoir's own sequence and wrote our own wording.
+- Channel fit: an entertaining odd incident, one decision at the centre (Berthier's rabbit order), not a war or empire story. Two people with faces (Napoleon, Berthier); coachmen as silhouettes; rabbits as animals.
+
+## Sources opened
+1. Thiébault, P. *The Memoirs of Baron Thiébault*, vol. II, tr. and condensed by A. J. Butler, London: Smith, Elder 1896, ch. IX, pp. 185-186 ("Napoleon's rabbit-shooting"). Full text: https://archive.org/download/memoirsofbaronth02thiuoft/memoirsofbaronth02thiuoft_djvu.txt (record https://archive.org/details/memoirsofbaronth02thiuoft). Opened 2026-12-23. Tier 1 (the original account, in translation).
+2. Thiébault, *Mémoires du général baron Thiébault*, vol. III (1799-1806), Paris: Plon 1894-95, pp. 544-546 ("Chasse au lapin"). Full text: https://archive.org/download/mmoires03thieuoft/mmoires03thieuoft_djvu.txt. Opened 2026-12-23. Tier 1 (the French original; used to check the translation: "un millier", "lapins de clapier au lieu de lapins de garenne", "pas mangé depuis la veille", "coupe-choux").
+3. Thiébault, *Mémoires*, vol. I, Plon 1894, title pages: deposited September 1893, printed 1894. https://archive.org/download/mmoires01thieuoft/mmoires01thieuoft_djvu.txt. Opened 2026-12-23. Tier 1 (publication facts only; not narrated).
+4. Fondation Napoléon, "BERTHIER, Louis-Alexandre", https://www.napoleon.org/en/history-of-the-two-empires/biographies/berthier-louis-alexandre/. Opened 2026-12-23 (read through a summary tool). Tier 2. Berthier "was Napoleon's right-hand man on campaign"; "Berthier ran headquarters with great efficiency"; Major-General of the Grande Armée 1805.
+5. L. Reilly, "The Time Napoleon Was Attacked by Rabbits", Mental Floss, updated 2023-03-21, https://www.mentalfloss.com/article/51364/time-napoleon-was-attacked-rabbits. Opened 2026-12-23 (summary tool). Tier 3. Agrees on Berthier, Thiébault's memoirs as the source and tame rabbits; gives "July 1807, after Tilsit" and "hundreds to 3000" rabbits, and a carriage detail credited to David Chandler. Shows the popular version has drifted from the memoir (see notes).
+6. L. Constant Wairy, *Recollections of the Private Life of Napoleon* (tr. W. Clark, 1895), Project Gutenberg #3580, https://www.gutenberg.org/files/3580/3580.txt. Opened 2026-12-23. Searched for "rabbit" and "Grosbois": no rabbit-hunt story. So the valet's memoirs do not confirm it (a web claim that they do is not supported by the text we searched).
+
+## Notes
+- **One account only.** Every detail of the hunt comes from Thiébault. He does not say he was present: in his memoir the story follows a scene where he watches Napoleon ride off to hunt and then goes home; the rabbit hunt is told as something that happened that summer. Thiébault introduces it with "how can I tell it or be believed?". The script frames the story as his account in L01 and attributes the Marengo remark to him.
+- **Date.** The memoir places it in the summer after Thiébault's return to Paris (he arrives in Paris on February 26, after Austerlitz; French vol. III covers 1799-1806), i.e. 1806 by the memoir's own sequence. Popular articles say July 1807, after Tilsit. The dates disagree, so the script gives no year.
+- **Number.** The memoir says a thousand ("un millier", "not a rabbit of the thousand was wanting"). Popular versions say up to 3,000. We use the memoir's thousand, attributed.
+- **Place.** "a park which he possessed just out of Paris" ("aux portes de Paris"). Popular articles name Grosbois; the memoir does not. We say "a park just outside Paris".
+- **Mechanism.** "bought rabbits from the hutch instead of from the warren" (French: "lapins de clapier au lieu de lapins de garenne"): tame rabbits instead of wild ones. They took the hunters "for the purveyors of their daily cabbage" and were the hungrier because "they had not been fed that day" (French: not eaten since the day before).
+- **Berthier's motive for the whip charge.** The memoir says he was proud to find a chance to answer "a cruel word which had escaped the First Consul on the field of Marengo": "Berthier is not of the stuff of which they say brave men are made." This is Thiébault's report of a remark; narrated as what the general wrote.
+- **Ending.** Berthier, "regretting the ridicule even more than the fact, he vowed, a little late in the day, that he would not be taken in again."
+- Tone: comic incident; no injury is reported to anyone. Rabbits are shot at in the source; we show guns but no rabbit is hit (nothing in the source says any were).
