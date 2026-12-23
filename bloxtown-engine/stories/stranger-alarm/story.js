@@ -252,6 +252,6 @@ S(t[12], { pos: [27, 4.8, -14.6], look: [6, 6.8, -19.6], pos2: [26.6, 4.8, -14.8
 S(T('one', 2), { pos: [29, 4.2, -13], look: [20.6, 6, -18.4], fov: 56 }, { look: 'morning', tag: 'the last bell goes off over him' });
 // L13 back at his desk: his own camera screen says UNKNOWN PERSON
 S(t[13], { pos: [-5.2, 5.6, -21.0], look: [-13.6, 4.3, -23.2], fov: 56 }, { look: 'morning', lights: offL, tag: 'back in his office, the camera screen on the wall' });
-S(T('unknown'), { pos: [-7.2, 5.6, -21.3], look: [-15.85, 3.4, -22.7], pos2: [-7.7, 5.6, -21.4], fov: 50 }, { look: 'morning', lights: offL, tag: 'UNKNOWN PERSON on his own screen' });
+S(T('screen'), { pos: [-7.2, 5.6, -21.3], look: [-15.85, 3.4, -22.7], pos2: [-7.7, 5.6, -21.4], fov: 50 }, { look: 'morning', lights: offL, tag: 'UNKNOWN PERSON on his own screen' });
 // L14 the question; the bell dings once on "you"
 S(t[14], { on: 'B', at: 'chest', size: 'full', zoom: 1.2, side: 0, move: 'push', amt: .06, height: .4, lookY: 2.0 }, { look: 'morning', tag: 'B asks the viewer; the bell dings once' });
