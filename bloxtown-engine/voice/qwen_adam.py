@@ -5,7 +5,9 @@ ElevenLabs Adam reference (adam-reference.mp3 + its transcript), the same recipe
 
     python3 bloxtown-engine/voice/qwen_adam.py make <video dir>     # script.txt -> narration/{voice.wav,words.json,report.json,lines/}
     python3 bloxtown-engine/voice/qwen_adam.py bench                # one short line, prints the real-time factor
-    python3 bloxtown-engine/voice/qwen_adam.py selftest             # sentence-end and gap logic, no model
+    python3 bloxtown-engine/voice/qwen_adam.py pad <video dir>      # lengthen too-short sentence pauses in narration/ (no re-voice)
+    python3 bloxtown-engine/voice/qwen_adam.py gate <video dir>     # JOIN CUT: exit 1 if a sentence pause is too short or not found
+    python3 bloxtown-engine/voice/qwen_adam.py selftest             # sentence-end, gap, pad and gate logic, no model
 
 The script lines go in joined by newlines; the voice makes its own pauses (the owner heard our fixed per-sentence gaps
 and a stop after "Old Mr." as a sentence end, 2026-12-23). Each take: seed 1000+take; quiet runs over 0.8 s become 0.45 s
@@ -14,6 +16,11 @@ at most 1 run-on (a sentence end without a 0.12 s pause; "Mr." etc. are not sent
 Otherwise the best take is kept and flagged. Lines faster than 1.5x the median line only rank takes. Silence only around the take: lead 0.25 s, tail 0.7 s.
 Word times: faster-whisper base.en over the whole take, matched to the WRITTEN words (helpers from agents/narrate_kokoro.py,
 imported read-only). Output format = agents/narrate.py (words: w, s, e, line; lines: text, s, e).
+Sentence pauses (owner 2026-12-23: "because I have never lied. Not once." ran straight into "The tallest man"): after the
+take is chosen, every sentence end ("Mr." etc. excluded) must be followed by at least JOIN['line'] of silence when the next
+word starts a new script line, JOIN['inline'] inside a line (old Inch take: line joins median ~0.3 s, inside 0.25 s).
+Shorter ones get silence inserted at the quietest point between the two words (the voice itself is kept, word times
+shift). The render workflow runs `pad` then `gate` before every full render, so a too-short pause never reaches a video.
 Model: Qwen/Qwen3-TTS-12Hz-0.6B-Base (Apache-2.0), float32 on CPU, cached in ~/.cache/huggingface.
 """
 from __future__ import annotations
@@ -92,6 +99,108 @@ def shorten_gaps(a, max_gap=.8, keep=.45, db=-40):
     return np.concatenate(out)
 
 
+JOIN = dict(line=.35, inline=.25, db=-30, quiet_max=-25, fade=.01)  # seconds; dB under the file's 95th-percentile 10 ms level
+
+
+def joins(a, sr, words):
+    """Every sentence end in words (dicts w, s, e, line; times in a's seconds): the silence after it, measured in the
+    audio as the longest run of 10 ms frames under JOIN['db'] between the middles of the two words (overlapping
+    the whisper boundary +-0.15 s), and where to insert more: the middle of that run, else the quietest frame there.
+    located=False when there is no quiet point at all (inserting would cut a word)."""
+    import numpy as np
+    fr = sr // 100; n = len(a) // fr
+    r = np.sqrt((a[:n * fr].reshape(n, fr) ** 2).mean(1)); db = 20 * np.log10(r / (np.percentile(r, 95) + 1e-12) + 1e-9)
+    q = db < JOIN['db']; out = []
+    for k in range(len(words) - 1):
+        A, B = words[k], words[k + 1]
+        if not sentence_end(A['w']): continue
+        m0, m1 = int((A['s'] + A['e']) / 2 * 100), int((B['s'] + B['e']) / 2 * 100)
+        lo, hi = max(m0, int((A['e'] - .15) * 100)), min(m1, int((B['s'] + .15) * 100))
+        m0, m1, lo, hi = max(m0, 0), min(m1, n), max(lo, 0), min(hi, n)
+        run, at, i = 0, None, lo
+        while i < hi:
+            if not q[i]: i += 1; continue
+            j, s = i, i
+            while j < m1 and q[j]: j += 1
+            while s > m0 and q[s - 1]: s -= 1
+            if j - s > run: run, at = j - s, (s + j) / 2 / 100
+            i = j
+        if at is None and hi > lo:
+            f = lo + int(np.argmin(db[lo:hi]))
+            if db[f] < JOIN['quiet_max']: at = (f + .5) / 100
+        need = JOIN['line'] if A['line'] != B['line'] else JOIN['inline']
+        out.append(dict(k=k, join=f"{A['w']} {B['w']}", t=round(A['e'], 2), ms=run * 10, min_ms=round(need * 1000),
+                        at=at, located=at is not None))
+    return out
+
+
+def pad_joins(a, sr, words):
+    """Insert silence where a sentence pause is shorter than its minimum. -> (audio, words, joins before).
+    Each insert sits at the quietest point between the two words with a 10 ms fade out/in, so no word is cut."""
+    import numpy as np
+    js = joins(a, sr, words); ins = sorted((j['at'], (j['min_ms'] - j['ms']) / 1000) for j in js if j['located'] and j['ms'] < j['min_ms'])
+    if not ins: return a, words, js
+    a = a.copy(); out, last, f = [], 0, int(JOIN['fade'] * sr)
+    for at, add in ins:
+        p = int(at * sr)
+        a[max(p - f, last):p] *= np.linspace(1, 0, p - max(p - f, last), dtype=np.float32)
+        a[p:p + f] *= np.linspace(0, 1, len(a[p:p + f]), dtype=np.float32)
+        out += [a[last:p], np.zeros(int(round(add * sr)), np.float32)]; last = p
+    out.append(a[last:])
+    w2 = []  # a word whose middle lies after an insert moves whole (whisper edges can be a little off)
+    for w in words:
+        d = sum(add for at, add in ins if at <= (w['s'] + w['e']) / 2)
+        w2.append(dict(w, s=round(w['s'] + d, 3), e=round(w['e'] + d, 3)))
+    return np.concatenate(out), w2, js
+
+
+def spans(words, lines):
+    return [dict(text=l, s=min(w['s'] for w in words if w['line'] == i), e=max(w['e'] for w in words if w['line'] == i)) for i, l in enumerate(lines)]
+
+
+def bad_joins(js):
+    return [j for j in js if not j['located'] or j['ms'] < j['min_ms']]
+
+
+def narration_files(vd):
+    import wave
+    out = Path(vd) / 'narration'
+    with wave.open(str(out / 'voice.wav')) as w: sr = w.getframerate()
+    W = json.loads((out / 'words.json').read_text())
+    return out, nk.read_wav(out / 'voice.wav'), sr, W
+
+
+def table(before, after):
+    rows = [f"{'join':32} {'at s':>7} {'min':>5} {'before':>7} {'after':>6}"]
+    for b, x in zip(before, after):
+        rows.append(f"{b['join'][:32]:32} {x['t']:7.2f} {b['min_ms']:5} {b['ms'] if b['located'] else 'n/a':>7} {x['ms'] if x['located'] else 'n/a':>6}")
+    return '\n'.join(rows)
+
+
+def pad(vd):
+    """Lengthen too-short sentence pauses in an existing narration (no re-voice). Prints changed=1 when it wrote files."""
+    out, a, sr, W = narration_files(vd)
+    a2, w2, before = pad_joins(a, sr, W['words']); after = joins(a2, sr, w2)
+    print(table(before, after))
+    if len(a2) == len(a): print('changed=0'); return
+    nk.write_wav(out / 'voice.wav', a2, sr)
+    lines = [l['text'] for l in W['lines']]
+    (out / 'words.json').write_text(json.dumps(dict(words=w2, lines=spans(w2, lines)), indent=1))
+    rp = out / 'report.json'; r = json.loads(rp.read_text()) if rp.exists() else {}
+    r.update(duration=round(len(a2) / sr, 2), joins_min=JOIN, joins_before=before, joins=after,
+             padded_s=round((len(a2) - len(a)) / sr, 3), flagged=[f for f in r.get('flagged', []) if f != 'runon'] + (['joins'] if bad_joins(after) else []))
+    rp.write_text(json.dumps(r, indent=1))
+    print(f'changed=1 (+{(len(a2) - len(a)) / sr:.2f} s)')
+
+
+def gate(vd):
+    """JOIN CUT: refuse a render when a sentence pause is shorter than its minimum or cannot be found."""
+    out, a, sr, W = narration_files(vd); js = joins(a, sr, W['words']); bad = bad_joins(js)
+    print(f'{len(js)} sentence joins, {len(bad)} below the minimum or not found')
+    for j in bad: print(f"JOIN CUT: '{j['join']}' at {j['t']} s: {j['ms'] if j['located'] else 'no quiet point'} ms (min {j['min_ms']} ms)")
+    if bad: sys.exit(1)
+
+
 def check(lines, a, heard):
     """Whole-take checks: words, pace, runaway, run-on sentences (no pause after a sentence end), rushed lines."""
     import numpy as np
@@ -135,19 +244,22 @@ def make(vd):
     a, m, tt = best
     li = [i for i, l in enumerate(lines) for _ in l.split()]; toks = ' '.join(lines).split(); L = P['lead']
     words = [dict(w=w, s=round(x + L, 3), e=round(y + L, 3), line=i) for w, (x, y), i in zip(toks, tt, li)]
-    spans = [dict(text=l, s=min(w['s'] for w in words if w['line'] == i), e=max(w['e'] for w in words if w['line'] == i)) for i, l in enumerate(lines)]
-    dur = L + len(a) / SR + P['tail']
+    full = np.concatenate([np.zeros(int(L * SR), np.float32), a, np.zeros(int(P['tail'] * SR), np.float32)])
+    full, words, jb = pad_joins(full, SR, words); ja = joins(full, SR, words)
+    print(table(jb, ja), file=sys.stderr)
+    dur = len(full) / SR
     raw = out / 'voice.raw.wav'
-    nk.write_wav(raw, np.concatenate([np.zeros(int(L * SR), np.float32), a, np.zeros(int(P['tail'] * SR), np.float32)]))
+    nk.write_wav(raw, full)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '48000', str(out / 'voice.wav')], check=True)
     raw.unlink()
     for f in (out / 'lines').glob('take*.wav'):
         if f.name != m['file']: f.unlink()
     n = len(toks)
-    (out / 'words.json').write_text(json.dumps(dict(words=words, lines=spans), indent=1))
+    (out / 'words.json').write_text(json.dumps(dict(words=words, lines=spans(words, lines)), indent=1))
     (out / 'report.json').write_text(json.dumps(dict(engine='qwen3-tts', model='Qwen/Qwen3-TTS-12Hz-0.6B-Base', device='cpu float32', mode='one take',
         voice='adam (owner ElevenLabs reference clone)', pauses=P, limits=LIM, duration=round(dur, 2), wps_overall=round(n / dur, 2),
-        wall_s=round(time.time() - tstart), kept=m['file'], flagged=m['flags'], takes=rep), indent=1))
+        wall_s=round(time.time() - tstart), kept=m['file'], takes=rep, joins_min=JOIN, joins_before=jb, joins=ja,
+        flagged=[f for f in m['flags'] if f != 'runon'] + (['joins'] if bad_joins(ja) else [])), indent=1))
     print(f"qwen/adam one take: {dur:.2f} s, {n / dur:.2f} words/s, kept {m['file']}, flags {m['flags']}, {time.time() - tstart:.0f} s wall")
 
 
@@ -158,6 +270,18 @@ def selftest():
     tone = np.sin(np.arange(SR) / SR * 2 * np.pi * 200).astype(np.float32)
     a = np.concatenate([tone, np.zeros(int(1.5 * SR), np.float32), tone, np.zeros(int(.3 * SR), np.float32), tone])
     b = shorten_gaps(a); assert abs(len(b) / SR - (3 + .45 + .3)) < .05, len(b) / SR
+    # pad + gate: "lied. Not" (same line) with 0.05 s silence, "once. The" (new line) with 0.4 s, "Mr. Hale" with none
+    sil = lambda s: np.zeros(int(s * SR), np.float32); w = lambda s: tone[:int(s * SR)]
+    a = np.concatenate([w(.4), sil(.05), w(.3), w(.3), sil(.4), w(.3), w(.3), sil(.3)])
+    W = [dict(w='lied.', s=0, e=.4, line=0), dict(w='Not', s=.45, e=.75, line=0), dict(w='once.', s=.75, e=1.05, line=0),
+         dict(w='Mr.', s=1.45, e=1.75, line=1), dict(w='Hale', s=1.75, e=2.05, line=1)]
+    js = joins(a, SR, W); assert [j['join'] for j in js] == ['lied. Not', 'once. Mr.'] and abs(js[0]['ms'] - 50) <= 10 and abs(js[1]['ms'] - 400) <= 10, js
+    a2, w2, _ = pad_joins(a, SR, W); j2 = joins(a2, SR, w2)
+    assert not bad_joins(j2) and abs(len(a2) - len(a) - .2 * SR) < SR * .02, (j2, (len(a2) - len(a)) / SR)  # 50 -> 250 ms; 400 ms already over 350
+    assert w2[1]['s'] - W[1]['s'] > .19 and w2[0]['s'] == W[0]['s'] and abs(np.abs(a2[:int(.38 * SR)] - a[:int(.38 * SR)]).max()) < 1e-6
+    W2 = [dict(w='me.', s=0, e=.3, line=0), dict(w='The', s=.3, e=.6, line=1)]  # no quiet point at all -> not located, gate fails
+    jn = joins(w(.6), SR, W2); assert jn and not jn[0]['located'] and bad_joins(jn), jn
+    assert pad_joins(w(.6), SR, W2)[0].shape[0] == int(.6 * SR)
     print('selftest ok')
 
 
@@ -172,4 +296,6 @@ if __name__ == '__main__':
     if sys.argv[1:2] == ['make']: make(sys.argv[2])
     elif sys.argv[1:2] == ['bench']: bench()
     elif sys.argv[1:2] == ['selftest']: selftest()
+    elif sys.argv[1:2] == ['pad']: pad(sys.argv[2])
+    elif sys.argv[1:2] == ['gate']: gate(sys.argv[2])
     else: sys.exit(__doc__)

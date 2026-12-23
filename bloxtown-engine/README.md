@@ -23,6 +23,9 @@ owner-supplied soundtrack "Numbers" by TEMPOREX (`music/`).
 - `voice/qwen_adam.py`: the Adam voice (Qwen3-TTS 0.6B Base clone of the owner's reference clip) on the runner CPU. It
   reads the whole script in one generation (like the old roblox-town Inch voice; per-sentence calls made audible pauses
   and stopped after "Mr."), checks each take with whisper (WER, pace, runaway, run-ons) and keeps the best of up to 3.
+  Every sentence end then gets at least 0.35 s of silence before a new script line and 0.25 s inside a line: shorter
+  pauses get silence inserted at the quietest point between the words (`pad`). Before every full render the workflow
+  runs `pad` and `gate`; gate stops the run with `JOIN CUT` if a pause is still too short or cannot be found.
 - `make.sh <slug>`: build, render at 30 fps, mix, mux with loudnorm -14 LUFS, then the contact sheet and checks. Output
   goes to `out/<slug>.mp4`, `.sheet.jpg` and `.report.json`.
 
