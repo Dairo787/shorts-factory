@@ -712,7 +712,7 @@
    "idea": "A kitchen table becomes a workshop as the character stacks supplies, packs orders, and marks sales with small glowing tags. The payoff is a tiny but real business built in the same room where excuses used to live.",
    "hook": "A dining table is slowly turned into a packing station.",
    "subarea": "business building / side business",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -725,6 +725,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-23T03:02:21+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-23T03:02:24+00:00",
+     "status": "rejected",
+     "note": "too close to the-second-light (kitchen-table side business built at night)"
     }
    ]
   },
@@ -734,7 +744,7 @@
    "idea": "A tired character debates whether to quit early or stay for one more honest hour under amber factory lights. That extra hour becomes the difference between a flat week and a brighter account, showing how margin is built.",
    "hook": "A clock hand points to “go home,” but the figure stays at the desk.",
    "subarea": "work ethic / extra effort",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -747,6 +757,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-23T03:02:24+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-23T03:02:43+00:00",
+     "status": "rejected",
+     "note": "too close to one-good-hour (one clock hour, stay or go); unpaid extra hour is not a clear money lesson"
     }
    ]
   },
@@ -756,7 +776,7 @@
    "idea": "A beautifully wrapped present appears under the lamp and is given away, but the price is paid in the character’s own savings jar. The ending shows that generosity is good, but only when the giver can afford it.",
    "hook": "A gold ribbon is tied around a jar of money instead of a box.",
    "subarea": "generosity / boundaries",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -769,6 +789,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-23T03:02:43+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-23T03:12:08+00:00",
+     "status": "in_production",
+     "note": "story the-gift"
     }
    ]
   },
@@ -778,7 +808,7 @@
    "idea": "Receipts are pinned on a wall like trophies after every small purchase, and the wall slowly fills the room. The final reveal is a second wall of savings notes being built only after the character stops feeding the first one.",
    "hook": "A single receipt is pinned to the wall, then another, then another.",
    "subarea": "tracking spending / awareness",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -791,6 +821,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-23T03:03:10+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-23T03:03:10+00:00",
+     "status": "rejected",
+     "note": "too close to the-loop and free-for-now (small purchases pile up into a visible heap, he stops, savings fill)"
     }
    ]
   },
@@ -800,7 +840,7 @@
    "idea": "The room grows colder as the calendar pages flip and the money jar runs thin between paydays. In the end, the character survives the gap with planning instead of panic, and the jar starts to glow earlier next month.",
    "hook": "A calendar flips fast while a jar’s light gets weaker each day.",
    "subarea": "cash flow / budgeting",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -813,6 +853,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-23T03:03:10+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-23T03:12:08+00:00",
+     "status": "in_production",
+     "note": "story the-gap"
     }
    ]
   },

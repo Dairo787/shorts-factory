@@ -396,3 +396,13 @@
 {"at": "2026-12-22T09:25:41+00:00", "agent": "topic-intelligence", "action": "review", "channel": "dan-koe", "message": "kept 30, rejected 0 as duplicates or unusable", "rejected": []}
 {"at": "2026-12-22T09:25:41+00:00", "agent": "topic-intelligence", "action": "save", "channel": "dan-koe", "message": "saved 30 topics; 36 unused now", "batch": "b-20261222-092541"}
 {"at": "2026-12-22T09:25:41+00:00", "agent": "topic-intelligence", "action": "check", "channel": "minimalistic-graphics", "message": "51 unused, 0 reserved, 3 in production, 0 published", "counts": {"unused": 51, "reserved": 0, "in_production": 3, "published": 0, "rejected": 4}}
+{"at": "2026-12-23T03:02:21+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0023 \"THE SMALL BUSINESS TABLE\" -> reserved", "topic": "dan-koe-0023"}
+{"at": "2026-12-23T03:02:24+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0023 \"THE SMALL BUSINESS TABLE\" -> rejected", "topic": "dan-koe-0023"}
+{"at": "2026-12-23T03:02:24+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0024 \"ONE MORE SHIFT\" -> reserved", "topic": "dan-koe-0024"}
+{"at": "2026-12-23T03:02:43+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0024 \"ONE MORE SHIFT\" -> rejected", "topic": "dan-koe-0024"}
+{"at": "2026-12-23T03:02:43+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0025 \"THE GIFT THAT COSTS MORE\" -> reserved", "topic": "dan-koe-0025"}
+{"at": "2026-12-23T03:03:10+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0026 \"THE RECEIPT WALL\" -> reserved", "topic": "dan-koe-0026"}
+{"at": "2026-12-23T03:03:10+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0026 \"THE RECEIPT WALL\" -> rejected", "topic": "dan-koe-0026"}
+{"at": "2026-12-23T03:03:10+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0027 \"THE GAP BETWEEN PAYDAYS\" -> reserved", "topic": "dan-koe-0027"}
+{"at": "2026-12-23T03:12:08+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0025 \"THE GIFT THAT COSTS MORE\" -> in_production", "topic": "dan-koe-0025"}
+{"at": "2026-12-23T03:12:08+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0027 \"THE GAP BETWEEN PAYDAYS\" -> in_production", "topic": "dan-koe-0027"}
