@@ -219,6 +219,12 @@ def check_picture(v):
     return bad
 
 
+def own_boards(js):
+    """A story that paints its own boards without userData.sign is invisible to the engine's sign check (laugh-float)."""
+    m = re.search(r'^(?:function sign\s*\(|const sign\s*=).*?^\}', js, re.M | re.S)
+    return ['story.js paints its own sign boards that the sign check cannot see (no userData.sign)'] if m and 'userData.sign' not in m[0] else []
+
+
 def check_scene(v):
     work = v.tmp / 'story'; shutil.copytree(v.story, work, ignore=shutil.ignore_patterns('work', 'heard.json'))
     rc, out = run([sys.executable, HERE / 'engine' / 'build.py', work])
@@ -235,6 +241,7 @@ def check_scene(v):
     off = [f'{t:.1f} s ({d:.1f})' for t, d in zip(scene['times'], diffs) if d > STILL_DIFF_MAX]
     if len(off) > len(diffs) // 5: bad.append(f'video does not match the scene code at {", ".join(off[:4])}: the framing checks would not be about this video')
     for c in scene['signCut']: bad.append(f"sign \"{c['sign']}\" is {c['why']} at {c['at']} s".replace('\n', ' '))
+    bad += own_boards((v.story / 'story.js').read_text())
     bad += head_cuts(scene['samples']) + blocked(scene['samples'])
     return bad
 
@@ -312,6 +319,7 @@ def selftest():
     assert confirmed('she hid it', ['she hit it', 'she hid it']) == [] and confirmed('she hid it', ['she hat it', 'she hot it'])
     s = [dict(shot=1.0, t=1 + i * .2, near=.5, heads=[dict(who='hart', outX=.5, outY=0, px=150, hidden=0)]) for i in range(3)]
     assert len(head_cuts(s)) == 1 and len(blocked(s)) == 1 and not head_cuts(s[:2])
+    assert own_boards('function sign(a) {\n  box(a);\n}\n') and not own_boards('function sign(a) {\n  b.userData.sign = 1;\n}\n')
     with tempfile.TemporaryDirectory() as d:
         r, v = precheck(Path(d) / 'nothing.mp4', d); assert v is None and r['input'], r
     print('selftest ok')
