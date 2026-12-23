@@ -15,13 +15,11 @@
   "runaway": 2.2,
   "runon": 1
  },
- "duration": 78.01,
+ "duration": 79.61,
  "wps_overall": 3.73,
  "wall_s": 1716,
  "kept": "take0.wav",
- "flagged": [
-  "runon"
- ],
+ "flagged": [],
  "takes": [
   {
    "dur": 77.064,
@@ -88,5 +86,575 @@
    "gen_s": 545.5,
    "rtf": 7.06
   }
- ]
+ ],
+ "joins_min": {
+  "line": 0.35,
+  "inline": 0.25,
+  "db": -30,
+  "quiet_max": -25,
+  "fade": 0.01
+ },
+ "joins_before": [
+  {
+   "k": 11,
+   "join": "shorter. Say",
+   "t": 2.88,
+   "ms": 410,
+   "min_ms": 350,
+   "at": 3.265,
+   "located": true
+  },
+  {
+   "k": 23,
+   "join": "forever. My",
+   "t": 6.76,
+   "ms": 400,
+   "min_ms": 350,
+   "at": 7.2,
+   "located": true
+  },
+  {
+   "k": 33,
+   "join": "hamster. Now",
+   "t": 9.64,
+   "ms": 230,
+   "min_ms": 350,
+   "at": 9.865,
+   "located": true
+  },
+  {
+   "k": 41,
+   "join": "box. Old",
+   "t": 11.42,
+   "ms": 490,
+   "min_ms": 350,
+   "at": 11.915,
+   "located": true
+  },
+  {
+   "k": 55,
+   "join": "shoebox. Grandma",
+   "t": 15.24,
+   "ms": 70,
+   "min_ms": 350,
+   "at": 15.295,
+   "located": true
+  },
+  {
+   "k": 72,
+   "join": "town. And",
+   "t": 19.38,
+   "ms": 460,
+   "min_ms": 350,
+   "at": 19.87,
+   "located": true
+  },
+  {
+   "k": 74,
+   "join": "me? I'm",
+   "t": 20.3,
+   "ms": 320,
+   "min_ms": 250,
+   "at": 20.59,
+   "located": true
+  },
+  {
+   "k": 84,
+   "join": "lied. Not",
+   "t": 23.12,
+   "ms": 240,
+   "min_ms": 250,
+   "at": 23.43,
+   "located": true
+  },
+  {
+   "k": 86,
+   "join": "once. The",
+   "t": 23.92,
+   "ms": 20,
+   "min_ms": 350,
+   "at": 24.04,
+   "located": true
+  },
+  {
+   "k": 101,
+   "join": "pants. One",
+   "t": 27.66,
+   "ms": 310,
+   "min_ms": 350,
+   "at": 28.105,
+   "located": true
+  },
+  {
+   "k": 107,
+   "join": "announcement. \"This",
+   "t": 29.56,
+   "ms": 420,
+   "min_ms": 350,
+   "at": 30.01,
+   "located": true
+  },
+  {
+   "k": 113,
+   "join": "Parade. The",
+   "t": 31.42,
+   "ms": 390,
+   "min_ms": 250,
+   "at": 31.905,
+   "located": true
+  },
+  {
+   "k": 121,
+   "join": "leave.\" Max",
+   "t": 33.62,
+   "ms": 580,
+   "min_ms": 350,
+   "at": 34.03,
+   "located": true
+  },
+  {
+   "k": 132,
+   "join": "fine.\" He",
+   "t": 37.1,
+   "ms": 310,
+   "min_ms": 350,
+   "at": 37.455,
+   "located": true
+  },
+  {
+   "k": 136,
+   "join": "inch. So",
+   "t": 38.38,
+   "ms": 370,
+   "min_ms": 350,
+   "at": 38.705,
+   "located": true
+  },
+  {
+   "k": 144,
+   "join": "back. He",
+   "t": 40.12,
+   "ms": 260,
+   "min_ms": 350,
+   "at": 40.31,
+   "located": true
+  },
+  {
+   "k": 151,
+   "join": "day. \"The",
+   "t": 41.76,
+   "ms": 520,
+   "min_ms": 250,
+   "at": 42.14,
+   "located": true
+  },
+  {
+   "k": 155,
+   "join": "blue. Grass",
+   "t": 43.06,
+   "ms": 370,
+   "min_ms": 250,
+   "at": 43.465,
+   "located": true
+  },
+  {
+   "k": 158,
+   "join": "green.\" Nothing.",
+   "t": 44.22,
+   "ms": 260,
+   "min_ms": 350,
+   "at": 44.61,
+   "located": true
+  },
+  {
+   "k": 159,
+   "join": "Nothing. We",
+   "t": 44.94,
+   "ms": 40,
+   "min_ms": 350,
+   "at": 44.89,
+   "located": true
+  },
+  {
+   "k": 170,
+   "join": "face. On",
+   "t": 47.54,
+   "ms": 280,
+   "min_ms": 350,
+   "at": 47.91,
+   "located": true
+  },
+  {
+   "k": 188,
+   "join": "mayor. Max",
+   "t": 51.2,
+   "ms": 490,
+   "min_ms": 350,
+   "at": 51.595,
+   "located": true
+  },
+  {
+   "k": 197,
+   "join": "tall. The",
+   "t": 53.72,
+   "ms": 570,
+   "min_ms": 350,
+   "at": 54.195,
+   "located": true
+  },
+  {
+   "k": 205,
+   "join": "words?\" And",
+   "t": 56.42,
+   "ms": 180,
+   "min_ms": 350,
+   "at": 56.7,
+   "located": true
+  },
+  {
+   "k": 215,
+   "join": "lied. \"Max",
+   "t": 58.3,
+   "ms": 450,
+   "min_ms": 350,
+   "at": 58.725,
+   "located": true
+  },
+  {
+   "k": 223,
+   "join": "school.\" I",
+   "t": 60.32,
+   "ms": 330,
+   "min_ms": 350,
+   "at": 60.705,
+   "located": true
+  },
+  {
+   "k": 232,
+   "join": "gasped. Then",
+   "t": 62.5,
+   "ms": 380,
+   "min_ms": 350,
+   "at": 63.03,
+   "located": true
+  },
+  {
+   "k": 247,
+   "join": "down. The",
+   "t": 66.5,
+   "ms": 660,
+   "min_ms": 350,
+   "at": 66.98,
+   "located": true
+  },
+  {
+   "k": 256,
+   "join": "stilts. Under",
+   "t": 69.06,
+   "ms": 330,
+   "min_ms": 350,
+   "at": 69.415,
+   "located": true
+  },
+  {
+   "k": 269,
+   "join": "Max. And",
+   "t": 72.12,
+   "ms": 340,
+   "min_ms": 350,
+   "at": 72.59,
+   "located": true
+  },
+  {
+   "k": 282,
+   "join": "leave. So",
+   "t": 75.06,
+   "ms": 510,
+   "min_ms": 350,
+   "at": 75.465,
+   "located": true
+  }
+ ],
+ "joins": [
+  {
+   "k": 11,
+   "join": "shorter. Say",
+   "t": 2.88,
+   "ms": 410,
+   "min_ms": 350,
+   "at": 3.265,
+   "located": true
+  },
+  {
+   "k": 23,
+   "join": "forever. My",
+   "t": 6.76,
+   "ms": 400,
+   "min_ms": 350,
+   "at": 7.2,
+   "located": true
+  },
+  {
+   "k": 33,
+   "join": "hamster. Now",
+   "t": 9.64,
+   "ms": 350,
+   "min_ms": 350,
+   "at": 9.925,
+   "located": true
+  },
+  {
+   "k": 41,
+   "join": "box. Old",
+   "t": 11.54,
+   "ms": 490,
+   "min_ms": 350,
+   "at": 12.035,
+   "located": true
+  },
+  {
+   "k": 55,
+   "join": "shoebox. Grandma",
+   "t": 15.36,
+   "ms": 350,
+   "min_ms": 350,
+   "at": 15.555,
+   "located": true
+  },
+  {
+   "k": 72,
+   "join": "town. And",
+   "t": 19.78,
+   "ms": 460,
+   "min_ms": 350,
+   "at": 20.27,
+   "located": true
+  },
+  {
+   "k": 74,
+   "join": "me? I'm",
+   "t": 20.7,
+   "ms": 320,
+   "min_ms": 250,
+   "at": 20.99,
+   "located": true
+  },
+  {
+   "k": 84,
+   "join": "lied. Not",
+   "t": 23.52,
+   "ms": 250,
+   "min_ms": 250,
+   "at": 23.835,
+   "located": true
+  },
+  {
+   "k": 86,
+   "join": "once. The",
+   "t": 24.33,
+   "ms": 350,
+   "min_ms": 350,
+   "at": 24.615,
+   "located": true
+  },
+  {
+   "k": 101,
+   "join": "pants. One",
+   "t": 28.4,
+   "ms": 350,
+   "min_ms": 350,
+   "at": 28.865,
+   "located": true
+  },
+  {
+   "k": 107,
+   "join": "announcement. \"This",
+   "t": 30.34,
+   "ms": 420,
+   "min_ms": 350,
+   "at": 30.79,
+   "located": true
+  },
+  {
+   "k": 113,
+   "join": "Parade. The",
+   "t": 32.2,
+   "ms": 390,
+   "min_ms": 250,
+   "at": 32.685,
+   "located": true
+  },
+  {
+   "k": 121,
+   "join": "leave.\" Max",
+   "t": 34.4,
+   "ms": 580,
+   "min_ms": 350,
+   "at": 34.81,
+   "located": true
+  },
+  {
+   "k": 132,
+   "join": "fine.\" He",
+   "t": 37.88,
+   "ms": 350,
+   "min_ms": 350,
+   "at": 38.255,
+   "located": true
+  },
+  {
+   "k": 136,
+   "join": "inch. So",
+   "t": 39.2,
+   "ms": 370,
+   "min_ms": 350,
+   "at": 39.525,
+   "located": true
+  },
+  {
+   "k": 144,
+   "join": "back. He",
+   "t": 40.94,
+   "ms": 350,
+   "min_ms": 350,
+   "at": 41.175,
+   "located": true
+  },
+  {
+   "k": 151,
+   "join": "day. \"The",
+   "t": 42.67,
+   "ms": 520,
+   "min_ms": 250,
+   "at": 43.05,
+   "located": true
+  },
+  {
+   "k": 155,
+   "join": "blue. Grass",
+   "t": 43.97,
+   "ms": 370,
+   "min_ms": 250,
+   "at": 44.375,
+   "located": true
+  },
+  {
+   "k": 158,
+   "join": "green.\" Nothing.",
+   "t": 45.13,
+   "ms": 350,
+   "min_ms": 350,
+   "at": 45.565,
+   "located": true
+  },
+  {
+   "k": 159,
+   "join": "Nothing. We",
+   "t": 45.94,
+   "ms": 350,
+   "min_ms": 350,
+   "at": 46.045,
+   "located": true
+  },
+  {
+   "k": 170,
+   "join": "face. On",
+   "t": 48.85,
+   "ms": 350,
+   "min_ms": 350,
+   "at": 49.255,
+   "located": true
+  },
+  {
+   "k": 188,
+   "join": "mayor. Max",
+   "t": 52.58,
+   "ms": 490,
+   "min_ms": 350,
+   "at": 52.975,
+   "located": true
+  },
+  {
+   "k": 197,
+   "join": "tall. The",
+   "t": 55.1,
+   "ms": 570,
+   "min_ms": 350,
+   "at": 55.575,
+   "located": true
+  },
+  {
+   "k": 205,
+   "join": "words?\" And",
+   "t": 57.8,
+   "ms": 350,
+   "min_ms": 350,
+   "at": 58.165,
+   "located": true
+  },
+  {
+   "k": 215,
+   "join": "lied. \"Max",
+   "t": 59.85,
+   "ms": 450,
+   "min_ms": 350,
+   "at": 60.275,
+   "located": true
+  },
+  {
+   "k": 223,
+   "join": "school.\" I",
+   "t": 61.87,
+   "ms": 350,
+   "min_ms": 350,
+   "at": 62.265,
+   "located": true
+  },
+  {
+   "k": 232,
+   "join": "gasped. Then",
+   "t": 64.07,
+   "ms": 380,
+   "min_ms": 350,
+   "at": 64.6,
+   "located": true
+  },
+  {
+   "k": 247,
+   "join": "down. The",
+   "t": 68.07,
+   "ms": 670,
+   "min_ms": 350,
+   "at": 68.555,
+   "located": true
+  },
+  {
+   "k": 256,
+   "join": "stilts. Under",
+   "t": 70.63,
+   "ms": 350,
+   "min_ms": 350,
+   "at": 70.995,
+   "located": true
+  },
+  {
+   "k": 269,
+   "join": "Max. And",
+   "t": 73.71,
+   "ms": 350,
+   "min_ms": 350,
+   "at": 74.185,
+   "located": true
+  },
+  {
+   "k": 282,
+   "join": "leave. So",
+   "t": 76.66,
+   "ms": 510,
+   "min_ms": 350,
+   "at": 77.065,
+   "located": true
+  }
+ ],
+ "padded_s": 1.6
 }
