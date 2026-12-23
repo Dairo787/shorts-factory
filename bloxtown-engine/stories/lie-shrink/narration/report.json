@@ -1,0 +1,92 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2,
+  "runon": 1
+ },
+ "duration": 78.01,
+ "wps_overall": 3.73,
+ "wall_s": 1716,
+ "kept": "take0.wav",
+ "flagged": [
+  "runon"
+ ],
+ "takes": [
+  {
+   "dur": 77.064,
+   "wps": 3.78,
+   "wer": 0.014,
+   "gap": 0.68,
+   "runon": [
+    "in a shoebox. Grandma Rosa",
+    "lied. Not once. The tallest"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "runon"
+   ],
+   "score": 1.7400000000000002,
+   "heard": "In this town, every lie you tell makes you one inch shorter. Say the dog ate your homework, and boom, one inch gone forever. My best friend Max told nine lies about his hamster. Now he's the size of a cereal box. Old Mr. Hale lied on his taxes, and now he lives in a shoebox. Grand Maroza has never told a lie, and she bumps her head on every door in town. And me? I'm exactly five feet tall, because I have never lied. Not once, the tallest man in town is Mayor Grant, and he always wears really long pants. One Monday, he made an announcement. This Saturday is the height parade. The shortest person in town has to leave. Max looked up at me and said, Trust me, I'm fine. He shrank another inch, so we tried to make him grow back. He said only true things all day. The sky is blue, grass is green, nothing. We tried platform shoes, and he fell flat on his face. On Saturday, I hit him in my hood, but he fell out right in front of the mayor. Max stood on the measuring line, three inches tall. The mayor smiled and said, said, any last words, and for the first time in my life I lied. Max is the tallest boy in our school. I dropped an inch and the whole town gasped. Then the mayor laughed so hard that he tripped and his long pants slid down. The tallest man in town was standing on stilts. Under them was the biggest liar in town about as tall as Max, and by his own rule the shortest person in town had to leave. So tell me, how tall would you be?",
+   "file": "take0.wav",
+   "seed": 1000,
+   "gen_s": 629.5,
+   "rtf": 8.17
+  },
+  {
+   "dur": 72.672,
+   "wps": 4.0,
+   "wer": 0.062,
+   "gap": 0.72,
+   "runon": [
+    "life, I lied. \"Max is",
+    "in our school.\" I dropped",
+    "whole town gasped. Then the"
+   ],
+   "rushed_lines": [
+    20,
+    21
+   ],
+   "flags": [
+    "runon"
+   ],
+   "score": 3.12,
+   "heard": "In this town, every lie you tell makes you one inch shorter. Say the dog ate your homework and boom, one inch gone forever. My best friend Max told nine lies about his hamster. Now he's the size of a cereal box. Old Mr. Hale lied on his taxes and now he lives in a shoebox. Grandma Rosa has never told a lie and she bumps her head on every door in town. And me? I'm exactly five feet tall because I have never lied. Not once. The tallest man in town is Mayor Grant. And he always wears really long pants. One Monday he made an announcement. announcement. This Saturday is the height parade. The shortest person in town has to leave. Max looked up at me and said, Trust me, I'm fine. He shrank another inch. So we tried to make him grow back. He said, Only true things all day. The sky is blue. Grass is green. Nothing. We tried platform shoes and he fell flat on his face. On Saturday, I hit him in my hood, but he fell out right in front of the mayor. Max stood on the measuring line, three inches tall. The mayor smiled and said, Any last words? And for the first time in my life, I whole town gasp. Then the mayor laughed so hard that he tripped and his long pants slid down, the tallest man in town was standing on stilts. Under them was the biggest liar in town about as tall as Max, and by his own rule the shortest person in town had to leave. So tell me, how tall would you be?",
+   "file": "take1.wav",
+   "seed": 1001,
+   "gen_s": 514.0,
+   "rtf": 7.07
+  },
+  {
+   "dur": 77.235,
+   "wps": 3.77,
+   "wer": 0.017,
+   "gap": 0.58,
+   "runon": [
+    "in a shoebox. Grandma Rosa",
+    "really long pants. One Monday,",
+    "tall as Max. And by"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "runon"
+   ],
+   "score": 2.07,
+   "heard": "In this town, every lie you tell makes you one inch shorter. Say the dog ate your homework, and boom, one inch gone forever. My best friend Max told nine lies about his hamster. Now he's the size of a cereal box. Old Mr. Hale lied on his taxes, and now he lives in a shoebox. Grand Maroza has never told a lie, and she bumps her head on every door in town. And me? I'm exactly five feet tall because I have never lied. Not once. The tallest man in town is Mayor Grant, and he always wears really long pants. One Monday he made an announcement. This Saturday is the height parade. The shortest person in town has to leave. Max looked up at me and said, Trust me, I'm fine. He shrank another inch. So we tried to make him grow back. He said, only true things all day. The sky is blue, grass is green. Nothing. We tried platform shoes and he fell flat on his face. On Saturday, I hid him in my hood, but he fell out right in front of the mayor. Max stood on the measuring line, three inches tall. The mayor smiled and said, said, and he last words, and for the first time in my life, I lied, Max is the tallest boy in our school. I dropped an inch, and the whole town gasped. Then the mayor laughed so hard that he tripped, and his long pants slid down. The tallest man in town was standing on stilts. Under them was the biggest liar in town, about as tall as Max and by his own rule the shortest person in town had to leave. So tell me how tall would you be?",
+   "file": "take2.wav",
+   "seed": 1002,
+   "gen_s": 545.5,
+   "rtf": 7.06
+  }
+ ]
+}
