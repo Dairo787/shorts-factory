@@ -21,7 +21,8 @@ owner-supplied soundtrack "Numbers" by TEMPOREX (`music/`).
   `--at shots` it writes one still per shot.
 - `engine/build.py`: copies the engine and `story.js` into `stories/<slug>/work/` and prints the duration.
 - `voice/qwen_adam.py`: the Adam voice (Qwen3-TTS 0.6B Base clone of the owner's reference clip) on the runner CPU. It
-  works one sentence at a time, checks each take with whisper (WER, pace, runaway) and keeps the best of up to 4 takes.
+  reads the whole script in one generation (like the old roblox-town Inch voice; per-sentence calls made audible pauses
+  and stopped after "Mr."), checks each take with whisper (WER, pace, runaway, run-ons) and keeps the best of up to 3.
 - `make.sh <slug>`: build, render at 30 fps, mix, mux with loudnorm -14 LUFS, then the contact sheet and checks. Output
   goes to `out/<slug>.mp4`, `.sheet.jpg` and `.report.json`.
 
