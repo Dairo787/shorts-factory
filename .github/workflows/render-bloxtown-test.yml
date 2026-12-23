@@ -10,6 +10,7 @@ on:
       slug: { description: 'story folder in bloxtown-engine/stories/', required: true, default: 'porch-light' }
       voice: { description: 'qwen-adam (approved voice) | kokoro-daniel | kokoro-fenrir-michael (free stand-ins)', required: true, default: 'qwen-adam' }
       mode: { description: 'full | narrate (voice only, kept in the repo) | bench (Qwen speed test only) | stills (a few frames, silent stand-in timing) | music (find the melody-only loop of the soundtrack)', required: true, default: 'full' }
+      fault: { description: 'breakdown test only: render | disk | sound (breaks the run on purpose)', required: false, default: '' }
       at: { description: "stills mode: 'shots' (one per shot) or times in seconds, comma separated", required: false, default: 'shots' }
 permissions: { contents: write }
 concurrency: { group: 'render-bloxtown-test-${{ inputs.mode }}-${{ inputs.slug }}', cancel-in-progress: false, queue: max }
@@ -97,10 +98,28 @@ jobs:
           DUR=$(python3 bloxtown-engine/engine/build.py $D)
           node bloxtown-engine/engine/render.mjs $D/work out/stills 0 --at "${{ inputs.at }}"
           ffmpeg -v error -y -pattern_type glob -i 'out/stills/*.jpg' -vf "scale=270:480,tile=8x5" out/$S.stills.jpg
+      - name: breakdown test (break this run on purpose)
+        if: inputs.fault != ''
+        run: |
+          case "${{ inputs.fault }}" in
+            render) echo 'throw new Error("breakdown test: forced render failure");' >> $D/story.js ;;
+            sound) rm bloxtown-engine/music/numbers-loop.m4a ;;
+            disk) free=$(df --output=avail -B1M . | tail -1); sudo fallocate -l $((free - 20))M /fill.bin; df -h . ;;
+            *) echo "::error::unknown fault"; exit 1 ;;
+          esac
       - name: render (length, loudness, peak, sync checks)
         if: inputs.mode == 'full'
         env: { CHROME_PATH: /usr/bin/google-chrome }
         run: bash bloxtown-engine/make.sh $S
+      # Pre-publish check of the finished video (bloxtown-engine/precheck.py). The verdict goes into the artifact only, not
+      # into this public log. No check.json in the artifact = BLOCK.
+      - name: pre-publish check
+        if: success() && inputs.mode == 'full'
+        env: { CHROME_PATH: /usr/bin/google-chrome }
+        run: |
+          python3 bloxtown-engine/precheck.py --transcribe $D/narration/voice.wav $D/narration/heard.json
+          python3 bloxtown-engine/precheck.py out/$S.mp4 --story $D --json out/$S.check.json > /dev/null 2>&1 || true
+          test -s out/$S.check.json
       # The repo is public: results are NOT put in a public release (the video carries the song "Numbers"). They go to a
       # run artifact that only lives 2 days (download: gh run download <run> -R Dairo787/shorts-factory). The song-only
       # files of mode=music (loop preview, instrumental) are never uploaded.
@@ -108,7 +127,8 @@ jobs:
         if: success() && inputs.mode != 'bench' && inputs.mode != 'narrate'
         run: |
           mkdir -p result
-          cp out/$S.mp4 out/$S.sheet.jpg out/$S.stills.jpg out/$S.report.json out/$S.loop.json result/ 2>/dev/null || true
+          cp out/$S.mp4 out/$S.sheet.jpg out/$S.stills.jpg out/$S.report.json out/$S.loop.json out/$S.check.json result/ 2>/dev/null || true
+          cp $D/narration/heard.json result/$S.heard.json 2>/dev/null || true
           cp $D/narration/report.json result/$S.narration.json 2>/dev/null || true
           ls -la result
       - uses: actions/upload-artifact@v4
