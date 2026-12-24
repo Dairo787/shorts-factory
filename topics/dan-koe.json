@@ -872,7 +872,7 @@
    "idea": "A character carries two bags home: one full of habits that drain money, the other full of tools that build it. The ending shows the second bag was lighter to carry but heavier in value.",
    "hook": "Two bags are lifted from the floor, one glowing and one cold.",
    "subarea": "good habits / investing in yourself",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:44:47+00:00",
    "source": {
     "provider": "openai",
@@ -885,6 +885,16 @@
      "at": "2026-12-19T07:44:47+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074447"
+    },
+    {
+     "at": "2026-12-24T03:02:37+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-24T03:20:39+00:00",
+     "status": "in_production",
+     "note": "story the-lighter-bag"
     }
    ]
   },
@@ -894,7 +904,7 @@
    "idea": "A faceless worker keeps saying yes to tiny favors at night until the table fills with unpaid receipts and the warm lamp light thins out. The payoff is realizing every small favor was a hidden bill, and the final shot shows them closing one task to protect their time.",
    "hook": "A hand slides one more glowing receipt onto a crowded table.",
    "subarea": "boundaries and time protection",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -907,6 +917,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-24T03:02:37+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-24T03:03:04+00:00",
+     "status": "rejected",
+     "note": "too close to one-good-hour (evening hours drained, then one reclaimed) and the favour requests need words to read; wordless clarity is weak"
     }
    ]
   },
@@ -916,7 +936,7 @@
    "idea": "Two neighbors start with the same room, but one buys bright showpieces while the other buys simple tools and storage. By the end, the flashy room dims under debt while the practical room glows with calm, useful wealth.",
    "hook": "Split-screen: one room fills with gold decor, the other with a tool box and shelf.",
    "subarea": "spending choices and lifestyle inflation",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -929,6 +949,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-24T03:03:04+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-24T03:03:07+00:00",
+     "status": "rejected",
+     "note": "too close to looking-rich (two neighbours, one buys the look on debt, one buys what is useful)"
     }
    ]
   },
@@ -938,7 +968,7 @@
    "idea": "A small home shelf slowly transforms from empty wood into a lined-up set of products, invoices, and growing stacks of cash under amber light. The payoff is a visual lesson that one system, not one lucky sale, creates a business.",
    "hook": "An empty shelf appears beside a single label maker and one small box.",
    "subarea": "business systems and small business",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -951,6 +981,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-24T03:03:07+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-24T03:03:10+00:00",
+     "status": "rejected",
+     "note": "a system being built was the previous run's shape (the-gap), and a home shelf of stock with sales is too close to the-second-light"
     }
    ]
   },
@@ -960,7 +1000,7 @@
    "idea": "A figure stands at a night kiosk with only a few coins, then chooses between a flashy snack, a simple refill, and keeping one coin back. The ending shows the remaining coin unlocking a better tomorrow, proving discipline starts in tiny moments.",
    "hook": "A nearly empty wallet opens under a street lamp.",
    "subarea": "self-control and delayed gratification",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -973,6 +1013,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-24T03:03:10+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-24T03:03:14+00:00",
+     "status": "rejected",
+     "note": "a hard decision at a night snack kiosk: same shape as the previous run (the-gift) and too close to the-loop (nightly snack shop)"
     }
    ]
   },
@@ -982,7 +1032,7 @@
    "idea": "Each ignored bill returns the next night as a larger, colder shadow covering more of the room. The payoff is a clear warning that delay makes every problem heavier, while paying early keeps the room warm and open.",
    "hook": "A small bill slips under a door and leaves a cold shadow behind.",
    "subarea": "debt and consequences",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -995,6 +1045,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-24T03:03:14+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-24T03:20:39+00:00",
+     "status": "in_production",
+     "note": "story pay-it-small"
     }
    ]
   },

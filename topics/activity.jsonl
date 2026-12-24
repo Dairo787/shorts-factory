@@ -445,3 +445,15 @@
 {"at": "2026-12-23T08:51:58+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0002 \"The Floating Bridge That Appears One Section At A Time\" -> reserved", "topic": "minecraft-0002"}
 {"at": "2026-12-23T09:15:18+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0002 \"The Floating Bridge That Appears One Section At A Time\" -> in_production", "topic": "minecraft-0002"}
 {"at": "2026-12-23T09:37:58+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "minecraft", "message": "caption saved for concrete-bridge-floats.mp4: \"A highway can float when the water is deep enough\"", "usd": 0.0006}
+{"at": "2026-12-24T03:02:37+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0028 \"THE LIGHTER PACK\" -> reserved", "topic": "dan-koe-0028"}
+{"at": "2026-12-24T03:02:37+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0029 \"The Silent Invoice\" -> reserved", "topic": "dan-koe-0029"}
+{"at": "2026-12-24T03:03:04+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0029 \"The Silent Invoice\" -> rejected", "topic": "dan-koe-0029"}
+{"at": "2026-12-24T03:03:04+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0030 \"Borrowed Glamour\" -> reserved", "topic": "dan-koe-0030"}
+{"at": "2026-12-24T03:03:07+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0030 \"Borrowed Glamour\" -> rejected", "topic": "dan-koe-0030"}
+{"at": "2026-12-24T03:03:07+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0031 \"The Shelf That Pays\" -> reserved", "topic": "dan-koe-0031"}
+{"at": "2026-12-24T03:03:10+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0031 \"The Shelf That Pays\" -> rejected", "topic": "dan-koe-0031"}
+{"at": "2026-12-24T03:03:10+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0032 \"The Empty Wallet Test\" -> reserved", "topic": "dan-koe-0032"}
+{"at": "2026-12-24T03:03:14+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0032 \"The Empty Wallet Test\" -> rejected", "topic": "dan-koe-0032"}
+{"at": "2026-12-24T03:03:14+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0033 \"Late Fees in the Shadows\" -> reserved", "topic": "dan-koe-0033"}
+{"at": "2026-12-24T03:20:39+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0028 \"THE LIGHTER PACK\" -> in_production", "topic": "dan-koe-0028"}
+{"at": "2026-12-24T03:20:39+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0033 \"Late Fees in the Shadows\" -> in_production", "topic": "dan-koe-0033"}
