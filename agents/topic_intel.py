@@ -113,6 +113,7 @@ SYSTEM = ('You are the topic researcher for one short-form video channel (YouTub
 # BloxTown has its own generator prompt and a second editor call that rejects weak ideas (owner, 2026-12-24). Other
 # channels are unchanged. The standard itself is in topics/briefs/roblox-in-this-town.md, which both calls read.
 BLOXTOWN = 'roblox-in-this-town'
+BT_MODEL = 'gpt-6.1-terra'  # invention and judging need more than the default mini model
 BT_SYSTEM = ('You are a creative storyteller inventing ideas for BloxTown, short narrated Roblox stories about towns with one '
              'unusual rule. You start from a moment an ordinary viewer has lived (something annoying, embarrassing, unfair, '
              'tempting or secretly wished for), turn it into one clear town rule, and then play it forward: who abuses it, who '
@@ -144,7 +145,8 @@ def bloxtown_task(n: int) -> str:
             'one idea in five a completely unusual concept. No two ideas with the same mechanic (for example "do X and your '
             'body changes" counts as one mechanic). For each: title (starts "In This Town, ", states the rule in plain words, '
             'under 70 characters), idea (three sentences: the everyday feeling it comes from; how it escalates between named '
-            'characters; the surprising ending), hook (the first narrated sentence, starting "In this town, "), subarea (the area).')
+            'characters; the surprising ending: a concrete event that turns the rule on someone, never a lesson or a cute '
+            'wrap-up), hook (the first narrated sentence, starting "In this town, "), subarea (the area).')
 
 
 def judge(proposals: list[dict], verdicts: list[dict], n: int) -> tuple[list[dict], list[tuple[dict, str]]]:
@@ -173,11 +175,11 @@ def request(style: str, q: dict, n: int = BATCH) -> list[dict]:
             "object or metaphor (a jar, a clock, a door...) in more than 2 topics, and no two topics with the same core idea. "
             "For each: title (the working video title in Title Case, not capitals, under 70 characters), idea (two sentences: what the video shows and the payoff), hook (the "
             "first-second hook or opening image), subarea (which part of the niche it covers).")
-    system = SYSTEM
+    system, model = SYSTEM, oai.MODEL
     if style == BLOXTOWN:
-        system = BT_SYSTEM
+        system, model = BT_SYSTEM, BT_MODEL
         user = user[:user.index('TASK:')] + bloxtown_task(min(2 * n, BATCH))
-    out, rec = oai.ask(f'topics:{style}', system, user, SCHEMA)
+    out, rec = oai.ask(f'topics:{style}', system, user, SCHEMA, model=model)
     log('request', style, f'received {len(out["topics"])} ideas from {rec["model"]}', tokens=rec['input_tokens'] + rec['output_tokens'], usd=rec['usd'], response_id=rec['response_id'])
     ideas = [dict(p, _source={'provider': 'openai', 'model': rec['model'], 'response_id': rec['response_id']}) for p in out['topics']]
     if style != BLOXTOWN:
@@ -185,7 +187,7 @@ def request(style: str, q: dict, n: int = BATCH) -> list[dict]:
     known = [t['title'] for t in q['topics']] + made_titles(style)
     listing = '\n'.join(f"{i}. {p['title']} | {p['idea']}" for i, p in enumerate(ideas, 1))
     edit, erec = oai.ask(f'topics-edit:{style}', BT_EDITOR,
-                         f"CHANNEL BRIEF\n{brief}\n\nEXISTING TOPICS\n" + '\n'.join(known) + f'\n\nCANDIDATES\n{listing}', EDIT_SCHEMA)
+                         f"CHANNEL BRIEF\n{brief}\n\nEXISTING TOPICS\n" + '\n'.join(known) + f'\n\nCANDIDATES\n{listing}', EDIT_SCHEMA, model=BT_MODEL)
     keep, drop = judge(ideas, edit['verdicts'], n)
     log('review', style, f'editor kept {len(keep)} of {len(ideas)} ideas', usd=erec['usd'], response_id=erec['response_id'],
         rejected=[{'title': p['title'], 'why': why} for p, why in drop])
