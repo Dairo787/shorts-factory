@@ -1,0 +1,111 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2,
+  "runon": 1
+ },
+ "tempo": 0.947,
+ "duration": 57.73,
+ "wps_overall": 3.66,
+ "wall_s": 1289,
+ "kept": "take1.wav",
+ "flagged": [
+  "runon"
+ ],
+ "takes": [
+  {
+   "dur": 55.707,
+   "wps": 3.79,
+   "wer": 0.033,
+   "gap": 0.64,
+   "runon": [
+    "number goes up. Trip in",
+    "had a ninety. I had",
+    "said one hundred. Suddenly everyone",
+    "for my autograph. I got",
+    "I was busy. By Friday",
+    "with his rocks. Then my",
+    "hood said meow. A tiny",
+    "there all week. It jumped",
+    "the kitten's score. I was",
+    "followed the cat. Everybody except",
+    "Everybody except Gus. He slid",
+    "his best rock. My number",
+    "up to three. The next",
+    "in her hood. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "runon"
+   ],
+   "score": 5.53,
+   "heard": "In this town, everyone has a popularity score floating over their head. Tell one good joke and boom, your number goes up. Trippin' the lunch line and everybody watches it drop. Brooke had a 90. I had a two and one of those points was my mom. My only friend was Gus who had a one because he collects rocks. Then on Monday, I walked into school and my number said 100. Suddenly, everyone wanted to be my friend. Brooke saved me a seat. The team picked me first. A teacher asked for my autograph. I got so cool that I told Gus I was busy by Friday. I had my own table and Gus sat alone with his rocks Then my hood said meow a tiny kitten had been sleeping in there all week It jumped out and the number jumped out with it. It was the kitten score I was back to a two and everybody followed the cat everybody except Gus He slid over and gave me his best rock my number went up to three the next day Brooke wanted a hundred two so she came to school with a skunk in her hood So tell me who would sit with you at a two?",
+   "file": "take0.wav",
+   "seed": 1000,
+   "gen_s": 479.1,
+   "rtf": 8.6
+  },
+  {
+   "dur": 53.717,
+   "wps": 3.93,
+   "wer": 0.024,
+   "gap": 0.74,
+   "runon": [
+    "had a ninety. I had",
+    "said one hundred. Suddenly everyone"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "runon"
+   ],
+   "score": 1.8399999999999999,
+   "heard": "In this town, everyone has a popularity score floating over their head. Tell one good joke and boom, your number goes up. Trip in the lunch line and everybody watches it drop, Brooke had a 90. I had a two and one of those points was my mom. My only friend was Gus who had a one because he collects rocks. Then on Monday, I walked into school and my number said 100. Suddenly, everyone wanted to be my friend. Brooke saved me a seat. The team picked me first. A teacher asked for my autograph. I got so cool that I told Gus I was busy. busy. By Friday I had my own table and Gus sat alone with his rocks. Then my hood said, meow, a tiny kitten had been sleeping in there all week. It jumped out and the number jumped out with it. It was the kitten's score. I was back to a two and everybody followed the cat. Everybody except Gus. He slid over and gave me his best rock. My number went up to three. The next day, Brooke wanted a hundred two. So she came to school with a skunk in her hood. So tell me, who would sit with you at a two?",
+   "file": "take1.wav",
+   "seed": 1001,
+   "gen_s": 407.4,
+   "rtf": 7.58
+  },
+  {
+   "dur": 50.564,
+   "wps": 4.17,
+   "wer": 0.038,
+   "gap": 0.62,
+   "runon": [
+    "number goes up. Trip in",
+    "had a ninety. I had",
+    "said one hundred. Suddenly everyone",
+    "me a seat. The team",
+    "I was busy. By Friday",
+    "hood said meow. A tiny",
+    "there all week. It jumped",
+    "the kitten's score. I was",
+    "followed the cat. Everybody except",
+    "Everybody except Gus. He slid",
+    "his best rock. My number",
+    "up to three. The next",
+    "in her hood. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "runon"
+   ],
+   "score": 5.279999999999999,
+   "heard": "In this town, everyone has a popularity score floating over their head, tell one good joke, and boom, your number goes up. Trippin' the lunch line and everybody watches it drop, Brooke had a 90. I had a two, and one of those points was my mom. My only friend was Gus, who had a one, because he collects rocks. Then on Monday, I walked into school, and my number said 100 suddenly everyone wanted to be my friend. Brooke saved me a seat, the team picked me first, a teacher asked for my autograph. I got so cool that I told Gus I was busy. By Friday I had my own table and Gus sat alone with his rocks. Then my hood said me out a tiny kitten had been sleeping in there all week It jumped out and the number jumped out with it. It was the kitten's score I was back to a two and everybody followed the cat everybody except Gus He slid over and gave me his best rock my number went up to three the next day Brooke wanted a hundred two so she came to school with a skunk in her hood So tell me who would sit with you at a two",
+   "file": "take2.wav",
+   "seed": 1002,
+   "gen_s": 383.4,
+   "rtf": 7.58
+  }
+ ]
+}
