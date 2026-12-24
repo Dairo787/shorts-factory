@@ -179,11 +179,12 @@ const hole = group(win8, 0, 0, .18); { box(hole, flat('#14182a'), 0, 0, 0, 2.2, 
 const shards = [...Array(10)].map(() => box(sets.home, plastic('#cfeaff', { rough: .1 }), 0, 0, 0, .55, .55, .08));
 const ding = bubble('home', 'DING!', -3.2, 7.6, -4.6, 3.4, W(0, 'parents'), W(0, 'every') - .06);
 const brushed = bubble('home', 'I BRUSHED!', -3.0, 6.9, -2.6, 4.6, L(1), W(1, 'boom'));
-const ding1 = bubble('home', 'DING!', 2.6, 8.0, -3.0, 3.2, W(1, 'boom'), L(2));
+const ding1 = bubble('home', 'DING!', 2.6, 8.0, -3.0, 3.2, W(1, 'ding'), L(2));
 const q1 = bubble('home', '?', 0, 7.0, -1.6, 2.4, W(3, 'question'), L(4));
 const q2 = bubble('home', 'DID I BRUSH\nMY TEETH?', -2.9, 7.0, -3.4, 4.8, L(4), W(4, 'did', 2));
 const q3 = bubble('home', 'DID I EAT\nTHE CAKE?', -2.9, 7.0, -3.4, 4.8, W(4, 'did', 2), L(5));
 const ding2 = bubble('home', 'DING!', 1.8, 7.8, -4.6, 3.2, W(7, 'went'), W(7, 'sam') - .14);
+const ding3 = bubble('home', 'DING!', -1.6, 7.6, -3.0, 2.8, L(14), W(14, 'that'));
 
 // ------------------------------------------------------------ action
 const SEAT = { sam: [-3.2, -4.9], mom: [0, -5.0], dad: [3.2, -4.9] };
@@ -254,7 +255,20 @@ S(L(12), 'home', { fit: ['sam', anchor('home', 6.9, 1.4, -3.0, 2, 2)], yaw: -12,
 S(W(12, 'crash') - .1, 'home', { pos: [2.4, 6.2, 8.0], look: [8.2, 5.6, -11.6], pos2: [2.8, 6.2, 7.0], fov: 42 }, { tag: 'crash, the window' });
 S(L(13), 'home', { fit: ['mom', 'sam'], yaw: 0, height: 1.6, fov: 42, move: 'push' }, { tag: 'just tell me the truth' });
 S(W(13, 'you') - .05, 'home', { fit: ['mom'], yaw: -30, height: .8, fov: 38, move: 'push' }, { tag: 'you will not be in trouble' });
-S(L(14), 'home', { fit: ['sam'], yaw: 22, height: .8, fov: 40, move: 'push' }, { tag: 'ding on Sam\'s phone' });
+S(L(14), 'home', { fit: ['sam', ding3], yaw: 22, height: .8, fov: 40, move: 'push' }, { tag: 'ding on Sam\'s phone' });
 S(W(14, 'your') - .1, 'p6', ins(), { tag: 'MOM LIED' });
 S(W(14, 'lied') - .02, 'home', { fit: ['sam', 'mom'], yaw: 4, height: 1.4, fov: 42, move: 'push' }, { tag: 'caught' });
 S(L(15), 'home', { on: 'B', at: 'chest', size: 'full', zoom: 1.15, side: 0, move: 'push', amt: .06, height: .8, lookY: .2 }, { tag: 'B asks the viewer' });
+
+// ------------------------------------------------------------ sound effects
+const { cue } = window.BT;
+const ping = (t, db = -6) => cue(t, 'ding', { db });
+ping(.02); ping(W(0, 'parents')); ping(W(1, 'ding'));
+[0, .16, .32].forEach((d) => cue(W(2, 'forty') + d, 'ding', { db: -14, rate: 1.12 }));   // forty alerts
+['tablet', 'bike', 'pillow'].forEach((w) => cue(W(2, w), 'tap', { db: -9 }));            // the red crosses
+cue(W(6, 'puppy'), 'dog_pant', { db: -12 });
+ping(W(7, 'went'));
+ping(W(10, 'ding')); ping(W(10, 'ding', 2));
+cue(W(12, 'dropped') + Math.max(.3, (W(12, 'crash') - W(12, 'dropped')) * .5), 'thud', { db: -8 });   // the ball hits the floor
+cue(W(12, 'crash'), 'glass_break', { db: -5 });
+ping(L(14));

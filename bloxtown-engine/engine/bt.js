@@ -37,9 +37,10 @@
 //           or cam: { fit: [sign, 'actor', ...], yaw, height, fov } frames all of them whole (use it whenever a sign is the point).
 //  signs    sign(set, text, x, y, z, w, h, { ink, bg, size, posts, ry, draw }) a painted board. Owner rule: a sign on screen is
 //           shown whole; render.mjs stops a full render if any shot cuts a sign with the frame edge (shot option allowCut: true).
-//  sound    (NOT in the mix since 2026-12-20: owner rule, only the narration and the Numbers loop. Kept for timing only.)
-//           sfx(t, kind, gain=1) kinds: step-grass step-wood step-path knock creak click hum bell whoosh pop birds crickets
-//           (ambiences by look are automatic: crickets at night, birds in the morning). __sfx is read by render.mjs.
+//  sound    cue(t, name, { db: -9, rate: 1, dur }) = a recorded sound effect in the mix (owner rule 2026-12-24). t comes from
+//           at()/word anchors or the on-screen event's time; name is a key of bloxtown-engine/sfx/sfx.json; db is the level
+//           against the speaking voice (never louder than -4); rate 2 = an octave up and half as long; dur cuts it (s).
+//           sfx(t, kind) and the automatic footsteps/clicks/ambiences are NOT mixed; they are kept for timing only.
 //  overlays caption = one spoken word at a time (automatic from the narration). flash(t). No fade at the end (the video loops on replay).
 import * as THREE from 'three';
 
@@ -456,6 +457,8 @@ function propFor(kind, armR, armL, waist) {
 
 // ------------------------------------------------------------ actions -> per-frame pose
 const sfxList = [];
+const cues = [];   // recorded sound effects the story asks for; audio.py mixes these and only these
+function cue(t, name, o = {}) { if (!(t >= 0 && t < DUR)) throw new Error(`cue ${name} at ${t}: outside the video`); cues.push({ t: +t.toFixed(3), name, ...o }); }
 function sfx(t, kind, gain = 1, o = {}) { if (t >= 0 && t <= DUR + .5) sfxList.push({ t: +t.toFixed(3), kind, gain, ...o }); }
 const WALK = { walk: 7, run: 13 };
 function act(a, list) {
@@ -802,6 +805,7 @@ function finish() {
   for (const x of sfxList) { const sh = activeShot(x.t); const st = x.who ? rootAt(actors[x.who], x.t)?.set : x.set; x.onScreen = !st || st === sh.set; if (!x.onScreen) x.gain *= x.who ? 0 : .35; }
   window.__sfx = sfxList.filter((x) => x.kind !== 'crickets' && x.kind !== 'birds' && x.gain > 0).sort((a, b) => a.t - b.t);
   window.__amb = spans;
+  window.__cues = cues.sort((a, b) => a.t - b.t);
   window.__shots = shots.map((s) => ({ t: +s.t.toFixed(3), set: s.set, look: s.look, tag: s.tag || '' }));
   window.__stats = { shots: shots.length, meanShot: +(DUR / shots.length).toFixed(2), sfx: window.__sfx.length, actors: Object.keys(actors).length, sets: Object.keys(sets).length };
   window.__signCut = signCheck();
@@ -812,4 +816,4 @@ function finish() {
 
 window.BT = { fitText, THREE, scene, camera, renderer, words, DUR, at, lineStart, lineEnd, lineWords, nLines, clamp, lerp, smooth, easeIO, hash, rnd, V, DEG,
   plastic, canvasTex, noiseTex, box, cyl, sph, glow, pool, place, sets, street, house, shop, tree, lamp, fence, car, room, armchair, tableLamp, person, actors, act, porchLight, door, windowLight, move,
-  shot, flash, sfx, LOOKS, finish, sign, walkMat, roadMat, grassMat, shade };
+  shot, flash, sfx, cue, LOOKS, finish, sign, walkMat, roadMat, grassMat, shade };

@@ -30,6 +30,17 @@ Rules of thumb taken from the owner's example script:
 Music: the video length is rounded up to whole bars of the Numbers loop and has no fade, so a replay carries the melody
 on from its start (build.py, audio.py).
 
+Sound effects (owner rule, 2026-12-24: "Implement sound effects wherever applicable in future videos as well"): every
+story declares cues in story.js wherever something on screen or in the narration makes a sound: a ding or notification,
+a door, an alarm, a knock, something popping in or out, coins, glass, wind, a thud. Not on every shot or word, and none
+where the story says it is silent ("No ding").
+- `const { cue } = window.BT;` then `cue(at('ding'), 'ding', { db: -6 })`. Take t from the word (`at`, `lineStart`) or
+  from the same expression that shows the object, so sound, word and picture land together.
+- Levels are against the speaking voice: -6 for the sound the story is about, -8 to -14 for the rest. The mix never goes
+  above -4, so the voice stays loudest.
+- Names are in `sfx/sfx.json` (recorded, CC0). Need another sound: add a recorded file there with its license and source.
+- `stills` runs do not mix sound. After a full render, `<slug>.report.json` lists every effect with its time and level.
+
 Signs (owner rule, 2026-12-22): a sign on screen is shown whole, never cut by the frame edge. Use the engine's
 `sign()` and frame the shot that is about a sign with `cam: { fit: [sign, 'actor', ...], yaw }`. render.mjs lists every
 sign the frame cuts (SIGN CUT lines, also in stills runs) and refuses a full render while any is left; a shot may opt

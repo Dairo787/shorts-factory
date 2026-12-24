@@ -262,3 +262,15 @@ S(L(14), 'bed', { fit: ['B', anchor('bed', -.8, 2.6, -5, 11, 3)], yaw: 0, height
 S(W(14, 'number') - .05, 'bed', { pos: [0, 7.4, 13], look: [0, 4.2, -4.8], pos2: [0, 7, 11.4], fov: 44 }, { tag: 'a number over the mattress' });
 S(L(15), 'bed', { pos: [0, 6.6, 13], look: [0, 4.8, -4.8], pos2: [0, 6.4, 12], fov: 44 }, { tag: 'nine million' });
 S(L(16), 'bed', { on: 'B', at: 'chest', size: 'full', zoom: 1.15, side: 0, move: 'push', amt: .06, height: .8, lookY: .2 }, { tag: 'B asks the viewer' });
+
+// ------------------------------------------------------------ sound effects
+const { cue } = window.BT;
+cue(W(1, 'boom'), 'coins', { db: -8 });                                                  // found a dollar, number goes up
+cue(W(3, 'held'), 'whoosh', { db: -12 });                                                // the cardboard sign goes up
+[0, .22, .45, .7].forEach((d, i) => cue(W(7, 'ordered') - .1 + d, 'plate', { db: -12, rate: 1 + .08 * i }));   // lobsters land
+cue(W(8, 'came'), 'paper', { db: -9 });                                                  // the bill
+cue(W(9, 'wind'), 'wind', { db: -10 });
+cue(W(10, 'flew'), 'whoosh', { db: -8 }); cue(W(10, 'so'), 'whoosh', { db: -8, rate: .9 });
+[0, .5, 1.3].forEach((d, i) => cue(L(12) + .1 + d, i % 2 ? 'clink' : 'plate', { db: -13 }));   // washing dishes
+cue(W(13, 'gave'), 'coins', { db: -12 });
+cue(W(14, 'number'), 'ding', { db: -11 });                                               // the number over the mattress

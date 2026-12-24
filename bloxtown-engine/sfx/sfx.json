@@ -1,0 +1,80 @@
+{
+ "ding": {
+  "file": "ding.wav",
+  "license": "CC0",
+  "source": "Kenney (kenney.nl) kenney_impact-sounds, Creative Commons CC0 (License.txt in the zip)",
+  "made": "impactBell_heavy_001.ogg played at 2.2x (phone notification pitch)"
+ },
+ "glass_break": {
+  "file": "glass_break.wav",
+  "license": "CC0",
+  "source": "Kenney (kenney.nl) kenney_impact-sounds, Creative Commons CC0 (License.txt in the zip)",
+  "made": "six impactGlass heavy/light hits layered over 0.45 s"
+ },
+ "thud": {
+  "file": "thud.wav",
+  "license": "CC0",
+  "source": "Kenney (kenney.nl) kenney_impact-sounds, Creative Commons CC0 (License.txt in the zip)",
+  "made": "lib/kenney/impactSoft_medium_000.wav: leading silence cut"
+ },
+ "tap": {
+  "file": "tap.wav",
+  "license": "CC0",
+  "source": "Kenney (kenney.nl) kenney_impact-sounds, Creative Commons CC0 (License.txt in the zip)",
+  "made": "lib/kenney/impactGeneric_light_000.wav: leading silence cut"
+ },
+ "plate": {
+  "file": "plate.wav",
+  "license": "CC0",
+  "source": "Kenney (kenney.nl) kenney_impact-sounds, Creative Commons CC0 (License.txt in the zip)",
+  "made": "lib/kenney/impactPlate_light_000.wav: leading silence cut"
+ },
+ "clink": {
+  "file": "clink.wav",
+  "license": "CC0",
+  "source": "Kenney (kenney.nl) kenney_impact-sounds, Creative Commons CC0 (License.txt in the zip)",
+  "made": "lib/kenney/impactGlass_light_000.wav: leading silence cut"
+ },
+ "coins": {
+  "file": "coins.wav",
+  "license": "CC0",
+  "source": "Kenney (kenney.nl) kenney_rpg-audio, Creative Commons CC0 (License.txt in the zip)",
+  "made": "lib/kenney/handleCoins.wav: leading silence cut"
+ },
+ "paper": {
+  "file": "paper.wav",
+  "license": "CC0",
+  "source": "Kenney (kenney.nl) kenney_rpg-audio, Creative Commons CC0 (License.txt in the zip)",
+  "made": "lib/kenney/bookFlip1.wav: leading silence cut"
+ },
+ "cloth": {
+  "file": "cloth.wav",
+  "license": "CC0",
+  "source": "Kenney (kenney.nl) kenney_rpg-audio, Creative Commons CC0 (License.txt in the zip)",
+  "made": "lib/kenney/cloth1.wav: leading silence cut"
+ },
+ "poof": {
+  "file": "poof.wav",
+  "license": "CC0",
+  "source": "Freesound #60013 by qubodup, https://freesound.org/people/qubodup/sounds/60013/",
+  "made": "lib/fs/whoosh.wav: leading silence cut"
+ },
+ "whoosh": {
+  "file": "whoosh.wav",
+  "license": "CC0",
+  "source": "Freesound #683101 by florianreichelt, https://freesound.org/people/florianreichelt/sounds/683101/",
+  "made": "lib/fs/whoosh_quick.wav: leading silence cut, first 0.6 s"
+ },
+ "wind": {
+  "file": "wind.wav",
+  "license": "CC0",
+  "source": "Freesound #528944 by fthgurdy, https://freesound.org/people/fthgurdy/sounds/528944/",
+  "made": "lib/fs/wind.wav: leading silence cut, first 2.4 s"
+ },
+ "dog_pant": {
+  "file": "dog_pant.wav",
+  "license": "CC0",
+  "source": "Freesound #181767 by keweldog, https://freesound.org/people/keweldog/sounds/181767/",
+  "made": "lib/fs/dog_pant.wav: leading silence cut, first 1.3 s"
+ }
+}

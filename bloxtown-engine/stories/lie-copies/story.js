@@ -247,3 +247,16 @@ S(L(14), 'home', { fit: ['finn', 'B', sofa], yaw: 0, height: 2.4, fov: 44, move:
 S(L(15), 'home', { fit: ['gramps', fishB], yaw: -14, height: 1.6, fov: 44 }, { tag: 'grandpa and his fish' });
 S(L(16), 'home', { pos: [0, 12, 21], look: [0, 3.6, -4], pos2: [0, 11, 18.6], fov: 46 }, { ext: 36, tag: 'ninety grandpas' });
 S(L(17), 'home', { on: 'B', at: 'chest', size: 'full', zoom: 1.15, side: 0, move: 'push', amt: .06, height: .8, lookY: .2 }, { tag: 'B asks the viewer' });
+
+// ------------------------------------------------------------ sound effects
+const { cue } = window.BT;
+const poof = (t, db = -7, rate = 1) => cue(t, 'poof', { db, rate });
+[0, .14, .28, .42].forEach((d, i) => poof(W(0, 'lie') + d, -11, 1 + .08 * i));           // hook: copies appear
+poof(W(1, 'two') - .05); poof(W(3, 'pop')); poof(W(4, 'copy') - .2);
+[0, .18, .36, .54, .72].forEach((d, i) => poof(L(5) + d, -11, 1 + .07 * i));             // twenty copies
+cue(W(10, 'jar'), 'clink', { db: -9 });
+poof(W(9, 'forty') - .25, -6, .85);
+poof(W(11, 'not'), -12); poof(W(11, 'not') + .15, -12, 1.15);
+[0, .14, .28, .42, .56].forEach((d, i) => poof(W(13, 'every') + d, -10, 1.3 - .1 * i));  // every copy vanishes
+cue(W(15, 'sat'), 'cloth', { db: -10 });
+[0, .2, .4, .6].forEach((d, i) => poof(L(16) + d, -10, .9 + .08 * i));                   // ninety grandpas

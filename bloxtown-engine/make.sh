@@ -1,7 +1,7 @@
 #!/bin/bash
 # Render one BloxTown engine short: bloxtown-engine/stories/<slug>/{story.js,narration/voice.wav,narration/words.json}
 # -> out/<slug>.mp4, out/<slug>.sheet.jpg (16-frame contact sheet) and out/<slug>.report.json (length, loudness, peak,
-# voice-over-song margin). Exit 1 if a check fails. Sound = narration + "Numbers" by TEMPOREX only (bloxtown-engine/music/).
+# voice-over-song margin). Exit 1 if a check fails. Sound = narration + "Numbers" by TEMPOREX (music/) + the story's cue() effects (sfx/).
 # Runs on the GitHub Linux runner (headless Chrome, WebGL through SwiftShader, 1080x1920 with shadows). Never run a full
 # render on the 8 GB MacBook.
 #   bash bloxtown-engine/make.sh <slug>
