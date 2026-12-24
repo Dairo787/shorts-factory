@@ -29,6 +29,11 @@ topics already used? A weak idea is rejected, never used to fill a quantity.
 - In This Town, Everyone Remembers Every Embarrassing Thing You've Ever Done.
 - In This Town, Your Grades Determine Where You're Allowed to Live.
 
+## The owner's taste (2026-12-24: generated ideas were called trash; the owner's own 30, now in the queue, are the bar)
+- A big rule with real stakes that fits one short plain sentence: lies, money, popularity, grades, parents, privacy, secrets.
+- Not a small household or errand gimmick (queues, plates, puddles, costumes).
+- One kid, one clear pressure, and a plain hint of how it goes wrong.
+
 ## Variety
 Not every topic is about school, parents or social media. Explore different everyday situations, and now and then a
 completely unusual concept. Vary what the rule does (the already-made list uses "do X and your body or an object changes"

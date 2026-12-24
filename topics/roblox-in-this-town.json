@@ -791,7 +791,7 @@
    "idea": "Nobody likes watching someone skip ahead after they have waited forever. The mayor cuts in front of me and my friend Leo at the ice cream truck, then builds a special entrance so he can cut again. The entrance drops him behind a busload of customers just as the truck runs out of ice cream.",
    "hook": "In this town, if you cut in line, you pop straight to the back.",
    "subarea": "everyday frustrations",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-24T15:02:32+00:00",
    "source": {
     "provider": "openai",
@@ -804,6 +804,11 @@
      "at": "2026-12-24T15:02:32+00:00",
      "status": "unused",
      "note": "added from batch b-20261224-150232"
+    },
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "rejected",
+     "note": "owner 2026-12-24: weak topics"
     }
    ]
   },
@@ -813,7 +818,7 @@
    "idea": "It is hard not to complain when dinner looks awful. My brother Max criticizes Mom's cooking, so he has to make the next meal, and I tease him until he serves me a mountain of burnt toast. I complain, and Max hands me the apron along with a recipe for his birthday dinner.",
    "hook": "In this town, complain about dinner and you have to cook the next one.",
    "subarea": "family",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-24T15:02:32+00:00",
    "source": {
     "provider": "openai",
@@ -826,6 +831,11 @@
      "at": "2026-12-24T15:02:32+00:00",
      "status": "unused",
      "note": "added from batch b-20261224-150232"
+    },
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "rejected",
+     "note": "owner 2026-12-24: weak topics"
     }
    ]
   },
@@ -835,7 +845,7 @@
    "idea": "Leaving the table without clearing your plate is tempting when there is a game to play. My brother Finn licks his plate clean and watches it fly to the sink, while I am stuck carrying mine because one pea remains. Finn empties every plate in the kitchen for fun, and the pile lands on top of the cake he hid in the sink.",
    "hook": "In this town, an empty plate flies straight into the sink.",
    "subarea": "chores",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-24T15:02:32+00:00",
    "source": {
     "provider": "openai",
@@ -848,6 +858,11 @@
      "at": "2026-12-24T15:02:32+00:00",
      "status": "unused",
      "note": "added from batch b-20261224-150232"
+    },
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "rejected",
+     "note": "owner 2026-12-24: weak topics"
     }
    ]
   },
@@ -857,7 +872,7 @@
    "idea": "A funny costume stops being funny when you cannot take it off. I dare my friend Rue to wear a giant banana suit, then put on a gorilla costume to chase her. The week ends during the town parade, and Rue pulls off her suit while I am still stuck wearing mine for another six days.",
    "hook": "In this town, once you put on a costume, you have to wear it for a whole week.",
    "subarea": "embarrassment",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-24T15:02:32+00:00",
    "source": {
     "provider": "openai",
@@ -870,6 +885,11 @@
      "at": "2026-12-24T15:02:32+00:00",
      "status": "unused",
      "note": "added from batch b-20261224-150232"
+    },
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "rejected",
+     "note": "owner 2026-12-24: weak topics"
     }
    ]
   },
@@ -879,7 +899,7 @@
    "idea": "A shortcut is hard to resist when you are running late. My friend Pip and I jump through puddles to beat the mayor across town, but he drains the puddle outside the finish line. Pip pours a bucket of water beside him, and we pop out of it as the mayor steps backward into the finish-line fountain.",
    "hook": "In this town, jumping into a puddle sends you out through another puddle.",
    "subarea": "unusual concept",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-24T15:02:32+00:00",
    "source": {
     "provider": "openai",
@@ -892,6 +912,11 @@
      "at": "2026-12-24T15:02:32+00:00",
      "status": "unused",
      "note": "added from batch b-20261224-150232"
+    },
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "rejected",
+     "note": "owner 2026-12-24: weak topics"
     }
    ]
   },
@@ -901,7 +926,7 @@
    "idea": "It hurts when something you saved up for suddenly costs too much. At the toy shop, I buy a scooter and set the next one's price ridiculously high to stop Mayor Briggs getting one. He walks away, and when my scooter breaks, I am the next buyer.",
    "hook": "In this town, every customer sets the price for whoever buys the next one.",
    "subarea": "money",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-24T15:02:32+00:00",
    "source": {
     "provider": "openai",
@@ -914,6 +939,11 @@
      "at": "2026-12-24T15:02:32+00:00",
      "status": "unused",
      "note": "added from batch b-20261224-150232"
+    },
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "rejected",
+     "note": "owner 2026-12-24: weak topics"
     }
    ]
   },
@@ -923,7 +953,7 @@
    "idea": "Everyone wishes they could redo an embarrassing mistake. I spend my savings to rewind the ten minutes when I spilled juice on my crush, Eli, then try to avoid him completely. He buys back his own ten minutes to find me, and we collide at the juice stand all over again.",
    "hook": "In this town, you can pay to rewind your last ten minutes.",
    "subarea": "crushes",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-24T15:02:32+00:00",
    "source": {
     "provider": "openai",
@@ -936,6 +966,636 @@
      "at": "2026-12-24T15:02:32+00:00",
      "status": "unused",
      "note": "added from batch b-20261224-150232"
+    },
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "rejected",
+     "note": "owner 2026-12-24: weak topics"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0037",
+   "title": "In This Town, Your Parents Get a Notification Every Time You Lie",
+   "idea": "One kid discovers a way to fool the system, but his parents start receiving notifications for things he hasn't even said.",
+   "hook": "In this town, Your Parents Get a Notification Every Time You Lie.",
+   "subarea": "school and parents",
+   "status": "in_production",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    },
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "in_production",
+     "note": "owner top 5, render requested 2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0038",
+   "title": "In This Town, Your Grades Decide Where You Can Live",
+   "idea": "A student who gets straight A's moves into a mansion, while his best friend gets kicked out after failing one test.",
+   "hook": "In this town, Your Grades Decide Where You Can Live.",
+   "subarea": "school and parents",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0039",
+   "title": "In This Town, Students Can Rate Their Teachers",
+   "idea": "One teacher gets a terrible rating and tries desperately to become everyone's favourite.",
+   "hook": "In this town, Students Can Rate Their Teachers.",
+   "subarea": "school and parents",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0040",
+   "title": "In This Town, Being Late Makes You Lose Your Shoes",
+   "idea": "One student keeps arriving late and eventually has to walk to school barefoot.",
+   "hook": "In this town, Being Late Makes You Lose Your Shoes.",
+   "subarea": "school and parents",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0041",
+   "title": "In This Town, Your Parents Can Watch Your School Life on CCTV",
+   "idea": "A student thinks he's found a way to skip class unnoticed, until he discovers who's been watching.",
+   "hook": "In this town, Your Parents Can Watch Your School Life on CCTV.",
+   "subarea": "school and parents",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0042",
+   "title": "In This Town, Every Family Has to Eat Dinner Together at Exactly 6 PM",
+   "idea": "One kid keeps avoiding dinner, until his parents discover why he's been sneaking out.",
+   "hook": "In this town, Every Family Has to Eat Dinner Together at Exactly 6 PM.",
+   "subarea": "school and parents",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0043",
+   "title": "In This Town, Everyone Has a Popularity Score Above Their Head",
+   "idea": "An unpopular kid suddenly gets a score of 100, and everyone wants to be his friend.",
+   "hook": "In this town, Everyone Has a Popularity Score Above Their Head.",
+   "subarea": "friends and social life",
+   "status": "in_production",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    },
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "in_production",
+     "note": "owner top 5, render requested 2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0044",
+   "title": "In This Town, Ignoring Someone's Message Is Illegal",
+   "idea": "One person gets hundreds of messages and can't keep up.",
+   "hook": "In this town, Ignoring Someone's Message Is Illegal.",
+   "subarea": "friends and social life",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0045",
+   "title": "In This Town, Everyone Can See Your Search History",
+   "idea": "A kid wakes up to find his most embarrassing searches displayed above his house.",
+   "hook": "In this town, Everyone Can See Your Search History.",
+   "subarea": "friends and social life",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0046",
+   "title": "In This Town, You Must Invite Everyone to Your Birthday Party",
+   "idea": "One kid tries to throw a secret party, but the invitation system has other plans.",
+   "hook": "In this town, You Must Invite Everyone to Your Birthday Party.",
+   "subarea": "friends and social life",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0047",
+   "title": "In This Town, Everyone Remembers Your Most Embarrassing Moment",
+   "idea": "A new student arrives, and somehow nobody can remember anything embarrassing about him.",
+   "hook": "In this town, Everyone Remembers Your Most Embarrassing Moment.",
+   "subarea": "friends and social life",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0048",
+   "title": "In This Town, You Get Fined for Gossiping",
+   "idea": "Two friends try to communicate without speaking, but the town introduces a new rule.",
+   "hook": "In this town, You Get Fined for Gossiping.",
+   "subarea": "friends and social life",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0049",
+   "title": "In This Town, Everyone Can See How Much Money You Have",
+   "idea": "A poor kid pretends to be rich, while the richest person in town secretly has no money left.",
+   "hook": "In this town, Everyone Can See How Much Money You Have.",
+   "subarea": "money and competition",
+   "status": "in_production",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    },
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "in_production",
+     "note": "owner top 5, render requested 2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0050",
+   "title": "In This Town, You Get Paid for Every Step You Take",
+   "idea": "One kid becomes obsessed with walking, until he discovers that every step also costs him something.",
+   "hook": "In this town, You Get Paid for Every Step You Take.",
+   "subarea": "money and competition",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0051",
+   "title": "In This Town, Your House Gets Bigger Every Time You Help Someone",
+   "idea": "One selfish millionaire tries to cheat the system.",
+   "hook": "In this town, Your House Gets Bigger Every Time You Help Someone.",
+   "subarea": "money and competition",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0052",
+   "title": "In This Town, Everyone Has to Pay Rent Every Day",
+   "idea": "One family wakes up unable to afford their house, even though they paid yesterday.",
+   "hook": "In this town, Everyone Has to Pay Rent Every Day.",
+   "subarea": "money and competition",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0053",
+   "title": "In This Town, The Richest Person Becomes Mayor",
+   "idea": "A broke kid accidentally becomes the richest person overnight.",
+   "hook": "In this town, The Richest Person Becomes Mayor.",
+   "subarea": "money and competition",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0054",
+   "title": "In This Town, You Can Trade Your Age for Money",
+   "idea": "One desperate kid becomes rich, but quickly regrets what he has given up.",
+   "hook": "In this town, You Can Trade Your Age for Money.",
+   "subarea": "money and competition",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0055",
+   "title": "In This Town, You Lose One Hour of Free Time for Every Hour on Your Phone",
+   "idea": "One teenager tries to hide his screen time from the town.",
+   "hook": "In this town, You Lose One Hour of Free Time for Every Hour on Your Phone.",
+   "subarea": "strange everyday rules",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0056",
+   "title": "In This Town, Everyone Must Tell the Truth for 24 Hours",
+   "idea": "A quiet kid suddenly becomes the most feared person in school.",
+   "hook": "In this town, Everyone Must Tell the Truth for 24 Hours.",
+   "subarea": "strange everyday rules",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0057",
+   "title": "In This Town, You Get a Warning Before Something Embarrassing Happens",
+   "idea": "One kid starts ignoring the warnings, until one appears that says: \"Do not enter your house.\"",
+   "hook": "In this town, You Get a Warning Before Something Embarrassing Happens.",
+   "subarea": "strange everyday rules",
+   "status": "in_production",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    },
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "in_production",
+     "note": "owner top 5, render requested 2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0058",
+   "title": "In This Town, You Cannot Say No to Anyone",
+   "idea": "One friendly kid becomes everyone's personal servant.",
+   "hook": "In this town, You Cannot Say No to Anyone.",
+   "subarea": "strange everyday rules",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0059",
+   "title": "In This Town, Everyone Has to Wear the Same Outfit",
+   "idea": "One kid refuses, and the entire town turns against him.",
+   "hook": "In this town, Everyone Has to Wear the Same Outfit.",
+   "subarea": "strange everyday rules",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0060",
+   "title": "In This Town, You Can Only Sleep When Everyone Else Is Awake",
+   "idea": "One family tries to find a way around the rule.",
+   "hook": "In this town, You Can Only Sleep When Everyone Else Is Awake.",
+   "subarea": "strange everyday rules",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0061",
+   "title": "In This Town, Every House Has a Secret Room",
+   "idea": "One family discovers that their room has a door nobody else can see.",
+   "hook": "In this town, Every House Has a Secret Room.",
+   "subarea": "mystery and unexpected situations",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0062",
+   "title": "In This Town, Nobody Is Allowed Outside After Midnight",
+   "idea": "One kid looks through his window and sees his own family walking outside.",
+   "hook": "In this town, Nobody Is Allowed Outside After Midnight.",
+   "subarea": "mystery and unexpected situations",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0063",
+   "title": "In This Town, Every Stranger Gets a Name Tag",
+   "idea": "One day, a person appears with a name tag that says \"DO NOT TRUST.\"",
+   "hook": "In this town, Every Stranger Gets a Name Tag.",
+   "subarea": "mystery and unexpected situations",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0064",
+   "title": "In This Town, Everyone Gets a Clone for One Day",
+   "idea": "One kid's clone refuses to disappear when the day ends.",
+   "hook": "In this town, Everyone Gets a Clone for One Day.",
+   "subarea": "mystery and unexpected situations",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0065",
+   "title": "In This Town, Every Lie Creates a Copy of You",
+   "idea": "One kid starts lying constantly, until his copies begin making decisions without him.",
+   "hook": "In this town, Every Lie Creates a Copy of You.",
+   "subarea": "mystery and unexpected situations",
+   "status": "in_production",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
+    },
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "in_production",
+     "note": "owner top 5, render requested 2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0066",
+   "title": "In This Town, The School Alarm Rings Whenever Someone Unknown Enters",
+   "idea": "The alarm starts ringing while the school is completely empty, and the principal insists nobody has entered.",
+   "hook": "In this town, The School Alarm Rings Whenever Someone Unknown Enters.",
+   "subarea": "mystery and unexpected situations",
+   "status": "unused",
+   "created": "2026-12-24T15:26:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-2026-12-24"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:26:47+00:00",
+     "status": "unused",
+     "note": "added from batch owner-2026-12-24"
     }
    ]
   }
