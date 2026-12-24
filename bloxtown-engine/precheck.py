@@ -28,8 +28,9 @@ LUFS = (-16.0, -12.0)
 MARGIN_MIN = 10.0        # dB, voice over everything else while speaking (approved videos measure ~17)
 CARRY_MIN = 0.9          # correlation of the narration with the video's audio: below this it is another take
 ABBR_PAUSE, MID_PAUSE = 200, 300            # ms of silence inside a sentence ("Old Mr." was 330; approved max 220)
-# least silence after a sentence end: new script line / inside a line; db under the file's 95th-percentile 10 ms level
-JOIN = dict(line=.35, inline=.25, db=-30)
+# least silence after a sentence end, db under the file's 95th-percentile 10 ms level. Owner-calibrated 2026-12-24: the
+# approved lie-shrink take has 40 ms ("Max. And"), the rejected one 20 ms ("once. The"). Only glued words are caught.
+JOIN = dict(pause=.03, db=-30)
 WORD_RATIO = 0.7         # how alike a mis-written stretch must be ("Hart"/"heart" 0.89, "three"/"thirty" 0.55)
 STILL_DIFF_MAX = 4.0     # mean grey difference (0..255) between a still of the code and the video frame
 # a mid-distance head sliced by the side edge in a shot with no whole face. Big foreground heads, heads mostly outside
@@ -209,8 +210,7 @@ def joins(a, sr, words):
             while j < m1 and quiet[j]: j += 1
             while s > m0 and quiet[s - 1]: s -= 1
             run, i = max(run, j - s), j
-        need = JOIN['line'] if A['line'] != B['line'] else JOIN['inline']
-        out.append(dict(k=k, join=f"{A['w']} {B['w']}", t=round(A['e'], 2), ms=run * 10, min_ms=round(need * 1000)))
+        out.append(dict(k=k, join=f"{A['w']} {B['w']}", t=round(A['e'], 2), ms=run * 10, min_ms=round(JOIN['pause'] * 1000)))
     return out
 
 
@@ -350,6 +350,8 @@ def selftest():
     two = [dict(w='Max.', s=0, e=1, line=0), dict(w='And', s=1.3, e=2.3, line=0)]
     assert [j['ms'] for j in joins(np.concatenate([tone, tone[:4800] * 0, tone]), sr, two)] == [300]
     assert [j['ms'] for j in joins(np.concatenate([tone, tone[:4800], tone]), sr, two)] == [0]
+    short = lambda n: joins(np.concatenate([tone, tone[:n] * 0, tone]), sr, [two[0], dict(two[1], s=1.05, e=2.05)])[0]
+    assert short(640)['ms'] >= short(640)['min_ms'] and short(320)['ms'] < short(320)['min_ms']   # 40 ms passes, 20 ms blocks
     assert own_boards('function sign(a) {\n  box(a);\n}\n') and not own_boards('function sign(a) {\n  b.userData.sign = 1;\n}\n')
     with tempfile.TemporaryDirectory() as d:
         r, v = precheck(Path(d) / 'nothing.mp4', d); assert v is None and r['input'], r
