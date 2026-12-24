@@ -7,9 +7,9 @@ const W = (i, w, k = 1) => { let n = 0; for (const x of lineWords(i)) if (N(x.w)
 const win = (tt, a, b) => tt >= a && tt < b;
 const backOut = (u) => 1 + 2.7 * (u - 1) ** 3 + 1.7 * (u - 1) ** 2;
 const pop = (o, tt, t0, t1 = 1e9, base = 1) => { const on = win(tt, t0, t1); o.visible = on; if (on) o.scale.setScalar(base * Math.max(.02, backOut(clamp((tt - t0) / .3, 0, 1)))); };
-const hidden = (set, pos, yaw, t0) => [{ t: 0, do: 'place', set, at: pos, yaw, hidden: true }, { t: t0 - .02, do: 'place', set, at: pos, yaw }];
-const put = (set, t0, pos, yaw) => ({ t: t0 - .02, do: 'place', set, at: pos, yaw });
-const gone = (t0) => ({ t: t0 - .02, do: 'idle', hidden: true });
+const hidden = (set, pos, yaw, t0) => [{ t: 0, do: 'place', set, at: pos, yaw, hidden: true }, { t: t0, do: 'place', set, at: pos, yaw }];
+const put = (set, t0, pos, yaw) => ({ t: t0, do: 'place', set, at: pos, yaw });
+const gone = (t0) => ({ t: t0, do: 'idle', hidden: true });
 const group = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
 // an invisible box to frame with cam.fit (it does not move when its subject pops or shakes)
 const anchor = (set, x, y, z, w, h, d = .2) => { const a = new THREE.Mesh(new THREE.BoxGeometry(w, h, d)); a.visible = false; a.position.set(x, y, z); sets[set].add(a); return a; };
@@ -133,7 +133,7 @@ act(B, [{ t: 0, do: 'place', set: 'st', at: [2.4, -10.2], yaw: -20 }, { t: 0, do
 act(zoe, [...hidden('class', [0, -5.2], -8, L(3)), { t: L(3), do: 'hold', face: 'smile', lookDown: 15 }, { t: W(3, 'yelled') - .05, do: 'gasp', face: 'worried' }, gone(L(4))]);
 act(gary, [...hidden('st', G, 10, L(4)), { t: L(4), do: 'idle', face: 'determined' }, { t: W(4, 'grumpy'), do: 'shrug', face: 'grin' },
   { t: L(5), do: 'sit', drop: .4, face: 'smile' }, { t: W(5, 'laughs'), do: 'laugh', face: 'laugh' }, { t: L(6), do: 'talk', face: 'determined' }, { t: W(6, 'hard') - .3, do: 'shrug', face: 'grin' },
-  { t: L(7), do: 'idle', face: 'neutral', look: [1, 8, -10] }, { t: W(7, 'kept') - .2, do: 'hold', face: 'grin' }, { t: L(8), do: 'gasp', face: 'worried', look: [1.2, 1, -16.6] }, { t: L(9), do: 'gasp', face: 'worried' },
+  { t: L(7), do: 'idle', face: 'neutral', look: [1, 8, -10] }, { t: W(7, 'kept') - .2, do: 'hold', face: 'grin' }, { t: L(8), do: 'gasp', face: 'worried', look: [1.2, 1, -16.6] }, { t: L(9), do: 'idle', face: 'worried' },
   put('st', L(10), [8.6, -15.4], 45), { t: L(10), do: 'idle', face: 'worried', look: [16, 4, -19] }, { t: tGar, do: 'gasp', face: 'surprised' }, { t: L(11), do: 'idle', face: 'worried' },
   put('st', L(12), [13.2, -13.6], -20), { t: L(12), do: 'reach', face: 'sad' }, { t: W(12, 'empty'), do: 'sad', face: 'sad' },
   put('st', L(13), G, 6), { t: L(13), do: 'idle', face: 'neutral' }, { t: W(13, 'smiled'), do: 'idle', face: 'grin' }, { t: W(13, 'not'), do: 'shrug', face: 'grin' },
@@ -168,7 +168,7 @@ function tick(tt) {
   wigFly.position.set(lerp(G[0], 8.6, v), lerp(5.6, 5.0, v) + hops * 2.2 - Math.sin(v * PI) * 2.2, lerp(G[1], -10.8, v)); wigFly.rotation.z = Math.sin(v * PI * 6) * .3;
 }
 const S = (time, set, cam, o = {}) => shot({ t: time, set, look: 'day', cam, each: tick, ...o });
-S(0, 'st', { fit: ['max', 'B', bMax], yaw: -6, height: 1.6, fov: 44, move: 'push', margin: .08 }, { tag: 'hook: a comic book yells MAX!' });
+S(0, 'st', { fit: ['max', 'B', bMax], yaw: -6.6, height: 1.6, fov: 44, move: 'push', margin: .08 }, { tag: 'hook: a comic book yells MAX!' });
 S(W(0, 'yelling') - .1, 'st', { fit: ['max', bMax], yaw: 14, height: .6, fov: 42, move: 'push' }, { tag: 'MAX! something yells' });
 S(L(1), 'class2', { fit: ['B'], yaw: 16, height: 1.6, fov: 40, move: 'push', margin: .35 }, { tag: 'a pencil in class' });
 S(W(1, 'boom'), 'class2', { fit: ['B', bClass], yaw: -8, height: 1.0, fov: 44 }, { tag: 'boom: it screams' });

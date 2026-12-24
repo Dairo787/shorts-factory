@@ -7,9 +7,9 @@ const W = (i, w, k = 1) => { let n = 0; for (const x of lineWords(i)) if (N(x.w)
 const win = (tt, a, b) => tt >= a && tt < b;
 const backOut = (u) => 1 + 2.7 * (u - 1) ** 3 + 1.7 * (u - 1) ** 2;
 const pop = (o, tt, t0, t1 = 1e9, base = 1) => { const on = win(tt, t0, t1); o.visible = on; if (on) o.scale.setScalar(base * Math.max(.02, backOut(clamp((tt - t0) / .3, 0, 1)))); };
-const hidden = (set, pos, yaw, t0) => [{ t: 0, do: 'place', set, at: pos, yaw, hidden: true }, { t: t0 - .02, do: 'place', set, at: pos, yaw }];
-const put = (set, t0, pos, yaw) => ({ t: t0 - .02, do: 'place', set, at: pos, yaw });
-const gone = (t0) => ({ t: t0 - .02, do: 'idle', hidden: true });
+const hidden = (set, pos, yaw, t0) => [{ t: 0, do: 'place', set, at: pos, yaw, hidden: true }, { t: t0, do: 'place', set, at: pos, yaw }];
+const put = (set, t0, pos, yaw) => ({ t: t0, do: 'place', set, at: pos, yaw });
+const gone = (t0) => ({ t: t0, do: 'idle', hidden: true });
 const group = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
 // an invisible box to frame with cam.fit (it does not move when its subject pops or shakes)
 const anchor = (set, x, y, z, w, h, d = .2) => { const a = new THREE.Mesh(new THREE.BoxGeometry(w, h, d)); a.visible = false; a.position.set(x, y, z); sets[set].add(a); return a; };
@@ -142,7 +142,7 @@ function tick(tt, s) {
   const g = clamp((tt - W(2, 'tree') + .35) / .5, 0, 1); bTree.visible = g > 0 && tt < L(4); bTree.scale.setScalar(2.6 * Math.max(.05, backOut(g)));
   // Mia's carrot: small in the shoe, then up through the roof
   const c = clamp((tt - W(3, 'burst') + .12) / .45, 0, 1); carrotG.position.y = lerp(-10, 9.5, backOut(c)); carrotG.visible = c > 0 && tt < L(4);
-  miniCarrot.position.set(3.6, 3.6 - clamp((tt - W(3, 'shoe') + .5) / .5, 0, 1) * 2.2, -13.0); miniCarrot.visible = win(tt, L(3), W(3, 'and'));
+  miniCarrot.position.set(3.6, 3.6 - clamp((tt - W(3, 'shoe') + .5) / .5, 0, 1) * 2.2, -13.0); miniCarrot.visible = win(tt, L(3), W(3, 'burst') - .12);
   shoeG.visible = win(tt, L(3), L(4));
   debris.forEach((d, i) => { const q = tt - W(3, 'burst'), a = i / 8 * 2 * PI; d.visible = q >= 0 && q < 1.6; d.position.set(3.2 + Math.cos(a) * (2 + q * 6), 16 + q * 7 - q * q * 8, -27 + Math.sin(a) * (2 + q * 4)); d.rotation.set(q * 6 + i, q * 4, i); });
   // the floor shakes, the big sprout rolls out of the hallway, then the rest
@@ -165,7 +165,7 @@ S(W(1, 'boom') - .02, 'din', { fit: ['B', anchor('din', 6.6, 3.2, -1.2, 4.8, 4.8
 S(L(2), 'yard', { fit: ['leo', anchor('yard', -13.2, 1.6, -12.0, 3, 3.2)], yaw: 0, height: 1.8, fov: 42, move: 'push' }, { tag: 'Leo feeds the dog' });
 S(W(2, 'and') - .05, 'yard', { pos: [-9, 6, 12], look: [-15.6, 6.4, -14], pos2: [-9.4, 6, 10.6], fov: 50 }, { ext: 30, tag: 'a broccoli tree from the doghouse' });
 S(L(3), 'yard', { fit: ['mia', shoeG], yaw: 8, height: 2.6, fov: 40, move: 'push' }, { tag: 'a carrot in her shoe' });
-S(W(3, 'and') - .05, 'yard', { pos: [-6, 9, 28], look: [2.6, 13.5, -26], fov: 52 }, { ext: 44, tag: 'the carrot bursts through the roof' });
+S(W(3, 'burst') - .12, 'yard', { pos: [-6, 9, 28], look: [2.6, 13.5, -26], fov: 52 }, { ext: 44, tag: 'the carrot bursts through the roof' });
 S(L(4), 'din', { fit: ['dad'], yaw: 14, height: .8, fov: 40, move: 'push' }, { tag: 'strict dad' });
 S(L(5), 'din', { on: 'dad', at: 'chest', size: 'medium', zoom: 1.2, side: -10, height: .4, move: 'push' }, { tag: 'clean your plate' });
 S(W(5, 'only') - .05, 'din', { on: 'dad', at: 'head', size: 'medium', side: 14, height: .2, move: 'push' }, { tag: 'only sneaky people' });
@@ -175,17 +175,17 @@ S(L(7), 'din', { fit: ['B'], yaw: 18, height: 2.2, fov: 38, move: 'push' }, { ta
 S(L(8), 'din', { fit: ['dad'], yaw: -16, height: 2.0, fov: 38, move: 'push' }, { tag: 'dad eats fast' });
 S(W(8, 'smiled') - .1, 'din', { on: 'dad', at: 'head', size: 'medium', side: -8, height: .2, move: 'push' }, { tag: 'and smiles' });
 S(L(9), 'din', { fit: ['B', 'mom', 'dad'], yaw: -12, height: 3.6, fov: 46 }, { tag: 'the floor shakes' });
-S(L(10), 'din', { pos: [-2, 6.5, 14], look: [-8.6, 3.6, -7], pos2: [-2.6, 6.3, 12.6], fov: 46 }, { ext: 30, tag: 'a sprout as big as a car' });
-S(L(11), 'din', { pos: [0, 9, 18], look: [-7, 2.6, -5], fov: 50 }, { ext: 30, tag: 'then ten more' });
+S(L(10), 'din', { pos: [-1.6, 6.2, 13.4], look: [-9.6, 3.4, -7], pos2: [-1.9, 6, 12.4], fov: 40 }, { ext: 30, tag: 'a sprout as big as a car' });
+S(L(11), 'din', { pos: [-1.4, 9, 18.4], look: [-10.5, 2.6, -5], fov: 44 }, { ext: 30, tag: 'then ten more' });
 S(L(12), 'din', { fit: ['dad'], yaw: -14, height: 1.2, fov: 40, move: 'push' }, { tag: 'dad was hiding them' });
 S(W(12, 'years') - .2, 'din', { on: 'dad', at: 'head', size: 'medium', side: 8, height: .2, move: 'push' }, { tag: 'for years' });
 S(L(13), 'din', { pos: [10, 6, 12], look: [12, 2.4, -8], fov: 46 }, { ext: 30, tag: 'under the couch' });
 S(W(13, 'behind') - .05, 'din', { pos: [1.8, 6.4, 12], look: [1.5, 6.4, -11], fov: 44 }, { ext: 30, tag: 'behind the curtains' });
 S(W(13, 'inside') - .1, 'din', { pos: [19, 8, 9], look: [23, 4.8, -9.6], fov: 48 }, { ext: 30, tag: 'inside the piano' });
 S(L(14), 'din', { fit: ['mom', 'dad'], yaw: 0, height: 2.8, fov: 46, move: 'push' }, { tag: 'mom points at the table' });
-S(W(14, 'clean') - .05, 'din', { fit: ['mom'], yaw: 28, height: 1.2, fov: 34, move: 'push' }, { tag: 'clean your plate' });
+S(W(14, 'clean') - .05, 'din', { fit: ['mom'], yaw: 40, height: 3, fov: 34, margin: -.06, move: 'push' }, { tag: 'clean your plate' });
 S(L(15), 'din', { fit: ['dad', anchor('din', 6.2, 3.6, -2.6, 7, 5)], yaw: -4, height: 3, fov: 42, move: 'push' }, { tag: 'dad is still eating' });
 S(W(15, 'finish') - .15, 'din', { on: 'dad', at: 'head', size: 'medium', zoom: 1.5, side: 20, height: 1.4, move: 'push' }, { tag: 'by next summer' });
-S(L(16), 'din', { fit: ['mom'], yaw: 10, height: 2.6, fov: 40, move: 'push' }, { tag: 'mom stands up' });
-S(tPop, 'din', { fit: ['mom', anchor('din', 3.4, 2.6, 1.6, 4.4, 4.6)], yaw: 0, height: 2.6, fov: 48 }, { tag: 'a giant pea from her purse' });
+S(L(16), 'din', { fit: ['mom'], yaw: -2, height: 3.4, fov: 34, margin: -.08, move: 'push' }, { tag: 'mom stands up' });
+S(tPop, 'din', { fit: ['mom', anchor('din', 3.4, 2.6, 1.6, 4.4, 4.6)], yaw: 0, height: 2.6, fov: 48, margin: .2 }, { tag: 'a giant pea from her purse' });
 S(L(17), 'din', { on: 'B', at: 'chest', size: 'full', zoom: 1.15, side: 0, move: 'push', amt: .06, height: .8, lookY: .2 }, { tag: 'B asks the viewer' });

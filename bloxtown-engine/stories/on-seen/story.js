@@ -7,9 +7,9 @@ const W = (i, w, k = 1) => { let n = 0; for (const x of lineWords(i)) if (N(x.w)
 const win = (tt, a, b) => tt >= a && tt < b;
 const backOut = (u) => 1 + 2.7 * (u - 1) ** 3 + 1.7 * (u - 1) ** 2;
 const pop = (o, tt, t0, t1 = 1e9, base = 1) => { const on = win(tt, t0, t1); o.visible = on; if (on) o.scale.setScalar(base * Math.max(.02, backOut(clamp((tt - t0) / .3, 0, 1)))); };
-const hidden = (set, pos, yaw, t0) => [{ t: 0, do: 'place', set, at: pos, yaw, hidden: true }, { t: t0 - .02, do: 'place', set, at: pos, yaw }];
-const put = (set, t0, pos, yaw) => ({ t: t0 - .02, do: 'place', set, at: pos, yaw });
-const gone = (t0) => ({ t: t0 - .02, do: 'idle', hidden: true });
+const hidden = (set, pos, yaw, t0) => [{ t: 0, do: 'place', set, at: pos, yaw, hidden: true }, { t: t0, do: 'place', set, at: pos, yaw }];
+const put = (set, t0, pos, yaw) => ({ t: t0, do: 'place', set, at: pos, yaw });
+const gone = (t0) => ({ t: t0, do: 'idle', hidden: true });
 const group = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
 // an invisible box to frame with cam.fit (it does not move when its subject pops or shakes)
 const anchor = (set, x, y, z, w, h, d = .2) => { const a = new THREE.Mesh(new THREE.BoxGeometry(w, h, d)); a.visible = false; a.position.set(x, y, z); sets[set].add(a); return a; };
@@ -218,8 +218,8 @@ S(W(12, 'texted'), 'p3', ins(), { tag: 'he texts HELP' });
 S(W(13, 'mayor') - .3, 'st', { fit: ['mayor'], yaw: -15, height: .5, fov: 40, move: 'push' }, { tag: 'the mayor reads' });
 S(W(13, 'opened') + .25, 'p4', ins(19), { tag: 'SEEN by the mayor' });
 S(W(13, 'not'), 'st', { on: 'mayor', at: 'head', size: 'medium', side: -15, height: .2, move: 'push' }, { tag: 'no answer' });
-S(L(14), 'st', { pos: [X.m - 6, 7, 6], look: [X.m - 3, 3, -16], fov: 50 }, { ext: 30, tag: 'Tyler runs to the mayor' });
-S(W(14, 'behind') - .1, 'st', { pos: [X.m - 3, 6, 4.5], look: [X.m - 2.2, 4.4, -16], fov: 50 }, { ext: 30, tag: 'all of us behind him' });
+S(L(14), 'st', { pos: [X.m - 6, 7, 6], look: [X.m - 3.9, 3, -16], fov: 64 }, { ext: 30, tag: 'Tyler runs to the mayor' });
+S(W(14, 'behind') - .1, 'st', { pos: [X.m - 3, 6, 4.5], look: [X.m - 3.1, 4.4, -16], fov: 66 }, { ext: 30, tag: 'all of us behind him' });
 S(L(15), 'st', { fit: ['mayor', 'tyler'], yaw: -8, height: .4, fov: 42, move: 'push' }, { tag: 'the mayor tries to slam it' });
 S(W(15, 'someone') - .05, 'st', { fit: ['mayor', 'mom'], yaw: -4, height: .3, fov: 40, move: 'push' }, { tag: 'a tap on the shoulder' });
 S(L(16), 'st', { on: 'mom', at: 'head', size: 'medium', side: -45, height: .4, move: 'push' }, { tag: 'his own mom' });
