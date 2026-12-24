@@ -1,0 +1,227 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 8,
+ "clean": 2,
+ "takes": [
+  {
+   "dur": 48.147,
+   "wps": 4.15,
+   "wer": 0.02,
+   "gap": 0.72,
+   "runon": [
+    "cake?\" No ding. Not a"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.5,
+   "heard": "In this town, your parents get a notification every time you lie. Say you already brushed your teeth and boom, your mom's phone says lie. My best friend, Sam, got 40 alerts in one week. He lost his tablet, his bike, and even his pillow. Then he found a trick. A question is not a lie. So he asked, did I brush my teeth? Did I eat the cake? No dang, not a single one. His parents thought he was the most honest kid alive, so they bought him a puppy. Then one night at dinner, his mom's phone went off, and Sam had not said a word. The alert said the window was already broken, but the window was fine. line. Two more came. It was the dog and I did not even touch the ball. These were lies he had not told yet. Sam got so nervous that he dropped his soccer ball and there went the window. His mom took a deep breath. Just tell me the truth, she said. And you will not be in trouble. That one was on Sam's phone. Your mom just lied. So tell me, what would your your parents' phone say about you.",
+   "seed": 1000,
+   "gen_s": 493.6,
+   "rtf": 10.25,
+   "tempo": 0.92,
+   "duration": 53.37,
+   "faults": [
+    "sentences run together: 'ding. Not' at 19.28 s, pause 0 ms (min 30)",
+    "sentences run together: 'phone. Your' at 48.87 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 51.072,
+   "wps": 3.92,
+   "wer": 0.005,
+   "gap": 1.08,
+   "runon": [
+    "said a word. The alert"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.35,
+   "heard": "In this town, your parents get a notification every time you lie. Say you already brushed your teeth and boom, your mom's phone says lie. My best friend, Sam, got 40 alerts in one week. He lost his tablet, his bike, and even his pillow. Then he found a trick. A question is not a lie. So he asked, did I brush my teeth? Did I eat the cake? No ding, not a single one? His parents thought he was the most honest kid alive, so they bought him a puppy. Then one night at dinner, his mom's phone went off and Sam had not said a word. The alert said the window was already broken, but the window was fine. Two more came. It was the dog, and I did not even touch the ball. These were lies he had not told yet. Sam got so nervous that he dropped his soccer ball, and there went the window. His mom took a deep breath, just tell me the truth, she said, and you will not be in trouble. That one was on Sam's phone. Your mom just lied, so tell me what would your parents' phone say about you?",
+   "seed": 1001,
+   "gen_s": 456.6,
+   "rtf": 8.94,
+   "tempo": 0.95,
+   "duration": 54.76,
+   "faults": [
+    "sentences run together: 'word. The' at 27.43 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'The alert' at 28.17 s, 370 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 52.197,
+   "wps": 3.83,
+   "wer": 0.005,
+   "gap": 0.64,
+   "runon": [
+    "said a word. The alert"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.35,
+   "heard": "In this town, your parents get a notification every time you lie, say you already brushed your teeth and boom, your mom's phone says lie. My best friend Sam got 40 alerts in one week, he lost his tablet, his bike and even his pillow. Then he found a trick. A question is not a lie, so he asked, did I brush my teeth? Did I eat the cake? No ding, not a single one. His parents thought he was the most honest kid alive, so they bought him a puppy. Then one night at dinner, his mom's phone went off and Sam had not said a word. The alert said the window was already broken, but the window was fine. Two more came. It was the dog, and I did not even touch the ball. These were lies he had not told yet. Sam got so nervous that he dropped his soccer ball and there went the window. His mom took a deep breath. Just tell me the truth, she said. And you will not be in trouble. That one was on Sam's phone. Your mom just lied, so tell me. What would your parents' phone say about you?",
+   "seed": 1002,
+   "gen_s": 507.5,
+   "rtf": 9.72,
+   "tempo": 0.971,
+   "duration": 54.73,
+   "faults": [
+    "sentences run together: 'word. The' at 29.56 s, pause 20 ms (min 30)",
+    "hard pause inside a sentence: 'The alert' at 30.32 s, 370 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 49.126,
+   "wps": 4.07,
+   "wer": 0.01,
+   "gap": 0.68,
+   "runon": [
+    "touch the ball. These were",
+    "not told yet. Sam got",
+    "went the window. His mom",
+    "a deep breath. \"Just tell",
+    "be in trouble.\" That one",
+    "on Sam's phone. Your mom",
+    "mom just lied. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.2,
+   "heard": "In this town, your parents get a notification every time you lie. Say you already brushed your teeth, and boom, your mom's phone says lie. My best friend Sam got 40 alerts in one week. He lost his tablet, his bike, and even his pillow. Then he found a trick. A question is not a lie, so he asked, did I brush my teeth? Did I eat the cake? No ding! Not a single one. His parents thought he was the most honest kid alive, so they bought him a puppy. Then one night at dinner, his mom's phone went off and Sam had not said a word. The alert said the window was already broken, but the window was fine. two more came it was the dog and I did not even touch the ball these were lies he had not told yet Sam got so nervous that he dropped his soccer ball and there went the window his mom took a deep breath just tell me the truth she said and you will not be in trouble that one was on Sam's phone your mom just lied so tell me what would your parents phone say about you",
+   "seed": 1003,
+   "gen_s": 325.7,
+   "rtf": 6.63,
+   "tempo": 0.92,
+   "duration": 54.43,
+   "faults": [
+    "sentences run together: 'ball. These' at 36.28 s, pause 0 ms (min 30)",
+    "sentences run together: 'window. His' at 42.35 s, pause 0 ms (min 30)",
+    "sentences run together: 'trouble.\" That' at 47.8 s, pause 0 ms (min 30)",
+    "sentences run together: 'phone. Your' at 49.67 s, pause 0 ms (min 30)",
+    "sentences run together: 'lied. So' at 50.65 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: '\"Just tell' at 44.76 s, 370 ms",
+    "hard pause inside a sentence: 'That one' at 48.56 s, 330 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 51.981,
+   "wps": 3.85,
+   "wer": 0.005,
+   "gap": 0.68,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.05,
+   "heard": "In this town, your parents get a notification every time you lie, say you already brushed your teeth, and boom, your mom's phone says lie. My best friend Sam got 40 alerts in one week. He lost his tablet, his bike, and even his pillow. Then he found a trick, a question is not a lie, so he asked, did I brush my teeth? Did I eat the cake? No ding, not a single one. His parents thought he was the most honest kid alive, so they bought him a puppy. Then one night at dinner, his mom's phone went off and Sam had not said a word. The alert said the window was already broken, but the window was fine. Two more came. It was the dog, and I did not even touch the ball. These were lies he had not told yet. Sam got so nervous that he dropped his soccer ball, and there went the window, his mom took a deep breath. Just tell me the truth, she said, and you will not be in trouble. That one was on Sam's phone. Your mom just lied. So tell me, what would your parents' phone say about you?",
+   "seed": 1004,
+   "gen_s": 465.1,
+   "rtf": 8.95,
+   "tempo": 0.967,
+   "duration": 54.74,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 49.761,
+   "wps": 4.02,
+   "wer": 0.01,
+   "gap": 0.7,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.1,
+   "heard": "In this town, your parents get a notification every time you lie, say you already brushed your teeth and boom, your mom's phone says lie. My best friend Sam got 40 alerts in one week. He lost his tablet, his bike, and even his pillow. Then he found a trick. A question is not a lie. So he asked, did I brush my teeth? Did I eat the cake? No ding. Not a single one. His parents thought he was the most honest kid alive, so they bought him a puppy. Then one night at dinner, his mom's phone went off and Sam had not said a word. The alert said the window was already broken, but the window was fine. Two more came. It was the dog and I did not even touch the ball. These were lies he had not told yet. Sam got so nervous that he dropped his soccer ball and there went the window. His mom took a deep breath. Just tell me the truth, she said. And you will not be in trouble. That one was on Sam's phone. Your mom just lied. So tell me, what would your parents phone say about you?",
+   "seed": 1005,
+   "gen_s": 270.8,
+   "rtf": 5.44,
+   "tempo": 0.926,
+   "duration": 54.76,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 53.97,
+   "wps": 3.71,
+   "wer": 0.015,
+   "gap": 0.94,
+   "runon": [
+    "time you lie. Say you",
+    "phone says lie. My best",
+    "even his pillow. Then he",
+    "found a trick. A question",
+    "not a lie. So he",
+    "a single one. His parents",
+    "said a word. The alert"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.25,
+   "heard": "In this town your parents get a notification every time you lie say you already brushed your teeth and boom your mom's phone says lie My best friend Sam got 40 alerts in one week He lost his tablet his bike and even his pillow then he found a trick a question is not a lie So he asked did I brush my teeth? Did I eat the cake? No ding? Not a single one his parents thought he was the most honest kid alive, so they bought him a puppy Then one night at dinner his mom's phone went off and Sam had not said a word The alert said the window was already broken, but the window was fine. Two more came. It was the dog, and I did not even touch the ball. These were lies he had not told yet. Sam got so nervous that he dropped his soccer ball, and there went the window. His mom took a deep breath. Just tell me the truth, she said, and you will not be in trouble. That one was on Sam's phone. Your mom just lied. So tell me, what would your parents' phone say about you? Thank you.",
+   "seed": 1006,
+   "gen_s": 324.9,
+   "rtf": 6.02,
+   "tempo": 1.004,
+   "duration": 54.7,
+   "faults": [
+    "sentences run together: 'lie. Say' at 2.79 s, pause 0 ms (min 30)",
+    "sentences run together: 'lie. My' at 6.55 s, pause 0 ms (min 30)",
+    "sentences run together: 'pillow. Then' at 12.09 s, pause 0 ms (min 30)",
+    "sentences run together: 'lie. So' at 14.52 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'Then he' at 12.79 s, 320 ms",
+    "hard pause inside a sentence: '\"Did I' at 15.82 s, 350 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 52.266,
+   "wps": 3.83,
+   "wer": 0.005,
+   "gap": 0.72,
+   "runon": [
+    "went the window. His mom",
+    "mom just lied. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.65,
+   "heard": "In this town, your parents get a notification every time you lie, say you already brushed your teeth, and boom, your mom's phone says lie. My best friend, Sam, got 40 alerts in one week. He lost his tablet, his bike, and even his pillow. Then he found a trick. A question is not a lie, so he asked, did I brush my teeth? Did I eat the cake? No ding, not a single one. His parents thought he was the most honest kid alive, so they bought him a puppy. Then one night at dinner, his mom's phone went off and Sam had not said a word. The alert said the window was already broken, but the window was fine, two more came, it was the dog, and I did not even touch the ball. These were lies he had not told yet. Sam got so nervous that he dropped his soccer ball, and there went the window his mom took a deep breath. Just tell me the truth, she said, and you will not be in trouble. That one was on Sam's phone. Your mom just lied. So, tell me, what would your parents' phone say about you?",
+   "seed": 1007,
+   "gen_s": 439.6,
+   "rtf": 8.41,
+   "tempo": 0.972,
+   "duration": 54.75,
+   "faults": [
+    "sentences run together: 'window. His' at 42.53 s, pause 0 ms (min 30)",
+    "sentences run together: 'lied. So' at 50.72 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'So tell' at 51.52 s, 330 ms"
+   ],
+   "clean": false
+  }
+ ],
+ "kept": 1004,
+ "tempo": 0.967,
+ "duration": 54.74,
+ "wps_overall": 3.65,
+ "flagged": []
+}
