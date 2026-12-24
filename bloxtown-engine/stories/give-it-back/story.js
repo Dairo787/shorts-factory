@@ -197,6 +197,6 @@ S(W(13, 'smiled') - .1, 'st', { on: 'gary', at: 'head', size: 'medium', side: -1
 S(L(14), 'st', { on: 'gary', at: 'head', size: 'close', zoom: 1.7, side: 0, move: 'push', amt: .06 }, { tag: 'the hair on his head' });
 S(W(14, 'gary') - .05, 'st', { fit: ['gary', bWig], yaw: -8, height: .2, fov: 40 }, { tag: 'the hair yells GARY' });
 S(L(15), 'st', { pos: [-1, 7, 1], look: [3.4, 4.2, -17], fov: 46 }, { tag: 'his hair jumps off' });
-S(W(15, 'hopped'), 'st', { pos: [1, 7, 3.5], look: [5.8, 2.8, -13], fov: 44 }, { tag: 'it hops across the lawn' });
+S(W(15, 'hopped'), 'st', { pos: [1, 7.4, 5], look: [4.6, 3, -13.6], fov: 54 }, { tag: 'it hops across the lawn' });
 S(W(15, 'landed') - .12, 'st', { on: 'grandpa', at: 'head', size: 'medium', side: 8, height: .3, move: 'push' }, { tag: 'and lands on grandpa' });
 S(L(16), 'st', { on: 'B', at: 'chest', size: 'full', zoom: 1.2, side: 0, move: 'push', amt: .06, height: .5, lookY: .3 }, { tag: 'B asks the viewer' });
