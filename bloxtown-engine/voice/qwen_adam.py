@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 """BloxTown narration on the GitHub runner: the approved "Adam" voice = Qwen3-TTS 0.6B Base voice clone of the owner's
 ElevenLabs Adam reference (adam-reference.mp3 + its transcript), the same recipe as roblox-town's qwen-0.6b-adam.wav
-(Changelog 2026-12-09 (10)): the whole script in ONE generation, on CPU, with checks and up to 3 takes.
+(Changelog 2026-12-09 (10)): the whole script in ONE generation, on CPU.
 
-    python3 bloxtown-engine/voice/qwen_adam.py make <video dir>     # script.txt -> narration/{voice.wav,words.json,report.json,lines/}
-    python3 bloxtown-engine/voice/qwen_adam.py bench                # one short line, prints the real-time factor
-    python3 bloxtown-engine/voice/qwen_adam.py selftest             # sentence-end and gap logic, no model
+    python3 bloxtown-engine/voice/qwen_adam.py take <video dir> <seed>   # one take -> narration/takes/<seed>/ (runner matrix job)
+    python3 bloxtown-engine/voice/qwen_adam.py pick <video dir>          # cleanest take -> narration/{voice.wav,words.json,report.json}; none clean: exit 1
+    python3 bloxtown-engine/voice/qwen_adam.py make <video dir>          # TRIES takes one after another, then pick
+    python3 bloxtown-engine/voice/qwen_adam.py bench                     # one short line, prints the real-time factor
+    python3 bloxtown-engine/voice/qwen_adam.py selftest                  # sentence-end, gap and pick logic, no model
 
 The script lines go in joined by newlines; the voice makes its own pauses (the owner heard our fixed per-sentence gaps
-and a stop after "Old Mr." as a sentence end, 2026-12-23). Each take: seed 1000+take; quiet runs over 0.8 s become 0.45 s
-(roblox-town voice.py rule); kept when whisper's word error <= 0.08, pace 2.0-4.4 words/s, length < 2.2x expected and
-at most 1 run-on (a sentence end without a 0.12 s pause; "Mr." etc. are not sentence ends; the old Inch take has 1).
-Otherwise the best take is kept and flagged. Lines faster than 1.5x the median line only rank takes. Silence only around the take: lead 0.25 s, tail 0.7 s.
-Pace: the kept take is then stretched to PACE words/s (ffmpeg rubberband, word times scale with it).
+and a stop after "Old Mr." as a sentence end, 2026-12-23). Each take: quiet runs over 0.8 s become 0.45 s (roblox-town
+voice.py rule), lead 0.25 s, tail 0.7 s, stretched to PACE words/s (ffmpeg rubberband, word times scale with it),
+loudness -16 LUFS. The finished file is then measured with precheck.py's pause check (pause_faults).
+Gate (owner 2026-12-24: "I dont understand why its so difficult for the narrator to speak normally"): a take is kept only
+with zero sentences run together, zero hard pauses inside a sentence, whisper word error <= 0.08, pace 2.0-4.4 words/s and
+length < 2.2x expected. Several seeds run in parallel; the cleanest clean take wins (whisper gaps under 0.12 s at sentence
+ends and rushed lines only rank). No clean take = no render and nothing kept: the script needs rewriting (STORY_GUIDE).
 Word times: faster-whisper base.en over the whole take, matched to the WRITTEN words (helpers from agents/narrate_kokoro.py,
 imported read-only). Output format = agents/narrate.py (words: w, s, e, line; lines: text, s, e).
 Never edit pauses inside the voice: inserting silence at short sentence joins cut word tails (owner heard glitches at
@@ -29,11 +33,10 @@ import narrate_kokoro as nk  # transcribe, script_times, wer, norm_words, write_
 
 SR = 24000
 P = dict(lead=.25, tail=.7)   # only around the take: the voice makes its own pauses inside
-LIM = dict(wer_take=.08, wps_min=2.0, wps_max=4.4, runaway=2.2, runon=1)
+LIM = dict(wer_take=.08, wps_min=2.0, wps_max=4.4, runaway=2.2)   # pauses: precheck.pause_faults gates every take
 EST_WPS = 3.3          # expected pace of the Adam clone (roblox-town takes: 3.6-3.8 words/s whole-script; per sentence slower)
 TRIES = 3
 PACE = 3.72           # words/s the owner approved (2026-12-24): the old Inch take stretched to 95 %; 3.53 was too slow
-BUDGET_S = 150 * 60   # no new take after 2.5 h (the job also renders, 350 min limit)
 _m = {}
 
 
@@ -120,50 +123,72 @@ def check(lines, a, heard):
     rushed = [i for i, w in lw.items() if w > 1.5 * med]
     m.update(runon=runon, rushed_lines=rushed)
     m['flags'] = [f for f, bad in (('words', m['wer'] > LIM['wer_take']), ('slow', m['wps'] < LIM['wps_min']), ('fast', m['wps'] > LIM['wps_max']),
-                                   ('runaway', d > LIM['runaway'] * n / EST_WPS + .6), ('runon', len(runon) > LIM['runon'])) if bad]
+                                   ('runaway', d > LIM['runaway'] * n / EST_WPS + .6)) if bad]
     # rushed only ranks takes: the owner's approved one-take Inch voice has 1 run-on and 2 fast lines by this measure
     m['score'] = m['wer'] * 10 + len(m['flags']) + .3 * len(runon) + .3 * len(rushed)
     return m, tt
 
 
-def make(vd):
-    """The whole script in ONE generation, like the old roblox-town Inch voice (Changelog 2026-12-09 (10)): the clone
-    keeps its own flow and pauses. Per-sentence calls (until 2026-12-23) cut "Old Mr." off as its own sentence and
-    added fixed gaps the owner heard as pauses."""
+def take(vd, seed):
+    """One whole-script take with this seed, finished exactly as it would ship (lead/tail, loudness, PACE), then measured
+    with precheck.py's pause check. -> narration/takes/<seed>/{voice.wav, words.json, take.json}. Runs in parallel on the
+    runner (one matrix job per seed); pick() then keeps the cleanest. The voice makes its own pauses: nothing is cut or
+    inserted inside it (the owner heard glitches when we did, 2026-12-23)."""
     import numpy as np
-    vd = Path(vd); out = vd / 'narration'; (out / 'lines').mkdir(parents=True, exist_ok=True)
+    sys.path.insert(0, str(HERE.parent)); import precheck
+    vd = Path(vd); out = vd / 'narration' / 'takes' / str(seed); out.mkdir(parents=True, exist_ok=True)
     lines = [l.strip() for l in (vd / 'script.txt').read_text().splitlines() if l.strip()]
     assert lines and lines[0].lower().startswith('in this town'), 'BloxTown rule: the narration starts with "In this town"'
-    tstart = time.time(); best = None; rep = []
-    for k in range(TRIES):
-        if k and time.time() - tstart > BUDGET_S: break
-        t = time.time(); a = shorten_gaps(say('\n'.join(lines), 1000 + k)); gen = time.time() - t
-        p = out / 'lines' / f'take{k}.wav'; nk.write_wav(p, a)
-        h = nk.transcribe([p])[0]; m, tt = check(lines, a, h)
-        m.update(heard=h['text'], file=p.name, seed=1000 + k, gen_s=round(gen, 1), rtf=round(gen / max(len(a) / SR, .1), 2))
-        print(f"take {k}: {m['dur']} s, {m['wps']} w/s, wer {m['wer']}, flags {m['flags']}, runon {m['runon']}, rushed {m['rushed_lines']}, rtf {m['rtf']}", file=sys.stderr)
-        rep.append(m)
-        if best is None or m['score'] < best[1]['score']: best = (a, m, tt)
-        if not m['flags']: break
-    a, m, tt = best
+    t = time.time(); a = shorten_gaps(say('\n'.join(lines), seed)); gen = time.time() - t
+    p = out / 'raw.wav'; nk.write_wav(p, a)
+    h = nk.transcribe([p])[0]; m, tt = check(lines, a, h); p.unlink()
     li = [i for i, l in enumerate(lines) for _ in l.split()]; toks = ' '.join(lines).split(); L = P['lead']
-    words = [dict(w=w, s=round(x + L, 3), e=round(y + L, 3), line=i) for w, (x, y), i in zip(toks, tt, li)]
-    full = np.concatenate([np.zeros(int(L * SR), np.float32), a, np.zeros(int(P['tail'] * SR), np.float32)])
     T = tempo(len(toks), len(a) / SR)
-    words = [dict(w, s=round(w['s'] / T, 3), e=round(w['e'] / T, 3)) for w in words]
-    dur = len(full) / SR / T
-    raw = out / 'voice.raw.wav'
-    nk.write_wav(raw, full)
+    words = [dict(w=w, s=round((x + L) / T, 3), e=round((y + L) / T, 3), line=i) for w, (x, y), i in zip(toks, tt, li)]
+    full = np.concatenate([np.zeros(int(L * SR), np.float32), a, np.zeros(int(P['tail'] * SR), np.float32)])
+    raw = out / 'voice.raw.wav'; nk.write_wav(raw, full)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', f'loudnorm=I=-16:TP=-1.5:LRA=11,rubberband=tempo={T}', '-ar', '48000', str(out / 'voice.wav')], check=True)
     raw.unlink()
-    for f in (out / 'lines').glob('take*.wav'):
-        if f.name != m['file']: f.unlink()
-    n = len(toks)
     (out / 'words.json').write_text(json.dumps(dict(words=words, lines=spans(words, lines)), indent=1))
-    (out / 'report.json').write_text(json.dumps(dict(engine='qwen3-tts', model='Qwen/Qwen3-TTS-12Hz-0.6B-Base', device='cpu float32', mode='one take',
-        voice='adam (owner ElevenLabs reference clone)', pauses=P, limits=LIM, tempo=T, duration=round(dur, 2), wps_overall=round(n / dur, 2),
-        wall_s=round(time.time() - tstart), kept=m['file'], flagged=m['flags'], takes=rep), indent=1))
-    print(f"qwen/adam one take: {dur:.2f} s, {n / dur:.2f} words/s, kept {m['file']}, flags {m['flags']}, {time.time() - tstart:.0f} s wall")
+    faults, joins = precheck.pause_faults(out / 'voice.wav', words)
+    m.update(heard=h['text'], seed=seed, gen_s=round(gen, 1), rtf=round(gen / max(len(a) / SR, .1), 2), tempo=T,
+             duration=round(len(full) / SR / T, 2), faults=faults, clean=not faults and not m['flags'], joins=joins)
+    (out / 'take.json').write_text(json.dumps(m, indent=1))
+    print(f"take {seed}: {m['duration']} s, {m['wps']} w/s, wer {m['wer']}, flags {m['flags']}, pause faults {len(faults)}, rtf {m['rtf']}")
+    for f in faults: print(f'  - {f}')
+
+
+def pick(vd):
+    """Keep the cleanest take in narration/takes/ as narration/{voice.wav, words.json, report.json}. Clean = no run-together
+    sentences, no hard pause inside a sentence (precheck.py's measure, on the finished file) and no other flag. No clean
+    take: exit 1 with every take's faults. A flagged take is never kept (lie-alert shipped with 3 run-ons, 2026-12-24)."""
+    import shutil
+    vd = Path(vd); nd = vd / 'narration'
+    sys.path.insert(0, str(HERE.parent)); import precheck
+    takes = [(json.loads(f.read_text()), f.parent) for f in sorted(nd.glob('takes/*/take.json'))]
+    rep = [{k: v for k, v in m.items() if k != 'joins'} for m, _ in takes]
+    clean = sorted(((m['score'], m['seed'], d) for m, d in takes if m['clean']), key=lambda x: x[:2])
+    summary = dict(engine='qwen3-tts', model='Qwen/Qwen3-TTS-12Hz-0.6B-Base', device='cpu float32', mode='one take, best clean of parallel seeds',
+                   voice='adam (owner ElevenLabs reference clone)', pauses=P, limits=LIM, gate=dict(run_together_min_ms=round(precheck.JOIN['pause'] * 1000), mid_pause_max_ms=precheck.MID_PAUSE),
+                   tried=len(takes), clean=len(clean), takes=rep)
+    (nd / 'takes.json').write_text(json.dumps(dict(summary, joins={m['seed']: m['joins'] for m, _ in takes}), indent=1))
+    if not clean:
+        print(f'::error::no clean take: {len(takes)} tried, 0 clean. Nothing is rendered or kept. Rewrite the sentences below (STORY_GUIDE "Narration") or try more seeds.')
+        for m, _ in takes: print(f"take {m['seed']}: flags {m['flags']}, faults {m['faults']}")
+        sys.exit(1)
+    _, seed, d = clean[0]; m = next(m for m, x in takes if x == d)
+    shutil.copy(d / 'voice.wav', nd / 'voice.wav'); shutil.copy(d / 'words.json', nd / 'words.json')
+    n = len(json.loads((d / 'words.json').read_text())['words'])
+    (nd / 'report.json').write_text(json.dumps(dict(summary, kept=seed, tempo=m['tempo'], duration=m['duration'], wps_overall=round(n / m['duration'], 2),
+                                                    flagged=[]), indent=1))
+    shutil.rmtree(nd / 'takes')
+    print(f"kept take {seed} of {len(takes)} ({len(clean)} clean): {m['duration']} s, {n / m['duration']:.2f} words/s")
+
+
+def make(vd):
+    """Local/sequential form of the runner's matrix: TRIES seeds one after another, then pick()."""
+    for k in range(TRIES): take(vd, 1000 + k)
+    pick(vd)
 
 
 def selftest():
@@ -174,6 +199,17 @@ def selftest():
     a = np.concatenate([tone, np.zeros(int(1.5 * SR), np.float32), tone, np.zeros(int(.3 * SR), np.float32), tone])
     b = shorten_gaps(a); assert abs(len(b) / SR - (3 + .45 + .3)) < .05, len(b) / SR
     assert tempo(291, 74.13) == .948 and tempo(300, 70) == .92 and tempo(200, 70) == 1.08
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:   # pick keeps only a clean take; with none clean it exits 1 and keeps nothing
+        def fake(seed, clean, score):
+            t = Path(d) / 'narration' / 'takes' / str(seed); t.mkdir(parents=True)
+            (t / 'voice.wav').write_bytes(b'w%d' % seed); (t / 'words.json').write_text(json.dumps(dict(words=[dict(w='a')] * 10)))
+            (t / 'take.json').write_text(json.dumps(dict(seed=seed, clean=clean, score=score, flags=[], faults=[] if clean else ['x'], tempo=1, duration=5, joins=[])))
+        fake(1, False, 0); fake(2, True, .5); fake(3, True, .2)
+        pick(d); assert (Path(d) / 'narration' / 'voice.wav').read_bytes() == b'w3' and not (Path(d) / 'narration' / 'takes').exists()
+        (Path(d) / 'narration' / 'voice.wav').unlink(); fake(4, False, 0)
+        try: pick(d); raise AssertionError('pick kept a flagged take')
+        except SystemExit as e: assert e.code == 1 and not (Path(d) / 'narration' / 'voice.wav').exists()
     print('selftest ok')
 
 
@@ -186,6 +222,8 @@ def bench():
 
 if __name__ == '__main__':
     if sys.argv[1:2] == ['make']: make(sys.argv[2])
+    elif sys.argv[1:2] == ['take']: take(sys.argv[2], int(sys.argv[3]))
+    elif sys.argv[1:2] == ['pick']: pick(sys.argv[2])
     elif sys.argv[1:2] == ['bench']: bench()
     elif sys.argv[1:2] == ['selftest']: selftest()
     else: sys.exit(__doc__)

@@ -177,18 +177,26 @@ def check_narration(v):
         else:
             for _, _, x, y in confirmed(' '.join(v.lines), [t['text'] for t in heard['takes']]):
                 bad.append(f'script says "{x or "-"}", voice heard as "{y or "-"}"')
+    return bad + pause_faults(v.narr / 'voice.wav', v.words)[0]
+
+
+def pause_faults(wav, words):
+    """Sentences run together and hard pauses inside a sentence in a narration file -> (faults, every word join with its
+    silence in ms). The same measure gates each voice take before a render (qwen_adam.py take / pick)."""
     import wave
-    with wave.open(str(v.narr / 'voice.wav')) as f: sr = f.getframerate()
-    a = audio(v.narr / 'voice.wav', sr)
-    for j in joins(a, sr, v.words):
+    with wave.open(str(wav)) as f: sr = f.getframerate()
+    a = audio(wav, sr); bad = []
+    for j in joins(a, sr, words):
         if j['ms'] < j['min_ms']: bad.append(f"sentences run together: '{j['join']}' at {j['t']} s, pause {j['ms']} ms (min {j['min_ms']})")
-    every = [dict(w, w=w['w'] if q.sentence_end(w['w']) else 'x.') for w in v.words]   # measure every word pair
-    for j in joins(a, sr, every):
-        A, B = v.words[j['k']], v.words[j['k'] + 1]; tail = A['w'].rstrip('"\u201d\')')
+    every = [dict(w, w=w['w'] if q.sentence_end(w['w']) else 'x.') for w in words]   # measure every word pair
+    js = joins(a, sr, every)
+    for j in js:
+        A, B = words[j['k']], words[j['k'] + 1]; tail = A['w'].rstrip('"\u201d\')')
         abbr = tail.endswith('.') and tail[:-1].lower().strip('"\u201c(') in q.ABBR
+        j.update(join=f"{A['w']} {B['w']}", end=q.sentence_end(A['w']), line=A['line'] != B['line'])
         if q.sentence_end(A['w']) or (not abbr and (tail[-1:] in ',;:\u2014-' or A['line'] != B['line'])): continue
         if j['ms'] > (ABBR_PAUSE if abbr else MID_PAUSE): bad.append(f"hard pause inside a sentence: '{A['w']} {B['w']}' at {j['t']} s, {j['ms']} ms")
-    return bad
+    return bad, [dict(join=j['join'], t=j['t'], ms=j['ms'], end=j['end'], line=j['line']) for j in js]
 
 
 def joins(a, sr, words):
