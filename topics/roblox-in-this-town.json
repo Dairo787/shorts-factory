@@ -784,6 +784,160 @@
      "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
+  },
+  {
+   "id": "roblox-in-this-town-0030",
+   "title": "In This Town, Cutting in Line Sends You to the Back",
+   "idea": "Nobody likes watching someone skip ahead after they have waited forever. The mayor cuts in front of me and my friend Leo at the ice cream truck, then builds a special entrance so he can cut again. The entrance drops him behind a busload of customers just as the truck runs out of ice cream.",
+   "hook": "In this town, if you cut in line, you pop straight to the back.",
+   "subarea": "everyday frustrations",
+   "status": "unused",
+   "created": "2026-12-24T15:02:32+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "response_id": "resp_0ce029eb77b7b07c006b2d338ae91087d1ae3559b4298148fa",
+    "batch": "b-20261224-150232"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:02:32+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261224-150232"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0031",
+   "title": "In This Town, Complaining About Dinner Makes You Cook",
+   "idea": "It is hard not to complain when dinner looks awful. My brother Max criticizes Mom's cooking, so he has to make the next meal, and I tease him until he serves me a mountain of burnt toast. I complain, and Max hands me the apron along with a recipe for his birthday dinner.",
+   "hook": "In this town, complain about dinner and you have to cook the next one.",
+   "subarea": "family",
+   "status": "unused",
+   "created": "2026-12-24T15:02:32+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "response_id": "resp_0ce029eb77b7b07c006b2d338ae91087d1ae3559b4298148fa",
+    "batch": "b-20261224-150232"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:02:32+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261224-150232"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0032",
+   "title": "In This Town, Empty Plates Go Straight to the Sink",
+   "idea": "Leaving the table without clearing your plate is tempting when there is a game to play. My brother Finn licks his plate clean and watches it fly to the sink, while I am stuck carrying mine because one pea remains. Finn empties every plate in the kitchen for fun, and the pile lands on top of the cake he hid in the sink.",
+   "hook": "In this town, an empty plate flies straight into the sink.",
+   "subarea": "chores",
+   "status": "unused",
+   "created": "2026-12-24T15:02:32+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "response_id": "resp_0ce029eb77b7b07c006b2d338ae91087d1ae3559b4298148fa",
+    "batch": "b-20261224-150232"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:02:32+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261224-150232"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0033",
+   "title": "In This Town, Every Costume Must Be Worn for a Week",
+   "idea": "A funny costume stops being funny when you cannot take it off. I dare my friend Rue to wear a giant banana suit, then put on a gorilla costume to chase her. The week ends during the town parade, and Rue pulls off her suit while I am still stuck wearing mine for another six days.",
+   "hook": "In this town, once you put on a costume, you have to wear it for a whole week.",
+   "subarea": "embarrassment",
+   "status": "unused",
+   "created": "2026-12-24T15:02:32+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "response_id": "resp_0ce029eb77b7b07c006b2d338ae91087d1ae3559b4298148fa",
+    "batch": "b-20261224-150232"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:02:32+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261224-150232"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0034",
+   "title": "In This Town, Every Puddle Leads to Another Puddle",
+   "idea": "A shortcut is hard to resist when you are running late. My friend Pip and I jump through puddles to beat the mayor across town, but he drains the puddle outside the finish line. Pip pours a bucket of water beside him, and we pop out of it as the mayor steps backward into the finish-line fountain.",
+   "hook": "In this town, jumping into a puddle sends you out through another puddle.",
+   "subarea": "unusual concept",
+   "status": "unused",
+   "created": "2026-12-24T15:02:32+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "response_id": "resp_0ce029eb77b7b07c006b2d338ae91087d1ae3559b4298148fa",
+    "batch": "b-20261224-150232"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:02:32+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261224-150232"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0035",
+   "title": "In This Town, Buyers Set the Price for the Next Buyer",
+   "idea": "It hurts when something you saved up for suddenly costs too much. At the toy shop, I buy a scooter and set the next one's price ridiculously high to stop Mayor Briggs getting one. He walks away, and when my scooter breaks, I am the next buyer.",
+   "hook": "In this town, every customer sets the price for whoever buys the next one.",
+   "subarea": "money",
+   "status": "unused",
+   "created": "2026-12-24T15:02:32+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "response_id": "resp_0ce029eb77b7b07c006b2d338ae91087d1ae3559b4298148fa",
+    "batch": "b-20261224-150232"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:02:32+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261224-150232"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0036",
+   "title": "In This Town, You Can Buy Back Your Last Ten Minutes",
+   "idea": "Everyone wishes they could redo an embarrassing mistake. I spend my savings to rewind the ten minutes when I spilled juice on my crush, Eli, then try to avoid him completely. He buys back his own ten minutes to find me, and we collide at the juice stand all over again.",
+   "hook": "In this town, you can pay to rewind your last ten minutes.",
+   "subarea": "crushes",
+   "status": "unused",
+   "created": "2026-12-24T15:02:32+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "response_id": "resp_0ce029eb77b7b07c006b2d338ae91087d1ae3559b4298148fa",
+    "batch": "b-20261224-150232"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T15:02:32+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261224-150232"
+    }
+   ]
   }
  ]
 }
