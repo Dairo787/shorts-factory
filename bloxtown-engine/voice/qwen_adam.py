@@ -15,7 +15,7 @@ voice.py rule), lead 0.25 s, tail 0.7 s, stretched to PACE words/s (ffmpeg rubbe
 loudness -16 LUFS. The finished file is then measured with precheck.py's pause check (pause_faults).
 Gate (owner 2026-12-24: "I dont understand why its so difficult for the narrator to speak normally"): a take is kept only
 with zero sentences run together, zero hard pauses inside a sentence, whisper word error <= 0.08, pace 2.0-4.4 words/s and
-length < 2.2x expected. Several seeds run in parallel; the cleanest clean take wins (whisper gaps under 0.12 s at sentence
+length < 2.2x expected. 16 seeds run in parallel (a take is clean only 1-2 times in 8); the cleanest clean take wins (whisper gaps under 0.12 s at sentence
 ends and rushed lines only rank). No clean take = no render and nothing kept: the script needs rewriting (STORY_GUIDE).
 Word times: faster-whisper base.en over the whole take, matched to the WRITTEN words (helpers from agents/narrate_kokoro.py,
 imported read-only). Output format = agents/narrate.py (words: w, s, e, line; lines: text, s, e).
@@ -173,7 +173,7 @@ def pick(vd):
                    tried=len(takes), clean=len(clean), takes=rep)
     (nd / 'takes.json').write_text(json.dumps(dict(summary, joins={m['seed']: m['joins'] for m, _ in takes}), indent=1))
     if not clean:
-        print(f'::error::no clean take: {len(takes)} tried, 0 clean. Nothing is rendered or kept. Rewrite the sentences below (STORY_GUIDE "Narration") or try more seeds.')
+        print(f'::error::no clean take: {len(takes)} tried, 0 clean. Nothing is rendered or kept. Run again with another seed_base (e.g. 2000); if that fails too, rewrite the sentences below (STORY_GUIDE "Narration").')
         for m, _ in takes: print(f"take {m['seed']}: flags {m['flags']}, faults {m['faults']}")
         sys.exit(1)
     _, seed, d = clean[0]; m = next(m for m, x in takes if x == d)

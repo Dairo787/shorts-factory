@@ -23,7 +23,9 @@ owner-supplied soundtrack "Numbers" by TEMPOREX (`music/`).
 - `engine/build.py`: copies the engine and `story.js` into `stories/<slug>/work/` and prints the duration.
 - `voice/qwen_adam.py`: the Adam voice (Qwen3-TTS 0.6B Base clone of the owner's reference clip) on the runner CPU. It
   reads the whole script in one generation (like the old roblox-town Inch voice; per-sentence calls made audible pauses
-  and stopped after "Mr."), checks each take with whisper (WER, pace, runaway, run-ons) and keeps the best of up to 3.
+  and stopped after "Mr."). The workflow makes 16 takes with different seeds at once (`take`), measures each finished
+  file with precheck.py's pause check, and `pick` keeps the cleanest take with zero sentences run together and zero hard
+  pauses inside a sentence. No clean take: the run stops before the render and nothing is kept (retry with `seed_base`).
   It never edits pauses inside the voice (inserted silence cut word tails, 2026-12-23): a bad take means another take.
 - `make.sh <slug>`: build, render at 30 fps, mix, mux with loudnorm -14 LUFS, then the contact sheet and checks. Output
   goes to `out/<slug>.mp4`, `.sheet.jpg` and `.report.json`.

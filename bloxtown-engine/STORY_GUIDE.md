@@ -27,6 +27,20 @@ Rules of thumb taken from the owner's example script:
   Let each story take the length its beats need: no padding, no cutting good beats. The section times above are a guide
   for pacing, not a limit. Qwen Adam reads 3.6-3.8 words/s. Original stories only.
 
+Narration and pauses (owner 2026-12-24: "I dont understand why its so difficult for the narrator to speak normally").
+The voice decides its own pauses; we never cut or insert silence inside it (that made glitches). A gate decides instead:
+the runner makes 16 takes with different seeds and keeps only one with zero sentences run together (under 30 ms of
+silence after a sentence end) and zero hard pauses inside a sentence (over 300 ms with no comma), measured like the
+pre-publish check. No clean take = no render: run again with another `seed_base`, and only then rewrite the lines it lists.
+- Never write a sound as a spoken word ("ding", "crash", "Bang!", "boom" as the sound itself): the sound effect carries it
+  (owner: the ding sound should replace the narrator saying "ding"). "No ding" (silence) and the line-2 "and boom," are fine.
+- No one-word exclamation in front of a sentence ("Ding! That one..."): glued in 2 of 8 takes and in the lie-alert that shipped.
+- Do not repeat a sentence word for word: the sentence end after a repeat glued in 4-5 of 8 takes.
+- What did not help (measured, 2026-12-24, 4 scripts x 8 takes): changing the first word after a sentence end (And, But,
+  Still, By, So, The), line breaks, or moving quotes. A copy of lie-alert rewritten that way got 2 of 8 clean takes, the
+  same as the plain copy; the run-ons moved to other short sentence ends. Most run-ons are chance per take (some takes
+  rush the whole script), so the gate with many seeds is the fix, not punctuation.
+
 Music: the video length is rounded up to whole bars of the Numbers loop and has no fade, so a replay carries the melody
 on from its start (build.py, audio.py).
 
