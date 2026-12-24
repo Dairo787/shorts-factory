@@ -1,0 +1,10 @@
+Sources:
+NOAA Office of Coast Survey, Distances Between United States Ports, 2026 (15th) edition (New York to Panama Canal Pacific entrance 2,018 nautical miles; Pacific entrance to San Francisco 3,270 nautical miles): https://nauticalcharts.noaa.gov/publications/docs/distances.pdf
+University of South Florida, Maps ETC, Trade Routes and Distances by Existing Lines and by the Panama Canal, 1913, from Logan Marshall, The Story of the Panama Canal (1913), p. 226 (New York to San Francisco: 13,135 via the Strait of Magellan, 5,262 via Panama): https://etc.usf.edu/maps/pages/10400/10479/10479.htm
+Panama Canal Authority, History of the Panama Canal, How does it work (length about 80 km): https://pancanal.com/en/history-of-the-panama-canal/
+Panama Canal Authority, Tide tables 2027, Limon Bay, Atlantic Ocean (station 9.354983 N, 79.914814 W): https://pancanal.com/wp-content/uploads/2026/12/Limon__2027_ENG.pdf
+Panama Canal Authority, Tide tables 2027, Amador, Pacific Ocean (station 8.917222 N, 79.535278 W): https://pancanal.com/wp-content/uploads/2026/12/Amador__2027_ENG.pdf
+NASA Earth Observatory, Panama Canal (the canal runs northwest-southeast from Colon to Panama City): https://science.nasa.gov/?p=1090478
+University of Florida Libraries, Panama Canal Museum Collection, Interesting Facts about the Panama Canal (length 51 miles): https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf
+Frederic J. Haskin, The Panama Canal (1913), Project Gutenberg eBook 41807 (the isthmus has its axis east and west; the canal is cut from the Atlantic south-eastward to the Pacific): https://gutenberg.org/cache/epub/41807/pg41807.txt
+Distances converted at 1 nautical mile = 1.852 km. The 40 km is computed from the two Panama Canal Authority station positions at the entrances (0.38 degrees of longitude at 9.1 N = 41.7 km). Maps, routes and the isthmus are generic drawings, not to scale.

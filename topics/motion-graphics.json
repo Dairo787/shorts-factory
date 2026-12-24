@@ -112,7 +112,7 @@
    "idea": "Build a crowd count from rows, sections, and seat blocks, letting the total climb as each block fills. The payoff is seeing how a huge attendance number is just repeated geometry plus a few empty gaps.",
    "hook": "An empty stadium grid fills one block at a time.",
    "subarea": "data over time",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -125,6 +125,16 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-24T04:34:27+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-24T04:34:46+00:00",
+     "status": "rejected",
+     "note": "no single surprising true claim about a technology or science: a seat count is plain multiplication, nothing to verify or reveal"
     }
    ]
   },
@@ -134,7 +144,7 @@
    "idea": "Graph daylight hours by latitude and month, then compare the slope for three cities as the numbers shrink. The payoff is a visual explanation of why some places lose sunset so much faster than others.",
    "hook": "A daylight counter drops sharply above one city first.",
    "subarea": "data over time",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -147,6 +157,16 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-24T04:34:46+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-24T04:34:52+00:00",
+     "status": "rejected",
+     "note": "title claim is false (daylight shrinks fastest near the September equinox, not in winter); the true version repeats the seasonal sun-angle subject of midday-shadow-outgrows-tower (2026-12-23), variety rule"
     }
    ]
   },
@@ -156,7 +176,7 @@
    "idea": "Trace two ship routes on a map, one around South America and one through the canal, with distance counters updating live. The payoff is a clean before-and-after route comparison that shows exactly where the miles disappear.",
    "hook": "Two ship routes appear, and one is absurdly longer.",
    "subarea": "places and distances",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -169,6 +189,16 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-24T04:34:52+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-24T04:54:40+00:00",
+     "status": "in_production",
+     "note": "video panama-canal-sails-east"
     }
    ]
   },
