@@ -16,7 +16,7 @@ GitHub Actions (publish.yml, ig-refresh.yml):
     python3 agents/publish.py selftest
 
 <text.txt>: the caption writer's file (one line: message + hashtags), or a title line, a caption line, then anything.
-Refuses styles whose channels.json entry has "auto_publish": false (Zach 3D; Dan Koe and WireFocus were switched on by the owner 2026-12-20).
+Refuses styles whose channels.json entry has "auto_publish": false (Dan Koe and WireFocus).
 Every post is logged to publish/log.jsonl by the workflow.
 """
 from __future__ import annotations
@@ -406,9 +406,8 @@ def selftest():
     assert social('Hi. #Money', ('#money', '#goals')) == 'Hi. #money #goals'
     assert all(CH[s].get('hashtags') for s, c in CH.items() if c.get('send_to_phone'))
     assert tiktok('low-poly', 'no.mp4', 'no.txt') is None  # only send_to_phone channels reach Telegram
-    assert not CH['zach-3d-films']['auto_publish']
     assert sorted(s for s, c in CH.items() if c.get('tiktok_via') == 'zernio') == ['kurzgesagt', 'stick-figure']
-    for st, pub in (('zach-3d-films', False), ('stick-figure', True)):
+    for st, pub in (('dan-koe', False), ('stick-figure', True)):
         if CH.get(st, {}).get('live') and pub: continue
         try: channel(st, public=pub); raise AssertionError(f'{st} must be refused')
         except SystemExit: pass

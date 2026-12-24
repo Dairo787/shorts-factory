@@ -107,7 +107,7 @@ def selftest():
     assert tag('stick-figure', 'the-emu-war') == 'stick-figure--the-emu-war'
     for s in CH:                                    # every channel has a name and a plain-words status
         assert CH[s].get('name') and status(s).startswith('**'), s
-    assert status('dan-koe').startswith('**Post it yourself') and status('zach-3d-films').startswith('**Post it yourself')
+    assert status('dan-koe').startswith('**Post it yourself')
     assert any(status(s).startswith('**Posts automatically') for s in CH if CH[s].get('live'))
     for bad in ('../x', 'A', 'a b', 'a/b', 'a.b', '-x', 'x-', ''):
         try: tag('kurzgesagt', bad); raise AssertionError(bad)

@@ -26,7 +26,7 @@ cd "/Users/dairosilvaboldescu/AI Automation/shorts-factory-setup"
 | `minecraft` | Cubic Curious | posts automatically | not set up yet |
 | `low-poly` | Poly Jitter | after you approve the channel | not set up yet |
 | `roblox-in-this-town` | BloxTown | after you approve the channel | not set up yet |
-| `zach-3d-films` | Zany Experiments | never automatically | by hand (release) |
+| `zach-3d-films` | Zany Experiments | posts automatically (approved videos, rendered on the Mac; started by hand with `publish.yml`) | planned: Zernio, third account, $6/month (owner approved 2026-12-24), not connected |
 
 **Costs:**
 - YouTube, Instagram, GitHub and Telegram are free.
