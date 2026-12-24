@@ -166,7 +166,7 @@
    "idea": "Show Angkor’s rulers keeping a giant capital alive with canals, reservoirs, and fields before the system strains in the 14th-15th centuries. The payoff is how water management failures helped weaken a remarkable empire that once dominated Southeast Asia.",
    "hook": "Water trickles through a broken canal beside giant temple towers.",
    "subarea": "fallen empires",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -189,6 +189,16 @@
      "at": "2026-12-20T19:23:52+00:00",
      "status": "unused",
      "note": "returned unread: fit not judged; skipped only so the owner's 3 test videos cover 3 different areas (rulers, fallen empires, Vikings)"
+    },
+    {
+     "at": "2026-12-24T05:31:31+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-24T05:31:36+00:00",
+     "status": "rejected",
+     "note": "No single person, decision or turning point: a slow multi-cause decline whose central claim (water failure weakened Angkor) is a debated theory; fallen empires also already 4 of the last 6 videos"
     }
    ]
   },
@@ -198,7 +208,7 @@
    "idea": "Show the Hittite capital under pressure as raids, shortages, and upheaval hit around 1200 BCE. The payoff is the abrupt end of a major Bronze Age power and the loss of its political center for centuries.",
    "hook": "Bronze armor lies abandoned beside a silent palace gate.",
    "subarea": "fallen empires",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -221,6 +231,16 @@
      "at": "2026-12-20T19:23:52+00:00",
      "status": "unused",
      "note": "returned unread: fit not judged; skipped only so the owner's 3 test videos cover 3 different areas (rulers, fallen empires, Vikings)"
+    },
+    {
+     "at": "2026-12-24T05:31:36+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-24T05:31:46+00:00",
+     "status": "rejected",
+     "note": "No person or turning point and an unresolved cause (the Bronze Age collapse is still debated; Hattusa appears abandoned rather than destroyed): would end on 'nobody knows'; fallen empires also overused"
     }
    ]
   },
@@ -262,7 +282,7 @@
    "idea": "Show Erik the Red leaving Iceland after violence and then building a new settlement in Greenland around 985 CE. The payoff is how exile led to one of the boldest Viking colonization stories ever recorded.",
    "hook": "A ship pushes away from an icy fjord toward open water.",
    "subarea": "Vikings",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -275,6 +295,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-24T05:31:46+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-24T05:47:56+00:00",
+     "status": "in_production",
+     "note": "video the-outlaw-who-named-greenland"
     }
    ]
   },
