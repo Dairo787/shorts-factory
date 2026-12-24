@@ -802,7 +802,7 @@
    "idea": "A glowing hand hovers over a notes app draft that has been sitting there for months. The payoff is that progress gets real the moment you turn the private draft into a public next step.",
    "hook": "Notes app draft glowing on a phone.",
    "subarea": "Motivation: starting the business",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-20T04:36:30+00:00",
    "source": {
     "provider": "openai",
@@ -815,6 +815,16 @@
      "at": "2026-12-20T04:36:30+00:00",
      "status": "unused",
      "note": "added from batch b-20261220-043630"
+    },
+    {
+     "at": "2026-12-24T04:03:58+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-24T04:11:08+00:00",
+     "status": "in_production",
+     "note": "video draft-nobody-sees"
     }
    ]
   },
