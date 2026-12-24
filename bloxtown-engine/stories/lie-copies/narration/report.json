@@ -1,0 +1,92 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2,
+  "runon": 1
+ },
+ "tempo": 0.947,
+ "duration": 57.46,
+ "wps_overall": 3.65,
+ "wall_s": 1366,
+ "kept": "take2.wav",
+ "flagged": [
+  "runon"
+ ],
+ "takes": [
+  {
+   "dur": 52.504,
+   "wps": 4.0,
+   "wer": 0.057,
+   "gap": 0.64,
+   "runon": [
+    "to the dentist. By Friday",
+    "yelled. \"Me too!\" said all",
+    "there were forty. Then his",
+    "the last cookie?\" Forty boys"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "runon"
+   ],
+   "score": 2.77,
+   "heard": "In this town, every lie you tell makes a copy of you. Say you did your homework, and boom, there are two of you, and neither one did it. My best friend Finn thought this was the best news ever. I love broccoli, he said, and papa - a copy sat down to eat his broccoli. I loved the dentist, and papa copy went to the dentist by Friday he had twenty copies, and he had not left the couch once. Then the copy started holding meetings without him. They voted. Bedtime at seven no more video games, and broccoli every night. His mom loved it. She just could not tell which one was the old Finn. Finn. I'm the real one. Finn yelled. Me too.\" Said all 20. And pop. Now they were 40. Then his mom held up an empty jar. Who ate the last cookie? 40 boys said. Not me. Only one of them looked down and said it was me. That was the first true thing Finn had said all year, and every copy vanished. We finally had the couch back. Then Grandpa sat down and told us how big his fish was. Now we have 90 grandpas, so tell me, what would your copy do first? You",
+   "file": "take0.wav",
+   "seed": 1000,
+   "gen_s": 491.2,
+   "rtf": 9.36
+  },
+  {
+   "dur": 53.878,
+   "wps": 3.9,
+   "wer": 0.033,
+   "gap": 0.6,
+   "runon": [
+    "him. They voted. Bedtime at",
+    "there were forty. Then his",
+    "the last cookie?\" Forty boys",
+    "his fish was. Now we"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "runon"
+   ],
+   "score": 2.5300000000000002,
+   "heard": "In this town, every lie you tell makes a copy of you. Say you did your homework, and boom, there are two of you, and neither one did it. My best friend Finn thought this was the best news ever. I love broccoli, he said, and pop, a copy sat down to eat his broccoli. I loved the dentist, and pop a copy went to the dentist, by Friday he had twenty copies, and he had not left the couch once. Then the copy started holding meetings without him. They voted bedtime at seven no more video games, and broccoli every night. His mom loved it. shit. She just could not tell which one was the old Finn. I'm the real one. Finn yelled. Me too, said all 20, and pop. Now there were 40. Then his mom held up an empty jar. Who ate the last cookie? 40 boys said not me. Only one of them looked down and said, it was me. That was the first true thing Finn had said all year. And every copy vanished. We finally had the couch back. Then grandpa sat down and told us how big his fish was. Now we have 90 grandpas, so tell me what would your copy do first?",
+   "file": "take1.wav",
+   "seed": 1001,
+   "gen_s": 421.1,
+   "rtf": 7.82
+  },
+  {
+   "dur": 53.467,
+   "wps": 3.93,
+   "wer": 0.062,
+   "gap": 1.14,
+   "runon": [
+    "there were forty. Then his",
+    "the last cookie?\" Forty boys"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "runon"
+   ],
+   "score": 2.22,
+   "heard": "In this town, every lie you tell makes a copy of you. Say you did your homework, and boom, there are two of you. And neither one did it. My best friend Finn thought this was the best news ever. I love broccoli, he said, and pop a copy sat down to eat his broccoli. I loved the dentist, and pop a copy went to the dentist. By Friday, he had 20 copies, and he had not left the couch once. Then the copy started holding meetings without him. They voted, bedtime at seven, no more video games, and broccoli every night. His mom loved it. She just could not tell which one was the old Finn. Finn. I'm the real one. Finn yelled. Me too, said all 20 and pop. Now there were 40, then his mom held up an empty jar. Who ate the last cookie? 40 boys said not me. Only one of them looked down and said, it was me. That was the first true thing Finn had said all year. And every copy vanished. We finally had the couch back. Then grandpa sat down and told us how big his fish was. Now we have 90 grandpas, so tell me, what would your copy do first? SOT SOT SOT SOT SOT",
+   "file": "take2.wav",
+   "seed": 1002,
+   "gen_s": 421.4,
+   "rtf": 7.88
+  }
+ ]
+}
