@@ -110,6 +110,58 @@ SYSTEM = ('You are the topic researcher for one short-form video channel (YouTub
           'no invented facts, no claims you could not source. Follow the brief strictly.')
 
 
+# BloxTown has its own generator prompt and a second editor call that rejects weak ideas (owner, 2026-12-24). Other
+# channels are unchanged. The standard itself is in topics/briefs/roblox-in-this-town.md, which both calls read.
+BLOXTOWN = 'roblox-in-this-town'
+BT_SYSTEM = ('You are a creative storyteller inventing ideas for BloxTown, short narrated Roblox stories about towns with one '
+             'unusual rule. You start from a moment an ordinary viewer has lived (something annoying, embarrassing, unfair, '
+             'tempting or secretly wished for), turn it into one clear town rule, and then play it forward: who abuses it, who '
+             'suffers, how it gets out of hand and how it ends in a way nobody saw coming. You brainstorm widely, then offer only '
+             'ideas that make a viewer think "imagine if I lived in a town like that, what would happen?". Never offer a weak idea '
+             'to reach a number. Never copy another creator\'s ideas or titles. Follow the brief strictly.')
+BT_EDITOR = ('You are the sceptical story editor of BloxTown. You did not write these ideas and most ideas are not good enough. '
+             'Score each one from 1 to 5 (5 excellent, 4 good, 3 average, below 3 weak): interesting (would an ordinary viewer '
+             'care?), clear (is the rule understood at once from its first sentence, with the sound off?), story (characters, '
+             'conflict and several escalating situations, not one joke repeated), ending (a surprising and satisfying final '
+             'payoff that the idea actually states and that follows from the rule), fresh (a different core idea from every '
+             'existing topic and every other candidate). In same_as, name the existing topic or better candidate it is a '
+             'variation of: a different object or wording with the same mechanic or lesson is still a variation. Leave same_as '
+             'empty only when it is truly different.')
+SCORES = ('interesting', 'clear', 'story', 'ending', 'fresh')
+PASS = 4  # every score must reach this
+EDIT_SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['verdicts'], 'properties': {'verdicts': {
+    'type': 'array', 'items': {'type': 'object', 'additionalProperties': False, 'required': ['n', 'reason', 'same_as', *SCORES],
+                               'properties': {'n': {'type': 'integer'}, 'reason': {'type': 'string'}, 'same_as': {'type': 'string'},
+                                              **{s: {'type': 'integer'} for s in SCORES}}}}}}
+
+
+def bloxtown_task(n: int) -> str:
+    return (f'TASK: brainstorm widely, then return your {n} strongest ideas; return fewer if you have fewer strong ones. '
+            'Cover many different everyday situations: no area (school, family, friends, money, popularity, phones and social '
+            'media, rules and chores, embarrassment, crushes, everyday frustrations) in more than one idea in five, and about '
+            'one idea in five a completely unusual concept. No two ideas with the same mechanic (for example "do X and your '
+            'body changes" counts as one mechanic). For each: title (starts "In This Town, ", states the rule in plain words, '
+            'under 70 characters), idea (three sentences: the everyday feeling it comes from; how it escalates between named '
+            'characters; the surprising ending), hook (the first narrated sentence, starting "In this town, "), subarea (the area).')
+
+
+def judge(proposals: list[dict], verdicts: list[dict], n: int) -> tuple[list[dict], list[tuple[dict, str]]]:
+    """Best n proposals that pass every score and are no variation of anything; a proposal without a verdict is dropped."""
+    by_n = {v['n']: v for v in verdicts}
+    keep, drop = [], []
+    for i, p in enumerate(proposals, 1):
+        v = by_n.get(i)
+        if not v:
+            drop.append((p, 'no editor verdict'))
+        elif v['same_as'].strip():
+            drop.append((p, f"variation of {v['same_as'].strip()}"))
+        elif low := [f'{s} {v[s]}' for s in SCORES if v[s] < PASS]:
+            drop.append((p, f"weak ({', '.join(low)}): {v['reason']}"))
+        else:
+            keep.append((sum(v[s] for s in SCORES), p))
+    return [p for _, p in sorted(keep, key=lambda x: -x[0])][:n], drop
+
+
 def request(style: str, q: dict, n: int = BATCH) -> list[dict]:
     brief = (BRIEFS / f'{style}.md').read_text()
     history = [f"{t['title']} ({t['status']})" for t in q['topics']]
@@ -120,9 +172,23 @@ def request(style: str, q: dict, n: int = BATCH) -> list[dict]:
             "object or metaphor (a jar, a clock, a door...) in more than 2 topics, and no two topics with the same core idea. "
             "For each: title (the working video title in Title Case, not capitals, under 70 characters), idea (two sentences: what the video shows and the payoff), hook (the "
             "first-second hook or opening image), subarea (which part of the niche it covers).")
-    out, rec = oai.ask(f'topics:{style}', SYSTEM, user, SCHEMA)
+    system = SYSTEM
+    if style == BLOXTOWN:
+        system = BT_SYSTEM
+        user = user[:user.index('TASK:')] + bloxtown_task(min(2 * n, BATCH))
+    out, rec = oai.ask(f'topics:{style}', system, user, SCHEMA)
     log('request', style, f'received {len(out["topics"])} ideas from {rec["model"]}', tokens=rec['input_tokens'] + rec['output_tokens'], usd=rec['usd'], response_id=rec['response_id'])
-    return [dict(p, _source={'provider': 'openai', 'model': rec['model'], 'response_id': rec['response_id']}) for p in out['topics']]
+    ideas = [dict(p, _source={'provider': 'openai', 'model': rec['model'], 'response_id': rec['response_id']}) for p in out['topics']]
+    if style != BLOXTOWN:
+        return ideas
+    known = [t['title'] for t in q['topics']] + made_titles(style)
+    listing = '\n'.join(f"{i}. {p['title']} | {p['idea']}" for i, p in enumerate(ideas, 1))
+    edit, erec = oai.ask(f'topics-edit:{style}', BT_EDITOR,
+                         f"CHANNEL BRIEF\n{brief}\n\nEXISTING TOPICS\n" + '\n'.join(known) + f'\n\nCANDIDATES\n{listing}', EDIT_SCHEMA)
+    keep, drop = judge(ideas, edit['verdicts'], n)
+    log('review', style, f'editor kept {len(keep)} of {len(ideas)} ideas', usd=erec['usd'], response_id=erec['response_id'],
+        rejected=[{'title': p['title'], 'why': why} for p, why in drop])
+    return keep
 
 
 def add(q: dict, keep: list[dict], batch: str) -> None:
@@ -191,6 +257,10 @@ def selftest() -> None:
     keep, drop = review(q, [{'title': 'Two snowballs'}, {'title': 'The Leaky Bucket'}, {'title': 'The leaky bucket!'}], 'none')
     assert [p['title'] for p in keep] == ['The Leaky Bucket'] and len(drop) == 2, (keep, drop)
     assert review({'topics': []}, [{'title': 'Why A SneezE Comes Out'}], 'none')[1][0][1] == 'garbled capitals'
+    good = dict({s: 4 for s in SCORES}, same_as='', reason='')
+    keep, drop = judge([{'title': t} for t in 'abcde'],
+                       [dict(good, n=1), dict(good, n=2, ending=3), dict(good, n=3, same_as='x'), dict(good, n=4, fresh=5)], 5)
+    assert [p['title'] for p in keep] == ['d', 'a'] and [p['title'] for p, _ in drop] == ['b', 'c', 'e'], (keep, drop)
     print('selftest ok')
 
 
