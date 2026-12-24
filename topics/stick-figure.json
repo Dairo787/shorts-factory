@@ -201,6 +201,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-24T05:07:13+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-24T05:24:13+00:00",
+     "status": "unused",
+     "note": "pillar balance"
     }
    ]
   },
@@ -223,6 +233,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-24T05:07:15+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-24T05:24:14+00:00",
+     "status": "unused",
+     "note": "pillar balance"
     }
    ]
   },
@@ -245,6 +265,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-24T05:07:22+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-24T05:24:14+00:00",
+     "status": "unused",
+     "note": "pillar balance"
     }
    ]
   },
@@ -254,7 +284,7 @@
    "idea": "A stick figure sits in a quiet room and gets startled by almost nothing, then the narration explains the body’s alert system. The payoff is why your brain reacts before you even know what you heard.",
    "hook": "A tiny sound off-screen makes the character leap out of frame.",
    "subarea": "Everyday questions - human psychology",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -267,6 +297,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-24T05:07:22+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-24T05:24:13+00:00",
+     "status": "in_production",
+     "note": "video why-you-jump-before-you-know"
     }
    ]
   },
