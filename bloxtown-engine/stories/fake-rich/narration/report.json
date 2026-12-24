@@ -1,0 +1,103 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2,
+  "runon": 1
+ },
+ "tempo": 0.995,
+ "duration": 55.0,
+ "wps_overall": 3.65,
+ "wall_s": 1032,
+ "kept": "take0.wav",
+ "flagged": [
+  "runon"
+ ],
+ "takes": [
+  {
+   "dur": 53.77,
+   "wps": 3.74,
+   "wer": 0.035,
+   "gap": 0.44,
+   "runon": [
+    "lunch,\" said Victor. \"You are",
+    "my grandma's mattress. Nine million",
+    "Nine million dollars. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "runon"
+   ],
+   "score": 2.25,
+   "heard": "In this town, everyone can see how much money you have, it floats over your head, find one dollar on the sidewalk, and boom, your number goes up. My best friend Leo had three dollars, and he was tired of it. So he made a new number out of cardboard and held it up on a stick, one million dollars. It worked, kids carried his backpack. The ice cream man gave him free sprinkles, then he met Victor, the richest man in town. Victor had ten million, and a very tall gold hat, we rich people should have lunch, said Victor, you're paying, of course. course. Leo could not say no. Victor ordered 20 lobsters. When the bill came, they both started to sweat. Then the win picked up. Leo's cardboard flew away and so did Victor's. Victor had zero. He spent it all on the hat. So the richest man in town washed dishes all night right next to Leo. When they finished, Leo gave him one of his three dollars. And Victor finally had a real number. That night, I saw a number floating over my grandma's mattress, $9 million. So tell me, what would your number say?",
+   "file": "take0.wav",
+   "seed": 1000,
+   "gen_s": 385.6,
+   "rtf": 7.17
+  },
+  {
+   "dur": 53.851,
+   "wps": 3.73,
+   "wer": 0.015,
+   "gap": 0.76,
+   "runon": [
+    "tall gold hat. \"We rich",
+    "lunch,\" said Victor. \"You are",
+    "not say no. Victor ordered",
+    "ordered twenty lobsters. When the",
+    "started to sweat. Then the",
+    "wind picked up. Leo's cardboard",
+    "so did Victor's. Victor had",
+    "Victor had zero. He spent",
+    "on the hat. So the",
+    "next to Leo. When they",
+    "a real number. That night,",
+    "my grandma's mattress. Nine million",
+    "Nine million dollars. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "runon"
+   ],
+   "score": 5.05,
+   "heard": "In this town, everyone can see how much money you have. It floats over your head, find one dollar on the sidewalk, and boom, your number goes up. My best friend Leo had three dollars, and he was tired of it. So he made a new number out of cardboard and held it up on a stick. One million dollars? It worked. Kids carried his backpack. The ice cream man gave him free sprinkles. Then he met Victor, the richest man in town. Victor had ten million and a very tall gold hat. we rich people should have lunch said Victor you're paying of course Leo could not say no Victor ordered 20 lobsters when the bill came they both started to sweat Then the wind picked up Leo's cardboard flew away and so did Victor's Victor had zero He spent it all on the hat so the richest man in town washed dishes all night right next to Leo when they finished Leo gave him one of his three dollars and Victor finally had a real number that night I saw a number floating over my grandma's mattress nine million dollars So tell me, what would your number say?",
+   "file": "take1.wav",
+   "seed": 1001,
+   "gen_s": 313.8,
+   "rtf": 5.83
+  },
+  {
+   "dur": 54.56,
+   "wps": 3.68,
+   "wer": 0.045,
+   "gap": 0.76,
+   "runon": [
+    "on a stick. One million",
+    "One million dollars. It worked.",
+    "started to sweat. Then the",
+    "a real number. That night,",
+    "Nine million dollars. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "runon"
+   ],
+   "score": 2.95,
+   "heard": "In this town, everyone can see how much money you have. It floats over your head. Find $1 on the sidewalk and boom, your number goes up. My best friend Leo had $3 and he was tired of it. So he made a new number out of cardboard and held it up on a stick. $1 million, it worked. Kids carried his backpack. The ice cream man gave him free sprinkles. Then he met Victor, the richest man in town. Victor had $10 million and a very tall gold hat. We rich people should have lunch, said Victor. You are paying, of course. course. Leo could not say no. Victor ordered 20 lobsters. When the bill came they both started to sweat then the wind picked up. Leo's cardboard flew away and so did Victor's. Victor had zero. He spent it all on the hat. So the richest man in town washed dishes all night right next to Leo. When they finished, Leo gave him one of his three dollars and Victor finally had a real number that night. I saw a number floating over my grandma's mattress. Nine million dollars. So tell me, what would your number say?",
+   "file": "take2.wav",
+   "seed": 1002,
+   "gen_s": 317.3,
+   "rtf": 5.82
+  }
+ ]
+}
