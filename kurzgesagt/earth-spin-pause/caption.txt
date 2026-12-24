@@ -1,0 +1,16 @@
+If Earth stopped spinning for one hour, what would happen to everything on it?
+
+Sources:
+NASA NSSDC, "Earth Fact Sheet" (equatorial radius 6,378.137 km; sidereal rotation period 23.9345 h; day 24 h): https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
+NASA Glenn Research Center, "Speed of Sound" (about 761 mph at sea level on a standard day): https://www.grc.nasa.gov/WWW/K-12/BGP/sound.html
+NASA Glenn Research Center, "Newton's Laws of Motion" (an object in motion stays in motion unless a force acts): https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/
+WMO Weather and Climate Extremes Archive, "Maximum Surface Wind Gust (3-Second)" (113.2 m/s, Barrow Island, Australia, 10 April 1996): https://wmo.int/asu-map?map=Wind_028
+Guinness World Records, "Fastest wind speed (recorded by an anemometer)" (408 km/h, fastest not associated with a tornado): https://www.guinnessworldrecords.com/world-records/93573-fastest-wind-speed-recorded-by-an-anemometer
+Live Science, "What would happen if Earth suddenly stopped spinning?" (Stacy Kish, 2021, quoting James Zimbelman, Smithsonian National Air and Space Museum: no natural force could stop it; air, water and rocks keep moving): https://www.livescience.com/what-if-earth-stopped-spinning.html
+Astronomy magazine, "What would happen if Earth stopped spinning?" (we move with the planet without feeling it; everything on top flies eastward; the Sun's motion across the sky comes from the rotation): https://www.astronomy.com/science/what-would-happen-if-earth-stopped-spinning/
+Keele University / The Conversation, "Curious Kids: could the Earth ever stop spinning?" (gravity would still hold you on the ground): https://www.keele.ac.uk/about/news/2022/january/keele-comment/earth-stop-spinning.php
+Equator speed: 2 x pi x 6,378.137 km / 23.9345 h = about 1,674 km/h, shown as 1,670 km/h.
+Speed of sound: 761 mph x 1.609 = about 1,225 km/h.
+Four times the record gust: 1,674 / 408 = 4.1.
+The Sun's motion: 360 degrees / 24 h = 15 degrees an hour.
+Restart and late sunrise: our reasoning from Newton's first law; a one-hour pause leaves Earth one hour of turning behind the clocks.

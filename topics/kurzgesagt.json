@@ -8,7 +8,7 @@
    "idea": "Show Earth’s surface, atmosphere, and oceans trying to keep moving while the planet stops beneath them. The payoff is the scale of the winds, water slosh, and why a full stop would be far worse than “just a longer day.”",
    "hook": "What if Earth stopped spinning right now?",
    "subarea": "Earth / what-if at scale",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -61,6 +61,16 @@
      "at": "2026-12-23T09:09:26+00:00",
      "status": "unused",
      "note": "script failed review: 3 rounds; round 3 blocked on M1 (last line 'whatever the length of the pause' overstated the ledger); draft kept on branch claude/keen-cannon-3tfodh"
+    },
+    {
+     "at": "2026-12-24T05:04:37+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-24T05:19:26+00:00",
+     "status": "in_production",
+     "note": "video earth-spin-pause"
     }
    ]
   },
