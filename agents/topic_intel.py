@@ -179,7 +179,7 @@ def request(style: str, q: dict, n: int = BATCH) -> list[dict]:
     if style == BLOXTOWN:
         system, model = BT_SYSTEM, BT_MODEL
         user = user[:user.index('TASK:')] + bloxtown_task(min(2 * n, BATCH))
-    out, rec = oai.ask(f'topics:{style}', system, user, SCHEMA, model=model)
+    out, rec = oai.ask(f'topics:{style}', system, user, SCHEMA, model=model, max_out=20000)  # 30 ideas plus reasoning
     log('request', style, f'received {len(out["topics"])} ideas from {rec["model"]}', tokens=rec['input_tokens'] + rec['output_tokens'], usd=rec['usd'], response_id=rec['response_id'])
     ideas = [dict(p, _source={'provider': 'openai', 'model': rec['model'], 'response_id': rec['response_id']}) for p in out['topics']]
     if style != BLOXTOWN:
