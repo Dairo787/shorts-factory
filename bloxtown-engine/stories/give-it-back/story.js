@@ -86,8 +86,13 @@ const lady = person('lady', { skin: 'brown', shirt: '#e86a9a', shirtStyle: 'dres
 const chef = person('chef', { skin: 'light', shirt: '#f4f1ea', shirtStyle: 'apron', pants: '#2f3a52', shoes: '#2a2a2e', hair: 'cap', hairColor: '#f4f1ea' });
 const jog = person('jog', { skin: 'warm', shirt: '#ff7a1e', shirtStyle: 'tee', pants: '#24304e', shoes: '#f4f1ea', hair: 'long', hairColor: '#e8c070' });
 // Gary's toupee: a thick brown swoop; one copy on Gary, one that hops, one that lands on grandpa
-function toupee(parent) { const g = group(parent); const m = plastic('#6a3a1a', { rough: .75 }); box(g, m, 0, .66, -.03, 1.42, .36, 1.36); box(g, m, .22, .78, .44, 1.0, .46, .46).rotation.z = -.2; box(g, m, -.4, .72, .42, .55, .34, .4).rotation.z = .25; for (const s of [-1, 1]) box(g, m, s * .66, .36, -.12, .16, .5, .95); box(g, m, 0, .3, -.6, 1.34, .6, .22); return g; }
-const wigG = toupee(gary.head), wigP = toupee(grandpa.head), wigFly = group(st); { const w = toupee(wigFly); w.position.y = -.66; wigFly.scale.setScalar(2.1); }
+function toupee(parent) { // a lumpy wig of rounded locks, so it reads as hair even while flying
+  const g = group(parent), m = plastic('#6a3a1a', { rough: .75 }), m2 = plastic('#8a5228', { rough: .7 });
+  const lock = (mat, r, len, x, y, z, rx = PI / 2, rz = 0) => { const o = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 6, 12), mat); o.position.set(x, y, z); o.rotation.set(rx, 0, rz); o.castShadow = true; g.add(o); };
+  for (let k = 0; k < 6; k++) { const x = -.62 + k * .25, h = .72 + Math.sin((k + .5) / 6 * PI) * .2; lock(k % 2 ? m2 : m, .17, .9, x, h, -.05); lock(k % 2 ? m2 : m, .16, .35, x + .1, h - .22, .62, .5, -.5); lock(m, .17, .5, x, h - .33, -.66, 0); }
+  for (const s of [-1, 1]) for (let k = 0; k < 3; k++) lock(k % 2 ? m2 : m, .13, .34, s * .72, .38, .3 - k * .38, 0, s * .12);
+  return g; }
+const wigG = toupee(gary.head), wigP = toupee(grandpa.head), wigFly = group(st); { const w = toupee(wigFly); w.position.y = -.66; wigFly.scale.setScalar(1.7); }
 // Max's backpack with the comic sticking out; the hoodie yells from Zoe
 box(max.waist, plastic('#e8a01e'), 0, .75, -.8, 1.6, 1.45, .6); box(max.waist, plastic('#22232b'), 0, .5, -1.12, 1.0, .5, .08, { cast: false });
 { const c = comic(max.waist, .8); c.position.set(.55, 2.0, -.8); c.rotation.z = -.3; }
