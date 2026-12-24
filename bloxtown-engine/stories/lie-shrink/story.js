@@ -309,20 +309,20 @@ act(man1, [{ t: 0, do: 'place', set: 'town', at: [2.6, 8.2], yaw: 90 }, { t: 0, 
   { t: t[7] - .02, do: 'place', set: 'town', at: [-27.4, 3.4], yaw: 240 }, { t: t[7], do: 'idle', face: 'surprised', look: [-30, 9.5, 2] },
   { t: t[8] - .02, do: 'place', set: 'plaza', at: [-6.4, 4.2], yaw: 195 }, { t: t[8], do: 'idle', face: 'neutral', look: lookM }, { t: T('shortest') - .1, do: 'idle', face: 'surprised', look: [-4.3, .3, 1.4] },
   { t: t[16] - .02, do: 'place', set: 'plaza', at: [-1.6, 3.6], yaw: 165 }, { t: t[16], do: 'idle', face: 'smile', look: [5, 5, -2.5] },
-  { t: T('gasped'), do: 'gasp', face: 'surprised' }, { t: t[22], do: 'laugh', face: 'laugh' }, { t: tSlid, do: 'gasp', face: 'surprised' }, { t: t[24], do: 'laugh', face: 'laugh' }, { t: t[25], do: 'cheer', face: 'grin' }]);
+  { t: T('gasped'), do: 'gasp', face: 'surprised' }, { t: t[22], do: 'laugh', face: 'laugh' }, { t: tSlid, do: 'gasp', face: 'surprised' }, { t: t[24], do: 'laugh', face: 'laugh' }, { t: t[25], do: 'cheer', face: 'grin' }, gone('plaza', [-1.6, 3.6], 165, t[26])]);
 act(woman1, [{ t: 0, do: 'place', set: 'town', at: [5.6, 9.6], yaw: 90 }, { t: 0, do: 'walk', path: [[17, 9.6]], speed: 3.2, face: 'smile' }, gone('town', [17, 9.6], 90, t[1]),
   { t: t[8] - .02, do: 'place', set: 'plaza', at: [-2.8, 3.8], yaw: 215 }, { t: t[8], do: 'idle', face: 'neutral', look: lookM }, { t: T('shortest') - .1, do: 'idle', face: 'surprised', look: [-4.3, .3, 1.4] },
   { t: t[16] - .02, do: 'place', set: 'plaza', at: [.6, 4.4], yaw: 175 }, { t: t[16], do: 'idle', face: 'smile', look: [5, 5, -2.5] },
-  { t: T('gasped'), do: 'gasp', face: 'surprised' }, { t: t[22], do: 'laugh', face: 'laugh' }, { t: tSlid, do: 'gasp', face: 'surprised' }, { t: t[24], do: 'laugh', face: 'laugh' }, { t: t[25], do: 'cheer', face: 'grin' }]);
+  { t: T('gasped'), do: 'gasp', face: 'surprised' }, { t: t[22], do: 'laugh', face: 'laugh' }, { t: tSlid, do: 'gasp', face: 'surprised' }, { t: t[24], do: 'laugh', face: 'laugh' }, { t: t[25], do: 'cheer', face: 'grin' }, gone('plaza', [.6, 4.4], 175, t[26])]);
 act(shorty, [{ t: 0, do: 'place', set: 'town', at: [7.2, 9.4], yaw: 90 }, { t: 0, do: 'walk', path: [[18, 9.4]], speed: 3.2, face: 'smile' }, gone('town', [18, 9.4], 90, t[1]),
   { t: t[8] - .02, do: 'place', set: 'plaza', at: [-2.1, 4.6], yaw: 215 }, { t: t[8], do: 'idle', face: 'neutral', look: lookM }, { t: T('shortest') - .1, do: 'idle', face: 'worried', look: [-4.3, .3, 1.4] },
   { t: t[16] - .02, do: 'place', set: 'plaza', at: [4.4, 3.6], yaw: 195 }, { t: t[16], do: 'idle', face: 'worried', look: [5, 3, -2.5] },
-  { t: T('gasped'), do: 'gasp', face: 'surprised' }, { t: t[22], do: 'laugh', face: 'laugh' }, { t: tSlid, do: 'gasp', face: 'surprised' }, { t: t[24], do: 'laugh', face: 'laugh' }, { t: t[25], do: 'cheer', face: 'grin' }]);
+  { t: T('gasped'), do: 'gasp', face: 'surprised' }, { t: t[22], do: 'laugh', face: 'laugh' }, { t: tSlid, do: 'gasp', face: 'surprised' }, { t: t[24], do: 'laugh', face: 'laugh' }, { t: t[25], do: 'cheer', face: 'grin' }, gone('plaza', [4.4, 3.6], 195, t[26])]);
 act(kidC, [{ t: 0, do: 'place', set: 'town', at: [.8, 9.0], yaw: 90 }, { t: 0, do: 'walk', path: [[12, 9.0]], speed: 3.4, face: 'grin' }, gone('town', [12, 9], 90, t[1]),
   { t: t[7] - .02, do: 'place', set: 'town', at: [-32.8, 3.2], yaw: 130 }, { t: t[7], do: 'idle', face: 'surprised', look: [-30, 9.5, 2] },
   { t: t[8] - .02, do: 'place', set: 'plaza', at: [-7.6, 3.4], yaw: 175 }, { t: t[8], do: 'idle', face: 'neutral', look: lookM }, { t: T('shortest') - .1, do: 'idle', face: 'surprised', look: [-4.3, .3, 1.4] },
   { t: t[16] - .02, do: 'place', set: 'plaza', at: [2.6, 4.1], yaw: 185 }, { t: t[16], do: 'idle', face: 'smile', look: [5, 4, -2.5] },
-  { t: T('gasped'), do: 'gasp', face: 'surprised' }, { t: t[22], do: 'laugh', face: 'laugh' }, { t: tSlid, do: 'gasp', face: 'surprised' }, { t: t[24], do: 'laugh', face: 'laugh' }, { t: t[25], do: 'cheer', face: 'grin' }]);
+  { t: T('gasped'), do: 'gasp', face: 'surprised' }, { t: t[22], do: 'laugh', face: 'laugh' }, { t: tSlid, do: 'gasp', face: 'surprised' }, { t: t[24], do: 'laugh', face: 'laugh' }, { t: t[25], do: 'cheer', face: 'grin' }, gone('plaza', [2.6, 4.1], 185, t[26])]);
 act(pocket, [{ t: 0, do: 'place', set: 'town', at: [8.4, 8.4], yaw: 90 }, { t: 0, do: 'walk', path: [[19, 8.4]], speed: 3.4, face: 'smile' }, gone('town', [19, 8.4], 90, t[1])]);
 act(fisher, [{ t: 0, do: 'place', set: 'town', at: [24, 8.6], yaw: 180 }, { t: 0, do: 'float', face: 'grin' }, { t: T('shorter') - .05, do: 'float', face: 'surprised' }, gone('town', [24, 8.6], 180, t[1])]);
 // L1 the dog ate my homework: boom, one inch gone
@@ -353,11 +353,11 @@ act(rosa, [...hidden('town', [66, 9.2], 90, t[5]), { t: t[5], do: 'walk', path: 
   { t: tBump, do: 'gasp', face: 'worried' },
   { t: t[8] - .02, do: 'place', set: 'plaza', at: [.4, 5.0], yaw: 220 }, { t: t[8], do: 'idle', face: 'neutral', look: lookM }, { t: T('shortest') - .1, do: 'idle', face: 'surprised', look: [-4.3, .3, 1.4] },
   { t: t[16] - .02, do: 'place', set: 'plaza', at: [-3.8, 3.2], yaw: 145 }, { t: t[16], do: 'idle', face: 'smile', look: [5, 5, -2.5] },
-  { t: T('gasped'), do: 'gasp', face: 'surprised' }, { t: t[22], do: 'laugh', face: 'laugh' }, { t: tSlid, do: 'gasp', face: 'surprised' }, { t: t[24], do: 'laugh', face: 'laugh' }, { t: t[25], do: 'cheer', face: 'grin' }]);
+  { t: T('gasped'), do: 'gasp', face: 'surprised' }, { t: t[22], do: 'laugh', face: 'laugh' }, { t: tSlid, do: 'gasp', face: 'surprised' }, { t: t[24], do: 'laugh', face: 'laugh' }, { t: t[25], do: 'cheer', face: 'grin' }, gone('plaza', [-3.8, 3.2], 145, t[26])]);
 act(man2, [...hidden('town', [68.6, 7.8], 90, t[5]), { t: t[5], do: 'walk', path: [[78.6, 7.8]], speed: 3.4, face: 'smile', look: [72, 8, 9] }, gone('town', [78, 7.8], 90, tRw),
   { t: t[8] - .02, do: 'place', set: 'plaza', at: [-.8, 6.2], yaw: 215 }, { t: t[8], do: 'idle', face: 'neutral', look: lookM }, { t: T('shortest') - .1, do: 'idle', face: 'surprised', look: [-4.3, .3, 1.4] },
   { t: t[16] - .02, do: 'place', set: 'plaza', at: [8.0, 5.2], yaw: 215 }, { t: t[16], do: 'idle', face: 'smile', look: [5, 5, -2.5] },
-  { t: T('gasped'), do: 'gasp', face: 'surprised' }, { t: t[22], do: 'laugh', face: 'laugh' }, { t: tSlid, do: 'gasp', face: 'surprised' }, { t: t[24], do: 'laugh', face: 'laugh' }, { t: t[25], do: 'cheer', face: 'grin' }]);
+  { t: T('gasped'), do: 'gasp', face: 'surprised' }, { t: t[22], do: 'laugh', face: 'laugh' }, { t: tSlid, do: 'gasp', face: 'surprised' }, { t: t[24], do: 'laugh', face: 'laugh' }, { t: t[25], do: 'cheer', face: 'grin' }, gone('plaza', [8.0, 5.2], 215, t[26])]);
 // me (B)
 act(B, [...hidden('plaza', BW, 0, t[6]), { t: t[6], do: 'idle', face: 'smile' }, { t: T('not') - .05, do: 'cheer', face: 'grin' },
   { t: t[8] - .02, do: 'place', set: 'plaza', at: [-6.2, 2.6], yaw: 165 }, { t: t[8], do: 'idle', face: 'neutral', look: lookM }, { t: T('shortest') - .1, do: 'idle', face: 'worried', look: [-4.3, .3, 1.4] },
@@ -441,4 +441,12 @@ S(tTumble, 'plaza', { pos: [3.32, .3, -.2], look: [3.32, .22, -1.85], fov: 46 },
 S(t[25], 'plaza', { pos: [3.36, .24, -.55], look: [3.36, .2, -1.85], fov: 46 }, { tag: 'the shortest person in town', ext: 4 });
 S(tLeave - .05, 'plaza', { pos: [4.3, .3, -.6], look: [3.7, .12, -1.6], fov: 40 }, { tag: 'the tiny mayor leaves with his suitcase', ext: 4 });
 // L26 the question
+// the crowd leaves the plaza before this shot: the camera stands where they were, and their cheering arms flashed
+// across the top edge of the frame for single frames (owner: no glitches, 2026-12-24)
 S(t[26], 'plaza', { pos: [2.35, 3.9, 4.8], look: [2.35, 3.5, -1.6], fov: 38 }, { tag: 'so tell me, how tall would you be?' });
+
+// captions: the aligner gave some first words after a pause 0-20 ms, right against the next word, so their one-word
+// caption never showed ("Say", "My", "Hale" ...). Give each such word a short slot before the next word. Captions only:
+// every shot and action time above is already set.
+{ const W = window.BT.words; for (let i = 1; i < W.length - 1; i++) { const w = W[i], n = W[i + 1];
+  if (Math.min(n.s, w.e + .35) - w.s < .12) w.s = Math.max(W[i - 1].e, Math.min(w.s, n.s - .12)); } }
