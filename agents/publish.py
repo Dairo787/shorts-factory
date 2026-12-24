@@ -165,7 +165,7 @@ def yt_access(style):
     return t['access_token']
 
 
-SLOT_ZONE, SLOT_HOUR = ZoneInfo('America/New_York'), 12  # public at 12:00 US Eastern (18:00 Copenhagen), owner 2026-12-22
+SLOT_ZONE, SLOT_HOURS = ZoneInfo('America/New_York'), (8, 12, 18)  # 3 a day (owner 2026-12-24): 14:00, 18:00, 00:00 Copenhagen
 
 
 def yt_uploads(auth):
@@ -189,12 +189,13 @@ def yt_uploads(auth):
 
 
 def next_slot(taken, now):
-    """The first daily slot, at least 15 minutes ahead, on a US day with no video yet (one per channel per day)."""
-    days = {t.astimezone(SLOT_ZONE).date() for t in taken}
+    """The first daily slot, at least 15 minutes ahead, with no video within 90 minutes of it (3 per channel per day)."""
     d = now.astimezone(SLOT_ZONE).date()
     while True:
-        slot = datetime(d.year, d.month, d.day, SLOT_HOUR, tzinfo=SLOT_ZONE)
-        if slot > now + timedelta(minutes=15) and d not in days: return slot.astimezone(timezone.utc)
+        for hour in SLOT_HOURS:
+            slot = datetime(d.year, d.month, d.day, hour, tzinfo=SLOT_ZONE)
+            if slot > now + timedelta(minutes=15) and all(abs(slot - t) > timedelta(minutes=90) for t in taken):
+                return slot.astimezone(timezone.utc)
         d += timedelta(days=1)
 
 
@@ -389,8 +390,9 @@ def selftest():
     assert all(secret_name(k, s) in wf['publish.yml'] and secret_name(k, s) in wf['metrics.yml'] for k in ('YT_TOKEN', 'IG_TOKEN') for s in CH)
     assert all(CH[s].get('send_to_phone') and not CH[s]['auto_publish'] for s in ('dan-koe', 'minimalistic-graphics'))
     noon = lambda d, h=17: datetime(2026, 12, d, h, tzinfo=timezone.utc)
-    assert next_slot([], noon(22, 9)) == noon(22) and next_slot([], noon(22)) == noon(23)
-    assert next_slot([noon(22, 8), noon(23)], noon(22, 9)) == noon(24)
+    assert next_slot([], noon(22, 9)) == noon(22, 13) and next_slot([], noon(22, 13)) == noon(22)
+    assert next_slot([noon(22, 13), noon(22)], noon(22, 9)) == noon(22, 23)
+    assert next_slot([noon(22, 13), noon(22), noon(22, 23)], noon(22, 9)) == noon(23, 13)
     assert norm('Glow of Wealth!') == 'glowofwealth'
     assert secret_name('YT_TOKEN', 'roblox-in-this-town') == 'YT_TOKEN_ROBLOX_IN_THIS_TOWN'
     import tempfile
