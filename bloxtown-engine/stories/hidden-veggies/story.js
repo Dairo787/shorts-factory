@@ -182,7 +182,7 @@ S(W(12, 'years') - .2, 'din', { on: 'dad', at: 'head', size: 'medium', side: 8, 
 S(L(13), 'din', { pos: [10, 6, 12], look: [12, 2.4, -8], fov: 46 }, { ext: 30, tag: 'under the couch' });
 S(W(13, 'behind') - .05, 'din', { pos: [1.8, 6.4, 12], look: [1.5, 6.4, -11], fov: 44 }, { ext: 30, tag: 'behind the curtains' });
 S(W(13, 'inside') - .1, 'din', { pos: [19, 8, 9], look: [23, 4.8, -9.6], fov: 48 }, { ext: 30, tag: 'inside the piano' });
-S(L(14), 'din', { fit: ['mom', 'dad'], yaw: 0, height: 2.8, fov: 46, move: 'push' }, { tag: 'mom points at the table' });
+S(L(14), 'din', { fit: ['B', 'mom', 'dad'], yaw: 0, height: 2.8, fov: 46, move: 'push' }, { tag: 'mom points at the table' });
 S(W(14, 'clean') - .05, 'din', { fit: ['mom'], yaw: 40, height: 3, fov: 34, margin: -.06, move: 'push' }, { tag: 'clean your plate' });
 S(L(15), 'din', { fit: ['dad', anchor('din', 6.2, 3.6, -2.6, 7, 5)], yaw: -4, height: 3, fov: 42, move: 'push' }, { tag: 'dad is still eating' });
 S(W(15, 'finish') - .15, 'din', { on: 'dad', at: 'head', size: 'medium', zoom: 1.5, side: 20, height: 1.4, move: 'push' }, { tag: 'by next summer' });

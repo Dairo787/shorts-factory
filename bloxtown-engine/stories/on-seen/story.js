@@ -143,7 +143,7 @@ act(B, [...hidden('st', [X.b + 1.2, -19.2], 30, L(1)), { t: L(1), do: 'idle', fa
   put('st', L(14), [X.m - 6, -13], 120), { t: L(14), do: 'run', path: [[X.m - 2.4, -15.4]], speed: 6, face: 'grin', endYaw: 160 }, gone(L(15)),
   put('st', L(17), [1.0, -10], 0), { t: L(17), do: 'hold', face: 'smile' }, { t: W(17, 'you'), do: 'point', face: 'grin' }]);
 act(zoe, [...hidden('st', [X.b + 10, -14], -90, L(0)), { t: W(0, 'that') - .1, do: 'run', path: [[X.b + 6, -14.8], [X.b + 3.6, -17.6]], speed: 11, face: 'worried', endYaw: -40 }, { t: W(0, 'door'), do: 'knock', face: 'worried', yaw: -150 }, gone(L(1)),
-  put('st', L(2), [X.b + 16, -13.6], -90), { t: L(2), do: 'run', path: [[X.b + 6.5, -14.8], [X.b + 3.9, -18.2]], speed: 6.2, face: 'worried', endYaw: -55 }, { t: W(2, 'pajamas') - .1, do: 'shrug', face: 'worried' }, gone(L(3)),
+  put('st', L(2), [X.b + 8.4, -14.2], -90), { t: L(2), do: 'run', path: [[X.b + 6.5, -14.8], [X.b + 3.9, -18.2]], speed: 3.2, face: 'worried', endYaw: -55 }, { t: W(2, 'pajamas') - .1, do: 'shrug', face: 'worried' }, gone(L(3)),
   put('st', L(4), [-1.1, -9], 0), { t: L(4), do: 'hold', face: 'determined' }, gone(L(5))]);
 act(dad, [...hidden('home', [-3.6, -7.8], 8, L(3)), { t: L(3), do: 'sit', drop: .2, face: 'sad' }, { t: W(3, 'lives'), do: 'sit', drop: .2, face: 'worried', look: [1, 4, -8] }, gone(L(4))]);
 act(gran, [...hidden('home', [.8, -7.6], -5, L(3)), { t: L(3), do: 'sit', drop: .2, arms: 'hold', face: 'smile' }, { t: W(3, 'lives'), do: 'sit', drop: .2, arms: 'hold', face: 'grin' }, gone(L(4))]);
