@@ -15,27 +15,47 @@
   "runaway": 2.2,
   "runon": 1
  },
- "tempo": 1.034,
- "duration": 55.47,
+ "tempo": 0.99,
+ "duration": 56.07,
  "wps_overall": 3.66,
- "wall_s": 538,
- "kept": "take0.wav",
+ "wall_s": 594,
+ "kept": "take1.wav",
  "flagged": [],
  "takes": [
   {
-   "dur": 56.411,
-   "wps": 3.6,
-   "wer": 0.005,
-   "gap": 0.76,
+   "dur": 52.946,
+   "wps": 3.87,
+   "wer": 0.01,
+   "gap": 0.66,
+   "runon": [
+    "not that hard. Then on",
+    "and said, see? Not that"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "runon"
+   ],
+   "score": 1.7000000000000002,
+   "heard": "In this town, anything you borrow and never give back starts yelling your name. Keep a pencil one day too long and boom, it screams at you in class. My best friend Max borrowed my comic book and now his backpack will not shut up. Then Zoe kept her sister's hoodie and it yelled at her during a math test. The one person who loves this rule is our neighbor. Grumpy Gary, he sits on his porch and laughs every time something screams. Just give it back, he says. Come on, it is not that hard then on Sunday we kicked our ball over his fence and he kept it for himself. itself. The ball yelled Gary, but it did not stop there. His whole garage woke up too. A ladder, a lawn mower, two umbrellas and a canoe. He had been borrowing from our street for twenty years. So he handed everything back, one by one, until his garage was empty. Finally it was quiet. Gary smiled and said, See not that hard. Then the hair on his head yelled, Gary. His hair jumped off, hopped across the lawn and landed on my grandpa. So tell Tell me, what do you still need to give back?",
+   "file": "take0.wav",
+   "seed": 1000,
+   "gen_s": 275.7,
+   "rtf": 5.21
+  },
+  {
+   "dur": 54.564,
+   "wps": 3.76,
+   "wer": 0.01,
+   "gap": 0.62,
    "runon": [],
    "rushed_lines": [],
    "flags": [],
-   "score": 0.05,
-   "heard": "In this town, anything you borrow and never give back starts yelling your name, keep a pencil one day too long, and boom, it screams at you in class. My best friend Max borrowed my comic book and now his backpack will not shut up. Then Zoe kept her sister's hoodie and it yelled at her during a math test. The one person who loves this rule is our neighbor Grumpy Gary. He sits on his porch and laughs every time something screams. Just give it back, he says. Come on, it is not that hard. Then on Sunday we kicked our ball over his fence and he kept it. it. The ball yelled, Gary, but it did not stop there. His whole garage woke up too. A ladder, a lawn mower, two umbrellas and a canoe. He had been borrowing from our street for twenty years, so he handed everything back, one by one, until his garage was empty. Finally, it was quiet. Gary smiled and said, See? Not that hard. Then the hair on his head yelled, Gary, his hair jumped off, hopped across the lawn and landed on my grandpa. So tell me, what do you still need to give back.",
-   "file": "take0.wav",
-   "seed": 1000,
-   "gen_s": 527.6,
-   "rtf": 9.35
+   "score": 0.1,
+   "heard": "In this town, anything you borrow and never give back starts yelling your name, keep a pencil one day too long, and boom, it screams at you in class. My best friend Max borrowed my comic book and now his backpack will not shut up. Then Zoe kept her sister's hoodie and it yelled at her during a math test. The one person who loves this rule is our neighbor, grumpy Gary, he sits on his porch and laughs every time something screams. Just give it back, he says, come on, it is not that hard, then on Sunday we kicked our ball over his fence and he kept it for himself. himself. The ball yelled Gary, but it did not stop there. His whole garage woke up too. A ladder, a lawn mower, two umbrellas and a canoe. He had been borrowing from our street for 20 years. So he handed everything back one by one until his garage was empty. Finally, it was quiet. Gary smiled and said, See? Not that hard? Then the hair on his head yelled. Gary, his hair jumped off, hopped across the lawn and landed on my grandpa. So tell me, What do you still need to give back?",
+   "file": "take1.wav",
+   "seed": 1001,
+   "gen_s": 300.0,
+   "rtf": 5.5
   }
  ]
 }
