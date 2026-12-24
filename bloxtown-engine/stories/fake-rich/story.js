@@ -218,12 +218,13 @@ act(kidA, [...hidden('st', [-4.0, -12.6], 10, L(0)), { t: L(0), do: 'idle', face
 act(kidB, [...hidden('st', [1.4, -10.6], -50, L(4)), { t: L(4), do: 'hold', face: 'grin' }, gone(L(5))]);
 act(ice, [...hidden('st', [-10.5, -14.6], 10, L(4)), { t: L(4), do: 'wave', face: 'grin' }, { t: W(4, 'gave') - .1, do: 'reach', face: 'grin' }, gone(L(5))]);
 act(waiter, [...hidden('din', [-.2, -6.8], 0, L(8)), { t: L(8), do: 'reach', face: 'neutral' }, gone(L(9))]);
-act(gran, [...hidden('bed', [-.6, -5], 90, L(14)), { t: L(14), do: 'fall', face: 'sleep', tilt: -1.45, lift: 2.1 }, gone(L(16))]);
+act(gran, [...hidden('bed', [1.6, -5], 90, L(14) - 1), { t: L(14) - 1, do: 'fall', face: 'sleep', tilt: -1.45, lift: 2.1 }, gone(L(16))]);
 const billSign = group(sets.din, -.2, 6.6, -4.2); const bs = board(billSign, 'BILL', 2.6, 1.6, { bg: '#ffffff' });
 
 // ------------------------------------------------------------ frame
 function tick(tt, s) {
   tickBubbles(tt);
+  [gran.armR, gran.armL].forEach((m) => { m.j.rotation.set(0, 0, 0); m.k.rotation.x = -.1; });   // asleep: arms by her sides, not over her face
   billSign.visible = win(tt, L(8), L(9));
   bill.visible = win(tt, W(1, 'boom'), L(2)); floorBill.visible = win(tt, L(1), W(1, 'boom'));
   packs.forEach((p) => { p.visible = win(tt, L(4), L(5)); }); cone.visible = win(tt, W(4, 'gave'), L(5));
