@@ -486,3 +486,4 @@
 {"at": "2026-12-24T05:24:13+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0006 \"The Court Trial That Put A Dead Pope On Trial\" -> unused", "topic": "stick-figure-0006"}
 {"at": "2026-12-24T05:24:14+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0007 \"The Room That Smelled Like Poisoned Bread\" -> unused", "topic": "stick-figure-0007"}
 {"at": "2026-12-24T05:24:14+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0008 \"The Ship That Broke In Half In A Harbor\" -> unused", "topic": "stick-figure-0008"}
+{"at": "2026-12-24T05:30:32+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "stick-figure", "message": "caption saved for why-you-jump-before-you-know.mp4: \"Your body jumps before your brain finishes the story.\"", "usd": 0.00062}
