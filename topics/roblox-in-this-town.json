@@ -8,7 +8,7 @@
    "idea": "Every time someone breaks a promise, a thin red mark appears on their hand and spreads with each new lie, so the whole town starts checking each other before they speak. B thinks it is just gossip until the town’s mayor makes him promise to save his missing son, and the final scar reveals who caused the disappearance.",
    "hook": "A close-up of B’s hand as one red line appears after he says, “I’ll be there.”",
    "subarea": "eerie rule world / social punishment",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -21,6 +21,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -30,7 +35,7 @@
    "idea": "A bell rings every night at exactly nine, and anyone still awake when it stops becomes part of the town’s midnight patrol, marching without memory. B tries to stay awake long enough to catch the person stealing kids from their beds, but the last bell reveals the patrol is guarding the town from something under the streets.",
    "hook": "A dark street, one bell tower, and the caption: “If you’re awake at nine-oh-one, you’re not you anymore.”",
    "subarea": "eerie horror / town rule",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -43,6 +48,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -52,7 +62,7 @@
    "idea": "Anything the town loses returns the next day in the same place, but it always takes something smaller and more personal in exchange. When B loses a wallet, then a photo, then his old bike key, he realizes the town is being slowly stripped of memories to pay for the returns.",
    "hook": "B opens his locker and finds a watch he lost years ago, with a new scratch on his wrist beside it.",
    "subarea": "mystery rule / emotional horror",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -65,6 +75,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -74,7 +89,7 @@
    "idea": "Every election day, people are judged by what their shadows do behind them, and the town trusts the shadow more than the face. B’s shadow keeps pointing at the wrong candidate, which makes him a suspect, until he discovers the shadow is trying to warn everyone about a rigged vote. ",
    "hook": "A town hall sign, a line of voters, and B’s shadow raising its hand before he does.",
    "subarea": "rule world / political twist",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -87,6 +102,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -96,7 +116,7 @@
    "idea": "A storm starts whenever someone in town is hiding a crime, and the rain follows them alone like a spotlight. B is soaked at the worst possible moment when his friend Nina goes missing, and his three failed attempts to prove innocence end when he learns the rain is pointing to the real thief. ",
    "hook": "Dry streets, one wet boy, and a cloud hanging directly over B.",
    "subarea": "eerie horror / accusation story",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -109,6 +129,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -118,7 +143,7 @@
    "idea": "The cafeteria serves one strange lunch each Friday, and anyone who eats it remembers one entire day differently forever. B and his class start swapping stories that do not match, and the payoff is a hidden memory from the lunch line that explains why the same teacher keeps acting like it is Monday.",
    "hook": "A lunch tray sliding across the table, with the caption: “Today’s soup will change yesterday.”",
    "subarea": "school horror / memory distortion",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -131,6 +156,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -140,7 +170,7 @@
    "idea": "Anyone crossing the bridge at sunset must answer a question aloud, and the bridge decides whether they can return home. B crosses every day to visit his grandmother, but when the bridge asks about the accident that flooded the river, he learns the town has been lying about who survived.",
    "hook": "A cracked bridge over black water, with one glowing sign: “Answer or stay.”",
    "subarea": "folktale retold / town legend",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -153,6 +183,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -162,7 +197,7 @@
    "idea": "The whole town counts footsteps because every hundredth step pulls you a little nearer to a hidden shoreline that should not exist inland. B follows a missing girl’s trail through the marketplace, and the ending reveals the sea is not water but a lost part of town collecting people one step at a time.",
    "hook": "B’s shoe print overlaid with a giant “100” stamped on the pavement.",
    "subarea": "surreal rule world / mystery",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -175,6 +210,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -184,7 +224,7 @@
    "idea": "Mirrors replay the final argument they saw, so families in town avoid looking too long at each other’s reflections. B uses the rule to find out what his brother said before vanishing, but the last mirror shows the argument was actually with someone standing inside the glass.",
    "hook": "B staring into a hallway mirror while angry voices play from it with no one in the room.",
    "subarea": "eerie horror / family mystery",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -197,6 +237,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -206,7 +251,7 @@
    "idea": "Every noon, the cemetery laughs at one joke nobody hears, and anyone who laughs back gets marked for a death that has not happened yet. B becomes the only person who can hear the punchline, and he uses it to save a gravekeeper who has been digging his own future grave for weeks.",
    "hook": "A sunny graveyard and a fresh gravestone with today’s date already carved into it.",
    "subarea": "dark comedy horror / death rule",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -219,6 +264,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -228,7 +278,7 @@
    "idea": "A name can be given away exactly one time, and the person who receives it gains all the caller’s luck and enemies. B’s best friend gives his name to save him from bullies, but the twist is that the town had been waiting years for B to finally inherit his father’s hidden name.",
    "hook": "A school attendance sheet with one line crossed out and rewritten by hand.",
    "subarea": "rule world / identity twist",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -241,6 +291,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -250,7 +305,7 @@
    "idea": "The bakery’s loaves are priced in years of your life, so every customer has to decide how much time a meal is worth. B buys a loaf for his sick mother and discovers the baker is using the town’s lifespan to keep one person young forever. ",
    "hook": "A warm bakery counter, a loaf tag reading “Two Years,” and B reaching for his wallet.",
    "subarea": "emotional drama / life cost rule",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -263,6 +318,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -272,7 +332,7 @@
    "idea": "The streetlights only glow when a pair of eyes is on them, which means dark corners are often hiding people no one can see. B notices one light stays off no matter who looks, and the three failed attempts to catch whatever is under it end with a reveal that the light is afraid of the thing everyone calls the night watchman.",
    "hook": "A whole street going black except for one bulb that refuses to turn on.",
    "subarea": "eerie horror / surveillance",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -285,6 +345,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -294,7 +359,7 @@
    "idea": "The first person you kiss decides whether your life gets sunshine, rain, wind, or snow for years, and couples in town treat it like a serious contract. B’s first kiss was a mistake during a storm, and when the weather turns violent around him, he must find the person who stole the real first kiss from his past.",
    "hook": "A weather board outside a house shifting from sun to thunder as B walks by.",
    "subarea": "romantic rule world / emotional fantasy",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -307,6 +372,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -316,7 +386,7 @@
    "idea": "Every borrowed book comes back with handwritten notes from the next reader, so the library becomes a chain of warnings, confessions, and clues. B finds a note that says he will be accused of burning the archive, and the payoff is that he must write the note that saves himself.",
    "hook": "A library book opening by itself to a page with the words: “Do not trust the librarian.”",
    "subarea": "mystery / time-loop style rule",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -329,6 +399,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -338,7 +413,7 @@
    "idea": "At funerals, every candle flame bends toward the person most responsible for the dead person’s fate. B attends his uncle’s funeral and watches the flames all point at his own house, forcing him to uncover who in the family started the fire years ago.",
    "hook": "Rows of candles in a chapel, every flame leaning the same direction.",
    "subarea": "eerie family mystery / funeral story",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -351,6 +426,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -360,7 +440,7 @@
    "idea": "Bikes in town will not move for strangers, and they can lead their owners back to places they forgot. B uses his old bike to chase a missing delivery boy, only to discover the bicycle remembers a route to the abandoned tunnel where the town first buried its secret. ",
    "hook": "B touching a dusty bike handle as the tires twitch like they know him.",
    "subarea": "nostalgic mystery / object-memory",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -373,6 +453,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -382,7 +467,7 @@
    "idea": "Anyone who sits on the same bench for ten minutes is offered a choice: leave town forever or stay and become part of its stories. B sits there to escape trouble, but the bench starts showing him scenes of every person who ever chose to stay, including someone who looks exactly like him.",
    "hook": "A lonely bench under a tree, with a nameplate engraved in fresh wet paint.",
    "subarea": "urban legend / choice story",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -395,6 +480,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -404,7 +494,7 @@
    "idea": "The morning bus doors open only for people who answer the driver’s question honestly, and liars are left standing in the rain. B needs that bus to get to the hospital, but the last unanswered question exposes the reason the driver knows everyone’s secrets. ",
    "hook": "A school bus idling at the curb, while the driver asks, “Who here is lying?”",
    "subarea": "social rule world / suspense",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -417,6 +507,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -426,7 +521,7 @@
    "idea": "Whenever danger is coming, snow starts collecting inside houses before it appears outside, so families watch their ceilings like alarms. B notices indoor snow in his grandma’s kitchen and tries three failed ways to stop the warning, until the final drift points to the hidden room under the stairs.",
    "hook": "Flakes falling from a ceiling light into a bowl of soup.",
    "subarea": "weather horror / warning system",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -439,6 +534,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -448,7 +548,7 @@
    "idea": "School quizzes do more than grade you here; every wrong answer creates a new street somewhere in town, and the kids who fail the most get lost first. B keeps failing on purpose to map the secret roads, but the last street leads to the place where the missing teacher has been living under a false name.",
    "hook": "A test paper with one wrong answer circled, and a road sign appearing outside the classroom window.",
    "subarea": "school rule world / urban exploration",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -461,6 +561,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -470,7 +575,7 @@
    "idea": "The town clock only keeps time when people apologize honestly, so the whole place stalls whenever pride wins. B has to force three people to say sorry before midnight or the clock stops forever, and the ending reveals his own apology is the one that finally starts it again.",
    "hook": "A frozen clock tower with the minute hand stuck over twelve.",
    "subarea": "community rule / emotional redemption",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -483,6 +588,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -492,7 +602,7 @@
    "idea": "Each resident can be saved from danger exactly once by anyone else in town, and after that the debt has to be repaid with equal risk. B uses his rescue on a stranger, then learns the stranger is the only person who can pull his sister out of the river later that day.",
    "hook": "A floating town notice: “One rescue each. Use wisely.”",
    "subarea": "hero story / reciprocal fate",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -505,6 +615,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -514,7 +629,7 @@
    "idea": "If you look into the river too long, it erases the last face you recognized, which is why people cross in silence. B spots his missing mother on the opposite bank and has to decide whether to remember her or save the town from the thing the river is hiding under the reflection.",
    "hook": "B kneeling by a river while his own face blurs in the water.",
    "subarea": "eerie horror / memory loss",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -527,6 +642,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -536,7 +656,7 @@
    "idea": "Each home has one hidden key placed in the neighbor’s yard, and finding it lets you enter the house—but only the house you were meant to enter. B follows a chain of keys across the neighborhood and discovers his own front door has been locked from the inside for years by someone living there already.",
    "hook": "A key hanging from a tree branch with a house number tied to it.",
    "subarea": "mystery / neighborhood puzzle",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -549,6 +669,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -558,7 +683,7 @@
    "idea": "The tailor can tell your future by what turns up in your coat pockets, so people bring him jackets like confessions. B gets a coat with a child’s glove, a funeral card, and his own house key inside, and the payoff is a warning that he already wore the coat once before. ",
    "hook": "A tailor emptying a pocket and pulling out a wet red ticket stamped for tomorrow.",
    "subarea": "fortune-telling / fate mystery",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -571,6 +696,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -580,7 +710,7 @@
    "idea": "Midnight belongs to the mayor for one minute every night, and during that minute he can rewrite one rule in town law. B catches the mayor using that minute to erase a witness, so he stages a final confrontation where the clock strikes midnight on live town hall screens.",
    "hook": "A town hall clock flashing 11:59, with the mayor’s hand on the switch.",
    "subarea": "political fantasy / rule power",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -593,6 +723,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -602,7 +737,7 @@
    "idea": "Stalls at the market change their goods based on what you are most afraid of, so every shopper has a different aisle. B tries to buy courage for his little brother, but the market keeps offering him the same thing: a cage labeled with his own name. ",
    "hook": "A fruit stall turning into a cage the moment B walks past.",
    "subarea": "surreal horror / fear test",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -615,6 +750,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   },
@@ -624,7 +764,7 @@
    "idea": "When a building closes, the last person out has to carry the power for the whole place until morning, and if they fail, the building stays dark forever. B volunteers to shut down the old cinema and finds out the lights are powered by memories of the first movie the town ever banned.",
    "hook": "A cinema marquee flickering: “Last One Out Keeps The Light On.”",
    "subarea": "warm eerie / communal burden",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:13+00:00",
    "source": {
     "provider": "openai",
@@ -637,6 +777,11 @@
      "at": "2026-12-19T07:47:13+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074713"
+    },
+    {
+     "at": "2026-12-24T15:00:03+00:00",
+     "status": "rejected",
+     "note": "retired: old prompt; owner approved 2026-12-24"
     }
    ]
   }
