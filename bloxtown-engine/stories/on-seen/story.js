@@ -81,7 +81,15 @@ phone('p2', '#3a7fd0', 'OPEN ALL', (c, w, h) => {
   c.fillStyle = '#2f8a4a'; c.beginPath(); c.roundRect(30, 250, w - 60, 232, 60); c.fill(); c.fillStyle = '#fff'; fitText(c, ['OPEN ALL'], w - 110, 150, 110, 800); c.fillText('OPEN ALL', w / 2, 368);
 });
 const finger = group(sets.p2, 1.2, 8, 1.2);   // a fingertip that taps the button
-{ const sk = plastic('#8d5a3c'); const f = box(finger, sk, 0, -1.2, 0, .9, 3.2, .8); f.rotation.z = -.25; box(finger, plastic('#f4a0a0'), -.34, .25, .42, .55, .5, .1, { cast: false }); }
+{ // pointing hand: rounded index finger, curled fist, sleeve that runs off the bottom of the screen
+  const sk = plastic('#8d5a3c'), hand = group(finger, -.3, .1, 0); hand.rotation.z = -.3;
+  const cap = (m, r, len, x, y, z, rz = 0) => { const o = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 8, 20), m); o.position.set(x, y, z); o.rotation.z = rz; o.castShadow = true; hand.add(o); };
+  cap(sk, .42, 2.0, 0, -1.3, 0);
+  cap(sk, .9, .7, .45, -3.2, -.1);
+  for (let i = 0; i < 3; i++) cap(sk, .3, .7, .75, -2.55 - i * .55, .5, PI / 2);
+  cap(sk, .34, .9, -.55, -3.0, .35, -.6);
+  cap(plastic('#3fae5a'), 1.05, 5, .55, -7.6, -.2);
+}
 phone('p3', '#2f9a7a', 'TYLER: HELP!!!', chat('Tyler', 'HELP!!!', ''));
 phone('p4', '#2f9a7a', 'HELP!!! SEEN', chat('Tyler', 'HELP!!!', 'SEEN ✓'));
 phone('p5', '#d86a9a', 'dinner? SEEN Tuesday', (c, w, h) => { chat('Mom', 'dinner?', 'SEEN ✓')(c, w, h); c.fillStyle = '#22232b'; c.textAlign = 'left'; c.font = '700 54px Poppins'; c.fillText('Tuesday', 40, 470); });
@@ -149,7 +157,7 @@ act(kidB, [...hidden('st', [3.3, -9], -10, L(4)), { t: L(4), do: 'hold', face: '
   put('st', L(14), [X.m - 9, -8.6], 90), { t: L(14), do: 'run', path: [[X.m - 4.2, -11.4]], speed: 6.4, face: 'grin', endYaw: 150 }, gone(L(15))]);
 act(tyler, [...hidden('st', [0, -14], 0, L(5)), { t: L(5), do: 'idle', face: 'grin' }, { t: W(5, 'popular'), do: 'wave', face: 'grin' }, { t: L(6), do: 'idle', face: 'smile' },
   { t: L(7), do: 'shrug', face: 'grin' }, { t: L(8), do: 'idle', face: 'smile' }, { t: W(8, 'grabbed'), do: 'gasp', face: 'surprised' }, gone(L(10)),
-  put('st', L(12), [-3.6, -20.6], 10), { t: L(12), do: 'flail', face: 'worried', lift: 3 }, { t: W(12, 'window') - .15, do: 'idle', face: 'worried', lift: 0, rise: .35 },
+  put('st', L(12), [-4.35, -20.6], 14), { t: L(12), do: 'flail', face: 'worried', lift: 3 }, { t: W(12, 'window') - .15, do: 'idle', face: 'worried', lift: 0, rise: .35 },
   { t: W(12, 'texted'), do: 'hold', face: 'worried', lookDown: 15 }, gone(L(14)),
   put('st', L(14), [X.m - 9, -15], 90), { t: L(14), do: 'run', path: [[X.m + 2.4, -18.0]], speed: 8.5, face: 'worried', endYaw: 180 }, { t: W(14, 'behind'), do: 'knock', face: 'worried' },
   put('st', L(15), [X.m + 5.2, -18.2], -75), { t: L(15), do: 'idle', face: 'worried' }]);
@@ -169,7 +177,7 @@ act(mom, [...hidden('st', [X.m - .5, -19.4], 30, W(15, 'someone') - .05), { t: W
 function tick(tt) {
   tickBubbles(tt);
   const u = clamp((tt - W(9, 'all') + .1) / .15, 0, 1) * (1 - clamp((tt - W(9, 'all') - .15) / .2, 0, 1));
-  finger.position.set(1.3 - u * .4, 6.9 + u * 1.15, 1.2 - u * .6);
+  finger.position.set(1.3 - u * .5, 7.4 + u * 1.1, 1.2 - u * .6);
   phones.forEach((p) => { p.visible = false; });
   const hold = (i) => { phones[i].visible = true; };
   if (win(tt, L(4), L(5))) { hold(0); hold(2); hold(3); }
