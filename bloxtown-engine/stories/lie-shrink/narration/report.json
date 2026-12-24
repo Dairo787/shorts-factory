@@ -3,9 +3,10 @@
  "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
  "mode": "old inch take (owner-approved)",
  "source": "scripts/roblox-in-this-town/the-inch/voice.wav + words.json (local, Changelog 2026-12-09 (10)): one generation in the Qwen3-TTS HF Space, pauses over 0.8 s cut to 0.45 s by roblox-town voice.py",
- "processing": "loudnorm I=-16:TP=-1.5:LRA=11, 24 -> 48 kHz (same call as qwen_adam.py make); words and timings unchanged",
+ "processing": "loudnorm I=-16:TP=-1.5:LRA=11, 24 -> 48 kHz (same call as qwen_adam.py make); words and timings unchanged; then rubberband tempo 0.95 (owner approved 2026-12-24: \"perfect\"), word times scaled",
  "voice": "adam (owner ElevenLabs reference clone)",
- "duration": 74.13,
- "wps_overall": 3.93,
- "flagged": []
+ "duration": 78.03,
+ "wps_overall": 3.73,
+ "flagged": [],
+ "tempo": 0.95
 }

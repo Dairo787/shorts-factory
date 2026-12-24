@@ -12,6 +12,7 @@ and a stop after "Old Mr." as a sentence end, 2026-12-23). Each take: seed 1000+
 (roblox-town voice.py rule); kept when whisper's word error <= 0.08, pace 2.0-4.4 words/s, length < 2.2x expected and
 at most 1 run-on (a sentence end without a 0.12 s pause; "Mr." etc. are not sentence ends; the old Inch take has 1).
 Otherwise the best take is kept and flagged. Lines faster than 1.5x the median line only rank takes. Silence only around the take: lead 0.25 s, tail 0.7 s.
+Pace: the kept take is then stretched to PACE words/s (ffmpeg rubberband, word times scale with it).
 Word times: faster-whisper base.en over the whole take, matched to the WRITTEN words (helpers from agents/narrate_kokoro.py,
 imported read-only). Output format = agents/narrate.py (words: w, s, e, line; lines: text, s, e).
 Never edit pauses inside the voice: inserting silence at short sentence joins cut word tails (owner heard glitches at
@@ -31,6 +32,7 @@ P = dict(lead=.25, tail=.7)   # only around the take: the voice makes its own pa
 LIM = dict(wer_take=.08, wps_min=2.0, wps_max=4.4, runaway=2.2, runon=1)
 EST_WPS = 3.3          # expected pace of the Adam clone (roblox-town takes: 3.6-3.8 words/s whole-script; per sentence slower)
 TRIES = 3
+PACE = 3.72           # words/s the owner approved (2026-12-24): the old Inch take stretched to 95 %; 3.53 was too slow
 BUDGET_S = 150 * 60   # no new take after 2.5 h (the job also renders, 350 min limit)
 _m = {}
 
@@ -94,6 +96,11 @@ def shorten_gaps(a, max_gap=.8, keep=.45, db=-40):
     return np.concatenate(out)
 
 
+def tempo(n, seconds):
+    """Speed factor that brings a take to PACE (pitch kept, whole file stretched, nothing cut or inserted)."""
+    return round(min(1.08, max(.92, PACE * seconds / n)), 3)
+
+
 def spans(words, lines):
     return [dict(text=l, s=min(w['s'] for w in words if w['line'] == i), e=max(w['e'] for w in words if w['line'] == i)) for i, l in enumerate(lines)]
 
@@ -142,17 +149,19 @@ def make(vd):
     li = [i for i, l in enumerate(lines) for _ in l.split()]; toks = ' '.join(lines).split(); L = P['lead']
     words = [dict(w=w, s=round(x + L, 3), e=round(y + L, 3), line=i) for w, (x, y), i in zip(toks, tt, li)]
     full = np.concatenate([np.zeros(int(L * SR), np.float32), a, np.zeros(int(P['tail'] * SR), np.float32)])
-    dur = len(full) / SR
+    T = tempo(len(toks), len(a) / SR)
+    words = [dict(w, s=round(w['s'] / T, 3), e=round(w['e'] / T, 3)) for w in words]
+    dur = len(full) / SR / T
     raw = out / 'voice.raw.wav'
     nk.write_wav(raw, full)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '48000', str(out / 'voice.wav')], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', f'loudnorm=I=-16:TP=-1.5:LRA=11,rubberband=tempo={T}', '-ar', '48000', str(out / 'voice.wav')], check=True)
     raw.unlink()
     for f in (out / 'lines').glob('take*.wav'):
         if f.name != m['file']: f.unlink()
     n = len(toks)
     (out / 'words.json').write_text(json.dumps(dict(words=words, lines=spans(words, lines)), indent=1))
     (out / 'report.json').write_text(json.dumps(dict(engine='qwen3-tts', model='Qwen/Qwen3-TTS-12Hz-0.6B-Base', device='cpu float32', mode='one take',
-        voice='adam (owner ElevenLabs reference clone)', pauses=P, limits=LIM, duration=round(dur, 2), wps_overall=round(n / dur, 2),
+        voice='adam (owner ElevenLabs reference clone)', pauses=P, limits=LIM, tempo=T, duration=round(dur, 2), wps_overall=round(n / dur, 2),
         wall_s=round(time.time() - tstart), kept=m['file'], flagged=m['flags'], takes=rep), indent=1))
     print(f"qwen/adam one take: {dur:.2f} s, {n / dur:.2f} words/s, kept {m['file']}, flags {m['flags']}, {time.time() - tstart:.0f} s wall")
 
@@ -164,6 +173,7 @@ def selftest():
     tone = np.sin(np.arange(SR) / SR * 2 * np.pi * 200).astype(np.float32)
     a = np.concatenate([tone, np.zeros(int(1.5 * SR), np.float32), tone, np.zeros(int(.3 * SR), np.float32), tone])
     b = shorten_gaps(a); assert abs(len(b) / SR - (3 + .45 + .3)) < .05, len(b) / SR
+    assert tempo(291, 74.13) == .948 and tempo(300, 70) == .92 and tempo(200, 70) == 1.08
     print('selftest ok')
 
 
