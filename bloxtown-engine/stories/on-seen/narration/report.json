@@ -1,0 +1,43 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2,
+  "runon": 1
+ },
+ "tempo": 1.012,
+ "duration": 54.98,
+ "wps_overall": 3.66,
+ "wall_s": 296,
+ "kept": "take0.wav",
+ "flagged": [],
+ "takes": [
+  {
+   "dur": 54.686,
+   "wps": 3.68,
+   "wer": 0.015,
+   "gap": 0.7,
+   "runon": [
+    "eating his cereal. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.44999999999999996,
+   "heard": "In this town, if you open a text and don't answer, that person shows up at your door, ignore one message, and boom, ding -dong. There they are. My best friend Zoe once forgot to answer me, and she had to run over in her pajamas? My dad ignored grandma, and now she lives on our couch, so everybody types back really fast, everybody except Tyler. The most popular kid in school, he gets 100 texts a day, and he never opens a single one. If you never open it, it doesn't count. Then on Friday, my buddy Max grabbed his phone and hit one button, Soon, open all messages. The whole town came running to his house, kids, teachers, the mailman, even the hot dog guy. Tyler jumped out the window and texted the mayor for help. The mayor opened it and did not answer. So Tyler had to run to the mayor's door with all of us right behind him. The mayor tried to slam it but someone tapped him on the shoulder. It was his own mom. He ignored her on Tuesday and she was already inside eating his cereal. So tell me, whose text are you ignoring?",
+   "file": "take0.wav",
+   "seed": 1000,
+   "gen_s": 287.9,
+   "rtf": 5.27
+  }
+ ]
+}
