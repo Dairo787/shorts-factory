@@ -15,23 +15,46 @@
   "runaway": 2.2,
   "runon": 1
  },
- "tempo": 0.95,
- "duration": 52.07,
+ "tempo": 0.992,
+ "duration": 53.36,
  "wps_overall": 3.65,
- "wall_s": 923,
- "kept": "take1.wav",
+ "wall_s": 1296,
+ "kept": "take2.wav",
  "flagged": [
   "runon"
  ],
  "takes": [
   {
-   "dur": 49.5,
-   "wps": 3.84,
-   "wer": 0.037,
-   "gap": 0.54,
+   "dur": 51.485,
+   "wps": 3.79,
+   "wer": 0.036,
+   "gap": 0.68,
    "runon": [
-    "ten times bigger. Slip one",
-    "of the doghouse. Mia stuffed",
+    "of the doghouse. And when",
+    "the squishy one. Dad ate",
+    "started to shake. A sprout",
+    "then ten more. Turns out"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "runon"
+   ],
+   "score": 2.5599999999999996,
+   "heard": "In this town, every vegetable you hide grows ten times bigger. Just slip one pee into your napkin, and boom, there's a beach ball on your chair. My best friend Leo fed his broccoli to the dog, and now a broccoli tree grows out of the dog house. And when Mia stuffed a carrot in her shoe, it burst right through her roof. Nobody is stricter about this than my dad. Clean your plate, he says. Only sneaky people get giant food. Tonight, he made sprouts the worst food on Earth. I ate every single one, even the squishy one. Dad ate his two, really fast and smiled. Then the floor started to shake a sprout as big as a car rolled out of the hallway. Then another one, and then ten more turns out Dad had been hiding them for years. Under the couch behind the curtains inside the piano, Mom folded her arms and pointed at the table. Clean your plate, Dad is still eating, he should finish by next summer. Then Mom stood up, and a giant pee popped out of her purse. So tell me, what do you hide at dinner?",
+   "file": "take0.wav",
+   "seed": 1000,
+   "gen_s": 468.4,
+   "rtf": 9.1
+  },
+  {
+   "dur": 50.454,
+   "wps": 3.86,
+   "wer": 0.021,
+   "gap": 0.62,
+   "runon": [
+    "of the doghouse. And when",
+    "fast, and smiled. Then the",
+    "started to shake. A sprout",
     "them for years. Under the"
    ],
    "rushed_lines": [
@@ -40,55 +63,34 @@
    "flags": [
     "runon"
    ],
-   "score": 2.57,
-   "heard": "In this town, every vegetable you hide grows ten times bigger slip one pee into your napkin. And boom, there's a beach ball on your chair. My best friend Leo fed his broccoli to the dog, and now a broccoli tree grows out of the dog house. Mia stuffed a carrot in her shoe, and it burst right through her roof. Nobody is stricter about this than my dad. Clean your plate, he says. Only sneaky people get giant food. Tonight he made sprouts, the worst food on earth. I ate every single one, even the squishy one. Dad ate his two really fast and smiled. Then the floor started to shake, a sprout as big as a car rolled out of the hallway, then another one, then ten more. Dad had been hiding them for years under the couch behind the curtains inside the piano. Mom folded her arms and pointed at the table, clean your plate. Dad is still eating. He should finish by next summer. Then mom stood up and a giant pee popped out of her purse. So tell me what do you hide at dinner?",
-   "file": "take0.wav",
-   "seed": 1000,
-   "gen_s": 348.9,
-   "rtf": 7.05
-  },
-  {
-   "dur": 48.516,
-   "wps": 3.92,
-   "wer": 0.047,
-   "gap": 0.62,
-   "runon": [
-    "of the doghouse. Mia stuffed",
-    "Then ten more. Dad had"
-   ],
-   "rushed_lines": [],
-   "flags": [
-    "runon"
-   ],
-   "score": 2.07,
-   "heard": "In this town, every vegetable you hide grows 10 times bigger, slip one pea into your napkin, and boom, there's a beach ball on your chair. My best friend Leo fed his broccoli to the dog, and now a broccoli tree grows out of the dog house. Mia stuffed a carrot in her shoe, and it burst right through her roof. Nobody is stricter about this than my dad. Clean your plate, he says. Only sneaky people get giant food. Tonight he made sprouts, the worst food on earth, I ate every single one, even the squishy one. Dad ate his two, really fast and smiled. mild. Then the floor started to shake. A sprout as big as a car rolled out of the hallway. Then another one. Then 10 more dad had been hiding them for years. Under the couch behind the curtains inside the piano. Mom folded her arms and pointed at the table. Clean your plate. Dad is still eating. He should finish by next summer. Then mom stood up and a giant P popped out of her purse. So tell me, what do you hide at dinner?",
+   "score": 2.71,
+   "heard": "In this town, every vegetable you hide grows ten times bigger. Just slip one pea into your napkin, and boom, there is a beach ball on your chair. My best friend, Leo, fed his broccoli to the dog, and now a broccoli tree grows out of the dog house. And when Mia stuffed a carrot in her shoe, it burst right through her roof. Nobody is stricter about this than my dad. Clean your plate, he says. Only sneaky people get giant food. Tonight he made sprouts. The worst food on earth. I ate every single one. Even the squishy one. Dad ate his two. Really fast and smiled? Then, the floor started to shake a sprout as big as a car rolled out of the hallway, then another one and then ten more. Turns out Dad had been hiding them for years under the couch behind the curtains inside the piano. Mom folded her arms and pointed at the table. Clean your plate. Dad is still eating. He should finish by next summer, then Mom stood up, and a giant pee popped out of her purse. So tell me, what do you hide at dinner?",
    "file": "take1.wav",
    "seed": 1001,
-   "gen_s": 282.7,
-   "rtf": 5.83
+   "gen_s": 400.7,
+   "rtf": 7.94
   },
   {
-   "dur": 46.959,
-   "wps": 4.05,
-   "wer": 0.037,
-   "gap": 0.46,
+   "dur": 51.978,
+   "wps": 3.75,
+   "wer": 0.041,
+   "gap": 0.78,
    "runon": [
-    "of the doghouse. Mia stuffed",
-    "Then ten more. Dad had"
+    "of the doghouse. And when",
+    "then ten more. Turns out"
    ],
    "rushed_lines": [
-    10,
-    17
+    10
    ],
    "flags": [
     "runon"
    ],
-   "score": 2.5700000000000003,
-   "heard": "In this town, every vegetable you hide grows ten times bigger. Slip one pea into your napkin, and boom, there is a beach ball on your chair. My best friend Leo fed his broccoli to the dog, and now a broccoli tree grows out of the dog house. Me is stuffed a carrot in her shoe, and it burst right through her roof. Nobody is stricter about this than my dad. Clean your plate, he says. Only sneaky people get giant food. Tonight he made sprouts, the worst food on earth. I ate every single one, even the squishy one. Dad ate his two really fast and smiled. mild. Then the floor started to shake, a sprout as big as a car rolled out of the hallway. Then another one. Then 10 more dad had been hiding them for years. Under the couch behind the curtains inside the piano, Mom folded her arms and pointed at the table. Clean your plate. Dad is still eating. He should finish by next summer. Then Mom stood up and a giant pea popped out of her purse. So tell me, what do you hide at dinner?",
+   "score": 2.31,
+   "heard": "In this town, every vegetable you hide grows 10 times bigger, just slip one pee into your napkin, and boom, there's a beach ball on your chair. My best friend Leo fed his broccoli to the dog, and now a broccoli tree grows out of the dog house, and when Mia stuffed a carrot in her shoe, it burst right through her roof. Nobody is stricter about this than my dad. Clean your plate, he says, only sneaky people get giant food. Tonight he made sprouts, the worst food on earth. Earth. I ate every single one, even the squishy one. Dad ate his two, really fast and smiled. Then the floor started to shake, a sprout as big as a car rolled out of the hallway, then another one, and then ten more turns out Dad had been hiding them for years. Under the couch behind the curtains, inside the piano, Mom folded her arms and pointed at the table. Clean your plate. Dad is still eating. He should finish by next summer. Then Mom stood up and a giant pea popped out of her purse. So tell me, what do you hide at dinner?",
    "file": "take2.wav",
    "seed": 1002,
-   "gen_s": 276.9,
-   "rtf": 5.9
+   "gen_s": 408.0,
+   "rtf": 7.85
   }
  ]
 }
