@@ -1,0 +1,218 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 8,
+ "clean": 1,
+ "takes": [
+  {
+   "dur": 30.428,
+   "wps": 3.88,
+   "wer": 0.017,
+   "gap": 0.64,
+   "runon": [
+    "sky was clear. So he",
+    "roof was broken. Still, the",
+    "paper with him. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.0699999999999998,
+   "heard": "In this town, every dog can read the newspaper. My neighbor's dog read about a storm, so he hit all the umbrellas. The paper said rain was coming, so the dog barked all night. Then on Monday, the sun came out. Nobody believed the dog. He barked, checked the sky. The sky was clear, so he said, look again. Then the thunder hit the roof. The roof was broken, but nobody cared. The roof was broken still. The dog was fine. He had three bones and the cat had none. He had three bones and the cat had none. By Friday, the whole town read the paper with him. So tell me what would your dog read first?",
+   "seed": 1000,
+   "gen_s": 195.4,
+   "rtf": 6.42,
+   "tempo": 0.959,
+   "duration": 32.72,
+   "faults": [
+    "sentences run together: 'clear. So' at 14.52 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 33.158,
+   "wps": 3.56,
+   "wer": 0.008,
+   "gap": 0.68,
+   "runon": [
+    "roof was broken. Still, the",
+    "cat had none. By Friday,"
+   ],
+   "rushed_lines": [
+    10
+   ],
+   "flags": [],
+   "score": 0.98,
+   "heard": "In this town, every dog can read the newspaper. My neighbor's dog read about a storm. So he hid all the umbrellas. The paper said rain was coming. So the dog barked all night. Then on Monday, the sun came out. Nobody believed the dog. He barked, checked the sky. The sky was clear. So he said, look again. Then the thunder hit the roof. The roof was broken, but nobody cared. The roof was broken still. The dog was fine. He had three bones, and the cat had none. He had three bones, and the cat had none. By Friday the whole town read the paper with him. So tell me what would your dog read first?",
+   "seed": 1001,
+   "gen_s": 226.1,
+   "rtf": 6.82,
+   "tempo": 1.045,
+   "duration": 32.64,
+   "faults": [
+    "sentences run together: 'broken. Still,' at 20.94 s, pause 20 ms (min 30)",
+    "sentences run together: 'none. By' at 27.2 s, pause 10 ms (min 30)",
+    "hard pause inside a sentence: 'By Friday,' at 27.94 s, 330 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 35.628,
+   "wps": 3.31,
+   "wer": 0.008,
+   "gap": 0.7,
+   "runon": [
+    "roof was broken. Still, the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.38,
+   "heard": "In this town, every dog can read the newspaper. My neighbor's dog read about a storm, so he hid all the umbrellas. The paper said rain was coming, so the dog barked all night. Then on Monday, the sun came out. Nobody believed the dog, he barked. Check the sky. The sky was clear, so he said, look again. Then the thunder hit the roof. The roof was broken, but nobody cared. The roof was broken still. The dog was fine. He had three bones, and the cat had none. None. He had three bones, and the cat had none. By Friday, the whole town read the paper with him. So tell me, what would your dog read first?",
+   "seed": 1002,
+   "gen_s": 318.4,
+   "rtf": 8.94,
+   "tempo": 1.08,
+   "duration": 33.87,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 30.727,
+   "wps": 3.84,
+   "wer": 0.008,
+   "gap": 0.52,
+   "runon": [
+    "sky was clear. So he",
+    "roof was broken. Still, the",
+    "paper with him. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.9799999999999999,
+   "heard": "In this town, every dog can read the newspaper. My neighbor's dog read about a storm, so he hid all the umbrellas. The paper said rain was coming, so the dog barked all night. Then on Monday, the sun came out. Nobody believed the dog. He barked, checked the sky. The sky was clear, so he said, look again. Then the thunder hit the roof. The roof was broken, but nobody cared. The roof was broken still. The dog was fine. He had three bones and the cat had none. He had three bones and the cat had none. By Friday, the whole town read the paper with him. So tell me, what would your dog read first?",
+   "seed": 1003,
+   "gen_s": 297.8,
+   "rtf": 9.69,
+   "tempo": 0.969,
+   "duration": 32.69,
+   "faults": [
+    "sentences run together: 'clear. So' at 14.88 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 32.295,
+   "wps": 3.65,
+   "wer": 0.008,
+   "gap": 0.44,
+   "runon": [
+    "cat had none. By Friday,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.38,
+   "heard": "In this town, every dog can read the newspaper. My neighbor's dog ate about a storm. So he hid all the umbrellas. The paper said rain was coming. So the dog barked all night. Then on Monday, the sun came out. Nobody believed the dog. He barked. Check the sky. The sky was clear. So he said, look again. Then the thunder hit the roof. The roof was broken, but nobody cared. The roof was broken. Still, the dog was fine. He had three bones and the cat had none. He had three bones and the cat had none. By Friday, the whole town read the paper with him, so tell me, what would your dog read first?",
+   "seed": 1004,
+   "gen_s": 291.0,
+   "rtf": 9.01,
+   "tempo": 1.018,
+   "duration": 32.66,
+   "faults": [
+    "sentences run together: 'none. By' at 27.27 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 32.094,
+   "wps": 3.68,
+   "wer": 0.008,
+   "gap": 0.76,
+   "runon": [
+    "roof was broken. Still, the",
+    "cat had none. By Friday,"
+   ],
+   "rushed_lines": [
+    8
+   ],
+   "flags": [],
+   "score": 0.98,
+   "heard": "In this town, every dog can read the newspaper. My neighbor's dog read about a storm, so he hid all the umbrellas. The paper said, rain was coming, so the dog barked all night. Then on Monday, the sun came out. Nobody believed the dog, he barked, checked the sky. The sky was clear, so he said, look, again. Then the thunder hit the roof. The roof was broken, but nobody cared. The roof was broken still. The dog was fine. He had three bones and the cat had none. He had three bones and the cat had none. By Friday the whole town read the paper with him. So tell me what would your dog read first?",
+   "seed": 1005,
+   "gen_s": 253.9,
+   "rtf": 7.91,
+   "tempo": 1.012,
+   "duration": 32.65,
+   "faults": [
+    "sentences run together: 'broken. Still,' at 21.66 s, pause 20 ms (min 30)",
+    "sentences run together: 'none. By' at 27.25 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'said rain' at 6.62 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 33.482,
+   "wps": 3.52,
+   "wer": 0.0,
+   "gap": 1.06,
+   "runon": [
+    "cat had none. By Friday,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.3,
+   "heard": "In this town, every dog can read the newspaper. My neighbor's dog read about a storm. So he hid all the umbrellas. The paper said, rain was coming. So the dog barked all night. Then on Monday, the sun came out. Nobody believed the dog. He barked. Check the sky. The sky was clear. So he said, look again. Then the thunder hit the roof. The roof was broken, but nobody cared. The roof was broken. Still, the dog was fine. He had three bones and the cat had none. He had three bones and the cat had none. By Friday the whole town read the paper with him. So tell me what would your dog read first?",
+   "seed": 1006,
+   "gen_s": 332.8,
+   "rtf": 9.94,
+   "tempo": 1.056,
+   "duration": 32.61,
+   "faults": [
+    "sentences run together: 'none. By' at 27.65 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 32.888,
+   "wps": 3.59,
+   "wer": 0.008,
+   "gap": 0.68,
+   "runon": [
+    "cat had none. By Friday,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.38,
+   "heard": "In this town, every dog can read the newspaper. My neighbor's dog read about a storm, so he hid all the umbrellas. The paper said rain was coming, so the dog barked all night. Then on Monday the sun came out. Nobody believed the dog. He barked, checked the sky. The sky was clear, so he said, look again. Then the thunder hit the roof. The roof was broken, but nobody cared. The roof was broken. Still, the dog was fine. He had three bones, and the cat had none. He had three bones, and the cat had none. By Friday, the whole town read the paper with him, so tell me what would your dog read first?",
+   "seed": 1007,
+   "gen_s": 387.2,
+   "rtf": 11.77,
+   "tempo": 1.037,
+   "duration": 32.63,
+   "faults": [
+    "sentences run together: 'none. By' at 27.29 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  }
+ ],
+ "kept": 1002,
+ "tempo": 1.08,
+ "duration": 33.87,
+ "wps_overall": 3.48,
+ "flagged": []
+}
