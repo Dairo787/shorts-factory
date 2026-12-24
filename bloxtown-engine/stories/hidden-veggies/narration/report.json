@@ -1,0 +1,94 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2,
+  "runon": 1
+ },
+ "tempo": 0.95,
+ "duration": 52.07,
+ "wps_overall": 3.65,
+ "wall_s": 923,
+ "kept": "take1.wav",
+ "flagged": [
+  "runon"
+ ],
+ "takes": [
+  {
+   "dur": 49.5,
+   "wps": 3.84,
+   "wer": 0.037,
+   "gap": 0.54,
+   "runon": [
+    "ten times bigger. Slip one",
+    "of the doghouse. Mia stuffed",
+    "them for years. Under the"
+   ],
+   "rushed_lines": [
+    17
+   ],
+   "flags": [
+    "runon"
+   ],
+   "score": 2.57,
+   "heard": "In this town, every vegetable you hide grows ten times bigger slip one pee into your napkin. And boom, there's a beach ball on your chair. My best friend Leo fed his broccoli to the dog, and now a broccoli tree grows out of the dog house. Mia stuffed a carrot in her shoe, and it burst right through her roof. Nobody is stricter about this than my dad. Clean your plate, he says. Only sneaky people get giant food. Tonight he made sprouts, the worst food on earth. I ate every single one, even the squishy one. Dad ate his two really fast and smiled. Then the floor started to shake, a sprout as big as a car rolled out of the hallway, then another one, then ten more. Dad had been hiding them for years under the couch behind the curtains inside the piano. Mom folded her arms and pointed at the table, clean your plate. Dad is still eating. He should finish by next summer. Then mom stood up and a giant pee popped out of her purse. So tell me what do you hide at dinner?",
+   "file": "take0.wav",
+   "seed": 1000,
+   "gen_s": 348.9,
+   "rtf": 7.05
+  },
+  {
+   "dur": 48.516,
+   "wps": 3.92,
+   "wer": 0.047,
+   "gap": 0.62,
+   "runon": [
+    "of the doghouse. Mia stuffed",
+    "Then ten more. Dad had"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "runon"
+   ],
+   "score": 2.07,
+   "heard": "In this town, every vegetable you hide grows 10 times bigger, slip one pea into your napkin, and boom, there's a beach ball on your chair. My best friend Leo fed his broccoli to the dog, and now a broccoli tree grows out of the dog house. Mia stuffed a carrot in her shoe, and it burst right through her roof. Nobody is stricter about this than my dad. Clean your plate, he says. Only sneaky people get giant food. Tonight he made sprouts, the worst food on earth, I ate every single one, even the squishy one. Dad ate his two, really fast and smiled. mild. Then the floor started to shake. A sprout as big as a car rolled out of the hallway. Then another one. Then 10 more dad had been hiding them for years. Under the couch behind the curtains inside the piano. Mom folded her arms and pointed at the table. Clean your plate. Dad is still eating. He should finish by next summer. Then mom stood up and a giant P popped out of her purse. So tell me, what do you hide at dinner?",
+   "file": "take1.wav",
+   "seed": 1001,
+   "gen_s": 282.7,
+   "rtf": 5.83
+  },
+  {
+   "dur": 46.959,
+   "wps": 4.05,
+   "wer": 0.037,
+   "gap": 0.46,
+   "runon": [
+    "of the doghouse. Mia stuffed",
+    "Then ten more. Dad had"
+   ],
+   "rushed_lines": [
+    10,
+    17
+   ],
+   "flags": [
+    "runon"
+   ],
+   "score": 2.5700000000000003,
+   "heard": "In this town, every vegetable you hide grows ten times bigger. Slip one pea into your napkin, and boom, there is a beach ball on your chair. My best friend Leo fed his broccoli to the dog, and now a broccoli tree grows out of the dog house. Me is stuffed a carrot in her shoe, and it burst right through her roof. Nobody is stricter about this than my dad. Clean your plate, he says. Only sneaky people get giant food. Tonight he made sprouts, the worst food on earth. I ate every single one, even the squishy one. Dad ate his two really fast and smiled. mild. Then the floor started to shake, a sprout as big as a car rolled out of the hallway. Then another one. Then 10 more dad had been hiding them for years. Under the couch behind the curtains inside the piano, Mom folded her arms and pointed at the table. Clean your plate. Dad is still eating. He should finish by next summer. Then Mom stood up and a giant pea popped out of her purse. So tell me, what do you hide at dinner?",
+   "file": "take2.wav",
+   "seed": 1002,
+   "gen_s": 276.9,
+   "rtf": 5.9
+  }
+ ]
+}
