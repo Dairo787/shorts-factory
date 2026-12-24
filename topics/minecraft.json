@@ -107,7 +107,7 @@
    "idea": "Show a massive mirror dish being built from hex-like block panels that assemble into a smooth reflective surface. The payoff is the camera pulling back to reveal how enormous the telescope would be when the final panel clicks in.",
    "hook": "A dark empty frame waits as one mirror tile drops and flashes light across the scene.",
    "subarea": "Real things built block by block",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -135,6 +135,16 @@
      "at": "2026-12-20T21:14:58+00:00",
      "status": "unused",
      "note": "direction 2026-12-20: kept; anchor on a real segmented or cast telescope mirror (e.g. hexagonal segment mirrors); sources first"
+    },
+    {
+     "at": "2026-12-24T06:03:56+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-24T06:23:23+00:00",
+     "status": "in_production",
+     "note": "video mirrors-spun-under-stadium"
     }
    ]
   },
