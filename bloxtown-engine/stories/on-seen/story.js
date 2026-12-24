@@ -89,7 +89,7 @@ const kit = interior('kit', '#f3d98b', '#c9ccd4');
 { const wood = plastic('#b07a44'); box(kit, wood, 0, 2.3, -3, 9, .35, 4.4); for (const x of [-4, 4]) for (const z of [-4.8, -1.2]) box(kit, wood, x, 1.1, z, .4, 2.2, .4);
   const tex = canvasTex(256, 340, (c, w, h) => { c.fillStyle = '#f08a1e'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; fitText(c, ['CEREAL'], w - 24, 80, 72, 800); c.fillText('CEREAL', w / 2, 60);
     c.beginPath(); c.ellipse(w / 2, 250, 100, 60, 0, 0, PI); c.fill(); for (let i = 0; i < 16; i++) { c.fillStyle = ['#d8343a', '#f2c230', '#3fae5a'][i % 3]; c.beginPath(); c.arc(50 + (i * 47) % 160, 200 + (i * 29) % 50, 14, 0, 2 * PI); c.fill(); } });
-  const cb = box(kit, plastic('#ffffff', { map: tex }), -2.4, 4.3, -2.6, 2.6, 3.5, .9); cb.userData.sign = 'CEREAL'; cb.rotation.y = .12;
+  const cb = box(kit, plastic('#ffffff', { map: tex }), -1.9, 4.3, -2.6, 2.6, 3.5, .9); cb.userData.sign = 'CEREAL'; cb.rotation.y = .12;
   cyl(kit, plastic('#f4f1ea'), 1.0, 2.75, -1.9, .75, .55, { r2: 1.05, seg: 24 });
   for (let i = 0; i < 9; i++) sph(kit, plastic(['#d8343a', '#f2c230', '#3fae5a'][i % 3]), 1.0 + Math.cos(i * 2.4) * .65 * (i % 3) / 2, 3.08, -1.9 + Math.sin(i * 2.4) * .65 * (i % 3) / 2, .18, { seg: 8 }); }
 
@@ -154,14 +154,14 @@ act(tyler, [...hidden('st', [0, -14], 0, L(5)), { t: L(5), do: 'idle', face: 'gr
   put('st', L(14), [X.m - 9, -15], 90), { t: L(14), do: 'run', path: [[X.m + 2.4, -18.0]], speed: 8.5, face: 'worried', endYaw: 180 }, { t: W(14, 'behind'), do: 'knock', face: 'worried' },
   put('st', L(15), [X.m + 5.2, -18.2], -75), { t: L(15), do: 'idle', face: 'worried' }]);
 act(max, [...hidden('st', [7.5, -14], -90, L(8)), { t: L(8), do: 'walk', path: [[2.6, -14]], speed: 8, face: 'determined', endYaw: -70 }, { t: W(8, 'grabbed'), do: 'reach', face: 'grin' }, gone(L(10))]);
-act(teacher, [...hidden('st', [-20, -12], 90, L(10)), { t: L(10), do: 'run', path: [[.4, -10.6]], speed: 9.5, face: 'determined', endYaw: 0 }, { t: L(11), do: 'wave', face: 'smile' }, gone(L(12)),
+act(teacher, [...hidden('st', [-20, -12], 90, L(10)), { t: L(10), do: 'run', path: [[-1.6, -10.6]], speed: 9.5, face: 'determined', endYaw: 0 }, { t: L(11), do: 'wave', face: 'smile' }, gone(L(12)),
   put('st', L(14), [X.m - 13, -12], 100), { t: L(14), do: 'run', path: [[X.m - 8, -12]], speed: 6, face: 'smile', endYaw: 130 }, gone(L(15))]);
 act(mail, [...hidden('st', [18, -11], -90, L(10)), { t: L(10), do: 'run', path: [[2.2, -13.6]], speed: 9, face: 'grin', endYaw: -10 }, { t: L(11), do: 'wave', face: 'grin' }, gone(L(12))]);
 act(dog, [...hidden('st', [7.5, -15.4], 0, L(10)), { t: L(10), do: 'idle', face: 'grin' }, { t: W(11, 'hot'), do: 'point', face: 'grin' }, gone(L(12))]);
 act(mayor, [...hidden('st', [X.m + 2.4, -18.6], -10, W(13, 'mayor') - .3), { t: W(13, 'mayor') - .3, do: 'hold', face: 'neutral', lookDown: 15 }, { t: W(13, 'not'), do: 'shrug', face: 'smile' }, gone(L(14)),
   put('st', L(14), [X.m + 2.0, -20.0], 0), { t: L(14), do: 'gasp', face: 'worried' }, { t: L(15), do: 'reach', face: 'determined' }, { t: tSlam, do: 'reach', face: 'determined', yaw: 60 },
   { t: W(15, 'tapped'), do: 'gasp', face: 'surprised', yaw: 0 }, { t: L(16), do: 'gasp', face: 'worried', yaw: 40 }]);
-act(mom, [...hidden('st', [X.m - .2, -20.6], 30, W(15, 'someone') - .05), { t: W(15, 'tapped'), do: 'reach', face: 'determined' }, { t: L(16), do: 'idle', face: 'determined' },
+act(mom, [...hidden('st', [X.m - .5, -19.4], 30, W(15, 'someone') - .05), { t: W(15, 'tapped'), do: 'reach', face: 'determined' }, { t: L(16), do: 'idle', face: 'determined' },
   { t: W(16, 'ignored'), do: 'idle', hidden: true },
   put('kit', W(16, 'already'), [1.0, -4.4], 0), { t: W(16, 'already'), do: 'sit', drop: .3, arms: 'hold', face: 'smile' }, { t: W(16, 'eating'), do: 'eat', face: 'grin' }]);
 
@@ -182,7 +182,7 @@ function tick(tt) {
 const S = (time, set, cam, o = {}) => shot({ t: time, set, look: 'day', cam, each: tick, ...o });
 const ins = (z = 20) => ({ pos: [0, 8, z], look: [0, 8, 0], pos2: [0, 8, z - 1.2], fov: 40 });
 S(0, 'p0', ins(), { tag: 'hook: a text marked SEEN' });
-S(W(0, 'that'), 'st', { pos: [X.b - 1, 4.6, -1], look: [X.b + 6, 3.4, -16], fov: 46 }, { tag: 'Zoe sprints to the door' });
+S(W(0, 'that'), 'st', { pos: [X.b - 1, 4.8, .5], look: [X.b + 5.4, 3.4, -16], fov: 54 }, { tag: 'Zoe sprints to the door' });
 S(W(0, 'door') - .02, 'st', { fit: ['zoe'], yaw: -30, height: .6, fov: 40, move: 'push', margin: .4 }, { tag: 'she knocks' });
 S(L(1), 'st', { fit: ['B'], yaw: 5, height: .6, fov: 40, move: 'push', margin: .4 }, { tag: 'B opens the door' });
 S(W(1, 'boom') - .05, 'st', { fit: ['B', 'rosa', ding], yaw: -12, height: .2, fov: 46 }, { tag: 'boom: ding dong, there they are' });
@@ -214,7 +214,7 @@ S(L(14), 'st', { pos: [X.m - 6, 7, 6], look: [X.m - 3, 3, -16], fov: 50 }, { ext
 S(W(14, 'behind') - .1, 'st', { pos: [X.m - 3, 6, 4.5], look: [X.m - 2.2, 4.4, -16], fov: 50 }, { ext: 30, tag: 'all of us behind him' });
 S(L(15), 'st', { fit: ['mayor', 'tyler'], yaw: -8, height: .4, fov: 42, move: 'push' }, { tag: 'the mayor tries to slam it' });
 S(W(15, 'someone') - .05, 'st', { fit: ['mayor', 'mom'], yaw: -4, height: .3, fov: 40, move: 'push' }, { tag: 'a tap on the shoulder' });
-S(L(16), 'st', { on: 'mom', at: 'head', size: 'medium', side: -8, height: .2, move: 'push' }, { tag: 'his own mom' });
+S(L(16), 'st', { on: 'mom', at: 'head', size: 'medium', side: -45, height: .4, move: 'push' }, { tag: 'his own mom' });
 S(W(16, 'ignored'), 'p5', ins(), { tag: 'ignored on Tuesday' });
 S(W(16, 'already'), 'kit', { pos: [-.4, 6.6, 13.5], look: [-.6, 1.7, -3], pos2: [-.4, 6.4, 12.4], fov: 42 }, { tag: 'mom eats his cereal' });
 S(L(17), 'st', { on: 'B', at: 'chest', size: 'full', zoom: 1.2, side: 0, move: 'push', amt: .06, height: .5, lookY: .3 }, { tag: 'B asks the viewer' });

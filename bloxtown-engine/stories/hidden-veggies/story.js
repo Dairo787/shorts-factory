@@ -85,20 +85,21 @@ for (const [x, c] of [[-.3, '#e8a0ff']]) { box(mom.armL.k, plastic('#8a3a5a'), x
 // ------------------------------------------------------------ the food that moves
 const onPlate = [-3.2, 0, 3.2].map((x) => [[-.3, 0], [.25, .2], [.1, -.3]].map(([dx, dz]) => { const s = sprout(din, .26); s.position.set(x + dx, 2.85, -2.4 + dz); return s; })).flat();
 const hookBroc = broccoli(din); hookBroc.position.set(2.6, 2.55, -3.6);
-const tiny = pea(din, .22), chairPea = pea(din, 2.3); chairPea.position.set(6.6, 3.2, -1.2);
+const tiny = pea(din, .22), chairPea = pea(din, 1.6); chairPea.position.set(6.6, 3.45, -1.0);
 const napkin = group(din, 4.4, 2.56, -1.7); box(napkin, white, 0, 0, 0, 1.5, .08, 1.5); for (const i of [-1, 1]) { box(napkin, plastic('#e0262a'), i * .45, .05, 0, .22, .02, 1.5, { cast: false }); box(napkin, plastic('#e0262a'), 0, .06, i * .45, 1.5, .02, .22, { cast: false }); }
-const chair = group(din, 6.6, 0, -1.2); { box(chair, wood, 0, 1.2, 0, 2.2, .3, 2.2); box(chair, wood, 0, 2.9, -1.0, 2.2, 3.2, .3); for (const x of [-.9, .9]) for (const z of [-.9, .9]) box(chair, wood, x, .55, z, .28, 1.1, .28); }
+const chair = group(din, 6.6, 0, -1.2); chair.scale.setScalar(1.3); { box(chair, wood, 0, 1.2, 0, 2.2, .3, 2.2); box(chair, wood, 0, 2.9, -1.0, 2.2, 3.2, .3); for (const x of [-.9, .9]) for (const z of [-.9, .9]) box(chair, wood, x, .55, z, .28, 1.1, .28); }
 const flyBroc = broccoli(yd, .28), bTree = broccoli(yd, 2.6); bTree.position.set(-16.5, 1.0, -14.6);
 const carrotG = carrot(yd); carrotG.position.set(3.2, -10, -27);
 const debris = [...Array(8)].map((_, i) => box(yd, plastic('#4b4f5c'), 0, 0, 0, 1.6, .35, 1.3));
-const shoeG = group(yd, 3.6, .95, -13.4); shoeG.scale.setScalar(1.7); { box(shoeG, plastic('#e84a6a'), 0, 0, 0, .9, .6, 1.6); box(shoeG, white, 0, -.36, 0, 1.0, .18, 1.7); } const miniCarrot = carrot(yd); miniCarrot.scale.setScalar(.14); miniCarrot.rotation.z = -1.2;
+const shoeG = group(yd, 3.6, .95, -13.4); shoeG.scale.setScalar(1.7); { box(shoeG, plastic('#e84a6a'), 0, 0, 0, .9, .6, 1.6); box(shoeG, white, 0, -.36, 0, 1.0, .18, 1.7); sph(shoeG, plastic('#e84a6a'), 0, -.05, .8, .45, { seg: 16, s: [1, .7, 1] }); box(shoeG, plastic('#3a1a20'), 0, .31, -.35, .6, .04, .7, { cast: false }); for (const z of [.15, .4, .65]) box(shoeG, white, 0, .33, z, .55, .05, .09, { cast: false }); } const miniCarrot = carrot(yd); miniCarrot.scale.setScalar(.14); miniCarrot.rotation.z = -.6;
 // the pile that comes out of hiding
 const rollers = [[-6.8, 2.3, -5.6], [-12.6, 1.5, -5.0], [-8.6, 1.3, -1.6], [-4.8, 1.2, -8.4], [-14.6, 2.0, -2.4], [8.4, 1.6, -6], [-11, 1.1, 1.2], [-16, 1.4, -7]].map(([x, r, z]) => { const s = sprout(din, r); return { s, x, r, z }; });
-const underCouch = [[9.6, 1.3], [12.4, 1.6], [15, 1.2]].map(([x, r]) => { const s = sprout(din, r); s.position.set(x, r * .7, -6.6); return s; });
-const behindCurtain = [[-1.9, 4.2], [-1.5, 6.6], [4.9, 3.6], [4.6, 6.0], [5.0, 8.4]].map(([x, y]) => { const s = sprout(din, .95); s.position.set(x, y, -10.6); return s; });
+const underCouch = [[8.9, 1.3], [12, 1.6], [15.2, 1.3]].map(([x, r]) => { const s = sprout(din, r); s.position.set(x, r * .85, -7.4); return s; });
+const behindCurtain = [.95, 2.7, 4.45, 6.2].flatMap((y) => [-1.7, 4.7].map((x) => { const s = sprout(din, .95); s.position.set(x, y, -10.3); return s; }));
 const inPiano = [[-2.4, 6.6, 1.1], [0, 7.2, 1.5], [2.5, 6.7, 1.2], [1.2, 6.2, .9]].map(([x, y, r]) => { const s = sprout(piano, r); s.position.set(x, y, 0); return s; });
 const lid = box(piano, plastic('#24222a', { rough: .25 }), -2.6, 8.4, -.6, 8, .3, 2.4); lid.rotation.z = .5;
-const dadPile = [[-2.0, 3.4, .75], [2.0, 3.4, .75], [-2.2, 4.6, .65], [2.2, 4.6, .65], [-.75, 2.95, .5], [.8, 2.95, .5]].map(([x, y, r]) => { const s = sprout(din, r); s.position.set(3.2 + x, y - .1, -2.6); return s; });
+const dadPile = [[6.4, .95, -3.6], [8.2, .95, -3.8], [10.0, .95, -3.4], [6.9, .95, -1.7], [8.8, .95, -1.6], [7.3, 2.55, -3.0], [9.1, 2.55, -2.9], [8.2, 4.1, -3.0]].map(([x, y, z]) => { const s = sprout(din, .95); s.position.set(x, y, z); return s; })
+  .concat([[2.9, 2.85, -2.2], [3.5, 2.85, -2.5], [3.1, 3.2, -2.45]].map(([x, y, z]) => { const s = sprout(din, .3); s.position.set(x, y, z); return s; }));
 const bigPea = pea(din, 2.1), dust = glow(din, -10.5, 2, -10, 7, '#c8e890'); dust.material.opacity = 0;
 
 // ------------------------------------------------------------ timing
@@ -121,7 +122,7 @@ act(dad, [...hidden('din', [2.6, -5.6], -5, L(4)), { t: L(4), do: 'idle', face: 
   { t: L(5), do: 'talk', face: 'determined' }, { t: W(5, 'only'), do: 'point', face: 'determined' },
   { t: L(6), do: 'hold', face: 'grin' }, put('din', L(7), SEAT.dad, -8), { t: L(7), ...sit({ face: 'neutral', look: [-3.2, 4, -4] }) }, { t: L(8), do: 'eat', face: 'neutral' }, { t: W(8, 'smiled'), ...sit({ face: 'grin' }) },
   { t: L(9), do: 'sit', drop: .2, face: 'worried', look: [-10, 2, -8] }, put('din', L(10), [4.6, -6.6], -70), { t: L(10), do: 'gasp', face: 'worried' },
-  { t: L(12), do: 'sad', face: 'worried' }, { t: W(12, 'years'), do: 'shrug', face: 'hopeful' }, gone(L(13)),
+  { t: L(12), do: 'sad', face: 'worried', yaw: 0 }, { t: W(12, 'years'), do: 'shrug', face: 'hopeful', yaw: 0 }, gone(L(13)),
   put('din', L(14), SEAT.dad, -20), { t: L(14), ...sit({ face: 'sad', look: [0, 6, -5] }) }, { t: L(15), do: 'eat', face: 'sad' }, gone(L(17))]);
 act(mom, [...hidden('din', SEAT.mom, 0, L(6)), { t: L(6), ...sit({ face: 'smile' }) }, { t: L(9), ...sit({ face: 'worried', look: [-10, 2, -8] }) }, put('din', L(10), [-3.8, -7.4], -70), { t: L(10), do: 'gasp', face: 'surprised' }, gone(L(12)),
   put('din', L(14), [-.4, -5.0], 8), { t: L(14), do: 'idle', face: 'determined', look: [3.2, 3, -3] }, { t: W(14, 'pointed'), do: 'point', face: 'determined', yaw: 45 }, { t: W(14, 'clean'), do: 'point', face: 'determined', yaw: 45 },
@@ -135,20 +136,20 @@ function tick(tt, s) {
   // one pea off the table into the napkin; boom: the beach ball sized pea on the chair
   const u = clamp((tt - W(1, 'slip')) / Math.max(.3, W(1, 'napkin') - W(1, 'slip')), 0, 1); tiny.position.set(...hop([3.2, 2.8, -2.2], [4.4, 2.6, -1.8], u, .9)); seen(tiny, L(1), W(1, 'boom'));
   seen(chairPea, W(1, 'boom') - .02, L(2)); chairPea.scale.setScalar(.2 + .8 * backOut(clamp((tt - W(1, 'boom')) / .35, 0, 1)));
-  chair.visible = win(tt, L(1), L(2)); napkin.visible = win(tt, L(1), W(1, 'boom'));
+  chair.visible = win(tt, W(1, 'boom') - .02, L(2)); napkin.visible = win(tt, L(1), W(1, 'boom'));
   // Leo tosses the broccoli to the dog; a broccoli tree bursts out of the doghouse
   const v = clamp((tt - W(2, 'fed')) / .6, 0, 1); flyBroc.position.set(...hop([-11.6, 3.0, -12.4], [-13.0, 1.7, -10.4], v, 1.6)); seen(flyBroc, L(2), W(2, 'and'));
   const g = clamp((tt - W(2, 'tree') + .35) / .5, 0, 1); bTree.visible = g > 0 && tt < L(4); bTree.scale.setScalar(2.6 * Math.max(.05, backOut(g)));
   // Mia's carrot: small in the shoe, then up through the roof
   const c = clamp((tt - W(3, 'burst') + .12) / .45, 0, 1); carrotG.position.y = lerp(-10, 9.5, backOut(c)); carrotG.visible = c > 0 && tt < L(4);
-  miniCarrot.position.set(3.0 + clamp((tt - L(3)) / .6, 0, 1) * .6, 3.6 - clamp((tt - W(3, 'shoe') + .5) / .5, 0, 1) * 2.2, -13.0); miniCarrot.visible = win(tt, L(3), W(3, 'and'));
+  miniCarrot.position.set(3.6, 3.6 - clamp((tt - W(3, 'shoe') + .5) / .5, 0, 1) * 2.2, -13.0); miniCarrot.visible = win(tt, L(3), W(3, 'and'));
   shoeG.visible = win(tt, L(3), L(4));
   debris.forEach((d, i) => { const q = tt - W(3, 'burst'), a = i / 8 * 2 * PI; d.visible = q >= 0 && q < 1.6; d.position.set(3.2 + Math.cos(a) * (2 + q * 6), 16 + q * 7 - q * q * 8, -27 + Math.sin(a) * (2 + q * 4)); d.rotation.set(q * 6 + i, q * 4, i); });
   // the floor shakes, the big sprout rolls out of the hallway, then the rest
   rollers.forEach((o, i) => { const t0 = i === 0 ? tRoll + .1 : tMore + (i - 1) * .18, k = easeIO(clamp((tt - t0) / (i === 0 ? 1.0 : .6), 0, 1));
     o.s.position.set(lerp(-10.5, o.x, k), o.r, lerp(-13 - o.r, o.z, k)); o.s.rotation.set(k * 6, 0, -k * 4 * Math.sign(o.x + 10.5 || 1)); o.s.visible = tt >= t0 && tt < L(17); });
   dust.material.opacity = win(tt, tShake, tRoll + .5) ? .5 + .2 * Math.sin(tt * 20) : 0;
-  const hid = clamp((tt - W(13, 'under')) / .4, 0, 1); underCouch.forEach((o) => { o.visible = tt >= tPile && tt < L(17) && hid > 0; }); couch.rotation.z = -.09 * hid * (tt < L(17) ? 1 : 0); couch.position.y = .7 * hid * (tt < L(17) ? 1 : 0);
+  const hid = clamp((tt - W(13, 'under')) / .4, 0, 1); underCouch.forEach((o) => { o.visible = tt >= tPile && tt < L(17) && hid > 0; }); couch.rotation.z = -.09 * hid * (tt < L(17) ? 1 : 0); couch.position.y = 2.3 * hid * (tt < L(17) ? 1 : 0);
   behindCurtain.forEach((o, i) => { const k = clamp((tt - W(13, 'behind') - i * .08) / .3, 0, 1); o.visible = k > 0 && tt < L(17); o.scale.setScalar(Math.max(.02, backOut(k))); });
   const pk = clamp((tt - W(13, 'inside') + .05) / .35, 0, 1); inPiano.forEach((o) => { o.visible = pk > 0 && tt < L(17); o.scale.setScalar(Math.max(.02, backOut(pk))); }); lid.visible = pk > 0; lid.position.y = 6.6 + 2 * pk;
   dadPile.forEach((o) => seen(o, L(14), L(17)));
@@ -176,14 +177,14 @@ S(W(8, 'smiled') - .1, 'din', { on: 'dad', at: 'head', size: 'medium', side: -8,
 S(L(9), 'din', { fit: ['B', 'mom', 'dad'], yaw: -12, height: 3.6, fov: 46 }, { tag: 'the floor shakes' });
 S(L(10), 'din', { pos: [-2, 6.5, 14], look: [-8.6, 3.6, -7], pos2: [-2.6, 6.3, 12.6], fov: 46 }, { ext: 30, tag: 'a sprout as big as a car' });
 S(L(11), 'din', { pos: [0, 9, 18], look: [-7, 2.6, -5], fov: 50 }, { ext: 30, tag: 'then ten more' });
-S(L(12), 'din', { fit: ['dad'], yaw: -40, height: 1.2, fov: 40, move: 'push' }, { tag: 'dad was hiding them' });
-S(W(12, 'years') - .2, 'din', { on: 'dad', at: 'head', size: 'medium', side: -30, height: .2, move: 'push' }, { tag: 'for years' });
+S(L(12), 'din', { fit: ['dad'], yaw: -14, height: 1.2, fov: 40, move: 'push' }, { tag: 'dad was hiding them' });
+S(W(12, 'years') - .2, 'din', { on: 'dad', at: 'head', size: 'medium', side: 8, height: .2, move: 'push' }, { tag: 'for years' });
 S(L(13), 'din', { pos: [10, 6, 12], look: [12, 2.4, -8], fov: 46 }, { ext: 30, tag: 'under the couch' });
 S(W(13, 'behind') - .05, 'din', { pos: [1.8, 6.4, 12], look: [1.5, 6.4, -11], fov: 44 }, { ext: 30, tag: 'behind the curtains' });
 S(W(13, 'inside') - .1, 'din', { pos: [19, 8, 9], look: [23, 4.8, -9.6], fov: 48 }, { ext: 30, tag: 'inside the piano' });
 S(L(14), 'din', { fit: ['mom', 'dad'], yaw: 0, height: 2.8, fov: 46, move: 'push' }, { tag: 'mom points at the table' });
-S(W(14, 'clean') - .05, 'din', { on: 'mom', at: 'head', size: 'medium', side: -45, height: .3, move: 'push' }, { tag: 'clean your plate' });
-S(L(15), 'din', { fit: ['dad', anchor('din', 3.2, 4.4, -2.6, 4.6, 4)], yaw: -6, height: 3, fov: 42, move: 'push' }, { tag: 'dad is still eating' });
+S(W(14, 'clean') - .05, 'din', { fit: ['mom'], yaw: 28, height: 1.2, fov: 34, move: 'push' }, { tag: 'clean your plate' });
+S(L(15), 'din', { fit: ['dad', anchor('din', 6.2, 3.6, -2.6, 7, 5)], yaw: -4, height: 3, fov: 42, move: 'push' }, { tag: 'dad is still eating' });
 S(W(15, 'finish') - .15, 'din', { on: 'dad', at: 'head', size: 'medium', zoom: 1.5, side: 20, height: 1.4, move: 'push' }, { tag: 'by next summer' });
 S(L(16), 'din', { fit: ['mom'], yaw: 10, height: 2.6, fov: 40, move: 'push' }, { tag: 'mom stands up' });
 S(tPop, 'din', { fit: ['mom', anchor('din', 3.4, 2.6, 1.6, 4.4, 4.6)], yaw: 0, height: 2.6, fov: 48 }, { tag: 'a giant pea from her purse' });
