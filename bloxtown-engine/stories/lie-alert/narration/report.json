@@ -1,0 +1,97 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2,
+  "runon": 1
+ },
+ "tempo": 0.923,
+ "duration": 54.77,
+ "wps_overall": 3.65,
+ "wall_s": 1054,
+ "kept": "take2.wav",
+ "flagged": [],
+ "takes": [
+  {
+   "dur": 54.092,
+   "wps": 3.7,
+   "wer": 0.025,
+   "gap": 0.84,
+   "runon": [
+    "time you lie. Say you",
+    "phone says lie. My best",
+    "even his pillow. Then he",
+    "found a trick. A question",
+    "teeth?\" he said. \"Did I",
+    "cake?\" No ding. Not a",
+    "a single one. His parents",
+    "him a puppy. Then one",
+    "said a word. The alert",
+    "a deep breath. \"Just tell",
+    "be in trouble.\" Ding! That"
+   ],
+   "rushed_lines": [
+    9,
+    15
+   ],
+   "flags": [
+    "runon"
+   ],
+   "score": 5.1499999999999995,
+   "heard": "In this town your parents get a notification every time you lie say you already brushed your teeth and boom ding your mom's phone says lie My best friend Sam got 40 alerts in one week. He lost his tablet his bike and even his pillow Then he found a trick a question is not a lie. Did I brush my teeth? He said Did I eat the cake? No ding not a single one his parents thought he was the most honest kid alive So they bought him a puppy then one night at dinner his mom's phone went off and Sam had not said a word The alert said, the window was already broken, but the window was fine. Ding, it was the dog. Ding, I did not even touch the ball. These were lies he had not told yet. Sam got so nervous that he dropped his soccer ball and crash, there went the window. His mom took a deep breath. \"'Just tell me the truth,' she said, and you will not be in trouble.\" Ding, that one was on Sam's phone. Your mom just lied. So tell me what would your parents' phone say about you? Thank you.",
+   "file": "take0.wav",
+   "seed": 1000,
+   "gen_s": 398.8,
+   "rtf": 7.37
+  },
+  {
+   "dur": 50.962,
+   "wps": 3.92,
+   "wer": 0.015,
+   "gap": 0.9,
+   "runon": [
+    "in one week. He lost",
+    "said a word. The alert",
+    "window was fine. Ding, it",
+    "in trouble.\" Ding! That one"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "runon"
+   ],
+   "score": 2.3499999999999996,
+   "heard": "In this town, your parents get a notification every time you lie. Say you already brushed your teeth and boom ding, your mom's phone says lie. My best friend Sam got 40 alerts in one week he lost his tablet, his bike, and even his pillow. Then he found a trick. A question is not a lie. Did I brush my teeth? He said, did I eat the cake? No ding. Not a single one. His parents thought he was the most honest kid alive, so they bought him a puppy. Then one night at dinner, his mom's phone went off and Sam had not said a word. The alert said, the window was already broken, but the window was fined. Ding it was the dog. Ding I did not even touch the ball. These were lies he had not told yet. Sam got so nervous that he dropped his soccer ball and crashed there went the window. His mom took a deep breath, just tell me the truth, she said, and you will not be in trouble. Ding that one was on Sam's phone. Your mom just lied, so tell me what would your parents' phone say about you?",
+   "file": "take1.wav",
+   "seed": 1001,
+   "gen_s": 329.5,
+   "rtf": 6.47
+  },
+  {
+   "dur": 49.599,
+   "wps": 4.03,
+   "wer": 0.01,
+   "gap": 0.78,
+   "runon": [
+    "was already broken. But the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.4,
+   "heard": "In this town, your parents get a notification every time you lie. Say you already brushed your teeth, and boom, ding, your mom's phone says lie. My best friend Sam got 40 alerts in one week. He lost his tablet, his bike, and even his pillow. Then he found a trick. A question is not a lie, did I brush my teeth? He said, did I eat the cake? No ding, not a single one. His parents thought he was the most honest kid alive, so they bought him a puppy. Then one night at dinner, his mom's phone went off and Sam had not said a word. The alert said the window was already broken but the window was fine. Ding, it was the dog. Ding, I did not even touch the ball. These were lies he had not told yet. Sam got so nervous that he dropped his soccer ball in crash. There went the window. His mom took a deep breath. Just tell me the truth, she said, and you will not be in trouble. Ding, that one was on Sam's phone. Your mom just lied. So tell me, what would your parents' phone say about you?",
+   "file": "take2.wav",
+   "seed": 1002,
+   "gen_s": 310.2,
+   "rtf": 6.25
+  }
+ ]
+}
