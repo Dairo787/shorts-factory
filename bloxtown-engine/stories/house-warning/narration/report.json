@@ -1,0 +1,73 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2,
+  "runon": 1
+ },
+ "tempo": 0.935,
+ "duration": 52.33,
+ "wps_overall": 3.65,
+ "wall_s": 820,
+ "kept": "take1.wav",
+ "flagged": [],
+ "takes": [
+  {
+   "dur": 51.085,
+   "wps": 3.74,
+   "wer": 0.0,
+   "gap": 0.52,
+   "runon": [
+    "something embarrassing happens. Say someone",
+    "girl behind you. My best",
+    "every single one. Do not",
+    "to the waiter. Do not",
+    "your teacher Mom. But one",
+    "ignored them all. She waved",
+    "She waved back. She called",
+    "the teacher Mom. She walked",
+    "did not care. Then after",
+    "over her head. Do not"
+   ],
+   "rushed_lines": [
+    10
+   ],
+   "flags": [
+    "runon"
+   ],
+   "score": 4.3,
+   "heard": "In this town you get a warning right before something embarrassing happens say someone waves at you and boom do not wave back She means the girl behind you my best friend Nina used to obey every single one Do not say you too to the waiter do not call your teacher mom But one day she said nothing embarrasses me and she ignored them all she waved back She called the teacher mom she walked around all day with toilet paper on her shoe and she did not care Then after school the biggest warning anyone had ever seen popped up over her head Do not enter your house. The whole street begged her to stop. She opened the door anyway. Her entire class was inside and her mom was showing them baby videos. There was baby Nina in a duck costume sitting in a bowl of spaghetti. Nina dove under the couch and she is still under there. I laughed so hard until a warning popped up over my own head. Do not go home. Your mom just found your videos. So tell me which warning would you ignore?",
+   "file": "take0.wav",
+   "seed": 1000,
+   "gen_s": 439.5,
+   "rtf": 8.6
+  },
+  {
+   "dur": 47.983,
+   "wps": 3.98,
+   "wer": 0.0,
+   "gap": 0.42,
+   "runon": [
+    "her to stop. She opened"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.3,
+   "heard": "In this town you get a warning right before something embarrassing happens. Say someone waves at you, and boom, do not wave back. She means the girl behind you. My best friend Nina used to obey every single one. Do not say you too to the waiter. Do not call your teacher mom. But one day she said nothing embarrasses me and she ignored them all. She waved back. She called the teacher mom. She walked around all day with toilet paper on her shoe and she did not care. Then after school the biggest warning anyone had ever seen popped up over her head. Do not enter your house. The whole street begged her to stop. She opened the door anyway. Her entire class was inside and her mom was showing them baby videos. There was baby Nina in a duck costume sitting in a bowl of spaghetti. Nina dove under the couch and she is still under there. I laughed so hard until a warning popped up over my own head. Do not go home. Your mom just found your videos. So tell me which warning would you ignore?",
+   "file": "take1.wav",
+   "seed": 1001,
+   "gen_s": 365.6,
+   "rtf": 7.62
+  }
+ ]
+}
