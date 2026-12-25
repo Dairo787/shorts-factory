@@ -1005,7 +1005,7 @@
    "idea": "A student who gets straight A's moves into a mansion, while his best friend gets kicked out after failing one test.",
    "hook": "In this town, Your Grades Decide Where You Can Live.",
    "subarea": "school and parents",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1016,6 +1016,11 @@
      "at": "2026-12-24T15:26:47+00:00",
      "status": "unused",
      "note": "added from batch owner-2026-12-24"
+    },
+    {
+     "at": "2026-12-25T18:06:05+00:00",
+     "status": "in_production",
+     "note": "3-video blind test, render requested 2026-12-25"
     }
    ]
   },
@@ -1150,7 +1155,7 @@
    "idea": "A kid wakes up to find his most embarrassing searches displayed above his house.",
    "hook": "In this town, Everyone Can See Your Search History.",
    "subarea": "friends and social life",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1161,6 +1166,11 @@
      "at": "2026-12-24T15:26:47+00:00",
      "status": "unused",
      "note": "added from batch owner-2026-12-24"
+    },
+    {
+     "at": "2026-12-25T18:06:05+00:00",
+     "status": "in_production",
+     "note": "3-video blind test, render requested 2026-12-25"
     }
    ]
   },
@@ -1335,7 +1345,7 @@
    "idea": "One desperate kid becomes rich, but quickly regrets what he has given up.",
    "hook": "In this town, You Can Trade Your Age for Money.",
    "subarea": "money and competition",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1346,6 +1356,11 @@
      "at": "2026-12-24T15:26:47+00:00",
      "status": "unused",
      "note": "added from batch owner-2026-12-24"
+    },
+    {
+     "at": "2026-12-25T18:06:05+00:00",
+     "status": "in_production",
+     "note": "3-video blind test, render requested 2026-12-25"
     }
    ]
   },
