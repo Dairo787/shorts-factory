@@ -230,7 +230,7 @@
    "idea": "A city street scene shows people suddenly collapsing after bread is delivered, and one person tries to understand why only some are hit. The payoff is the hidden natural cause behind the strange outbreak.",
    "hook": "A loaf of bread is cut open and something is clearly wrong.",
    "subarea": "Entertaining history - strange incidents",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -253,6 +253,16 @@
      "at": "2026-12-24T05:24:14+00:00",
      "status": "unused",
      "note": "pillar balance"
+    },
+    {
+     "at": "2026-12-25T15:07:29+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T15:29:46+00:00",
+     "status": "in_production",
+     "note": "video the-cursed-bread"
     }
    ]
   },
