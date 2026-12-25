@@ -272,9 +272,11 @@ function houseShell2(g, { o, x, z, Wd, Dp, Hh, wall, trim, winM, win, hinge }) {
   const brick = plastic('#a5523c', { map: noiseTex('#ffffff', 31, [1, 2], 10) });
   const shut = plastic(o.shutter), slat = plastic(shade(o.shutter, .7)), wood = plastic('#8a5a34'), cloth = plastic('#f1e3c8', { rough: .95 });
   const flat = { cast: false };
+  // a flat face seen from one side only: story cameras sometimes sit inside a wall, and must still see out
+  const face = (mat, x, y, z, w, h, rx = 0, ry = 0) => { const m = shadowy(new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat), false, true); m.position.set(x, y, z); m.rotation.set(rx, ry, 0, 'YXZ'); s.add(m); };
   box(s, wall, 0, Hh / 2, -Dp / 2, Wd, Hh, Dp);
   box(s, stone, 0, .5, -Dp / 2, Wd + .6, 1.0, Dp + .12);
-  for (const sx of [1, -1]) { for (const cz of [-.1, -Dp + .1]) box(s, trim, sx * (Wd / 2 - .1), Hh / 2 + .5, cz, .4, Hh - 1, .4); box(s, trim, sx * (Wd / 2 + .02), 6.4, -Dp / 2, .16, .35, Dp, flat); }
+  for (const sx of [1, -1]) { for (const cz of [-.1, -Dp + .1]) box(s, trim, sx * (Wd / 2 - .1), Hh / 2 + .5, cz, .4, Hh - 1, .4); face(trim, sx * (Wd / 2 + .03), 6.4, -Dp / 2, Dp, .35, 0, sx * PI / 2); }
   box(s, trim, 0, 6.4, .02, Wd + .2, .35, .16, flat);
   for (const cz of [.03, -Dp - .03]) box(s, trim, 0, 11.6, cz, Wd + .2, .5, .2, flat);
   // roof: two slopes from the ridge down past the walls, trim along the eaves and gable edges, ridge cap
@@ -283,6 +285,7 @@ function houseShell2(g, { o, x, z, Wd, Dp, Hh, wall, trim, winM, win, hinge }) {
   for (const d of [1, -1]) {
     const cz = -Dp / 2 + d * run / 2;
     box(s, roof, 0, midY + Math.cos(ang) * T / 2, cz + d * Math.sin(ang) * T / 2, Wd + 1.6, T, len).rotation.x = d * ang;
+    face(dark, 0, midY - .02, cz, Wd + 1.6, len, PI / 2 + d * ang);   // soffit: no shingles seen from below
     box(s, trim, 0, eaveY + .1, -Dp / 2 + d * (run + .16), Wd + 1.7, .34, .18);
     for (const sx of [1, -1]) box(s, trim, sx * (Wd / 2 + .84), midY + .1, cz, .2, .4, len).rotation.x = d * ang;
   }
@@ -290,8 +293,8 @@ function houseShell2(g, { o, x, z, Wd, Dp, Hh, wall, trim, winM, win, hinge }) {
   const gab = new THREE.Shape([new THREE.Vector2(-Dp / 2, 0), new THREE.Vector2(Dp / 2, 0), new THREE.Vector2(0, rise)]);
   for (const sx of [1, -1]) {
     const m = shadowy(new THREE.Mesh(new THREE.ShapeGeometry(gab), wall)); m.position.set(sx * Wd / 2 * .999, Hh, -Dp / 2); m.rotation.y = sx * PI / 2; s.add(m);
-    box(s, trim, sx * (Wd / 2 + .04), Hh + 1.5, -Dp / 2, .2, 1.9, 1.9, flat); box(s, winM, sx * (Wd / 2 + .13), Hh + 1.5, -Dp / 2, .1, 1.45, 1.45, flat);
-    box(s, trim, sx * (Wd / 2 + .2), Hh + 1.5, -Dp / 2, .06, 1.45, .14, flat);
+    const ry = sx * PI / 2, fx = sx * Wd / 2;
+    face(trim, fx + sx * .08, Hh + 1.5, -Dp / 2, 1.9, 1.9, 0, ry); face(winM, fx + sx * .11, Hh + 1.5, -Dp / 2, 1.45, 1.45, 0, ry); face(trim, fx + sx * .14, Hh + 1.5, -Dp / 2, .14, 1.45, 0, ry);
   }
   // chimney with cap and pot; a dormer on some houses, on the other side of the roof
   const side = h01(74) < .5 ? 1 : -1, cx = side * Wd * .3, cz = -Dp / 2 - 1.5;
@@ -312,7 +315,8 @@ function houseShell2(g, { o, x, z, Wd, Dp, Hh, wall, trim, winM, win, hinge }) {
     box(s, trim, wx, wy, .05, 2.8, 3.4, .3, flat); win.push(box(g, winM, wx, wy, .22, 2.3, 2.9, .1, flat));   // not merged: stories frame cameras on h.win[0..2]
     for (const d of [1, -1]) box(s, cloth, wx + d * .9, wy, .285, .42, 2.8, .02, flat);
     box(s, trim, wx, wy, .31, .16, 2.9, .06, flat); box(s, trim, wx, wy, .31, 2.3, .16, .06, flat);
-    box(s, trim, wx, wy - 1.8, .32, 3.3, .24, .64); box(s, trim, wx, wy + 1.85, .26, 3.2, .3, .5); box(s, roof, wx, wy + 2.08, .3, 3.3, .16, .62);
+    box(s, trim, wx, wy - 1.8, .25, 3.3, .24, .5);
+    if (wy > 6) { box(s, trim, wx, wy + 1.85, .26, 3.2, .3, .5); box(s, roof, wx, wy + 2.08, .3, 3.3, .16, .62); }
     if (shutters) for (const d of [1, -1]) { box(s, shut, wx + d * 1.9, wy, .15, .9, 3.2, .2); for (let i = 0; i < 5; i++) box(s, slat, wx + d * 1.9, wy - 1.2 + i * .6, .27, .66, .14, .05, flat); }
     if (flowerBox) { box(s, wood, wx, wy - 2.2, .45, 2.7, .46, .55); for (let i = 0; i < 6; i++) { sph(s, plastic('#3f8a3a'), wx - 1.1 + i * .44, wy - 1.9, .45, .24, { seg: 7, cast: false }); bloom(wx - 1.1 + i * .44, wy - 1.7, .55, 90 + i, .15); } }
   };
@@ -320,9 +324,9 @@ function houseShell2(g, { o, x, z, Wd, Dp, Hh, wall, trim, winM, win, hinge }) {
   if (Wd >= 17) { front(-7.4, 8.8, false); front(7.4, 8.8, false); front(-7.4, 3.4, false, true); front(7.4, 3.4, false, true); }
   // side windows, both floors
   for (const sx of [1, -1]) for (const wz of [-3, -8]) for (const wy of [3.4, 8.8]) {
-    const fx = sx * Wd / 2;
-    box(s, trim, fx + sx * .04, wy, wz, .24, 2.8, 2.3, flat); box(s, winM, fx + sx * .15, wy, wz, .1, 2.3, 1.8, flat);
-    box(s, trim, fx + sx * .22, wy, wz, .06, 2.3, .14, flat); box(s, trim, fx + sx * .22, wy, wz, .06, .14, 1.8, flat); box(s, trim, fx + sx * .22, wy - 1.5, wz, .5, .22, 2.7);
+    const fx = sx * Wd / 2, ry = sx * PI / 2;
+    face(trim, fx + sx * .08, wy, wz, 2.3, 2.8, 0, ry); face(winM, fx + sx * .11, wy, wz, 1.8, 2.3, 0, ry);
+    face(trim, fx + sx * .14, wy, wz, .14, 2.3, 0, ry); face(trim, fx + sx * .14, wy, wz, 1.8, .14, 0, ry); face(trim, fx + sx * .14, wy - 1.5, wz, 2.7, .26, 0, ry);
   }
   // door surround, glass in the door, doormat
   box(s, trim, 2.6, 3.3, .05, 3.2, 6.6, .35, flat);
@@ -332,7 +336,7 @@ function houseShell2(g, { o, x, z, Wd, Dp, Hh, wall, trim, winM, win, hinge }) {
   const deck = plastic('#cfc6b8', { map: noiseTex('#ffffff', 41, [1, 1], 9) });
   box(s, deck, 1.5, .25, 2.4, 9, .5, 4.6); box(s, stone, 2.6, .12, 5.2, 3.4, .25, 1.2); box(s, trim, 1.5, .44, 4.72, 9.1, .14, .1, flat);
   for (const px of [-2.6, 5.6]) { box(s, trim, px, 3.4, 4.4, .45, 6.4, .45); box(s, trim, px, .7, 4.4, .75, .45, .75); box(s, trim, px, 6.35, 4.4, .75, .3, .75); }
-  box(s, roof, 1.5, 6.75, 2.6, 9.8, .35, 5.2); box(s, trim, 1.5, 6.66, 5.24, 10, .34, .14, flat); for (const px of [-3.42, 6.42]) box(s, trim, px, 6.66, 2.6, .14, .34, 5.2, flat);
+  box(s, roof, 1.5, 6.75, 2.6, 9.8, .35, 5.2); face(dark, 1.5, 6.56, 2.6, 9.8, 5.2, PI / 2); box(s, trim, 1.5, 6.66, 5.24, 10, .34, .14, flat); for (const px of [-3.42, 6.42]) box(s, trim, px, 6.66, 2.6, .14, .34, 5.2, flat);
   if (o.railing ?? h01(77) < .75) {
     for (const [x0, x1] of [[-2.4, .7], [4.5, 5.4]]) { box(s, trim, (x0 + x1) / 2, 1.85, 4.4, x1 - x0, .18, .22); for (let px = x0 + .25; px < x1; px += .55) box(s, trim, px, 1.15, 4.4, .13, 1.35, .13, flat); }
     for (const px of [-2.6, 5.6]) { box(s, trim, px, 1.85, 2.3, .22, .18, 4.0); for (let pz = .6; pz < 4.1; pz += .55) box(s, trim, px, 1.15, pz, .13, 1.35, .13, flat); }
