@@ -1,0 +1,13 @@
+Your body rebuilds itself all year long. So how much of you is actually new?
+
+Sources:
+Sender R, Milo R. "The distribution of cellular turnover in the human body." Nature Medicine 27:45-48 (2021) (about 330 billion cells replaced a day; about 86% blood cells, almost all the rest gut cells; red blood cells live about 116 days; gut lining cells about 3 to 5 days): https://doi.org/10.1038/s41591-020-01182-9
+Sender R, Fuchs S, Milo R. "Revised Estimates for the Number of Human and Bacteria Cells in the Body." PLoS Biology 14(8):e1002533 (2016) (about 30 trillion human cells; red blood cells 84% of them): https://doi.org/10.1371/journal.pbio.1002533
+Spalding KL et al. "Retrospective birth dating of cells in humans." Cell 122:133-143 (2005) (bomb-test carbon-14 rose until 1963 and fell after; DNA records it; neurons at the back of the brain are as old as the person): https://pubmed.ncbi.nlm.nih.gov/16009139/
+Spalding KL et al. "Dynamics of fat cell turnover in humans." Nature 453:783-787 (2008) (about 10% of fat cells renewed a year): https://pubmed.ncbi.nlm.nih.gov/18454136/
+Bergmann O et al. "Evidence for cardiomyocyte renewal in humans." Science 324:98-102 (2009) (heart muscle cells: about 1% a year at age 25, 0.45% at 75): https://pubmed.ncbi.nlm.nih.gov/19342590/
+Bhardwaj RD et al. "Neocortical neurogenesis in humans is restricted to development." PNAS 103:12564-12568 (2006): https://pubmed.ncbi.nlm.nih.gov/16901981/
+Cleveland Clinic, "Occipital Lobe" (the back of the brain is its visual processing hub): https://my.clevelandclinic.org/health/body/24498-occipital-lobe
+Derived: 330 billion a day x 365 days = about 120 trillion new cells a year, about 4 times the 30 trillion cells in a body.
+Derived: red blood cells are 84% of all cells and live about 116 days, so most of your cells are replaced within a year.
+The carbon-14 chart in the video shows the shape only (rise to 1963, then a fall), not measured values.

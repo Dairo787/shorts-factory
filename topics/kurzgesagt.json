@@ -80,7 +80,7 @@
    "idea": "Animate different body parts changing on different schedules, from fast-turnover skin and gut lining to slower bone and brain cells. The payoff is that “you” are partly rebuilt all the time, but not evenly or completely.",
    "hook": "How much of you is actually brand new?",
    "subarea": "Human body / how it works",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -93,6 +93,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2026-12-25T05:04:25+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T05:23:18+00:00",
+     "status": "in_production",
+     "note": "video how-much-of-you-is-new"
     }
    ]
   },
