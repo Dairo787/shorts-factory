@@ -13,6 +13,7 @@ on:
       fault: { description: 'breakdown test only: render | disk | sound (breaks the run on purpose)', required: false, default: '' }
       at: { description: "stills mode: 'shots' (one per shot) or times in seconds, comma separated", required: false, default: 'shots' }
       seed_base: { description: 'qwen-adam: first of the 16 take seeds; when no take was clean, try again with another (e.g. 2000)', required: false, default: '1000' }
+      houses: { description: 'house look: 1 (standard) | 2 (new, not yet approved) | both (stills mode: before and after)', required: false, default: '1' }
 permissions: { contents: write, actions: write }
 concurrency: { group: 'render-bloxtown-test-${{ inputs.mode }}-${{ inputs.slug }}', cancel-in-progress: false, queue: max }
 jobs:
@@ -128,12 +129,17 @@ jobs:
           python3 -c "import json; r=json.load(open('$D/narration/report.json')); print(json.dumps({k: r.get(k) for k in ('duration','wps_overall','wall_s','flagged')}))"
       - name: stills (silent stand-in timing)
         if: inputs.mode == 'stills'
-        env: { CHROME_PATH: /usr/bin/google-chrome }
+        env: { CHROME_PATH: /usr/bin/google-chrome, HOUSES: '${{ inputs.houses }}', AT: '${{ inputs.at }}' }
         run: |
           [ -f $D/narration/words.json ] || python3 agents/narrate_kokoro.py estimate $D --profile daniel
-          DUR=$(python3 bloxtown-engine/engine/build.py $D)
-          node bloxtown-engine/engine/render.mjs $D/work out/stills 0 --at "${{ inputs.at }}"
-          ffmpeg -v error -y -pattern_type glob -i 'out/stills/*.jpg' -vf "scale=270:480,tile=8x5" out/$S.stills.jpg
+          if [ "$HOUSES" = both ]; then LOOKS="1 2"; else LOOKS="${HOUSES:-1}"; fi
+          for H in $LOOKS; do
+            DUR=$(BT_HOUSES=$H python3 bloxtown-engine/engine/build.py $D)
+            node bloxtown-engine/engine/render.mjs $D/work out/stills$H 0 --at "$AT"
+            ffmpeg -v error -y -pattern_type glob -i "out/stills$H/*.jpg" -vf "scale=270:480,tile=8x5" out/$S.stills$H.jpg
+            # render cost: time 90 frames of the same story with each look
+            [ "$HOUSES" != both ] || node bloxtown-engine/engine/render.mjs $D/work out/bench$H.mp4 3 | grep rendered || true
+          done
       - name: breakdown test (break this run on purpose)
         if: inputs.fault != ''
         run: |
@@ -145,7 +151,7 @@ jobs:
           esac
       - name: render (length, loudness, peak, sync checks)
         if: inputs.mode == 'full'
-        env: { CHROME_PATH: /usr/bin/google-chrome }
+        env: { CHROME_PATH: /usr/bin/google-chrome, BT_HOUSES: '${{ inputs.houses }}' }
         run: bash bloxtown-engine/make.sh $S
       # Pre-publish check of the finished video (bloxtown-engine/precheck.py). The verdict goes into the artifact only, not
       # into this public log. No check.json in the artifact = BLOCK.
@@ -163,7 +169,8 @@ jobs:
         if: success() && inputs.mode != 'bench' && inputs.mode != 'narrate'
         run: |
           mkdir -p result
-          cp out/$S.mp4 out/$S.sheet.jpg out/$S.stills.jpg out/$S.report.json out/$S.loop.json out/$S.check.json result/ 2>/dev/null || true
+          cp out/$S.mp4 out/$S.sheet.jpg out/$S.stills1.jpg out/$S.stills2.jpg out/$S.report.json out/$S.loop.json out/$S.check.json result/ 2>/dev/null || true
+          cp -r out/stills1 out/stills2 result/ 2>/dev/null || true
           cp $D/narration/heard.json result/$S.heard.json 2>/dev/null || true
           cp $D/narration/report.json result/$S.narration.json 2>/dev/null || true
           ls -la result

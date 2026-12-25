@@ -182,8 +182,12 @@ function house(setName, x, z, side = 1, o = {}) {
   const set = SET(setName), g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = side === 1 ? PI : 0; set.add(g);
   const color = o.color || HOUSE_COLORS[Math.floor(hash(x * 7 + z, 4) * HOUSE_COLORS.length)];
   const wall = plastic(color, { map: noiseTex('#ffffff', 21, [1, 1], 18), rough: .7 });
+  const v2 = (o.look ?? window.DATA.houses) === 2;   // the new look (owner 2026-12-25), off until approved: BT_HOUSES=2 or { look: 2 }
+  const vary = (list, k) => list[Math.floor(hash(x * 7 + z, k) * list.length)];
+  if (v2) o = { ...o, roof: o.roof || vary(['#4b4f5c', '#8a3b32', '#3f5d4a', '#5a4636', '#35506e'], 71), door: o.door || vary(['#9b2f2a', '#2f5f8f', '#2f5a3a', '#7a4a2a', '#6a3fa8'], 72), shutter: o.shutter || vary(['#3c4f7a', '#2f5a3a', '#7a3f3a', '#4b4f5c'], 73) };
   const trim = plastic('#f7f4ee'), roofM = plastic(o.roof || '#4b4f5c', { rough: .8 }), doorM = plastic(o.door || '#9b2f2a');
   const Wd = o.w || 14, Dp = 11, Hh = 12;
+  if (!v2) {
   box(g, wall, 0, Hh / 2, -Dp / 2, Wd, Hh, Dp);
   // roof: two slabs + gables
   const rise = 4.2, half = Dp / 2 + .9, len = Math.hypot(half, rise), ang = Math.atan2(rise, half);
@@ -191,27 +195,31 @@ function house(setName, x, z, side = 1, o = {}) {
   const gab = new THREE.Shape([new THREE.Vector2(-Dp / 2, 0), new THREE.Vector2(Dp / 2, 0), new THREE.Vector2(0, rise)].map((p) => p));
   for (const s of [1, -1]) { const m = shadowy(new THREE.Mesh(new THREE.ShapeGeometry(gab), wall)); m.position.set(s * Wd / 2 * .999, Hh, -Dp / 2); m.rotation.y = s * PI / 2; g.add(m); }
   if (o.chimney !== false) box(g, plastic('#a5523c', { map: noiseTex('#ffffff', 31, [1, 2], 10) }), Wd * .3, Hh + rise + .5, -Dp / 2 - 1.5, 1.6, 4, 1.6);
+  } // end of the old shell's walls and roof
   // windows (front: 2 upstairs, 1 downstairs + door)
   const winM = plastic('#2c3346', { emissive: '#ffcf7e', ei: 1, rough: .3 }).clone(); winM.userData.k = o.dark ? 0 : (o.winK ?? 1); winMats.push(winM);
-  const shutM = plastic(o.shutter || '#3c4f7a');
   const win = [];
+  if (!v2) {
+  const shutM = plastic(o.shutter || '#3c4f7a');
   const addWin = (wx, wy) => {
     box(g, trim, wx, wy, .05, 2.8, 3.4, .3); const p = box(g, winM, wx, wy, .22, 2.3, 2.9, .1, { cast: false }); win.push(p);
     box(g, trim, wx, wy, .3, .18, 2.9, .06, { cast: false }); box(g, trim, wx, wy, .3, 2.3, .18, .06, { cast: false });
     box(g, shutM, wx - 1.9, wy, .15, .9, 3.2, .2); box(g, shutM, wx + 1.9, wy, .15, .9, 3.2, .2);
   };
   addWin(-3.6, 8.8); addWin(3.6, 8.8); addWin(-3.6, 3.4);
-  // door (pivots on its hinge) and porch
   box(g, trim, 2.6, 3.3, .05, 3.2, 6.6, .35);
-  const hinge = new THREE.Group(); hinge.position.set(1.3, 0.25, .25); g.add(hinge);
-  box(hinge, doorM, 1.3, 3.0, 0, 2.6, 6.0, .25); box(hinge, plastic('#d9b24a', { rough: .3 }), 2.3, 3.0, .2, .25, .25, .25);
-  box(hinge, plastic(shade(o.door || '#9b2f2a', .8)), 1.3, 4.4, .14, 1.8, 1.6, .05, { cast: false }); box(hinge, plastic(shade(o.door || '#9b2f2a', .8)), 1.3, 1.8, .14, 1.8, 2.0, .05, { cast: false });
-  const inside = box(g, plastic('#3a2a20', { emissive: '#ffb066', ei: 0 }), 2.6, 3.2, .08, 2.6, 6.2, .05, { cast: false }); inside.material = inside.material.clone(); // lit hallway seen when open
   // porch: floor, steps, two posts, small roof
   const deck = plastic('#cfc6b8', { map: noiseTex('#ffffff', 41, [3, 1], 0) });
   box(g, deck, 1.5, .25, 2.4, 9, .5, 4.6); box(g, deck, 2.6, .12, 5.2, 3.4, .25, 1.2);
   for (const px of [-2.6, 5.6]) box(g, trim, px, 3.4, 4.4, .45, 6.4, .45);
   box(g, roofM, 1.5, 6.75, 2.6, 9.8, .35, 5.2);
+  }
+  // door (pivots on its hinge)
+  const hinge = new THREE.Group(); hinge.position.set(1.3, 0.25, .25); g.add(hinge);
+  box(hinge, doorM, 1.3, 3.0, 0, 2.6, 6.0, .25); box(hinge, plastic('#d9b24a', { rough: .3 }), 2.3, 3.0, .2, .25, .25, .25);
+  box(hinge, plastic(shade(o.door || '#9b2f2a', .8)), 1.3, 4.4, .14, 1.8, 1.6, .05, { cast: false }); box(hinge, plastic(shade(o.door || '#9b2f2a', .8)), 1.3, 1.8, .14, 1.8, 2.0, .05, { cast: false });
+  const inside = box(g, plastic('#3a2a20', { emissive: '#ffb066', ei: 0 }), 2.6, 3.2, .08, 2.6, 6.2, .05, { cast: false }); inside.material = inside.material.clone(); // lit hallway seen when open
+  if (v2) houseShell2(g, { o, x, z, Wd, Dp, Hh, wall, trim, winM, win, hinge });
   // porch light: bulb + glow + pools (driven by porchLight())
   const bulbM = plastic('#fff3d8', { emissive: '#ffd27a', ei: 0, rough: .2 }).clone();   // own material: each porch light switches alone
   box(g, plastic('#1d1d22'), .4, 5.0, .25, .5, .7, .35);
@@ -229,6 +237,118 @@ function house(setName, x, z, side = 1, o = {}) {
     front: (d = 12) => { const p = V(2.6, 0, d).applyMatrix4(g.matrixWorld.clone()); return p; } };
   if (o.id) set.userData.houses[o.id] = h;
   return h;
+}
+
+// ------------------------------------------------------------ new house look (2): same footprint, windows, door and porch
+// as the old one (stories keep their positions); adds foundation, overhanging shingled roof with trim, framed windows with
+// sills and side windows, porch posts and railing, dormer, garden. Static parts are merged per material (few draw calls).
+function mergeStatic(group) {
+  const by = new Map();
+  for (const m of [...group.children]) {
+    m.updateMatrix(); const geo = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); geo.applyMatrix4(m.matrix);
+    const key = m.material.uuid + m.castShadow; const e = by.get(key) || { mat: m.material, cast: m.castShadow, geos: [] };
+    e.geos.push(geo); by.set(key, e); group.remove(m);
+  }
+  for (const e of by.values()) {
+    const geo = new THREE.BufferGeometry();
+    for (const [name, size] of [['position', 3], ['normal', 3], ['uv', 2]]) {
+      const all = new Float32Array(e.geos.reduce((n, g) => n + g.attributes[name].array.length, 0)); let i = 0;
+      for (const g of e.geos) { all.set(g.attributes[name].array, i); i += g.attributes[name].array.length; }
+      geo.setAttribute(name, new THREE.BufferAttribute(all, size));
+    }
+    group.add(shadowy(new THREE.Mesh(geo, e.mat), e.cast, true));
+  }
+}
+const shingleMats = new Map();
+const shingles = (color) => shingleMats.get(color) || shingleMats.set(color, plastic(color, { rough: .85, map: canvasTex(128, 128, (g, w, h) => {
+  g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+  for (let r = 0; r < 4; r++) { g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(0, r * 32 + 27, w, 5); for (let c = 0; c < 5; c++) g.fillRect(c * 32 + (r % 2) * 16, r * 32, 3, 29); }
+}, { repeat: [5, 3] }) })).get(color);
+function houseShell2(g, { o, x, z, Wd, Dp, Hh, wall, trim, winM, win, hinge }) {
+  const s = new THREE.Group(); g.add(s);
+  const h01 = (k) => hash(x * 7 + z, k);
+  const roof = shingles(o.roof), dark = plastic(shade(o.roof, .7), { rough: .8 });
+  const stone = plastic('#8d877f', { map: noiseTex('#ffffff', 81, [3, 1], 7), rough: .9 });
+  const brick = plastic('#a5523c', { map: noiseTex('#ffffff', 31, [1, 2], 10) });
+  const shut = plastic(o.shutter), slat = plastic(shade(o.shutter, .7)), wood = plastic('#8a5a34'), cloth = plastic('#f1e3c8', { rough: .95 });
+  const flat = { cast: false };
+  box(s, wall, 0, Hh / 2, -Dp / 2, Wd, Hh, Dp);
+  box(s, stone, 0, .5, -Dp / 2, Wd + .6, 1.0, Dp + .12);
+  for (const sx of [1, -1]) { for (const cz of [-.1, -Dp + .1]) box(s, trim, sx * (Wd / 2 - .1), Hh / 2 + .5, cz, .4, Hh - 1, .4); box(s, trim, sx * (Wd / 2 + .02), 6.4, -Dp / 2, .16, .35, Dp, flat); }
+  box(s, trim, 0, 6.4, .02, Wd + .2, .35, .16, flat);
+  for (const cz of [.03, -Dp - .03]) box(s, trim, 0, 11.6, cz, Wd + .2, .5, .2, flat);
+  // roof: two slopes from the ridge down past the walls, trim along the eaves and gable edges, ridge cap
+  const rise = 4.2, ov = 1.2, run = Dp / 2 + ov, slope = rise / (Dp / 2), ang = Math.atan(slope), len = run / Math.cos(ang), T = .45;
+  const eaveY = Hh - ov * slope, midY = (Hh + rise + eaveY) / 2;
+  for (const d of [1, -1]) {
+    const cz = -Dp / 2 + d * run / 2;
+    box(s, roof, 0, midY + Math.cos(ang) * T / 2, cz + d * Math.sin(ang) * T / 2, Wd + 1.6, T, len).rotation.x = d * ang;
+    box(s, trim, 0, eaveY + .1, -Dp / 2 + d * (run + .16), Wd + 1.7, .34, .18);
+    for (const sx of [1, -1]) box(s, trim, sx * (Wd / 2 + .84), midY + .1, cz, .2, .4, len).rotation.x = d * ang;
+  }
+  box(s, dark, 0, Hh + rise + .4, -Dp / 2, Wd + 1.8, .34, .9);
+  const gab = new THREE.Shape([new THREE.Vector2(-Dp / 2, 0), new THREE.Vector2(Dp / 2, 0), new THREE.Vector2(0, rise)]);
+  for (const sx of [1, -1]) {
+    const m = shadowy(new THREE.Mesh(new THREE.ShapeGeometry(gab), wall)); m.position.set(sx * Wd / 2 * .999, Hh, -Dp / 2); m.rotation.y = sx * PI / 2; s.add(m);
+    box(s, trim, sx * (Wd / 2 + .04), Hh + 1.5, -Dp / 2, .2, 1.9, 1.9, flat); box(s, winM, sx * (Wd / 2 + .13), Hh + 1.5, -Dp / 2, .1, 1.45, 1.45, flat);
+    box(s, trim, sx * (Wd / 2 + .2), Hh + 1.5, -Dp / 2, .06, 1.45, .14, flat);
+  }
+  // chimney with cap and pot; a dormer on some houses, on the other side of the roof
+  const side = h01(74) < .5 ? 1 : -1, cx = side * Wd * .3, cz = -Dp / 2 - 1.5;
+  if (o.chimney !== false) { box(s, brick, cx, Hh + rise + .5, cz, 1.6, 4, 1.6); box(s, stone, cx, Hh + rise + 2.62, cz, 2.0, .3, 2.0); cyl(s, dark, cx, Hh + rise + 3.05, cz, .36, .6, { seg: 10 }); }
+  if (o.dormer ?? h01(75) < .5) {
+    const dx = -side * 3.2;
+    box(s, wall, dx, 14.1, -2.75, 3.0, 2.2, 2.3);
+    const tri = new THREE.Shape([new THREE.Vector2(-1.5, 0), new THREE.Vector2(1.5, 0), new THREE.Vector2(0, .67)]);
+    const m = shadowy(new THREE.Mesh(new THREE.ShapeGeometry(tri), wall)); m.position.set(dx, 15.2, -1.6); s.add(m);
+    for (const d of [1, -1]) box(s, roof, dx + d * .9, 15.62, -2.7, 2.05, .28, 2.9).rotation.z = -d * Math.atan(.444);
+    box(s, trim, dx, 14.35, -1.56, 1.9, 1.6, .14, flat); box(s, winM, dx, 14.35, -1.47, 1.5, 1.2, .08, flat);
+    box(s, trim, dx, 14.35, -1.41, .12, 1.2, .04, flat); box(s, trim, dx, 13.45, -1.4, 2.2, .2, .4, flat);
+  }
+  // front windows (same places as the old look): frame, curtains, sill, hood; shutters with slats; a flower box downstairs
+  const flowers = ['#e0453a', '#f2c230', '#f47fb0', '#f4f1ea', '#8a6ad0'];
+  const bloom = (fx, fy, fz, k, r = .2) => sph(s, plastic(flowers[Math.floor(h01(k) * flowers.length)]), fx, fy, fz, r, { seg: 7, cast: false });
+  const front = (wx, wy, shutters = true, flowerBox = false) => {
+    box(s, trim, wx, wy, .05, 2.8, 3.4, .3, flat); win.push(box(g, winM, wx, wy, .22, 2.3, 2.9, .1, flat));   // not merged: stories frame cameras on h.win[0..2]
+    for (const d of [1, -1]) box(s, cloth, wx + d * .9, wy, .285, .42, 2.8, .02, flat);
+    box(s, trim, wx, wy, .31, .16, 2.9, .06, flat); box(s, trim, wx, wy, .31, 2.3, .16, .06, flat);
+    box(s, trim, wx, wy - 1.8, .32, 3.3, .24, .64); box(s, trim, wx, wy + 1.85, .26, 3.2, .3, .5); box(s, roof, wx, wy + 2.08, .3, 3.3, .16, .62);
+    if (shutters) for (const d of [1, -1]) { box(s, shut, wx + d * 1.9, wy, .15, .9, 3.2, .2); for (let i = 0; i < 5; i++) box(s, slat, wx + d * 1.9, wy - 1.2 + i * .6, .27, .66, .14, .05, flat); }
+    if (flowerBox) { box(s, wood, wx, wy - 2.2, .45, 2.7, .46, .55); for (let i = 0; i < 6; i++) { sph(s, plastic('#3f8a3a'), wx - 1.1 + i * .44, wy - 1.9, .45, .24, { seg: 7, cast: false }); bloom(wx - 1.1 + i * .44, wy - 1.7, .55, 90 + i, .15); } }
+  };
+  front(-3.6, 8.8); front(3.6, 8.8); front(-3.6, 3.4, true, h01(76) < .7);
+  if (Wd >= 17) { front(-7.4, 8.8, false); front(7.4, 8.8, false); front(-7.4, 3.4, false, true); front(7.4, 3.4, false, true); }
+  // side windows, both floors
+  for (const sx of [1, -1]) for (const wz of [-3, -8]) for (const wy of [3.4, 8.8]) {
+    const fx = sx * Wd / 2;
+    box(s, trim, fx + sx * .04, wy, wz, .24, 2.8, 2.3, flat); box(s, winM, fx + sx * .15, wy, wz, .1, 2.3, 1.8, flat);
+    box(s, trim, fx + sx * .22, wy, wz, .06, 2.3, .14, flat); box(s, trim, fx + sx * .22, wy, wz, .06, .14, 1.8, flat); box(s, trim, fx + sx * .22, wy - 1.5, wz, .5, .22, 2.7);
+  }
+  // door surround, glass in the door, doormat
+  box(s, trim, 2.6, 3.3, .05, 3.2, 6.6, .35, flat);
+  box(hinge, winM, 1.3, 5.55, .15, 1.5, .55, .06, flat);
+  box(s, plastic('#6e4a2e', { rough: 1 }), 2.6, .54, 1.0, 2.4, .08, 1.1, flat);
+  // porch: plank floor, step, posts with base and cap, roof with trim, railing either side of the step
+  const deck = plastic('#cfc6b8', { map: noiseTex('#ffffff', 41, [1, 1], 9) });
+  box(s, deck, 1.5, .25, 2.4, 9, .5, 4.6); box(s, stone, 2.6, .12, 5.2, 3.4, .25, 1.2); box(s, trim, 1.5, .44, 4.72, 9.1, .14, .1, flat);
+  for (const px of [-2.6, 5.6]) { box(s, trim, px, 3.4, 4.4, .45, 6.4, .45); box(s, trim, px, .7, 4.4, .75, .45, .75); box(s, trim, px, 6.35, 4.4, .75, .3, .75); }
+  box(s, roof, 1.5, 6.75, 2.6, 9.8, .35, 5.2); box(s, trim, 1.5, 6.66, 5.24, 10, .34, .14, flat); for (const px of [-3.42, 6.42]) box(s, trim, px, 6.66, 2.6, .14, .34, 5.2, flat);
+  if (o.railing ?? h01(77) < .75) {
+    for (const [x0, x1] of [[-2.4, .7], [4.5, 5.4]]) { box(s, trim, (x0 + x1) / 2, 1.85, 4.4, x1 - x0, .18, .22); for (let px = x0 + .25; px < x1; px += .55) box(s, trim, px, 1.15, 4.4, .13, 1.35, .13, flat); }
+    for (const px of [-2.6, 5.6]) { box(s, trim, px, 1.85, 2.3, .22, .18, 4.0); for (let pz = .6; pz < 4.1; pz += .55) box(s, trim, px, 1.15, pz, .13, 1.35, .13, flat); }
+  }
+  // garden along the front wall, clear of the porch (x -3..6)
+  const leaf = [plastic('#4f9a3a', { rough: .85 }), plastic('#3f8a3a', { rough: .85 })], soil = plastic('#6a4a30', { rough: 1 });
+  for (const [x0, x1] of [[-Wd / 2 - .2, -3.3], [6.2, Wd / 2 + .2]]) {
+    if (x1 - x0 < .7) continue;
+    box(s, soil, (x0 + x1) / 2, .07, .85, x1 - x0, .14, 1.5, flat); box(s, stone, (x0 + x1) / 2, .14, 1.66, x1 - x0, .28, .16, flat);
+    for (let bx = x0 + .5, i = 0; bx < x1 - .2; bx += 1.15, i++) {
+      const r = .55 + h01(100 + i) * .3; sph(s, leaf[i % 2], bx, r * .75, .8, r, { seg: 9 });
+      for (let k = 0; k < 3; k++) bloom(bx - .35 + k * .35, r * 1.35 + h01(120 + i * 3 + k) * .2, 1.05 + h01(140 + k) * .25, 160 + i * 3 + k, .13);
+    }
+  }
+  if (o.mailbox !== false) box(g, plastic('#d8262a'), -4.05, 3.15, 11.2, .08, .7, .3);
+  mergeStatic(s);
 }
 
 function shop(setName, x, z, side = 1, o = {}) {

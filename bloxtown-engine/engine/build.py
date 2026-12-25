@@ -7,7 +7,7 @@ The video length is the narration length plus a 0.4 s hold, rounded UP to whole 
 start_s..end_s holds `bars` bars). So the video ends on a bar line, and when TikTok/Shorts replays it the loop carries on
 from its start in rhythm (owner 2026-12-20: the music must not just stop; it continues from the start, like a loop).
 """
-import json, shutil, subprocess, sys
+import json, os, shutil, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -19,7 +19,8 @@ bar = (float(mc['end_s']) - float(mc.get('start_s', 0))) / int(mc.get('bars', 8)
 dur = -(-dur // bar) * bar   # whole bars
 words = json.loads((vd / 'narration' / 'words.json').read_text())['words']
 assert words and all(w['s'] <= w['e'] for w in words), 'words.json is empty or broken'
-data = {'words': [{'w': w['w'], 's': w['s'], 'e': w['e'], 'line': w['line']} for w in words], 'dur': round(dur, 3)}
+data = {'words': [{'w': w['w'], 's': w['s'], 'e': w['e'], 'line': w['line']} for w in words], 'dur': round(dur, 3),
+        'houses': 2 if os.environ.get('BT_HOUSES') == '2' else 1}   # house look; 2 is not yet approved by the owner
 work = vd / 'work'
 shutil.rmtree(work, ignore_errors=True)
 shutil.copytree(HERE / 'fonts', work / 'fonts'); shutil.copytree(HERE / 'vendor', work / 'vendor')
