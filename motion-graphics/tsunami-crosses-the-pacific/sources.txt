@@ -1,0 +1,12 @@
+Sources:
+USGS Circular 1187, Atwater et al., Surviving a Tsunami: Lessons from Chile, Hawaii, and Japan (rev. 2009) (largest earthquake ever measured, magnitude 9.5, 22 May 1960; waves reached Hawaii in 15 hours and Japan in 22 hours; 61 killed in Hawaii, 138 in Japan): https://www.weather.gov/media/itic-car/tsunami_awareness_materials/surviving_tsunami/USGSCircular_1187_rev2009_standard.pdf
+NOAA NCEI, Recent and Significant Tsunami Events (61 deaths in Hawaii; 139 deaths in Japan; Japan hit almost a day after the earthquake): https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes/tsunamis/recent-significant-events
+NOAA NCEI, 1960 Chile earthquake and tsunami (magnitude 9.5, largest ever measured): https://ncei.noaa.gov/node/171
+NOAA JetStream, Tsunami propagation (rarely more than one metre high in the deep ocean; 765 km/h in 4,600 m of water; slows and grows taller in shallow water): https://noaa.gov/jetstream/tsunamis/tsunami-propagation
+NOAA JetStream Max, Tsunamis vs wind waves (deep water 800-1,000 km/h; wavelength 500-1,000 km): https://noaa.gov/jetstream/tsunamis/tsunami-propagation/jetstream-max-tsunamis-vs-wind-waves
+NOAA, The science behind tsunamis (as fast as jet planes in deep water): https://www.noaa.gov/explainers/science-behind-tsunamis
+Pacific Tsunami Museum, Tsunami Characteristics (long waves lose little energy; transoceanic distances with limited energy loss): https://tsunami.org/tsunami-characteristics/
+William Hoffman, Tsunamis and earthquakes, EBSCO Research Starters (a tsunami can travel thousands of kilometres without dissipating): https://www.ebsco.com/research-starters/oceanography/tsunamis-and-earthquakes
+University of Washington, The 1960 Chilean Tsunami (Hilo about 10,000 km from the source; 61 deaths in Hawaii; epicentre 39.5 S, 74.5 W): https://earthweb.ess.washington.edu/tsunami/general/historic/chilean60.html
+Cabinet Office of Japan, Disaster case: 1960 Chile earthquake tsunami (139 dead or missing in Japan): https://www.bousai.go.jp/kaigirep/houkokusho/hukkousesaku/saigaitaiou/output_html_1/case196001.html
+The 17,000 km is the great-circle distance from the epicentre (39.5 S, 74.5 W) to the Sanriku coast of Japan (about 16,900 km). The wave height shown is exaggerated, and the map and cross-sections are generic drawings, not to scale.

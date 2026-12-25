@@ -208,7 +208,7 @@
    "idea": "Show a descending flight path threading mountains and coastline, with altitude and distance counters ticking down together. The payoff is how a small routing choice can make a landing look like a maze on a map.",
    "hook": "A plane icon starts above mountains with almost no room to turn.",
    "subarea": "places and distances",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -221,6 +221,16 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-25T04:33:45+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T04:33:59+00:00",
+     "status": "rejected",
+     "note": "no checkable central claim: 'most remote' is a vague superlative with no named airport or sourced number; the usual true version (Paro pilot counts) rests on press figures"
     }
    ]
   },
@@ -230,7 +240,7 @@
    "idea": "Animate a wavefront radiating across an ocean map while the distance counter races outward and the height counter falls. The payoff is the surprising split between huge travel distance and rapidly shrinking wave height.",
    "hook": "A ring spreads across the ocean map from one point.",
    "subarea": "places and distances",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -243,6 +253,16 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-25T04:33:59+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T04:52:50+00:00",
+     "status": "in_production",
+     "note": "video tsunami-crosses-the-pacific"
     }
    ]
   },
