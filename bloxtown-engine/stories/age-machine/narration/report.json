@@ -1,0 +1,489 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 1,
+ "takes": [
+  {
+   "dur": 55.42,
+   "wps": 4.15,
+   "wer": 0.083,
+   "gap": 0.62,
+   "runon": [
+    "one hundred dollars. I am",
+    "costs five hundred. So I",
+    "like his uncle. Then I",
+    "after three steps. So I",
+    "price had changed. Selling a",
+    "costs a thousand. Then the",
+    "six years old. He was",
+    "up everyone's years. Leo pulled",
+    "came flying out. The owner",
+    "I turned ten. But the",
+    "landed on Leo. Now my"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "words"
+   ],
+   "score": 5.13,
+   "heard": "In this town, you can trade your age for money, give the age machine one year, and boom, it spits out $100. I'm 10, and the red bike in the shop window costs 500, so I gave the machine five years. I walked out 15 with long legs and a tiny mustache. The bike was great, but my best friend Leo said I looked like his uncle then I saw a sports car. I gave the machine 60 more years and drove it home. Now I was 75 with gray hair, a cane, and a very sore back. Leo asked me to play tag and I had to sit down after three steps so I went to buy my years back But the price had changed selling a year pays a hundred dollars But buying one cost a thousand then the owner of the machine came out to count his money and he was six years old He was really 90 and he had been buying up everyone's years Leo pulled the plug and all the years came flying out the owner turned 90 again And I turned 10 but the extra years had to go somewhere and they all landed on Leo now My best friend is 80 and guess who wants to play tag So tell me, how many years would you sell?",
+   "seed": 3000,
+   "gen_s": 487.1,
+   "rtf": 8.79,
+   "tempo": 0.92,
+   "duration": 61.27,
+   "faults": [
+    "sentences run together: 'uncle. Then' at 19.39 s, pause 10 ms (min 30)",
+    "sentences run together: 'thousand. Then' at 38.06 s, pause 0 ms (min 30)",
+    "sentences run together: 'years. Leo' at 45.61 s, pause 0 ms (min 30)",
+    "sentences run together: 'ten. But' at 51.61 s, pause 20 ms (min 30)",
+    "sentences run together: 'Leo. Now' at 54.78 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'and he' at 44.02 s, 370 ms",
+    "hard pause inside a sentence: 'Leo pulled' at 46.48 s, 340 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 58.121,
+   "wps": 3.96,
+   "wer": 0.07,
+   "gap": 0.78,
+   "runon": [
+    "costs five hundred. So I",
+    "after three steps. So I",
+    "costs a thousand. Then the",
+    "came flying out. The owner",
+    "I turned ten. But the",
+    "to play tag. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.5,
+   "heard": "In this town, you can trade your age from money, give the age machine one year, and boom, it spits out a hundred dollars. I am 10, and the red bike in the shop window costs 500. So I gave the machine 5 years, I walked out 15 with long legs and a tiny mustache. The bike was great, but my best friend Leo said I looked like his uncle, then I saw a sports car, I gave the machine 60 more years and drove it home. Now I was 75 with gray hair, a cane, and a very sore back. Leo asked me to play tag and I had to sit down after three steps so I went to buy my years back but the price had changed. Selling a year pays a hundred dollars but buying one costs a thousand then the owner of the machine came out to count his money and he was six years old. He was really 90 and he had been buying up everyone's years. Leo pulled the plug and all the years came flying out the owner turned 90 again and I turned 10 but the extra years had to go somewhere and they all landed on Leo. Now my best friend is 80 and guess who wants to play tag So tell me how many years would you sell?",
+   "seed": 3001,
+   "gen_s": 436.8,
+   "rtf": 7.51,
+   "tempo": 0.94,
+   "duration": 62.84,
+   "faults": [
+    "sentences run together: 'thousand. Then' at 39.4 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 56.306,
+   "wps": 4.08,
+   "wer": 0.096,
+   "gap": 0.58,
+   "runon": [
+    "one hundred dollars. I am",
+    "costs five hundred. So I",
+    "very sore back. Leo asked",
+    "price had changed. Selling a",
+    "costs a thousand. Then the",
+    "six years old. He was",
+    "up everyone's years. Leo pulled",
+    "came flying out. The owner",
+    "I turned ten. But the",
+    "landed on Leo. Now my"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "words"
+   ],
+   "score": 4.96,
+   "heard": "In this town, you can trade your age for money, give the age machine one year, and boom, it spits out $100. I'm 10, and the red bike in the shop window cost 500, so I gave the machine five years. I walked out 15 with long legs and a tiny mustache. The bike was great, but my best friend Leo said I looked like his uncle. Then I saw a sports car, I gave the machine 60 more years and drove it home. Now I was 75 with gray hair, a cane and a very sore back. Leo asked me to play tag and I had to sit down after three steps, so I went to buy my years back But the price had changed selling a year pays $100, but buying one costs a thousand Then the owner of the machine came out to count his money and he was six years old He was really 90 and he had been buying up everyone's years Leo pulled the plug and all the years came flying out the owner turned 90 again and I turned 10 But the extra years had to go somewhere and they all landed on Leo now Now my best friend is 80 and guess who wants to play tag. So tell me how many years would you sell?",
+   "seed": 3002,
+   "gen_s": 464.8,
+   "rtf": 8.26,
+   "tempo": 0.92,
+   "duration": 62.23,
+   "faults": [
+    "sentences run together: 'years. Leo' at 46.09 s, pause 0 ms (min 30)",
+    "sentences run together: 'ten. But' at 52.02 s, pause 10 ms (min 30)",
+    "sentences run together: 'Leo. Now' at 55.52 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'Then the' at 39.2 s, 330 ms",
+    "hard pause inside a sentence: 'The owner' at 49.83 s, 360 ms",
+    "hard pause inside a sentence: 'Now my' at 56.22 s, 320 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 56.567,
+   "wps": 4.07,
+   "wer": 0.061,
+   "gap": 0.56,
+   "runon": [
+    "costs five hundred. So I",
+    "very sore back. Leo asked",
+    "I turned ten. But the",
+    "to play tag. So tell"
+   ],
+   "rushed_lines": [
+    6
+   ],
+   "flags": [],
+   "score": 2.11,
+   "heard": "In this town, you can trade your age for money, give the age machine one year, and boom, it spits out a hundred dollars. I am 10, and the red bike in the shop window costs 500. So I gave the machine 5 years, I walked out 15 with long legs and a tiny mustache. The bike was great, but my best friend Leo said I looked like his uncle. Then I saw a sports car, I gave the machine 60 more years, and drove it home. Now I was 75 with grey hair, a cane, and a very sore back. Leo asked me to play tag, and I had to sit down after three steps, so I went to buy my years back, but the price had changed, selling a year pays a hundred dollars, but buying one costs a thousand. Then the owner of the machine came out to count his money, and he was six years old. He was really 90, and he had been buying up everyone's years. Leo pulled the plug, and all the years came flying out. The owner turned 90 again, and I turned 10, but the extra years had to go somewhere. And they all landed on Leo. Now my best friend is 80, and guess who wants to play tag? So tell me how many years would you sell?",
+   "seed": 3003,
+   "gen_s": 478.2,
+   "rtf": 8.45,
+   "tempo": 0.92,
+   "duration": 62.52,
+   "faults": [
+    "sentences run together: 'tag. So' at 59.72 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 54.465,
+   "wps": 4.22,
+   "wer": 0.109,
+   "gap": 0.56,
+   "runon": [
+    "one hundred dollars. I am",
+    "costs five hundred. So I",
+    "costs a thousand. Then the",
+    "I turned ten. But the",
+    "to play tag. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "words"
+   ],
+   "score": 3.59,
+   "heard": "In this town, you can trade your age for money. Give the age machine one year and boom, it spits out $100. I'm 10. And the red bike in the shop window cost 500. So I gave the machine five years. I walked out 15 with long legs and a tiny mustache. The bike was great, but my best friend Leo said, I looked like his uncle. Then I saw a sports car. I gave the machine 60 more years and drove it home. Now I was 75 with gray hair, a cane and a very sore back. Leo asked me to play tag. And I had to sit down after three steps. steps, so I went to buy my years back, but the price had changed. Selling a year pays $100, but buying one costs $1 ,000. Then the owner of the machine came out to count his money, and he was 6 years old. He was really 90, and he had been buying up everyone's years. Leo pulled the plug, and all the years came flying out. The owner turned 90 again, and I turned 10, but the extra years had to go somewhere. And they all landed on Leo. Now my best friend is 80, and guess who wants to play tag? So tell me, how many years would you sell?",
+   "seed": 3004,
+   "gen_s": 292.0,
+   "rtf": 5.36,
+   "tempo": 0.92,
+   "duration": 60.23,
+   "faults": [
+    "sentences run together: 'years. I' at 11.48 s, pause 0 ms (min 30)",
+    "sentences run together: 'tag. So' at 57.3 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 57.931,
+   "wps": 3.97,
+   "wer": 0.1,
+   "gap": 0.8,
+   "runon": [
+    "one hundred dollars. I am",
+    "costs five hundred. So I",
+    "I turned ten. But the"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "words"
+   ],
+   "score": 2.9,
+   "heard": "In this town, you can trade your age for money, give the age machine one year, and boom, it spits out $100. I'm 10, and the red bike in the shop window costs 500, so I gave the machine five years, I walked out 15 with long legs and a tiny mustache. The bike was great, but my best friend Leo said I looked like his uncle. Then I saw a sports car, I gave the machine 60 more years, and drove it home. Now I was 75 with gray hair, a cane, and a very sore back. back. Leo asked me to play tag, and I had to sit down after three steps, so I went to buy my years back, but the price had changed, selling a year pays $100, but buying one cost a thousand. Then the owner of the machine came out to count his money, and he was six years old, he was really 90, and he had been buying up everyone's years. Leo pulled the plug, and all the years came flying out. The owner turned 90 again, and I turned 10, but the extra years had to go somewhere, and they all landed on Leo. Now my best friend is 80, and guess who wants wants to play tag, so tell me how many years would you sell?",
+   "seed": 3005,
+   "gen_s": 466.6,
+   "rtf": 8.05,
+   "tempo": 0.937,
+   "duration": 62.84,
+   "faults": [],
+   "clean": false
+  },
+  {
+   "dur": 54.912,
+   "wps": 4.19,
+   "wer": 0.078,
+   "gap": 0.46,
+   "runon": [
+    "one hundred dollars. I am",
+    "costs five hundred. So I",
+    "after three steps. So I",
+    "I turned ten. But the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.98,
+   "heard": "In this town, you can trade your age for money, give the age machine one year, and boom, it spits out $100. I am 10, and the red bike in the shop window costs 500, so I gave the machine five years. I walked out 15 with long legs and a tiny mustache. The bike was great, but my best friend Leo said I looked like his uncle. Then I saw a sports car. I gave the machine 60 more years and drove it home. Now I was 75 with gray hair, a cane, and a very sore back. Leo asked me to play tag, and I had to sit down after three steps. So I went to buy my years back, but the price had changed. Selling a year pays $100, but buying one costs a thousand. Then the owner of the machine came out to count his money, and he was six years old. He was really 90, and he had been buying up everyone's years. Leo pulled the plug, and all the years came flying out. The owner turned 90 again, and I turned 10. But the extra years had to go somewhere, and they all landed on Leo. Now my best friend is 80, and guess who wants to play tag? So tell me how many years would you sell?",
+   "seed": 3006,
+   "gen_s": 452.3,
+   "rtf": 8.24,
+   "tempo": 0.92,
+   "duration": 60.72,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 56.61,
+   "wps": 4.06,
+   "wer": 0.109,
+   "gap": 0.76,
+   "runon": [
+    "one hundred dollars. I am",
+    "costs five hundred. So I",
+    "costs a thousand. Then the",
+    "I turned ten. But the",
+    "to play tag. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "words"
+   ],
+   "score": 3.59,
+   "heard": "In this town, you can trade your age for money. Give the age machine one year, and boom, it spits out $100. I'm 10, and the red bike in the shop window costs 500. So I gave the machine five years. I walked out 15 with long legs and a tiny mustache. The bike was great, but my best friend Leo said, I looked like his uncle. Then I saw a sports car. I gave the machine 60 more years and drove it home. Now I was 75 with gray hair, a cane and a very sore back. Leo asked me to play tag, and I had to sit down after three steps. So I went to buy my years back. back, but the price had changed. Selling a year pays $100, but buying one cost $1000, then the owner of the machine came out to count his money, and he was 6 years old, he was really 90, and he had been buying up everyone's years. Leo pulled the plug, and all the years came flying out. The owner turned 90 again, and I turned 10, but the extra years had to go somewhere, and they all landed on Leo. Now my best friend is 80, and guess who wants to play tag? So tell me, how many years would you sell?",
+   "seed": 3007,
+   "gen_s": 333.0,
+   "rtf": 5.88,
+   "tempo": 0.92,
+   "duration": 62.56,
+   "faults": [],
+   "clean": false
+  },
+  {
+   "dur": 62.203,
+   "wps": 3.7,
+   "wer": 0.113,
+   "gap": 2.58,
+   "runon": [
+    "one hundred dollars. I am",
+    "costs five hundred. So I",
+    "costs a thousand. Then the",
+    "I turned ten. But the"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "words"
+   ],
+   "score": 3.33,
+   "heard": "In this town, you can trade your age for money, give the age machine one year, and boom, it spits out $100. I'm 10, and the red bike in the shop window cost 500. So I gave the machine 5 years. I walked out 15, with long legs and a tiny mustache. The bike was great, but my best friend Leo said I looked like his uncle. Then I saw a sports car, I gave the machine 60 more years and drove it home. Now I was 75 with gray hair, a cane, and a very sore back. back. Leo asked me to play tag and I had to sit down after three steps, so I went to buy my years back, but the price had changed. Selling a year pays $100, but buying one costs $1000. Then the owner of the machine came out to count his money, and he was 6 years old, he was really 90, and he had been buying up everyone's years. Leo pulled the plug, and all the years came flying out. The owner turned 90 again, and I turned 10, but the extra years had to go somewhere, and they all landed on Leo. Now my best friend is 80, and guess who wants to play tag? So tell me how many years would you sell?",
+   "seed": 3008,
+   "gen_s": 342.8,
+   "rtf": 5.51,
+   "tempo": 1.006,
+   "duration": 62.78,
+   "faults": [],
+   "clean": false
+  },
+  {
+   "dur": 56.408,
+   "wps": 4.08,
+   "wer": 0.087,
+   "gap": 0.72,
+   "runon": [
+    "one hundred dollars. I am",
+    "costs five hundred. So I",
+    "very sore back. Leo asked",
+    "I turned ten. But the"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "words"
+   ],
+   "score": 3.07,
+   "heard": "In this town, you can trade your age for money, give the age machine one year, and boom, it spits out $100. I'm 10, and the red bike in the shop window costs 500, so I gave the machine 5 years, I walked out 15 with long legs and a tiny mustache. The bike was great, but my best friend Leo said I looked like his uncle. Then I saw a sports car, I gave the machine 60 more years and drove it home. Now I was 75 with grey hair, a cane and a very sore back. Leo asked me to play tag and I had to sit down after three steps, so I went to buy my years back, but the price had changed. Selling a year pays a hundred dollars, but buying one cost a thousand. Then the owner of the machine came out to count his money and he was six years old. He was really 90 and he had been buying up everyone's years. Leo pulled the plug and all the years came flying out. The owner turned 90 again and I turned 10 but the extra years had to go somewhere and they all landed on Leo. Now my best friend is 80 and guess who wants to play tag? So So tell me, how many years would you sell?",
+   "seed": 3009,
+   "gen_s": 456.6,
+   "rtf": 8.1,
+   "tempo": 0.92,
+   "duration": 62.35,
+   "faults": [
+    "sentences run together: 'ten. But' at 52.33 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 56.122,
+   "wps": 4.1,
+   "wer": 0.091,
+   "gap": 0.72,
+   "runon": [
+    "one hundred dollars. I am",
+    "costs five hundred. So I",
+    "after three steps. So I",
+    "I turned ten. But the"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "words"
+   ],
+   "score": 3.11,
+   "heard": "In this town, you can trade your age for money, give the age machine one year, and boom, it spits out $100. I'm 10, and the red bike in the shop window cost 500, so I gave the machine five years. I walked out 15, with long legs and a tiny mustache. The bike was great. But my best friend Leo said I looked like his uncle, then I saw a sports car. I gave the machine 60 more years and drove it home. Now I was 75 with gray hair, a cane, and a very sore back. Leo asked me to play tag and I had to sit down after three steps, so I went to buy my years back but the price had changed. Selling a year pays $100 but buying one costs a thousand. Then the owner of the machine came out to count his money and he was six years old. He was really 90 and he had been buying up everyone's years. Leo pulled the plug and all the years came flying out. The owner turned 90 again and I turned 10 but the extra years had to go somewhere and they all landed on Leo. Now my best friend is 80 and guess who wants to play tag. So tell me how many years would you sell?",
+   "seed": 3010,
+   "gen_s": 294.0,
+   "rtf": 5.24,
+   "tempo": 0.92,
+   "duration": 62.03,
+   "faults": [
+    "sentences run together: 'ten. But' at 51.74 s, pause 20 ms (min 30)",
+    "hard pause inside a sentence: 'and they' at 54.41 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 57.724,
+   "wps": 3.98,
+   "wer": 0.078,
+   "gap": 0.62,
+   "runon": [
+    "one hundred dollars. I am",
+    "costs five hundred. So I",
+    "after three steps. So I",
+    "I turned ten. But the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.98,
+   "heard": "In this town, you can trade your age for money, give the age machine one year, and boom, it spits out $100. I am 10, and the red bike in the shop window costs 500, so I gave the machine five years, I walked out 15, with long legs and a tiny mustache. The bike was great, but my best friend Leo said I looked like his uncle. Then I saw a sports car, I gave the machine 60 more years, and drove it home. Now I was 75 with gray hair, a cane, and a very sore back. Leo asked me to play tag, and I had to sit down after three steps. So I went to buy my years back, but the price had changed. Selling a year pays $100, but buying one costs a thousand. Then the owner of the machine came out to count his money, and he was six years old. He was really 90, and he had been buying up everyone's years. Leo pulled the plug, and all the years came flying out. The owner turned 90 again, and I turned 10, but the extra years had to go somewhere, and they all landed on Leo. Now my best friend is 80, and guess who wants to play tag, so tell me how many years would you sell?",
+   "seed": 3011,
+   "gen_s": 473.8,
+   "rtf": 8.21,
+   "tempo": 0.934,
+   "duration": 62.82,
+   "faults": [
+    "sentences run together: 'money. Give' at 2.44 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'So I' at 31.69 s, 380 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 56.318,
+   "wps": 4.08,
+   "wer": 0.087,
+   "gap": 0.54,
+   "runon": [
+    "one hundred dollars. I am",
+    "costs five hundred. So I",
+    "very sore back. Leo asked",
+    "price had changed. Selling a",
+    "costs a thousand. Then the",
+    "six years old. He was",
+    "came flying out. The owner",
+    "I turned ten. But the",
+    "landed on Leo. Now my"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "words"
+   ],
+   "score": 4.569999999999999,
+   "heard": "In this town, you can trade your age for money, give the age machine one year, and boom, it spits out $100, I'm 10, and the red bike in the shop window costs 500. So I gave the machine five years, I walked out 15 with long legs and a tiny mustache. The bike was great, but my best friend Leo said, I look like his uncle. Then I saw a sports car, I gave the machine 60 more years and drove it home. Now I was 75 with gray hair, a cane and a very sore back. Leo asked me to play tag and I had to sit down after three steps, so I went to buy my years back But the price had changed selling a year pays a hundred dollars But buying one costs a thousand then the owner of the machine came out to count his money and he was six years old He was really 90 and he had been buying up everyone's years Leo pulled the plug and all the years came flying out the owner turned 90 again And I turned 10 but the extra years had to go somewhere and they all landed on Leo now Now my best friend is 80 and guess who wants to play tag, so tell me, how many years would you sell?",
+   "seed": 3012,
+   "gen_s": 322.9,
+   "rtf": 5.73,
+   "tempo": 0.92,
+   "duration": 62.25,
+   "faults": [
+    "sentences run together: 'thousand. Then' at 38.74 s, pause 0 ms (min 30)",
+    "sentences run together: 'ten. But' at 52.5 s, pause 0 ms (min 30)",
+    "sentences run together: 'Leo. Now' at 55.74 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'Now my' at 56.59 s, 390 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 58.167,
+   "wps": 3.95,
+   "wer": 0.104,
+   "gap": 0.7,
+   "runon": [
+    "one hundred dollars. I am",
+    "costs five hundred. So I",
+    "price had changed. Selling a",
+    "I turned ten. But the"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "words"
+   ],
+   "score": 3.24,
+   "heard": "In this town, you can trade your age for money, give the age machine one year, and boom, it spits out $100. I'm 10, and the red bike in the shop window costs 500, so I gave the machine 5 years. I walked out 15 with long legs, and a tiny mustache. The bike was great, but my best friend Leo said I looked like his uncle, then I saw a sports car. I gave the machine 60 more years and drove it home. Now I was 75 with grey hair, a cane, and a very sore back. back. Leo asked me to play tag, and I had to sit down after three steps. So I went to buy my years back, but the price had changed, selling a year pays $100, but buying one cost a thousand. Then the owner of the machine came out to count his money, and he was 6 years old. He was really 90, and he had been buying up everyone's years. Leo pulled the plug, and all the years came flying out. The owner turned 90 again, and I turned 10, but the extra years had to go somewhere, and they all landed on Leo. Now my best friend is 80, and guess who who wants to play tag. So tell me, how many years would you sell?",
+   "seed": 3013,
+   "gen_s": 556.7,
+   "rtf": 9.57,
+   "tempo": 0.941,
+   "duration": 62.82,
+   "faults": [
+    "sentences run together: 'changed. Selling' at 35.45 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 57.291,
+   "wps": 4.01,
+   "wer": 0.083,
+   "gap": 0.5,
+   "runon": [
+    "one hundred dollars. I am",
+    "costs five hundred. So I",
+    "very sore back. Leo asked",
+    "I turned ten. But the",
+    "to play tag. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "words"
+   ],
+   "score": 3.33,
+   "heard": "In this town, you can trade your age for money, give the age machine one year, and boom, it spits out a hundred dollars. I'm 10, and the red bike in the shop window costs 500, so I gave the machine five years. I walked out 15 with long legs and a tiny mustache. The bike was great, but my best friend Leo said I looked like his uncle, then I saw a sports car. I gave the machine 60 more years and drove it home. Now I was 75 with gray hair, a cane and a very sore back. Leo asked me to play tag, and I had to sit down after three steps, so I went to buy my years back, but the price had changed, selling a year, pays $100, but buying one costs a thousand. Then the owner of the machine came out to count his money, and he was six years old, he was really 90, and he had been buying up everyone's years. Leo pulled the plug, and all the years came flying out. The owner turned 90 again, and I turned 10, but the extra years had to go somewhere, and they all landed on Leo. video. Now my best friend is 80 and guess who wants to play tag so tell me how many years would you sell.",
+   "seed": 3014,
+   "gen_s": 284.5,
+   "rtf": 4.97,
+   "tempo": 0.927,
+   "duration": 62.83,
+   "faults": [
+    "sentences run together: 'dollars. I' at 5.85 s, pause 20 ms (min 30)",
+    "sentences run together: 'tag. So' at 59.57 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 56.625,
+   "wps": 4.06,
+   "wer": 0.091,
+   "gap": 0.8,
+   "runon": [
+    "one hundred dollars. I am",
+    "costs five hundred. So I",
+    "machine five years. I walked",
+    "after three steps. So I",
+    "I turned ten. But the"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "words"
+   ],
+   "score": 3.41,
+   "heard": "In this town, you can trade your age for money, give the age machine one year, and boom, it spits out $100. I'm 10, and the red bike in the shop window costs 500, so I gave the machine five years I walked out 15, with long legs and a tiny mustache. The bike was great, but my best friend Leo said I looked like his uncle. Then I saw a sports car. I gave the machine 60 more years and drove it home. Now I was 75 with gray hair, a cane, and a very sore back. Leo asked me to play tag and I had to sit down after three steps. So I went to buy my years back, but the price had changed. Selling a year pays $100, but buying one costs a thousand. Then the owner of the machine came out to count his money, and he was 6 years old. He was really 90, and he had been buying up everyone's years. Leo pulled the plug and all the years came flying out. The owner turned 90 again and I turned 10, but the extra years had to go somewhere and they all landed on Leo. Now my best friend is 80 and guess who wants to play tag? So tell me how many years would you sell?",
+   "seed": 3015,
+   "gen_s": 464.9,
+   "rtf": 8.21,
+   "tempo": 0.92,
+   "duration": 62.58,
+   "faults": [
+    "sentences run together: 'years. I' at 12.06 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  }
+ ],
+ "kept": 3006,
+ "tempo": 0.92,
+ "duration": 60.72,
+ "wps_overall": 3.79,
+ "flagged": []
+}
