@@ -27,6 +27,15 @@ Rules of thumb taken from the owner's example script:
   Let each story take the length its beats need: no padding, no cutting good beats. The section times above are a guide
   for pacing, not a limit. Qwen Adam reads 3.6-3.8 words/s. Original stories only.
 
+Clear on first hearing (owner 2026-12-25, about search-board: "i didnt understand when dads board said \"is it wrong to
+blame the dog?\", blame the dog for what?" and "how to blame the cat"; "make sure the script makes sense easiliy"):
+- A viewer hears each line once. Who did what, and why, comes from words already said; no missing step to work out.
+- A joke line says the whole thing: not "is it wrong to blame the dog" but "is it wrong to blame the dog for the vase I
+  broke". Every "it", "that" and "the same" has one obvious thing it points to.
+- A chain joke (dad blames the dog, the dog blames the cat) works only when the first link names the deed.
+- Cold read before any narration run: a fresh agent gets ONLY the script lines and says per line who did what and why,
+  marking anything it must guess as UNCLEAR. Rewrite and repeat with a new reader until nothing is UNCLEAR.
+
 Narration and pauses (owner 2026-12-24: "I dont understand why its so difficult for the narrator to speak normally").
 The voice decides its own pauses; we never cut or insert silence inside it (that made glitches). A gate decides instead:
 the runner makes 16 takes with different seeds and keeps only one with zero sentences run together (under 30 ms of
