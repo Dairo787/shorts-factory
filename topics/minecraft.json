@@ -204,6 +204,16 @@
      "at": "2026-12-20T21:14:58+00:00",
      "status": "unused",
      "note": "direction 2026-12-20: kept; anchor on a real named slope or rockfall stabilization project; sources first"
+    },
+    {
+     "at": "2026-12-25T06:03:27+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T06:03:50+00:00",
+     "status": "unused",
+     "note": "returned: format rotation (the last two videos were real things built block by block; a third in a row is not allowed); keep for the next run"
     }
    ]
   },
@@ -267,7 +277,7 @@
    "idea": "Show a bridge test where vehicles are added one at a time until the span sags and creaks in visible stages. The payoff is the exact moment the extra load forces a chain reaction from one end to the other.",
    "hook": "The bridge is empty except for one car and a bold label showing the test count.",
    "subarea": "Escalating physics tests",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -285,6 +295,16 @@
      "at": "2026-12-20T21:14:58+00:00",
      "status": "unused",
      "note": "direction 2026-12-20: kept; anchor on real bridge load testing (new bridges are load-tested with weighed trucks before opening); real numbers only"
+    },
+    {
+     "at": "2026-12-25T06:03:50+00:00",
+     "status": "reserved",
+     "note": "taken for production out of queue order for format rotation (escalating test)"
+    },
+    {
+     "at": "2026-12-25T06:26:08+00:00",
+     "status": "in_production",
+     "note": "video bridge-tested-with-engines"
     }
    ]
   },

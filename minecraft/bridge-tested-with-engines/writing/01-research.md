@@ -1,0 +1,37 @@
+# 01 Research: Bridge Tested With Steam Engines
+
+Slug `bridge-tested-with-engines`, topic `minecraft-0008` ("Test 3: What Happens If The Bridge Gets One More Car?"), format: escalating test (real test, real numbers). Cloud writer, 2026-12-25.
+
+## Topic check (step 0)
+The single surprising true thing: before the Sydney Harbour Bridge opened in 1932, its tracks were load-tested with old steam locomotives, more and more of them in stages over several weeks, up to a load well over the design loading, and the last test left them standing on the bridge for eight days. It can be shown: the self-assembling build is literally the test (blocky engines drop onto the deck in rounds, four per track first, then many). It can be sourced: a museum catalogue (Powerhouse, two entries) and a rail-history article with named author and references (Railways and Tramways of Australia, David Matheson, 2020). It is not another creator's video retold.
+
+**Angle correction.** The queue idea ends with "the exact moment the extra load forces a chain reaction from one end to the other" (a failure). No source says anything failed: the bridge passed and opened. The true version is kept: an escalating real load test that the bridge held. No made-up results.
+
+**Format rotation.** LOG.md: the last two videos (concrete-bridge-floats, mirrors-spun-under-stadium) were "real things built block by block". The first topic reserved today (minecraft-0005, a retaining wall, also block by block) was put back to `unused` for rotation and this escalating-test topic was taken instead. Not a near-duplicate: the floating bridge was about pontoons; ice-thick-enough was an escalating test but about ice.
+
+## Sources opened (2026-12-25)
+1. **Powerhouse Collection (Museum of Applied Arts and Sciences, Sydney), object 365369**, "Photograph of the stress testing on northern approach to Sydney Harbour Bridge, 1932". Text by Ken Williams (MAAS volunteer) under curator Margaret Simpson. Tier 2. https://collection.powerhouse.com.au/object/365369 . Gives: load testing "throughout early 1932"; "In all, 72 steam locomotives of the D50, D53 and Z25 classes were involved in the tests"; moved from Enfield "where they had been stored for condemnation", to North Sydney via Hornsby 13 to 25 January, back 26 February to 3 March; "three sequences the last of which saw the locomotives left on the Bridge for eight days"; "coupled together and gave a maximum loading of 12,508 Kg/m which was 27 percent over design loading"; the contractor protested the limit should have been 20 percent overload; first train across 1 pm 19 January 1932 (locomotive Z1903 and a brake van).
+2. **Powerhouse Collection, object 389438**, "Photograph of the steam trains on Harbour Bridge". Tier 2. https://collection.powerhouse.com.au/object/389438 . Same catalogue text as object 365369 (same author, not independent of it).
+3. **Railways and Tramways of Australia, "Sydney Harbour Bridge"**, David Matheson, 25 July 2020. Tier 3 (named author, reference list: Keenan 1987; Estell 1997 "Testing the Sydney Harbour Bridge"; Ward 1998 "Locomotives used to test the Sydney Harbour Bridge"; Sydney Morning Herald 5 February 1932 "Harbour Bridge: live weight load tests"). https://www.railtram.com.au/sydney-harbour-bridge . Gives: testing in February 1932 before the opening with old steam locomotives stored during the Depression; towed from storage at Enfield; testing began 4 February "when four locomotives were placed on each of the four tracks" built on the bridge; ran over several weeks with measurements; "some reporting 92 and others saying 96"; the largest test 96 locomotives and 48 tenders, 8280 tons (Keenan); one test left locomotives on the western tracks for eight days; engines spragged and a rail section removed to prevent runaways; maximum load well over design loading, deflection only 3 3/4 inches (9.5 cm); railway tracks on the western side, the two eastern tracks used by trams; officially opened 19 March 1932 by Premier Jack Lang. (Read through a page-summary tool; figures re-asked twice and consistent.)
+4. **Museums of History NSW, "On this day: 19 January 1932"**. Tier 2. https://mhnsw.au/stories/on-this-day/19-january-1932 . First train crossed on 19 January 1932: an old goods engine with two vans, to test railway expansion points (quoting The West Australian, 20 January 1932). Not used in narration.
+5. **City of Sydney Archives, "In pictures: Celebrating 91 years of the Sydney Harbour Bridge"**. Tier 2. https://news.cityofsydney.nsw.gov.au/photos/in-pictures-celebrating-90-years-of-the-sydney-harbour-bridge . The two half-arches met on 19 August 1930. Background only: the bridge structure was complete well before the 1932 tests (supports drawing the finished arch).
+6. **ASCE, Historic Civil Engineering Landmark: Sydney Harbour Bridge**. Tier 2. https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/sydney-harbour-bridge . The deck today carries "eight lanes of automobile traffic, two sets of train tracks, a bicycle path, and a pedestrian walkway". Supports "trains still cross it today".
+7. **State Library of NSW, "The Bridge: The arch that cut the sky", episode four.** Tier 2. https://thebridge.sl.nsw.gov.au/episode-four/index.html . "The opening of the Sydney Harbour Bridge on 19 March 1932 was shared by a million people." (Opened in round 2 as the second source for the opening date.) Episode three opened too: nothing on the load test.
+8. **Pittwater Online News, Sydney Harbour Bridge 85th year** (local news site, unattributed history text, likely from an encyclopaedia). Tier 4, lead only: "as many as 96 steam locomotives positioned end-to-end"; "testing for three weeks, after which it was declared safe". Not cited.
+
+## Could not be opened
+National Museum of Australia "Sydney Harbour Bridge opens" (403 / bot check; the search snippet says 96 locomotives across all four tracks, January 1932: not cited); Trove / NLA newspaper articles (site down / 418); Papers Past (bot wall); Engineers Australia heritage wiki (bot check); Transport for NSW (403); BridgeClimb, World History Encyclopedia, ICE, Britannica (403 / bot check); DCCEEW national heritage assessment (403).
+
+## Conflicts found
+- **Number of locomotives:** 72 (Powerhouse), 92 or 96 (Railtram, Keenan), 88 (Wikipedia lead, not cited), 96 (NMA snippet, not opened). Narrated as a dispute: "records disagree, from seventy-two to ninety-six". Label "72-96 engines".
+- **Weight:** 8280 tons (Keenan via Railtram), 7000 tons (NLA photo caption, snippet only). Not narrated.
+- **Deflection 3 3/4 in:** one tier-3 source. Not narrated, not labelled.
+- **How far over design:** 27% (Powerhouse only); "well over" (Railtram). Narrated as "well over"; no number.
+- **Dates:** Powerhouse "early 1932", sequences ending by late February; Railtram from 4 February over several weeks. Narrated "early nineteen thirty-two" and "over the next weeks".
+- **Eight days:** both sources (Powerhouse: the last sequence; Railtram: one test, on the western tracks). Narrated as "the final test" (Powerhouse) - Railtram does not contradict it.
+
+## Sensitive points
+No injuries in any source. Real people: none named. The engines drawn are generic blocky locomotives, no numbers or lettering.
+
+## Open questions
+Exact count per stage after the first (16) is not in any source opened: the picture shows rounds growing but never states a count per round.
