@@ -1,0 +1,2 @@
+FAIL The teacher-rating script still had an unclear line after three cold-read rounds, so no video was made today.
+2026-12-25T23:12:24Z
