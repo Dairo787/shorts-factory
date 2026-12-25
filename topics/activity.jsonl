@@ -623,3 +623,4 @@
 {"at": "2026-12-25T15:04:53+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0003 \"Could You Fall Through A Molecule?\" -> rejected", "topic": "kurzgesagt-0003"}
 {"at": "2026-12-25T15:04:53+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0004 \"Why Do We Age Slower In Space?\" -> reserved", "topic": "kurzgesagt-0004"}
 {"at": "2026-12-25T15:22:57+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0004 \"Why Do We Age Slower In Space?\" -> in_production", "topic": "kurzgesagt-0004"}
+{"at": "2026-12-25T15:28:54+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "kurzgesagt", "message": "caption saved for younger-in-orbit.mp4: \"Astronauts come back a tiny bit younger because orbit changes time itself.\"", "usd": 0.00068}
