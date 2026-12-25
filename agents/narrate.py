@@ -19,6 +19,9 @@ from pathlib import Path
 VOICE, MODEL, DELIVERY, SR, SPEED = 'Jessica', 'inworld-tts-2', 'BALANCED', 48000, 1.0
 PAUSE = {'sentence': 0.45, 'paragraph': 0.65, 'tail': 0.4}
 JESSICA_MODEL = 'inworld-tts-1.5-max'  # owner's pick 2026-12-25 (audition clip 12), default delivery
+# owner's pick 2026-12-25 (audition E): 4% deeper at the same length, warmer, compressed; volume stays -16 LUFS
+JESSICA_SOUND = ('asetrate=48000*0.96,aresample=48000,atempo=1.0417,equalizer=f=160:t=q:w=1:g=3,equalizer=f=350:t=q:w=1:g=-1.5,'
+                 'acompressor=threshold=-20dB:ratio=3:attack=10:release=150,')
 ONE_TAKE = False  # True (--one-take): ignore <pause> markers and blank lines, so no dead air between takes (owner 2026-12-22)
 EST_WPS = 2.93  # Jessica's measured pace (voices.json, 2026-12-12); used only by `estimate`
 
@@ -142,10 +145,11 @@ def make(vd, estimate=False):
         write_wav(out / 'voice.wav', b''.join(pcm)); (out / 'ESTIMATE').write_text('stand-in timing; CI replaces it\n')
     else:
         raw = out / 'voice.raw.wav'; write_wav(raw, b''.join(pcm))
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11',
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', (JESSICA_SOUND if VOICE == 'Jessica' else '') + 'loudnorm=I=-16:TP=-1.5:LRA=11',
                         '-ar', str(SR), str(out / 'voice.wav')], check=True)
         raw.unlink(); (out / 'ESTIMATE').unlink(missing_ok=True)
         (out / 'report.json').write_text(json.dumps(dict(voice=VOICE, model=voice_settings()[0], delivery_mode=voice_settings()[1], speed=SPEED,
+                                                         sound=JESSICA_SOUND if VOICE == 'Jessica' else None,
                                                          chunks=chunks, duration=round(t0, 2), wps=round(wps, 2)), indent=1))
     lt = [dict(text=l, s=min(w['s'] for w in words if w['line'] == i), e=max(w['e'] for w in words if w['line'] == i))
           for i, l in enumerate(lines)]
@@ -177,6 +181,7 @@ def selftest():
         assert [w['w'] for w in ws][:3] == ['Sam', 'saves', '$200'] and ws[-1]['line'] == 2
         assert all(a['s'] <= a['e'] <= b['s'] + 1e-6 for a, b in zip(ws, ws[1:]))
     assert voice_settings() == (JESSICA_MODEL, None)  # default VOICE is Jessica
+    assert SR == 48000  # JESSICA_SOUND's pitch shift assumes it
     print('selftest ok')
 
 
