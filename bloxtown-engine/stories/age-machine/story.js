@@ -206,7 +206,7 @@ act(kid, [...hidden('st', [-3.4, -11], 25, L(0)), { t: L(0), do: 'idle', face: '
   put('st', L(3), [.4, -10.8], 165), { t: L(3), do: 'reach', face: 'determined' }, gone(W(4, 'fifteen') - .1),
   put('st', L(15), [-2.6, -10.6], 10), { t: W(15, 'turned', 2), do: 'cheer', face: 'laugh' }, { t: L(16), do: 'gasp', face: 'worried' }, { t: L(17), do: 'idle', face: 'surprised', look: [2, 4, -10.6] },
   put('st', L(18), [0, -8.4], 0), { t: L(18), do: 'idle', face: 'smile' }, { t: W(18, 'you'), do: 'point', face: 'grin' }]);
-act(teen, [...hidden('st', [.4, -10.8], 0, W(4, 'fifteen') - .1), { t: W(4, 'fifteen') - .1, do: 'gasp', face: 'surprised' },
+act(teen, [...hidden('st', [.4, -10.8], 0, W(4, 'fifteen') - .1), { t: W(4, 'fifteen') - .1, do: 'gasp', face: 'surprised' }, { t: W(4, 'mustache') - .3, do: 'idle', face: 'surprised' },
   put('st', L(5), [3.4, -10.4], -20), { t: L(5), do: 'cheer', face: 'laugh' }, { t: W(5, 'uncle') - .2, do: 'shrug', face: 'worried' },
   put('st', L(6), [-1.2, -10.6], 55), { t: L(6), do: 'gasp', face: 'hopeful' },
   put('st', L(7), [.4, -10.8], 165), { t: L(7), do: 'reach', face: 'determined' }, gone(W(7, 'drove') - .1)]);
