@@ -378,7 +378,7 @@
    "idea": "Show Cortés and his allies tightening the siege around Tenochtitlan in 1521 as the city’s defenses and canals become a trap. The payoff is the fall of the Aztec capital and the beginning of Spanish rule in central Mexico.",
    "hook": "Canoes glide through a city of water and stone as smoke rises behind them.",
    "subarea": "wars and battles",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -391,6 +391,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-25T15:31:49+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T15:51:12+00:00",
+     "status": "in_production",
+     "note": "video the-ships-carried-to-a-lake"
     }
    ]
   },
