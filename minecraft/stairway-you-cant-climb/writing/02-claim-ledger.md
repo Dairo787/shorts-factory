@@ -1,0 +1,40 @@
+# 02 Claim ledger (Gate A)
+
+| ID | Claim | Type | Sources | Evidence | Uncertainty | Safe to narrate | Used in |
+|---|---|---|---|---|---|---|---|
+| C01 | The Niesen stairway is the world's longest stairway | F | S1, S2, S8, S10, S11, S9 | Guinness "Longest stairway"; operator "longest staircase in the world"; swissinfo and SRF cite Guinness | Low | Yes | L01, title |
+| C02 | It has 11,674 steps | F | S1, S5, S6, S8, S9, S10, S11, S12 | All give 11,674 | Low | Yes ("eleven thousand six hundred seventy-four steps"); label "11,674 steps" | L02, label |
+| C03 | It runs up a Swiss mountain, a peak called the Niesen (pyramid-shaped) | F | S3, S4, S5, S8, S10 | Operator: Mülenen 693 m to Niesen Kulm 2336 m; "on the pyramid", "Die magische Pyramide"; Guinness: near Spiez, Switzerland | Low | Yes; label "Niesen, Switzerland"; drawn as a block pyramid | L01, L02 |
+| C04 | The public is not allowed to climb it (banned at all times without permission) | F | S1, S2, S9, S11 | Operator: "access to the stairs is prohibited at all times (365 days a year, 24 hours a day)"; exceptions only by paid pass, group rental, official training, the race. SRF: normally closed to the public. Swiss Review: very few people hold the pass | Low | Yes with wording: "you're not allowed to climb it" (the viewer, as the public), with "without permission" in L09 | L01, L08 |
+| C05 | The steps run right beside the tracks of a cable railway (funicular) | F | S1, S3, S8, S10, S11 | Operator: "the staircase along the Niesenbahn"; a cable connects two carriages; Guinness: service staircase for the funicular; swissinfo: alongside the funicular tracks | Low | Yes | L03 |
+| C06 | Work on the railway began in 1906, more than a century ago | F/D | S3, S4, S7 | Operator: first working day 26 August 1906; company founded 30 April 1906. 2026 - 1906 = 120 years (D) | Low | Yes ("more than a century ago"); label "1906" | L04, label |
+| C07 | No cranes (or helicopters) were available for the work | F | S3, S4 | Operator: "At that time, neither cranes nor helicopters were available." | Low (operator's own history; one primary source) | Yes ("without cranes") | L04 |
+| C08 | By the end, more than 200 men were working on it, by hand | F | S3, S4 | Operator: "By 1910, an average of over 200 men were working"; "the manual labour of the workers" | Low-medium (one primary source; "average" kept as "more than two hundred") | Yes ("More than two hundred men built it by hand"; at least 200 worked on it); label "Over 200 men" | L05, label |
+| C09 | They built it with help from a frame of wood | F | S3, S4 | Operator: "An auxiliary construction made of wood and the manual labour of the workers made this difficult construction possible" | Medium on its form: the frame's shape is not described | Yes; drawn as a plain plank trestle beside the track (illustrative shape) | L05 |
+| C10 | The railway opened in 1910 and its cars have carried passengers up ever since | F | S3, S4, S5, S7 | Opened 15 July 1910, first guests carried up; runs today (timetable every 30 min) | Low | Yes; label "Opened 1910" | L06, label |
+| C11 | The stairs are the railway's service staircase (maintenance) and rescue staircase | F | S1, S2, S8, S9, S11 | Operator: "a service staircase for maintenance and a rescue staircase for emergencies"; Guinness and SRF: service staircase; Swiss Review: maintenance route | Low | Yes ("for the railway's own crew, to service the track and for rescues") | L07 |
+| C12 | Anyone caught without permission has their details recorded and pays a fine (CHF 59) | F | S1, S2 | Operator: "personal details will be recorded and CHF 59 will be collected" | Low (operator's own rule) | Yes ("has their name taken and pays a fine"); label "Fine: CHF 59" | L08, label |
+| C13 | Each June the railway opens the whole staircase for a race | F | S2, S5, S6, S9, S10 | Operator: annual Niesen Stairway Run, relay Friday and individual race Saturday in June (2026: 12-13 June; 2027: 11-12 June); press release: "Über die ganze Treppe"; Swiss Review: every June; swissinfo: once a year | Low | Yes; label "Every June" | L09, label |
+| C14 | Hundreds of runners climb every step from the valley to the top | F | S5, S6, S12 | 2026: 370 runners in the individual race over the whole stairway (11,674 steps); 482 over both races. The stairway runs from Mülenen (valley) to Niesen Kulm | Low | Yes ("Hundreds of runners set off from the valley and climb every step to the top") | L10 |
+| C15 | The course record is 55 minutes 26 seconds (set June 2026) | F | S6, S11, S12 | Operator release 13 June 2026; SRF; plattformj: improved the 2011 mark (55:55) by 29 s | Low | Yes; label "Record: 55:26" | L11, label |
+| C16 | The funicular beside the stairs makes the same climb (Mülenen to Niesen Kulm) in 30 minutes | F | S3, S4 | Operator: "Travel time Mülenen - Niesen Kulm 30 minutes"; "In just 30 minutes on the pyramid" (includes the change at Schwandegg; timetable 08:00 dep, 08:30 arr) | Low | Yes with wording: "Riders on the railway beside them make the same climb in thirty minutes" (riders, not one car: C20); label "Railway: 30 min" | L12, label |
+| C17 | Max gradient 66% / 68% | F | S3 | Operator technical data | Low | Not narrated; the drawn slope is 2 in 3 (67%) | picture |
+| C18 | Height climbed 1,669 m / 1,700 m / 1,643 m | D | S5, S8, S11, S12, S3 | Sources disagree (see 01-research Conflicts) | High | No. Not narrated or labelled | not used |
+| C19 | When and how the stairs themselves were built | - | none | No source found | High | No. The history shots (L04-L06) show only the track bed, trestle and workers, never the stairs | not used |
+| C20 | The line is two funiculars (two sections), each with two cars on one cable | F | S3, S5 | Operator | Low | Not narrated as a single car (L12 says "riders"). Picture simplification: one car on one drawn stretch | L12 wording, picture |
+
+## Picture notes (drawn facts)
+- The opening build (L01-L02) shows the steps and the track bed assembling together, step by step, as a way to show the count and the climb today; it implies no order between them, and the narration says nothing about when the stairs were built (C19). The 1906-1910 shots never have the stair line in frame.
+- The mountain is a block pyramid, far fewer steps than 11,674 (stylised scale); one funicular car on one stretch (C20); step height drawn large for blocks.
+- The fine (L09) is a gold block dropping into a box by a closed gate (symbol); the gate and sign are blank, no readable text.
+- The race (L09-L12) shows one runner (character limit), not hundreds; the car passes the runner on L12 to show the railway is faster (30 vs 55 min, C15, C16); it is not a recorded moment, and the drawn speeds are not to scale.
+- The crew worker (L07) is the same blocky figure as builder 1: 3 characters in the whole video.
+- Builders wear plain caps (no modern hard hats claimed); the trestle is plain planks.
+
+## Sources (all opened 2026-12-25)
+S1 niesen.ch/en/excursions/niesen-stairway (tier 1). S2 niesen.ch/en/excursions/stairway-run (tier 1). S3 niesen.ch/en/niesenbahn/technology (tier 1). S4 niesen.ch/en/niesenbahn (tier 1). S5 Niesenbahn AG release 11 June 2026 (tier 1). S6 Niesenbahn AG release 13 June 2026 (tier 1). S7 Niesenbahn AG timeline PDF (tier 1). S8 Guinness World Records, Longest stairway (tier 1). S9 Swiss Review (tier 3, summary). S10 swissinfo (tier 3, summary). S11 SRF (tier 3, summary). S12 plattformj (tier 3, summary). Full URLs in 01-research.md.
+
+Independence: S1-S7 are all the operator (primary for its own rules, data and history). S8 is the record keeper. S9-S12 are independent journalism but may draw on the operator's releases. Single-source primary claims (C07, C08, C09, C12, C16) are the operator's statements about its own railway and rules.
+Reading method: niesen.ch pages and PDFs read as raw text (curl, pdftotext); S8-S12 read through a summary tool, exact figures asked for.
+
+**Gate A:** the central claim (C01, C02, C04, C11) is safe. Passed.

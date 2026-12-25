@@ -518,7 +518,7 @@
    "idea": "Show a staircase rising in neat block waves up a cliff face, with every step appearing under bouncing pieces. The payoff is a character reaching the top in a single continuous climb shot.",
    "hook": "The shot starts at the bottom of a cliff where the first stair block drops into place.",
    "subarea": "Real things built block by block",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -536,6 +536,16 @@
      "at": "2026-12-20T21:14:59+00:00",
      "status": "unused",
      "note": "direction 2026-12-20: kept; anchor on a real long stairway up a mountain; sources first"
+    },
+    {
+     "at": "2026-12-25T16:03:40+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T16:27:17+00:00",
+     "status": "in_production",
+     "note": "video stairway-you-cant-climb"
     }
    ]
   },
