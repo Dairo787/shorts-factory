@@ -148,7 +148,7 @@ function machine(set, x, z) {
   const g = group(sets[set], x, 0, z);
   box(g, steel, 0, 3.6, 0, 5.2, 7.2, 2.4); box(g, plastic('#8fd8ff', { emissive: '#6fc8ff', ei: .5 }), 0, 4.9, 1.24, 3.6, 1.9, .1, { cast: false });
   box(g, dark, 0, 2.7, 1.25, 3.0, .35, .1, { cast: false }); box(g, plastic('#f2c230', { rough: .3 }), 1.7, 3.5, 1.3, .7, .9, .15);
-  for (const x2 of [-2.2, 2.2]) box(g, wood, x2, 7.8, 0, .25, 1.4, .25);
+  for (const x2 of [-2.2, 2.2]) box(g, wood, x2, 8.4, 0, .25, 2.4, .25);
   return g;
 }
 function bar(g, a, b, r, m) { const A0 = new THREE.Vector3(...a), B0 = new THREE.Vector3(...b), d = B0.clone().sub(A0); const c = cyl(g, m, 0, 0, 0, r, d.length(), { seg: 8 }); c.position.copy(A0).addScaledVector(d, .5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return c; }
@@ -173,8 +173,8 @@ const spray = (list, tt, t0, dur, from, to, h, step = .07) => list.forEach((b, i
 // ------------------------------------------------------------ sets
 street1(['#f6efe0', '#c9b6e4', '#bfe0b2']);
 const atm = machine('st', 0, -14);
-const rate = board(atm, 'AGE MACHINE\n1 YEAR = $100', 6.2, 2.4, { bg: '#ffd21e', ink: '#1b1c22' }); rate.position.set(0, 9.5, .1);
-const buy = board(atm, 'BUY A YEAR\n$1,000', 6.2, 2.4, { bg: '#e0262a', ink: '#ffffff', edge: '#ffffff' }); buy.position.set(0, 9.5, .1);
+const rate = board(atm, 'AGE MACHINE\n1 YEAR = $100', 6.2, 2.4, { bg: '#ffd21e', ink: '#1b1c22' }); rate.position.set(0, 10.6, .1);
+const buy = board(atm, 'BUY A YEAR\n$1,000', 6.2, 2.4, { bg: '#e0262a', ink: '#ffffff', edge: '#ffffff' }); buy.position.set(0, 10.6, .1);
 // close-ups would cut the sign, so it is off in them
 const closeUp = new Set(['fifteen', 'mustache', 'drove it home', 'seventy five', 'three steps', 'six years old', 'old Leo', 'question']);
 place('shop'); tree('shop', -13, -16); tree('shop', 13, -16);
@@ -232,7 +232,7 @@ function tick(tt, s) {
   spray(bossMoney, tt, L(12) + .3, .9, [0, 2.8, -12.6], [3.4, 2.6, -10.4], 2.5, .12);
   const fly = W(14, 'flying') - .1;
   years.forEach((g, i) => { const toLeo = tt >= L(16), t0 = (toLeo ? L(16) : fly) + i * .08, u = (tt - t0) / .9; g.visible = u >= 0 && u < 1 && tt < L(17);
-    if (g.visible) g.position.set(...hopP([0, 4.6, -12.6], toLeo ? [2.4, 3.4, -10.6] : [-6 + (i % 8) * 1.8, 9 + (i % 3), -9], u, 3 + (i % 4))); });
+    if (g.visible) g.position.set(...hopP([0, 4.6, -12.6], toLeo ? [2.4, 3.4, -10.6] : [-6 + (i % 8) * 1.8, 5 + (i % 3) * .5, -9], u, 1 + (i % 3) * .5)); });
   const bursts = [[W(4, 'fifteen') - .1, .4], [L(8), 1.0], [W(15, 'ninety') - .1, 3.6], [W(15, 'turned', 2), -2.6], [W(16, 'landed'), 2.4]];
   const b = bursts.find(([t0]) => tt >= t0 && tt < t0 + .45); puff.visible = !!b;
   if (b) { const u = (tt - b[0]) / .45; puff.position.x = b[1]; puff.scale.setScalar(5 + u * 9); puff.material.opacity = 1 - u; }
