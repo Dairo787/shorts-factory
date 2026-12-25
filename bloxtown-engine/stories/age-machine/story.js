@@ -239,12 +239,12 @@ function tick(tt, s) {
   tickFloats(tt, s);
 }
 const S = shooter(tick);
-S(0, 'st', { fit: ['kid', atm, rate], yaw: 0, height: 1.6, fov: 48, move: 'push' }, { tag: 'hook: age machine' });
-S(L(1), 'st', { fit: ['kid', atm, rate], yaw: 14, height: 3.4, fov: 46, move: 'push' }, { tag: 'give it one year' });
-S(W(1, 'boom') - .02, 'st', { fit: ['kid', anchor('st', .2, 3.6, -11, 6, 5)], yaw: -10, height: 1.4, fov: 46, move: 'push' }, { tag: 'a hundred dollars' });
-S(L(2), 'shop', { fit: ['kid', shopSign, anchor('shop', 0, 3.4, -13.6, 11, 4)], yaw: 0, height: 2.2, fov: 48, move: 'push' }, { tag: 'the red bike' });
+S(0, 'st', { fit: ['B', atm, rate], yaw: 0, height: 1.6, fov: 48, move: 'push' }, { tag: 'hook: age machine' });
+S(L(1), 'st', { fit: ['B', atm, rate], yaw: 14, height: 3.4, fov: 46, move: 'push' }, { tag: 'give it one year' });
+S(W(1, 'boom') - .02, 'st', { fit: ['B', anchor('st', .2, 3.6, -11, 6, 5)], yaw: -10, height: 1.4, fov: 46, move: 'push' }, { tag: 'a hundred dollars' });
+S(L(2), 'shop', { fit: ['B', shopSign, anchor('shop', 0, 3.4, -13.6, 11, 4)], yaw: 0, height: 2.2, fov: 48, move: 'push' }, { tag: 'the red bike' });
 S(W(2, 'costs') - .05, 'shop', { fit: [tag, anchor('shop', 1.2, 3.2, -13.6, 7, 3.6)], yaw: 6, height: .8, fov: 40, move: 'push' }, { tag: 'five hundred' });
-S(L(3), 'st', { fit: ['kid', atm], yaw: 18, height: 2.6, fov: 44, move: 'push' }, { tag: 'five years' });
+S(L(3), 'st', { fit: ['B', atm], yaw: 18, height: 2.6, fov: 44, move: 'push' }, { tag: 'five years' });
 S(W(4, 'fifteen') - .12, 'st', { fit: ['teen', anchor('st', .4, 4.2, -10.8, 4, 6)], yaw: 0, height: .6, fov: 40, move: 'push' }, { tag: 'fifteen' });
 S(W(4, 'mustache') - .3, 'st', { on: 'teen', at: 'head', size: 'close', side: 0, height: .2, move: 'push', amt: .06 }, { tag: 'mustache' });
 S(L(5), 'st', { fit: ['teen', 'leo', anchor('st', 4.8, 3.0, -11.4, 6, 5)], yaw: 0, height: 1.8, fov: 46, move: 'push' }, { tag: 'the bike; like his uncle' });
@@ -262,11 +262,11 @@ S(W(12, 'six') - .25, 'st', { fit: ['boss', anchor('st', 3.6, 3.4, -10.6, 3.6, 4
 S(L(13), 'st', { fit: ['boss', 'elder', anchor('st', .4, 4.0, -11, 9, 5)], yaw: 8, height: 1.6, fov: 46, move: 'push' }, { tag: 'really ninety' });
 S(L(14), 'st', { fit: ['leo', 'boss', atm], yaw: -8, height: 3.0, fov: 48, move: 'push' }, { tag: 'Leo pulls the plug' });
 S(W(14, 'flying') - .15, 'st', { fit: [atm, anchor('st', 0, 8, -10, 14, 9)], yaw: 0, height: 1.0, fov: 50, move: 'push' }, { tag: 'years fly out' });
-S(L(15), 'st', { fit: ['kid', 'oldBoss', anchor('st', .4, 4.2, -11, 9, 5)], yaw: 0, height: 1.8, fov: 46, move: 'push' }, { tag: 'ninety and ten' });
-S(L(16), 'st', { fit: ['kid', 'leo', anchor('st', 0, 4.8, -10.8, 8, 6)], yaw: 0, height: 1.6, fov: 48, move: 'push' }, { tag: 'the extra years land on Leo' });
+S(L(15), 'st', { fit: ['B', 'oldBoss', anchor('st', .4, 4.2, -11, 9, 5)], yaw: 0, height: 1.8, fov: 46, move: 'push' }, { tag: 'ninety and ten' });
+S(L(16), 'st', { fit: ['B', 'leo', anchor('st', 0, 4.8, -10.8, 8, 6)], yaw: 0, height: 1.6, fov: 48, move: 'push' }, { tag: 'the extra years land on Leo' });
 S(W(16, 'landed') - .02, 'st', { fit: ['oldLeo', anchor('st', 2.4, 4.0, -10.6, 4.4, 6)], yaw: 0, height: .6, fov: 40, move: 'push' }, { tag: 'old Leo' });
-S(L(17), 'st', { fit: ['oldLeo', 'kid', anchor('st', 0, 3.8, -10.6, 8, 5)], yaw: -6, height: 1.6, fov: 46, move: 'push' }, { tag: 'who wants to play tag' });
-S(L(18), 'st', { on: 'kid', at: 'chest', size: 'full', zoom: 1.15, side: 0, move: 'push', amt: .06, height: .8, lookY: .2 }, { tag: 'question' });
+S(L(17), 'st', { fit: ['oldLeo', 'B', anchor('st', 0, 3.8, -10.6, 8, 5)], yaw: -6, height: 1.6, fov: 46, move: 'push' }, { tag: 'who wants to play tag' });
+S(L(18), 'st', { on: 'B', at: 'chest', size: 'full', zoom: 1.15, side: 0, move: 'push', amt: .06, height: .8, lookY: .2 }, { tag: 'question' });
 // ------------------------------------------------------------ sound effects
 cue(W(1, 'boom'), 'coins', { db: -7 });
 cue(W(4, 'fifteen') - .1, 'poof', { db: -8 });

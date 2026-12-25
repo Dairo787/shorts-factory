@@ -198,7 +198,7 @@ const books = [0, 1].map((i) => { const g = group(sets.camp, i ? 1.3 : -1.3, .2,
 const torch = group(sets.camp, 0, .3, -10.8); { cyl(torch, plastic('#2a2a2e'), 0, .3, 0, .22, .9, { seg: 10 }); glow(torch, 0, 1.2, 0, 5.5, '#ffe6a0'); }
 // ------------------------------------------------------------ cards over heads
 const good = { bg: '#2f9a4a', ink: '#ffffff', edge: '#ffffff' }, bad = { bg: '#e0262a', ink: '#ffffff', edge: '#ffffff' }, paper = { bg: '#ffffff', ink: '#d8262a', edge: '#22232b' };
-float('hk', 'max', 'A+', 0, L(1), { ...good, w: 2.8, h: 2.0, dy: 9 }); float('hk', 'B', 'C', 0, L(1), { ...paper, w: 2.4, h: 2.0, dy: 9 });
+float('hk', 'max', 'A+', 0, L(1), { ...good, w: 4.2, h: 3.0, dy: 11 }); float('hk', 'B', 'C', 0, L(1), { ...paper, w: 3.6, h: 3.0, dy: 11 });
 float('grow', 'max', 'A+', W(1, 'test'), L(2), { ...good, w: 3.0, h: 2.1, dy: 10.6 });
 float('man', 'max', 'A+', L(2), L(3), { ...good, w: 2.8, h: 2.0, dy: 10.6 }); float('blue', 'B', 'C', L(3), L(4), { ...paper, w: 2.4, h: 2.0, dy: 7.5 });
 float('cl', 'B', 'F', W(4, 'failed'), L(5), { ...bad, w: 2.6, h: 2.4, dy: 7.6 });
@@ -207,7 +207,7 @@ float('lib', 'max', 'REPORT CARD\nMAYOR BELL', L(9), L(10), { ...paper, w: 5.2, 
 float('lib', 'max', 'MATH F\nART F\nGYM F', L(10), L(11), { ...paper, w: 4.6, h: 3.6, dy: 8.6 });
 float('camp', 'mayor', 'F', L(11), W(11, 'my') - .05, { ...bad, w: 2.6, h: 2.4, dy: 7.8 });
 float('hall', 'gran', "MOM'S CARD\nF F F F F", W(12, 'waving'), L(14), { ...paper, w: 5.0, h: 2.6, dy: 8.2 });
-const zzz = bubble('nt', 'Zzz', 2.7, 7.4, -9.4, 3.4, W(14, 'snored'), L(15));
+const zzz = bubble('nt', 'Zzz', 2.7, 7.4, -7.2, 3.4, W(14, 'snored'), L(15));
 // ------------------------------------------------------------ action
 act(max, [...hidden('hk', [-4.2, -11], 8, L(0)), { t: L(0), do: 'cheer', face: 'grin' },
   put('grow', L(1), [-3.4, -12], 10), { t: L(1), do: 'idle', face: 'hopeful' }, { t: W(1, 'boom') - .05, do: 'cheer', face: 'laugh' },
@@ -250,7 +250,7 @@ function tick(tt, s) {
   tickFloats(tt, s);
 }
 const S = shooter(tick);
-S(0, 'hk', { pos: [-1, 9, 30], look: [-1, 8.4, -20], pos2: [-1, 8.8, 27], fov: 54 }, { tag: 'hook: A+ and C, big and small house' });
+S(0, 'hk', { pos: [-1, 9, 27], look: [-1, 8.4, -20], pos2: [-1, 8.8, 25], fov: 54 }, { tag: 'hook: A+ and C, big and small house' });
 S(L(1), 'grow', { pos: [0, 9, 17], look: [0, 6.6, -18], pos2: [0, 9, 15.5], fov: 50 }, { tag: 'ace a test' });
 S(W(1, 'boom') - .05, 'grow', { pos: [0, 10, 25], look: [0, 8, -20], pos2: [0, 10.4, 23], fov: 52 }, { tag: 'the house grows' });
 S(L(2), 'man', { pos: [0, 9, 22], look: [0, 8, -20], pos2: [0, 8.6, 19], fov: 52 }, { tag: 'Max, mansion and pool' });

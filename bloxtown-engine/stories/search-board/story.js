@@ -196,7 +196,7 @@ act(B, [...hidden('me', [-2.6, -11], 12, L(0)), { t: L(0), do: 'idle', face: 'su
   put('me', L(7), [-2.8, -11], 16), { t: L(7), do: 'gasp', face: 'surprised', lookUp: 12 }, { t: L(8), do: 'hold', face: 'determined' }, { t: L(9), do: 'cheer', face: 'grin' }, { t: W(9, 'board') - .2, do: 'gasp', face: 'surprised', lookUp: 14 },
   { t: L(10), do: 'idle', face: 'surprised', lookUp: 14 }, { t: L(11), do: 'point', face: 'surprised', yaw: 70 },
   put('dad', L(12), [-4.4, -11], 60), { t: L(12), do: 'cheer', face: 'laugh' }, { t: L(13), do: 'gasp', face: 'surprised', lookUp: 14 },
-  put('yard', L(16), [0, -8], 0), { t: L(16), do: 'idle', face: 'smile' }, { t: W(16, 'your'), do: 'point', face: 'grin' }]);
+  put('yard', L(16), [-9, -8], 0), { t: L(16), do: 'idle', face: 'smile' }, { t: W(16, 'your'), do: 'point', face: 'grin' }]);
 act(rose, [...hidden('rose', [2.4, -11], -12, L(2)), { t: L(2), do: 'idle', face: 'sleep' }, { t: W(2, 'how'), do: 'gasp', face: 'surprised' }, { t: W(2, 'whole'), do: 'sad', face: 'cry' }]);
 act(leo, [...hidden('leo', [-2.4, -11], 18, L(3)), { t: L(3), do: 'hold', face: 'hopeful' }, { t: W(3, 'kids'), do: 'shrug', face: 'worried' }]);
 act(kidA, [...hidden('leo', [-7, -9], 90, W(3, 'kids') - .2), { t: W(3, 'kids') - .2, do: 'walk', path: [[-.4, -9.4]], speed: 7, endYaw: 40 }, { t: W(3, 'goldfish'), do: 'reach', face: 'grin' }, gone(L(4))]);
@@ -216,11 +216,11 @@ function tick(tt, s) {
 }
 const S = shooter(tick);
 const over = (n, who, extra = []) => ({ fit: [who, anchor(n, 0, 20.2, -23, 13, 5.8), ...extra], yaw: 0, height: -2, fov: 50, move: 'push' });
-S(0, 'me', over('me', 'B'), { look: 'night', tag: 'hook: board over the house' });
-S(L(1), 'me', { fit: ['B', anchor('me', -2.6, 4, -11, 5, 6)], yaw: 10, height: 1.0, fov: 42, move: 'push' }, { look: 'night', tag: 'type into the phone' });
-S(W(1, 'boom') - .1, 'me', over('me', 'B'), { look: 'night', tag: 'it lights up' });
-S(L(2), 'rose', over('rose', 'rose'), { look: 'night', tag: 'Rose snoring' });
-S(W(2, 'whole') - .1, 'rose', { fit: ['rose', anchor('rose', 2.4, 4, -11, 4, 6)], yaw: -10, height: .8, fov: 40, move: 'push' }, { look: 'night', tag: 'the whole street knows' });
+S(0, 'me', over('me', 'B'), { look: 'sunset', tag: 'hook: board over the house' });
+S(L(1), 'me', { fit: ['B', anchor('me', -2.6, 4, -11, 5, 6)], yaw: 10, height: 1.0, fov: 42, move: 'push' }, { look: 'sunset', tag: 'type into the phone' });
+S(W(1, 'boom') - .1, 'me', over('me', 'B'), { look: 'sunset', tag: 'it lights up' });
+S(L(2), 'rose', over('rose', 'rose'), { look: 'sunset', tag: 'Rose snoring' });
+S(W(2, 'whole') - .1, 'rose', { fit: ['rose', anchor('rose', 2.4, 4, -11, 4, 6)], yaw: -10, height: .8, fov: 40, move: 'push' }, { look: 'sunset', tag: 'the whole street knows' });
 S(L(3), 'leo', over('leo', 'leo'), { tag: 'Leo and fish' });
 S(W(3, 'kids') - .1, 'leo', { fit: ['leo', anchor('leo', -.8, 3.4, -10.4, 12, 5)], yaw: 0, height: 2.4, fov: 46, move: 'push' }, { tag: 'kids bring water' });
 S(W(3, 'goldfish') - .1, 'leo', { fit: ['leo', anchor('leo', 2.2, 2.6, -11, 6, 4)], yaw: 14, height: 2.0, fov: 42, move: 'push' }, { tag: 'for his goldfish' });
@@ -229,15 +229,15 @@ S(L(5), 'liv', { fit: ['B', anchor('liv', -.6, 3.4, -3.6, 6, 6)], yaw: 0, height
 S(W(5, 'vase') - .1, 'liv', { pos: [0, 7.5, 8], look: [-.2, 1.6, -3], pos2: [0, 7, 7], fov: 42 }, { tag: 'pieces' });
 S(L(6), 'bed', { fit: ['B', anchor('bed', -1.6, 4.4, -4.6, 7, 6)], yaw: 0, height: 1.0, fov: 44, move: 'push' }, { tag: 'under the blanket' });
 S(L(7), 'me', over('me', 'B'), { look: 'night', tag: 'the board lights up' });
-S(L(8), 'me', { fit: ['B', anchor('me', -2.8, 4, -11, 5, 6)], yaw: -12, height: 1.0, fov: 42, move: 'push' }, { look: 'night', tag: 'typing fast' });
-S(W(8, 'silly') + .7, 'me', over('me', 'B'), { look: 'night', tag: 'silly searches' });
-S(L(9), 'me', over('me', 'B', ['mom']), { look: 'night', tag: "mom's board" });
-S(L(10), 'me', { fit: [anchor('me', 0, 15, -23, 13, 16)], yaw: 0, height: -2, fov: 44, move: 'push' }, { look: 'night', tag: 'where to buy the same vase' });
-S(L(11), 'me', { fit: ['B', 'mom', anchor('me', .2, 4, -11, 8, 6)], yaw: 0, height: 1.4, fov: 46, move: 'push' }, { look: 'night', tag: 'she broke the real one' });
-S(L(12), 'dad', { fit: ['B', 'dad', anchor('dad', -.9, 4.4, -11, 9, 6)], yaw: 0, height: 1.4, fov: 46, move: 'push' }, { look: 'night', tag: 'find dad' });
-S(L(13), 'dad', over('dad', 'dad', ['B']), { look: 'night', tag: 'blame the dog' });
-S(L(14), 'yard', { fit: [anchor('yard', 1.6, 3.6, -12.4, 6.4, 7), anchor('yard', -2.2, 1.8, -10.8, 2.6, 3.6)], yaw: 0, height: 2.0, fov: 44, move: 'push' }, { look: 'night', tag: 'the dog house' });
-S(W(15, 'how') - .15, 'yard', { fit: [anchor('yard', 1.6, 5.5, -12.2, 5.8, 3), anchor('yard', 5.4, 1.4, -10.6, 2, 2.6), anchor('yard', -2.2, 1.8, -10.8, 2.6, 3.6)], yaw: 0, height: .6, fov: 44, move: 'push' }, { look: 'night', tag: 'blame the cat' });
+S(L(8), 'me', { fit: ['B', anchor('me', -2.8, 4, -11, 5, 6)], yaw: -12, height: 1.0, fov: 42, move: 'push' }, { look: 'sunset', tag: 'typing fast' });
+S(W(8, 'silly') + .7, 'me', over('me', 'B'), { look: 'sunset', tag: 'silly searches' });
+S(L(9), 'me', over('me', 'B', ['mom']), { look: 'sunset', tag: "mom's board" });
+S(L(10), 'me', { fit: [anchor('me', 0, 15, -23, 13, 16)], yaw: 0, height: -2, fov: 44, move: 'push' }, { look: 'sunset', tag: 'where to buy the same vase' });
+S(L(11), 'me', { fit: ['B', 'mom', anchor('me', .2, 4, -11, 8, 6)], yaw: 0, height: 1.4, fov: 46, move: 'push' }, { look: 'sunset', tag: 'she broke the real one' });
+S(L(12), 'dad', { fit: ['B', 'dad', anchor('dad', -.9, 4.4, -11, 9, 6)], yaw: 0, height: 1.4, fov: 46, move: 'push' }, { look: 'sunset', tag: 'find dad' });
+S(L(13), 'dad', over('dad', 'dad', ['B']), { look: 'sunset', tag: 'blame the dog' });
+S(L(14), 'yard', { fit: [anchor('yard', 1.6, 3.6, -12.4, 6.4, 7), anchor('yard', -2.2, 1.8, -10.8, 2.6, 3.6)], yaw: 0, height: 2.0, fov: 44, move: 'push' }, { look: 'sunset', tag: 'the dog house' });
+S(W(15, 'how') - .15, 'yard', { fit: [anchor('yard', 1.6, 5.5, -12.2, 5.8, 3), anchor('yard', 5.4, 1.4, -10.6, 2, 2.6), anchor('yard', -2.2, 1.8, -10.8, 2.6, 3.6)], yaw: 0, height: .6, fov: 44, move: 'push' }, { look: 'sunset', tag: 'blame the cat' });
 S(L(16), 'yard', { on: 'B', at: 'chest', size: 'full', zoom: 1.15, side: 0, move: 'push', amt: .06, height: .8, lookY: .2 }, { look: 'sunset', tag: 'question' });
 // ------------------------------------------------------------ sound effects
 cue(L(1) + .2, 'tap', { db: -11 }); cue(W(1, 'boom'), 'ding', { db: -7 });
