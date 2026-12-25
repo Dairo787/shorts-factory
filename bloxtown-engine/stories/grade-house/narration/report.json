@@ -1,0 +1,391 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 8,
+ "takes": [
+  {
+   "dur": 50.362,
+   "wps": 3.77,
+   "wer": 0.011,
+   "gap": 0.78,
+   "runon": [
+    "where you live. Ace a",
+    "little blue house. Then I",
+    "one spelling test. By dinner,",
+    "flashlight all week. On Friday",
+    "worse than his. That night",
+    "the mayor snored. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.9099999999999997,
+   "heard": "This town your grades decide where you live ace a test and boom your family moves into a bigger house My best friend max aces everything so he lives in a mansion with a pool. I get okay grades So I live in a little blue house then I failed one spelling test by dinner My family was living in a tent behind the school So max helped me study under a flashlight all week on Friday I got my first perfect score and our tent grew into a real house house, but I wanted the biggest one in town and it belongs to Mayor Bell. So Max and I found the Mayor's old report card in the school library. He had failed every single class. Before lunch, the Mayor was in a tent and my family was in his mansion. I was eating cake by his fireplace when Grandma walked in, waving my mom's old report card. It was even worse than his that night. I slept in the tent between my mom and the Mayor, and the Mayor snored. So tell me, where would your grades put you?",
+   "seed": 1000,
+   "gen_s": 423.9,
+   "rtf": 8.42,
+   "tempo": 0.986,
+   "duration": 52.04,
+   "faults": [
+    "sentences run together: 'house. Then' at 13.35 s, pause 10 ms (min 30)",
+    "sentences run together: 'test. By' at 15.44 s, pause 20 ms (min 30)",
+    "sentences run together: 'his. That' at 44.64 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'so he' at 9.27 s, 310 ms",
+    "hard pause inside a sentence: 'night I' at 45.09 s, 310 ms",
+    "hard pause inside a sentence: 'So tell' at 49.21 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 47.342,
+   "wps": 4.01,
+   "wer": 0.016,
+   "gap": 0.76,
+   "runon": [
+    "one spelling test. By dinner,",
+    "the school library. He had",
+    "every single class. Before lunch,",
+    "in his mansion. I was",
+    "old report card. It was",
+    "worse than his. That night"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.9599999999999997,
+   "heard": "In this town your grades decide where you live, ace a test, and boom, your family moves into a bigger house. My best friend Max aces everything, so he lives in a mansion with a pool. I get okay grades, so I live in a little blue house. Then I failed one spelling test by dinner. My family was living in a tent behind the school. So Max helped me study under a flashlight all week. On Friday I got my first perfect score, and our tent grew into a real house, but I wanted the biggest one in town and it belongs to Mayor Bell. So Max and I found the mayor's old report card in the school library. He had failed every single class before lunch the mayor was an attempt and my family was in his mansion I was eating cake by his fireplace when grandma walked in waving my mom's old report card It was even worse than his that night. I slept in the tent between my mom and the mayor and the mayor snored So tell me where would your grades put you?",
+   "seed": 1001,
+   "gen_s": 460.7,
+   "rtf": 9.73,
+   "tempo": 0.927,
+   "duration": 52.09,
+   "faults": [
+    "sentences run together: 'test. By' at 14.63 s, pause 10 ms (min 30)",
+    "sentences run together: 'library. He' at 31.41 s, pause 0 ms (min 30)",
+    "sentences run together: 'class. Before' at 33.46 s, pause 0 ms (min 30)",
+    "sentences run together: 'mansion. I' at 37.3 s, pause 0 ms (min 30)",
+    "sentences run together: 'his. That' at 44.47 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'when Grandma' at 40.13 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 47.125,
+   "wps": 4.03,
+   "wer": 0.005,
+   "gap": 0.5,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.05,
+   "heard": "In this town, your grades decide where you live, ace a test, and boom, your family moves into a bigger house. My best friend, Max Aces everything, so he lives in a mansion with a pool. I get okay grades, so I live in a little blue house. Then I failed one spelling test, by dinner. My family was living in a tent behind the school, so Max helped me study under a flashlight all week. On Friday, I got my first perfect score, and our tent grew into a real house, but I wanted the biggest one in town, and it belongs to Mayor Bell. well. So Max and I found the mayor's old report card in the school library. He had failed every single class. Before lunch, the mayor was in a tent and my family was in his mansion. I was eating cake by his fireplace when grandma walked in, waving my mom's old report card. It was even worse than his. That night I slept in the tent between my mom and the mayor and the mayor snored. So tell me, where would your grades put you?",
+   "seed": 1002,
+   "gen_s": 398.4,
+   "rtf": 8.45,
+   "tempo": 0.923,
+   "duration": 52.09,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 48.53,
+   "wps": 3.92,
+   "wer": 0.016,
+   "gap": 0.7,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.16,
+   "heard": "In this town, your grades decide where you live. Ace a test, and boom, your family moves into a bigger house. My best friend, Max, aces everything, so he lives in a mansion with a pool. I get okay grades, so I live in a little blue house. Then I failed one spelling test. By dinner, my family was living in a tent behind the school, so Max helped me study under a flashlight all week. On Friday, I got my first perfect score, and our tent grew into a real house, but I wanted the biggest one in town, and it belongs to Mayor Bell. Well, so Max and I found the mayor's old report card in the school library. He had failed every single class. Before lunch, the mayor was in a tent and my family was in his mansion. I was eating cake by his fireplace when grandma walked in, waving my mom's old report card. It was even worse than his. That night I slept in the tent between my mom and the mayor, and the mayor snored. So tell me, where would your grades put you? Thank you.",
+   "seed": 1003,
+   "gen_s": 421.5,
+   "rtf": 8.69,
+   "tempo": 0.95,
+   "duration": 52.08,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 47.666,
+   "wps": 3.99,
+   "wer": 0.016,
+   "gap": 0.54,
+   "runon": [
+    "flashlight all week. On Friday"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.45999999999999996,
+   "heard": "In this town, your grades decide where you live, ace a test, and boom, your family moves into a bigger house. My best friend Max, ace is everything, so he lives in a mansion with a pool. I get okay grades, so I live in a little blue house, then I failed one spelling test. By dinner, my family was living in a tent behind the school. So Max helped me study under a flashlight all week on Friday I got my first perfect score, and our tent grew into a real house, but I wanted the biggest one in town, and it belongs to Mayor Bell. Well, so Max and I found the mayor's old report card in the school library. He had failed every single class. Before lunch, the mayor was in a tent and my family was in his mansion. I was eating cake by his fireplace when grandma walked in, waving my mom's old report card. It was even worse than his. That night I slept in the tent between my mom and the mayor and the mayor snored. So tell me, where would your grades put you?",
+   "seed": 1004,
+   "gen_s": 323.6,
+   "rtf": 6.79,
+   "tempo": 0.933,
+   "duration": 52.11,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 48.462,
+   "wps": 3.92,
+   "wer": 0.016,
+   "gap": 0.72,
+   "runon": [
+    "flashlight all week. On Friday"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.45999999999999996,
+   "heard": "In this town, your grades decide where you live, ace a test. And boom, your family moves into a bigger house. My best friend, Max, ace is everything, so he lives in a mansion with a pool. I get okay grades, so I live in a little blue house. Then I failed one spelling test. By dinner, my family was living in a tent behind the school. So Max helped me study under a flashlight all week on Friday. I got my first perfect score, and our tent grew into a real house. But I wanted the biggest one in town, and it belongs to Mayor Bell. Well, so Max and I found the mayor's old report card in the school library. He had failed every single class. Before lunch, the mayor was in a tent and my family was in his mansion. I was eating cake by his fireplace when grandma walked in, waving my mom's old report card. It was even worse than his. That night I slept in the tent between my mom and the mayor, and the mayor snored. So tell me, where would your grades put you?",
+   "seed": 1005,
+   "gen_s": 398.2,
+   "rtf": 8.22,
+   "tempo": 0.949,
+   "duration": 52.07,
+   "faults": [
+    "sentences run together: 'live. Ace' at 2.4 s, pause 20 ms (min 30)",
+    "sentences run together: 'week. On' at 20.84 s, pause 10 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 50.344,
+   "wps": 3.77,
+   "wer": 0.005,
+   "gap": 0.52,
+   "runon": [
+    "the mayor snored. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.35,
+   "heard": "In this town, your grades decide where you live, ace a test, and boom, your family moves into a bigger house. My best friend Max Aces everything, so he lives in a mansion with a pool. I get okay grades, so I live in a little blue house. Then I failed one spelling test. By dinner, my family was living in a tent behind the school. So Max helped me study under a flashlight all week. On Friday, I got my first perfect score, and our tent grew into a real house. But I wanted the biggest one in town, and it belongs to Mayor Bell. Well, so Max and I found the mayor's old report card in the school library. He had failed every single class. Before lunch, the mayor was in a tent, and my family was in his mansion. I was eating cake by his fireplace when grandma walked in, waving my mom's old report card. It was even worse than his. That night I slept in the tent between my mom and the mayor, and the mayor snored. So tell me, where would your grades put you?",
+   "seed": 1006,
+   "gen_s": 266.7,
+   "rtf": 5.3,
+   "tempo": 0.986,
+   "duration": 52.02,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 47.196,
+   "wps": 4.03,
+   "wer": 0.016,
+   "gap": 0.76,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.16,
+   "heard": "In this town, your grades decide where you live, ace a test, and boom, your family moves into a bigger house. My best friend Max aces everything, so he lives in a mansion with a pool. I get okay grades, so I live in a little blue house, then I failed one spelling test. By dinner, my family was living in a tent behind the school, so Max helped me study under a flashlight all week. On Friday, I got my first perfect score, and our tent grew into a real house. But I wanted the biggest one in town, and it belongs to Mayor Bell. Well, so Max and I found the mayor's old report card in the school library. He had failed every single class. Before lunch, the mayor was in a tent and my family was in his mansion. I was eating cake by his fireplace when grandma walked in, waving my mom's old report card. It was even worse than his. That night I slept in the tent between my mom and the mayor, and the mayor snored. So tell me where would your grades put you? Thank you.",
+   "seed": 1007,
+   "gen_s": 416.3,
+   "rtf": 8.82,
+   "tempo": 0.924,
+   "duration": 52.11,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 51.619,
+   "wps": 3.68,
+   "wer": 0.021,
+   "gap": 0.8,
+   "runon": [
+    "worse than his. That night"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.51,
+   "heard": "In this town, your grades decide where you live. Ace a test, and boom, your family moves into a bigger house. My best friend Max Aces everything, so he lives in a mansion with a pool. I get okay grades, so I live in a little blue house. Then I failed one spelling test. By dinner, my family was living in a tent behind the school. So Max helped me study under a flashlight all week. On Friday, I got my first perfect score, and our tent grew into a real house. But I wanted the biggest one in town, and it belongs to Mayor Bell. Well, so Max and I found the mayor's old report card in the school library. He had failed every single class. Before lunch, the mayor was an attempt and my family was in his mansion. I was eating cake by his fireplace. When grandma walked in, waving my mom's old report card. It was even worse than his that night. I slept in the tent between my mom and the mayor. And the mayor snored. So tell me, where would your grades put you?",
+   "seed": 1008,
+   "gen_s": 297.2,
+   "rtf": 5.76,
+   "tempo": 1.011,
+   "duration": 52.0,
+   "faults": [
+    "sentences run together: 'his. That' at 44.39 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'night I' at 44.91 s, 420 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 48.695,
+   "wps": 3.9,
+   "wer": 0.0,
+   "gap": 0.7,
+   "runon": [
+    "to Mayor Bell. So Max",
+    "worse than his. That night"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6,
+   "heard": "In this town, your grades decide where you live, ace a test, and boom, your family moves into a bigger house. My best friend, Max, aces everything, so he lives in a mansion with a pool. I get okay grades, so I live in a little blue house. Then I failed one spelling test. By dinner, my family was living in a tent behind the school. So Max helped me study under a flashlight all week. On Friday, I got my first perfect score, and our tent grew into a real house. But I wanted the biggest one in town, and it belongs to Mayor Bell. So Max and I found the mayor's old report card in the school library. He had failed every single class. Before lunch, the mayor was in a tent, and my family was in his mansion. I was eating cake by his fireplace when grandma walked in, waving my mom's old report card. It was even worse than his that night I slept in the tent between my mom and the mayor, and the mayor snored. So tell me, where would your grades put you?",
+   "seed": 1009,
+   "gen_s": 431.3,
+   "rtf": 8.86,
+   "tempo": 0.953,
+   "duration": 52.09,
+   "faults": [
+    "sentences run together: 'Bell. So' at 29.21 s, pause 0 ms (min 30)",
+    "sentences run together: 'his. That' at 44.91 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 48.21,
+   "wps": 3.94,
+   "wer": 0.021,
+   "gap": 0.8,
+   "runon": [
+    "one spelling test. By dinner,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.51,
+   "heard": "In this town, your grades decide where you live, ace a test, and boom, your family moves into a bigger house. My best friend Max Aces everything, so he lives in a mansion with a pool. I get okay grades, so I live in a little blue house. Then I failed one spelling test by dinner. My family was living in a tent behind the school. So Max helped me study under a flashlight all week. On Friday I got my first perfect score, and our tent grew into a real house. But I wanted the biggest one in town, and it belongs to Mayor Bell. Well, so Max and I found the mayor's old report card in the school library? He had failed every single class. Before lunch, the mayor was an attempt and my family was in his mansion. I was eating cake by his fireplace when grandma walked in, waving my mom's old report card. It was even worse than his. That night I slept in the tent between my mom and the mayor, and the mayor snored. So tell me where would your grades put you?",
+   "seed": 1010,
+   "gen_s": 244.6,
+   "rtf": 5.07,
+   "tempo": 0.944,
+   "duration": 52.08,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 48.579,
+   "wps": 3.91,
+   "wer": 0.016,
+   "gap": 0.74,
+   "runon": [
+    "worse than his. That night"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.45999999999999996,
+   "heard": "In this town, your grades decide where you live, ace a test, and boom, your family moves into a bigger house. My best friend, Max, ace is everything. So he lives in a mansion with a pool. I get okay grades, so I live in a little blue house. Then I failed one spelling test. By dinner, my family was living in a tent behind the school. So Max helped me study under a flashlight all week. On Friday, I got my first perfect score, and our tent grew into a real house. But I wanted the biggest one in town, and it belongs to Mayor Bell. well. So Max and I found the mayor's old report card in the school library. He had failed every single class. Before lunch the mayor was in a tent and my family was in his mansion. I was eating cake by his fireplace. When grandma walked in, waving my mom's old report card. It was even worse than his that night I slept in the tent between my mom and the mayor and the mayor snored. So tell me where would your grades put you?",
+   "seed": 1011,
+   "gen_s": 431.2,
+   "rtf": 8.88,
+   "tempo": 0.951,
+   "duration": 52.08,
+   "faults": [
+    "sentences run together: 'his. That' at 44.94 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 48.677,
+   "wps": 3.9,
+   "wer": 0.005,
+   "gap": 0.44,
+   "runon": [
+    "worse than his. That night"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.35,
+   "heard": "In this town, your grades decide where you live. Ace a test, and boom, your family moves into a bigger house. My best friend Max aces everything, so he lives in a mansion with a pool. I get okay grades, so I live in a little blue house. Then I failed one spelling test. By dinner, my family was living in a tent behind the school. So Max helped me study under a flashlight all week. On Friday, I got my first perfect score, and our tent grew into a real house. But I wanted the biggest one in town, and it belongs to Mayor Bell. Well, so Max and I found the mayor's old report card in the school library. He had failed every single class. Before lunch, the mayor was in a tent and my family was in his mansion. I was eating cake by his fireplace. When grandma walked in, waving my mom's old report card, it was even worse than his that night. I slept in the tent between my mom and the mayor, and the mayor snored. So tell me, where would your grades put you?",
+   "seed": 1012,
+   "gen_s": 428.6,
+   "rtf": 8.81,
+   "tempo": 0.953,
+   "duration": 52.07,
+   "faults": [
+    "sentences run together: 'his. That' at 44.34 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'night I' at 44.83 s, 340 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 49.93,
+   "wps": 3.81,
+   "wer": 0.0,
+   "gap": 0.6,
+   "runon": [
+    "every single class. Before lunch,",
+    "in his mansion. I was",
+    "old report card. It was",
+    "worse than his. That night",
+    "the mayor snored. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.5,
+   "heard": "In this town, your grades decide where you live, ace a test, and boom, your family moves into a bigger house. My best friend Max Aces everything, so he lives in a mansion with a pool. I get okay grades, so I live in a little blue house, then I failed one spelling test. By dinner, my family was living in a tent behind the school, so Max helped me study under a flashlight all week. On Friday, I got my first perfect score, and our tent grew into a real house, but I wanted the biggest one in town, and it belongs to Mayor Bell. So Max and I found the mayor's old report card in the school library. He had failed every single class before lunch The mayor was in a tent and my family was in his mansion I was eating cake by his fireplace when grandma walked in waving my mom's old report card It was even worse than his that night I slept in the tent between my mom and the mayor and the mayor snored So tell me where would your grades put you?",
+   "seed": 1013,
+   "gen_s": 351.2,
+   "rtf": 7.03,
+   "tempo": 0.978,
+   "duration": 52.02,
+   "faults": [
+    "sentences run together: 'library. He' at 32.09 s, pause 0 ms (min 30)",
+    "sentences run together: 'class. Before' at 33.88 s, pause 0 ms (min 30)",
+    "sentences run together: 'mansion. I' at 37.63 s, pause 10 ms (min 30)",
+    "sentences run together: 'his. That' at 44.19 s, pause 0 ms (min 30)",
+    "sentences run together: 'snored. So' at 48.55 s, pause 20 ms (min 30)",
+    "hard pause inside a sentence: 'I was' at 38.47 s, 380 ms",
+    "hard pause inside a sentence: 'So tell' at 49.32 s, 340 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 47.395,
+   "wps": 4.01,
+   "wer": 0.026,
+   "gap": 0.58,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.26,
+   "heard": "In this town, your grades decide where you live. Ace a test, and boom, your family moves into a bigger house. My best friend Max, ace is everything. So he lives in a mansion with a pool. I get okay grades, so I live in a little blue house. Then I failed one spelling test. By dinner, my family was living in a tent behind the school, so Max helped me study under a flashlight all week. On Friday, I got my first perfect score, and our tent grew into a real house. But I wanted the biggest one in town, and it belongs to Mayor Bell. Well, so Max and I found the mayor's old report card in the school library. He had failed every single class. Before lunch, the mayor was in a tent and my family was in his mansion. I was eating cake by his fireplace when grandma walked in, waving my mom's old report card. It was even worse than his. That night, I slept in the tent between my mom and the mayor, and the mayor snored. So tell me, where would your grades put you? Thank you.",
+   "seed": 1014,
+   "gen_s": 410.6,
+   "rtf": 8.66,
+   "tempo": 0.928,
+   "duration": 52.1,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 49.93,
+   "wps": 3.81,
+   "wer": 0.016,
+   "gap": 0.6,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.16,
+   "heard": "In this town, your grades decide where you live, ace a test, and boom, your family moves into a bigger house. My best friend, Max, ace is everything, so he lives in a mansion with a pool. I get okay grades, so I live in a little blue house. Then I failed one spelling test. By dinner, my family was living in a tent behind the school. So Max helped me study under a flashlight all week. On Friday, I got my first perfect score, and our tent grew into a real house. But I wanted the biggest one in town, and it belongs to Mayor Bell. Well, so Max and I found the mayor's old report card in the school library. He had failed every single class. Before lunch, the mayor was in a tent, and my family was in his mansion. I was eating cake by his fireplace when grandma walked in, waving my mom's old report card. It was even worse than his. That night, I slept in the tent between my mom and the mayor, and the mayor snored. So tell me, where would your grades put you?",
+   "seed": 1015,
+   "gen_s": 279.8,
+   "rtf": 5.6,
+   "tempo": 0.978,
+   "duration": 52.02,
+   "faults": [],
+   "clean": true
+  }
+ ],
+ "kept": 1002,
+ "tempo": 0.923,
+ "duration": 52.09,
+ "wps_overall": 3.65,
+ "flagged": []
+}
