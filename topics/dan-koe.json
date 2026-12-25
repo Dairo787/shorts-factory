@@ -1064,7 +1064,7 @@
    "idea": "One character splits every paycheck into two pockets: one for needs and one for goals, while the other keeps everything loose and gets pulled apart by impulse. The ending shows the organized pockets glowing gold as the scattered one leaks away. ",
    "hook": "Two shirt pockets fill under a hanging bulb, one labeled in white pills.",
    "subarea": "saving and budgeting",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1077,6 +1077,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-25T03:02:24+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T03:02:27+00:00",
+     "status": "rejected",
+     "note": "too close to the-gap (splitting pay into envelopes) and two-jars"
     }
    ]
   },
@@ -1086,7 +1096,7 @@
    "idea": "A worker keeps sitting in a broken chair that wobbles with every shift, while a second figure repairs theirs piece by piece after work. The payoff is simple: comfort bought slowly becomes stability, while ignoring the problem keeps stealing energy.",
    "hook": "A chair leg cracks under a tired stick figure in a warm kitchen glow.",
    "subarea": "self-investment and maintenance",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1099,6 +1109,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-25T03:02:27+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T03:03:18+00:00",
+     "status": "rejected",
+     "note": "weak money link; 'fix the small problem before it grows' is too close to pay-it-small"
     }
    ]
   },
@@ -1108,7 +1128,7 @@
    "idea": "A character reaches for quick comfort every night—takeout, scrolling, impulse buys—and each choice gives a brief glow before turning cold. The ending shows slow, boring habits building a steadier life that outshines the quick fix.",
    "hook": "A glowing package is opened in a dark room and fades to gray immediately.",
    "subarea": "habits and impulse control",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1121,6 +1141,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-25T03:03:18+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T03:03:18+00:00",
+     "status": "rejected",
+     "note": "too close to the-loop and the-lighter-bag (nightly quick-comfort spending)"
     }
    ]
   },
@@ -1130,7 +1160,7 @@
    "idea": "A worker places saved time into a visible bag by cooking once, planning once, and saying no once, while others keep spending their evenings on repeats. The payoff shows the bag becoming a warm reserve of extra hours for study, rest, or work.",
    "hook": "A small duffel bag labeled with a white pill rests under a desk lamp.",
    "subarea": "time management and productivity",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1143,6 +1173,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-25T03:03:18+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T03:03:18+00:00",
+     "status": "rejected",
+     "note": "too close to one-good-hour and priced-in-hours (hours as glowing objects)"
     }
    ]
   },
@@ -1152,7 +1192,7 @@
    "idea": "On rent day, one room goes cold because nothing was set aside, while another room already has the payment waiting in a marked envelope. The ending turns a stressful night into a calm one, showing preparation as a form of wealth.",
    "hook": "A red calendar square flips to a glowing rent date.",
    "subarea": "planning and emergency readiness",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1165,6 +1205,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-25T03:03:18+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T03:03:18+00:00",
+     "status": "rejected",
+     "note": "too close to the-gap (pay in marked envelopes) and the-umbrella (prepared vs caught out)"
     }
    ]
   },
@@ -1174,7 +1224,7 @@
    "idea": "Every day starts with one harmless purchase that seems small, then another, then another, until the counter is covered in tiny receipts. The payoff is seeing how little leaks become big drains, and how skipping them lights up the savings jar instead.",
    "hook": "A steaming cup is placed beside a growing line of small receipts.",
    "subarea": "daily spending leaks",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1187,6 +1237,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-25T03:03:18+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T03:03:18+00:00",
+     "status": "rejected",
+     "note": "too close to the-loop and the-lighter-bag (small daily buys), and its consequences-over-time shape was used last run"
     }
    ]
   },
@@ -1196,7 +1256,7 @@
    "idea": "Two figures walk past the same lit storefronts at night: one buys the glow, the other studies the price and keeps moving toward a goal. The ending shows the patient one entering a brighter future while the other stays outside the glass.",
    "hook": "A shop window reflects one figure reaching toward a glowing item.",
    "subarea": "patience and long-term thinking",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1209,6 +1269,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-25T03:03:18+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T03:17:20+00:00",
+     "status": "in_production",
+     "note": "story past-the-glass"
     }
    ]
   },
@@ -1218,7 +1288,7 @@
    "idea": "A bare desk becomes a working system as a lamp, notebook, calendar, and tools appear in sequence, each one turning chaos into output. The payoff is that wealth starts to look like order, not decoration.",
    "hook": "An empty desk under a single amber lamp.",
    "subarea": "productivity systems and focus",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1231,6 +1301,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-25T03:03:18+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T03:17:20+00:00",
+     "status": "in_production",
+     "note": "story the-desk-that-pays"
     }
    ]
   },
