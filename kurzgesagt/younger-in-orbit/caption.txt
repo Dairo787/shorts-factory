@@ -1,0 +1,14 @@
+Astronauts come home a tiny bit younger, but only because of where they orbit.
+
+Sources:
+NASA, "What Is the International Space Station?" (average altitude about 250 miles, 17,500 mph): https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-the-international-space-station-grades-5-8/
+NASA Glenn, "What is Microgravity?" (gravity at about 250 miles is 88.8 percent of its surface strength): https://www.nasa.gov/centers-and-facilities/glenn/what-is-microgravity/
+NASA, "What Is Microgravity?" (about 90 percent at the station's altitude): https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/
+NIST, "NIST Pair of Aluminum Atomic Clocks Reveal Einstein's Relativity at a Personal Scale" (2010; moving clocks run slower; a clock 33 cm higher runs faster), on Chou et al., Science 329:1630 (2010): https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal
+N. Ashby, "Relativity in the Global Positioning System", Living Reviews in Relativity 6:1 (2003) (low orbits: speed effect dominates; GPS: gravity effect dominates; effects cancel at a semi-major axis of about 9,545 km; GPS clocks offset before launch): https://pmc.ncbi.nlm.nih.gov/articles/PMC5253894/
+R. W. Pogge, Ohio State University, "Real-World Relativity: The GPS Navigation System" (GPS clocks run about 38 microseconds a day fast; about 20,000 km up, about 14,000 km/h): https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps
+GPS.gov, "Space Segment" (altitude approximately 20,200 km; two orbits a day): https://www.gps.gov/space-segment
+Derived: station speed 17,500 mph = about 28,000 km/h.
+Derived: station clock offset = speed slowdown v²/2c² (28 to 29 microseconds a day) minus gravity speed-up GM(1/R − 1/(R+h))/c² (about 3.6 microseconds a day at 400 km) = about 25 microseconds a day slow; times 365 days = about 0.009 s.
+Derived: break-even height = 9,545 km − 6,378 km Earth radius = about 3,200 km (a circular orbit at 1.5 Earth radii).
+Derived: GPS speed from GPS.gov's orbit (radius 26,571 km, 12 h) = about 14,000 km/h, about half the station's speed.

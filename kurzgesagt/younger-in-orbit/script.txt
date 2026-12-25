@@ -1,0 +1,18 @@
+Why do astronauts on the space station come home slightly younger?
+Because clocks do not tick at the same rate everywhere.
+A moving clock ticks slower than one standing still.
+Gravity slows it as well, so a lower clock runs behind a higher one.
+Lab clocks have caught that difference over a height of about one foot.
+The space station gets both effects at once.
+It races around Earth at about 28,000 kilometres an hour.
+That speed slows every clock on board.
+But the station flies close to Earth, where gravity is still nine tenths as strong.
+Its height speeds the clocks up, but only a little.
+Speed wins, and the station's clocks fall behind by about 25 millionths of a second a day.
+Climb much higher, and the result flips.
+GPS satellites orbit up there, at half the station's speed.
+For them, weaker gravity wins, and their clocks run ahead by 38 millionths of a second a day.
+So engineers tune GPS clocks to tick slower before launch.
+The two effects cancel about 3,200 kilometres above the ground.
+Below that height, orbiting clocks fall behind, and above it they run ahead.
+So after a year, the astronaut comes home nine thousandths of a second younger than you.

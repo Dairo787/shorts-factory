@@ -112,7 +112,7 @@
    "idea": "Use a tiny person and a giant atom to show why matter feels solid even though most of it is empty space. The payoff is the strange rule of quantum behavior that keeps your hand from passing through a table.",
    "hook": "Could your hand fall through a table?",
    "subarea": "Physics / mystery",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -125,6 +125,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2026-12-25T15:04:34+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T15:04:53+00:00",
+     "status": "rejected",
+     "note": "outside the five areas (pure physics); central 'atoms are mostly empty space' framing is disputed by physicists and the payoff (Pauli exclusion vs electric repulsion) cannot be told fairly without hedges a short cannot carry"
     }
    ]
   },
@@ -134,7 +144,7 @@
    "idea": "Compare clocks, gravity, and fast motion to show why time itself runs differently in orbit and near Earth. The payoff is that astronauts really do age a tiny bit differently, but not in the sci-fi way people imagine.",
    "hook": "Why do astronauts age differently?",
    "subarea": "Space / why it is like that",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -147,6 +157,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2026-12-25T15:04:53+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T15:22:57+00:00",
+     "status": "in_production",
+     "note": "video younger-in-orbit"
     }
    ]
   },
