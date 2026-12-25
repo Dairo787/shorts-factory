@@ -178,7 +178,7 @@
    "idea": "Show a pawn pointing at rent, then a second line for utilities, fees, and move-in costs stacking beside it. The payoff is a realistic first-month housing estimate that explains why “affordable rent” often isn’t affordable.",
    "hook": "The rent is never just the rent.",
    "subarea": "housing costs",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:47:26+00:00",
    "source": {
     "provider": "openai",
@@ -191,6 +191,16 @@
      "at": "2026-12-19T07:47:26+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074726"
+    },
+    {
+     "at": "2026-12-25T04:03:34+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T04:14:04+00:00",
+     "status": "in_production",
+     "note": "video cheaper-rent"
     }
    ]
   },
