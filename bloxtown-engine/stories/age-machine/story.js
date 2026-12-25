@@ -168,6 +168,7 @@ function racer(set, x, z) {
   for (const [a, b] of [[-3, 2.1], [3, 2.1], [-3, -2.1], [3, -2.1]]) { const w = cyl(g, dark, a, .95, b, .95, .6, { seg: 18 }); w.rotation.x = PI / 2; const h = cyl(g, white, a, .95, b + Math.sign(b) * .32, .4, .06, { seg: 12 }); h.rotation.x = PI / 2; }
   return g;
 }
+const gold = plastic('#f2c230', { rough: .3 });
 const notes = (set, n, m = cash) => [...Array(n)].map(() => box(sets[set], m, 0, 0, 0, 1.0, .08, .55, { cast: false }));
 const spray = (list, tt, t0, dur, from, to, h, step = .07) => list.forEach((b, i) => { const u = (tt - t0 - i * step) / dur, on = u >= 0 && u < 1; b.visible = on; if (on) { b.position.set(...hopP(from, [to[0] + ((i % 5) - 2) * .7, to[1], to[2] + (i % 3) * .4], u, h)); b.rotation.set(u * 5 + i, i, u * 3); } });
 // ------------------------------------------------------------ sets

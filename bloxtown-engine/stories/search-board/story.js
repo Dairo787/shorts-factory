@@ -158,8 +158,9 @@ function catAt(parent, x, z, ry = -.3) { const g = group(parent, x, 0, z); g.rot
 const homes = { rose: '#f2b8b0', leo: '#bfe0b2', me: '#a9d3e8', dad: '#f3d98b' };
 for (const [n, c] of Object.entries(homes)) { place(n); house(n, 0, -26, -1, { color: c, roof: '#4b4f5c' }); tree(n, -15, -23); tree(n, 15, -23); billboard(n, 0, 20.2, -23, 12.4, 5.2); }
 screen('rose', 'HOW TO STOP\nSNORING', 0, 20.2, -23, 12.4, 5.2, W(2, 'how') - .1, 1e9);
-screen('leo', 'DO FISH GET\nTHIRSTY?', 0, 20.2, -23, 12.4, 5.2, W(3, 'do') - .1, 1e9);
-screen('me', 'YOUR NAME\nTYPES HERE', 0, 20.2, -23, 12.4, 5.2, 0, L(2));
+screen('leo', 'DO FISH GET\nTHIRSTY?', 0, 20.2, -23, 12.4, 5.2, W(3, 'do') - .1, W(3, 'kids') - .1);
+screen('me', 'SEARCH\nHISTORY', 0, 20.2, -23, 12.4, 5.2, 0, W(1, 'boom') - .1);
+screen('me', 'WHY IS MY\nSOCK WET?', 0, 20.2, -23, 12.4, 5.2, W(1, 'boom') - .1, L(2));
 screen('me', 'HOW TO GLUE\nA VASE', 0, 20.2, -23, 12.4, 5.2, L(7), W(8, 'silly'));
 const sillyT = [['DO DUCKS\nHAVE KNEES?', 0], ['WHY IS\nSOUP WET?', 1], ['CAN A CAT\nBE MAYOR?', 2]];
 for (const [t, i] of sillyT) screen('me', t, 0, 20.2, -23, 12.4, 5.2, W(8, 'silly') + i * .55, i === 2 ? W(9, 'board') - .2 : W(8, 'silly') + (i + 1) * .55);
@@ -168,7 +169,7 @@ screen('dad', 'IS IT WRONG TO\nBLAME THE DOG?', 0, 20.2, -23, 12.4, 5.2, L(13), 
 // dog house with its own tiny board
 place('yard'); house('yard', -16, -30, -1, { color: '#f3d98b' }); tree('yard', 11, -18);
 { const s = sets.yard, m = plastic('#c9553f'); box(s, m, 1.6, 1.7, -13, 4.4, 3.4, 3.6); for (const sx of [-1, 1]) { const r = box(s, plastic('#4b4f5c'), 1.6 + sx * 1.15, 4.0, -13, 2.9, .3, 4.0); r.rotation.z = -sx * .62; } box(s, dark, 1.6, 1.3, -11.18, 2.0, 2.4, .1, { cast: false }); box(s, dark, 1.6, 5.4, -12.4, 5.6, 2.7, .25); box(s, dark, 1.6, 4.5, -12.5, .3, 1.2, .3); }
-screen('yard', 'HOW TO BLAME\nTHE CAT', 1.6, 5.5, -12.2, 5.2, 2.4, W(15, 'how') - .15, 1e9);
+screen('yard', 'HOW TO BLAME\nTHE CAT', 1.6, 5.5, -12.2, 5.2, 2.4, W(15, 'how') - .15, L(16));
 dogAt(sets.yard, -2.2, -10.8, .5); const cat = catAt(sets.yard, 5.4, -10.6, -.5);
 interior('bed', '#4a4f86', '#8a6a4a'); { const s = sets.bed; windowAt('bed', 7, 7.4, '#8a6ad0'); box(s, wood, -2, .8, -5, 8, 1.0, 4); box(s, plastic('#f4f1ea', { rough: 1 }), -2, 1.55, -5, 7.8, .6, 3.8); box(s, wood, -6.2, 2.2, -5, .4, 3.2, 4.2); box(s, white, -5, 2.1, -5, 1.6, .5, 2.6); table('bed', 5.4, -4.4, 3.4, 2.6); }
 const blanket = group(sets.bed, -1.6, 2.1, -4.6); { const m = plastic('#d8567a', { rough: 1 }); box(blanket, m, 0, 1.7, -1.3, 4.6, 3.8, .5); box(blanket, m, 0, 3.7, -.2, 4.6, .45, 2.7); for (const s of [-1, 1]) box(blanket, m, s * 2.3, 1.7, -.2, .45, 3.8, 2.7); }
@@ -226,12 +227,12 @@ S(W(3, 'goldfish') - .1, 'leo', { fit: ['leo', anchor('leo', 2.2, 2.6, -11, 6, 4
 S(L(4), 'liv', { fit: ['B', anchor('liv', -3, 4.4, -4.4, 6, 5)], yaw: 0, height: 1.6, fov: 42, move: 'push' }, { tag: 'never search anything' });
 S(L(5), 'liv', { fit: ['B', anchor('liv', -.6, 3.4, -3.6, 6, 6)], yaw: 0, height: 3.6, fov: 44, move: 'push' }, { tag: 'broke the vase' });
 S(W(5, 'vase') - .1, 'liv', { pos: [0, 7.5, 8], look: [-.2, 1.6, -3], pos2: [0, 7, 7], fov: 42 }, { tag: 'pieces' });
-S(L(6), 'bed', { fit: ['B', anchor('bed', -1.6, 4.4, -4.6, 7, 6)], yaw: 0, height: 1.0, fov: 44, move: 'push' }, { look: 'night', tag: 'under the blanket' });
+S(L(6), 'bed', { fit: ['B', anchor('bed', -1.6, 4.4, -4.6, 7, 6)], yaw: 0, height: 1.0, fov: 44, move: 'push' }, { tag: 'under the blanket' });
 S(L(7), 'me', over('me', 'B'), { look: 'night', tag: 'the board lights up' });
 S(L(8), 'me', { fit: ['B', anchor('me', -2.8, 4, -11, 5, 6)], yaw: -12, height: 1.0, fov: 42, move: 'push' }, { look: 'night', tag: 'typing fast' });
 S(W(8, 'silly') + .7, 'me', over('me', 'B'), { look: 'night', tag: 'silly searches' });
 S(L(9), 'me', over('me', 'B', ['mom']), { look: 'night', tag: "mom's board" });
-S(L(10), 'me', { fit: [anchor('me', 0, 20.2, -23, 13, 5.8)], yaw: 0, height: -4, fov: 44, move: 'push' }, { look: 'night', tag: 'where to buy the same vase' });
+S(L(10), 'me', { fit: [anchor('me', 0, 15, -23, 13, 16)], yaw: 0, height: -2, fov: 44, move: 'push' }, { look: 'night', tag: 'where to buy the same vase' });
 S(L(11), 'me', { fit: ['B', 'mom', anchor('me', .2, 4, -11, 8, 6)], yaw: 0, height: 1.4, fov: 46, move: 'push' }, { look: 'night', tag: 'she broke the real one' });
 S(L(12), 'dad', { fit: ['B', 'dad', anchor('dad', -.9, 4.4, -11, 9, 6)], yaw: 0, height: 1.4, fov: 46, move: 'push' }, { look: 'night', tag: 'find dad' });
 S(L(13), 'dad', over('dad', 'dad', ['B']), { look: 'night', tag: 'blame the dog' });

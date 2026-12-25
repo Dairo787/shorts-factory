@@ -144,10 +144,10 @@ const shooter = (each) => (time, set, cam, o = {}) => shot({ t: placed.find((p) 
 // ------------------------------------------------------------ props
 const { cue } = window.BT;
 const gold = plastic('#f2c230', { rough: .3 });
-function mansion(set, x, z) {
-  const h = window.BT.house(set, x, z, -1, { w: 18, color: '#f6efe0', roof: '#d9a52a', door: '#6a3fa8' }); h.g.scale.setScalar(1.15);
-  for (const s of [-1, 1]) { cyl(sets[set], white, x + s * 12.5, 9, z - 6, 3.0, 18, { seg: 20 }); cyl(sets[set], gold, x + s * 12.5, 21, z - 6, .05, 6, { r2: 3.6, seg: 20 });
-    for (const y of [6, 12]) box(sets[set], plastic('#7fc3ff', { emissive: '#7fc3ff', ei: .25 }), x + s * 12.5, y, z - 2.9, 1.8, 2.4, .2, { cast: false }); }
+function mansion(set, x, z, k = 1.15, t = 12.5) {
+  const h = window.BT.house(set, x, z, -1, { w: 18, color: '#f6efe0', roof: '#d9a52a', door: '#6a3fa8' }); h.g.scale.setScalar(k);
+  for (const s of [-1, 1]) { cyl(sets[set], white, x + s * t, 9, z - 6, 3.0, 18, { seg: 20 }); cyl(sets[set], gold, x + s * t, 21, z - 6, .05, 6, { r2: 3.6, seg: 20 });
+    for (const y of [6, 12]) box(sets[set], plastic('#7fc3ff', { emissive: '#7fc3ff', ei: .25 }), x + s * t, y, z - 2.9, 1.8, 2.4, .2, { cast: false }); }
   return h;
 }
 function pool(set, x, z) { box(sets[set], white, x, .2, z, 8.6, .4, 5.2, { cast: false }); box(sets[set], plastic('#35c3ee', { rough: .1, emissive: '#1a8fc0', ei: .3 }), x, .42, z, 7.6, .06, 4.4, { cast: false }); }
@@ -168,14 +168,14 @@ function school(set) {
 }
 function cardOn(arm) { const g = group(arm, 0, -1.3, .5); box(g, white, 0, 0, 0, 1.0, 1.3, .08); for (let i = 0; i < 4; i++) box(g, flat(i ? '#8a8f9a' : '#d8262a'), 0, .4 - i * .25, .06, .7, .09, .01, { cast: false }); return g; }
 // ------------------------------------------------------------ sets
-place('hk'); const bigH = mansion('hk', -11, -27); const smallH = window.BT.house('hk', 13, -24, -1, { w: 12, color: '#7fb2e8', roof: '#4b4f5c' }); smallH.g.scale.setScalar(.68);
+place('hk'); mansion('hk', -8, -28, .75, 8); const smallH = window.BT.house('hk', 9, -24, -1, { w: 12, color: '#7fb2e8', roof: '#4b4f5c' }); smallH.g.scale.setScalar(.6);
 for (const x of [-34, 32]) tree('hk', x, -20);
 place('grow'); const growH = window.BT.house('grow', 0, -24, -1, { color: '#f3d98b', roof: '#9b2f2a' }); tree('grow', -17, -22); tree('grow', 17, -22);
 place('man'); mansion('man', 0, -28); pool('man', 4.6, -11); for (const x of [-26, 26]) tree('man', x, -22);
 place('blue'); const blueH = window.BT.house('blue', 0, -22, -1, { w: 12, color: '#7fb2e8' }); blueH.g.scale.setScalar(.7); tree('blue', -12, -20); tree('blue', 12, -20);
-interior('cl', '#bfe0b2', '#a07a50'); { const s = sets.cl; box(s, plastic('#2f5a3a'), 0, 9.6, -11.6, 13, 5.2, .2); const g = board(s, 'SPELLING TEST', 9, 1.8, { bg: '#f7f4ee' }); g.position.set(0, 10.6, -11.4); table('cl', -3.6, -5, 4.6, 2.6); table('cl', 3.6, -5, 4.6, 2.6); }
+interior('cl', '#bfe0b2', '#a07a50'); { const s = sets.cl; box(s, plastic('#2f5a3a'), 0, 9.6, -11.6, 13, 5.2, .2); const g = board(s, 'SPELLING TEST', 6, 1.8, { bg: '#f7f4ee' }); g.position.set(0, 10.6, -11.4); table('cl', -3.6, -5, 4.6, 2.6); table('cl', 3.6, -5, 4.6, 2.6); }
 place('camp'); const schoolSign = school('camp'); const campTent = tent('camp', 0, -15, 8, 5.6, 6); const campHouse = window.BT.house('camp', 0, -19, -1, { w: 12, color: '#7fb2e8' }); campHouse.g.scale.setScalar(.7); campHouse.g.visible = false;
-place('may'); mansion('may', 0, -30); { const g = board(sets.may, 'MAYOR BELL', 7.4, 1.9, { bg: '#fff6e0', ink: '#6a3fa8' }); g.position.set(5.8, 4.2, -11.5); box(sets.may, wood, 5.8, 1.8, -11.6, .35, 3.6, .3); }
+place('may'); mansion('may', 0, -30); const gate = group(sets.may, 0, 0, -11.6); { const g = board(gate, 'MAYOR BELL', 7, 1.9, { bg: '#fff6e0', ink: '#6a3fa8' }); g.position.set(0, 11.4, .1); box(gate, wood, 0, 10.2, 0, 12.4, .4, .3); for (const s of [-1, 1]) box(gate, wood, s * 6, 5.1, 0, .4, 10.2, .4); }
 interior('lib', '#8a6a4a', '#5a4030'); { const s = sets.lib; const cols = ['#d8262a', '#2f6fd8', '#3fae5a', '#d9b24a', '#8a6ad0', '#e8782a'];
   for (const y of [2.4, 5.2, 8, 10.8]) { box(s, wood, 0, y - 1.2, -10.9, 24, .3, 1.4); for (let i = 0; i < 40; i++) { const hh = 1.5 + (i * 7 % 5) * .12; box(s, plastic(cols[(i * 5 + Math.round(y)) % 6]), -11.4 + i * .585, y - 1.05 + hh / 2, -10.9, .46, hh, 1.0, { cast: false }); } }
   table('lib', 0, -3, 8, 2.8); }
@@ -184,7 +184,7 @@ interior('hall', '#7a2f3f', '#6e4a2e'); const flames = [];
   for (let i = 0; i < 7; i++) flames.push(cyl(s, flat(['#ffb02a', '#ff6a1a', '#ffd84a'][i % 3]), -6.8 + i * .47, 1.5, -10.0, .02, 1.6, { r2: .28, seg: 8, cast: false }));
   windowAt('hall', 7.2, 8, '#d9b24a'); table('hall', 2.6, -2.6, 5.4, 2.8);
   cyl(s, white, 3.4, 2.95, -2.6, 1.0, .7, { seg: 24 }); cyl(s, plastic('#ff9ac0'), 3.4, 3.38, -2.6, 1.02, .18, { seg: 24 }); cyl(s, plastic('#d8262a'), 3.4, 3.8, -2.6, .08, .7, { seg: 8 }); sph(s, flat('#ffd84a'), 3.4, 4.25, -2.6, .14, { seg: 8 }); }
-place('nt'); const bigTent = tent('nt', 0, -13, 15, 9, 10); school('nt').visible = true;
+place('nt'); const bigTent = tent('nt', 0, -13, 15, 9, 10); school('nt').visible = false;
 // ------------------------------------------------------------ cast
 const B = hero();
 const max = person('max', { skin: 'light', shirt: '#3fae5a', shirtStyle: 'hoodie', pants: '#2f3a52', shoes: '#f4f1ea', hair: 'curly', hairColor: '#c8642a', glasses: true, scale: .84 });
@@ -198,9 +198,9 @@ const books = [0, 1].map((i) => { const g = group(sets.camp, i ? 1.3 : -1.3, .2,
 const torch = group(sets.camp, 0, .3, -10.8); { cyl(torch, plastic('#2a2a2e'), 0, .3, 0, .22, .9, { seg: 10 }); glow(torch, 0, 1.2, 0, 5.5, '#ffe6a0'); }
 // ------------------------------------------------------------ cards over heads
 const good = { bg: '#2f9a4a', ink: '#ffffff', edge: '#ffffff' }, bad = { bg: '#e0262a', ink: '#ffffff', edge: '#ffffff' }, paper = { bg: '#ffffff', ink: '#d8262a', edge: '#22232b' };
-float('hk', 'max', 'A+', 0, L(1), { ...good, w: 2.8, h: 2.0, dy: 7.6 }); float('hk', 'B', 'C', 0, L(1), { ...paper, w: 2.4, h: 2.0, dy: 7.5 });
-float('grow', 'max', 'A+', W(1, 'boom'), L(2), { ...good, w: 3.0, h: 2.1, dy: 7.6 });
-float('man', 'max', 'A+', L(2), L(3), { ...good, w: 2.8, h: 2.0, dy: 7.6 }); float('blue', 'B', 'C', L(3), L(4), { ...paper, w: 2.4, h: 2.0, dy: 7.5 });
+float('hk', 'max', 'A+', 0, L(1), { ...good, w: 2.8, h: 2.0, dy: 9 }); float('hk', 'B', 'C', 0, L(1), { ...paper, w: 2.4, h: 2.0, dy: 9 });
+float('grow', 'max', 'A+', W(1, 'test'), L(2), { ...good, w: 3.0, h: 2.1, dy: 10.6 });
+float('man', 'max', 'A+', L(2), L(3), { ...good, w: 2.8, h: 2.0, dy: 10.6 }); float('blue', 'B', 'C', L(3), L(4), { ...paper, w: 2.4, h: 2.0, dy: 7.5 });
 float('cl', 'B', 'F', W(4, 'failed'), L(5), { ...bad, w: 2.6, h: 2.4, dy: 7.6 });
 float('camp', 'B', 'A+', W(7, 'perfect'), L(8), { ...good, w: 3.0, h: 2.1, dy: 7.5 });
 float('lib', 'max', 'REPORT CARD\nMAYOR BELL', L(9), L(10), { ...paper, w: 5.2, h: 2.4, dy: 7.9 });
@@ -210,7 +210,7 @@ float('hall', 'gran', "MOM'S CARD\nF F F F F", W(12, 'waving'), L(14), { ...pape
 const zzz = bubble('nt', 'Zzz', 2.7, 7.4, -9.4, 3.4, W(14, 'snored'), L(15));
 // ------------------------------------------------------------ action
 act(max, [...hidden('hk', [-4.2, -11], 8, L(0)), { t: L(0), do: 'cheer', face: 'grin' },
-  put('grow', W(1, 'boom') - .05, [-3.4, -12], 10), { t: W(1, 'boom') - .05, do: 'cheer', face: 'laugh' },
+  put('grow', L(1), [-3.4, -12], 10), { t: L(1), do: 'idle', face: 'hopeful' }, { t: W(1, 'boom') - .05, do: 'cheer', face: 'laugh' },
   put('man', L(2), [-3.4, -10], 14), { t: L(2), do: 'wave', face: 'grin' }, gone(L(3)),
   put('camp', L(6), [2.3, -10.2], -35), { t: L(6), do: 'sit', drop: .6, face: 'determined' }, gone(L(7)),
   put('camp', W(7, 'tent'), [5.4, -10.6], -15), { t: W(7, 'tent'), do: 'cheer', face: 'grin' },
@@ -246,31 +246,32 @@ function tick(tt, s) {
   books.forEach((b) => { b.visible = win(tt, L(6), L(7)); }); torch.visible = win(tt, L(6), L(7));
   maxCard.visible = win(tt, L(9), L(11)); granCard.visible = win(tt, W(12, 'waving'), L(14)); teachCard.visible = win(tt, L(4), L(5));
   flames.forEach((f, i) => { f.scale.y = .7 + .5 * Math.abs(Math.sin(tt * 9 + i * 2)); });
+  schoolSign.visible = win(tt, L(5), L(7)); gate.visible = tt < W(11, 'my') - .05;
   tickFloats(tt, s);
 }
 const S = shooter(tick);
-S(0, 'hk', { fit: ['max', 'B', anchor('hk', .2, 8.6, -11, 12.6, 4.6)], yaw: 0, height: 1.6, fov: 50, move: 'push' }, { tag: 'hook: A+ and C, big and small house' });
+S(0, 'hk', { pos: [-1, 9, 30], look: [-1, 8.4, -20], pos2: [-1, 8.8, 27], fov: 54 }, { tag: 'hook: A+ and C, big and small house' });
 S(L(1), 'grow', { pos: [0, 9, 17], look: [0, 6.6, -18], pos2: [0, 9, 15.5], fov: 50 }, { tag: 'ace a test' });
 S(W(1, 'boom') - .05, 'grow', { pos: [0, 10, 25], look: [0, 8, -20], pos2: [0, 10.4, 23], fov: 52 }, { tag: 'the house grows' });
 S(L(2), 'man', { pos: [0, 9, 22], look: [0, 8, -20], pos2: [0, 8.6, 19], fov: 52 }, { tag: 'Max, mansion and pool' });
 S(L(3), 'blue', { fit: ['B', anchor('blue', .2, 7.0, -14, 11, 6)], yaw: -6, height: 2.2, fov: 46, move: 'push' }, { tag: 'the little blue house' });
 S(L(4), 'cl', { fit: ['B', 'teacher', anchor('cl', .9, 6.8, -2.4, 7, 2)], yaw: 0, height: 1.6, fov: 44, move: 'push' }, { tag: 'spelling test' });
-S(W(4, 'failed'), 'cl', { fit: ['B', anchor('cl', -1.2, 7.4, -1.6, 3.6, 3.0)], yaw: 8, height: .8, fov: 40, move: 'push' }, { tag: 'F' });
+S(W(4, 'failed'), 'cl', { fit: ['B', anchor('cl', -1.2, 7.4, -1.6, 3.6, 3.0)], yaw: 0, height: .8, fov: 40, move: 'push' }, { tag: 'F' });
 S(L(5), 'camp', { fit: ['B', 'mom', schoolSign, anchor('camp', 0, 3, -15, 9, 6)], yaw: 0, height: 3.4, fov: 50, move: 'push' }, { tag: 'a tent behind the school' });
-S(L(6), 'camp', { fit: ['B', 'max', anchor('camp', 0, 3.6, -13, 8, 4)], yaw: 0, height: 3.4, fov: 44, move: 'push' }, { look: 'night', tag: 'studying by flashlight' });
+S(L(6), 'camp', { fit: ['B', 'max', anchor('camp', 0, 3.6, -13, 8, 4)], yaw: 0, height: 3.4, fov: 44, move: 'push' }, { look: 'sunset', tag: 'studying by flashlight' });
 S(L(7), 'camp', { fit: ['B', anchor('camp', -3.2, 7.2, -10.2, 4, 2.6)], yaw: 8, height: 1.0, fov: 42, move: 'push' }, { tag: 'perfect score' });
 S(W(7, 'tent') - .05, 'camp', { fit: ['B', 'max', anchor('camp', 0, 7, -18, 12, 8)], yaw: 0, height: 2.4, fov: 50, move: 'push' }, { tag: 'the tent grows into a house' });
 S(L(8), 'may', { pos: [0, 8, 22], look: [0, 8.6, -20], pos2: [0, 8, 18], fov: 54 }, { tag: 'the biggest one: the mayor' });
-S(L(9), 'lib', { fit: ['B', 'max', anchor('lib', 0, 7.6, -6, 7.6, 3)], yaw: 0, height: 1.6, fov: 44, move: 'push' }, { tag: 'the report card' });
+S(L(9), 'lib', { fit: ['B', 'max', anchor('lib', .6, 7.6, -6, 9.6, 3)], yaw: 0, height: 1.6, fov: 44, move: 'push' }, { tag: 'the report card' });
 S(L(10), 'lib', { fit: ['max', anchor('lib', 2.2, 8.4, -6, 5, 4)], yaw: -6, height: .8, fov: 40, move: 'push' }, { tag: 'failed every class' });
 S(L(11), 'camp', { fit: ['mayor', anchor('camp', 0, 4.8, -11, 8.4, 7)], yaw: 0, height: 2.6, fov: 46, move: 'push' }, { tag: 'the mayor in the tent' });
 S(W(11, 'my') - .05, 'may', { fit: ['B', 'mom', 'max', anchor('may', -.4, 9, -20, 14, 9)], yaw: 0, height: 2.6, fov: 52, move: 'push' }, { tag: 'my family in his mansion' });
 S(L(12), 'hall', { fit: ['B', anchor('hall', -1.4, 4.2, -6, 11, 5)], yaw: 0, height: 2.6, fov: 46, move: 'push' }, { tag: 'cake by the fireplace' });
 S(W(12, 'waving') - .1, 'hall', { fit: ['gran', 'B', anchor('hall', -2.6, 8.4, -5.6, 5.4, 3)], yaw: 4, height: 1.4, fov: 44, move: 'push' }, { tag: "grandma with mom's card" });
 S(L(13), 'hall', { fit: ['gran', 'mom', anchor('hall', -2.6, 8.4, -5.6, 5.4, 3)], yaw: -4, height: 1.2, fov: 44, move: 'push' }, { tag: 'even worse' });
-S(L(14), 'nt', { pos: [0, 12.5, 7], look: [0, 1.6, -13], pos2: [0, 11.6, 5.4], fov: 46 }, { look: 'night', tag: 'three in the tent' });
-S(W(14, 'snored') - .05, 'nt', { fit: [zzz, anchor('nt', 1.8, 2.6, -11.6, 7, 3)], yaw: 0, height: 5, fov: 44, move: 'push' }, { look: 'night', tag: 'the mayor snores' });
-S(L(15), 'nt', { fit: ['B', anchor('nt', 0, 4.4, -13, 12, 7)], yaw: 0, height: 1.4, fov: 46, move: 'push' }, { look: 'sunset', tag: 'B asks the viewer' });
+S(L(14), 'nt', { pos: [0, 12.5, 7], look: [0, 1.6, -13], pos2: [0, 11.6, 5.4], fov: 46 }, { look: 'sunset', tag: 'three in the tent' });
+S(W(14, 'snored') - .05, 'nt', { fit: [zzz, anchor('nt', 1.8, 2.6, -11.6, 7, 3)], yaw: 0, height: 5, fov: 44, move: 'push' }, { look: 'sunset', tag: 'the mayor snores' });
+S(L(15), 'nt', { on: 'B', at: 'chest', size: 'full', zoom: 1.15, side: 0, move: 'push', amt: .06, height: .8, lookY: .2 }, { look: 'sunset', tag: 'B asks the viewer' });
 // ------------------------------------------------------------ sound effects
 cue(W(1, 'boom'), 'poof', { db: -7 });
 cue(W(4, 'failed'), 'paper', { db: -9 });
