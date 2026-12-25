@@ -1,0 +1,799 @@
+{
+ "words": [
+  {
+   "w": "To",
+   "s": 0.0,
+   "e": 0.12,
+   "line": 0
+  },
+  {
+   "w": "test",
+   "s": 0.12,
+   "e": 0.41,
+   "line": 0
+  },
+  {
+   "w": "the",
+   "s": 0.41,
+   "e": 0.48,
+   "line": 0
+  },
+  {
+   "w": "Sydney",
+   "s": 0.48,
+   "e": 0.8,
+   "line": 0
+  },
+  {
+   "w": "Harbour",
+   "s": 0.8,
+   "e": 1.12,
+   "line": 0
+  },
+  {
+   "w": "Bridge,",
+   "s": 1.12,
+   "e": 1.59,
+   "line": 0
+  },
+  {
+   "w": "engineers",
+   "s": 1.74,
+   "e": 2.24,
+   "line": 0
+  },
+  {
+   "w": "parked",
+   "s": 2.24,
+   "e": 2.54,
+   "line": 0
+  },
+  {
+   "w": "steam",
+   "s": 2.54,
+   "e": 2.88,
+   "line": 0
+  },
+  {
+   "w": "locomotives",
+   "s": 2.88,
+   "e": 3.5,
+   "line": 0
+  },
+  {
+   "w": "on",
+   "s": 3.5,
+   "e": 3.61,
+   "line": 0
+  },
+  {
+   "w": "its",
+   "s": 3.61,
+   "e": 3.74,
+   "line": 0
+  },
+  {
+   "w": "tracks.",
+   "s": 3.74,
+   "e": 4.25,
+   "line": 0
+  },
+  {
+   "w": "They",
+   "s": 4.66,
+   "e": 4.82,
+   "line": 1
+  },
+  {
+   "w": "were",
+   "s": 4.82,
+   "e": 4.96,
+   "line": 1
+  },
+  {
+   "w": "old",
+   "s": 4.96,
+   "e": 5.22,
+   "line": 1
+  },
+  {
+   "w": "engines,",
+   "s": 5.22,
+   "e": 5.76,
+   "line": 1
+  },
+  {
+   "w": "towed",
+   "s": 5.82,
+   "e": 6.11,
+   "line": 1
+  },
+  {
+   "w": "in",
+   "s": 6.11,
+   "e": 6.23,
+   "line": 1
+  },
+  {
+   "w": "from",
+   "s": 6.23,
+   "e": 6.39,
+   "line": 1
+  },
+  {
+   "w": "storage.",
+   "s": 6.39,
+   "e": 6.98,
+   "line": 1
+  },
+  {
+   "w": "It",
+   "s": 7.22,
+   "e": 7.35,
+   "line": 2
+  },
+  {
+   "w": "was",
+   "s": 7.35,
+   "e": 7.53,
+   "line": 2
+  },
+  {
+   "w": "early",
+   "s": 7.53,
+   "e": 7.81,
+   "line": 2
+  },
+  {
+   "w": "nineteen",
+   "s": 7.81,
+   "e": 8.19,
+   "line": 2
+  },
+  {
+   "w": "thirty-two,",
+   "s": 8.19,
+   "e": 8.82,
+   "line": 2
+  },
+  {
+   "w": "and",
+   "s": 8.94,
+   "e": 9.15,
+   "line": 2
+  },
+  {
+   "w": "the",
+   "s": 9.15,
+   "e": 9.21,
+   "line": 2
+  },
+  {
+   "w": "bridge",
+   "s": 9.21,
+   "e": 9.5,
+   "line": 2
+  },
+  {
+   "w": "was",
+   "s": 9.5,
+   "e": 9.61,
+   "line": 2
+  },
+  {
+   "w": "still",
+   "s": 9.61,
+   "e": 9.84,
+   "line": 2
+  },
+  {
+   "w": "closed",
+   "s": 9.84,
+   "e": 10.23,
+   "line": 2
+  },
+  {
+   "w": "to",
+   "s": 10.23,
+   "e": 10.3,
+   "line": 2
+  },
+  {
+   "w": "traffic.",
+   "s": 10.3,
+   "e": 10.88,
+   "line": 2
+  },
+  {
+   "w": "The",
+   "s": 11.14,
+   "e": 11.25,
+   "line": 3
+  },
+  {
+   "w": "first",
+   "s": 11.25,
+   "e": 11.58,
+   "line": 3
+  },
+  {
+   "w": "load",
+   "s": 11.58,
+   "e": 11.82,
+   "line": 3
+  },
+  {
+   "w": "spread",
+   "s": 11.82,
+   "e": 12.08,
+   "line": 3
+  },
+  {
+   "w": "a",
+   "s": 12.08,
+   "e": 12.11,
+   "line": 3
+  },
+  {
+   "w": "few",
+   "s": 12.11,
+   "e": 12.42,
+   "line": 3
+  },
+  {
+   "w": "engines",
+   "s": 12.42,
+   "e": 12.77,
+   "line": 3
+  },
+  {
+   "w": "across",
+   "s": 12.77,
+   "e": 13.16,
+   "line": 3
+  },
+  {
+   "w": "every",
+   "s": 13.16,
+   "e": 13.42,
+   "line": 3
+  },
+  {
+   "w": "track.",
+   "s": 13.42,
+   "e": 13.9,
+   "line": 3
+  },
+  {
+   "w": "Over",
+   "s": 14.23,
+   "e": 14.46,
+   "line": 4
+  },
+  {
+   "w": "the",
+   "s": 14.46,
+   "e": 14.52,
+   "line": 4
+  },
+  {
+   "w": "following",
+   "s": 14.52,
+   "e": 14.96,
+   "line": 4
+  },
+  {
+   "w": "weeks,",
+   "s": 14.96,
+   "e": 15.39,
+   "line": 4
+  },
+  {
+   "w": "more",
+   "s": 15.43,
+   "e": 15.71,
+   "line": 4
+  },
+  {
+   "w": "and",
+   "s": 15.71,
+   "e": 15.8,
+   "line": 4
+  },
+  {
+   "w": "more",
+   "s": 15.8,
+   "e": 16.0,
+   "line": 4
+  },
+  {
+   "w": "locomotives",
+   "s": 16.0,
+   "e": 16.62,
+   "line": 4
+  },
+  {
+   "w": "rolled",
+   "s": 16.62,
+   "e": 16.91,
+   "line": 4
+  },
+  {
+   "w": "on,",
+   "s": 16.91,
+   "e": 17.25,
+   "line": 4
+  },
+  {
+   "w": "coupled",
+   "s": 17.35,
+   "e": 17.7,
+   "line": 4
+  },
+  {
+   "w": "end",
+   "s": 17.7,
+   "e": 17.88,
+   "line": 4
+  },
+  {
+   "w": "to",
+   "s": 17.88,
+   "e": 18.04,
+   "line": 4
+  },
+  {
+   "w": "end.",
+   "s": 18.04,
+   "e": 18.38,
+   "line": 4
+  },
+  {
+   "w": "Records",
+   "s": 18.61,
+   "e": 19.03,
+   "line": 5
+  },
+  {
+   "w": "disagree",
+   "s": 19.03,
+   "e": 19.51,
+   "line": 5
+  },
+  {
+   "w": "on",
+   "s": 19.51,
+   "e": 19.64,
+   "line": 5
+  },
+  {
+   "w": "how",
+   "s": 19.64,
+   "e": 19.85,
+   "line": 5
+  },
+  {
+   "w": "many",
+   "s": 19.85,
+   "e": 20.06,
+   "line": 5
+  },
+  {
+   "w": "engines",
+   "s": 20.06,
+   "e": 20.45,
+   "line": 5
+  },
+  {
+   "w": "were",
+   "s": 20.45,
+   "e": 20.56,
+   "line": 5
+  },
+  {
+   "w": "used,",
+   "s": 20.56,
+   "e": 21.06,
+   "line": 5
+  },
+  {
+   "w": "from",
+   "s": 21.11,
+   "e": 21.33,
+   "line": 5
+  },
+  {
+   "w": "seventy-two",
+   "s": 21.33,
+   "e": 21.91,
+   "line": 5
+  },
+  {
+   "w": "to",
+   "s": 21.91,
+   "e": 21.98,
+   "line": 5
+  },
+  {
+   "w": "ninety-six.",
+   "s": 21.98,
+   "e": 22.8,
+   "line": 5
+  },
+  {
+   "w": "Either",
+   "s": 23.03,
+   "e": 23.29,
+   "line": 6
+  },
+  {
+   "w": "way,",
+   "s": 23.29,
+   "e": 23.64,
+   "line": 6
+  },
+  {
+   "w": "the",
+   "s": 23.7,
+   "e": 23.8,
+   "line": 6
+  },
+  {
+   "w": "heaviest",
+   "s": 23.8,
+   "e": 24.26,
+   "line": 6
+  },
+  {
+   "w": "load",
+   "s": 24.26,
+   "e": 24.54,
+   "line": 6
+  },
+  {
+   "w": "was",
+   "s": 24.54,
+   "e": 24.73,
+   "line": 6
+  },
+  {
+   "w": "well",
+   "s": 24.73,
+   "e": 24.98,
+   "line": 6
+  },
+  {
+   "w": "over",
+   "s": 24.98,
+   "e": 25.2,
+   "line": 6
+  },
+  {
+   "w": "what",
+   "s": 25.2,
+   "e": 25.36,
+   "line": 6
+  },
+  {
+   "w": "the",
+   "s": 25.36,
+   "e": 25.44,
+   "line": 6
+  },
+  {
+   "w": "bridge",
+   "s": 25.44,
+   "e": 25.78,
+   "line": 6
+  },
+  {
+   "w": "was",
+   "s": 25.78,
+   "e": 25.91,
+   "line": 6
+  },
+  {
+   "w": "designed",
+   "s": 25.91,
+   "e": 26.3,
+   "line": 6
+  },
+  {
+   "w": "to",
+   "s": 26.3,
+   "e": 26.37,
+   "line": 6
+  },
+  {
+   "w": "carry.",
+   "s": 26.37,
+   "e": 26.82,
+   "line": 6
+  },
+  {
+   "w": "Then",
+   "s": 27.01,
+   "e": 27.18,
+   "line": 7
+  },
+  {
+   "w": "the",
+   "s": 27.18,
+   "e": 27.26,
+   "line": 7
+  },
+  {
+   "w": "final",
+   "s": 27.26,
+   "e": 27.62,
+   "line": 7
+  },
+  {
+   "w": "test",
+   "s": 27.62,
+   "e": 28.0,
+   "line": 7
+  },
+  {
+   "w": "left",
+   "s": 28.0,
+   "e": 28.2,
+   "line": 7
+  },
+  {
+   "w": "the",
+   "s": 28.2,
+   "e": 28.32,
+   "line": 7
+  },
+  {
+   "w": "engines",
+   "s": 28.32,
+   "e": 28.69,
+   "line": 7
+  },
+  {
+   "w": "standing",
+   "s": 28.69,
+   "e": 29.08,
+   "line": 7
+  },
+  {
+   "w": "there",
+   "s": 29.08,
+   "e": 29.25,
+   "line": 7
+  },
+  {
+   "w": "for",
+   "s": 29.25,
+   "e": 29.44,
+   "line": 7
+  },
+  {
+   "w": "eight",
+   "s": 29.44,
+   "e": 29.64,
+   "line": 7
+  },
+  {
+   "w": "days.",
+   "s": 29.64,
+   "e": 30.12,
+   "line": 7
+  },
+  {
+   "w": "The",
+   "s": 30.47,
+   "e": 30.56,
+   "line": 8
+  },
+  {
+   "w": "bridge",
+   "s": 30.56,
+   "e": 30.87,
+   "line": 8
+  },
+  {
+   "w": "held.",
+   "s": 30.87,
+   "e": 31.31,
+   "line": 8
+  },
+  {
+   "w": "A",
+   "s": 31.66,
+   "e": 31.74,
+   "line": 9
+  },
+  {
+   "w": "few",
+   "s": 31.74,
+   "e": 31.97,
+   "line": 9
+  },
+  {
+   "w": "weeks",
+   "s": 31.97,
+   "e": 32.22,
+   "line": 9
+  },
+  {
+   "w": "after",
+   "s": 32.22,
+   "e": 32.46,
+   "line": 9
+  },
+  {
+   "w": "the",
+   "s": 32.46,
+   "e": 32.57,
+   "line": 9
+  },
+  {
+   "w": "engines",
+   "s": 32.57,
+   "e": 32.95,
+   "line": 9
+  },
+  {
+   "w": "rolled",
+   "s": 32.95,
+   "e": 33.18,
+   "line": 9
+  },
+  {
+   "w": "away,",
+   "s": 33.18,
+   "e": 33.61,
+   "line": 9
+  },
+  {
+   "w": "the",
+   "s": 33.66,
+   "e": 33.76,
+   "line": 9
+  },
+  {
+   "w": "bridge",
+   "s": 33.76,
+   "e": 34.08,
+   "line": 9
+  },
+  {
+   "w": "opened.",
+   "s": 34.08,
+   "e": 34.51,
+   "line": 9
+  },
+  {
+   "w": "Trains",
+   "s": 34.83,
+   "e": 35.19,
+   "line": 10
+  },
+  {
+   "w": "still",
+   "s": 35.19,
+   "e": 35.42,
+   "line": 10
+  },
+  {
+   "w": "cross",
+   "s": 35.42,
+   "e": 35.75,
+   "line": 10
+  },
+  {
+   "w": "it",
+   "s": 35.75,
+   "e": 35.86,
+   "line": 10
+  },
+  {
+   "w": "today,",
+   "s": 35.86,
+   "e": 36.28,
+   "line": 10
+  },
+  {
+   "w": "on",
+   "s": 36.38,
+   "e": 36.54,
+   "line": 10
+  },
+  {
+   "w": "the",
+   "s": 36.54,
+   "e": 36.6,
+   "line": 10
+  },
+  {
+   "w": "tracks",
+   "s": 36.6,
+   "e": 36.98,
+   "line": 10
+  },
+  {
+   "w": "those",
+   "s": 36.98,
+   "e": 37.18,
+   "line": 10
+  },
+  {
+   "w": "old",
+   "s": 37.18,
+   "e": 37.37,
+   "line": 10
+  },
+  {
+   "w": "engines",
+   "s": 37.37,
+   "e": 37.72,
+   "line": 10
+  },
+  {
+   "w": "tested.",
+   "s": 37.72,
+   "e": 38.25,
+   "line": 10
+  }
+ ],
+ "lines": [
+  {
+   "text": "To test the Sydney Harbour Bridge, engineers parked steam locomotives on its tracks.",
+   "s": 0.0,
+   "e": 4.25
+  },
+  {
+   "text": "They were old engines, towed in from storage.",
+   "s": 4.66,
+   "e": 6.98
+  },
+  {
+   "text": "It was early nineteen thirty-two, and the bridge was still closed to traffic.",
+   "s": 7.22,
+   "e": 10.88
+  },
+  {
+   "text": "The first load spread a few engines across every track.",
+   "s": 11.14,
+   "e": 13.9
+  },
+  {
+   "text": "Over the following weeks, more and more locomotives rolled on, coupled end to end.",
+   "s": 14.23,
+   "e": 18.38
+  },
+  {
+   "text": "Records disagree on how many engines were used, from seventy-two to ninety-six.",
+   "s": 18.61,
+   "e": 22.8
+  },
+  {
+   "text": "Either way, the heaviest load was well over what the bridge was designed to carry.",
+   "s": 23.03,
+   "e": 26.82
+  },
+  {
+   "text": "Then the final test left the engines standing there for eight days.",
+   "s": 27.01,
+   "e": 30.12
+  },
+  {
+   "text": "The bridge held.",
+   "s": 30.47,
+   "e": 31.31
+  },
+  {
+   "text": "A few weeks after the engines rolled away, the bridge opened.",
+   "s": 31.66,
+   "e": 34.51
+  },
+  {
+   "text": "Trains still cross it today, on the tracks those old engines tested.",
+   "s": 34.83,
+   "e": 38.25
+  }
+ ]
+}

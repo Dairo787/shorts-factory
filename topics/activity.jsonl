@@ -598,3 +598,4 @@
 {"at": "2026-12-25T06:03:50+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0005 \"The Wall That Stops A Mountain From Falling Apart\" -> unused", "topic": "minecraft-0005"}
 {"at": "2026-12-25T06:03:50+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0008 \"Test 3: What Happens If The Bridge Gets One More Car?\" -> reserved", "topic": "minecraft-0008"}
 {"at": "2026-12-25T06:26:08+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0008 \"Test 3: What Happens If The Bridge Gets One More Car?\" -> in_production", "topic": "minecraft-0008"}
+{"at": "2026-12-25T08:04:48+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "minecraft", "message": "caption saved for bridge-tested-with-engines.mp4: \"Before the bridge opened, old steam locomotives put it to the test.\"", "usd": 0.00064}
