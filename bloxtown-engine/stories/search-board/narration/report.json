@@ -1,0 +1,418 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 5,
+ "takes": [
+  {
+   "dur": 48.012,
+   "wps": 4.29,
+   "wer": 0.0,
+   "gap": 0.54,
+   "runon": [
+    "off the board. It worked,",
+    "kid finds out. The vase",
+    "one last week. I was",
+    "find my dad. But his",
+    "blame the dog. Then a",
+    "the dog house. It said,",
+    "blame the cat. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.1,
+   "heard": "In this town, everyone can see your search history, type anything into your phone and boom, it lights up on a giant board over your house. My neighbor rose, searched how to stop snoring, and now the whole street knows, my best friend Leo searched, do fish get thirsty, and kids still bring his goldfish a glass of water. So I never search anything at all, but last night, I broke my mom's favorite vase. I hid under my blanket and typed how to glue a vase back together. My board lit up so bright that it woke the whole street. I searched silly things as fast as I could to push it off the board. It worked, but then my mom's board lit up. It said where to buy the same vase before my kid finds out the vase I broke was a cheap copy because she broke the real one last week I was so happy that I ran to find my dad But his board was already on and it said is it wrong to blame the dog then a tiny board lit up over the dog house It said how to blame the cat so tell me what would your board say?",
+   "seed": 1000,
+   "gen_s": 247.7,
+   "rtf": 5.16,
+   "tempo": 0.92,
+   "duration": 53.22,
+   "faults": [
+    "sentences run together: 'board. It' at 30.41 s, pause 10 ms (min 30)",
+    "sentences run together: 'dad. But' at 42.52 s, pause 0 ms (min 30)",
+    "sentences run together: 'dog. Then' at 46.52 s, pause 0 ms (min 30)",
+    "sentences run together: 'house. It' at 48.89 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 45.632,
+   "wps": 4.51,
+   "wer": 0.0,
+   "gap": 0.42,
+   "runon": [
+    "your search history. Type anything",
+    "board lit up. It said,"
+   ],
+   "rushed_lines": [
+    15
+   ],
+   "flags": [
+    "fast"
+   ],
+   "score": 1.9000000000000001,
+   "heard": "In this town, everyone can see your search history type, anything into your phone, and boom, it lights up on a giant board over your house. My neighbor rose, searched how to stop snoring, and now the whole street knows. My best friend Leo searched, do fish get thirsty, and kids still bring his goldfish a glass of water, so I never search anything at all. But last night I broke my mom's favorite vase. I hid under my blanket and typed how to glue a vase back together. My board lit up so bright that it woke the whole street. I searched silly things as fast as I could to push it off the board. It worked, but then my mom's board lit up. It said, where to buy the same vase before my kid finds out. The vase I broke was a cheap copy because she broke the real one last week. I was so happy that I ran to find my dad, but his board was already on. And it said, is it wrong to blame the dog? Then a tiny board lit up over the dog house? It said how to blame the cat. So tell me, what would your board say?",
+   "seed": 1001,
+   "gen_s": 410.3,
+   "rtf": 8.99,
+   "tempo": 0.92,
+   "duration": 50.63,
+   "faults": [
+    "hard pause inside a sentence: 'Type anything' at 2.44 s, 370 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 47.116,
+   "wps": 4.37,
+   "wer": 0.0,
+   "gap": 0.4,
+   "runon": [
+    "your search history. Type anything",
+    "mom's favorite vase. I hid",
+    "off the board. It worked,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.8999999999999999,
+   "heard": "In this town, everyone can see your search history type, anything into your phone, and boom, it lights up on a giant board over your house. My neighbor rose, searched how to stop snoring, and now the whole street knows, my best friend Leo searched do fish get thirsty, and kids still bring his goldfish a glass of water, so I never search anything at all. But last night, I broke my mom's favorite vase, I hid under my blanket, and typed how to glue a vase back together, my board lit up so bright that it woke the whole street. I searched silly things as fast as I could to push it off the board. It worked, but then my mom's board lit up. It said, where to buy the same vase before my kid finds out. The vase I broke was a cheap copy because she broke the real one last week. I was so happy that I ran to find my dad, but his board was already on. And it said, is it wrong to blame the dog, then a tiny board lit up over the dog house? It said, how to blame the cat, so tell me what would your board say?",
+   "seed": 1002,
+   "gen_s": 244.4,
+   "rtf": 5.19,
+   "tempo": 0.92,
+   "duration": 52.25,
+   "faults": [
+    "sentences run together: 'history. Type' at 2.41 s, pause 20 ms (min 30)",
+    "sentences run together: 'board. It' at 29.46 s, pause 0 ms (min 30)",
+    "sentences run together: 'dog. Then' at 45.56 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'It worked,' at 30.2 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 49.214,
+   "wps": 4.19,
+   "wer": 0.0,
+   "gap": 0.46,
+   "runon": [
+    "off the board. It worked,",
+    "kid finds out. The vase",
+    "one last week. I was",
+    "find my dad. But his",
+    "blame the dog. Then a",
+    "the dog house. It said,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.7999999999999998,
+   "heard": "In this town, everyone can see your search history. Type anything into your phone and boom, it lights up on a giant board over your house. My neighbor rose searched how to stop snoring, and now the whole street knows. My best friend Leo searched, do fish get thirsty, and kids still bring his goldfish a glass of water. So I never search anything at all, but last night I broke my mom's favorite vase. I hid under my blanket and typed how to glue a vase back together. My board lit up so bright that it woke the whole street. I searched silly things as fast as I could to push it off the board. It worked but then my mom's board lit up. It said where to buy the same vase before my kid finds out The vase I broke was a cheap copy because she broke the real one last week I was so happy that I ran to find my dad But his board was already on and it said is it wrong to blame the dog then a tiny board lit up over the dog house It said how to blame the cat. So tell me what would your board say?",
+   "seed": 1003,
+   "gen_s": 294.0,
+   "rtf": 5.97,
+   "tempo": 0.92,
+   "duration": 54.53,
+   "faults": [
+    "sentences run together: 'dad. But' at 43.37 s, pause 10 ms (min 30)",
+    "sentences run together: 'dog. Then' at 47.26 s, pause 0 ms (min 30)",
+    "sentences run together: 'house. It' at 49.67 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'It worked,' at 31.67 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 51.427,
+   "wps": 4.01,
+   "wer": 0.01,
+   "gap": 0.44,
+   "runon": [
+    "off the board. It worked,",
+    "board lit up. It said,"
+   ],
+   "rushed_lines": [
+    15
+   ],
+   "flags": [],
+   "score": 1.0,
+   "heard": "In this town, everyone can see your search history. Type anything into your phone, and boom, it lights up on a giant board over your house. My neighbor rose, searched how to stop snoring, and now the whole street knows. My best friend Leo searched Doofish get thirsty, and kids still bring his goldfish a glass of water. So I never search anything at all. But last night, I broke my mom's favorite vase. I hid under my blanket and typed how to glue a vase back together. My board lit up so bright that it woke the whole street. I searched silly things as fast as I could to push it off the board. It worked, but then my mom's board lit up, it said. Where to buy the same vase before my kid finds out. The vase I broke was a cheap copy, because she broke the real one last week. I was so happy that I ran to find my dad, but his board was already on. And it said, is it wrong to blame the dog, then a tiny board lit up over the dog house. It said how to blame the cat. So, tell me, what would your board say?",
+   "seed": 1004,
+   "gen_s": 265.3,
+   "rtf": 5.16,
+   "tempo": 0.929,
+   "duration": 56.38,
+   "faults": [
+    "hard pause inside a sentence: 'It worked,' at 32.25 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 49.461,
+   "wps": 4.16,
+   "wer": 0.0,
+   "gap": 0.7,
+   "runon": [
+    "the whole street. I searched"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.3,
+   "heard": "In this town, everyone can see your search history, type anything into your phone, and boom, it lights up on a giant board over your house. My neighbor rose, searched how to stop snoring, and now the whole street knows, my best friend Leo searched Do Fish Get Thirsty, and kids still bring his goldfish a glass of water. So I never search anything at all. But last night, I broke my mom's favorite vase. I hid under my blanket and typed how to glue a vase back together. My board lit up so bright that it woke the whole street. I searched silly things as fast as I could to push it off the board. It worked, but then my mom's board lit up. It said where to buy the same vase before my kid finds out. The vase I broke was a cheap copy because she broke the real one last week. I was so happy that I ran to find my dad, but his board was already on. And it said, is it wrong to blame the dog? Then a tiny board lit up over the dog house. It said how to blame the cat. So tell me, what would your board say?",
+   "seed": 1005,
+   "gen_s": 423.8,
+   "rtf": 8.57,
+   "tempo": 0.92,
+   "duration": 54.79,
+   "faults": [
+    "hard pause inside a sentence: 'I searched' at 29.02 s, 510 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 47.904,
+   "wps": 4.3,
+   "wer": 0.0,
+   "gap": 0.48,
+   "runon": [
+    "off the board. It worked,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.3,
+   "heard": "In this town, everyone can see your search history, type anything into your phone, and boom, it lights up on a giant board over your house. My neighbor rose, searched how to stop snoring, and now the whole street knows. My best friend Leo searched, do fish get thirsty, and kids still bring his goldfish a glass of water. So I never search anything at all, but last night I broke my mom's favorite vase. I hid under my blanket and typed how to glue a vase back together. My board lit up so bright that it woke the whole street. I searched silly things as fast as I could to push it off the board. It worked, but then my mom's board lit up. It said where to buy the same vase before my kid finds out. The vase I broke was a cheap copy because she broke the real one last week. I was so happy that I ran to find my dad. But his board was already on and it said, Is it wrong to blame the dog? Then a tiny board lit up over the dog house. It said, How to blame the cat. So tell me, what would your board say?",
+   "seed": 1006,
+   "gen_s": 406.3,
+   "rtf": 8.48,
+   "tempo": 0.92,
+   "duration": 53.1,
+   "faults": [
+    "sentences run together: 'board. It' at 29.94 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 52.006,
+   "wps": 3.96,
+   "wer": 0.0,
+   "gap": 0.62,
+   "runon": [
+    "the whole street. I searched"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.3,
+   "heard": "In this town, everyone can see your search history. Type anything into your phone and boom, it lights up on a giant board over your house. My neighbor Rose searched how to stop snoring and now the whole street knows. My best friend Leo searched do fish get thirsty and kids still bring his goldfish a glass of water. So I never search anything at all, but last night I broke my mom's favorite vase. I hid under my blanket and typed how to glue a vase back together. My board lit up so bright that it woke the whole street. I searched silly things as fast as I could to push it off the board. It worked, but then my mom's board lit up. It said, where to buy the same vase before my kid finds out? The vase I broke was a cheap copy because she broke the real one last week. I was so happy that I ran to find my dad, but his board was already on. And it said, is it wrong to blame the dog, then a tiny board lit up over the dog house? It said, how to blame the cat. So tell me, what would your board say?",
+   "seed": 1007,
+   "gen_s": 459.9,
+   "rtf": 8.84,
+   "tempo": 0.939,
+   "duration": 56.4,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 49.267,
+   "wps": 4.18,
+   "wer": 0.01,
+   "gap": 0.74,
+   "runon": [
+    "the dog house. It said,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.4,
+   "heard": "In this town, everyone can see your search history. Type anything into your phone, and boom, it lights up on a giant board over your house. My neighbor rose, searched how to stop snoring, and now the whole street knows. My best friend Leo searched, do fish, get thirsty. And kids still bring his goldfish a glass of water. So I never search anything at all. But last night, I broke my mom's favorite vase. I hid under my blanket and typed how to glue a vase back together. My board lit up so bright that it woke the whole street. I searched silly things as fast as I could to push it off the board. board. It worked, but then my mom's board lit up. It said, where to buy the same vase before my kid finds out. The vase I broke was a cheap copy because she broke the real one last week. I was so happy that I ran to find my dad, but his board was already on and it said, is it wrong to blame the dog? Then a tiny board lit up over the dog house house, it said. How to blame the cat. So tell me, what would your board say?",
+   "seed": 1008,
+   "gen_s": 406.0,
+   "rtf": 8.24,
+   "tempo": 0.92,
+   "duration": 54.58,
+   "faults": [
+    "sentences run together: 'house. It' at 49.91 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 48.423,
+   "wps": 4.25,
+   "wer": 0.0,
+   "gap": 0.58,
+   "runon": [
+    "off the board. It worked,",
+    "board lit up. It said,",
+    "kid finds out. The vase"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.8999999999999999,
+   "heard": "In this town, everyone can see your search history, type anything into your phone, and boom, it lights up on a giant board over your house. My neighbor rose, searched how to stop snoring, and now the whole street knows. My best friend Leo searched, do fish, get thirsty, and kids still bring his goldfish a glass of water, so I never search anything at all. But last night, I broke my mom's favorite vase. I hid under my blanket and typed how to glue a vase back together. My board lit up so bright that it woke the whole street. I searched silly things as fast as I could to push it off the board. It worked. But then my mom's board lit up, it said, where to buy the same vase before my kid finds out the vase I broke was a cheap copy, because she broke the real one last week. I was so happy that I ran to find my dad, but his board was already on. And it said, is it wrong to blame the dog? Then a tiny board lit up over the dog house. It said how to blame the cat. So tell me, what would your board say?",
+   "seed": 1009,
+   "gen_s": 405.9,
+   "rtf": 8.38,
+   "tempo": 0.92,
+   "duration": 53.67,
+   "faults": [
+    "sentences run together: 'board. It' at 30.15 s, pause 0 ms (min 30)",
+    "sentences run together: 'out. The' at 36.15 s, pause 10 ms (min 30)",
+    "hard pause inside a sentence: 'night I' at 18.59 s, 420 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 50.13,
+   "wps": 4.11,
+   "wer": 0.015,
+   "gap": 0.72,
+   "runon": [],
+   "rushed_lines": [
+    15
+   ],
+   "flags": [],
+   "score": 0.44999999999999996,
+   "heard": "In this town, everyone can see your search history. Type anything into your phone, and boom, it lights up on a giant board over your house. My neighbor rose, searched how to stop snoring, and now the whole street knows. My best friend Leo searched to fish get thirsty, and kids still bring his goldfish a glass of water. So I never search anything at all, but last night I broke my mom's favorite vase. I hid under my blanket and typed how to glue a vase back together. My board lit up so bright that it woke the whole street. street. I searched silly things as fast as I could to push it off the board. It worked, but then my mom's board lit up. It said where to buy the same vase before my kid finds out. The vase I broke was a cheap copy because she broke the reel one last week. I was so happy that I ran to find my dad, but his board was already on. And it said, is it wrong to blame the dog? Then a tiny board lit up over the dog house? It said how to blame the cat. So tell me, what would your board say?",
+   "seed": 1010,
+   "gen_s": 278.7,
+   "rtf": 5.56,
+   "tempo": 0.92,
+   "duration": 55.52,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 51.575,
+   "wps": 3.99,
+   "wer": 0.005,
+   "gap": 0.78,
+   "runon": [
+    "your search history. Type anything",
+    "board lit up. It said,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.65,
+   "heard": "In this town, everyone can see your search history type anything into your phone, and boom, it lights up on a giant board over your house. My neighbor rose, searched how to stop snoring, and now the whole street knows. My best friend Leo searched, do fish get thirsty, and kids still bring his goldfish a glass of water, so I never search anything at all. But last night, I broke my mom's favorite vase. I hid under my blanket and typed, how to glue a vase back together. My board lit up so bright that it woke the whole street. street. I searched silly things as fast as I could to push it off the board. It worked but then my mom's board lit up, it said. Where to buy the same vase before my kid finds out? The vase I broke was a cheap copy because she broke the real one last week. I was so happy that I ran to find my dad, but his board was already on and it said, is it wrong to blame the dog? Then a tiny board lit up over the dog house. It said, how to blame the cat. So tell me what would your board say?",
+   "seed": 1011,
+   "gen_s": 448.6,
+   "rtf": 8.7,
+   "tempo": 0.931,
+   "duration": 56.42,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 49.07,
+   "wps": 4.2,
+   "wer": 0.0,
+   "gap": 0.78,
+   "runon": [
+    "your search history. Type anything",
+    "whole street knows. My best"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6,
+   "heard": "In this town, everyone can see your search history, type anything into your phone, and boom, it lights up on a giant board over your house. My neighbor rose, searched how to stop snoring, and now the whole street knows my best friend Leo searched do fish get thirsty, and kids still bring his goldfish a glass of water. So I never search anything at all. But last night I broke my mom's favorite vase. I hid under my blanket and typed how to glue a vase back together. My board lit up so bright that it woke the whole street. I searched silly things as fast as I could to push it off the board. It worked, but then my mom's board lit up. It said, where to buy the same vase before my kid finds out. The vase I broke was a cheap copy, because she broke the real one last week. I was so happy that I ran to find my dad, but his board was already on. And it said, is it wrong to blame the dog, then a tiny board lit up over the dog house. It said how to blame the cat, so tell me, what would your board say?",
+   "seed": 1012,
+   "gen_s": 269.0,
+   "rtf": 5.48,
+   "tempo": 0.92,
+   "duration": 54.37,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 49.404,
+   "wps": 4.17,
+   "wer": 0.0,
+   "gap": 0.52,
+   "runon": [
+    "off the board. It worked,",
+    "kid finds out. The vase",
+    "one last week. I was",
+    "find my dad. But his"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.2,
+   "heard": "In this town, everyone can see your search history, type anything into your phone, and boom, it lights up on a giant board over your house. My neighbor Rose searched how to stop snoring, and now the whole street knows. My best friend Leo searched, do fish get thirsty, and kids still bring his goldfish a glass of water. So I never search anything at all. But last night, I broke my mom's favorite vase. I hid under my blanket and typed how to glue a vase back together. My board lit up so bright that it woke the whole street. I searched silly things as fast as I could to push it off the board. It worked, but then my mom's board lit up. It said where to buy the same vase before my kid finds out the vase I broke was a cheap copy because she broke the real one last week I was so happy that I ran to find my dad, but his board was already on and it said is it wrong to blame the dog? Then a tiny board lit up over the dog house. It said how to blame the cat. So tell me what would your board say?",
+   "seed": 1013,
+   "gen_s": 417.6,
+   "rtf": 8.45,
+   "tempo": 0.92,
+   "duration": 54.73,
+   "faults": [
+    "sentences run together: 'board. It' at 30.89 s, pause 0 ms (min 30)",
+    "sentences run together: 'dad. But' at 43.74 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 53.546,
+   "wps": 3.85,
+   "wer": 0.005,
+   "gap": 0.68,
+   "runon": [
+    "blame the cat. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.35,
+   "heard": "In this town, everyone can see your search history, type anything into your phone, and boom, it lights up on a giant board over your house. My neighbor rose, searched how to stop snoring, and now the whole street knows. My best friend Leo searched, do fish get thirsty, and kids still bring his goldfish a glass of water. So I never search anything at all, but last night I broke my mom's favorite vase. I hid under my blanket and typed how to glue a vase back together. My board lit up so bright that it woke the whole street. treat. I searched silly things as fast as I could to push it off the board. It worked, but then my mom's board lit up. It said where to buy the same vase before my kid finds out. The vase I broke was a cheap copy because she broke the real one last week. I was so happy that I ran to find my dad, but his board was already on. And it said, is it wrong to blame the dog? Then a tiny board lit up over the dog house. It said how to blame the cat. So tell me, what would your board say?",
+   "seed": 1014,
+   "gen_s": 439.7,
+   "rtf": 8.21,
+   "tempo": 0.967,
+   "duration": 56.36,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 51.821,
+   "wps": 3.98,
+   "wer": 0.005,
+   "gap": 0.82,
+   "runon": [
+    "whole street knows. My best",
+    "board lit up. It said,",
+    "find my dad. But his",
+    "blame the cat. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.25,
+   "heard": "In this town, everyone can see your search history, type anything into your phone, and boom, it lights up on a giant board over your house. My neighbor rose, searched how to stop snoring, and now the whole street knows my best friend Leo searched, do fish, get thirsty, and kids still bring his goldfish a glass of water. So I never search anything at all, but last night, I broke my mom's favorite vase. I hid under my blanket and typed how to glue a vase back together. My board lit up so bright that it woke the whole street. treat. I searched silly things as fast as I could to push it off the board. It worked, but then my mom's board lit up, it said, where to buy the same vase before my kid finds out, the vase I broke was a cheap copy, because she broke the real one last week. I was so happy that I ran to find my dad, but his board was already on and it said, is it wrong to blame the dog? Then a tiny board lit up over the dog house. It said, how to blame the cat. So tell me, what would your board say?",
+   "seed": 1015,
+   "gen_s": 405.5,
+   "rtf": 7.82,
+   "tempo": 0.936,
+   "duration": 56.38,
+   "faults": [
+    "sentences run together: 'knows. My' at 11.15 s, pause 0 ms (min 30)",
+    "sentences run together: 'up. It' at 34.92 s, pause 20 ms (min 30)",
+    "sentences run together: 'dad. But' at 44.42 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'So tell' at 53.55 s, 360 ms"
+   ],
+   "clean": false
+  }
+ ],
+ "kept": 1007,
+ "tempo": 0.939,
+ "duration": 56.4,
+ "wps_overall": 3.65,
+ "flagged": []
+}
