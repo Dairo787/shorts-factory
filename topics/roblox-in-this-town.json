@@ -1030,7 +1030,7 @@
    "idea": "One teacher gets a terrible rating and tries desperately to become everyone's favourite.",
    "hook": "In this town, Students Can Rate Their Teachers.",
    "subarea": "school and parents",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1051,6 +1051,16 @@
      "at": "2026-12-25T23:12:19+00:00",
      "status": "unused",
      "note": "cold read still found an unclear line after 3 rounds (2026-12-26)"
+    },
+    {
+     "at": "2026-12-25T23:15:54+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T23:27:05+00:00",
+     "status": "in_production",
+     "note": "video teacher-stars"
     }
    ]
   },
