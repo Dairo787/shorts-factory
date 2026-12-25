@@ -346,7 +346,7 @@
    "idea": "Show Alexander the Great facing Darius III near Gaugamela in 331 BCE, where one battle decided an empire’s fate. The payoff is Alexander’s decisive victory and the opening of Persia to his conquest.",
    "hook": "Two armies spread across a vast plain under a pale sky.",
    "subarea": "wars and battles",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -359,6 +359,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-25T10:31:30+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T10:48:30+00:00",
+     "status": "in_production",
+     "note": "video the-battle-of-gaugamela"
     }
    ]
   },
