@@ -186,7 +186,7 @@
    "idea": "Show a retaining wall rising layer by layer against loose cliff blocks while rocks keep tumbling onto the growing structure. The payoff is the slope finally settling once the last brace locks in place.",
    "hook": "Loose dirt and stones are already sliding as the first wall blocks start stacking beneath them.",
    "subarea": "Real things built block by block",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -214,6 +214,16 @@
      "at": "2026-12-25T06:03:50+00:00",
      "status": "unused",
      "note": "returned: format rotation (the last two videos were real things built block by block; a third in a row is not allowed); keep for the next run"
+    },
+    {
+     "at": "2026-12-25T11:03:57+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T11:28:55+00:00",
+     "status": "in_production",
+     "note": "video terraces-holding-machu-picchu (angle anchored on a real named project: Machu Picchu's terraces and buried drainage)"
     }
    ]
   },

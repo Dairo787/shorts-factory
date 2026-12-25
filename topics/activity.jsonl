@@ -611,3 +611,5 @@
 {"at": "2026-12-25T10:31:30+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0010 \"The Battle Of Gaugamela\" -> reserved", "topic": "low-poly-0010"}
 {"at": "2026-12-25T10:48:30+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0010 \"The Battle Of Gaugamela\" -> in_production", "topic": "low-poly-0010"}
 {"at": "2026-12-25T10:58:26+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "low-poly", "message": "caption saved for the-battle-of-gaugamela.mp4: \"A bad omen over Babylon, then Darius bet his empire on open ground.\"", "usd": 0.00093}
+{"at": "2026-12-25T11:03:57+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0005 \"The Wall That Stops A Mountain From Falling Apart\" -> reserved", "topic": "minecraft-0005"}
+{"at": "2026-12-25T11:28:55+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0005 \"The Wall That Stops A Mountain From Falling Apart\" -> in_production", "topic": "minecraft-0005"}
