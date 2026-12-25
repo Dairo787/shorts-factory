@@ -1,0 +1,20 @@
+{
+ "voice": "Jessica",
+ "model": "inworld-tts-2",
+ "delivery_mode": "BALANCED",
+ "speed": 1.0,
+ "chunks": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ ],
+ "duration": 30.2,
+ "wps": 3.25
+}
