@@ -285,6 +285,16 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-25T14:33:49+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T14:34:17+00:00",
+     "status": "unused",
+     "note": "returned to queue: fit topic, but it would be the third places/maps video in a row (variety rule); how-things-are-built not made yet"
     }
    ]
   },
@@ -294,7 +304,7 @@
    "idea": "Explode a battery into its stacked layers, then rebuild it while labeling the anode, cathode, separator, and current collector. The payoff is the exact reason one thin separator keeps the whole cell from shorting out.",
    "hook": "A battery splits open into four thin layers.",
    "subarea": "how things are built",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -307,6 +317,16 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-25T14:34:17+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T14:47:59+00:00",
+     "status": "in_production",
+     "note": "video car-battery-cell-unrolled"
     }
    ]
   },

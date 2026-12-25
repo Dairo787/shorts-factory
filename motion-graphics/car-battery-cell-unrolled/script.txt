@@ -1,0 +1,12 @@
+A car battery cell 46 millimetres wide is a tight spiral inside.
+Unrolled, how far would that spiral reach?
+It is one long strip, made of four layers wound together.
+One sheet is coated with graphite on both sides.
+The other carries a metal oxide rich in nickel.
+Two thin plastic films run between the sheets to keep them apart.
+If the sheets touched, the cell could short-circuit inside.
+Lithium ions still pass through tiny pores in those films.
+Even the thickest sheet, the graphite one, is only about a quarter of a millimetre.
+Double the width of a roll, and the strip inside grows about four times longer.
+Unrolled, the graphite sheet in this cell runs about 3.4 metres.
+That is more than 40 times as long as the can is tall.
