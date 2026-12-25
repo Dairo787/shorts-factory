@@ -314,7 +314,7 @@
    "idea": "Show Leif Erikson’s crew landing in North America around the year 1000 and testing the strange new shore. The payoff is that archaeology at L’Anse aux Meadows confirms Norse contact with the continent centuries before Columbus.",
    "hook": "A Viking ship noses into a green, unfamiliar coastline.",
    "subarea": "Vikings",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -327,6 +327,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-25T05:31:13+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-25T05:49:37+00:00",
+     "status": "in_production",
+     "note": "video the-wood-that-kept-the-year"
     }
    ]
   },
