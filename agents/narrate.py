@@ -6,7 +6,7 @@
     python3 agents/narrate.py estimate wirefocus/<slug> # silent stand-in narration for still checks (no API call)
     python3 agents/narrate.py selftest
 
-Port of the approved 'jessica' profile in voice-lab/narrator.py (owner 2026-12-12): inworld-tts-2, BALANCED,
+Port of the 'jessica' profile in voice-lab/narrator.py (Jessica now on JESSICA_MODEL; other voices: inworld-tts-2, BALANCED),
 speakingRate 1.0, 48 kHz (the 'mark' profile for stick-figure and motion-graphics is identical except the voice), the whole script read in one request per chunk (the engine's own pauses); chunks split only
 at <pause s> markers, blank lines and 1800 characters; 0.45 s between chunks, 0.65 s after a blank line, 0.4 s tail;
 -16 LUFS. Not ported: the Mac's whisper word check. Script: one sentence per line.
@@ -18,6 +18,7 @@ from pathlib import Path
 
 VOICE, MODEL, DELIVERY, SR, SPEED = 'Jessica', 'inworld-tts-2', 'BALANCED', 48000, 1.0
 PAUSE = {'sentence': 0.45, 'paragraph': 0.65, 'tail': 0.4}
+JESSICA_MODEL = 'inworld-tts-1.5-max'  # owner's pick 2026-12-25 (audition clip 12), default delivery
 ONE_TAKE = False  # True (--one-take): ignore <pause> markers and blank lines, so no dead air between takes (owner 2026-12-22)
 EST_WPS = 2.93  # Jessica's measured pace (voices.json, 2026-12-12); used only by `estimate`
 
@@ -34,9 +35,15 @@ def call(path, body=None):
     return json.load(urllib.request.urlopen(req, timeout=300))
 
 
+def voice_settings():
+    """(model, delivery mode) for the current VOICE."""
+    return (JESSICA_MODEL, None) if VOICE == 'Jessica' else (MODEL, DELIVERY)
+
+
 def tts(text):
     """One request -> (16-bit mono PCM bytes at SR, [(word, start, end)])."""
-    r = call('/tts/v1/voice', dict(text=text, voiceId=VOICE, modelId=MODEL, deliveryMode=DELIVERY, timestampType='WORD',
+    model, mode = voice_settings()
+    r = call('/tts/v1/voice', dict(text=text, voiceId=VOICE, modelId=model, timestampType='WORD', **({'deliveryMode': mode} if mode else {}),
                                     audioConfig=dict(audioEncoding='LINEAR16', sampleRateHertz=SR, speakingRate=SPEED)))
     with wave.open(io.BytesIO(base64.b64decode(r['audioContent']))) as w:
         assert (w.getframerate(), w.getsampwidth()) == (SR, 2), (w.getframerate(), w.getsampwidth())
@@ -117,7 +124,7 @@ def make(vd, estimate=False):
             for t, w in zip(toks, n): heard.append((t, acc, acc + dur * w / sum(n))); acc += dur * w / sum(n)
             au = silence(dur)
         else:
-            h = hashlib.sha1(json.dumps([VOICE, ' '.join(toks), SPEED, MODEL, DELIVERY, SR]).encode()).hexdigest()[:12]
+            h = hashlib.sha1(json.dumps([VOICE, ' '.join(toks), SPEED, *voice_settings(), SR]).encode()).hexdigest()[:12]
             p, pj = out / 'lines' / f'{ci:02d}-{h}.wav', out / 'lines' / f'{ci:02d}-{h}.json'
             if not p.exists():  # cached take = the reproducible artefact (hosted output is not deterministic)
                 au, heard = tts(' '.join(toks)); write_wav(p, au); pj.write_text(json.dumps(heard))
@@ -138,7 +145,7 @@ def make(vd, estimate=False):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11',
                         '-ar', str(SR), str(out / 'voice.wav')], check=True)
         raw.unlink(); (out / 'ESTIMATE').unlink(missing_ok=True)
-        (out / 'report.json').write_text(json.dumps(dict(voice=VOICE, model=MODEL, delivery_mode=DELIVERY, speed=SPEED,
+        (out / 'report.json').write_text(json.dumps(dict(voice=VOICE, model=voice_settings()[0], delivery_mode=voice_settings()[1], speed=SPEED,
                                                          chunks=chunks, duration=round(t0, 2), wps=round(wps, 2)), indent=1))
     lt = [dict(text=l, s=min(w['s'] for w in words if w['line'] == i), e=max(w['e'] for w in words if w['line'] == i))
           for i, l in enumerate(lines)]
@@ -169,6 +176,7 @@ def selftest():
         ws = json.loads(Path(d, 'narration/words.json').read_text())['words']
         assert [w['w'] for w in ws][:3] == ['Sam', 'saves', '$200'] and ws[-1]['line'] == 2
         assert all(a['s'] <= a['e'] <= b['s'] + 1e-6 for a, b in zip(ws, ws[1:]))
+    assert voice_settings() == (JESSICA_MODEL, None)  # default VOICE is Jessica
     print('selftest ok')
 
 
