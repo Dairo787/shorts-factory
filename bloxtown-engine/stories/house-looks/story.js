@@ -1,7 +1,7 @@
 // Not a video: fixed camera views to compare the two house looks (stills mode, houses=both). Owner request 2026-12-25.
 const { lineStart, place, street, house, tree, shot, porchLight } = window.BT;
 place('one'); const h = house('one', 0, -22, -1, { color: '#a9d3e8' }); tree('one', -15, -20); tree('one', 15, -20);
-const st = street('st', { len: 260, houses: [-48, -24, 0, 24, 48].flatMap((x) => [{ x, side: -1 }, { x, side: 1 }]), lamps: [-36, 36], trees: [{ x: -36, side: -1 }, { x: 12, side: -1 }, { x: 36, side: -1 }] });
+place('st'); const st = street('st', { len: 260, houses: [-48, -24, 0, 24, 48].flatMap((x) => [{ x, side: -1 }, { x, side: 1 }]), lamps: [-36, 36], trees: [{ x: -36, side: -1 }, { x: 12, side: -1 }, { x: 36, side: -1 }] });
 place('sz'); const small = house('sz', -14, -22, -1, { w: 12, color: '#7fb2e8' }), big = house('sz', 8, -26, -1, { w: 18, color: '#f6efe0', roof: '#d9a52a', door: '#6a3fa8' });
 for (const x of [h, small, big, ...st]) porchLight(x, [[0, 1]]);
 [
