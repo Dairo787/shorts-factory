@@ -55,6 +55,10 @@ owner-supplied soundtrack "Numbers" by TEMPOREX (`music/`).
   - Render: about 1.7 s per frame (28 min for 33 s).
   - Stills (one per shot): about 3 min.
 
+## Daily video for review
+The claude.ai routine "Daily BloxTown video" follows `DAILY.md`; its push of `daily/job.txt` starts
+`bloxtown-daily.yml`, which renders, checks and sends the video to the owner's Telegram (`daily.py`). Nothing posts.
+
 ## Not done
 - Nothing posts.
 - Once the owner approves the style, releases should move to `agents/release.py put roblox-in-this-town <slug>` (one

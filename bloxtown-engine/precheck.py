@@ -3,6 +3,7 @@
 
     python3 bloxtown-engine/precheck.py <video.mp4> [--story <story dir>] [--json out.json]
     python3 bloxtown-engine/precheck.py --transcribe <voice.wav> <heard.json>   # whisper; GitHub runner only
+    python3 bloxtown-engine/precheck.py --scene <story dir>   # framing checks only, no video (needs story.js + narration)
     python3 bloxtown-engine/precheck.py selftest
 
 The story dir (default bloxtown-engine/stories/<video name>) holds what made the video: script.txt, story.js,
@@ -248,13 +249,35 @@ def own_boards(js):
     return ['story.js paints its own sign boards that the sign check cannot see (no userData.sign)'] if m and 'userData.sign' not in m[0] else []
 
 
-def check_scene(v):
-    work = v.tmp / 'story'; shutil.copytree(v.story, work, ignore=shutil.ignore_patterns('work', 'heard.json'))
+def load_scene(story, tmp):
+    """Build the story page from today's engine and measure every shot -> (scene dict, None) or (None, reason)."""
+    work = tmp / 'story'; shutil.copytree(story, work, ignore=shutil.ignore_patterns('work', 'heard.json'))
     rc, out = run([sys.executable, HERE / 'engine' / 'build.py', work])
-    if rc: return [f'story does not build: {out.strip()[-300:]}']
-    rc, out = run(['node', HERE / 'precheck.mjs', work / 'work', v.tmp / 'scene'], cwd=HERE.parent, timeout=1500)
-    if rc or not (v.tmp / 'scene' / 'scene.json').exists(): return [f'scene code does not load: {out.strip()[-300:]}']
-    scene = json.loads((v.tmp / 'scene' / 'scene.json').read_text())
+    if rc: return None, f'story does not build: {out.strip()[-300:]}'
+    rc, out = run(['node', HERE / 'precheck.mjs', work / 'work', tmp / 'scene'], cwd=HERE.parent, timeout=1500)
+    if rc or not (tmp / 'scene' / 'scene.json').exists(): return None, f'scene code does not load: {out.strip()[-300:]}'
+    return json.loads((tmp / 'scene' / 'scene.json').read_text()), None
+
+
+def framing(scene, story):
+    """The scene reasons that need no video: cut signs, painted boards, cut heads, a blocked view."""
+    bad = [f"sign \"{c['sign']}\" is {c['why']} at {c['at']} s".replace('\n', ' ') for c in scene['signCut']]
+    return bad + own_boards((Path(story) / 'story.js').read_text()) + head_cuts(scene['samples']) + blocked(scene['samples'])
+
+
+def scene_only(story):
+    """--scene: the framing checks before any render (stand-in timing is enough), so a bad shot costs minutes, not a run."""
+    with tempfile.TemporaryDirectory(prefix='bt-scene-') as tmp:
+        scene, why = load_scene(Path(story).resolve(), Path(tmp))
+        bad = [why] if why else framing(scene, story)
+    for r in bad: print(f'  - {r}')
+    print('BLOCK' if bad else 'PASS', 'scene')
+    sys.exit(1 if bad else 0)
+
+
+def check_scene(v):
+    scene, why = load_scene(v.story, v.tmp)
+    if why: return [why]
     bad = []
     diffs = []
     for i, t in enumerate(scene['times']):
@@ -263,10 +286,7 @@ def check_scene(v):
     v.still_diffs = [round(d, 2) for d in diffs]
     off = [f'{t:.1f} s ({d:.1f})' for t, d in zip(scene['times'], diffs) if d > STILL_DIFF_MAX]
     if len(off) > len(diffs) // 5: bad.append(f'video does not match the scene code at {", ".join(off[:4])}: the framing checks would not be about this video')
-    for c in scene['signCut']: bad.append(f"sign \"{c['sign']}\" is {c['why']} at {c['at']} s".replace('\n', ' '))
-    bad += own_boards((v.story / 'story.js').read_text())
-    bad += head_cuts(scene['samples']) + blocked(scene['samples'])
-    return bad
+    return bad + framing(scene, v.story)
 
 
 def head_cuts(samples):
@@ -358,6 +378,7 @@ def selftest():
 
 def main():
     if sys.argv[1:2] == ['selftest']: return selftest()
+    if sys.argv[1:2] == ['--scene']: return scene_only(sys.argv[2])
     if sys.argv[1:2] == ['--transcribe']: return transcribe(sys.argv[2], sys.argv[3])
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('video'); ap.add_argument('--story'); ap.add_argument('--json')

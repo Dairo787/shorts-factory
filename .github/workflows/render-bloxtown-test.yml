@@ -5,6 +5,15 @@
 # ([skip ci]) so a re-render of the same script.txt does not synthesise it again.
 name: render-bloxtown-test
 on:
+  workflow_call:   # bloxtown-daily.yml
+    inputs:
+      slug: { type: string, required: true }
+      voice: { type: string, default: 'qwen-adam' }
+      mode: { type: string, default: 'full' }
+      fault: { type: string, default: '' }
+      at: { type: string, default: 'shots' }
+      seed_base: { type: string, default: '1000' }
+      houses: { type: string, default: '1' }
   workflow_dispatch:
     inputs:
       slug: { description: 'story folder in bloxtown-engine/stories/', required: true, default: 'porch-light' }

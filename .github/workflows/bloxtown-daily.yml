@@ -1,0 +1,68 @@
+# The daily BloxTown video for the owner's review (bloxtown-engine/DAILY.md). The cloud writer pushes
+# bloxtown-engine/daily/job.txt; this renders that story with the voice gate and the pre-publish check, then sends the
+# video and a tap-to-copy caption to the owner's Telegram. NOTHING IS POSTED to any platform. A blocked or failed day is
+# one short Telegram message. The afternoon cron only reports a day on which the writer pushed nothing.
+name: bloxtown-daily
+on:
+  push: { branches: [main], paths: ['bloxtown-engine/daily/job.txt'] }
+  schedule: [{ cron: '0 13 * * *' }]
+  workflow_dispatch:
+    inputs:
+      seed_base: { description: 'narration take seeds (2000 and 3000 are the two automatic retries)', required: false, default: '1000' }
+permissions: { contents: write, actions: write }
+concurrency: { group: 'bloxtown-daily-${{ github.event_name }}', cancel-in-progress: false }
+jobs:
+  job:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    outputs: { slug: '${{ steps.j.outputs.slug }}', fail: '${{ steps.j.outputs.fail }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: j
+        run: python3 bloxtown-engine/daily.py job >> "$GITHUB_OUTPUT"
+  make:
+    needs: job
+    if: needs.job.outputs.slug != ''
+    uses: ./.github/workflows/render-bloxtown-test.yml
+    with: { slug: '${{ needs.job.outputs.slug }}', voice: qwen-adam, mode: full, seed_base: '${{ inputs.seed_base || 1000 }}' }
+    secrets: inherit
+  deliver:
+    needs: [job, make]
+    if: always() && github.event_name != 'schedule' && !cancelled()
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SLUG: ${{ needs.job.outputs.slug }}
+      FAIL: ${{ needs.job.result != 'success' && 'daily/job.txt could not be read' || needs.job.outputs.fail }}
+      RESULT: ${{ needs.make.result }}
+      SEED: ${{ inputs.seed_base || 1000 }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        if: env.SLUG != ''
+        continue-on-error: true
+        with: { pattern: 'bloxtown-${{ env.SLUG }}-*', path: artifacts, merge-multiple: true }
+      - name: send the video, or say why not
+        run: python3 bloxtown-engine/daily.py deliver artifacts
+      # the video in Telegram is the delivery: the run keeps no copy (a blocked one expires by itself after 2 days)
+      - name: delete the delivered video's artifact
+        run: |
+          [ -n "$SLUG" ] && [ "$(python3 -c "import json,pathlib;f=next(pathlib.Path('artifacts').rglob('*.check.json'),None);print(f and json.loads(f.read_text())['verdict'])")" = PASS ] || exit 0
+          for id in $(gh api repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts --jq '.artifacts[].id'); do gh api -X DELETE repos/${{ github.repository }}/actions/artifacts/$id; done
+      - name: the sending itself failed
+        if: failure()
+        run: |
+          python3 -c "import sys;sys.path.insert(0,'bloxtown-engine');import daily;daily.message('No BloxTown video today: it could not be sent. See the run.')"
+  missed:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 bloxtown-engine/daily.py watchdog
