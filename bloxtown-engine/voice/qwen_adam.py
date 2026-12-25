@@ -24,7 +24,7 @@ Never edit pauses inside the voice: inserting silence at short sentence joins cu
 Model: Qwen/Qwen3-TTS-12Hz-0.6B-Base (Apache-2.0), float32 on CPU, cached in ~/.cache/huggingface.
 """
 from __future__ import annotations
-import json, subprocess, sys, time
+import json, re, subprocess, sys, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -80,6 +80,55 @@ def sentence_end(tok):
     return t[-1:] in '.!?' and not (t.endswith('.') and t[:-1].lower().strip('"\u201c(') in ABBR)
 
 
+# The transcriber writes digits and money ("$100", "15") where the script has words; both sides are spelled out before any
+# word comparison, else a right read counts as wrong words (blind test video 3, 2026-12-25).
+ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+TENS = dict(zip(range(2, 10), 'twenty thirty forty fifty sixty seventy eighty ninety'.split()))
+ORD = dict(one='first', two='second', three='third', five='fifth', eight='eighth', nine='ninth', twelve='twelfth')
+NUMBER = re.compile(r'(\$)?(\d+)(?:\.(\d+))?(?:\s*(hundred|thousand|million|billion)\b)?(%|(?:st|nd|rd|th)\b)?', re.I)
+
+
+def spell(n):
+    if n < 20: return [ONES[n]]
+    if n < 100: return [TENS[n // 10]] + ([ONES[n % 10]] if n % 10 else [])
+    if n < 1000: return [ONES[n // 100], 'hundred'] + (spell(n % 100) if n % 100 else [])
+    if n < 1_000_000: return spell(n // 1000) + ['thousand'] + (spell(n % 1000) if n % 1000 else [])
+    return [str(n)]   # shortcut: a million and up written as digits stays digits; spell it when a story needs it
+
+
+def _number(m):
+    money, whole, frac, mult, suf = m.groups(); out = spell(int(whole))
+    if suf and suf != '%':
+        last = out[-1]
+        return ' '.join(out[:-1] + [ORD.get(last) or (last[:-1] + 'ieth' if last[-1] == 'y' else last + 'th')])
+    cents = frac if money and frac and not mult else None
+    if frac and not cents: out += ['point'] + [ONES[int(d)] for d in frac]
+    if mult: out.append(mult.lower())
+    if money: out.append('dollar' if whole == '1' and not frac and not mult else 'dollars')
+    if cents and int(cents): out += spell(int(cents.ljust(2, '0')[:2])) + ['cents']
+    if suf == '%': out.append('percent')
+    return ' '.join(out)
+
+
+def said(text):
+    """Numbers and money as a reader says them: "$100" -> "one hundred dollars", "15" -> "fifteen", "a hundred" -> "one hundred"."""
+    t = re.sub(r'(?<=\d),(?=\d{3})', '', text)
+    t = re.sub(r":00\b|\bo['\u2019]clock\b", '', t)                                       # "6:00" = "six o'clock" = "six"
+    t = re.sub(r'\b([ap])\.m\b\.?', r'\1m', re.sub(r'(?<=\d)(?=[ap]\.?m\b)', ' ', t, flags=re.I), flags=re.I)
+    t = NUMBER.sub(_number, t)
+    return re.sub(r'\ba (?=(?:hundred|thousand|million|billion|dollar)\b)', 'one ', t, flags=re.I)
+
+
+def spoken(words):
+    """Whisper words with each written number split into its spoken words (time shared), so script_times can match them."""
+    out = []
+    for w in words:
+        parts = said(w['w']).split() if re.search(r'\d', w['w']) else [w['w']]
+        step = (w['e'] - w['s']) / max(len(parts), 1)
+        out += [dict(w=p, s=w['s'] + step * k, e=w['s'] + step * (k + 1)) for k, p in enumerate(parts)]
+    return out
+
+
 def shorten_gaps(a, max_gap=.8, keep=.45, db=-40):
     """Quiet runs over max_gap become keep seconds (roblox-town voice.py rule for the old one-take Inch voice)."""
     import numpy as np
@@ -112,9 +161,9 @@ def check(lines, a, heard):
     """Whole-take checks: words, pace, runaway, run-on sentences (no pause after a sentence end), rushed lines."""
     import numpy as np
     text = ' '.join(lines); toks = text.split(); n = len(toks); d = len(a) / SR
-    tt = nk.script_times(text, heard['words'], d)
+    tt = nk.script_times(text, spoken(heard['words']), d)
     li = [i for i, l in enumerate(lines) for _ in l.split()]
-    m = dict(dur=round(d, 3), wps=round(n / max(d, .1), 2), wer=round(nk.wer(text, heard['text']), 3), gap=round(nk.longest_gap(a), 2))
+    m = dict(dur=round(d, 3), wps=round(n / max(d, .1), 2), wer=round(nk.wer(said(text), said(heard['text'])), 3), gap=round(nk.longest_gap(a), 2))
     runon = [' '.join(toks[max(0, k - 2):k + 3]) for k in range(n - 1) if sentence_end(toks[k]) and tt[k + 1][0] - tt[k][1] < .12]
     pace = {}
     for k in range(n): pace.setdefault(li[k], []).append(k)
@@ -198,6 +247,10 @@ def selftest():
     tone = np.sin(np.arange(SR) / SR * 2 * np.pi * 200).astype(np.float32)
     a = np.concatenate([tone, np.zeros(int(1.5 * SR), np.float32), tone, np.zeros(int(.3 * SR), np.float32), tone])
     b = shorten_gaps(a); assert abs(len(b) / SR - (3 + .45 + .3)) < .05, len(b) / SR
+    assert said('$100 and $1,000, I was 15.') == 'one hundred dollars and one thousand dollars, I was fifteen.'
+    assert said('a hundred, $1, 1st, 21st, 6:00 PM, 6pm, 50%') == 'one hundred, one dollar, first, twenty first, six PM, six pm, fifty percent'
+    assert nk.wer(said('one hundred dollars at fifteen'), said('$100 at 15')) == 0 and nk.wer(said('only three coins'), said('only 30 coins')) > .3
+    w = spoken([dict(w='$100.', s=1.0, e=1.9)]); assert [x['w'] for x in w] == ['one', 'hundred', 'dollars.'] and abs(w[-1]['e'] - 1.9) < 1e-9
     assert tempo(291, 74.13) == .948 and tempo(300, 70) == .92 and tempo(200, 70) == 1.08
     import tempfile
     with tempfile.TemporaryDirectory() as d:   # pick keeps only a clean take; with none clean it exits 1 and keeps nothing

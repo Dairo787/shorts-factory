@@ -56,26 +56,14 @@ def sha1(path): return hashlib.sha1(Path(path).read_bytes()).hexdigest()
 
 
 # ---------- words ----------
-ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
-TENS = dict(zip(range(2, 10), 'twenty thirty forty fifty sixty seventy eighty ninety'.split()))
-
-
-def spell(n):
-    if n < 20: return [ONES[n]]
-    if n < 100: return [TENS[n // 10]] + ([ONES[n % 10]] if n % 10 else [])
-    if n < 1000: return [ONES[n // 100], 'hundred'] + (spell(n % 100) if n % 100 else [])
-    if n < 1_000_000: return spell(n // 1000) + ['thousand'] + (spell(n % 1000) if n % 1000 else [])
-    return [str(n)]
-
-
 SAME = {'mr': 'mister', 'mrs': 'missus', 'dr': 'doctor', 'buy': 'bye', 'by': 'bye'}   # one sound, two spellings
 
 
 def canon(text):
     out = []
-    for w in nk.norm_words(re.sub(r'(?<=\d),(?=\d)', '', text)):
+    for w in nk.norm_words(q.said(text)):
         w = w.replace("'", '')
-        out += spell(int(w)) if w.isdigit() else [SAME.get(w, w)]
+        out.append(SAME.get(w, w))
     return out
 
 
@@ -351,6 +339,8 @@ def selftest():
     assert misheard('only three inches tall', 'only thirty inches tall')[0][2:] == ('three', 'thirty')
     assert misheard('I have not lied', 'I have lied')[0][2:] == ('not', '')
     assert not misheard('Bye, Mister Lee', 'buy Mr. Lee')
+    assert not misheard('a year pays one hundred dollars, buying costs a thousand, I was fifteen', 'a year pays $100, buying costs 1,000, I was 15')
+    assert misheard('it pays one hundred dollars', 'it pays $10') and misheard('I was fifteen', 'I was 50') and misheard('one hundred dollars', 'one hundred')
     assert confirmed('she hid it', ['she hit it', 'she hid it']) == [] and confirmed('she hid it', ['she hat it', 'she hot it'])
     s = [dict(shot=1.0, t=1 + i * .2, near=.5, heads=[dict(who='hart', outX=.5, outY=0, px=150, hidden=0)]) for i in range(3)]
     assert len(head_cuts(s)) == 1 and len(blocked(s)) == 1 and not head_cuts(s[:2])
