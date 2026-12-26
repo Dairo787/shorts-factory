@@ -208,7 +208,7 @@ const ball = soccer(FD, .9);
 interior('off', '#cfe0c8', '#9a6b45'); const OF = sets.off;
 windowAt('off', -13, 7.4, '#3a6a4a');
 const nameP = board(OF, 'PRINCIPAL', 4.4, 1.1, { bg: '#f7f4ee', ink: '#1b1c22', edge: '#8a5a34' }); nameP.position.set(-4.5, 9.4, -11.4);
-{ box(OF, plastic('#7a4a2a'), -3, 3.55, -3.8, 7, .35, 2.6); box(OF, wood, -3, 1.8, -2.75, 6.8, 3.2, .2);
+{ box(OF, plastic('#7a4a2a'), -3, 2.5, -3.8, 7, .3, 2.6); box(OF, wood, -3, 1.2, -2.75, 6.8, 2.3, .2);
   box(OF, dark, 5, 7, -11.4, 9.4, 6, .4); box(OF, plastic('#3a4a66', { emissive: '#2a3a56', ei: .5 }), 5, 7, -11.15, 8.8, 5.4, .1, { cast: false });
   for (const [dx, dy] of [[-2.2, 1.3], [2.2, 1.3], [-2.2, -1.3], [2.2, -1.3]]) { box(OF, plastic('#9fd0ff', { emissive: '#9fd0ff', ei: .5 }), 5 + dx, 7 + dy, -11.05, 3.8, 2.2, .06, { cast: false }); sph(OF, plastic('#c68a5e'), 5 + dx, 7 + dy - .1, -11.0, .42); box(OF, plastic('#3d7cc9'), 5 + dx, 7 + dy - .75, -11.0, 1.1, .5, .1, { cast: false }); } }
 const tcam = board(OF, 'TEACHER CAMERAS', 8, 1.3, { bg: '#d8262a', ink: '#ffffff' }); tcam.position.set(5, 11.0, -11.3);
@@ -250,7 +250,7 @@ act(bell, [...hidden('fld', [2.8, -3], -40, L(6)), { t: L(6), do: 'cheer', face:
   put('cls', W(7, 'made') - .1, [-10, -6], 60), { t: W(7, 'made') - .1, do: 'point', face: 'grin' }, gone(L(8)),
   put('fld', L(9), [1.9, -2], -90), { t: L(9), do: 'reach', face: 'grin' }, gone(L(10)),
   put('fld', W(12, 'caught') - .1, [0, -4.4], 15), { t: W(12, 'caught') - .1, do: 'gasp', face: 'worried' }]);
-act(princ, [...hidden('off', [-3, -5.6], 25, L(7)), sit({ t: L(7), face: 'determined', arms: 'hold', drop: .1 }), gone(L(8))]);
+act(princ, [...hidden('off', [-3, -5.6], 25, L(7)), { t: L(7), do: 'point', face: 'determined', yaw: 40, look: [5, 7, -11] }, gone(L(8))]);
 const class2 = (a, x) => act(a, [...hidden('cls', [x, -5.4], 0, L(0)), sit({ t: L(0), face: 'neutral' })]);
 class2(kid, -5.2); class2(kid2, 7.4);
 // the cardboard copies: [object, from, to, x, y, z, yaw]

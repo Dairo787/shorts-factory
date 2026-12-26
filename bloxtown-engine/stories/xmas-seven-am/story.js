@@ -227,14 +227,14 @@ for (let i = 0; i < 26; i++) { const s = box(LR, plastic(BULBS[i % 4]), -6 + (i 
 const mine = board(LR, 'MY PRESENTS', 5.6, 1.4, { bg: '#fff6e0', ink: '#b8322a' }); mine.position.set(5.6, 7.8, -11.55);
 // ------------------------------------------------------------ cast
 const B = hero();
-const frost = person('frost', { skin: 'light', shirt: '#6a2f3a', shirtStyle: 'cardigan', shirt2: '#d8d2c4', pants: '#4b4f5c', shoes: '#3a2a20', hair: 'rim', hairColor: '#8d8a86', glasses: true, scale: 1.04 });
+const frost = person('frost', { skin: 'light', shirt: '#6a2f3a', shirtStyle: 'cardigan', shirt2: '#d8d2c4', pants: '#4b4f5c', shoes: '#3a2a20', hair: 'short', hairColor: '#6f6963', glasses: true, scale: 1.04 });
 const mom = person('mom', { skin: '#c68a5e', shirt: '#d8262a', shirtStyle: 'cardigan', shirt2: '#f4f1ea', pants: '#3d5f8f', shoes: '#f4f1ea', hair: 'long', hairColor: '#4a2a1a', scale: 1.0 });
 const dad = person('dad', { skin: '#c68a5e', shirt: '#2f5a3a', shirtStyle: 'hoodie', pants: '#3a3a44', shoes: '#2a2a2e', hair: 'short', hairColor: '#3b2a20', scale: 1.06 });
 const kid = person('kid', { skin: 'light', shirt: '#2f6fd8', shirtStyle: 'hoodie', pants: '#3a3a44', shoes: '#e4e4ea', hair: 'long', hairColor: '#e0b040', scale: .8 });
 const kid2 = person('kid2', { skin: 'brown', shirt: '#e8782a', shirtStyle: 'stripes', shirt2: '#f4f1ea', pants: '#3d5f8f', shoes: '#e4e4ea', hair: 'curly', hairColor: '#1a120c', scale: .8 });
-const held = group(frost.armR.k, 0, -1.2, .6); held.rotation.x = 1.6; { const m = mug(held, .75); m.position.y = -.5; held.userData.mug = m; }
+const held = group(frost.armR.k, -.7, -1.2, .6); held.rotation.x = 1.6; { const m = mug(held, .75); m.position.y = -.5; held.userData.mug = m; }
 const bMug = group(B.armR.k, 0, -1.3, .6); bMug.rotation.x = 1.6; { const m = mug(bMug, .8); m.position.y = -.5; }
-const glass = group(frost.armR.k, 0, -1.2, .65); glass.rotation.x = 1.6; { const g = group(glass, 0, -.5, 0); cyl(g, plastic('#ffffff'), 0, .55, 0, .42, 1.1, { seg: 18 }); cyl(g, plastic('#bfe4ff', { transparent: true, opacity: .55 }), 0, 1.22, 0, .46, .24, { seg: 18 }); }
+const glass = group(frost.armR.k, -.7, -1.2, .65); glass.rotation.x = 1.6; { const g = group(glass, 0, -.5, 0); cyl(g, plastic('#ffffff'), 0, .55, 0, .42, 1.1, { seg: 18 }); cyl(g, plastic('#bfe4ff', { transparent: true, opacity: .55 }), 0, 1.22, 0, .46, .24, { seg: 18 }); }
 const toy = group(frost.armR.k, 0, -1.4, .6); toy.rotation.x = 1.3; { box(toy, plastic('#d8262a'), 0, 0, 0, 1.4, .5, .7); box(toy, plastic('#2f6fd8'), -.2, .4, 0, .7, .4, .6); for (const x of [-.45, .45]) for (const z of [-.4, .4]) cyl(toy, dark, x, -.3, z, .24, .16, { seg: 10 }).rotation.x = PI / 2; }
 // ------------------------------------------------------------ action
 const lie = (o) => ({ do: 'fall', face: 'sleep', ...o });
@@ -251,7 +251,7 @@ act(B, [...hidden('bed', [0, -6.2], 0, L(1)), sit({ t: L(1), legsOut: true, face
 act(frost, [...hidden('st', [8, -13], 0, L(6)), { t: L(6), do: 'idle', hidden: true },
   put('fk', L(6) + .05, [-2.6, -6.4], 15), { t: L(6) + .05, do: 'hold', face: 'determined' }, { t: L(7), do: 'idle', face: 'determined' }, { t: W(7, 'drank'), do: 'hold', face: 'grin' }, { t: W(7, 'cancel'), do: 'laugh', face: 'laugh' },
   put('fk', L(9), [-2.6, -6.4], 30), { t: L(9), do: 'hold', face: 'surprised' }, sit({ t: W(9, 'gave'), face: 'neutral', arms: 'hold', drop: .3 }), sit({ t: W(9, 'snoring') - .2, face: 'sleep', drop: .3 }),
-  put('lr', W(12, 'frost') - .1, [2.6, -6.2], -10), { t: W(12, 'frost') - .1, do: 'hold', face: 'grin' }, { t: W(12, 'opened'), do: 'cheer', face: 'laugh' }, gone(L(13))]);
+  put('lr', W(12, 'frost') - .1, [2.6, -6.2], -10), { t: W(12, 'frost') - .1, do: 'hold', face: 'grin' }, { t: W(12, 'opened'), do: 'hold', face: 'laugh' }, gone(L(13))]);
 const town = (a, pos, yaw, face = 'laugh') => act(a, [...hidden('st', pos, yaw, L(11)), { t: L(11), do: 'cheer', face }, gone(L(12))]);
 town(mom, [19, -8], 30); town(dad, [15, -6], 45, 'grin'); town(kid, [22, -4], 10); town(kid2, [12, -9], 60);
 // ------------------------------------------------------------ lights: when is each house dark?
@@ -287,7 +287,7 @@ function tick(tt, s) {
 }
 const S = shooter(tick);
 const N_ = { look: 'night' }, IN = { look: 'day' };
-const street3 = { fit: [anchor('st', -2, 7, -19, 62, 14, 5)], yaw: 66, height: 9, fov: 46, move: 'push' };
+const street3 = { fit: [anchor('st', 8, 7, -19, 44, 14, 5)], yaw: 57, height: 8, fov: 46, move: 'push' };
 const bedA = anchor('bed', .4, 3.6, -5, 8.6, 5.6, 2), tableA = anchor('fk', 1, 3.8, -5.6, 9, 6.6, 1);
 S(0, 'st', street3, { ...N_, tag: 'hook: the lit street' });
 S(W(0, 'wakes') - .1, 'bed', { fit: [clk6, anchor('bed', 0, 3.4, -5.4, 5.6, 5)], yaw: 0, height: 1.6, fov: 44, move: 'push' }, { ...IN, show: [clk6], tag: 'awake before seven' });
@@ -310,7 +310,7 @@ S(W(9, 'sang') - .05, 'fk', { fit: ['B', 'frost', lalala], yaw: 0, height: 1.6, 
 S(W(9, 'snoring') - .05, 'fk', { fit: ['frost', zzz], yaw: -8, height: .6, fov: 38, move: 'push' }, { ...IN, tag: 'snoring' });
 S(L(10), 'fk', { fit: [anchor('fk', 3.4, 1.4, -2.6, 8, 3.4, 4), zzz], yaw: 0, height: 6, fov: 44, move: 'push' }, { ...IN, tag: 'asleep on his rug' });
 S(W(10, 'before') - .1, 'st', { fit: [anchor('st', 24, 7, -20, 17, 13, 2)], yaw: -14, height: 2, fov: 40, move: 'push' }, { ...N_, tag: 'my house flickers out' });
-S(L(11), 'st', { fit: [sign7, anchor('st', 20, 6, -18, 20, 12, 2)], yaw: 0, height: 2, fov: 46, move: 'push' }, { look: 'dusk', show: [sign7], tag: 'seven: lights back' });
+S(L(11), 'st', { fit: [sign7, anchor('st', 20, 6, -18, 20, 12, 2)], yaw: 0, height: 2, fov: 46, move: 'push' }, { look: 'sunset', show: [sign7], tag: 'seven: lights back' });
 S(W(11, 'whole') - .05, 'st', { fit: ['mom', 'dad', 'kid', 'kid2', anchor('st', 17, 5, -13, 10, 8, 2)], yaw: 18, height: 2.6, fov: 46, move: 'push' }, { look: 'morning', tag: 'perfect Christmas' });
 S(L(12), 'fk', { fit: [anchor('fk', 3.4, 1.4, -2.6, 8, 3.4, 4), clk6pm], yaw: 0, height: 4.5, fov: 46, move: 'push' }, { ...IN, show: [clk6pm], tag: 'slept until dinner' });
 S(W(12, 'frost') - .1, 'lr', { fit: ['frost', mine, anchor('lr', 0, 3.2, -6, 12, 6, 2)], yaw: 0, height: 2.4, fov: 46, move: 'push' }, { ...IN, show: [mine], tag: 'Frost opened my presents' });
