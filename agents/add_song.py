@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # style -> (video folder, songs folder)
 CHANNELS = {'dan-koe': ('night-parable/stories', 'glow-of-wealth'), 'minimalistic-graphics': ('wirefocus', 'wirefocus')}
 DROP = {'two-faced': 51.87}          # seconds into the song
+STORY_DROP_MAX = 25                  # latest beat drop in a Glow video (owner 2026-12-26)
 NEEDS_A_REASON = {'discipline'}      # only when the writer asks: it is for physical discipline scenes (owner)
 
 
@@ -43,8 +44,8 @@ def drop_moment(starts, wanted=None):
 
 
 def story_drop_ok(drop, dur):
-    """A Glow story's beat drop: 3 s or later, at least 4 s before the end, and inside the song's run-up."""
-    return drop is not None and 3 <= drop <= min(dur - 4, DROP['two-faced'])
+    """A Glow story's beat drop: 3 to 25 s and at least 4 s before the end."""
+    return drop is not None and 3 <= drop <= min(dur - 4, STORY_DROP_MAX)
 
 
 def ff(*a):
@@ -72,7 +73,7 @@ def add(style, slug, video, songs_dir):
     name, wanted, drop = pick(choice.read_text() if choice.exists() else '', slug, songs)
     dur, out = duration(video), video.with_suffix('.song.mp4')
     if style == 'dan-koe' and name in DROP and not story_drop_ok(drop, dur):
-        print(f'::warning::{slug}: {name} needs "drop: S" from 3 to {min(dur - 4, DROP[name]):.0f} s, got {drop}: another song used')
+        print(f'::warning::{slug}: {name} needs "drop: S" from 3 to {min(dur - 4, STORY_DROP_MAX):.0f} s, got {drop}: another song used')
         name = pick('', slug, [s for s in songs if s not in DROP])[0]
     elif style == 'dan-koe' and not choice.exists() and name in DROP:
         name = pick('', slug, [s for s in songs if s not in DROP])[0]
@@ -109,7 +110,7 @@ def selftest():
     assert pick('discipline\nline: 3', 'x', songs) == ('discipline', 3, None)
     assert pick('solace\ndrop: 14.5', 'x', songs) == ('solace', None, 14.5)
     assert story_drop_ok(14.5, 40) and not story_drop_ok(38, 40) and not story_drop_ok(2, 40) and not story_drop_ok(None, 40)
-    assert not story_drop_ok(55, 90)
+    assert story_drop_ok(25, 90) and not story_drop_ok(26, 90)
     assert all(pick('', f's{i}', songs)[0] != 'discipline' for i in range(50))
     assert drop_moment([0, 3.9, 7.9, 10.2]) == 7.9 and drop_moment([0, 3.9, 7.9], 2) == 3.9
     assert drop_moment([0, 3.9, 7.9], 1) == 7.9 and drop_moment([0, 12]) == 6.0
