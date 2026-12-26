@@ -1,0 +1,434 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 3,
+ "takes": [
+  {
+   "dur": 51.779,
+   "wps": 4.06,
+   "wer": 0.005,
+   "gap": 0.52,
+   "runon": [
+    "copy of himself. All that"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.35,
+   "heard": "In this town, your parents can watch you at school on a live camera, yawn in class, and boom, your mom sees it on her phone and texts you to sit up. I wanted to skip math, so I made a cardboard copy of myself. I put it in my chair and sneaked outside to play ball. Mom thought the cardboard was me, and she texted, I have never seen you sit so still. So I did it again the next day, and the day after that, then I found my math teacher, Mr. Bell, outside playing ball too. The principal watches teachers on that camera, so Mr. Bell had made a cardboard copy of himself. all that time a cardboard teacher had been teaching a cardboard kid. We promised to keep each other secret, but Mom was so proud of me that she invited Grandma over to watch the camera with her. Grandma watched for one minute and said, that boy has not blinked once. Mom drove to school, found two cardboard copies, and caught me and Mr. Bell playing ball. Now Grandma watches me all day, and I have to blink every few seconds, so she knows it is me. So tell me, would your Grandma have noticed?",
+   "seed": 1000,
+   "gen_s": 448.6,
+   "rtf": 8.66,
+   "tempo": 0.92,
+   "duration": 57.31,
+   "faults": [
+    "sentences run together: 'himself. All' at 30.39 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'seconds so' at 52.8 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 49.663,
+   "wps": 4.23,
+   "wer": 0.005,
+   "gap": 0.78,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.05,
+   "heard": "In this town, your parents can watch you at school on a live camera, yawn in class, and boom, your mom sees it on her phone and texts you to sit up. I wanted to skip math, so I made a cardboard copy of myself. I put it in my chair and sneaked outside to play ball. Mom thought the cardboard was me, and she texted, I have never seen you sit so still. So I did it again the next day. And the day after that, then I found my math teacher, Mr. Bell outside playing ball too. The principal watches teachers on that camera, so Mr. Bell had made a cardboard copy of himself. All that time, a cardboard teacher had been teaching a cardboard kid. We promised to keep each other secret, but Mom was so proud of me that she invited Grandma over to watch the camera with her. Grandma watched for one minute and said, that boy has not blinked once. Mom drove to school, found two cardboard copies, and caught me and Mr. Bell playing ball. Now Grandma watches me all day, and I have to blink every few seconds so she knows it is me. So tell me, would your Grandma have noticed?",
+   "seed": 1001,
+   "gen_s": 337.2,
+   "rtf": 6.79,
+   "tempo": 0.92,
+   "duration": 55.01,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 53.091,
+   "wps": 3.96,
+   "wer": 0.014,
+   "gap": 0.7,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.14,
+   "heard": "In this town, your parents can watch you at school on a live camera, yawn in class, and boom, your mom sees it on her phone and texts you to sit up. I wanted to skip math, so I made a cardboard copy of myself, I put it in my chair, and sneaked outside to play ball. Mom thought the cardboard was me, and she texted, I have never seen you sit so still. So I did it again the next day, and the day after that, then I found my math teacher, Mr. Bell, outside playing ball too. The principal watches teachers on that camera, so Mr. Bell had made a cardboard copy of himself. himself. All that time, a cardboard teacher had been teaching a cardboard kid. We promised to keep each other secret, but Mom was so proud of me that she invited Grandma over to watch the camera with her. Grandma watched for one minute and said, that boy has not blinked once. Mom drove to school, found two cardboard copies, and caught me in Mr. Bell playing ball. Now Grandma watches me all day, and I have to blink every few seconds so she knows it is me. So tell me, would your grandma have noticed?",
+   "seed": 1002,
+   "gen_s": 467.0,
+   "rtf": 8.8,
+   "tempo": 0.94,
+   "duration": 57.49,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 52.149,
+   "wps": 4.03,
+   "wer": 0.01,
+   "gap": 0.52,
+   "runon": [
+    "a live camera. Yawn in",
+    "copy of himself. All that"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.7,
+   "heard": "In this town, your parents can watch you at school on a live camera yawning class and boom, your mom sees it on her phone and texts you to sit up. I wanted to skip math so I made a cardboard copy of myself. I put it in my chair and sneaked outside to play ball. Mom thought the cardboard was me and she texted, I have never seen you sit so still. So I did it again the next day and the day after that, then I found my math teacher. Mr. Bell outside playing ball too. The principal watches teachers on that camera, so Mr. Bell had made a cardboard copy of himself. All that time, a cardboard teacher had been teaching a cardboard kid. We promised to keep each other's secret, but Mom was so proud of me that she invited Grandma over to watch the camera with her. Grandma watched for one minute and said that boy has not blinked once. Mom drove to school, found two cardboard copies, and caught me and Mr. Bell playing ball. Now, Grandma watches me all day and I have to blink every few seconds so she knows it is me, so tell me. Would your grandma have noticed?",
+   "seed": 1003,
+   "gen_s": 262.4,
+   "rtf": 5.03,
+   "tempo": 0.924,
+   "duration": 57.47,
+   "faults": [
+    "sentences run together: 'camera. Yawn' at 3.14 s, pause 0 ms (min 30)",
+    "sentences run together: 'himself. All' at 30.11 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 55.245,
+   "wps": 3.8,
+   "wer": 0.01,
+   "gap": 0.56,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.1,
+   "heard": "In this town, your parents can watch you at school on a live camera, yawn in class, and boom, your mom sees it on her phone and texts you to sit up. I wanted to skip math, so I made a cardboard copy of myself. I put it in my chair and sneaked outside to play ball. Mom thought the cardboard was me, and she texted, I have never seen you sit so still, so I did it again the next day and the day after that. Then I found my math teacher, Mr. Bell, outside playing ball too. The principal watches teachers on that camera, so Mr. Bell had made a cardboard copy of himself. itself. All that time a cardboard teacher had been teaching a cardboard kid. We promised to keep each other secret, but Mom was so proud of me that she invited Grandma over to watch the camera with her. Grandma watched for one minute and said, That boy has not blinked once. Mom drove to school, found two cardboard copies, and caught me and Mr. Bell playing ball. Now Grandma watches me all day, and I have to blink every few seconds so she knows it is me. So tell me, would your grandma have noticed?",
+   "seed": 1004,
+   "gen_s": 281.9,
+   "rtf": 5.1,
+   "tempo": 0.979,
+   "duration": 57.4,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 54.813,
+   "wps": 3.83,
+   "wer": 0.029,
+   "gap": 0.74,
+   "runon": [
+    "copy of himself. All that",
+    "a cardboard kid. We promised"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.89,
+   "heard": "In this town, your parents can watch you at school on a live camera, yawn in class, and boom, your mom sees it on her phone and texts you to sit up. I wanted to skip math, so I made a cardboard copy of myself. I put it in my chair and sneaked outside to play ball. Mom thought the cardboard was me, and she texted, I have never seen you sit so still. So I did it again the next day and the day after that. Then I found my math teacher, Mr. Bell, outside playing ball too. The principal watches teachers on that camera, so Mr. Bell had made a cardboard copy of himself. All that time, a cardboard teacher had been teaching a cardboard kid we promised to keep each other's secret. But Mom was so proud of me that she invited Grandma over to watch the camera with her. Grandma watched for one minute and said, that boy has not blinked once. Mom drove to school, found two cardboard copies, and caught me and Mr. Bell playing ball. Now Grandma watches me all day, and I have to blink every few seconds so she knows it is me. So tell me, would your grandma have noticed? I will see you next time.",
+   "seed": 1005,
+   "gen_s": 482.3,
+   "rtf": 8.8,
+   "tempo": 0.971,
+   "duration": 57.43,
+   "faults": [
+    "sentences run together: 'camera. Yawn' at 2.97 s, pause 0 ms (min 30)",
+    "sentences run together: 'himself. All' at 30.18 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 52.428,
+   "wps": 4.01,
+   "wer": 0.048,
+   "gap": 0.68,
+   "runon": [
+    "a live camera. Yawn in",
+    "copy of himself. All that"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.08,
+   "heard": "In this town, your parents can watch you at school on a live camera, yawning class, and boom, your mom sees it on her phone and texts you to sit up. I wanted to skip math, so I made a cardboard copy of myself. I put it in my chair and sneaked outside to play ball. Mom thought the cardboard was me, and she texted, I have never seen you sit so still. So I did it again the next day and the day after that. Then I found my math teacher, Mr. Bell, outside playing ball too. The principal watches teachers on that camera, so Mr. Bell had made a cardboard copy of himself. All that time, a cardboard teacher had been teaching a cardboard kid. We promised to keep each other secret. But Mom was so proud of me that she invited Grandma over to watch the camera with her. Grandma watched for one minute and said, that boy has not blinked once. Mom drove to school, found two cardboard copies, and caught me and Mr. Bell playing ball. Now Grandma watches me all day, and I have to blink every few seconds, so she knows it is me. So tell me, would your grandma have noticed? You've got to find out what the ... ... ... ...",
+   "seed": 1006,
+   "gen_s": 313.0,
+   "rtf": 5.97,
+   "tempo": 0.929,
+   "duration": 57.46,
+   "faults": [
+    "sentences run together: 'himself. All' at 30.51 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 53.276,
+   "wps": 3.94,
+   "wer": 0.005,
+   "gap": 0.78,
+   "runon": [
+    "copy of himself. All that",
+    "a cardboard kid. We promised",
+    "each other's secret. But Mom",
+    "camera with her. Grandma watched",
+    "not blinked once.\" Mom drove",
+    "Bell playing ball. Now Grandma",
+    "it is me. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.15,
+   "heard": "In this town, your parents can watch you at school on a live camera, yawn in class, and boom, your mom sees it on her phone and texts you to sit up. I wanted to skip math, so I made a cardboard copy of myself. I put it in my chair and sneaked outside to play ball. Mom thought the cardboard was me, and she texted, I have never seen you sit so still, so I did it again the next day, and the day after that. Then I found my math teacher, Mr. Bell, outside playing ball too. The principal watches teachers on that camera, so Mr. Bell had made a cardboard copy of himself. All that time a cardboard teacher had been teaching a cardboard kid we promised to keep each other secret But mom was so proud of me that she invited grandma over to watch the camera with her grandma watched for one minute and said That boy has not blinked once mom drove to school found two cardboard copies and caught me and mr Bell playing ball now grandma watches me all day And I have to blink every few seconds so she knows it is me so tell me would your grandma have noticed?",
+   "seed": 1007,
+   "gen_s": 458.2,
+   "rtf": 8.6,
+   "tempo": 0.944,
+   "duration": 57.44,
+   "faults": [
+    "sentences run together: 'himself. All' at 30.53 s, pause 0 ms (min 30)",
+    "sentences run together: 'secret. But' at 35.64 s, pause 20 ms (min 30)",
+    "sentences run together: 'ball. Now' at 49.13 s, pause 0 ms (min 30)",
+    "sentences run together: 'me. So' at 54.24 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'Mom drove' at 44.32 s, 350 ms",
+    "hard pause inside a sentence: 'found two' at 45.83 s, 320 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 54.336,
+   "wps": 3.86,
+   "wer": 0.0,
+   "gap": 0.6,
+   "runon": [
+    "a cardboard kid. We promised",
+    "each other's secret. But Mom",
+    "camera with her. Grandma watched",
+    "not blinked once.\" Mom drove",
+    "Bell playing ball. Now Grandma",
+    "it is me. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.7999999999999998,
+   "heard": "In this town, your parents can watch you at school on a live camera. Yawn in class, and boom, your mom sees it on her phone and texts you to sit up. I wanted to skip math, so I made a cardboard copy of myself. I put it in my chair and sneaked outside to play ball. Mom thought the cardboard was me, and she texted, I have never seen you sit, so still. So I did it again the next day. And the day after that, then I found my math teacher, Mr. Bell, outside playing ball too. The principal watches teachers on that camera, So Mr. Bell had made a cardboard copy of himself. All that time a cardboard teacher had been teaching a cardboard kid We promised to keep each other's secret But mom was so proud of me that she invited grandma over to watch the camera with her Grandma watched for one minute and said that boy has not blinked once Mom drove to school found two cardboard copies and caught me and Mr. Bell playing ball now grandma watches me all day And I have to blink every few seconds so she knows it is me so tell me would your grandma have noticed?",
+   "seed": 1008,
+   "gen_s": 280.2,
+   "rtf": 5.16,
+   "tempo": 0.963,
+   "duration": 57.41,
+   "faults": [
+    "sentences run together: 'once.\" Mom' at 44.55 s, pause 20 ms (min 30)",
+    "sentences run together: 'ball. Now' at 49.08 s, pause 0 ms (min 30)",
+    "sentences run together: 'me. So' at 53.64 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'We promised' at 35.31 s, 340 ms",
+    "hard pause inside a sentence: 'would your' at 55.49 s, 330 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 57.274,
+   "wps": 3.67,
+   "wer": 0.071,
+   "gap": 0.74,
+   "runon": [
+    "a live camera. Yawn in",
+    "copy of himself. All that",
+    "it is me. So tell"
+   ],
+   "rushed_lines": [
+    14
+   ],
+   "flags": [],
+   "score": 1.91,
+   "heard": "In this town, your parents can watch you at school on a live camera, yawning class, and boom, your mom sees it on her phone and texts you to sit up. I wanted to skip math, so I made a cardboard copy of myself. I put it in my chair and sneaked outside to play ball. Mom thought the cardboard was me, and she texted, I have never seen you sit so still. So I did it again the next day, and the day after that, then I found my math teacher, Mr. Bell outside playing ball too. The principal watches teachers on that camera, so Mr. Bell had made a cardboard copy of him himself all that time. A cardboard teacher had been teaching a cardboard kid. We promised to keep each other's secret, but Mom was so proud of me that she invited grandma over to watch the camera with her. Grandma watched for one minute and said, that boy, has not blinked once. Mom drove to school, found two cardboard copies, and caught me and Mr. Bell playing ball. Now grandma watches me all day and I have to blink every few seconds so she",
+   "seed": 1009,
+   "gen_s": 469.7,
+   "rtf": 8.2,
+   "tempo": 1.015,
+   "duration": 57.36,
+   "faults": [
+    "sentences run together: 'camera. Yawn' at 3.19 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'so she' at 54.76 s, 650 ms",
+    "hard pause inside a sentence: 'she knows' at 57.14 s, 500 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 54.289,
+   "wps": 3.87,
+   "wer": 0.014,
+   "gap": 0.68,
+   "runon": [
+    "a live camera. Yawn in",
+    "copy of himself. All that",
+    "a cardboard kid. We promised",
+    "each other's secret. But Mom",
+    "camera with her. Grandma watched",
+    "not blinked once.\" Mom drove",
+    "Bell playing ball. Now Grandma",
+    "it is me. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.54,
+   "heard": "In this town, your parents can watch you at school on a live camera, yawning class, and boom, your mom sees it on her phone and texts you to sit up. I wanted to skip math so I made a cardboard copy of myself. I put it in my chair and sneaked outside to play ball. Mom thought the cardboard was me, and she texted, I have never seen you sit so still. So I did it again the next day and the day after that. Then I found my math teacher, Mr. Bell, outside playing ball too. The principal watches teachers on that camera. So Mr. Bell had made a cardboard copy of himself all that time a cardboard teacher had been teaching a cardboard kid We promised to keep each other secret But mom was so proud of me that she invited grandma over to watch the camera with her grandma watched for one minute and said that boy Has not blinked once mom drove to school found two cardboard copies and caught me and mr Bell playing ball now grandma watches me all day and I have to blink every few seconds so she knows it is me So tell me would your grandma have noticed?",
+   "seed": 1010,
+   "gen_s": 277.9,
+   "rtf": 5.12,
+   "tempo": 0.962,
+   "duration": 57.42,
+   "faults": [
+    "sentences run together: 'camera. Yawn' at 3.14 s, pause 0 ms (min 30)",
+    "sentences run together: 'himself. All' at 30.04 s, pause 0 ms (min 30)",
+    "sentences run together: 'ball. Now' at 49.02 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'Mom drove' at 44.82 s, 450 ms",
+    "hard pause inside a sentence: 'Now Grandma' at 49.79 s, 320 ms",
+    "hard pause inside a sentence: 'So tell' at 54.8 s, 400 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 54.739,
+   "wps": 3.84,
+   "wer": 0.005,
+   "gap": 0.6,
+   "runon": [
+    "copy of himself. All that"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.35,
+   "heard": "In this town, your parents can watch you at school on a live camera, yawn in class, and boom, your mom sees it on her phone and texts you to sit up. I wanted to skip math, so I made a cardboard copy of myself. I put it in my chair and sneaked outside to play ball. Mom thought the cardboard was me, and she texted, I have never seen you sit so still, so I did it again the next day, and the day after that. Then I found my math teacher, Mr. Bell, outside playing ball too. The principal watches teachers on that camera, so Mr. Bell had made a cardboard copy of himself. All that time a cardboard teacher had been teaching a cardboard kid. We promised to keep each other secret. But mom was so proud of me that she invited grandma over to watch the camera with her. Grandma watched for one minute and said that boy has not blinked once. Mom drove to school, found two cardboard copies, and caught me and Mr. Bell playing ball. Now grandma watches me all day, and I have to blink every few seconds so she knows it is me. So tell me, would your grandma have noticed?",
+   "seed": 1011,
+   "gen_s": 307.2,
+   "rtf": 5.61,
+   "tempo": 0.97,
+   "duration": 57.41,
+   "faults": [
+    "sentences run together: 'himself. All' at 29.77 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'All that' at 30.58 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 55.051,
+   "wps": 3.81,
+   "wer": 0.005,
+   "gap": 0.78,
+   "runon": [
+    "copy of himself. All that"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.35,
+   "heard": "In this town, your parents can watch you at school on a live camera, yawn in class, and boom, your mom sees it on her phone and texts you to sit up. I wanted to skip math, so I made a cardboard copy of myself. I put it in my chair and sneaked outside to play ball. Mom thought the cardboard was me, and she texted, I have never seen you sit so still. So I did it again the next day and the day after that. Then I found my math teacher, Mr. Bell, outside playing ball too. The principal watches teachers on that camera, so Mr. Bell had made a cardboard copy of himself All that time a cardboard teacher had been teaching a cardboard kid. We promised to keep each other secret, but Mom was so proud of me that she invited Grandma over to watch the camera with her. Grandma watched for one minute and said that boy has not blinked once. Mom drove to school, found two cardboard copies, and caught me and Mr. Bell playing ball. Now Grandma watches me all day and I have to blink every few seconds so she knows it is me. So tell me, would your grandma have noticed?",
+   "seed": 1012,
+   "gen_s": 256.5,
+   "rtf": 4.66,
+   "tempo": 0.975,
+   "duration": 57.44,
+   "faults": [
+    "sentences run together: 'himself. All' at 30.3 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 51.447,
+   "wps": 4.08,
+   "wer": 0.024,
+   "gap": 0.56,
+   "runon": [
+    "a live camera. Yawn in",
+    "copy of himself. All that",
+    "a cardboard kid. We promised",
+    "each other's secret. But Mom",
+    "camera with her. Grandma watched",
+    "not blinked once.\" Mom drove",
+    "Bell playing ball. Now Grandma",
+    "it is me. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.6399999999999997,
+   "heard": "In this town, your parents can watch you at school on a live camera. Yawning class and boom, your mom sees it on her phone and texts you to sit up. I wanted to skip math so I made a cardboard copy of myself. I put it in my chair and sneaked outside to play ball. Mom thought the cardboard was me, and she texted, I have never seen you sit so still, so I did it again the next day and the day after that. Then I found my math teacher, Mr. Bell, outside playing ball too. The principal watches teachers on that camera so Mr. Bell had made a cardboard copy of himself. all that time a cardboard teacher had been teaching a cardboard kid we promise to keep each other's secret but mom was so proud of me that she invited grandma over to watch the camera with her grandma watched for one minute and said that boy has not blinked once mom drove to school found two cardboard copies and caught me in mr. Bell playing ball now grandma watches me all day and I have to blink every few seconds so she knows it is me so tell me would your grandma have I've noticed.",
+   "seed": 1013,
+   "gen_s": 271.4,
+   "rtf": 5.28,
+   "tempo": 0.92,
+   "duration": 56.95,
+   "faults": [
+    "sentences run together: 'camera. Yawn' at 3.15 s, pause 0 ms (min 30)",
+    "sentences run together: 'himself. All' at 30.52 s, pause 0 ms (min 30)",
+    "sentences run together: 'ball. Now' at 49.02 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'Yawn in' at 3.6 s, 350 ms",
+    "hard pause inside a sentence: 'But Mom' at 36.56 s, 340 ms",
+    "hard pause inside a sentence: 'Mom drove' at 44.87 s, 320 ms",
+    "hard pause inside a sentence: 'So tell' at 54.28 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 53.04,
+   "wps": 3.96,
+   "wer": 0.005,
+   "gap": 0.6,
+   "runon": [
+    "copy of himself. All that"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.35,
+   "heard": "In this town, your parents can watch you at school on a live camera, yawn in class, and boom, your mom sees it on her phone and texts you to sit up. I wanted to skip math, so I made a cardboard copy of myself. I put it in my chair and sneaked outside to play ball. Mom thought the cardboard was me, and she texted, I have never seen you sit so still. So I did it again the next day, and the day after that. Then I found my math teacher, Mr. Bell, outside playing ball too. The principal watches teachers on that camera, so Mr. Bell had made a cardboard copy of himself all that time a cardboard teacher had been teaching a cardboard kid. We promised to keep each other's secret, but Mom was so proud of me that she invited Grandma over to watch the camera with her. Grandma watched for one minute and said, that boy has not blinked once. Mom drove to school, found two cardboard copies, and caught me and Mr. Bell playing ball. Now, Grandma watches me all day, and I have to blink every few seconds, so she knows it is me. So tell me, would your Grandma have noticed? Notice.",
+   "seed": 1014,
+   "gen_s": 264.3,
+   "rtf": 4.98,
+   "tempo": 0.94,
+   "duration": 57.44,
+   "faults": [
+    "sentences run together: 'himself. All' at 31.28 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 52.858,
+   "wps": 3.97,
+   "wer": 0.01,
+   "gap": 0.8,
+   "runon": [
+    "copy of himself. All that",
+    "a cardboard kid. We promised",
+    "not blinked once.\" Mom drove",
+    "Bell playing ball. Now Grandma",
+    "it is me. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.6,
+   "heard": "In this town, your parents can watch you at school on a live camera, yawn in class, and boom, your mom sees it on her phone and texts you to sit up. I wanted to skip math, so I made a cardboard copy of myself. I put it in my chair and sneaked outside to play ball. Mom thought the cardboard was me, and she texted, I have never seen you sit so still. So I did it again the next day and the day after that. Then I found my math teacher, Mr. Bell, outside playing ball too. The principal watches teachers on that camera. So Mr. Bell had made a cardboard copy of himself all that time a cardboard teacher had been teaching a cardboard kid We promised to keep each other secret, but mom was so proud of me that she invited grandma over to watch the camera with her Grandma watched for one minute and said that boy has not blinked once mom drove to school found two cardboard copies and caught me in Mr Bell playing ball now grandma watches me all day and I have to blink every few seconds So she knows it is me so tell me would your grandma have noticed?",
+   "seed": 1015,
+   "gen_s": 459.4,
+   "rtf": 8.69,
+   "tempo": 0.936,
+   "duration": 57.49,
+   "faults": [
+    "sentences run together: 'himself. All' at 31.24 s, pause 0 ms (min 30)",
+    "sentences run together: 'ball. Now' at 49.83 s, pause 0 ms (min 30)",
+    "sentences run together: 'me. So' at 54.42 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  }
+ ],
+ "kept": 1001,
+ "tempo": 0.92,
+ "duration": 55.01,
+ "wps_overall": 3.82,
+ "flagged": []
+}
