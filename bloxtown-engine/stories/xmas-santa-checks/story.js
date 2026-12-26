@@ -236,7 +236,7 @@ act(B, [...start('st', [-30, 30], 0),
   put('liv', L(13), [-1.0, -2.4], 0), { t: L(13), do: 'laugh', face: 'laugh' }, { t: W(13, 'tapped') + .15, do: 'idle', face: 'surprised', yaw: 120 },
   { t: L(14), do: 'gasp', face: 'surprised', yaw: 100 }, { t: L(15), do: 'idle', face: 'worried', yaw: 100 },
   put('liv', L(17), [-1.0, -3.0], 0), { t: L(17), do: 'shrug', face: 'worried' }, { t: W(17, 'notebook'), do: 'idle', face: 'hopeful' }]);
-act(S0, [...start('st', [2.2, -.4], -8), { t: 0, do: 'hold', face: 'grin' }, { t: W(0, 'watches'), do: 'hold', face: 'determined', yaw: -35 },
+act(S0, [...start('st', [2.2, -.4], -8), { t: 0, do: 'hold', face: 'grin' }, { t: W(0, 'watches'), do: 'hold', face: 'determined', yaw: 14 },
   put('liv', L(1), [30, 30], 0), put('liv', L(2), [5.4, -13.6], -10), { t: L(2), do: 'hold', face: 'smile' },
   put('liv', L(4), [4.6, -13.6], -15), { t: L(4), do: 'hold', face: 'determined' },
   put('liv', L(5), [5.4, -13.6], 60), { t: L(5), do: 'hold', face: 'determined' },
@@ -289,8 +289,8 @@ function tick(tt, s) {
 }
 const S = shooter(tick);
 const BX = (set, x, y, z, w, h) => anchor(set, x, y, z, w, h);
-S(0, 'st', { fit: ['santa', watching], yaw: 0, height: 1.0, fov: 38, margin: .06 }, { look: 'night', show: [watching], tag: 'hook: Santa is watching' });
-S(W(0, 'watches') - .05, 'st', { fit: ['santa', BX('st', 2.2, 5.6, -1, 5, 3)], yaw: 16, height: .8, fov: 38 }, { look: 'night', tag: 'every single day' });
+S(0, 'st', { fit: ['santa', watching], yaw: 0, height: 1.0, fov: 38, margin: .06 }, { look: 'sunset', show: [watching], tag: 'hook: Santa is watching' });
+S(W(0, 'watches') - .05, 'st', { fit: ['santa', BX('st', 2.2, 5.6, -1, 5, 3)], yaw: 16, height: .8, fov: 38 }, { look: 'sunset', tag: 'every single day' });
 S(L(1), 'liv', { fit: ['kid', BX('liv', -1.2, 2, -5, 5, 4)], yaw: 0, height: 2.6, fov: 42 }, { tag: 'bad: presents' });
 S(W(1, 'boom') - .05, 'liv', { fit: [BX('liv', -1.2, 2.2, -5.0, 3.4, 3.6)], yaw: 8, height: 3.4, fov: 40 }, { tag: 'boom: coal' });
 S(L(2), 'liv', { fit: ['B', BX('liv', 4.4, 6.0, -13, 4.6, 4.4)], yaw: -18, height: .8, fov: 38 }, { tag: 'he picked me' });
