@@ -410,7 +410,7 @@
    "idea": "Show the British cavalry receiving the wrong order and riding into Russian fire during the Battle of Balaclava in 1854. The payoff is how a single failed command became a famous disaster of the Crimean War.",
    "hook": "Horsemen launch forward down a narrow valley with guns already aimed.",
    "subarea": "wars and battles",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -423,6 +423,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-26T05:31:43+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T05:31:46+00:00",
+     "status": "rejected",
+     "note": "area rotation: wars and battles would be the third in a row (LOG: Gaugamela, Ships Carried To A Lake)"
     }
    ]
   },
@@ -432,7 +442,7 @@
    "idea": "Show legionaries digging, measuring, and paving while marching through frontier territory in the Roman world. The payoff is how military roads held the empire together and many routes still shape modern Europe.",
    "hook": "A line of soldiers drives stakes into raw earth beside a straight road.",
    "subarea": "everyday life in another era",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -445,6 +455,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-26T05:31:46+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T05:46:56+00:00",
+     "status": "in_production",
+     "note": "video the-road-hung-over-the-danube"
     }
    ]
   },

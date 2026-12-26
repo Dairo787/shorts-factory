@@ -665,3 +665,7 @@
 {"at": "2026-12-26T05:07:26+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0010 \"Why A Mirror Feels Slightly Wrong\" -> reserved", "topic": "stick-figure-0010"}
 {"at": "2026-12-26T05:25:38+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0010 \"Why A Mirror Feels Slightly Wrong\" -> unused", "topic": "stick-figure-0010"}
 {"at": "2026-12-26T05:25:38+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0008 \"The Ship That Broke In Half In A Harbor\" -> unused", "topic": "stick-figure-0008"}
+{"at": "2026-12-26T05:31:43+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0012 \"The Charge Of The Light Brigade\" -> reserved", "topic": "low-poly-0012"}
+{"at": "2026-12-26T05:31:46+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0012 \"The Charge Of The Light Brigade\" -> rejected", "topic": "low-poly-0012"}
+{"at": "2026-12-26T05:31:46+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0013 \"Roman Soldiers Built Their Own Roads\" -> reserved", "topic": "low-poly-0013"}
+{"at": "2026-12-26T05:46:56+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0013 \"Roman Soldiers Built Their Own Roads\" -> in_production", "topic": "low-poly-0013"}
