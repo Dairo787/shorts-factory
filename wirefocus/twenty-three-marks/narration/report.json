@@ -3,7 +3,7 @@
  "model": "inworld-tts-1.5-max",
  "delivery_mode": null,
  "speed": 1.0,
- "sound": "asetrate=48000*0.96,aresample=48000,atempo=1.0417,equalizer=f=160:t=q:w=1:g=3,equalizer=f=350:t=q:w=1:g=-1.5,acompressor=threshold=-20dB:ratio=3:attack=10:release=150,",
+ "sound": "asetrate=48000*0.96,aresample=48000,atempo=1.0417,highpass=f=70,equalizer=f=120:t=q:w=1:g=6,equalizer=f=500:t=q:w=1:g=-5,equalizer=f=3000:t=q:w=1:g=5,aexciter=amount=2:freq=6000,acompressor=threshold=-30dB:ratio=8:attack=2:release=80:makeup=4,acompressor=threshold=-14dB:ratio=4:attack=1:release=50,asoftclip=type=tanh:threshold=0.8,",
  "chunks": [
   [
    0,
