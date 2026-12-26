@@ -1,4 +1,4 @@
-# Monthly maintenance report, 2026-12-26 05:37 UTC
+# Weekly maintenance report, 2026-12-26 06:02 UTC
 
 **All clean and healthy.**
 
@@ -30,43 +30,20 @@
   - Glow of Wealth: Glow of Wealth · The Umbrella
   - Glow of Wealth: Glow of Wealth · The Bill Comes Twice
   - Glow of Wealth: Glow of Wealth · Priced in Hours
-- **5 workflows do not state their permissions** (System Inspector). They get the read-only default, which is safe.
-  - ig-refresh.yml
-  - inworld-check.yml
-  - telegram-connect.yml
-  - voice-audition-poly.yml
-  - zernio-accounts.yml
-- **9 files exist more than once (3.0 MB extra)** (File Organizer). Kept: every video keeps its own copy so it can be re-rendered on its own.
+- **10 files exist more than once (3.0 MB extra)** (File Organizer). Kept: every video keeps its own copy so it can be re-rendered on its own.
   - bloxtown-engine/engine/vendor/three.module.js = low-poly/engine/vendor/three.module.js = minecraft/engine/vendor/three.module.js
   - bloxtown-engine/engine/fonts/Poppins-Bold.ttf = stick-figure/engine/fonts/Poppins-Bold.ttf
   - kurzgesagt/engine/vendor/gsap.min.js = motion-graphics/engine/vendor/gsap.min.js
   - glow-figure/fonts/inter-700-normal.woff2 = low-poly/engine/fonts/inter-700-normal.woff2 = motion-graphics/engine/fonts/inter-700-normal.woff2 = night-parable/fonts/inter-700-normal.woff2
   - glow-figure/fonts/inter-tight-latin-800-normal.woff2 = motion-graphics/engine/fonts/inter-tight-latin-800-normal.woff2 = night-parable/fonts/inter-tight-latin-800-normal.woff2
   - glow-figure/fonts/inter-600-normal.woff2 = motion-graphics/engine/fonts/inter-600-normal.woff2
+  - maintenance/reports/2026-12-26-monthly.md = maintenance/reports/latest.md
   - glow-figure/fonts/OFL-inter.txt = low-poly/engine/fonts/OFL-inter.txt = motion-graphics/engine/fonts/OFL-inter.txt = night-parable/fonts/OFL-inter.txt
   - glow-figure/fonts/OFL-intertight.txt = motion-graphics/engine/fonts/OFL-intertight.txt = night-parable/fonts/OFL-intertight.txt
   - bloxtown-engine/engine/fonts/OFL-poppins.txt = kurzgesagt/engine/fonts/OFL-poppins.txt = stick-figure/engine/fonts/OFL-poppins.txt
-- **Where the space goes** (File Organizer)
-  - bloxtown-engine: 138 MB in the project
-  - low-poly: 70 MB in the project
-  - stick-figure: 61 MB in the project
-  - motion-graphics: 43 MB in the project
-  - minecraft: 39 MB in the project
-  - wirefocus: 27 MB in the project
-  - kurzgesagt: 25 MB in the project
-  - night-parable: 1 MB in the project
-  - low-poly: 419 MB of finished videos
-  - roblox-in-this-town: 320 MB of finished videos
-  - zach-3d-films: 320 MB of finished videos
-  - minecraft: 320 MB of finished videos
-  - dan-koe: 200 MB of finished videos
-  - stick-figure: 162 MB of finished videos
-  - minimalistic-graphics: 56 MB of finished videos
-  - kurzgesagt: 34 MB of finished videos
-  - motion-graphics: 25 MB of finished videos
-- **27 topics still say "in production" although their video is posted** (Database Caretaker)
+- **28 topics still say "in production" although their video is posted** (Database Caretaker)
   - Explainer Atlas: 4
-  - Poly Jitter: 5
+  - Poly Jitter: 6
   - Cubic Curious: 6
   - WireFocus: 2
   - InfoMotion Daily: 5
@@ -106,29 +83,29 @@
   - bloxtown-engine/README.md mentions narration/heard.json
   - stick-figure/README.md mentions work/scenes.json
   - topics/briefs/SOURCES.md mentions roblox-town/TOOLS.md
-  - topics/briefs/SOURCES.md mentions channels/poly-jitter/channel.json
-  - topics/briefs/SOURCES.md mentions deliveries/ready-to-post/ready.json
-  - topics/briefs/SOURCES.md mentions channels/poly-jitter/CONTENT-STRATEGY.md
-  - topics/briefs/SOURCES.md mentions ai-town/shared/styles.json
-  - topics/briefs/SOURCES.md mentions channels/stickfolkfacts/CONTENT-STRATEGY.md
-  - topics/briefs/SOURCES.md mentions channels/explainer-atlas/CONTENT-STRATEGY.md
-  - topics/briefs/SOURCES.md mentions scripts/batch-2026-12-15-topics.md
   - topics/briefs/SOURCES.md mentions channels/stickfolkfacts/channel.json
+  - topics/briefs/SOURCES.md mentions ai-town/shared/styles.json
+  - topics/briefs/SOURCES.md mentions channels/poly-jitter/CONTENT-STRATEGY.md
+  - topics/briefs/SOURCES.md mentions channels/explainer-atlas/CONTENT-STRATEGY.md
+  - topics/briefs/SOURCES.md mentions channels/poly-jitter/channel.json
+  - topics/briefs/SOURCES.md mentions scripts/batch-2026-12-15-topics.md
   - topics/briefs/SOURCES.md mentions channels/explainer-atlas/channel.json
-  - writing-standard/STANDARD.md mentions tools/spec_qc.py
-  - writing-standard/STANDARD.md mentions research/zack-d-films-study.md
-  - writing-standard/STANDARD.md mentions ../.claude/skills/shortform-script/SKILL.md
+  - topics/briefs/SOURCES.md mentions deliveries/ready-to-post/ready.json
+  - topics/briefs/SOURCES.md mentions channels/stickfolkfacts/CONTENT-STRATEGY.md
   - writing-standard/STANDARD.md mentions research/gate-c-calibration-2026-12-05.md
+  - writing-standard/STANDARD.md mentions tools/spec_qc.py
+  - writing-standard/STANDARD.md mentions ../.claude/skills/shortform-script/SKILL.md
   - writing-standard/STANDARD.md mentions research/gate-c-calibration-2026-12-06.md
+  - writing-standard/STANDARD.md mentions research/zack-d-films-study.md
   - writing-standard/captions.md mentions ../animation-style-tests/REPO-INSPECTION.md
-  - writing-standard/creative-review.md mentions research/gate-c-calibration-2026-12-06.md
   - writing-standard/creative-review.md mentions research/gate-c-calibration-2026-12-05.md
+  - writing-standard/creative-review.md mentions research/gate-c-calibration-2026-12-06.md
   - writing-standard/hooks.md mentions research/gate-c-calibration-2026-12-06.md
   - writing-standard/hooks.md mentions research/zack-d-films-study.md
-  - writing-standard/knowledge-base.md mentions research/gate-c-calibration-2026-12-06.md
   - writing-standard/knowledge-base.md mentions research/gate-c-calibration-2026-12-05.md
-  - writing-standard/narration.md mentions research/zack-d-films-study.md
+  - writing-standard/knowledge-base.md mentions research/gate-c-calibration-2026-12-06.md
   - writing-standard/narration.md mentions ../voiceover-lab/research/style-profiles.md
+  - writing-standard/narration.md mentions research/zack-d-films-study.md
   - writing-standard/qc-scorecard.md mentions research/gate-c-calibration-2026-12-06.md
   - writing-standard/structures.md mentions research/zack-d-films-study.md
   - writing-standard/styles/README.md mentions tools/stickfig_breaks.py
@@ -136,16 +113,14 @@
 
 ## Fine
 
-- **No open production failures** (System Inspector). 71 runs in the last 36 hours, 6 failed, 6 of those have a later good run of the same workflow
+- **No open production failures** (System Inspector). 73 runs in the last 36 hours, 6 failed, 6 of those have a later good run of the same workflow
 - **All timers fired on time** (System Inspector)
 - **No abandoned topics** (System Inspector)
 - **All data files can be read** (System Inspector)
-- **No passwords or keys in the files** (System Inspector)
-- **No workflow runs with secrets for strangers** (System Inspector)
 - **Build caches use 4.5 of 10 GB** (Digital Janitor). Nothing old enough to remove.
 - **No junk files** (Digital Janitor)
-- **7 temporary run files, 19 MB** (Digital Janitor). Each has an expiry date and is removed by GitHub.
-- **Storage: project 370 MB, 100 finished videos 1.86 GB** (File Organizer). All free on GitHub. Since 2026-12-26: project +0 MB, videos +0.00 GB.
+- **8 temporary run files, 417 MB** (Digital Janitor). Each has an expiry date and is removed by GitHub.
+- **Storage: project 370 MB, 101 finished videos 1.89 GB** (File Organizer). All free on GitHub. Since 2026-12-26: project +0 MB, videos +0.03 GB.
 - **Every video folder is complete and named by the rules** (File Organizer)
 - **Publishing log has no double posts** (Database Caretaker)
 - **446 topics checked, no mistakes** (Database Caretaker)
@@ -153,14 +128,11 @@
 - **Every script can be read by its language** (Code Maintainer)
 - **No unused scripts** (Code Maintainer). Possibly run by hand or by a cloud writer. Nothing is removed without the owner.
 - **Documents agree with the channel settings** (Code Maintainer)
-- **Records backup made and restored in a test: 86 files, 446 topics** (Backup and Recovery Agent). Topics, publishing log, results, captions, channel settings, workflows.
-- **Full project backup made and rebuilt in a test: 492 versions, 397 MB** (Backup and Recovery Agent). The copy is identical and its own tools run.
-- **3 of 100 finished videos downloaded as a test, all intact** (Backup and Recovery Agent)
+- **Records backup made and restored in a test: 88 files, 446 topics** (Backup and Recovery Agent). Topics, publishing log, results, captions, channel settings, workflows.
 
 ## What was done
 
-- records-2026-12-26.tar.gz saved (0.3 MB). Why: Recovery point. Undo: gh run download 51903890228 -n maintenance-backup-monthly  (kept 90 days)
-- project-2026-12-26.bundle saved (397.4 MB). Why: Recovery point. Undo: gh run download 51903890228 -n maintenance-backup-monthly  (kept 90 days)
+- records-2026-12-26.tar.gz saved (0.3 MB). Why: Recovery point. Undo: gh run download 51906486660 -n maintenance-backup-weekly  (kept 90 days)
 
 ## Waiting for the owner
 
@@ -170,5 +142,6 @@
 - `5a9a1cab` Mark 2 posted WireFocus topics as published. Their videos are on YouTube, but the queue still says "in production". Risk: Low: only the status changes, the history stays.
 - `41b1fa97` Mark 5 posted InfoMotion Daily topics as published. Their videos are on YouTube, but the queue still says "in production". Risk: Low: only the status changes, the history stays.
 - `2ddd2286` Mark 5 posted StickFolkFacts topics as published. Their videos are on YouTube, but the queue still says "in production". Risk: Low: only the status changes, the history stays.
+- `0d1c712f` Mark 6 posted Poly Jitter topics as published. Their videos are on YouTube, but the queue still says "in production". Risk: Low: only the status changes, the history stays.
 
 Approve or decline: Actions, maintenance, Run workflow (or the Maintenance building in AI Town).
