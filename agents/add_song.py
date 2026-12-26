@@ -5,10 +5,12 @@
     python3 agents/add_song.py selftest
 
 Songs: the private Dairo787/shorts-factory-assets, songs/<wirefocus|glow-of-wealth>/<id>.m4a. A channel uses only its own.
-The writer chooses in <video folder>/song.txt: line 1 the song id, for two-faced optionally "line: N" (the script line the
-beat drop lands on, spoken 3 to 10 s in). Without song.txt the song is picked from the slug.
+The writer chooses in <video folder>/song.txt: line 1 the song id. For two-faced, where the beat drop lands:
+WireFocus "line: N" (the script line, spoken 3 to 10 s in), Glow of Wealth "drop: S" (seconds, when the figure gets serious).
+Without song.txt the song is picked from the slug.
 WireFocus: the song plays under the voice (2 LU below it after the drop, otherwise 3). Glow of Wealth (no voice): the song
 replaces the sound at -14 LUFS. Songs play from their start, except two-faced, which starts so that the drop hits on time.
+A Glow story that names two-faced without a usable drop time gets another song and a warning.
 """
 from __future__ import annotations
 import hashlib, json, os, re, subprocess, sys
@@ -22,14 +24,15 @@ NEEDS_A_REASON = {'discipline'}      # only when the writer asks: it is for phys
 
 
 def pick(choice_text, slug, songs):
-    """-> (song id, wanted script line or None)."""
+    """-> (song id, wanted script line or None, wanted drop second or None)."""
     lines = [l.strip() for l in (choice_text or '').splitlines() if l.strip()]
     if lines:
         if lines[0] not in songs: sys.exit(f'song.txt names {lines[0]!r}; this channel has: {", ".join(songs)}')
-        n = next((int(m.group(1)) for l in lines[1:] if (m := re.fullmatch(r'line:\s*(\d+)', l))), None)
-        return lines[0], n
+        get = lambda key: next((float(m.group(1)) for l in lines[1:] if (m := re.fullmatch(key + r':\s*([\d.]+)', l))), None)
+        n = get('line')
+        return lines[0], int(n) if n else None, get('drop')
     pool = [s for s in songs if s not in NEEDS_A_REASON]
-    return pool[int(hashlib.sha1(slug.encode()).hexdigest(), 16) % len(pool)], None
+    return pool[int(hashlib.sha1(slug.encode()).hexdigest(), 16) % len(pool)], None, None
 
 
 def drop_moment(starts, wanted=None):
@@ -37,6 +40,11 @@ def drop_moment(starts, wanted=None):
     if wanted and 1 <= wanted <= len(starts) and 3 <= starts[wanted - 1] <= 10: return starts[wanted - 1]
     near = [s for s in starts if 3 <= s <= 10]
     return min(near, key=lambda s: abs(s - 7)) if near else 6.0
+
+
+def story_drop_ok(drop, dur):
+    """A Glow story's beat drop: 3 s or later, at least 4 s before the end, and inside the song's run-up."""
+    return drop is not None and 3 <= drop <= min(dur - 4, DROP['two-faced'])
 
 
 def ff(*a):
@@ -61,8 +69,14 @@ def add(style, slug, video, songs_dir):
     songs = sorted(p.stem for p in lib.glob('*.m4a'))
     if not songs: sys.exit(f'no songs in {lib}')
     choice = story / 'song.txt'
-    name, wanted = pick(choice.read_text() if choice.exists() else '', slug, songs)
-    song, dur, out = lib / f'{name}.m4a', duration(video), video.with_suffix('.song.mp4')
+    name, wanted, drop = pick(choice.read_text() if choice.exists() else '', slug, songs)
+    dur, out = duration(video), video.with_suffix('.song.mp4')
+    if style == 'dan-koe' and name in DROP and not story_drop_ok(drop, dur):
+        print(f'::warning::{slug}: {name} needs "drop: S" from 3 to {min(dur - 4, DROP[name]):.0f} s, got {drop}: another song used')
+        name = pick('', slug, [s for s in songs if s not in DROP])[0]
+    elif style == 'dan-koe' and not choice.exists() and name in DROP:
+        name = pick('', slug, [s for s in songs if s not in DROP])[0]
+    song = lib / f'{name}.m4a'
     start = 0
     if style == 'minimalistic-graphics':
         voice = lufs(video)
@@ -76,7 +90,11 @@ def add(style, slug, video, songs_dir):
         graph = (f'[1:a]volume={gain:.1f}dB,afade=t=in:d=0.3,afade=t=out:st={dur - 1.5:.2f}:d=1.5[m];'
                  '[0:a][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89:level=0[a]')
     else:
-        gain = -14 - lufs(song, 0, dur, loop=True)
+        if name in DROP:
+            start, gain = round(DROP[name] - drop, 2), -14 - lufs(song, DROP[name], 20)
+            print(f'{slug}: {name}, beat drop at {drop:.1f} s')
+        else:
+            gain = -14 - lufs(song, 0, dur, loop=True)
         graph = f'[1:a]volume={gain:.1f}dB,alimiter=limit=0.89:level=0,afade=t=out:st={dur - 0.8:.2f}:d=0.8[a]'
     ff('-i', video, '-stream_loop', '-1', '-ss', start, '-i', song, '-filter_complex', graph, '-map', '0:v', '-map', '[a]',
        '-map_metadata', '-1', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', f'{dur:.3f}',
@@ -87,8 +105,11 @@ def add(style, slug, video, songs_dir):
 
 def selftest():
     songs = ['discipline', 'ominous', 'solace']
-    assert pick('solace\n', 'x', songs) == ('solace', None)
-    assert pick('discipline\nline: 3', 'x', songs) == ('discipline', 3)
+    assert pick('solace\n', 'x', songs) == ('solace', None, None)
+    assert pick('discipline\nline: 3', 'x', songs) == ('discipline', 3, None)
+    assert pick('solace\ndrop: 14.5', 'x', songs) == ('solace', None, 14.5)
+    assert story_drop_ok(14.5, 40) and not story_drop_ok(38, 40) and not story_drop_ok(2, 40) and not story_drop_ok(None, 40)
+    assert not story_drop_ok(55, 90)
     assert all(pick('', f's{i}', songs)[0] != 'discipline' for i in range(50))
     assert drop_moment([0, 3.9, 7.9, 10.2]) == 7.9 and drop_moment([0, 3.9, 7.9], 2) == 3.9
     assert drop_moment([0, 3.9, 7.9], 1) == 7.9 and drop_moment([0, 12]) == 6.0

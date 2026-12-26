@@ -193,11 +193,11 @@ def yt_uploads(auth):
     return out
 
 
-def next_slot(taken, now):
-    """The first daily slot, at least 15 minutes ahead, with no video within 90 minutes of it (3 per channel per day)."""
+def next_slot(taken, now, hours=SLOT_HOURS):
+    """The first daily slot, at least 15 minutes ahead, with no video within 90 minutes of it (3 per channel per day; channels.json slot_hours overrides)."""
     d = now.astimezone(SLOT_ZONE).date()
     while True:
-        for hour in SLOT_HOURS:
+        for hour in hours:
             slot = datetime(d.year, d.month, d.day, hour, tzinfo=SLOT_ZONE)
             if slot > now + timedelta(minutes=15) and all(abs(slot - t) > timedelta(minutes=90) for t in taken):
                 return slot.astimezone(timezone.utc)
@@ -322,7 +322,15 @@ def tiktok(style, video, text):
 TG_LIMIT = 49 * 1024 * 1024  # bots upload at most 50 MB (core.telegram.org/bots/faq)
 
 
+def tg_paused():
+    """Owner 2026-12-26: nothing goes to Telegram while channels.json has "telegram_paused": true."""
+    paused = json.loads((ROOT / 'agents' / 'channels.json').read_text()).get('telegram_paused')
+    if paused: print('::notice::Telegram is paused (agents/channels.json): nothing sent', file=sys.stderr)
+    return paused
+
+
 def tg(method, fields=None, files=None):
+    if tg_paused(): return {}
     url = f'https://api.telegram.org/bot{get_secret("TELEGRAM_BOT_TOKEN")}/{method}'
     if not files:
         _, _, r = http('POST', url, data=json.dumps(fields or {}).encode(), headers={'Content-Type': 'application/json'})  # http() redacts the token
@@ -352,6 +360,7 @@ def tg_small(video):
 
 def telegram(style, video, text):
     known(style); title, caption = read_text(text); name = CH[style]['name']
+    if tg_paused(): return None
     if not (os.environ.get('TELEGRAM_BOT_TOKEN') or json.loads(os.environ.get('SECRETS_JSON') or '{}').get('TELEGRAM_BOT_TOKEN')):
         print('::warning::Telegram is not connected yet (PUBLISHING.md D2): nothing sent', file=sys.stderr); return None
     v = tg_small(video); chat = get_secret('TELEGRAM_CHAT_ID')

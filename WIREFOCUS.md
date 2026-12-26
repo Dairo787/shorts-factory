@@ -1,6 +1,6 @@
 # Daily writer guide: WireFocus (Minimalistic Graphics)
 
-This file is the brief for the daily WireFocus cloud writer. Each run makes **1 new narrated video**. A push to `main` that adds `wirefocus/<slug>/` makes GitHub Actions narrate it with Jessica (Inworld, the repo secret), render it and attach the `.mp4` and its description to a GitHub Release. The workflow adds the owner's song and **posts it to YouTube automatically** (owner 2026-12-26), so only push a video you would publish unwatched.
+This file is the brief for the daily WireFocus cloud writer. Each run makes **2 new narrated videos** (owner 2026-12-26: 4 a day, two runs). A push to `main` that adds `wirefocus/<slug>/` makes GitHub Actions narrate it with Jessica (Inworld, the repo secret), render it and attach the `.mp4` and its description to a GitHub Release. The workflow adds the owner's song and **posts it to YouTube automatically** (owner 2026-12-26), so only push a video you would publish unwatched.
 
 ## Read first (in this order)
 1. `writing-standard/wirefocus.md`: binding for every WireFocus script. Where it differs from the general standard, it wins.

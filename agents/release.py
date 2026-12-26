@@ -37,8 +37,7 @@ def status(style):
         return ('**Post it yourself.** This channel is never posted automatically: download the .mp4 on your phone and post it by hand '
                 '(caption below).')
     if c.get('live') and c.get('send_to_phone'):
-        return (f'**Posts to YouTube automatically** ({c["name"]}), with the song in the video. It is also sent to your Telegram '
-                'for posting elsewhere.')
+        return (f'**Posts to YouTube automatically** ({c["name"]}), with the song in the video.')
     if c.get('live'):
         return f'**Posts automatically.** {c["name"]} is live: new videos go out by themselves, nothing to do.'
     return (f'**Waiting for your approval.** Nothing is posted until you approve {c["name"]}\'s first video and the channel is '

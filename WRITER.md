@@ -32,8 +32,10 @@ Every story starts from a topic in the Glow of Wealth queue, `topics/dan-koe.jso
 ## Song (owner 2026-12-26): `night-parable/stories/<slug>/song.txt`
 One line with one of these ids. Pick the one that fits the story best; the two stories of a run get different songs.
 - `discipline`: loud phonk. **Only** when the figure builds discipline by doing something physical (example: climbing a ladder higher, with lessons on the way). Never for writing or paperwork.
-- `solace` (slowed, starts quiet and builds), `good-man` (a good man with a broken heart), `solitude`, `insonamia`, `ominous`, `luki`, `wealth`.
+- `two-faced` (has a beat drop, see below), `solace` (slowed, starts quiet and builds), `good-man` (a good man with a broken heart), `solitude`, `insonamia`, `ominous`, `luki`, `wealth`.
 The song replaces the sound effects. Commit `song.txt` with the story folder.
+
+**Two Faced** (owner 2026-12-26): use it when the story has a clear turn where the figure gets serious: starts working, or does something that signals success. Add a second line `drop: S`, the second of that exact moment, read from your `timeline.js`. The beat drop lands there. Waiting is fine, the drop follows the story: any time from 3 s up to 45 s, and at least 4 s before the end.
 
 ## Check before pushing (mandatory)
 1. Setup: `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install`. Use Google Chrome if present (`export CHROME_PATH=$(which google-chrome || which chromium || which chromium-browser)`), otherwise `npx playwright install chromium` and leave `CHROME_PATH` unset. Install `ffmpeg` if it is missing.
