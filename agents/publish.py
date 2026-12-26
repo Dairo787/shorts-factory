@@ -207,6 +207,10 @@ def list_uploads(style):
         print(f'{w:%Y-%m-%d %H:%M}Z {"scheduled" if w > datetime.now(timezone.utc) else "public   "} {t}')
 
 
+def slots_for(style):
+    return CH.get(style, {}).get('slot_hours', SLOT_HOURS)
+
+
 def next_slot(taken, now, hours=SLOT_HOURS):
     """The first daily slot, at least 15 minutes ahead, with no video within 90 minutes of it (3 per channel per day; channels.json slot_hours overrides)."""
     d = now.astimezone(SLOT_ZONE).date()
@@ -230,7 +234,7 @@ def youtube(style, video, text, privacy='public', at=None):
         ups = yt_uploads(auth)
         if body['snippet']['title'] in {t for t, _ in ups}:
             print(f'::warning::{style}: a public or scheduled video already has this title: not uploaded again', file=sys.stderr); return None
-        when = (datetime.fromisoformat(at.replace('Z', '+00:00')) if at else next_slot([w for _, w in ups], datetime.now(timezone.utc))).strftime('%Y-%m-%dT%H:%M:%SZ')
+        when = (datetime.fromisoformat(at.replace('Z', '+00:00')) if at else next_slot([w for _, w in ups], datetime.now(timezone.utc), slots_for(style))).strftime('%Y-%m-%dT%H:%M:%SZ')
         body['status'].update(privacyStatus='private', publishAt=when)
     _, h, _ = http('POST', 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
                    data=json.dumps(body).encode(), headers={**auth, 'Content-Type': 'application/json; charset=UTF-8',
@@ -420,6 +424,7 @@ def selftest():
     assert all(secret_name(k, s) in wf['publish.yml'] and secret_name(k, s) in wf['metrics.yml'] for k in ('YT_TOKEN', 'IG_TOKEN') for s in CH)
     assert all(CH[s].get('send_to_phone') and CH[s]['auto_publish'] for s in ('dan-koe', 'minimalistic-graphics'))
     noon = lambda d, h=17: datetime(2026, 12, d, h, tzinfo=timezone.utc)
+    assert len(slots_for('dan-koe')) == 4 and len(slots_for('minimalistic-graphics')) == 4 and slots_for('no-such-style') == SLOT_HOURS
     assert next_slot([], noon(22, 9)) == noon(22, 13) and next_slot([], noon(22, 13)) == noon(22)
     assert next_slot([noon(22, 13), noon(22)], noon(22, 9)) == noon(22, 23)
     assert next_slot([noon(22, 13), noon(22), noon(22, 23)], noon(22, 9)) == noon(23, 13)
