@@ -1,0 +1,442 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 1,
+ "takes": [
+  {
+   "dur": 62.426,
+   "wps": 4.39,
+   "wer": 0.033,
+   "gap": 0.76,
+   "runon": [
+    "dollars a pair. I am",
+    "find out why. At seven",
+    "back for free. Now Max"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.23,
+   "heard": "In this town, if you're late, you lose your shoes. Get to school after the bell rings, and boom, your shoes jump off your feet and run to the principal's office. Principal Moss puts them on a big shelf and sells them back for $10 a pair. I'm late a lot, so all my money goes to buying back my own shoes. This morning, the bell rang while I was still running up the school steps. My sneakers jumped off my feet and ran down the hall to her office, but the big clocks said $7 .55, and Principal Moss is supposed to ring the bell at $8, so the next morning my best friend Max and I hid under her desk to find out why. At $7 .55, Principal Moss came in and pressed a button on a little remote, and the school bell rang. Then she laughed and said, five minutes early, so more kids are late and pay me. When she left, Max grabbed the remote off her desk. The next day Max pressed the button, while Principal Moss was still walking up the steps. The bell rang, and her shiny gold shoes jumped off her feet and ran onto her own shelf, with a $10 price tag. Then Max held up the remote and told the whole school how she rang the bell early. So every kid marched into her office and took their shoes back for free. Now Max keeps the remote and he never presses the button until I walk in the door. So tell me, would you give the remote back?",
+   "seed": 1000,
+   "gen_s": 507.0,
+   "rtf": 8.12,
+   "tempo": 0.92,
+   "duration": 68.89,
+   "faults": [
+    "sentences run together: 'office. But' at 22.87 s, pause 20 ms (min 30)",
+    "sentences run together: 'why. At' at 31.35 s, pause 0 ms (min 30)",
+    "sentences run together: 'free. Now' at 61.67 s, pause 10 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 12.23 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 63.632,
+   "wps": 4.31,
+   "wer": 0.018,
+   "gap": 0.72,
+   "runon": [
+    "bell at eight. So the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.48,
+   "heard": "In this town, if you're late, you lose your shoes. Get to school after the bell rings and boom, your shoes jump off your feet and run to the principal's office. Principal Moss puts them on a big shelf and sells them back for $10 a pair. I am late a lot, so all my money goes to buying back my own shoes. This morning the bell rang while I was still running up the school steps. My sneakers jumped off my feet and ran down the hall to her office. But the big clock said $7 .55 and Principal Moss is supposed to ring the bell at eight. So, the next morning, my best friend Max and I hid under her desk to find out why. At 7 .55, Principal Moss came in and pressed a button on a little remote, and the school bell rang. Then she laughed and said, Five minutes early? So more kids are late and pay me? When she left, Max grabbed the remote off her desk. The next day Max pressed the button while Principal Moss was still walking up the steps. The bell rang, and her shiny gold shoes jumped off her feet and ran onto her own shelf, with a $10 price tag. Then Max held up the remote and told the whole school how she rang the bell early, so every Every kid marched into her office and took their shoes back for free. Now Max keeps the remote and he never presses the button until I walk in the door. So tell me, would you give the remote back?",
+   "seed": 1001,
+   "gen_s": 555.1,
+   "rtf": 8.72,
+   "tempo": 0.92,
+   "duration": 70.2,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 64.545,
+   "wps": 4.25,
+   "wer": 0.026,
+   "gap": 0.66,
+   "runon": [
+    "dollars a pair. I am"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.56,
+   "heard": "In this town, if you're late, you lose your shoes, get to school after the bell rings, and boom, your shoes jump off your feet and run to the principal's office. Principal Moss puts them on a big shelf and sells them back for $10 a pair? I'm late a lot, so all my money goes to buying back my own shoes. This morning the bell rang while I was still running up the school steps. My sneakers jumped off my feet and ran down the hall to her office, but the big clock said $7 .55, and Principal Moss is supposed to ring the bell at 8. So the next morning, my best friend Max and I hit under her desk to find out why. At 7 .55, Principal Moss came in and pressed a button on a little remote, and the school bell rang, then she laughed and said, five minutes early, so more kids are late and pay me. When she left, Max grabbed the remote off her desk. The next day, Max pressed the button while Principal Moss was still walking up the steps. The bell rang and her shiny gold shoes jumped off her feet and ran onto her own shelf with a $10 price tag, then Max held up the remote and told the whole school how she rang the bell early. So every kid marched into her office and took their shoes back for free. Now Max keeps the remote and he never presses the button until I walk in the door. So tell me, would you give the remote back?",
+   "seed": 1002,
+   "gen_s": 368.5,
+   "rtf": 5.71,
+   "tempo": 0.92,
+   "duration": 71.19,
+   "faults": [
+    "sentences run together: 'pair. I' at 11.94 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 12.35 s, 410 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 64.202,
+   "wps": 4.27,
+   "wer": 0.015,
+   "gap": 0.58,
+   "runon": [
+    "bell at eight. So the",
+    "the bell early. So every"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.75,
+   "heard": "In this town, if you're late, you lose your shoes, get to school after the bell rings, and boom, your shoes jump off your feet and run to the principal's office. Principal Moss puts them on a big shelf and sells them back for $10 a pair. I am late a lot, so all my money goes to buying back my own shoes. This morning, the bell rang while I was still running up the school steps. My sneakers jumped off my feet and ran down the hall to her office. But the big clock said $7 .55, and Principal Moss is supposed to ring the bell at eight. So the next morning, my best friend Max and I hid under her desk to find out why. At 7 .55, Principal Moss came in and pressed a button on a little remote and the school bell rang. Then she laughed and said, Five minutes early, so more kids are late and pay me. When she left, Max grabbed the remote off her desk. The next day, Max pressed the button while Principal Moss was still walking up the steps. The bell rang, and her shiny gold shoes jumped off her feet and ran onto her own shelf. With a $10 price tag, then Max held up the remote and told the whole school how she rang the bell early. so every kid marched into her office and took their shoes back for free. Now Max keeps the remote and he never presses the button until I walk in the door. So tell me, would you give the remote back?",
+   "seed": 1003,
+   "gen_s": 525.5,
+   "rtf": 8.18,
+   "tempo": 0.92,
+   "duration": 70.82,
+   "faults": [
+    "sentences run together: 'early. So' at 59.76 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 63.465,
+   "wps": 4.32,
+   "wer": 0.018,
+   "gap": 0.72,
+   "runon": [
+    "dollars a pair. I am",
+    "find out why. At seven"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.78,
+   "heard": "In this town, if you are late, you lose your shoes. Get to school after the bell rings and boom, your shoes jump off your feet and run to the principal's office. Principal Moss puts them on a big shelf and sells them back for $10 a pair. I'm late a lot, so all my money goes to buying back my own shoes. This morning the bell rang while I was still running up the school steps. My sneakers jumped off my feet and ran down the hall to her office, but the big clock said $7 .55, and Principal Moss is supposed to ring the bell at $8. So the next morning my best friend Max and I hid under her desk to find out why. At 7 .55, Principal Moss came in and pressed a button on a little remote, and the school bell rang. Then she laughed and said, 5 minutes early, so more kids are late and pay me. When she left, Max grabbed the remote off her desk. The next day, Max pressed the button while Principal Moss was still walking up the steps. The bell rang and her shiny gold shoes jumped off her feet and ran onto her own shelf. With a $10 price tag, then Max held up the remote and told the whole school how she rang the bell early, so every kid marched into her office and took their shoes back for free. Now, Max keeps the remote and he never presses the button until I walk in the door. So tell me, would you give the remote back?",
+   "seed": 1004,
+   "gen_s": 539.9,
+   "rtf": 8.51,
+   "tempo": 0.92,
+   "duration": 70.02,
+   "faults": [
+    "hard pause inside a sentence: 'I am' at 12.42 s, 440 ms",
+    "hard pause inside a sentence: 'At seven' at 32.26 s, 390 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 63.583,
+   "wps": 4.31,
+   "wer": 0.029,
+   "gap": 0.72,
+   "runon": [
+    "dollars a pair. I am",
+    "bell at eight. So the",
+    "find out why. At seven"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.19,
+   "heard": "In this town, if you're late, you lose your shoes, get to school after the bell rings and boom, your shoes jump off your feet and run to the principal's office. Principal Moss puts them on a big shelf and sells them back for $10 a pair. I'm late a lot, so all my money goes to buying back my own shoes. This morning the bell rang while I was still running up the school steps. My sneakers jumped off my feet and ran down the hall to her office. But the big clock said $7 .55 and Principal Moss is supposed to ring the bell at $8. So the next morning, my best friend Max and I hid under her desk to find out why at 7 .55, Principal Moss came in and pressed a button on a little remote and the school bell rang. Then she laughed and said, Five minutes early, so more kids are late and pay me. When she left, Max grabbed the remote off her desk. The next day, Max pressed the button while Principal Moss was still walking up the steps. The bell rang and her shiny gold shoes jumped off her feet and ran onto her own shelf, with a $10 price tag. Then Max held up the remote and told the whole school how she rang the bell early. early. So every kid marched into her office and took their shoes back for free. Now Max keeps the remote and he never presses the button until I walk in the door. So tell me, would you give the remote back?",
+   "seed": 1005,
+   "gen_s": 413.0,
+   "rtf": 6.5,
+   "tempo": 0.92,
+   "duration": 70.14,
+   "faults": [
+    "sentences run together: 'pair. I' at 12.33 s, pause 0 ms (min 30)",
+    "sentences run together: 'why. At' at 31.46 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.96,
+   "wps": 4.35,
+   "wer": 0.022,
+   "gap": 0.74,
+   "runon": [
+    "dollars a pair. I am",
+    "my own shoes. This morning"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.82,
+   "heard": "In this town, if you are late, you lose your shoes, get to school after the bell rings and boom, your shoes jump off your feet and run to the principal's office. Principal Moss puts them on a big shelf and sells them back for $10 a pair. I'm late a lot, so all my money goes to buying back my own shoes this morning. The bell rang while I was still running up the school steps. My sneakers jumped off my feet and ran down the hall to her office, but the big clock said $7 .55 and Principal Moss is supposed to ring the bell at 8. late. So the next morning, my best friend Max and I hid under her desk to find out why, at 7 .55, Principal Moss came in and pressed a button on a little remote, and the school bell rang. Then she laughed and said five minutes early so more kids are late and pay me. When she left, Max grabbed the remote off her desk. The next day, Max pressed the button while Principal Moss was still walking up the steps. The bell rang, and her shiny gold shoes jumped off her feet and ran onto her own shelf, with a $10 price tag. Then Max held up the remote and told the whole school how she rang the bell early, so every Every kid marched into her office and took their shoes back for free. Now Max keeps the remote and he never presses the button until I walk in the door. So tell me, would you give the remote back?",
+   "seed": 1006,
+   "gen_s": 308.1,
+   "rtf": 4.89,
+   "tempo": 0.92,
+   "duration": 69.47,
+   "faults": [
+    "sentences run together: 'shoes. This' at 16.17 s, pause 0 ms (min 30)",
+    "sentences run together: 'why. At' at 32.54 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 12.76 s, 570 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.092,
+   "wps": 4.41,
+   "wer": 0.004,
+   "gap": 0.52,
+   "runon": [
+    "find out why. At seven",
+    "back for free. Now Max"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "fast"
+   ],
+   "score": 1.6400000000000001,
+   "heard": "In this town, if you are late, you lose your shoes. Get to school after the bell rings and boom, your shoes jump off your feet and run to the principal's office. Principal Moss puts them on a big shelf and sells them back for $10 a pair. I am late a lot, so all my money goes to buying back my own shoes. This morning the bell rang while I was still running up the school steps. My sneakers jumped off my feet and ran down the hall to her office. But the big clock said 7 .55 and Principal Moss is supposed to ring the bell at 8. So the next morning, my best friend Max and I hid under her desk to find out why. At 7 .55, Principal Moss came in and pressed a button on a little remote, and the school bell rang. Then she laughed and said, five minutes early so more kids are late and pay me. When she left, Max grabbed the remote off her desk. The next day, Max pressed the button while Principal Moss was still walking up the steps. The bell rang, and her shiny gold shoes jumped off her feet and ran onto her own shelf with a $10 price tag. Then Max held up the remote and told the whole school how she rang the bell early. So every kid marched into her office and took their shoes back for free. Now, Max keeps the remote and he never presses the button until I walk in the door. So tell me, would you give the remote back?",
+   "seed": 1007,
+   "gen_s": 386.5,
+   "rtf": 6.23,
+   "tempo": 0.92,
+   "duration": 68.52,
+   "faults": [
+    "sentences run together: 'why. At' at 30.85 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.082,
+   "wps": 4.49,
+   "wer": 0.033,
+   "gap": 0.76,
+   "runon": [
+    "dollars a pair. I am",
+    "my own shoes. This morning",
+    "bell at eight. So the",
+    "find out why. At seven",
+    "school bell rang. Then she",
+    "and pay me.\" When she",
+    "off her desk. The next"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "fast"
+   ],
+   "score": 3.43,
+   "heard": "In this town, if you're late, you lose your shoes, get to school after the bell rings and boom, your shoes jump off your feet and run to the principal's office. Principal Moss puts them on a big shelf and sells them back for $10 a pair. I'm late a lot, so all my money goes to buying back my own shoes this morning the bell rang while I was still running up the school steps. My sneakers jumped off my feet and ran down the hall to her office, but the big clock said 7 .55 and Principal Moss is supposed to ring the bell at 8. So the next morning, my best friend Max and I hit under her desk to find out why at 7 .55 Principal Moss came in and pressed a button on a little remote and the school bell rang Then she laughed and said five minutes early so more kids are late and pay me when she left Max grabbed the remote offer desk The next day Max pressed the button while Principal Moss was still walking up the steps The bell rang and her shiny gold shoes jumped off her feet and ran onto her own shelf with a $10 price tag Then Max held up the remote and told the whole school how she rang the bell early early, so every kid marched into her office and took their shoes back for free. Now Max keeps the remote and he never presses the button until I walk in the door. So tell me, would you give the remote back?",
+   "seed": 1008,
+   "gen_s": 519.7,
+   "rtf": 8.51,
+   "tempo": 0.92,
+   "duration": 67.43,
+   "faults": [
+    "sentences run together: 'pair. I' at 11.61 s, pause 10 ms (min 30)",
+    "sentences run together: 'shoes. This' at 15.2 s, pause 0 ms (min 30)",
+    "sentences run together: 'why. At' at 29.33 s, pause 0 ms (min 30)",
+    "sentences run together: 'rang. Then' at 34.52 s, pause 0 ms (min 30)",
+    "sentences run together: 'desk. The' at 41.35 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 12.03 s, 420 ms",
+    "hard pause inside a sentence: 'Then she' at 35.26 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 65.552,
+   "wps": 4.18,
+   "wer": 0.033,
+   "gap": 0.8,
+   "runon": [
+    "dollars a pair. I am",
+    "school bell rang. Then she"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.9299999999999999,
+   "heard": "In this town, if you're late, you lose your shoes. Get to school after the bell rings and boom, your shoes jump off your feet and run to the principal's office. Principal Moss puts them on a big shelf and sells them back for $10 a pair. I'm late a lot. So all my money goes to buying back my own shoes. This morning, the bell rang while I was still running up the school steps. My sneakers jumped off my feet and ran down the hall to her office. But the big clock said $7 .55 and Principal Moss is supposed to ring the bell at 8. late. So the next morning, my best friend Max and I hit under her desk to find out why. At 7 .55, Principal Moss came in and pressed a button on a little remote, and the school bell rang then she laughed and said, 5 minutes early, so more kids are late and pay me? When she left, Max grabbed the remote off her desk. The next day, Max pressed the button while Principal Moss was still walking up the steps. The bell rang and her shiny gold shoes jumped off her feet and ran onto her own shelf, with a $10 price tag. Then Max held up the remote and told the whole school how she rang the bell early. early. So every kid marched into her office and took their shoes back for free. Now Max keeps the remote, and he never presses the button until I walk in the door. So tell me would you give the remote back?",
+   "seed": 1009,
+   "gen_s": 382.8,
+   "rtf": 5.84,
+   "tempo": 0.92,
+   "duration": 72.29,
+   "faults": [
+    "sentences run together: 'pair. I' at 12.17 s, pause 0 ms (min 30)",
+    "sentences run together: 'rang. Then' at 38.24 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 12.61 s, 430 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 65.846,
+   "wps": 4.16,
+   "wer": 0.026,
+   "gap": 0.7,
+   "runon": [
+    "dollars a pair. I am",
+    "bell at eight. So the",
+    "school bell rang. Then she",
+    "dollar price tag. Then Max",
+    "the bell early. So every",
+    "back for free. Now Max"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.0599999999999996,
+   "heard": "In this town, if you're late, you lose your shoes. Get to school after the bell rings and boom, your shoes jump off your feet and run to the principal's office. Principal Moss puts them on a big shelf and sells them back for $10 a pair. I'm late a lot, so all my money goes to buying back my own shoes. This morning the bell rang while I was still running up the school steps. My sneakers jumped off my feet and ran down the hall to her office, but the big clock said $7 .55 and Principal Moss is supposed to ring the bell at 8. So the next morning my best friend Max and I hid under her desk to find out why. At 7 .55, Principal Moss came in and pressed a button on a little remote, and the school bell rang then she laughed and said, 5 minutes early so more kids are late and pay me. When she left, Max grabbed the remote off her desk. The next day, Max pressed the button while Principal Moss was still walking up the steps. The bell rang, and her shiny gold shoes jumped off her feet and ran under her own shelf with a $10 price tag. Then Max held up the remote and told the whole school how she rang the bell early So every kid marched into her office and took their shoes back for free now Max keeps the remote And he never presses the button until I walk in the door So tell me would you give the remote back?",
+   "seed": 1010,
+   "gen_s": 533.4,
+   "rtf": 8.1,
+   "tempo": 0.92,
+   "duration": 72.6,
+   "faults": [
+    "sentences run together: 'rang. Then' at 39.3 s, pause 0 ms (min 30)",
+    "sentences run together: 'early. So' at 61.46 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 13.03 s, 380 ms",
+    "hard pause inside a sentence: 'So the' at 29.8 s, 390 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.949,
+   "wps": 4.35,
+   "wer": 0.022,
+   "gap": 0.68,
+   "runon": [
+    "dollars a pair. I am",
+    "bell at eight. So the",
+    "school bell rang. Then she",
+    "the bell early. So every"
+   ],
+   "rushed_lines": [
+    0,
+    16
+   ],
+   "flags": [],
+   "score": 2.02,
+   "heard": "In this town, if you're late, you lose your shoes, get to school after the bell rings and boom, your shoes jump off your feet and run to the principal's office. Principal Moss puts them on a big shelf and sells them back for $10 a pair. I'm late a lot, so all my money goes to buying back my own shoes. This morning, the bell rang while I was still running up the school steps. My sneakers jumped off my feet and ran down the hall to her office. But the big clock said $7 .55, and Principal Moss is supposed to ring the bell at eight. So, the next morning, my best friend Max and I hid under her desk to find out why. At 7 .55, Principal Moss came in and pressed a button on a little remote, and the school bell rang then she laughed and said, five minutes early, so more kids are late and pay me. When she left, Max grabbed the remote off her desk. The next day, Max pressed the button while Principal Moss was still walking up the steps. The bell rang, and her shiny gold shoes jumped off her feet and ran onto her own shelf, with a $10 price tag, then Max held up the remote and told the whole school how she rang the bell early. So every kid marched into her office and took their shoes back for free. Now Max keeps the remote and he never presses the button until I walk in the door. So tell me, would you give the remote back?",
+   "seed": 1011,
+   "gen_s": 360.0,
+   "rtf": 5.72,
+   "tempo": 0.92,
+   "duration": 69.46,
+   "faults": [
+    "sentences run together: 'pair. I' at 12.04 s, pause 0 ms (min 30)",
+    "sentences run together: 'rang. Then' at 38.11 s, pause 0 ms (min 30)",
+    "sentences run together: 'early. So' at 59.44 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 12.49 s, 450 ms",
+    "hard pause inside a sentence: 'So the' at 28.7 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 65.445,
+   "wps": 4.19,
+   "wer": 0.029,
+   "gap": 0.7,
+   "runon": [
+    "dollars a pair. I am"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.5900000000000001,
+   "heard": "In this town, if you're late, you lose your shoes. Get to school after the bell rings and boom, your shoes jump off your feet and run to the principal's office. Principal Moss puts them on a big shelf and sells them back for $10 a pair. I'm late a lot, so all my money goes to buying back my own shoes. This morning, the bell rang while I was still running up the school steps. My sneakers jumped off my feet and ran down the hall to her office. But the big clock said $7 .55, and Principal Moss is supposed to ring the bell at eight. late, so the next morning, my best friend Max and I hid under her desk to find out why. At 7 .55, Principal Moss came in and pressed a button on a little remote, and the school bell rang. Then she laughed and said, Five minutes early, so more kids are late and pay me. When she left, Max grabbed the remote off her desk. The next day, Max pressed the button while Principal Moss was still walking up the steps. The bell rang, and her shiny gold shoes jumped off her feet and ran onto her own shelf, with a $10 price tag. Meg, then Max held up the remote and told the whole school how she rang the bell early. So every kid marched into her office and took their shoes back for free. Now Max keeps the remote and he never presses the button until I walk in the door. So tell me, would you give the remote back?",
+   "seed": 1012,
+   "gen_s": 591.8,
+   "rtf": 9.04,
+   "tempo": 0.92,
+   "duration": 72.17,
+   "faults": [
+    "sentences run together: 'pair. I' at 11.85 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 12.18 s, 340 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.968,
+   "wps": 4.42,
+   "wer": 0.022,
+   "gap": 0.6,
+   "runon": [
+    "dollars a pair. I am",
+    "find out why. At seven",
+    "back for free. Now Max"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "fast"
+   ],
+   "score": 2.12,
+   "heard": "In this town if you're late, you lose your shoes, get to school after the bell rings and boom, your shoes jump off your feet and run to the principal's office. Principal Moss puts them on a big shelf and sells them back for $10 a pair. I'm late a lot, so all my money goes to buying back my own shoes. This morning, the bell rang while I was still running up the school steps. My sneakers jumped off my feet and ran down the hall to her office, but the big clock said $7 .55, and Principal Moss is supposed to ring the bell at eight. So the next morning, my best friend Max and I hid under her desk to find out why. At 7 .55, Principal Moss came in and pressed a button on a little remote, and the school bell rang. Then she laughed and said, 5 minutes early, so more kids are late and pay me. When she left, Max grabbed the remote off her desk. The next day, Max pressed the button while Principal Moss was still walking up the steps. The bell rang and her shiny gold shoes jumped off her feet and ran onto her own shelf with a $10 price tag. Then Max held up the remote and told the whole school how she rang the bell early. So every kid marched into her office and took their shoes back for free. Now Max keeps the remote and he never presses the button until I walk in the door, so tell me, would you give the remote back?",
+   "seed": 1013,
+   "gen_s": 528.3,
+   "rtf": 8.52,
+   "tempo": 0.92,
+   "duration": 68.39,
+   "faults": [
+    "sentences run together: 'why. At' at 31.15 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 12.41 s, 350 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 63.545,
+   "wps": 4.31,
+   "wer": 0.026,
+   "gap": 0.64,
+   "runon": [
+    "dollars a pair. I am",
+    "bell at eight. So the",
+    "school bell rang. Then she"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.16,
+   "heard": "In this town, if you're late, you lose your shoes, get to school after the bell rings and boom, your shoes jump off your feet and run to the principal's office. Principal Moss puts them on a big shelf and sells them back for $10 a pair. I'm late a lot, so all my money goes to buying back my own shoes. This morning, the bell rang while I was still running up the school steps. My sneakers jumped off my feet and ran down the hall to her office, but the big clock said $7 .55, and Principal Moss is supposed to ring the bell at eight. So the next morning, my best friend Max and I hid under her desk to find out why. At 7 .55, Principal Moss came in and pressed a button on a little remote, and the school bell rang then she laughed and said, 5 minutes early, so more kids are late and pay me. When she left, Max grabbed the remote off her desk. The next day, Max pressed the button while Principal Moss was still walking up the steps. The bell rang and her shiny gold shoes jumped off her feet and ran onto her own shelf with a $10 price tag. Then Max held up the remote and told the whole school how she rang the bell early. early, so every kid marched into her office and took their shoes back for free. Now Max keeps the remote and he never presses the button until I walk in the door. So tell me, would you give the remote back?",
+   "seed": 1014,
+   "gen_s": 457.0,
+   "rtf": 7.19,
+   "tempo": 0.92,
+   "duration": 70.1,
+   "faults": [
+    "sentences run together: 'pair. I' at 11.63 s, pause 20 ms (min 30)",
+    "sentences run together: 'rang. Then' at 37.37 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 65.911,
+   "wps": 4.16,
+   "wer": 0.026,
+   "gap": 0.72,
+   "runon": [
+    "dollars a pair. I am"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.56,
+   "heard": "In this town, if you're late, you lose your shoes, get to school after the bell rings, and boom, your shoes jump off your feet and run to the principal's office. Principal Moss puts them on a big shelf and sells them back for $10 a pair. I'm late a lot, so all my money goes to buying back my own shoes. This morning, the bell rang while I was still running up the school steps. My sneakers jumped off my feet and ran down the hall to her office, but the big clock said $7 .55, and Principal Moss is supposed to ring the bell at eight, so the next morning, morning, my best friend Max and I hid under her desk to find out why. At 7 .55, Principal Moss came in and pressed a button on a little remote and the school bell rang. Then she laughed and said, five minutes early, so more kids are late and pay me. When she left, Max grabbed the remote off her desk. The next day, Max pressed the button while Principal Moss was still walking up the steps. The bell rang, and her shiny gold shoes jumped off her feet and ran onto her own shelf, with a $10 price tag. Then Max held up the remote and told the whole school how she rang the bell early. So every kid marched into her office and took their shoes back for free. Now Max keeps the remote and he never presses the button until I walk in the door. So tell me, would you give the remote back?",
+   "seed": 1015,
+   "gen_s": 599.2,
+   "rtf": 9.09,
+   "tempo": 0.92,
+   "duration": 72.68,
+   "faults": [
+    "hard pause inside a sentence: 'I am' at 12.53 s, 360 ms"
+   ],
+   "clean": false
+  }
+ ],
+ "kept": 1001,
+ "tempo": 0.92,
+ "duration": 70.2,
+ "wps_overall": 3.9,
+ "flagged": []
+}
