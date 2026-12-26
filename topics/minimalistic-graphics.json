@@ -876,7 +876,7 @@
    "idea": "A figure keeps walking a loop between work and errands while a clock stretches overhead. The payoff is to notice which tasks are actually stealing your best hours, then cut one this week.",
    "hook": "A glowing loop path. Same errands, same clock.",
    "subarea": "Motivation: owning instead of renting your time",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-20T04:36:30+00:00",
    "source": {
     "provider": "openai",
@@ -889,6 +889,16 @@
      "at": "2026-12-20T04:36:30+00:00",
      "status": "unused",
      "note": "added from batch b-20261220-043630"
+    },
+    {
+     "at": "2026-12-26T11:03:26+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T11:13:30+00:00",
+     "status": "in_production",
+     "note": "video seven-errands"
     }
    ]
   },
