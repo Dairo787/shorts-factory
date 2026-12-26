@@ -1070,7 +1070,7 @@
    "idea": "One student keeps arriving late and eventually has to walk to school barefoot.",
    "hook": "In this town, Being Late Makes You Lose Your Shoes.",
    "subarea": "school and parents",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1091,6 +1091,16 @@
      "at": "2026-12-26T03:26:09+00:00",
      "status": "unused",
      "note": "failed day: cold read still had unclear lines after five rounds"
+    },
+    {
+     "at": "2026-12-26T03:26:54+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T03:40:54+00:00",
+     "status": "in_production",
+     "note": "video late-shoes"
     }
    ]
   },
