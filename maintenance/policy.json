@@ -1,0 +1,18 @@
+{
+  "_about": "Safety rules of the Maintenance & Housekeeping Department (maintenance/keeper.py). Loosening a rule here is the owner's decision.",
+  "protected": [
+    ".github/**", "agents/**", "topics/**", "publish/**", "performance/**", "captions/**", "writing-standard/**", "maintenance/**",
+    "**/script.txt", "**/story.js", "**/caption.txt", "**/title.txt", "**/topic.txt", "**/scene*.json", "**/story*.json",
+    "**/*.md", "**/*.mp4", "**/*.wav", "**/*.mp3", "**/*.m4a", "**/narration/**", "**/engine/**", "**/lib/**",
+    "**/*.bak*", "**/*backup*"
+  ],
+  "clutter": ["**/.DS_Store", "**/Thumbs.db", "**/desktop.ini", "**/*.tmp", "**/*~", "**/*.swp", "**/*.orig", "**/*.rej", "**/__pycache__/**", "**/*.pyc"],
+  "cache_unused_days": 5,
+  "run_look_back_hours": 36,
+  "run_stuck_hours": 7,
+  "topic_reserved_hours": 24,
+  "video_unposted_hours": 12,
+  "cache_limit_gb": 10,
+  "warn": { "caches_gb": 9.5, "repo_mb": 1500, "releases_gb": 20, "file_mb": 25 },
+  "backup_keep_days": 90
+}

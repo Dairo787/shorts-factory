@@ -1,0 +1,75 @@
+name: maintenance
+# Maintenance & Housekeeping Department (maintenance/README.md). One step per agent, so AI Town can show who is working.
+on:
+  schedule:
+    - cron: '40 9 * * *'    # daily
+    - cron: '40 10 * * 0'   # weekly, Sunday
+    - cron: '40 11 1 * *'   # monthly, the 1st
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'Which round', type: choice, options: [daily, weekly, monthly, decisions only], default: daily }
+      approve: { description: 'Proposal ids to carry out (comma separated)', default: '' }
+      decline: { description: 'Proposal ids to decline', default: '' }
+      restore: { description: 'Quarantine ids to put back', default: '' }
+permissions:
+  contents: write   # the reports, the audit log and approved changes
+  actions: write    # old build caches; reading runs
+concurrency: { group: maintenance, cancel-in-progress: false }
+env:
+  GH_TOKEN: ${{ github.token }}
+  MODE: ${{ github.event.schedule == '40 11 1 * *' && 'monthly' || github.event.schedule == '40 10 * * 0' && 'weekly' || inputs.mode || 'daily' }}
+jobs:
+  maintenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: "${{ (github.event.schedule == '40 11 1 * *' || inputs.mode == 'monthly') && '0' || '1' }}" }
+      - name: safety rules
+        run: python3 maintenance/keeper.py selftest
+      - name: owner decisions
+        if: inputs.approve != '' || inputs.decline != '' || inputs.restore != ''
+        env: { APPROVE: "${{ inputs.approve }}", DECLINE: "${{ inputs.decline }}", RESTORE: "${{ inputs.restore }}" }
+        run: python3 maintenance/keeper.py decide --approve="$APPROVE" --decline="$DECLINE" --restore="$RESTORE"
+      # An agent that fails does not stop the others; the supervisor reports who did not finish.
+      - name: System Inspector
+        if: env.MODE != 'decisions only'
+        continue-on-error: true
+        run: python3 maintenance/keeper.py inspector --mode "$MODE"
+      - name: Digital Janitor
+        if: env.MODE != 'decisions only'
+        continue-on-error: true
+        run: python3 maintenance/keeper.py janitor --mode "$MODE"
+      - name: File Organizer
+        if: env.MODE != 'decisions only'
+        continue-on-error: true
+        run: python3 maintenance/keeper.py organizer --mode "$MODE"
+      - name: Database Caretaker
+        if: env.MODE != 'decisions only'
+        continue-on-error: true
+        run: python3 maintenance/keeper.py database --mode "$MODE"
+      - name: Code Maintainer
+        if: env.MODE == 'weekly' || env.MODE == 'monthly'
+        continue-on-error: true
+        run: python3 maintenance/keeper.py code --mode "$MODE"
+      - name: Backup and Recovery Agent
+        if: env.MODE == 'weekly' || env.MODE == 'monthly'
+        continue-on-error: true
+        env: { BACKUP_DIR: "${{ runner.temp }}/backup" }
+        run: python3 maintenance/keeper.py backup --mode "$MODE"
+      - name: store the backup
+        if: env.MODE == 'weekly' || env.MODE == 'monthly'
+        uses: actions/upload-artifact@v4
+        with: { name: "maintenance-backup-${{ env.MODE }}", path: "${{ runner.temp }}/backup", retention-days: 90, if-no-files-found: error }
+      - name: Maintenance Supervisor
+        if: env.MODE != 'decisions only'
+        run: python3 maintenance/keeper.py supervisor --mode "$MODE"
+      - name: save the report
+        run: |
+          git config user.name maintenance-bot; git config user.email maintenance-bot@users.noreply.github.com
+          git add -A maintenance topics
+          git add -u
+          git diff --cached --quiet && exit 0
+          git commit -qm "maintenance: $MODE round [skip ci]"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; git rebase --abort 2>/dev/null; sleep $((i * 5)); done
+          exit 1

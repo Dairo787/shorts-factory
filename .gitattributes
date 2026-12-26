@@ -2,3 +2,4 @@
 topics/activity.jsonl merge=union
 agents/usage.jsonl merge=union
 publish/log.jsonl merge=union
+maintenance/activity.jsonl merge=union
