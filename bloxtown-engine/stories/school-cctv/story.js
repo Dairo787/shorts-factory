@@ -221,7 +221,7 @@ const B = hero();
 const mom = person('mom', { skin: '#c68a5e', shirt: '#e86aa0', shirtStyle: 'cardigan', shirt2: '#f4f1ea', pants: '#3d5f8f', shoes: '#f4f1ea', hair: 'long', hairColor: '#4a2a1a', scale: 1.0 });
 const gran = person('gran', { skin: '#c68a5e', shirt: '#22a8b8', shirtStyle: 'dress', pants: '#22a8b8', shoes: '#6a4a3a', hair: 'curly', hairColor: '#a9a49c', glasses: true, scale: .94 });
 const bell = person('bell', { skin: 'light', shirt: '#3fae5a', shirtStyle: 'stripes', shirt2: '#f4f1ea', pants: '#3a3a44', shoes: '#2a2a2e', hair: 'short', hairColor: '#8a3a1a', glasses: true, scale: 1.05 });
-const princ = person('princ', { skin: 'dark', shirt: '#2f3a52', shirtStyle: 'cardigan', shirt2: '#f4f1ea', pants: '#2a2a36', shoes: '#1b1b1f', hair: 'rim', hairColor: '#3b2a20', glasses: true, scale: 1.02 });
+const princ = person('princ', { skin: 'dark', shirt: '#b8323a', shirtStyle: 'cardigan', shirt2: '#f4f1ea', pants: '#2a2a36', shoes: '#1b1b1f', hair: 'rim', hairColor: '#3b2a20', glasses: true, scale: 1.02 });
 const kid = person('kid', { skin: 'light', shirt: '#2f6fd8', shirtStyle: 'hoodie', pants: '#3a3a44', shoes: '#e4e4ea', hair: 'long', hairColor: '#e0b040', scale: .8 });
 const kid2 = person('kid2', { skin: 'brown', shirt: '#e8782a', shirtStyle: 'tee', pants: '#3d5f8f', shoes: '#e4e4ea', hair: 'curly', hairColor: '#1a120c', scale: .8 });
 const momPhone = handPhone(mom), granPhone = handPhone(gran), princPhone = handPhone(princ);
@@ -250,7 +250,7 @@ act(bell, [...hidden('fld', [2.8, -3], -40, L(6)), { t: L(6), do: 'cheer', face:
   put('cls', W(7, 'made') - .1, [-10, -6], 60), { t: W(7, 'made') - .1, do: 'point', face: 'grin' }, gone(L(8)),
   put('fld', L(9), [1.9, -2], -90), { t: L(9), do: 'reach', face: 'grin' }, gone(L(10)),
   put('fld', W(12, 'caught') - .1, [0, -4.4], 15), { t: W(12, 'caught') - .1, do: 'gasp', face: 'worried' }]);
-act(princ, [...hidden('off', [-3, -5.6], 25, L(7)), { t: L(7), do: 'point', face: 'determined', yaw: 40, look: [5, 7, -11] }, gone(L(8))]);
+act(princ, [...hidden('off', [-3, -5.6], 25, L(7)), { t: L(7), do: 'point', face: 'determined', yaw: -5 }, gone(L(8))]);
 const class2 = (a, x) => act(a, [...hidden('cls', [x, -5.4], 0, L(0)), sit({ t: L(0), face: 'neutral' })]);
 class2(kid, -5.2); class2(kid2, 7.4);
 // the cardboard copies: [object, from, to, x, y, z, yaw]

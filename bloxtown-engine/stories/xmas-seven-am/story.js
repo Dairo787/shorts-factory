@@ -287,7 +287,7 @@ function tick(tt, s) {
 }
 const S = shooter(tick);
 const N_ = { look: 'night' }, IN = { look: 'day' };
-const street3 = { fit: [anchor('st', 8, 7, -19, 44, 14, 5)], yaw: 57, height: 8, fov: 46, move: 'push' };
+const street3 = { pos: [56, 16, 14], look: [16, 7, -20], pos2: [52, 15, 11], look2: [16, 7, -20], fov: 50 };
 const bedA = anchor('bed', .4, 3.6, -5, 8.6, 5.6, 2), tableA = anchor('fk', 1, 3.8, -5.6, 9, 6.6, 1);
 S(0, 'st', street3, { ...N_, tag: 'hook: the lit street' });
 S(W(0, 'wakes') - .1, 'bed', { fit: [clk6, anchor('bed', 0, 3.4, -5.4, 5.6, 5)], yaw: 0, height: 1.6, fov: 44, move: 'push' }, { ...IN, show: [clk6], tag: 'awake before seven' });
