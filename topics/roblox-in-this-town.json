@@ -1110,7 +1110,7 @@
    "idea": "A student thinks he's found a way to skip class unnoticed, until he discovers who's been watching.",
    "hook": "In this town, Your Parents Can Watch Your School Life on CCTV.",
    "subarea": "school and parents",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1131,6 +1131,11 @@
      "at": "2026-12-26T03:45:30+00:00",
      "status": "unused",
      "note": "failed day: cold read still unclear after 5 rounds"
+    },
+    {
+     "at": "2026-12-26T06:04:13+00:00",
+     "status": "in_production",
+     "note": "video school-cctv"
     }
    ]
   },
