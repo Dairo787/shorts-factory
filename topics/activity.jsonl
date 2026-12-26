@@ -698,3 +698,5 @@
 {"at": "2026-12-26T10:03:30+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0051 \"The Toolbox After Dark\" -> reserved", "topic": "dan-koe-0051"}
 {"at": "2026-12-26T10:16:54+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0047 \"The Borrowed Car Lesson\" -> in_production", "topic": "dan-koe-0047"}
 {"at": "2026-12-26T10:16:54+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0051 \"The Toolbox After Dark\" -> in_production", "topic": "dan-koe-0051"}
+{"at": "2026-12-26T10:04:37+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0006 \"How Many Steps Does An Ant Take In A Day?\" -> reserved", "topic": "kurzgesagt-0006"}
+{"at": "2026-12-26T10:22:17+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0006 \"How Many Steps Does An Ant Take In A Day?\" -> unused", "topic": "kurzgesagt-0006"}

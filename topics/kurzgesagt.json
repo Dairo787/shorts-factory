@@ -221,6 +221,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2026-12-26T10:04:37+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T10:22:17+00:00",
+     "status": "unused",
+     "note": "script failed review: round 3 blocked (R5: hooks H3/H4 drop the ledger's 'often'/'in the study'; M1: 'No landmarks' pill lacks 'often'); narration passed M1-M5; angle used: desert-ant stilts/stumps pedometer study (Wittlinger 2006)"
     }
    ]
   },
