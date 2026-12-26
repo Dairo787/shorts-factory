@@ -1,0 +1,383 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 9,
+ "takes": [
+  {
+   "dur": 54.761,
+   "wps": 4.15,
+   "wer": 0.013,
+   "gap": 0.76,
+   "runon": [
+    "a giant television. It all"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.43,
+   "heard": "In this town, the more of your money you spend on others, the more Christmas presents you get. Buy your friend a tiny gift, and boom, one tiny present lands under your tree. So this year, I planned to get the biggest pile of presents in town. I had no money of my own, so I took Dad's bank card without asking. I bought my best friend Max a brand new bike. Then I bought Mom a diamond necklace and our grumpy neighbor rose a giant TV. It all cost a fortune, so I was sure my pile would reach the roof. On Christmas morning, I ran downstairs, but there was nothing under my tree. Then I heard Dad yelling for help from the next room. He was buried under a mountain of presents that reached the roof. The money on that card was Dad's, so all my shopping counted for him. Dad was so happy that he put on a golden watch from his pile and danced. Then the bank sent him the longest bill he had ever seen, and he said I had to pay him back. Dad dug through his pile and handed me one tiny present. It was a sponge, so I can pay him back by washing his car all year. So tell me, who would you buy the biggest present Present four.",
+   "seed": 1000,
+   "gen_s": 293.2,
+   "rtf": 5.35,
+   "tempo": 0.92,
+   "duration": 60.56,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 56.802,
+   "wps": 4.0,
+   "wer": 0.009,
+   "gap": 0.9,
+   "runon": [
+    "a giant television. It all"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.39,
+   "heard": "In this town, the more of your money you spend on others, the more Christmas presents you get. Buy your friend a tiny gift, and boom, one tiny present lands under your tree. So this year, I planned to get the biggest pile of presents in town. I had no money of my own, so I took Dad's bank card without asking. I bought my best friend Max, a brand new bike. Then I bought Mom a diamond necklace, and our grumpy neighbor rose a giant TV. It all cost a fortune, so I was sure my pile would reach the roof. On Christmas morning, I ran downstairs, but there was nothing under my tree. Then I heard Dad yelling for help from the next room. He was buried under a mountain of presents that reached the roof. The money on that card was Dad's, so all my shopping counted for him. Dad was so happy that he put on a golden watch from his pile and danced. Then the bank sent him the longest bill he had ever seen, and he said I had to pay him back. Dad dug through his pile and handed me one tiny present. It was a sponge, so I can pay him back by washing his car all year. So tell me, who would you buy the biggest present for? 4. . . .",
+   "seed": 1001,
+   "gen_s": 322.5,
+   "rtf": 5.68,
+   "tempo": 0.931,
+   "duration": 62.03,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 52.609,
+   "wps": 4.31,
+   "wer": 0.013,
+   "gap": 0.78,
+   "runon": [
+    "a giant television. It all"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.43,
+   "heard": "In this town, the more of your money you spend on others, the more Christmas presents you get, buy your friend a tiny gift, and boom, one tiny present lands under your tree. So this year, I planned to get the biggest pile of presents in town. I had no money of my own, so I took Dad's bank card without asking. I bought my best friend Max, a brand new bike. Then I bought Mom a diamond necklace, and our grumpy neighbor rose a giant TV. It all cost a fortune, so I was sure my pile would reach the roof. On Christmas morning, I ran downstairs, but there was nothing under my tree. Then I heard Dad yelling for help from the next room. room. He was buried under a mountain of presents that reached the roof. The money on that card was Dad, so all my shopping counted for him. Dad was so happy that he put on a golden watch from his pile and danced. Then the bank sent him the longest bill he had ever seen, and he said, I had to pay him back. Dad dug through his pile and handed me one tiny present. It was a sponge so I can pay him back by washing his car all year. So tell me, who would you buy the biggest present for?",
+   "seed": 1002,
+   "gen_s": 315.2,
+   "rtf": 5.99,
+   "tempo": 0.92,
+   "duration": 58.22,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 55.27,
+   "wps": 4.11,
+   "wer": 0.009,
+   "gap": 0.64,
+   "runon": [
+    "a giant television. It all",
+    "under my tree. Then I",
+    "car all year. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.9899999999999999,
+   "heard": "In this town, the more of your money you spend on others, the more Christmas presents you get. Buy your friend a tiny gift, and boom, one tiny present lands under your tree. So this year, I planned to get the biggest pile of presents in town. I had no money of my own, so I took Dad's bank card without asking. I bought my best friend Max, a brand new bike. Then I bought Mom, a diamond necklace, and our grumpy neighbor rose a giant TV. It all cost a fortune, so I was sure my pile would reach the roof. On Christmas morning, I ran downstairs, but there was nothing under my tree. Then I heard Dad yelling for help from the next room. He was buried under a mountain of presents that reached the roof. The money on that card was Dad, so all my shopping counted for him. Dad was so happy that he put on a golden watch from his pile and danced. Then the bank sent him the longest bill he had ever seen, and he said I had to pay him back. Dad dug through his pile and handed me one tiny present. It was a sponge, so I can pay him back by washing his car all year. So tell me, who would you buy the biggest present for?",
+   "seed": 1003,
+   "gen_s": 286.7,
+   "rtf": 5.19,
+   "tempo": 0.92,
+   "duration": 61.11,
+   "faults": [
+    "sentences run together: 'year. So' at 57.5 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 53.38,
+   "wps": 4.25,
+   "wer": 0.009,
+   "gap": 0.68,
+   "runon": [
+    "a giant television. It all"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.39,
+   "heard": "In this town, the more of your money you spend on others, the more Christmas presents you get. Buy your friend a tiny gift, and boom, one tiny present lands under your tree. So this year, I planned to get the biggest pile of presents in town. I had no money of my own, so I took Dad's bank card without asking. I bought my best friend Max a brand new bike. Then I bought Mom a diamond necklace and our grumpy neighbor rose a giant TV. It all cost a fortune, so I was sure my pile would reach the roof. On Christmas morning, I ran downstairs, but there was nothing under my tree. Then I heard Dad yelling for help from the next room. He was buried under a mountain of presents that reached the roof. The money on that card was Dad, so all my shopping counted for him. Dad was so happy that he put on a golden watch from his pile and danced. Then the bank sent him the longest bill he had ever seen and he said I had to pay him back. Dad dug through his pile and handed me one tiny present. It was a sponge, so I can pay him back by washing his car all year. So tell me, who would you buy the biggest present for?",
+   "seed": 1004,
+   "gen_s": 310.8,
+   "rtf": 5.82,
+   "tempo": 0.92,
+   "duration": 59.05,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 55.322,
+   "wps": 4.1,
+   "wer": 0.004,
+   "gap": 0.64,
+   "runon": [
+    "a giant television. It all",
+    "under my tree. Then I"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.64,
+   "heard": "In this town, the more of your money you spend on others, the more Christmas presents you get, buy your friend a tiny gift, and boom, one tiny present lands under your tree. So this year, I planned to get the biggest pile of presents in town. I had no money of my own, so I took Dad's bank card without asking. I bought my best friend Max, a brand new bike. Then I bought Mom, a diamond necklace, and our grumpy neighbor rose a giant TV. It all cost a fortune, so I was sure my pile would reach the roof. On Christmas morning, I ran downstairs, but there was nothing under my tree. Then I heard Dad yelling for help from the next room. He was buried under a mountain of presents that reached the roof. The money on that card was Dad's, so all my shopping counted for him. Dad was so happy that he put on a golden watch from his pile and danced, then the bank sent him the longest bill he had ever seen, and he said I had to pay him back. Dad dug through his pile and handed me one tiny present. It was a sponge, so I can pay him back by washing his car all year. So tell me, who would you buy the biggest present for?",
+   "seed": 1005,
+   "gen_s": 273.7,
+   "rtf": 4.95,
+   "tempo": 0.92,
+   "duration": 61.17,
+   "faults": [
+    "sentences run together: 'tree. Then' at 31.54 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 54.047,
+   "wps": 4.2,
+   "wer": 0.009,
+   "gap": 0.74,
+   "runon": [
+    "a giant television. It all",
+    "under my tree. Then I"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.69,
+   "heard": "In this town, the more of your money you spend on others, the more Christmas presents you get. Buy your friend a tiny gift, and boom, one tiny present lands under your tree. So this year, I planned to get the biggest pile of presents in town. I had no money of my own, so I took Dad's bank card without asking. I bought my best friend Max, a brand new bike. Then I bought Mom a diamond necklace, and our grumpy neighbor rose a giant TV. It all cost a fortune, so I was sure my pile would reach the roof. On Christmas morning, I ran downstairs, but there was nothing under my tree. Then I heard Dad yelling for help from the next room. He was buried under a mountain of presents that reached the roof. The money on that card was Dad's, so all my shopping counted for him. Dad was so happy that he put on a golden watch from his pile and danced. Then the bank sent him the longest bill he had ever seen, and he said I had to pay him back. Dad dug through his pile and handed me one tiny present. It was a sponge, so I can pay him back by washing his car all year. So tell me, who would you buy the biggest present for? for. // //",
+   "seed": 1006,
+   "gen_s": 458.7,
+   "rtf": 8.49,
+   "tempo": 0.92,
+   "duration": 59.78,
+   "faults": [
+    "sentences run together: 'tree. Then' at 30.06 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'Then I' at 30.59 s, 380 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 53.276,
+   "wps": 4.26,
+   "wer": 0.013,
+   "gap": 0.6,
+   "runon": [
+    "a giant television. It all",
+    "under my tree. Then I"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.73,
+   "heard": "In this town, the more of your money you spend on others, the more Christmas presents you get. Buy your friend a tiny gift, and boom, one tiny present lands under your tree. So this year, I planned to get the biggest pile of presents in town. I had no money of my own. So I took Dad's bank card without asking, I bought my best friend Max, a brand new bike. Then I bought Mom, a diamond necklace, and our grumpy neighbor rose, a giant TV. It all cost a fortune, so I was sure my pile would reach the roof. On Christmas morning, I ran downstairs, but there was nothing under my tree. Then I heard Dad yelling for help from the next room. He was buried under a mountain of presents that reached the roof. The money on that card was Dad, so all my shopping counted for him. Dad was so happy that he put on a golden watch from his pile and danced. Then the bank sent him the longest bill he had ever seen, and he said I had to pay him back. Dad dug through his pile and handed me one tiny present. It was a sponge, so I can pay him back by washing his car all year. So tell me who would you buy the biggest present for? or",
+   "seed": 1007,
+   "gen_s": 504.8,
+   "rtf": 9.47,
+   "tempo": 0.92,
+   "duration": 58.94,
+   "faults": [
+    "sentences run together: 'tree. Then' at 30.44 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'Then I' at 31.22 s, 350 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 55.347,
+   "wps": 4.1,
+   "wer": 0.009,
+   "gap": 0.64,
+   "runon": [
+    "a giant television. It all",
+    "reach the roof. On Christmas"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.69,
+   "heard": "In this town, the more of your money you spend on others, the more Christmas presents you get. Buy your friend a tiny gift, and boom, one tiny present lands under your tree. So this year, I planned to get the biggest pile of presents in town. I had no money of my own, so I took Dad's bank card without asking. I bought my best friend Max, a brand new bike. Then I bought Mom a diamond necklace, and our grumpy neighbor rose a giant TV. It all cost a fortune, so I was sure my pile would reach the roof. On Christmas morning I ran downstairs, but there was nothing under my tree. Then I heard Dad yelling for help from the next room. He was buried under a mountain of presents that reached the roof. The money on that card was Dad, so all my shopping counted for him. Dad was so happy that he put on a golden watch from his pile, and danced. Then the bank sent him the longest bill he had ever seen, and he said I had to pay him back. Dad dug through his pile and handed me one tiny present. It was a sponge, so I can pay him back by washing his car all year. So tell me, who would you buy the biggest present for?",
+   "seed": 1008,
+   "gen_s": 287.5,
+   "rtf": 5.19,
+   "tempo": 0.92,
+   "duration": 61.19,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 56.213,
+   "wps": 4.04,
+   "wer": 0.013,
+   "gap": 0.64,
+   "runon": [
+    "a giant television. It all",
+    "reach the roof. On Christmas"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.73,
+   "heard": "In this town, the more of your money you spend on others, the more Christmas presents you get. Buy your friend a tiny gift, and boom, one tiny present lands under your tree. So this year, I planned to get the biggest pile of presents in town. I had no money of my own, so I took Dad's bank card without asking. I bought my best friend Max a brand new bike. Then I bought Mom a diamond necklace and our grumpy neighbor rose a giant TV. It all cost a fortune, so I was sure my pile would reach the roof. On Christmas morning, I ran downstairs, but there was nothing under my tree. Then I heard Dad yelling for help from the next room. He was buried under a mountain of presents that reached the roof. The money on that card was Dad so all my shopping counted for him. Dad was so happy that he put on a golden watch from his pile and danced. Then the bank sent him the longest bill he had ever seen, and he said I had to pay him back. Dad dug through his pile and handed me one tiny present. It was a sponge so I can pay him back by washing his car all year. So tell me, who would you buy the biggest present for? for.",
+   "seed": 1009,
+   "gen_s": 287.0,
+   "rtf": 5.11,
+   "tempo": 0.921,
+   "duration": 62.07,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 51.989,
+   "wps": 4.37,
+   "wer": 0.013,
+   "gap": 0.54,
+   "runon": [
+    "presents you get. Buy your",
+    "a giant television. It all",
+    "reach the roof. On Christmas",
+    "under my tree. Then I",
+    "car all year. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.63,
+   "heard": "In this town, the more of your money you spend on others, the more Christmas presents you get by your friend a tiny gift, and boom, one tiny present lands under your tree. So this year, I planned to get the biggest pile of presents in town. I had no money of my own, so I took Dad's bank card without asking. I bought my best friend Max a brand new bike. Then I bought Mom a diamond necklace and our grumpy neighbor rose a giant TV. It all cost a fortune, so I was sure my pile would reach the roof on Christmas morning. I ran downstairs, but there was nothing under my tree. Then I heard Dad yelling for help from the next room. He was buried under a mountain of presents that reached the roof. The money on that card was Dad, so all my shopping counted for him. Dad was so happy that he put on a golden watch from his pile and danced, then the bank sent him the longest bill he had ever seen and he said I had to pay him back. Dad dug through his pile and handed me one tiny present. It was a sponge, so I can pay him back by washing his car all year. So tell me who would you buy the biggest present for?",
+   "seed": 1010,
+   "gen_s": 459.9,
+   "rtf": 8.85,
+   "tempo": 0.92,
+   "duration": 57.54,
+   "faults": [
+    "sentences run together: 'roof. On' at 25.8 s, pause 10 ms (min 30)",
+    "sentences run together: 'tree. Then' at 29.87 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 55.304,
+   "wps": 4.1,
+   "wer": 0.013,
+   "gap": 0.82,
+   "runon": [
+    "card without asking. I bought",
+    "a giant television. It all"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.73,
+   "heard": "In this town, the more of your money you spend on others, the more Christmas presents you get, buy your friend a tiny gift, and boom, one tiny present lands under your tree, so this year I planned to get the biggest pile of presents in town. I had no money of my own, so I took Dad's bank card without asking I bought my best friend Max a brand new bike, then I bought mom a diamond necklace and our grumpy neighbor rose a giant TV. It all cost a fortune, so I was sure my pile would reach the roof. On Christmas morning, I ran downstairs, but there was nothing under my tree, then I heard dad yelling for help from the next room. He was buried under a mountain of presence that reached the roof. The money on that card was dad, so all my shopping counted for him. Dad was so happy that he put on a golden watch from his pile and danced. Then the bank sent him the longest bill he had ever seen, and he said I had to pay him back. Dad dug through his pile and handed me one tiny present. It was a sponge, so I can pay him back by washing his car all year. So tell me, who would you buy the biggest present for?",
+   "seed": 1011,
+   "gen_s": 481.4,
+   "rtf": 8.7,
+   "tempo": 0.92,
+   "duration": 61.15,
+   "faults": [
+    "sentences run together: 'asking. I' at 15.41 s, pause 20 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 52.753,
+   "wps": 4.3,
+   "wer": 0.004,
+   "gap": 0.6,
+   "runon": [
+    "a giant television. It all",
+    "under my tree. Then I"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.64,
+   "heard": "In this town, the more of your money you spend on others, the more Christmas presents you get, buy your friend a tiny gift and boom, one tiny present lands under your tree. So this year, I planned to get the biggest pile of presents in town. I had no money of my own, so I took Dad's bank card without asking. I bought my best friend Max, a brand new bike, then I bought Mom a diamond necklace and our grumpy neighbor rose a giant TV. It all cost a fortune, so I was sure my pile would reach the roof. On Christmas morning, I ran downstairs, but there was nothing under my tree. Then I heard Dad yelling for help from the next room. He was buried under a mountain of presents that reached the roof. The money on that card was Dad's, so all my shopping counted for him. Dad was so happy that he put on a golden watch from his pile and danced. Then the bank sent him the longest bill he had ever seen and he said, I had to pay him back. Dad dug through his pile and handed me one tiny present. It was a sponge, so I can pay him back by washing his car all year. So tell me, who would you buy the biggest present for?",
+   "seed": 1012,
+   "gen_s": 289.5,
+   "rtf": 5.49,
+   "tempo": 0.92,
+   "duration": 58.37,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 55.238,
+   "wps": 4.11,
+   "wer": 0.004,
+   "gap": 0.76,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.04,
+   "heard": "In this town, the more of your money you spend on others, the more Christmas presents you get. Buy your friend a tiny gift, and boom, one tiny present lands under your tree. So this year, I planned to get the biggest pile of presents in town. I had no money of my own, so I took Dad's bank card without asking. I bought my best friend, Max, a brand new bike. Then I bought Mom, a diamond necklace, and our grumpy neighbor rose a giant television. It all cost a fortune, so I was sure my pile would reach the roof. On Christmas morning, I ran downstairs, stairs, but there was nothing under my tree. Then I heard Dad yelling for help from the next room. He was buried under a mountain of presents that reached the roof. The money on that card was Dad's, so all my shopping counted for him. Dad was so happy that he put on a golden watch from his pile and danced. Then the bank sent him the longest bill he had ever seen, and he said I had to pay him back. Dad dug through his pile and handed me one tiny present. It was a sponge, so I can pay him back by washing his car all year. So tell me, who would you buy the biggest present for?",
+   "seed": 1013,
+   "gen_s": 475.5,
+   "rtf": 8.61,
+   "tempo": 0.92,
+   "duration": 61.07,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 55.431,
+   "wps": 4.1,
+   "wer": 0.018,
+   "gap": 0.7,
+   "runon": [
+    "a giant television. It all",
+    "reach the roof. On Christmas",
+    "under my tree. Then I"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.0799999999999998,
+   "heard": "In this town, the more of your money you spend on others, the more Christmas presents you get, buy your friend a tiny gift and boom, one tiny present lands under your tree. So this year, I planned to get the biggest pile of presents in town. I had no money of my own, so I took Dad's bank card without asking. I bought my best friend Max, a brand new bike. Then I bought Mom a diamond necklace and our grumpy neighbor rose a giant TV. It all cost a fortune, so I was sure my pile would reach the roof on Christmas morning. I ran downstairs, but there was nothing under my tree. Then I heard Dad yelling for help from the next room. He was buried under a mountain of presents that reached the roof. The money on that card was Dad's, so all my shopping counted for him. Dad was so happy that he put on a golden watch from his pile and danced. Then the bank sent him the longest bill he had ever seen, and he said, I had to pay him back. Dad dug through his pile and handed me one tiny present. It was a sponge so I can pay him back by washing his car all year. So tell me, who would you buy the biggest present for? 4 8 8",
+   "seed": 1014,
+   "gen_s": 415.0,
+   "rtf": 7.49,
+   "tempo": 0.92,
+   "duration": 61.28,
+   "faults": [
+    "sentences run together: 'tree. Then' at 31.44 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'but there' at 30.3 s, 370 ms",
+    "hard pause inside a sentence: 'Then I' at 32.22 s, 360 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 56.802,
+   "wps": 4.0,
+   "wer": 0.004,
+   "gap": 0.8,
+   "runon": [
+    "a giant television. It all",
+    "reach the roof. On Christmas"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.64,
+   "heard": "In this town, the more of your money you spend on others, the more Christmas presents you get. Buy your friend a tiny gift, and boom, one tiny present lands under your tree. So this year, I planned to get the biggest pile of presents in town. I had no money of my own, so I took Dad's bank card without asking. I bought my best friend Max, a brand new bike. Then I bought Mom a diamond necklace and our grumpy neighbor rose a giant TV. It all cost a fortune, so I was sure my pile would reach the roof. On Christmas morning, I ran downstairs, but there was nothing under my tree. Then I heard Dad yelling for help from the next room. He was buried under a mountain of presents that reached the roof. The money on that card was Dad's, so all my shopping counted for him. Dad was so happy that he put on a golden watch from his pile and danced. Then the bank sent him the longest bill he had ever seen, and he said I had to pay him back. Dad dug through his pile and handed me one tiny present. It was a sponge, so I can pay him back by washing his car all year. So tell me, who would you buy the biggest present for?",
+   "seed": 1015,
+   "gen_s": 477.7,
+   "rtf": 8.41,
+   "tempo": 0.931,
+   "duration": 62.03,
+   "faults": [],
+   "clean": true
+  }
+ ],
+ "kept": 1013,
+ "tempo": 0.92,
+ "duration": 61.07,
+ "wps_overall": 3.72,
+ "flagged": []
+}
