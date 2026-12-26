@@ -474,7 +474,7 @@
    "idea": "Show an ordinary Norse household getting through a winter with stored fish, indoor work, and animals sheltered close by. The payoff is a grounded look at how survival, not raids, defined most Viking life.",
    "hook": "Snow presses against a turf house while a fire flickers inside.",
    "subarea": "everyday life in another era",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -487,6 +487,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-26T10:31:48+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T10:31:51+00:00",
+     "status": "rejected",
+     "note": "No single person, decision or turning point (generic way of life, not one story); Vikings already made 2026-12-24 and 12-25"
     }
    ]
   },
@@ -496,7 +506,7 @@
    "idea": "Show traders, porters, and officials moving goods through a Chinese market town in the Qing era. The payoff is how urban life connected farms, taxes, crafts, and empire in one busy scene.",
    "hook": "A crowded street opens with hanging signs and moving carts.",
    "subarea": "everyday life in another era",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -509,6 +519,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-26T10:31:51+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T10:32:02+00:00",
+     "status": "rejected",
+     "note": "Generic way of life with no single person, decision or turning point; hanging shop signs would need readable text"
     }
    ]
   },
@@ -518,7 +538,7 @@
    "idea": "Show Howard Carter’s team opening the sealed tomb in 1922 and realizing it was still largely untouched. The payoff is the discovery that transformed modern Egyptology and gave the world an intact royal burial.",
    "hook": "A chisel breaks a sealed doorway in dim torchlight.",
    "subarea": "historical mysteries and remarkable moments",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -531,6 +551,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-26T10:32:02+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T10:51:21+00:00",
+     "status": "in_production",
+     "note": "video the-tomb-under-the-hut"
     }
    ]
   },
