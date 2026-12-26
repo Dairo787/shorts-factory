@@ -1,0 +1,425 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 2,
+ "takes": [
+  {
+   "dur": 68.805,
+   "wps": 4.14,
+   "wer": 0.007,
+   "gap": 0.62,
+   "runon": [
+    "and they were. He told",
+    "turning into ice. But the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6699999999999999,
+   "heard": "In this town, everyone must invite a stranger to Christmas dinner. Try eating without one, and boom, your whole dinner turns into ice. This year, before Dad even went to find a stranger, an old man was already sitting in Dad's chair. Dad was so happy to skip the cold walk that he never asked how the man got in. Then the old man said, Hi Leo, before anyone had told him my name. He told Mom that her hidden cookies were behind the flower, and they were - he told Dad not to burn the potatoes like he did on Tuesday. Then he told everyone that I broke the blue vase and blamed the cat. Cat, only someone who lives with us could know that. So when he went to wash his hands, I followed him. He walked right past the bathroom and climbed the ladder into our attic. Up there, he had a bed, my missing socks, and a hole in the floor right over our kitchen. He said, You invited me last Christmas, I came up here for a nap and nobody asked me to leave. So he had been listening to us through that hole for a whole year. When I told mom, she said, A man who lives here is not a stranger. And right there on the table, our turkey started turning into ice. But the old man said, relax, I live here too, so I invited a stranger of my own to share my attic. Then the doorbell rang, another old man walked in with a suitcase, and the ice melted. He smiled at me and asked, so which bed is mine, so tell me, would you let them stay?",
+   "seed": 1000,
+   "gen_s": 567.9,
+   "rtf": 8.25,
+   "tempo": 0.92,
+   "duration": 75.82,
+   "faults": [
+    "sentences run together: 'were. He' at 24.24 s, pause 20 ms (min 30)",
+    "sentences run together: 'ice. But' at 59.48 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 65.078,
+   "wps": 4.38,
+   "wer": 0.004,
+   "gap": 0.8,
+   "runon": [
+    "and they were. He told",
+    "could know that. So when"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.64,
+   "heard": "In this town, everyone must invite a stranger to Christmas dinner. Try eating without one and boom, your whole dinner turns into ice. This year, before Dad even went to find a stranger, an old man was already sitting in Dad's chair. Dad was so happy to skip the cold walk that he never asked how the man got in. Then the old man said, hi Leo, before anyone had told him my name, he told Mom that her hidden cookies were behind the flower, and they were he told Dad not to burn the potatoes like he did on Tuesday. Then he told everyone that I broke the blue vase and blamed the cat, only someone who lives with us could know that. so when he went to wash his hands I followed him. He walked right past the bathroom and climbed the ladder into our attic. Up there he had a bed, my missing socks and a hole in the floor right over our kitchen. He said, you invited me last Christmas I came up here for a nap and nobody asked me to leave, so he had been listening to us through that hole for a whole year. When I told Mom, she said a man who lives here is not a stranger. And right there on the table, our turkey started turning into ice, but the old man said, relax I live here too, so I invited a stranger of my own to share my attic, then the doorbell rang. Another old man walked in with a suitcase and the ice melted. He smiled at me and asked, So which bed is mine? So tell me, would you let them stay?",
+   "seed": 1001,
+   "gen_s": 497.5,
+   "rtf": 7.64,
+   "tempo": 0.92,
+   "duration": 71.77,
+   "faults": [
+    "sentences run together: 'name. He' at 19.33 s, pause 0 ms (min 30)",
+    "sentences run together: 'were. He' at 22.59 s, pause 20 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 70.481,
+   "wps": 4.04,
+   "wer": 0.007,
+   "gap": 0.78,
+   "runon": [
+    "turning into ice. But the",
+    "share my attic.\" Then the",
+    "the ice melted. He smiled",
+    "bed is mine?\" So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.27,
+   "heard": "In this town, everyone must invite a stranger to Christmas dinner. Try eating without one, and boom, your whole dinner turns into ice. This year, before Dad even went to find a stranger, an old man was already sitting in Dad's chair. Dad was so happy to skip the cold walk that he never asked how the man got in. Then the old man said, Hi Leo, before anyone had told him my name, he told Mom that her hidden cookies were behind the flower, and they were, he told Dad not to burn the potatoes like he did on Tuesday. Tuesday. Then he told everyone that I broke the blue vase and blamed the cat. Only someone who lives with us could know that. So when he went to wash his hands I followed him. He walked right past the bathroom and climbed the ladder into our attic. Up there, he had a bed, my missing socks, and a hole in the floor right over our kitchen. He said, you invited me last Christmas? I came up here for a nap, and nobody asked me to leave. So he had been listening to us through that hole for a whole year. When I told Mom, she said, a man who lives here is not a stranger, and right there on the table our turkey started turning into ice but the old man said relax I live here too so I invited a stranger of my own to share my attic then the doorbell rang another old man walked in with a suitcase and the ice melted he smiled at me and asked so which bed is mine so tell me would you let them Stay",
+   "seed": 1002,
+   "gen_s": 630.1,
+   "rtf": 8.94,
+   "tempo": 0.92,
+   "duration": 77.64,
+   "faults": [
+    "sentences run together: 'ice. But' at 60.63 s, pause 0 ms (min 30)",
+    "sentences run together: 'melted. He' at 71.54 s, pause 20 ms (min 30)",
+    "sentences run together: 'mine?\" So' at 74.41 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'But the' at 61.37 s, 320 ms",
+    "hard pause inside a sentence: 'So tell' at 75.26 s, 370 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 70.121,
+   "wps": 4.06,
+   "wer": 0.004,
+   "gap": 0.74,
+   "runon": [
+    "and they were. He told",
+    "blamed the cat. Only someone",
+    "turning into ice. But the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.94,
+   "heard": "In this town, everyone must invite a stranger to Christmas dinner. Try eating without one, and boom, your whole dinner turns into ice. This year before Dad even went to find a stranger, an old man was already sitting in Dad's chair. Dad was so happy to skip the cold walk that he never asked how the man got in. Then the old man said, hi Leo, before anyone had told him my name. He told Mom that her hidden cookies were behind the flower, and they were... He told Dad not to burn the potatoes like he did on Tuesday. Then he told everyone that I broke the blue vase and blamed the cat. Only someone who lives with us could know that, so when he went to wash his hands, I followed him. He walked right past the bathroom and climbed the ladder into our attic. Up there, he had a bed, my missing socks, and a hole in the floor right over our kitchen. He said, you invited me last Christmas. I came up here for a nap, and nobody asked me to leave. So he had been listening to us through that hole for a whole year. When I told Mom, she said, a man who lives here is not a stranger. And right there on the table, our turkey started turning into ice. but the old man said, relax, I live here too, so I invited a stranger of my own to share my attic. Then the doorbell rang, another old man walked in with a suitcase and the ice melted. He smiled at me and asked, so which bed is mine? So tell me, would you let them stay?",
+   "seed": 1003,
+   "gen_s": 366.9,
+   "rtf": 5.23,
+   "tempo": 0.92,
+   "duration": 77.25,
+   "faults": [
+    "sentences run together: 'cat. Only' at 30.54 s, pause 0 ms (min 30)",
+    "sentences run together: 'ice. But' at 61.02 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'Only someone' at 31.24 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 67.635,
+   "wps": 4.21,
+   "wer": 0.014,
+   "gap": 0.78,
+   "runon": [
+    "blamed the cat. Only someone"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.44,
+   "heard": "In this town, everyone must invite a stranger to Christmas dinner, try eating without one, and boom, your whole dinner turns into ice. This year before Dad even went to find a stranger, an old man was already sitting in Dad's chair. Dad was so happy to skip the cold walk that he never asked how the man got in. Then the old man said, Hi Leo, before anyone had told him my name. He told Mom that her hidden cookies were behind the flower, and they were, he told Dad not to burn the potatoes like he did on Tuesday. Then he told everyone that I broke the blue vase and blamed the cat. only someone who lives with us could know that, so when he went to wash his hands, I followed him. He walked right past the bathroom and climbed the ladder into our attic. Up there, he had a bed, my missing socks, and a hole in the floor right over our kitchen. He said, you invited me last Christmas. I came up here for a nap and nobody asked me to leave. So he had been listening to us through that hole for a whole year. When I told mom, she said, a man who lives here is not a stranger. And right there on the table, our turkey started turning into ice. But the old old man said, relax, I live here too. So I invited a stranger of my own to share my attic. Then the doorbell rang. Another old man walked in with a suitcase and the ice melted. He smiled at me and asked, so which bed is mine? So tell me, would you let them stay? Thank you.",
+   "seed": 1004,
+   "gen_s": 345.7,
+   "rtf": 5.11,
+   "tempo": 0.92,
+   "duration": 74.55,
+   "faults": [
+    "sentences run together: 'cat. Only' at 29.56 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'Only someone' at 30.15 s, 490 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.762,
+   "wps": 4.14,
+   "wer": 0.007,
+   "gap": 0.74,
+   "runon": [
+    "blamed the cat. Only someone",
+    "could know that. So when",
+    "I followed him. He walked",
+    "into our attic. Up there",
+    "over our kitchen. He said,",
+    "me to leave.\" So he",
+    "not a stranger.\" And right"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.17,
+   "heard": "In this town, everyone must invite a stranger to Christmas dinner. Try eating without one, and boom, your whole dinner turns into ice. This year before Dad even went to find a stranger, an old man was already sitting in Dad's chair. Dad was so happy to skip the cold walk that he never asked how the man got in. Then the old man said, Hi Leo, before anyone had told him my name? He told Mom that her hidden cookies were behind the flower, and they were, he told Dad not to burn the potatoes like he did on Tuesday. Then he told everyone that I broke the blue vase and blamed the cat. Only someone who lives with us could know that so when he went to wash his hands I followed him he walked right past the bathroom and climbed the ladder into our attic up there He had a bed my missing socks and a hole in the floor right over our kitchen He said you invited me last Christmas I came up here for a nap and nobody asked me to leave so he had been listening to us through that hole for a whole year When I told mom She said a man who lives here is not a stranger and right there on the table our turkey started turning into ice case. But the old man said, relax, I live here too, so I invited a stranger of my own to share my attic. Then the doorbell rang, another old man walked in with a suitcase and the ice melted. He smiled at me and asked, So which bed is mine? So tell me, would you let them stay?",
+   "seed": 1005,
+   "gen_s": 557.1,
+   "rtf": 8.1,
+   "tempo": 0.92,
+   "duration": 75.77,
+   "faults": [
+    "sentences run together: 'kitchen. He' at 44.52 s, pause 10 ms (min 30)",
+    "hard pause inside a sentence: 'Only someone' at 31.87 s, 320 ms",
+    "hard pause inside a sentence: 'He walked' at 37.15 s, 310 ms",
+    "hard pause inside a sentence: 'He said,' at 45.22 s, 320 ms",
+    "hard pause inside a sentence: 'And right' at 56.63 s, 360 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 72.176,
+   "wps": 3.95,
+   "wer": 0.007,
+   "gap": 0.62,
+   "runon": [
+    "not a stranger.\" And right",
+    "turning into ice. But the",
+    "share my attic.\" Then the",
+    "the ice melted. He smiled",
+    "bed is mine?\" So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.57,
+   "heard": "In this town, everyone must invite a stranger to Christmas dinner. Try eating without one, and boom, your whole dinner turns into ice. This year before Dad even went to find a stranger, an old man was already sitting in Dad's chair. Dad was so happy to skip the cold walk that he never asked how the man got in. Then the old man said, Hi Leo, before anyone had told him my name. He told Mom that her hidden cookies were behind the flower, and they were, he told Dad not to burn the potatoes like he did on Tuesday. Tuesday. Then he told everyone that I broke the blue vase and blamed the cat. Only someone who lives with us could know that. So when he went to wash his hands, I followed him. He walked right past the bathroom and climbed the ladder into our attic. Up there, he had a bed, my missing socks, and a hole in the floor right over our kitchen. He said, You invited me last Christmas I came up here for a nap, and nobody asked me to leave. So he had been listening to us through that hole for a whole year. When I told Mom, she said, a man who lives here is not a stranger and right there on the table our turkey started turning into ice but the old man said relax I live here too so I invited a stranger of my own to share my attic then the doorbell rang another old man walked in with a suitcase and the ice melted he smiled at me and asked so which bed is mine so tell me would you let them stay",
+   "seed": 1006,
+   "gen_s": 383.6,
+   "rtf": 5.31,
+   "tempo": 0.942,
+   "duration": 77.63,
+   "faults": [
+    "sentences run together: 'stranger.\" And' at 58.13 s, pause 20 ms (min 30)",
+    "sentences run together: 'ice. But' at 61.74 s, pause 0 ms (min 30)",
+    "sentences run together: 'mine?\" So' at 74.59 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'And right' at 58.92 s, 350 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 67.248,
+   "wps": 4.24,
+   "wer": 0.007,
+   "gap": 0.58,
+   "runon": [
+    "share my attic.\" Then the",
+    "the ice melted. He smiled"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6699999999999999,
+   "heard": "In this town, everyone must invite a stranger to Christmas dinner, try eating without one, and boom, your whole dinner turns into ice. This year before Dad even went to find a stranger, an old man was already sitting in Dad's chair. Dad was so happy to skip the cold walk that he never asked how the man got in. Then the old man said, hi Leo. Before anyone had told him my name, he told Mom that her hidden cookies were behind the flower, and they were, he told Dad not to burn the potatoes like he did on Tuesday. Then he told everyone that I broke the blue vase and blamed the cat. that only someone who lives with us could know that. So when he went to wash his hands, I followed him. He walked right past the bathroom and climbed the ladder into our attic. Up there he had a bed, my missing socks and a hole in the floor right over our kitchen. He said, you invited me last Christmas. I came up here for a nap and nobody asked me to leave. So he had been listening to us through that hole for a whole year. When I told mom, she said, a man who lives here is not a stranger and right there on the table, our turkey started turning into ice. But the old man said, relax. I live here too. So I invited a stranger of my own to share my attic then the doorbell rang another old man walked in with a suitcase and the ice melted He smiled at me and asked so which bed is mine? So tell me would you let them stay?",
+   "seed": 1007,
+   "gen_s": 336.5,
+   "rtf": 5.0,
+   "tempo": 0.92,
+   "duration": 74.13,
+   "faults": [
+    "hard pause inside a sentence: 'Then the' at 64.39 s, 340 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.862,
+   "wps": 4.14,
+   "wer": 0.004,
+   "gap": 0.68,
+   "runon": [
+    "and they were. He told",
+    "turning into ice. But the",
+    "the ice melted. He smiled"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.94,
+   "heard": "In this town, everyone must invite a stranger to Christmas dinner. Try eating without one, and boom, your whole dinner turns into ice. This year before Dad even went to find a stranger, an old man was already sitting in Dad's chair. Dad was so happy to skip the cold walk that he never asked how the man got in. Then the old man said, Hi Leo, before anyone had told him my name. He told Mom that her hidden cookies were behind the flower, and they were he told Dad not to burn the potatoes like he did on Tuesday. Then he told everyone that I broke the blue vase and blamed the cat. only someone who lives with us could know that. So when he went to wash his hands, I followed him. He walked right past the bathroom and climbed the ladder into our attic. Up there, he had a bed, my missing socks, and a hole in the floor right over our kitchen. He said, you invited me last Christmas. I came up here for a nap and nobody asked me to leave. So he had been listening to us through that hole for a whole year. When I told Mom, she said, a man who lives here is not a stranger. And right there on the table, our turkey started turning into ice, But the old man said relax. I live here too. So I invited a stranger of my own to share my attic Then the doorbell rang another old man walked in with a suitcase and the ice melted He smiled at me and asked so which bed is mine? So tell me would you let them stay?",
+   "seed": 1008,
+   "gen_s": 481.6,
+   "rtf": 6.99,
+   "tempo": 0.92,
+   "duration": 75.88,
+   "faults": [
+    "sentences run together: 'were. He' at 24.11 s, pause 0 ms (min 30)",
+    "sentences run together: 'ice. But' at 60.09 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'He smiled' at 70.61 s, 360 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 66.447,
+   "wps": 4.29,
+   "wer": 0.011,
+   "gap": 0.66,
+   "runon": [
+    "and they were. He told"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.41,
+   "heard": "In this town, everyone must invite a stranger to Christmas dinner, try eating without one, and boom, your whole dinner turns into ice. This year before Dad even went to find a stranger and old man was already sitting in Dad's chair, Dad was so happy to skip the cold walk that he never asked how the man got in. Then the old man said, Hi Leo, before anyone had told him my name. He told Mom that her hidden cookies were behind the flower, and they were he told Dad not to burn the potatoes like he did on Tuesday. Then he told everyone that I broke the blue vase and blamed the cat, only someone who lives with us could know that. So when he went to wash his hands, I followed him. He walked right past the bathroom and climbed the ladder into our attic. Up there he had a bed, my missing socks, and a hole in the floor right over our kitchen. He said, You invited me last Christmas. I came up here for a nap and nobody asked me to leave. So he had been listening to us through that hole for a whole year. When I told mom, she said a man who lives here is not a stranger. And right there on the table, our turkey started turning into ice. But the old man said, relax, I live here too. too, so I invited a stranger of my own to share my attic. Then the doorbell rang, another old man walked in with a suitcase and the ice melted. He smiled at me and asked, So which bed is mine? So tell me would you let them stay?",
+   "seed": 1009,
+   "gen_s": 566.7,
+   "rtf": 8.53,
+   "tempo": 0.92,
+   "duration": 73.26,
+   "faults": [
+    "sentences run together: 'were. He' at 23.11 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.13,
+   "wps": 4.18,
+   "wer": 0.004,
+   "gap": 0.7,
+   "runon": [
+    "blamed the cat. Only someone",
+    "into our attic. Up there"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.64,
+   "heard": "In this town, everyone must invite a stranger to Christmas dinner. Try eating without one, and boom, your whole dinner turns into ice. This year before Dad even went to find a stranger, an old man was already sitting in Dad's chair. Dad was so happy to skip the cold walk that he never asked how the man got in. Then the old man said, Hi Leo, before anyone had told him my name. He told Mom that her hidden cookies were behind the flower, and they were, he told Dad not to burn the potatoes like he did on Tuesday. Then he told everyone that I broke the blue vase and blamed the cat. Only someone who lives with us could know that. So when he went to wash his hands, I followed him. He walked right past the bathroom and climbed the ladder into our attic up there. He had a bed, my missing socks, and a hole in the floor right over our kitchen. He said, You invited me last Christmas. I came up here for a nap, and nobody asked me to leave. So he had been listening to us through that hole for a whole year. When I told Mom, she said, A man who lives here is not a stranger. And right there on the table, our turkey started turning into ice. But the old man said, Relax, I live here too. so I invited a stranger of my own to share my attic. Then the doorbell rang, another old man walked in with a suitcase, and the ice melted, he smiled at me and asked, So which bed is mine? So tell me, would you let them stay?",
+   "seed": 1010,
+   "gen_s": 543.4,
+   "rtf": 7.98,
+   "tempo": 0.92,
+   "duration": 75.09,
+   "faults": [
+    "sentences run together: 'cat. Only' at 31.33 s, pause 0 ms (min 30)",
+    "sentences run together: 'melted. He' at 69.04 s, pause 20 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 69.299,
+   "wps": 4.11,
+   "wer": 0.004,
+   "gap": 0.58,
+   "runon": [
+    "blamed the cat. Only someone"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.33999999999999997,
+   "heard": "In this town, everyone must invite a stranger to Christmas dinner. Try eating without one, and boom, your whole dinner turns into ice. This year before dad even went to find a stranger, an old man was already sitting in dad's chair. Dad was so happy to skip the cold walk that he never asked how the man got in. Then the old man said, Hi Leo, before anyone had told him my name, he told mom that her hidden cookies were behind the flower, and they were, he told dad not to burn the potatoes like he did on Tuesday. Then he told everyone that I broke the blue vase and blamed the cat. only someone who lives with us could know that. So when he went to wash his hands, I followed him. He walked right past the bathroom and climbed the ladder into our attic. Up there, he had a bed, my missing socks and a hole in the floor right over our kitchen. He said, you invited me last Christmas. I came up here for a nap and nobody asked me to leave. So he had been listening to us through that hole for a whole year. When I told mom, she said, a man who lives here is not a stranger. And right there on the table, our turkey started turning into ice, but the old man said, relax, I live here too. so I invited a stranger of my own to share my attic. Then the doorbell rang another old man walked in with a suitcase, and the ice melted. He smiled at me and asked, so which bed is mine? So tell me, would you let them stay?",
+   "seed": 1011,
+   "gen_s": 367.6,
+   "rtf": 5.31,
+   "tempo": 0.92,
+   "duration": 76.36,
+   "faults": [
+    "sentences run together: 'cat. Only' at 31.46 s, pause 0 ms (min 30)",
+    "sentences run together: 'kitchen. He' at 45.06 s, pause 20 ms (min 30)",
+    "hard pause inside a sentence: 'Only someone' at 32.04 s, 580 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.858,
+   "wps": 4.14,
+   "wer": 0.014,
+   "gap": 0.78,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.14,
+   "heard": "In this town, everyone must invite a stranger to Christmas dinner, try eating without one, and boom, your whole dinner turns into ice. This year before Dad even went to find a stranger, an old man was already sitting in Dad's chair. Dad was so happy to skip the cold walk that he never asked how the man got in. Then the old man said, Hi Leo. Before anyone had told him my name, he told Mom that her hidden cookies were behind the flower, and they were, he told Dad not to burn the potatoes like he did on Tuesday. Then he told everyone that I broke the blue vase and blamed the cat. mad. Only someone who lives with us could know that. So when he went to wash his hands, I followed him. He walked right past the bathroom and climbed the ladder into our attic. Up there, he had a bed. My missing socks and a hole in the floor right over our kitchen. He said, You invited me last Christmas. I came up here for a nap and nobody asked me to leave. So he had been listening to us through that hole for a whole year. When I told mom, she said, A man who lives here is not a stranger. And right there on the table, our turkey started started turning into ice. But the old man said, relax, I live here too so I invited a stranger of my own to share my attic. Then the doorbell rang, another old man walked in with a suitcase and the ice melted. He smiled at me and asked, so which bed is mine? So tell Tell me, would you let them stay?",
+   "seed": 1012,
+   "gen_s": 372.8,
+   "rtf": 5.41,
+   "tempo": 0.92,
+   "duration": 75.88,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 71.703,
+   "wps": 3.97,
+   "wer": 0.007,
+   "gap": 0.66,
+   "runon": [
+    "not a stranger.\" And right"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.37,
+   "heard": "In this town, everyone must invite a stranger to Christmas dinner, try eating without one, and boom, your whole dinner turns into ice. This year, before Dad even went to find a stranger, an old man was already sitting in Dad's chair. Dad was so happy to skip the cold walk that he never asked how the man got in. Then the old man said, Hi Leo, before anyone had told him my name. He told Mom that her hidden cookies were behind the flower, and they were, he told Dad not to burn the potatoes like he did on Tuesday. Tuesday, then he told everyone that I broke the blue vase and blamed the cat. Only someone who lives with us could know that. So when he went to wash his hands, I followed him. He walked right past the bathroom and climbed the ladder into our attic. Up there he had a bed, my missing socks and a hole in the floor right over our kitchen. He said, You invited me last Christmas. I came up here for a nap and nobody asked me to leave. So he had been listening to us through that hole for a whole year. When I told mom, she said, A man who lives here is not a stranger. And right there on the table our turkey started turning into ice, but the old man said relax I live here too, so I invited a stranger of my own to share my attic. Then the doorbell rang another old man walked in with a suitcase and The ice melted. He smiled at me and asked, so which bed is mine? So tell me would you let them stay?",
+   "seed": 1013,
+   "gen_s": 574.3,
+   "rtf": 8.01,
+   "tempo": 0.936,
+   "duration": 77.62,
+   "faults": [
+    "sentences run together: 'stranger.\" And' at 57.18 s, pause 10 ms (min 30)",
+    "hard pause inside a sentence: 'And right' at 57.78 s, 470 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 66.806,
+   "wps": 4.27,
+   "wer": 0.007,
+   "gap": 0.62,
+   "runon": [
+    "blamed the cat. Only someone",
+    "could know that. So when",
+    "I followed him. He walked",
+    "into our attic. Up there",
+    "over our kitchen. He said,",
+    "me to leave.\" So he",
+    "a whole year. When I",
+    "not a stranger.\" And right"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.4699999999999998,
+   "heard": "In this town, everyone must invite a stranger to Christmas dinner. Try eating without one, and boom, your whole dinner turns into ice. This year before Dad even went to find a stranger, an old man was already sitting in Dad's chair. Dad was so happy to skip the cold walk that he never asked how the man got in. Then the old man said hi, Leo. Before anyone had told him my name, he told Mom that her hidden cookies were behind the flower, and they were. He told Dad not to burn the potatoes like he did on Tuesday. Then he told everyone that I broke the blue vase and blamed the cat. Only someone who lives with us could know that so when he went to wash his hands I followed him he walked right past the bathroom and climbed the ladder into our attic up there He had a bed my missing socks and a hole in the floor right over our kitchen He said you invited me last Christmas I came up here for a nap and nobody asked me to leave so he had been listening to us through that hole for a whole year When I told mom she said a man who lives here is not a stranger and right there on the table Our turkey started turning into ice, but the old man said relax Relax, I live here too, so I invited a stranger of my own to share my attic. Then the doorbell rang, another old man walked in with a suitcase, and the ice melted. He smiled at me and asked, So which bed is mine? So tell me, would you let them stay?",
+   "seed": 1014,
+   "gen_s": 619.3,
+   "rtf": 9.27,
+   "tempo": 0.92,
+   "duration": 73.65,
+   "faults": [
+    "sentences run together: 'stranger.\" And' at 53.7 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'And right' at 54.61 s, 410 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 69.496,
+   "wps": 4.1,
+   "wer": 0.011,
+   "gap": 0.8,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.10999999999999999,
+   "heard": "In this town, everyone must invite a stranger to Christmas dinner, try eating without one, and boom, your whole dinner turns into ice. This year, before Dad even went to find a stranger, an old man was already sitting in Dad's chair. Dad was so happy to skip the cold walk that he never asked how the man got in. Then the old man said, Hi Leo, before anyone had told him my name, he told Mom that her hidden cookies were behind the flower, and they were. He told Dad not to burn the potatoes like he did on Tuesday, then he told everyone that that I broke the blue vase and blamed the cat, only someone who lives with us could know that. So when he went to wash his hands, I followed him. He walked right past the bathroom and climbed the ladder into our attic. Up there, he had a bed. My missing socks and a hole in the floor right over our kitchen. He said, you invited me last Christmas. I came up here for a nap and nobody asked me to leave. So he had been listening to us through that hole for a whole year. When I told Mom, she said, a man who lives here is not a stranger. And right there on the table, our turkey started turning into ice, face, but the old man said, relax, I live here too, so I invited a stranger of my own to share my attic. Then the doorbell rang, another old man walked in with a suitcase, and the ice melted. He smiled at me and asked, so which bed is mine, so tell me, would you let them stay?",
+   "seed": 1015,
+   "gen_s": 601.4,
+   "rtf": 8.65,
+   "tempo": 0.92,
+   "duration": 76.57,
+   "faults": [],
+   "clean": true
+  }
+ ],
+ "kept": 1015,
+ "tempo": 0.92,
+ "duration": 76.57,
+ "wps_overall": 3.72,
+ "flagged": []
+}
