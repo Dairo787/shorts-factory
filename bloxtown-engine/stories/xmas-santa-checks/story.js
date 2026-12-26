@@ -231,7 +231,7 @@ act(B, [...start('st', [-30, 30], 0),
   put('liv', L(4), [-2.6, -6.0], 70), { t: L(4), do: 'wave', face: 'hopeful', look: [5, 6, -13.6] },
   put('kit', L(5), [2.6, -8.2], 60), { t: L(5), do: 'hold', face: 'smile' }, { t: W(5, 'washed'), do: 'hold', face: 'determined' }, { t: W(5, 'three'), do: 'hold', face: 'worried' },
   put('por', L(6), [6.6, 7.0], -130), { t: L(6), do: 'walk', path: [[2.8, 3.2]], speed: 3.6, face: 'surprised', endYaw: -80 }, { t: W(6, 'opened') - .2, do: 'reach', face: 'determined', yaw: -80 },
-  put('por', L(7), [3.6, 6.4], -30), { t: L(7), do: 'gasp', face: 'surprised', look: [.2, 5, 8.6] },
+  put('por', L(7), [14, 6.4], -30), { t: L(7), do: 'gasp', face: 'surprised', look: [.2, 5, 8.6] },
   put('liv', L(11), [-30, 30], 0),
   put('liv', L(13), [-1.0, -2.4], 0), { t: L(13), do: 'laugh', face: 'laugh' }, { t: W(13, 'tapped') + .15, do: 'idle', face: 'surprised', yaw: 120 },
   { t: L(14), do: 'gasp', face: 'surprised', yaw: 100 }, { t: L(15), do: 'idle', face: 'worried', yaw: 100 },
@@ -317,7 +317,7 @@ S(L(13), 'liv', { fit: ['B', BX('liv', 1.6, 3, -3.6, 6.6, 4.4)], yaw: 0, height:
 S(L(14), 'liv', { fit: ['santa', 'B'], yaw: 6, height: 1.0, fov: 40 }, { tag: 'a new notebook' });
 S(W(14, 'name') - .1, 'liv', { fit: [BX('liv', 2.6, 3.6, -2.2, 2.6, 3.0)], yaw: -4, height: .8, fov: 34 }, { tag: 'my name on it' });
 S(L(15), 'liv', { fit: ['santa', 'B', bubPick], yaw: 0, height: 1.2, fov: 42 }, { tag: 'you read my notes' });
-S(L(16), 'liv', { fit: [leoPage], yaw: 0, height: .2, fov: 40, margin: .2, lookY: -2.0 }, { tag: 'day one: laughed at his mother' });
+S(L(16), 'liv', { fit: [leoPage, 'santa'], yaw: 0, height: .8, fov: 44, margin: .08 }, { tag: 'day one: laughed at his mother' });
 S(L(17), 'liv', { fit: ['B', 'santa'], yaw: 0, height: 1.4, fov: 42 }, { tag: 'question' });
 // ---------------------------------------------------------------- sound effects
 const ding = (t, db = -7, rate = 1) => cue(t, 'ding', { db, rate });
