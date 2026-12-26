@@ -1320,7 +1320,7 @@
    "idea": "Two people inherit the same small key: one uses it to open a storage room full of tools and opportunities, the other leaves it in a drawer while life stays stuck. The ending makes the choice physical—use what you have, or let it gather dust.",
    "hook": "A single brass key glows on a dark table.",
    "subarea": "opportunity and action",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1333,6 +1333,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-26T03:02:42+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T03:02:47+00:00",
+     "status": "rejected",
+     "note": "two-people shape was used in the previous run (past-the-glass); a storage room of 'opportunities' does not read in 1 second"
     }
    ]
   },
@@ -1342,7 +1352,7 @@
    "idea": "One character uses quiet night hours to build a skill, package orders, or learn a trade, while the rest of the world sleeps in cold blue silence. The payoff is dawn revealing progress already done before anyone else started.",
    "hook": "A lit desk at midnight while the window shows sleeping buildings.",
    "subarea": "skill-building and side income",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1355,6 +1365,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-26T03:02:47+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T03:02:49+00:00",
+     "status": "rejected",
+     "note": "too close to the-second-light (night-time side business at the kitchen table) and one-good-hour (evening desk work)"
     }
    ]
   },
@@ -1364,7 +1384,7 @@
    "idea": "Rain starts dripping through a roof because repairs were delayed, and every bucket placed under it represents a future cost that could have been avoided. The ending shows the fix being cheaper than the leaks, making prevention feel like profit.",
    "hook": "A single drop hits a bucket in a dim room.",
    "subarea": "maintenance and prevention",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1377,6 +1397,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-26T03:02:49+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T03:03:03+00:00",
+     "status": "rejected",
+     "note": "same lesson and beat order as pay-it-small (2026-12-24): a small cost put off grows month by month until it is paid"
     }
    ]
   },
@@ -1386,7 +1416,7 @@
    "idea": "One fridge is stuffed with wasted takeout and forgotten food, while another holds simple groceries planned in advance. The payoff is a calm kitchen scene where order beats impulse and money stays warm in the bank instead of spoiling on the shelf.",
    "hook": "A fridge door opens to reveal spoiled leftovers and a cold bill.",
    "subarea": "food spending and household discipline",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1399,6 +1429,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-26T03:03:03+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T03:16:18+00:00",
+     "status": "in_production",
+     "note": "story money-in-the-fridge"
     }
    ]
   },
@@ -1408,7 +1448,7 @@
    "idea": "A person pins tiny completed wins to a wall every night—saved coins, finished tasks, paid bills—until the wall becomes a record of momentum. The ending shows that consistent small victories build confidence and cash together.",
    "hook": "A blank wall with one pin and one small note under a lamp.",
    "subarea": "progress tracking and consistency",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1421,6 +1461,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-26T03:03:20+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T03:16:18+00:00",
+     "status": "in_production",
+     "note": "story proof-on-the-wall"
     }
    ]
   },
