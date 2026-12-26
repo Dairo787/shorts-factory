@@ -704,3 +704,4 @@
 {"at": "2026-12-26T10:07:55+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0010 \"Why A Mirror Feels Slightly Wrong\" -> reserved", "topic": "stick-figure-0010"}
 {"at": "2026-12-26T10:26:01+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0010 \"Why A Mirror Feels Slightly Wrong\" -> in_production", "topic": "stick-figure-0010"}
 {"at": "2026-12-26T10:26:01+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0008 \"The Ship That Broke In Half In A Harbor\" -> unused", "topic": "stick-figure-0008"}
+{"at": "2026-12-26T10:32:05+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "stick-figure", "message": "caption saved for why-a-mirror-swaps-left-not-up.mp4: \"Mirrors don\u2019t swap left and right so much as they flip front and back.\"", "usd": 0.00064}
