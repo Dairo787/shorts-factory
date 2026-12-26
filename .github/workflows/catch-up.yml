@@ -14,8 +14,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
-      - run: |
-          gh release list -L 1000 --json tagName --jq '.[].tagName' | grep -E '^(dan-koe|minimalistic-graphics|roblox-in-this-town)--' | while read -r t; do
+      - env:
+          CHANNELS: ${{ github.event.schedule == '30 15 * * *' && 'roblox-in-this-town' || 'dan-koe|minimalistic-graphics|roblox-in-this-town' }}   # 15:30 is BloxTown only
+        run: |
+          gh release list -L 1000 --json tagName --jq '.[].tagName' | grep -E "^($CHANNELS)--" | while read -r t; do
             st=${t%%--*}; slug=${t#*--}
             n=$(jq -s --arg s "$st" --arg v "$slug" '[.[]|select(.platform=="youtube" and .privacy=="public" and .style==$s and .slug==$v)]|length' publish/log.jsonl)
             [ "$n" = 0 ] || continue
