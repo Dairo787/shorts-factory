@@ -1,0 +1,28 @@
+{
+ "voice": "Jessica",
+ "model": "inworld-tts-1.5-max",
+ "delivery_mode": null,
+ "speed": 1.0,
+ "sound": "asetrate=48000*0.96,aresample=48000,atempo=1.0417,equalizer=f=160:t=q:w=1:g=3,equalizer=f=350:t=q:w=1:g=-1.5,acompressor=threshold=-20dB:ratio=3:attack=10:release=150,",
+ "chunks": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ]
+ ],
+ "duration": 42.57,
+ "wps": 3.03
+}
