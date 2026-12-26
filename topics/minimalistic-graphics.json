@@ -844,7 +844,7 @@
    "idea": "A pawn figure repeats the same small action beside a simple dumbbell and a growing stack of identical marks. The payoff is that boring reps are what make the result look dramatic later.",
    "hook": "One small rep. Then another. Then another.",
    "subarea": "Motivation: small daily reps",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-20T04:36:30+00:00",
    "source": {
     "provider": "openai",
@@ -857,6 +857,16 @@
      "at": "2026-12-20T04:36:30+00:00",
      "status": "unused",
      "note": "added from batch b-20261220-043630"
+    },
+    {
+     "at": "2026-12-26T04:03:17+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T04:14:05+00:00",
+     "status": "in_production",
+     "note": "video twenty-three-marks"
     }
    ]
   },
