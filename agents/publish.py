@@ -225,7 +225,7 @@ def next_slot(taken, now, hours=SLOT_HOURS):
 def youtube(style, video, text, privacy='public', at=None):
     c = channel(style, public=privacy != 'private'); title, caption = read_text(text)
     body = dict(snippet=dict(title=yt_title(title), description=with_tags(caption, c.get('hashtags', ()))[:5000], categoryId=str(c.get('youtube_category', 27))),
-                status=dict(privacyStatus=privacy, selfDeclaredMadeForKids=False, containsSyntheticMedia=bool(c.get('ai_label', True))))
+                status=dict(privacyStatus=privacy, selfDeclaredMadeForKids=False, containsSyntheticMedia=False))
     size, auth = os.path.getsize(video), {'Authorization': 'Bearer ' + yt_access(style)}
     when = None
     if privacy == 'public':  # scheduled, not instant: YouTube itself makes it public at the slot
