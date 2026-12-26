@@ -125,6 +125,7 @@ function board(parent, text, w, h, x, y, z, { bg = '#ffffff', ink = '#22232b', e
 const hero = () => person('B', { skin: '#c68a5e', shirt: '#f2c230', shirtStyle: 'tee', pants: '#3d5f8f', shoes: '#f4f1ea', hair: 'swoop', hairColor: '#5a3a22', scale: .9 });
 // a shot; it starts on the frame where its actors were just placed
 const shooter = (each) => (time, set, cam, o = {}) => shot({ t: placed.find((p) => p > time && p - time < .2) ?? time, set, look: 'day', cam: { height: 1.6, fov: 44, move: 'push', ...cam }, each, ...o });
+const tickBubbles = (tt) => { for (const b of bubbles) pop(b.g, tt, b.t0, b.t1); };
 // ---------------------------------------------------------------- props of this story
 function turkey(set, x, y, z, s = 1) {
   const g = group(sets[set], x, y, z); g.scale.setScalar(s); const m = plastic('#b06a26', { rough: .35 }), d = plastic('#8e4f1a', { rough: .4 });
@@ -170,12 +171,12 @@ snowWindow('din', -8.6, 7.6); snowWindow('din', 8.6, 7.6); garland('din', -6, 6,
 dinnerTable('din', 0, -3.6);
 const chairC = chair('din', 0, -6.6); chair('din', -3.2, -6.6); chair('din', 3.2, -6.6);
 for (const x of [-3.2, 0, 3.2]) plateAt('din', x, -4.6);
-candle('din', -2.0, -3.0); candle('din', 2.0, -3.0);
+candle('din', -1.65, -2.3); candle('din', 1.65, -2.3);
 const bird = turkey('din', 0, 2.55, -2.9, .9);
 const ice = iceOn('din', 0, 2.55, -2.9);
 const rule = board(DIN, 'CHRISTMAS DINNER:\nINVITE A STRANGER', 8.4, 2.7, 0, 9.3, -11.55, { bg: '#fff6e0', ink: '#b8322a' });
 const strangerTag = board(DIN, 'STRANGER', 2.6, .9, 0, 5.5, -7.1, { bg: '#ffd21e', ink: '#1b1c22' });
-const dadTag = board(DIN, 'DAD', 1.8, .9, 0, 5.5, -7.1, { bg: '#f7f4ee', ink: '#1b1c22', edge: '#8a5a34' });
+const dadTag = board(DIN, 'DAD', 1.8, .9, 0, 6.3, -7.1, { bg: '#f7f4ee', ink: '#1b1c22', edge: '#8a5a34' });
 const lastXmas = board(DIN, 'LAST\nCHRISTMAS', 5.4, 2.9, 0, 9.1, -11.5, { bg: '#1b1c22', ink: '#ffd21e', edge: '#5a5a66' });
 // ---------------------------------------------------------------- kitchen
 const KIT = interior('kit', '#bfd8c8', '#9a6b45');
@@ -203,7 +204,7 @@ const kitty = cat(LIV, 5.0, 0, -5.4); kitty.rotation.y = -.5; kitty.scale.setSca
 const HALL = interior('hall', '#e3d2b4', '#7a4e30');
 const hinge = frontDoor('hall', -7.4, -11.6);
 { box(HALL, white, -.6, 3.9, -11.6, 4.0, 7.8, .2); box(HALL, plastic('#6f8fb8', { rough: .6 }), -.6, 3.6, -11.45, 3.4, 7.0, .2); sph(HALL, gold, .6, 3.4, -11.2, .2); }
-const bath = board(HALL, 'BATHROOM', 3.0, .9, -.6, 5.6, -11.3, { bg: '#f7f4ee', ink: '#1b1c22' });
+const bath = board(HALL, 'BATHROOM', 3.0, .9, -.6, 8.5, -11.3, { bg: '#f7f4ee', ink: '#1b1c22' });
 ladder('hall', 6.0, -10.2, 11.2);
 box(HALL, dark, 6.0, 11.6, -10.6, 3.6, 1.0, 1.6); for (const d of [-1, 1]) box(HALL, wood, 6.0 + d * 1.95, 11.4, -10.6, .35, 1.4, 1.8); box(HALL, wood, 6.0, 10.95, -9.8, 4.2, .3, .3);
 garland('hall', -5.4, -2.8, 10.4); xtree(HALL, -11.4, -8, .9);
@@ -224,9 +225,9 @@ const dad = person('dad', { skin: '#c68a5e', shirt: '#3f6a9a', shirtStyle: 'hood
 box(dad.waist, plastic('#2f8a4a', { rough: .95 }), 0, 1.36, 0, 2.2, .34, 1.2); box(dad.waist, plastic('#2f8a4a', { rough: .95 }), .55, .72, .6, .42, 1.2, .14);
 const old = oldMan('old', {});
 const old2 = oldMan('old2', { shirt: '#6a4a9a', shirt2: '#f2c230', pants: '#3a3a44', prop: 'suitcase', scale: .96 }, { hair: '#8f8a84' });
-const sit = (t, face = 'smile', o = {}) => ({ t, do: 'sit', drop: .55, face, ...o });
-const lie = (t, face = 'sleep') => ({ t, do: 'fall', tilt: -1.52, face });
-const bubHi = bubble('din', 'HI, LEO!', 2.6, 7.3, -5.6, 4.0, W(4, 'Hi'), W(4, 'before'));
+const sit = (t, face = 'smile', o = {}) => ({ t, do: 'sit', drop: .15, face, ...o });
+const lie = (t, face = 'sleep') => ({ t, do: 'fall', tilt: -1.52, lift: 1.75, face });
+const bubHi = bubble('din', 'HI, LEO!', 2.6, 7.3, -5.6, 4.0, W(4, 'Hi'), W(4, 'before') - .1);
 const bubNot = bubble('din', "HE'S NOT A\nSTRANGER!", 0, 8.4, -5.0, 5.4, W(14, 'man'), L(15));
 const bubRelax = bubble('din', 'I INVITED\nONE TOO!', 0, 7.4, -5.6, 4.6, W(16, 'so'), L(17));
 const bubBed = bubble('hall', 'WHICH BED\nIS MINE?', 0, 8.4, -4.0, 4.8, W(18, 'So'), L(19));
@@ -246,12 +247,12 @@ act(B, [...start('din', [3.2, -6.4], 0),
   put('att', L(19), [0, -2.6], 0), { t: L(19), do: 'shrug', face: 'worried' }, { t: W(19, 'stay'), do: 'idle', face: 'hopeful' }]);
 act(mom, [...start('din', [-3.2, -6.4], 0),
   sit(0, 'smile'), sit(W(1, 'boom'), 'surprised', { arms: 'gasp' }), sit(L(2), 'smile'),
-  put('kit', L(5), [-4.6, -7.4], 140), { t: L(5), do: 'idle', face: 'worried' }, { t: W(5, 'behind'), do: 'reach', face: 'surprised', yaw: 130 }, { t: W(5, 'were'), do: 'gasp', face: 'surprised', yaw: 20 },
+  put('kit', L(5), [-4.6, -7.4], 75), { t: L(5), do: 'idle', face: 'worried' }, { t: W(5, 'behind'), do: 'reach', face: 'surprised', yaw: 120 }, { t: W(5, 'were'), do: 'gasp', face: 'surprised', yaw: 20 },
   put('din', L(14), [-2.6, -1.0], 90), { t: L(14), do: 'idle', face: 'worried' }, { t: W(14, 'said'), do: 'gasp', face: 'surprised', yaw: 50 },
   put('din', L(15), [-3.2, -6.4], 0), sit(L(15), 'surprised', { arms: 'gasp' }), sit(L(16), 'worried'), { t: W(17, 'ice'), do: 'cheer', face: 'laugh' }]);
 act(dad, [...start('din', [6.0, -5.2], -20),
   { t: 0, do: 'idle', face: 'smile' }, { t: W(1, 'eating'), do: 'reach', face: 'grin', yaw: -55 }, { t: W(1, 'boom'), do: 'gasp', face: 'surprised', yaw: -30 },
-  put('hall', L(2), [-2.0, -5.6], -130), { t: L(2), do: 'walk', path: [[-5.6, -8.6]], speed: 3.4, face: 'determined' },
+  put('hall', L(2), [-2.0, -5.6], -130), { t: L(2), do: 'walk', path: [[-4.8, -7.6]], speed: 3.4, face: 'determined', endYaw: 15 },
   put('din', W(2, 'old'), [6.0, -5.2], -50), { t: W(2, 'old'), do: 'shrug', face: 'surprised', look: [0, 4, -6.4] },
   { t: L(3), do: 'idle', face: 'smile', yaw: -15 }, { t: W(3, 'skip'), do: 'cheer', face: 'laugh' }, { t: W(3, 'asked'), do: 'idle', face: 'grin' },
   put('kit', L(6), [4.0, -5.4], 75), { t: L(6), do: 'hold', face: 'worried' }, { t: W(6, 'Tuesday') - .1, do: 'gasp', face: 'surprised', yaw: 10 },
@@ -267,7 +268,7 @@ act(old, [{ t: 0, do: 'place', set: 'din', at: [0, -6.4], yaw: 0, hidden: true }
   put('din', W(12, 'invited') - .1, [0, -6.4], 0), sit(W(12, 'invited') - .1, 'grin'),
   put('att', W(12, 'came'), [4.6, -4.8], 0, { }), lie(W(12, 'came')),
   put('att', W(12, 'nobody'), [4.6, -5.6], -20), sit(W(12, 'nobody'), 'smile', { drop: .2 }),
-  put('att', L(13), [3.6, -3.4], -90), { t: L(13), do: 'fall', tilt: 1.45, face: 'grin' },
+  put('att', L(13), [5.6, -3.4], -90), { t: L(13), do: 'fall', tilt: 1.45, face: 'grin' },
   put('din', L(16), [0, -6.4], 0), sit(L(16), 'grin'), sit(W(16, 'so'), 'laugh'),
   put('att', L(19), [4.6, -6.4], -20), sit(L(19), 'grin', { drop: .2 })]);
 act(old2, [{ t: 0, do: 'place', set: 'hall', at: [-7.4, -13], yaw: 0, hidden: true },
@@ -286,7 +287,7 @@ function tick(tt, s) {
   if (win(tt, W(1, 'boom'), L(2))) k = icePop(tt, W(1, 'boom'), W(1, 'boom') + .5, .05, 1);
   if (win(tt, W(15, 'started'), W(17, 'ice'))) k = icePop(tt, W(15, 'started'), W(15, 'started') + 1.6, .05, 1);
   if (tt >= W(17, 'ice') && tt < W(17, 'ice') + .8) k = 1 - (tt - W(17, 'ice')) / .8;
-  ice.visible = k > 0; ice.scale.set(Math.max(.05, k), Math.max(.05, k), Math.max(.05, k));
+  ice.visible = k > 0; ice.scale.set(Math.max(.05, k) * .95, Math.max(.05, k) * .72, Math.max(.05, k));
   // cookie jar: the bag slides away
   flour.position.x = -.6 - 2.4 * clamp((tt - W(5, 'flour')) / .6, 0, 1);
   burnt(tt);
@@ -300,21 +301,21 @@ function tick(tt, s) {
 const S = shooter(tick);
 const BX = (set, x, y, z, w, h) => anchor(set, x, y, z, w, h);
 const table = BX('din', 0, 3.6, -4.8, 9.6, 3.4);
-S(0, 'din', { fit: [rule, table], yaw: 0, height: 2.0, fov: 44 }, { show: [rule, strangerTag], tag: 'hook: invite a stranger' });
+S(0, 'din', { fit: [rule, table], yaw: 0, height: 2.0, fov: 44, lookY: -1.8 }, { show: [rule, strangerTag], tag: 'hook: invite a stranger' });
 S(W(1, 'eating') - .05, 'din', { fit: [table, 'dad', strangerTag], yaw: 6, height: 2.6, fov: 46 }, { show: [strangerTag], tag: 'eating without one' });
 S(W(1, 'boom') - .05, 'din', { fit: [BX('din', 0, 3.9, -3.4, 6.6, 4.4)], yaw: 0, height: 3.0, fov: 42 }, { tag: 'boom: ice' });
-S(L(2), 'hall', { fit: ['dad', BX('hall', -6.4, 4, -10, 5, 8)], yaw: 8, height: 2.0, fov: 44 }, { tag: 'Dad goes to find one' });
+S(L(2), 'hall', { fit: ['dad', BX('hall', -6.4, 4, -10, 5, 8)], yaw: 28, height: 2.0, fov: 44 }, { tag: 'Dad goes to find one' });
 S(W(2, 'old') - .05, 'din', { fit: ['old', dadTag, BX('din', 0, 3.2, -4, 6.4, 2)], yaw: 0, height: 2.4, fov: 42 }, { show: [dadTag], tag: "old man in Dad's chair" });
-S(L(3), 'din', { fit: ['dad', 'old', BX('din', 6, 7.6, -11.4, 5.6, 4.6)], yaw: -8, height: 2.2, fov: 46 }, { tag: 'Dad is happy to skip the walk' });
+S(L(3), 'din', { fit: ['dad', 'old'], yaw: -8, height: 2.6, fov: 42 }, { tag: 'Dad is happy to skip the walk' });
 S(L(4), 'din', { fit: ['old', bubHi, 'B'], yaw: 4, height: 2.0, fov: 42 }, { tag: 'Hi, Leo' });
-S(W(4, 'before') - .05, 'din', { fit: ['B', BX('din', 3.2, 4.2, -6.4, 3.4, 3)], yaw: -6, height: 1.4, fov: 36 }, { tag: 'how does he know my name' });
+S(W(4, 'before') - .05, 'din', { fit: ['B', BX('din', 3.2, 4.4, -6.4, 3.0, 2.6)], yaw: 0, height: 2.6, fov: 34 }, { tag: 'how does he know my name' });
 S(L(5), 'kit', { fit: ['mom', 'old', BX('kit', -.6, 7.4, -10.4, 6.4, 3.6)], yaw: 0, height: 2.0, fov: 46 }, { tag: "Mom's hidden cookies" });
 S(W(5, 'flour') - .05, 'kit', { fit: [BX('kit', -1.8, 7.4, -10.4, 6.2, 3.4)], yaw: 0, height: 1.0, fov: 38 }, { tag: 'cookies behind the flour' });
 S(L(6), 'kit', { fit: ['dad', 'old', BX('kit', 6.4, 4, -6, 3.8, 3)], yaw: 0, height: 2.6, fov: 46 }, { grade: 'warm', tag: 'do not burn the potatoes' });
-S(W(6, 'like') - .05, 'kit', { fit: [tuesday, 'dad', BX('kit', 6.4, 4.4, -6, 3.8, 3.4)], yaw: 0, height: 2.2, fov: 44 }, { grade: 'warm', show: [tuesday], tag: 'Tuesday' });
+S(W(6, 'like') - .05, 'kit', { fit: [tuesday, 'dad', BX('kit', 6.4, 4.4, -6, 3.8, 3.4)], yaw: -8, height: 5.0, fov: 46 }, { grade: 'warm', show: [tuesday], tag: 'Tuesday' });
 S(L(7), 'liv', { fit: ['B', BX('liv', 2.2, 2.6, -6.4, 3.8, 4.4)], yaw: 0, height: 2.6, fov: 44 }, { grade: 'warm', tag: 'the blue vase' });
 S(W(7, 'blamed') - .05, 'liv', { fit: ['B', BX('liv', 5.0, 1.8, -5.4, 3.2, 3.8), BX('liv', 2.2, .6, -5.2, 3.6, 1.2)], yaw: 0, height: 2.8, fov: 42 }, { grade: 'warm', tag: 'blamed the cat' });
-S(L(8), 'din', { fit: ['B', 'old', BX('din', 1.6, 3.2, -4, 6, 2)], yaw: 14, height: 1.8, fov: 40 }, { tag: 'only family could know' });
+S(L(8), 'din', { fit: ['B', 'old'], yaw: 14, height: 4.2, fov: 40 }, { tag: 'only family could know' });
 S(L(9), 'hall', { fit: ['old', 'B', bath], yaw: -6, height: 2.2, fov: 46 }, { show: [bath], tag: 'I followed him' });
 S(L(10), 'hall', { fit: ['old', bath, BX('hall', 6.0, 5, -10, 3.4, 9.6)], yaw: -10, height: 1.6, fov: 46 }, { show: [bath], tag: 'past the bathroom' });
 S(W(10, 'climbed') - .05, 'hall', { fit: ['B', BX('hall', 6.0, 7.0, -10, 4.2, 10)], yaw: -18, height: -1.0, fov: 46 }, { tag: 'up the ladder' });
@@ -322,18 +323,18 @@ S(L(11), 'att', { fit: ['old', 'B', BX('att', 4.6, 2, -7, 3.4, 4)], yaw: 0, heig
 S(W(11, 'socks') - .08, 'att', { fit: ['B', BX('att', -.2, 6.6, -10.8, 6.4, 3.4)], yaw: 0, height: .8, fov: 42 }, { look: 'sunset', tag: 'my missing socks' });
 S(W(11, 'hole') - .08, 'att', { fit: ['B', BX('att', 0, .4, -3.4, 4.2, .4)], yaw: 0, height: 7.0, fov: 44 }, { look: 'sunset', tag: 'a hole over the kitchen' });
 S(L(12), 'att', { fit: ['old', 'B'], yaw: 8, height: 2.4, fov: 44 }, { look: 'sunset', tag: 'he explains' });
-S(W(12, 'invited') - .1, 'din', { fit: ['old', lastXmas, table], yaw: 0, height: 2.0, fov: 44 }, { grade: 'warm', show: [lastXmas], tag: 'last Christmas' });
+S(W(12, 'invited') - .1, 'din', { fit: ['old', lastXmas, BX('din', 0, 3.4, -4, 5, 2)], yaw: 0, height: 3.2, fov: 42, lookY: -1.2 }, { grade: 'warm', show: [lastXmas], tag: 'last Christmas' });
 S(W(12, 'came') - .02, 'att', { fit: [BX('att', 4.6, 2.0, -6.6, 4.4, 4.2)], yaw: -28, height: 4.4, fov: 40 }, { look: 'sunset', tag: 'a nap' });
 S(W(12, 'nobody') - .02, 'att', { fit: ['old', BX('att', 4.6, 2, -6, 4, 3)], yaw: -10, height: 2.0, fov: 40 }, { look: 'sunset', tag: 'nobody asked me to leave' });
-S(L(13), 'att', { fit: ['B', BX('att', 1.4, .8, -3.4, 7.6, 2.4)], yaw: 0, height: 5.6, fov: 44 }, { look: 'sunset', tag: 'listening through the hole' });
+S(L(13), 'att', { fit: ['B', BX('att', 2.0, .8, -3.4, 8.4, 2.4)], yaw: 0, height: 6.4, fov: 44 }, { look: 'sunset', tag: 'listening through the hole' });
 S(L(14), 'din', { fit: ['B', 'mom', bubNot], yaw: 0, height: 1.8, fov: 42 }, { tag: 'not a stranger' });
 S(L(15), 'din', { fit: [table], yaw: 0, height: 3.4, fov: 42 }, { tag: 'on the table' });
 S(W(15, 'turkey') - .08, 'din', { fit: [BX('din', 0, 3.9, -3.2, 5.4, 4.2)], yaw: -8, height: 2.6, fov: 40 }, { tag: 'turkey turns to ice' });
-S(L(16), 'din', { fit: ['old', bubRelax, BX('din', 0, 3.4, -3.2, 5, 3)], yaw: 0, height: 2.4, fov: 44 }, { tag: 'relax' });
+S(L(16), 'din', { fit: ['old', bubRelax, BX('din', 0, 3.4, -3.2, 5, 3)], yaw: 0, height: 4.4, fov: 42 }, { tag: 'relax' });
 S(L(17), 'hall', { fit: [BX('hall', -6.0, 4.0, -9, 6.6, 8)], yaw: 10, height: 1.4, fov: 44 }, { tag: 'the doorbell' });
 S(W(17, 'ice') - .08, 'din', { fit: ['mom', 'dad', 'B', BX('din', 0, 3.6, -3.4, 6, 3)], yaw: 0, height: 2.8, fov: 46 }, { tag: 'the ice melts' });
 S(L(18), 'hall', { fit: ['old2', 'B', bubBed, BX('hall', 4.0, 5, -10, 3, 8)], yaw: -6, height: 1.8, fov: 46 }, { tag: 'which bed is mine' });
-S(L(19), 'att', { fit: ['old', 'old2', 'B', BX('att', 0, 2, -6, 11.4, 4)], yaw: 0, height: 4.0, fov: 50 }, { look: 'sunset', tag: 'question' });
+S(L(19), 'att', { fit: ['old', 'old2', 'B'], yaw: 0, height: 3.6, fov: 44, margin: .03 }, { look: 'sunset', tag: 'question' });
 // ---------------------------------------------------------------- sound effects
 const ding = (t, db = -7, rate = .55) => cue(t, 'ding', { db, rate });
 cue(W(1, 'boom'), 'poof', { db: -8 }); cue(W(1, 'ice') - .1, 'glass_break', { db: -14, rate: 1.6 });
