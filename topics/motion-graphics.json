@@ -176,7 +176,7 @@
    "idea": "Trace two ship routes on a map, one around South America and one through the canal, with distance counters updating live. The payoff is a clean before-and-after route comparison that shows exactly where the miles disappear.",
    "hook": "Two ship routes appear, and one is absurdly longer.",
    "subarea": "places and distances",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -199,6 +199,11 @@
      "at": "2026-12-24T04:54:40+00:00",
      "status": "in_production",
      "note": "video panama-canal-sails-east"
+    },
+    {
+     "at": "2026-12-26T13:29:13+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },
@@ -240,7 +245,7 @@
    "idea": "Animate a wavefront radiating across an ocean map while the distance counter races outward and the height counter falls. The payoff is the surprising split between huge travel distance and rapidly shrinking wave height.",
    "hook": "A ring spreads across the ocean map from one point.",
    "subarea": "places and distances",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -263,6 +268,11 @@
      "at": "2026-12-25T04:52:50+00:00",
      "status": "in_production",
      "note": "video tsunami-crosses-the-pacific"
+    },
+    {
+     "at": "2026-12-26T13:29:14+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },
@@ -272,7 +282,7 @@
    "idea": "Show a river meander over time and the border line tracking old channels, then highlight the mismatch when the river shifts. The payoff is a clear map-based explanation of how geography can redraw political lines without anyone moving.",
    "hook": "A river bends, and a border line sits beside its old curve.",
    "subarea": "places and distances",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -305,6 +315,11 @@
      "at": "2026-12-26T04:51:05+00:00",
      "status": "in_production",
      "note": "video border-river-in-concrete"
+    },
+    {
+     "at": "2026-12-26T13:29:16+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },
@@ -314,7 +329,7 @@
    "idea": "Explode a battery into its stacked layers, then rebuild it while labeling the anode, cathode, separator, and current collector. The payoff is the exact reason one thin separator keeps the whole cell from shorting out.",
    "hook": "A battery splits open into four thin layers.",
    "subarea": "how things are built",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -337,6 +352,11 @@
      "at": "2026-12-25T14:47:59+00:00",
      "status": "in_production",
      "note": "video car-battery-cell-unrolled"
+    },
+    {
+     "at": "2026-12-26T13:29:16+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },

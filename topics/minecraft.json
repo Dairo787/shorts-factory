@@ -50,7 +50,7 @@
    "idea": "Show a bridge span assembling itself over open water with each section bouncing into place, then locking into a straight line. The payoff is a vehicle crossing the finished bridge while the last support block lands behind it.",
    "hook": "Two shores face each other with a gap in between as the first bridge segment falls from above.",
    "subarea": "Real things built block by block",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -98,6 +98,11 @@
      "at": "2026-12-23T09:15:18+00:00",
      "status": "in_production",
      "note": "video concrete-bridge-floats"
+    },
+    {
+     "at": "2026-12-26T13:29:07+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },
@@ -107,7 +112,7 @@
    "idea": "Show a massive mirror dish being built from hex-like block panels that assemble into a smooth reflective surface. The payoff is the camera pulling back to reveal how enormous the telescope would be when the final panel clicks in.",
    "hook": "A dark empty frame waits as one mirror tile drops and flashes light across the scene.",
    "subarea": "Real things built block by block",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -145,6 +150,11 @@
      "at": "2026-12-24T06:23:23+00:00",
      "status": "in_production",
      "note": "video mirrors-spun-under-stadium"
+    },
+    {
+     "at": "2026-12-26T13:29:07+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },
@@ -186,7 +196,7 @@
    "idea": "Show a retaining wall rising layer by layer against loose cliff blocks while rocks keep tumbling onto the growing structure. The payoff is the slope finally settling once the last brace locks in place.",
    "hook": "Loose dirt and stones are already sliding as the first wall blocks start stacking beneath them.",
    "subarea": "Real things built block by block",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -224,6 +234,11 @@
      "at": "2026-12-25T11:28:55+00:00",
      "status": "in_production",
      "note": "video terraces-holding-machu-picchu (angle anchored on a real named project: Machu Picchu's terraces and buried drainage)"
+    },
+    {
+     "at": "2026-12-26T13:29:09+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },
@@ -287,7 +302,7 @@
    "idea": "Show a bridge test where vehicles are added one at a time until the span sags and creaks in visible stages. The payoff is the exact moment the extra load forces a chain reaction from one end to the other.",
    "hook": "The bridge is empty except for one car and a bold label showing the test count.",
    "subarea": "Escalating physics tests",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -315,6 +330,11 @@
      "at": "2026-12-25T06:26:08+00:00",
      "status": "in_production",
      "note": "video bridge-tested-with-engines"
+    },
+    {
+     "at": "2026-12-26T13:29:10+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },
@@ -518,7 +538,7 @@
    "idea": "Show a staircase rising in neat block waves up a cliff face, with every step appearing under bouncing pieces. The payoff is a character reaching the top in a single continuous climb shot.",
    "hook": "The shot starts at the bottom of a cliff where the first stair block drops into place.",
    "subarea": "Real things built block by block",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -546,6 +566,11 @@
      "at": "2026-12-25T16:27:17+00:00",
      "status": "in_production",
      "note": "video stairway-you-cant-climb"
+    },
+    {
+     "at": "2026-12-26T13:29:11+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },
@@ -1168,7 +1193,7 @@
    "idea": "A blocky icebreaker ship assembles at the edge of a frozen channel, then pushes forward as ice chunks bounce away from its hull. The payoff is the ship clearing a path through the ice, leaving a visible open lane behind it.",
    "hook": "First frame: the bow is already pressing into a solid wall of ice.",
    "subarea": "machines, inventions and transportation",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1191,6 +1216,11 @@
      "at": "2026-12-26T06:20:34+00:00",
      "status": "in_production",
      "note": "video icebreaker-climbs-the-ice"
+    },
+    {
+     "at": "2026-12-26T13:29:11+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },

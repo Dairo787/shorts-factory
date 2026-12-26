@@ -82,7 +82,7 @@
    "idea": "Show Emperor Ashoka after the brutal Kalinga war, faced with the cost of conquest in the 3rd century BCE. The payoff is his turn toward Buddhist patronage and messages carved into stone that still survive today.",
    "hook": "Smoke hangs over a battlefield while a king stands still on a ridge.",
    "subarea": "rulers and leaders",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -125,6 +125,11 @@
      "at": "2026-12-23T09:07:57+00:00",
      "status": "in_production",
      "note": "video the-missing-confession"
+    },
+    {
+     "at": "2026-12-26T13:28:54+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },
@@ -282,7 +287,7 @@
    "idea": "Show Erik the Red leaving Iceland after violence and then building a new settlement in Greenland around 985 CE. The payoff is how exile led to one of the boldest Viking colonization stories ever recorded.",
    "hook": "A ship pushes away from an icy fjord toward open water.",
    "subarea": "Vikings",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -305,6 +310,11 @@
      "at": "2026-12-24T05:47:56+00:00",
      "status": "in_production",
      "note": "video the-outlaw-who-named-greenland"
+    },
+    {
+     "at": "2026-12-26T13:28:55+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },
@@ -314,7 +324,7 @@
    "idea": "Show Leif Erikson’s crew landing in North America around the year 1000 and testing the strange new shore. The payoff is that archaeology at L’Anse aux Meadows confirms Norse contact with the continent centuries before Columbus.",
    "hook": "A Viking ship noses into a green, unfamiliar coastline.",
    "subarea": "Vikings",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -337,6 +347,11 @@
      "at": "2026-12-25T05:49:37+00:00",
      "status": "in_production",
      "note": "video the-wood-that-kept-the-year"
+    },
+    {
+     "at": "2026-12-26T13:28:59+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },
@@ -346,7 +361,7 @@
    "idea": "Show Alexander the Great facing Darius III near Gaugamela in 331 BCE, where one battle decided an empire’s fate. The payoff is Alexander’s decisive victory and the opening of Persia to his conquest.",
    "hook": "Two armies spread across a vast plain under a pale sky.",
    "subarea": "wars and battles",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -369,6 +384,11 @@
      "at": "2026-12-25T10:48:30+00:00",
      "status": "in_production",
      "note": "video the-battle-of-gaugamela"
+    },
+    {
+     "at": "2026-12-26T13:29:03+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },
@@ -378,7 +398,7 @@
    "idea": "Show Cortés and his allies tightening the siege around Tenochtitlan in 1521 as the city’s defenses and canals become a trap. The payoff is the fall of the Aztec capital and the beginning of Spanish rule in central Mexico.",
    "hook": "Canoes glide through a city of water and stone as smoke rises behind them.",
    "subarea": "wars and battles",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -401,6 +421,11 @@
      "at": "2026-12-25T15:51:12+00:00",
      "status": "in_production",
      "note": "video the-ships-carried-to-a-lake"
+    },
+    {
+     "at": "2026-12-26T13:29:06+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },

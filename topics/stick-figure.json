@@ -136,7 +136,7 @@
    "idea": "Napoleon is shown preparing for a harmless-looking hunt that turns into total chaos when the animals charge the wrong way. The payoff is the ridiculous image of an emperor backed into retreat by a flood of rabbits.",
    "hook": "A field of rabbits surges straight at a man in a bicorne.",
    "subarea": "Entertaining history - Napoleon and odd incidents",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -179,6 +179,11 @@
      "at": "2026-12-23T09:07:03+00:00",
      "status": "in_production",
      "note": "video the-rabbits-that-charged-napoleon"
+    },
+    {
+     "at": "2026-12-26T13:29:17+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },
@@ -188,7 +193,7 @@
    "idea": "A bizarre church scene unfolds as officials set up a dead body like it is still on trial, with one man controlling the whole spectacle. The payoff is the shocking consequence of using a legal ritual as revenge.",
    "hook": "A pope-shaped figure is propped in a chair inside a courtroom.",
    "subarea": "Entertaining history - medieval oddities",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -221,6 +226,11 @@
      "at": "2026-12-25T05:27:33+00:00",
      "status": "in_production",
      "note": "video the-dead-pope-on-trial"
+    },
+    {
+     "at": "2026-12-26T13:29:17+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },
@@ -230,7 +240,7 @@
    "idea": "A city street scene shows people suddenly collapsing after bread is delivered, and one person tries to understand why only some are hit. The payoff is the hidden natural cause behind the strange outbreak.",
    "hook": "A loaf of bread is cut open and something is clearly wrong.",
    "subarea": "Entertaining history - strange incidents",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -263,6 +273,11 @@
      "at": "2026-12-25T15:29:46+00:00",
      "status": "in_production",
      "note": "video the-cursed-bread"
+    },
+    {
+     "at": "2026-12-26T13:29:18+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },
@@ -324,7 +339,7 @@
    "idea": "A stick figure sits in a quiet room and gets startled by almost nothing, then the narration explains the body’s alert system. The payoff is why your brain reacts before you even know what you heard.",
    "hook": "A tiny sound off-screen makes the character leap out of frame.",
    "subarea": "Everyday questions - human psychology",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -347,6 +362,11 @@
      "at": "2026-12-24T05:24:13+00:00",
      "status": "in_production",
      "note": "video why-you-jump-before-you-know"
+    },
+    {
+     "at": "2026-12-26T13:29:18+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },
@@ -356,7 +376,7 @@
    "idea": "Two stick figures face each other, but one is actually a mirror image, and the camera keeps swapping left and right in confusing ways. The payoff is the simple reason mirrors reverse what you expect without flipping up and down.",
    "hook": "A character reaches left and the reflection reaches the same way.",
    "subarea": "Everyday questions - perception and vision",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -389,6 +409,11 @@
      "at": "2026-12-26T10:26:01+00:00",
      "status": "in_production",
      "note": "video why-a-mirror-swaps-left-not-up"
+    },
+    {
+     "at": "2026-12-26T13:29:19+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },

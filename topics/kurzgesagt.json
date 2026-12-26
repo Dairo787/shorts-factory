@@ -8,7 +8,7 @@
    "idea": "Show Earth’s surface, atmosphere, and oceans trying to keep moving while the planet stops beneath them. The payoff is the scale of the winds, water slosh, and why a full stop would be far worse than “just a longer day.”",
    "hook": "What if Earth stopped spinning right now?",
    "subarea": "Earth / what-if at scale",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -71,6 +71,11 @@
      "at": "2026-12-24T05:19:26+00:00",
      "status": "in_production",
      "note": "video earth-spin-pause"
+    },
+    {
+     "at": "2026-12-26T13:28:48+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },
@@ -80,7 +85,7 @@
    "idea": "Animate different body parts changing on different schedules, from fast-turnover skin and gut lining to slower bone and brain cells. The payoff is that “you” are partly rebuilt all the time, but not evenly or completely.",
    "hook": "How much of you is actually brand new?",
    "subarea": "Human body / how it works",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -103,6 +108,11 @@
      "at": "2026-12-25T05:23:18+00:00",
      "status": "in_production",
      "note": "video how-much-of-you-is-new"
+    },
+    {
+     "at": "2026-12-26T13:28:49+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },
@@ -144,7 +154,7 @@
    "idea": "Compare clocks, gravity, and fast motion to show why time itself runs differently in orbit and near Earth. The payoff is that astronauts really do age a tiny bit differently, but not in the sci-fi way people imagine.",
    "hook": "Why do astronauts age differently?",
    "subarea": "Space / why it is like that",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -167,6 +177,11 @@
      "at": "2026-12-25T15:22:57+00:00",
      "status": "in_production",
      "note": "video younger-in-orbit"
+    },
+    {
+     "at": "2026-12-26T13:28:51+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },
@@ -176,7 +191,7 @@
    "idea": "Compress every ocean, lake, river, and cloud into one sphere and place it beside Earth. The payoff is the shock that almost all of our planet’s water is salt water, and the usable part is tiny.",
    "hook": "If all Earth’s water became one ball…",
    "subarea": "Earth / scale comparison",
-   "status": "in_production",
+   "status": "published",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -199,6 +214,11 @@
      "at": "2026-12-26T05:14:18+00:00",
      "status": "in_production",
      "note": "video earth-water-ball"
+    },
+    {
+     "at": "2026-12-26T13:28:53+00:00",
+     "status": "published",
+     "note": "video is public on YouTube (approved by the owner)"
     }
    ]
   },

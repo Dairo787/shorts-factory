@@ -16,8 +16,10 @@
    "why": "Their videos are on YouTube, but the queue still says \"in production\".",
    "risk": "Low: only the status changes, the history stays.",
    "undo": "Every change is a line in the topic history and in git.",
-   "status": "open",
-   "created": "2026-12-26T05:36:14+00:00"
+   "status": "approved",
+   "created": "2026-12-26T05:36:14+00:00",
+   "decided": "2026-12-26T13:28:46+00:00",
+   "note": "only publicly visible videos were marked; private or not-yet-live ones were left"
   },
   {
    "id": "a9f71f22",
@@ -57,8 +59,10 @@
    "why": "Their videos are on YouTube, but the queue still says \"in production\".",
    "risk": "Low: only the status changes, the history stays.",
    "undo": "Every change is a line in the topic history and in git.",
-   "status": "open",
-   "created": "2026-12-26T05:36:14+00:00"
+   "status": "approved",
+   "created": "2026-12-26T05:36:14+00:00",
+   "decided": "2026-12-26T13:28:46+00:00",
+   "note": "only publicly visible videos were marked; private or not-yet-live ones were left"
   },
   {
    "id": "5a9a1cab",
@@ -73,8 +77,10 @@
    "why": "Their videos are on YouTube, but the queue still says \"in production\".",
    "risk": "Low: only the status changes, the history stays.",
    "undo": "Every change is a line in the topic history and in git.",
-   "status": "open",
-   "created": "2026-12-26T05:36:14+00:00"
+   "status": "approved",
+   "created": "2026-12-26T05:36:14+00:00",
+   "decided": "2026-12-26T13:28:46+00:00",
+   "note": "only publicly visible videos were marked; private or not-yet-live ones were left"
   },
   {
    "id": "41b1fa97",
@@ -92,8 +98,10 @@
    "why": "Their videos are on YouTube, but the queue still says \"in production\".",
    "risk": "Low: only the status changes, the history stays.",
    "undo": "Every change is a line in the topic history and in git.",
-   "status": "open",
-   "created": "2026-12-26T05:36:14+00:00"
+   "status": "approved",
+   "created": "2026-12-26T05:36:14+00:00",
+   "decided": "2026-12-26T13:28:46+00:00",
+   "note": "only publicly visible videos were marked; private or not-yet-live ones were left"
   },
   {
    "id": "2ddd2286",
@@ -111,8 +119,10 @@
    "why": "Their videos are on YouTube, but the queue still says \"in production\".",
    "risk": "Low: only the status changes, the history stays.",
    "undo": "Every change is a line in the topic history and in git.",
-   "status": "open",
-   "created": "2026-12-26T05:36:14+00:00"
+   "status": "approved",
+   "created": "2026-12-26T05:36:14+00:00",
+   "decided": "2026-12-26T13:28:46+00:00",
+   "note": "only publicly visible videos were marked; private or not-yet-live ones were left"
   },
   {
    "id": "0d1c712f",
@@ -131,8 +141,10 @@
    "why": "Their videos are on YouTube, but the queue still says \"in production\".",
    "risk": "Low: only the status changes, the history stays.",
    "undo": "Every change is a line in the topic history and in git.",
-   "status": "open",
-   "created": "2026-12-26T06:02:48+00:00"
+   "status": "approved",
+   "created": "2026-12-26T06:02:48+00:00",
+   "decided": "2026-12-26T13:28:46+00:00",
+   "note": "only publicly visible videos were marked; private or not-yet-live ones were left"
   }
  ]
 }

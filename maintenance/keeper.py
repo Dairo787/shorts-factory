@@ -406,7 +406,7 @@ def database(d: Desk) -> None:
     d.find('warn' if double or copies else 'ok', f'{len(double) + len(copies)} double entries in the publishing log' if double or copies else 'Publishing log has no double posts', '', double + copies)
     problems, stale, n = [], {}, 0
     channels = json.loads((ROOT / 'agents/channels.json').read_text())['channels']
-    posted = {(r['style'], r.get('slug')) for r in log if r['platform'] == 'youtube'}
+    posted = {(r['style'], r.get('slug')) for r in log if r['platform'] == 'youtube' and r.get('privacy') == 'public' and when(r['at']) <= NOW}   # live, never private or scheduled
     for style, q in queues().items():
         seen, titles = set(), {}
         for t in q['topics']:
