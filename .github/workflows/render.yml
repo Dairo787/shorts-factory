@@ -1,6 +1,6 @@
 # Renders new or changed shorts and attaches each to its own GitHub Release (agents/release.py: tag <style>--<slug>, a re-render
 # replaces the files), so the owner can download them on the phone (Releases page -> tap the .mp4 -> share to TikTok /
-# Instagram -> add the sound). Videos of channels with "live": true in agents/channels.json (owner-approved) then go to publish.yml.
+# Instagram; the song is already in it: agents/add_song.py). Videos of channels with "live": true in agents/channels.json (owner-approved) then go to publish.yml.
 name: render
 on:
   push:
@@ -47,6 +47,13 @@ jobs:
         if: steps.pick.outputs.videos != ''
         env: { CHROME_PATH: /usr/bin/google-chrome }
         run: for v in ${{ steps.pick.outputs.videos }}; do ./make.sh "${v%%:*}" "${v#*:}"; done
+      - name: songs (private repo, read-only deploy key)
+        if: steps.pick.outputs.videos != ''
+        uses: actions/checkout@v4
+        with: { repository: Dairo787/shorts-factory-assets, ssh-key: '${{ secrets.ASSETS_DEPLOY_KEY }}', path: .private-assets, sparse-checkout: songs, persist-credentials: false }
+      - name: add the song (agents/add_song.py)
+        if: steps.pick.outputs.videos != ''
+        run: for v in ${{ steps.pick.outputs.videos }}; do s=${v#*:}; python3 agents/add_song.py "${v%%:*}" "$s" "out/$s.mp4" .private-assets/songs; done
       - name: release (one per video, updated in place on a re-render)
         if: steps.pick.outputs.videos != ''
         env: { GH_TOKEN: '${{ github.token }}' }
@@ -58,9 +65,11 @@ jobs:
           J='[]'
           MANUAL=$([ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.post }}" != yes ] && echo yes || true)
           for v in ${{ steps.pick.outputs.videos }}; do st=${v%%:*}; sl=${v#*:}
-            P=$(jq -r --arg s "$st" '.channels[$s] | if .send_to_phone == true then "tiktok" elif .auto_publish == true and .live == true then "youtube instagram tiktok" else "" end' agents/channels.json)
-            if [ -z "$P" ]; then echo "$v: channel not live, not posted"
-            elif [ -n "$MANUAL" ] && [ "$P" != tiktok ]; then echo "$v: manual run, not posted"
+            # send_to_phone channels: "tiktok" means Telegram; with auto_publish they also post to YouTube (owner 2026-12-26)
+            P=$(jq -r --arg s "$st" '.channels[$s] | if .auto_publish == true and .live == true then (if .send_to_phone == true then "youtube tiktok" else "youtube instagram tiktok" end) elif .send_to_phone == true then "tiktok" else "" end' agents/channels.json)
+            PHONE=$(jq -r --arg s "$st" '.channels[$s].send_to_phone == true' agents/channels.json)
+            if [ -n "$MANUAL" ]; then if [ "$PHONE" = true ]; then P=tiktok; else P=; fi; fi
+            if [ -z "$P" ]; then echo "$v: channel not live or manual run, not posted"
             else J=$(echo "$J" | jq -c --arg s "$st" --arg l "$sl" --arg p "$P" '. + [{style: $s, slug: $l, platforms: $p}]'); fi
           done
           echo "posts=$J" >> "$GITHUB_OUTPUT"; echo "posts: $J"

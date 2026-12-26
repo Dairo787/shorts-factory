@@ -36,6 +36,9 @@ def status(style):
     if not c.get('auto_publish'):
         return ('**Post it yourself.** This channel is never posted automatically: download the .mp4 on your phone and post it by hand '
                 '(caption below).')
+    if c.get('live') and c.get('send_to_phone'):
+        return (f'**Posts to YouTube automatically** ({c["name"]}), with the song in the video. It is also sent to your Telegram '
+                'for posting elsewhere.')
     if c.get('live'):
         return f'**Posts automatically.** {c["name"]} is live: new videos go out by themselves, nothing to do.'
     return (f'**Waiting for your approval.** Nothing is posted until you approve {c["name"]}\'s first video and the channel is '
@@ -107,7 +110,7 @@ def selftest():
     assert tag('stick-figure', 'the-emu-war') == 'stick-figure--the-emu-war'
     for s in CH:                                    # every channel has a name and a plain-words status
         assert CH[s].get('name') and status(s).startswith('**'), s
-    assert status('dan-koe').startswith('**Post it yourself')
+    assert status('dan-koe').startswith('**Posts to YouTube automatically')
     assert any(status(s).startswith('**Posts automatically') for s in CH if CH[s].get('live'))
     for bad in ('../x', 'A', 'a b', 'a/b', 'a.b', '-x', 'x-', ''):
         try: tag('kurzgesagt', bad); raise AssertionError(bad)

@@ -20,8 +20,8 @@ cd "/Users/dairosilvaboldescu/AI Automation/shorts-factory-setup"
 |---|---|---|---|
 | `stick-figure` | StickFolkFacts | posts automatically | automatic (Zernio) |
 | `kurzgesagt` | Explainer Atlas | posts automatically | automatic (Zernio) |
-| `dan-koe` | Glow of Wealth | you post by hand | by hand (Telegram) |
-| `minimalistic-graphics` | WireFocus | you post by hand | by hand (Telegram) |
+| `dan-koe` | Glow of Wealth | automatic (2026-12-26) | by hand (Telegram) |
+| `minimalistic-graphics` | WireFocus | automatic (2026-12-26) | by hand (Telegram) |
 | `motion-graphics` | InfoMotion Daily | posts automatically | not set up yet |
 | `minecraft` | Cubic Curious | posts automatically | not set up yet |
 | `low-poly` | Poly Jitter | after you approve the channel | not set up yet |

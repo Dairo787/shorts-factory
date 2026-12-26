@@ -16,7 +16,7 @@ GitHub Actions (publish.yml, ig-refresh.yml):
     python3 agents/publish.py selftest
 
 <text.txt>: the caption writer's file (one line: message + hashtags), or a title line, a caption line, then anything.
-Refuses styles whose channels.json entry has "auto_publish": false (Dan Koe and WireFocus).
+Refuses styles whose channels.json entry has "auto_publish": false.
 Every post is logged to publish/log.jsonl by the workflow.
 """
 from __future__ import annotations
@@ -97,6 +97,11 @@ def social(caption, extra=()):
     msg = '\n'.join(m for m in (re.sub(tag, '', l).strip() for l in head.splitlines()) if m)
     tail = ' '.join(tags)
     return f'{msg[:2199 - len(tail)].strip()} {tail}'.strip()
+
+
+def with_tags(caption, tags):
+    """A caption without hashtags gets the channel's own."""
+    return caption if not tags or re.search(r'#[^\W\d]\w*', caption) else f'{caption}\n\n{" ".join(tags)}'
 
 
 def yt_title(t):
@@ -201,7 +206,7 @@ def next_slot(taken, now):
 
 def youtube(style, video, text, privacy='public', at=None):
     c = channel(style, public=privacy != 'private'); title, caption = read_text(text)
-    body = dict(snippet=dict(title=yt_title(title), description=caption[:5000], categoryId=str(c.get('youtube_category', 27))),
+    body = dict(snippet=dict(title=yt_title(title), description=with_tags(caption, c.get('hashtags', ()))[:5000], categoryId=str(c.get('youtube_category', 27))),
                 status=dict(privacyStatus=privacy, selfDeclaredMadeForKids=False, containsSyntheticMedia=bool(c.get('ai_label', True))))
     size, auth = os.path.getsize(video), {'Authorization': 'Bearer ' + yt_access(style)}
     when = None
@@ -388,7 +393,7 @@ def selftest():
     wf = {f.name: f.read_text() for f in (HERE.parent / '.github' / 'workflows').glob('*.yml')}
     assert not [n for n, t in wf.items() if 'toJSON(secrets)' in t], 'pass secrets one by one (GitHub blocks the run)'
     assert all(secret_name(k, s) in wf['publish.yml'] and secret_name(k, s) in wf['metrics.yml'] for k in ('YT_TOKEN', 'IG_TOKEN') for s in CH)
-    assert all(CH[s].get('send_to_phone') and not CH[s]['auto_publish'] for s in ('dan-koe', 'minimalistic-graphics'))
+    assert all(CH[s].get('send_to_phone') and CH[s]['auto_publish'] for s in ('dan-koe', 'minimalistic-graphics'))
     noon = lambda d, h=17: datetime(2026, 12, d, h, tzinfo=timezone.utc)
     assert next_slot([], noon(22, 9)) == noon(22, 13) and next_slot([], noon(22, 13)) == noon(22)
     assert next_slot([noon(22, 13), noon(22)], noon(22, 9)) == noon(22, 23)
@@ -409,10 +414,11 @@ def selftest():
     assert all(CH[s].get('hashtags') for s, c in CH.items() if c.get('send_to_phone'))
     assert tiktok('low-poly', 'no.mp4', 'no.txt') is None  # only send_to_phone channels reach Telegram
     assert sorted(s for s, c in CH.items() if c.get('tiktok_via') == 'zernio') == ['kurzgesagt', 'stick-figure']
-    for st, pub in (('dan-koe', False), ('stick-figure', True)):
-        if CH.get(st, {}).get('live') and pub: continue
-        try: channel(st, public=pub); raise AssertionError(f'{st} must be refused')
+    for st, c in CH.items():
+        if c.get('live'): continue
+        try: channel(st); raise AssertionError(f'{st} must be refused')
         except SystemExit: pass
+    assert with_tags('Hi.', ('#a', '#b')) == 'Hi.\n\n#a #b' and with_tags('Hi. #x', ('#a',)) == 'Hi. #x'
     print('selftest ok')
 
 
