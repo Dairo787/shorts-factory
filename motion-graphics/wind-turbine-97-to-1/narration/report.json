@@ -1,0 +1,23 @@
+{
+ "voice": "Mark",
+ "model": "inworld-tts-2",
+ "delivery_mode": "BALANCED",
+ "speed": 1.0,
+ "sound": null,
+ "chunks": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ ],
+ "duration": 39.39,
+ "wps": 2.77
+}
