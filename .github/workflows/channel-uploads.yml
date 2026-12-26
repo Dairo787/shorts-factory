@@ -1,0 +1,15 @@
+# Look only: lists a channel's public and scheduled YouTube videos in the log (agents/publish.py uploads). Changes nothing.
+name: channel-uploads
+on: { workflow_dispatch: }
+permissions: { contents: read }
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKEN_DAN_KOE: ${{ secrets.YT_TOKEN_DAN_KOE }}
+          YT_TOKEN_MINIMALISTIC_GRAPHICS: ${{ secrets.YT_TOKEN_MINIMALISTIC_GRAPHICS }}
+        run: for s in dan-koe minimalistic-graphics; do echo "== $s"; python3 agents/publish.py uploads $s; done

@@ -28,6 +28,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer  # not "import http.s
 
 HERE = Path(__file__).resolve().parent
 REPO = 'Dairo787/shorts-factory'
+ROOT = Path(__file__).resolve().parent.parent
 CH = json.loads((HERE / 'channels.json').read_text())['channels']
 # yt-analytics.readonly: agents/metrics.py reads each video's numbers with the same token (one consent covers both)
 YT_SCOPES = ('https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly '
@@ -193,6 +194,19 @@ def yt_uploads(auth):
     return out
 
 
+def already_posted(style, slug, log=None):
+    """The public YouTube post of this video in publish/log.jsonl, also when its title there differs (owner's own posts)."""
+    p = log or ROOT / 'publish' / 'log.jsonl'
+    rows = [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+    return next((r for r in rows if (r['platform'], r['style'], r.get('slug'), r.get('privacy')) == ('youtube', style, slug, 'public')), None)
+
+
+def list_uploads(style):
+    """The channel's public and scheduled videos, newest first."""
+    for t, w in sorted(yt_uploads({'Authorization': 'Bearer ' + yt_access(style)}), key=lambda u: u[1], reverse=True):
+        print(f'{w:%Y-%m-%d %H:%M}Z {"scheduled" if w > datetime.now(timezone.utc) else "public   "} {t}')
+
+
 def next_slot(taken, now, hours=SLOT_HOURS):
     """The first daily slot, at least 15 minutes ahead, with no video within 90 minutes of it (3 per channel per day; channels.json slot_hours overrides)."""
     d = now.astimezone(SLOT_ZONE).date()
@@ -211,6 +225,8 @@ def youtube(style, video, text, privacy='public', at=None):
     size, auth = os.path.getsize(video), {'Authorization': 'Bearer ' + yt_access(style)}
     when = None
     if privacy == 'public':  # scheduled, not instant: YouTube itself makes it public at the slot
+        if done := already_posted(style, Path(video).stem):
+            print(f'::warning::{style}: {Path(video).stem} is already on YouTube ({done["id"]}): not uploaded again', file=sys.stderr); return None
         ups = yt_uploads(auth)
         if body['snippet']['title'] in {t for t, _ in ups}:
             print(f'::warning::{style}: a public or scheduled video already has this title: not uploaded again', file=sys.stderr); return None
@@ -423,6 +439,8 @@ def selftest():
     assert all(CH[s].get('hashtags') for s, c in CH.items() if c.get('send_to_phone'))
     assert tiktok('low-poly', 'no.mp4', 'no.txt') is None  # only send_to_phone channels reach Telegram
     assert sorted(s for s, c in CH.items() if c.get('tiktok_via') == 'zernio') == ['kurzgesagt', 'stick-figure']
+    assert tg_paused() in (True, False, None)
+    assert already_posted('dan-koe', 'the-ladder')['id'] == '-ZDqWCDhcT4' and not already_posted('dan-koe', 'no-such-video')
     for st, c in CH.items():
         if c.get('live'): continue
         try: channel(st); raise AssertionError(f'{st} must be refused')
@@ -438,6 +456,7 @@ if __name__ == '__main__':
     if cmd == 'yt-connect': yt_connect(a[1], opt('--client', '~/Downloads/client_secret.json'))
     elif cmd == 'ig-connect': ig_connect(a[1])
     elif cmd == 'youtube': youtube(a[1], a[2], a[3], opt('--privacy', 'public'), opt('--at') or None)
+    elif cmd == 'uploads': list_uploads(a[1])
     elif cmd == 'instagram': instagram(a[1], a[2], a[3])
     elif cmd == 'tiktok': tiktok(a[1], a[2], a[3])
     elif cmd == 'tiktok-accounts': tiktok_accounts()

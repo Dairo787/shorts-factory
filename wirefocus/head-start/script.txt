@@ -1,7 +1,6 @@
 One person invests for ten years, then stops forever.
 Another invests for thirty years and never misses a month.
 Guess who ends up with more money.
-
 Sam starts at twenty-five, putting two hundred dollars a month into the market.
 At thirty-five, life gets busy, and Sam stops.
 Not another dollar, ever.
@@ -10,7 +9,6 @@ Same two hundred a month, all the way to sixty-five.
 By the end, Alex has put in seventy-two thousand dollars.
 Sam put in twenty-four thousand.
 So Alex wins, right?
-
 Let's say both earn seven percent a year.
 At sixty-five, Alex has about two hundred and forty thousand dollars.
 Sam has about two hundred and eighty thousand.

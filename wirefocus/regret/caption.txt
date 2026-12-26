@@ -1,0 +1,6 @@
+The mistake fades. The chance you skipped might not.
+
+Sources:
+- Gilovich, T., & Medvec, V. H. (1994). The temporal pattern to the experience of regret. Journal of Personality and Social Psychology, 67(3), 357-365.
+- Gilovich, T., & Medvec, V. H. (1995). The experience of regret: What, when, and why. Psychological Review, 102(2), 379-395.
+- Richardson, & Gilovich (2023). A very public replication of the temporal pattern to people's regrets. Royal Society Open Science. doi:10.1098/rsos.221574
