@@ -1,5 +1,8 @@
 const { THREE, at, lineStart, lineWords, place, sets, street, person, act, shot, flash, box, cyl, sph, glow, plastic, canvasTex, noiseTex, fitText,
   sign, car, tree, fence, door, walkMat, clamp, lerp, easeIO } = window.BT;
+// a word the voice gave almost no time would never show: start it a little early (display only, words.json unchanged)
+window.DATA.words.forEach((w, i, ws) => { const nx = ws[i + 1], end = nx ? Math.min(nx.s, w.e + .35) : w.e + .4;
+  if (end - w.s < .07) w.s = Math.min(w.s, Math.max(i ? ws[i - 1].s + .1 : 0, end - .12)); });   // only ever earlier
 const PI = Math.PI;
 const L = (i) => lineStart(i);
 const N = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -264,7 +267,7 @@ const slideT = W(3, 'put');
 momCar.position.set(-30, 0, -2.6);
 window.BT.move(momCar, [[W(12, 'mom') - .3, -22, 0, -2.6], [W(12, 'mom') - .2, 6, 0, -2.6]], Math.max(.8, W(12, 'found') - W(12, 'mom')));
 ball.position.set(0, .9, 0);
-const kicks = [W(3, 'outside'), W(3, 'ball'), L(5), W(5, 'day'), W(5, 'after'), L(6), W(6, 'playing'), W(12, 'caught')];
+const kicks = [W(3, 'outside'), W(3, 'ball'), L(5), W(5, 'day'), W(5, 'after'), L(6), W(6, 'playing')];
 const say11 = bubble('home', 'HE NEVER\nBLINKS!', 6.6, 9.6, -5.6, 4.6, W(11, 'boy') - .05, L(12));
 const shh = bubble('fld', 'DEAL!', 0, 8.6, -2, 3.4, W(9, 'promised'), L(10));
 // ------------------------------------------------------------ frame

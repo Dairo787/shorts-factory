@@ -1,5 +1,8 @@
 const { THREE, at, lineStart, lineWords, place, sets, street, person, act, shot, flash, box, cyl, sph, glow, plastic, canvasTex, noiseTex, fitText,
   sign, car, tree, fence, door, walkMat, clamp, lerp, easeIO } = window.BT;
+// a word the voice gave almost no time would never show: start it a little early (display only, words.json unchanged)
+window.DATA.words.forEach((w, i, ws) => { const nx = ws[i + 1], end = nx ? Math.min(nx.s, w.e + .35) : w.e + .4;
+  if (end - w.s < .07) w.s = Math.min(w.s, Math.max(i ? ws[i - 1].s + .1 : 0, end - .12)); });   // only ever earlier
 const PI = Math.PI;
 const L = (i) => lineStart(i);
 const N = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -234,7 +237,7 @@ const kid = person('kid', { skin: 'light', shirt: '#2f6fd8', shirtStyle: 'hoodie
 const kid2 = person('kid2', { skin: 'brown', shirt: '#e8782a', shirtStyle: 'stripes', shirt2: '#f4f1ea', pants: '#3d5f8f', shoes: '#e4e4ea', hair: 'curly', hairColor: '#1a120c', scale: .8 });
 const held = group(frost.armR.k, -.7, -1.2, .6); held.rotation.x = 1.6; { const m = mug(held, .75); m.position.y = -.5; held.userData.mug = m; }
 const bMug = group(B.armR.k, 0, -1.3, .6); bMug.rotation.x = 1.6; { const m = mug(bMug, .8); m.position.y = -.5; }
-const glass = group(frost.armR.k, -.7, -1.2, .65); glass.rotation.x = 1.6; { const g = group(glass, 0, -.5, 0); cyl(g, plastic('#ffffff'), 0, .55, 0, .42, 1.1, { seg: 18 }); cyl(g, plastic('#bfe4ff', { transparent: true, opacity: .55 }), 0, 1.22, 0, .46, .24, { seg: 18 }); }
+const glass = group(frost.armR.k, -.7, -1.5, .65); glass.rotation.x = 1.6; glass.scale.setScalar(.65); { const g = group(glass, 0, -.5, 0); cyl(g, plastic('#ffffff'), 0, .55, 0, .42, 1.1, { seg: 18 }); cyl(g, plastic('#bfe4ff', { transparent: true, opacity: .55 }), 0, 1.22, 0, .46, .24, { seg: 18 }); }
 const toy = group(frost.armR.k, 0, -1.4, .6); toy.rotation.x = 1.3; { box(toy, plastic('#d8262a'), 0, 0, 0, 1.4, .5, .7); box(toy, plastic('#2f6fd8'), -.2, .4, 0, .7, .4, .6); for (const x of [-.45, .45]) for (const z of [-.4, .4]) cyl(toy, dark, x, -.3, z, .24, .16, { seg: 10 }).rotation.x = PI / 2; }
 // ------------------------------------------------------------ action
 const lie = (o) => ({ do: 'fall', face: 'sleep', ...o });
