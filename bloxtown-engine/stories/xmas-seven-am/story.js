@@ -308,7 +308,7 @@ S(W(7, 'got') - .05, 'fk', { fit: ['frost', clk5], yaw: 4, height: 1.0, fov: 44,
 S(L(8), 'st', street3, { ...N_, tag: 'only my house lit' });
 S(L(9), 'fk', { fit: ['B', 'frost', tableA], yaw: 0, height: 2.0, fov: 46, move: 'push' }, { ...IN, tag: 'I run next door' });
 S(W(9, 'took') - .05, 'fk', { fit: ['B', 'frost'], yaw: 8, height: 1.0, fov: 42, move: 'push' }, { ...IN, tag: 'take his coffee' });
-S(W(9, 'gave') - .05, 'fk', { fit: ['frost', anchor('fk', -1.2, 3.4, -5.2, 2.6, 3)], yaw: -6, height: .8, fov: 38, move: 'push' }, { ...IN, tag: 'warm milk' });
+S(W(9, 'gave') - .05, 'fk', { fit: ['frost', anchor('fk', -1.2, 3.4, -5.2, 2.6, 3)], yaw: -22, height: 3.2, fov: 38, move: 'push' }, { ...IN, tag: 'warm milk' });
 S(W(9, 'sang') - .05, 'fk', { fit: ['B', 'frost', lalala], yaw: 0, height: 1.6, fov: 44, move: 'push' }, { ...IN, tag: 'singing' });
 S(W(9, 'snoring') - .05, 'fk', { fit: ['frost', zzz], yaw: -8, height: .6, fov: 38, move: 'push' }, { ...IN, tag: 'snoring' });
 S(L(10), 'fk', { fit: [anchor('fk', 3.4, 1.4, -2.6, 8, 3.4, 4), zzz], yaw: 0, height: 6, fov: 44, move: 'push' }, { ...IN, tag: 'asleep on his rug' });
