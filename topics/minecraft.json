@@ -627,6 +627,16 @@
      "at": "2026-12-20T21:14:59+00:00",
      "status": "unused",
      "note": "direction 2026-12-20: kept; anchor on a real ropeless elevator that moves cars with linear motors; sources first"
+    },
+    {
+     "at": "2026-12-26T06:03:41+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T06:04:50+00:00",
+     "status": "unused",
+     "note": "format rotation: would be the third 'real thing built block by block' in a row (terraces, stairway); kept for a later run (anchor: a real ropeless linear-motor elevator; note the cars still run on guide rails, so 'without touching' needs correcting)"
     }
    ]
   },
@@ -1148,7 +1158,7 @@
    "idea": "A blocky icebreaker ship assembles at the edge of a frozen channel, then pushes forward as ice chunks bounce away from its hull. The payoff is the ship clearing a path through the ice, leaving a visible open lane behind it.",
    "hook": "First frame: the bow is already pressing into a solid wall of ice.",
    "subarea": "machines, inventions and transportation",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1161,6 +1171,16 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-26T06:04:50+00:00",
+     "status": "reserved",
+     "note": "taken out of queue order for format rotation: told as an escalating test of real measured limits (ice thicknesses an icebreaker is rated to break)"
+    },
+    {
+     "at": "2026-12-26T06:20:34+00:00",
+     "status": "in_production",
+     "note": "video icebreaker-climbs-the-ice"
     }
    ]
   },
