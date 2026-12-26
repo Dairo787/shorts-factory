@@ -272,7 +272,7 @@
    "idea": "Show a river meander over time and the border line tracking old channels, then highlight the mismatch when the river shifts. The payoff is a clear map-based explanation of how geography can redraw political lines without anyone moving.",
    "hook": "A river bends, and a border line sits beside its old curve.",
    "subarea": "places and distances",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -295,6 +295,16 @@
      "at": "2026-12-25T14:34:17+00:00",
      "status": "unused",
      "note": "returned to queue: fit topic, but it would be the third places/maps video in a row (variety rule); how-things-are-built not made yet"
+    },
+    {
+     "at": "2026-12-26T04:33:44+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T04:51:05+00:00",
+     "status": "in_production",
+     "note": "video border-river-in-concrete"
     }
    ]
   },
