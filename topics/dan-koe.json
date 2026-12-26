@@ -1480,7 +1480,7 @@
    "idea": "Two friends treat borrowed things differently: one returns them carefully and gains trust, the other neglects them and loses access. The payoff is a clear visual link between responsibility and future opportunity.",
    "hook": "A car key tag swings under streetlight amber.",
    "subarea": "trust and reliability",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1493,6 +1493,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-26T10:03:15+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T10:16:54+00:00",
+     "status": "in_production",
+     "note": "story the-borrowed-car"
     }
    ]
   },
@@ -1502,7 +1512,7 @@
    "idea": "A room full of cheap-looking purchases slowly reveals hidden fees stacked in corners, each one stealing from the same paycheck. The ending exposes the true cost of “cheap” choices and leaves the viewer with a cleaner, simpler room.",
    "hook": "A purchase box opens and a small extra fee slips out in red.",
    "subarea": "money traps and hidden costs",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1515,6 +1525,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-26T10:03:21+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T10:03:23+00:00",
+     "status": "rejected",
+     "note": "too close to free-for-now (boxes whose hidden prices drain savings) and the-bill-comes-twice"
     }
    ]
   },
@@ -1524,7 +1544,7 @@
    "idea": "A figure climbs the same short ladder every night, placing one useful item higher each time until the reach becomes effortless. The payoff is that progress is shown as repetition, not drama, and the room finally opens up.",
    "hook": "A ladder stands beside a wall with only one high shelf lit.",
    "subarea": "skill compounding and habits",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1537,6 +1557,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-26T10:03:23+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T10:03:27+00:00",
+     "status": "rejected",
+     "note": "too close to the-ladder (climbing a ladder night after night) and proof-on-the-wall (one more each night)"
     }
    ]
   },
@@ -1546,7 +1576,7 @@
    "idea": "At a late dinner, one person always takes the extra plate, extra drink, and extra dessert, while the other stops at enough and quietly saves the difference. The ending shows the restrained plate turning into a visible stack of cash over time.",
    "hook": "Two plates land on a table; one is overflowing, one is simple.",
    "subarea": "moderation and spending restraint",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1559,6 +1589,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-26T10:03:27+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T10:03:30+00:00",
+     "status": "rejected",
+     "note": "too close to two-jars / past-the-glass (one spends, one saves the difference into a growing stack)"
     }
    ]
   },
@@ -1568,7 +1608,7 @@
    "idea": "A figure refuses to spend on status and instead buys one tool at a time, each tool unlocking a new way to earn. The payoff is a glowing toolbox that becomes the real asset, not the temporary hype around it.",
    "hook": "A single wrench gleams beside an empty shelf.",
    "subarea": "asset-building and practical investing",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1581,6 +1621,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-26T10:03:30+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T10:16:54+00:00",
+     "status": "in_production",
+     "note": "story the-toolbox"
     }
    ]
   },
