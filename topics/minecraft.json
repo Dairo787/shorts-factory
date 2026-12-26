@@ -609,7 +609,7 @@
    "idea": "Show a vertical lift shaft building itself around a floating platform, with the platform rising in visible increments. The payoff is the platform reaching the top without ever showing a visible rope or chain.",
    "hook": "A platform hangs in midair beside an empty shaft with the first guide blocks snapping on.",
    "subarea": "Real things built block by block",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -637,6 +637,16 @@
      "at": "2026-12-26T06:04:50+00:00",
      "status": "unused",
      "note": "format rotation: would be the third 'real thing built block by block' in a row (terraces, stairway); kept for a later run (anchor: a real ropeless linear-motor elevator; note the cars still run on guide rails, so 'without touching' needs correcting)"
+    },
+    {
+     "at": "2026-12-26T11:04:07+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T11:24:03+00:00",
+     "status": "in_production",
+     "note": "video elevator-with-no-rope"
     }
    ]
   },
