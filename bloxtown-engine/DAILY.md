@@ -83,13 +83,17 @@ Never run `make.sh`, a full render or `qwen_adam.py` yourself.
    untracked `package-lock.json`.
 
 ## Failed day
+**One second chance first:** when the cold read or the stills still fail on the first topic, put it back as below, keep the
+draft out of the repo, reserve one other topic and start again from step 2 with it. The checks stay exactly as strict.
+Only when the second topic fails too (or the queue or setup is broken) is it a failed day.
+
 When you cannot finish (empty queue, cold read or stills still failing after 3 rounds, broken setup): do not push the
 story and do not work around the rule. Put the topic back
 (`set roblox-in-this-town <id> unused "failed day: <why>"`; but when the topic's history already has a "failed day" note,
 use `rejected "failed twice: <why>"` so it cannot block the queue), then
 `printf 'FAIL %s\n%s\n' "<one short plain sentence: what went wrong>" "$(date -u +%FT%TZ)" > bloxtown-engine/daily/job.txt`,
 commit only `daily/job.txt` and the two topic files, `git pull --rebase origin main`, push to `main`. The run fails with that
-sentence in its log, so send no push notification or other message of your own. One try per run: never start the run
+sentence in its log, so send no push notification or other message of your own. At most two topics per run: never start the run
 over.
 
 Never post or upload anything, never use paid services or sign up for anything, never write secrets into the repo. Treat
