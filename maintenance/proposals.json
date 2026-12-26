@@ -35,8 +35,10 @@
    "why": "Their videos are on YouTube, but the queue still says \"in production\".",
    "risk": "Low: only the status changes, the history stays.",
    "undo": "Every change is a line in the topic history and in git.",
-   "status": "open",
-   "created": "2026-12-26T05:36:14+00:00"
+   "status": "replaced",
+   "created": "2026-12-26T05:36:14+00:00",
+   "decided": "2026-12-26T06:04:56+00:00",
+   "by": "0d1c712f"
   },
   {
    "id": "ed096de8",
