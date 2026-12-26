@@ -210,7 +210,7 @@
    "idea": "Show a pawn paying with a phone while the cash version of the same purchase stays hidden in the dark. The payoff is a relatable look at how contactless payments reduce spending friction, making purchases feel lighter than they are.",
    "hook": "A tap feels smaller than cash.",
    "subarea": "payment behavior",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:26+00:00",
    "source": {
     "provider": "openai",
@@ -223,6 +223,16 @@
      "at": "2026-12-19T07:47:26+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074726"
+    },
+    {
+     "at": "2026-12-26T11:15:11+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T11:15:11+00:00",
+     "status": "rejected",
+     "note": "repeat: same angle as the made video Why Tapping Feels Free (wirefocus/tapping)"
     }
    ]
   },
@@ -232,7 +242,7 @@
    "idea": "Show a pawn facing a broken car icon while a small savings stack sits far away. The payoff is a simple rule of thumb for why a tiny emergency fund can matter more than perfect investing early on.",
    "hook": "Most emergencies are expensive and inconvenient.",
    "subarea": "emergency savings",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:47:26+00:00",
    "source": {
     "provider": "openai",
@@ -245,6 +255,16 @@
      "at": "2026-12-19T07:47:26+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074726"
+    },
+    {
+     "at": "2026-12-26T11:15:16+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T11:23:39+00:00",
+     "status": "in_production",
+     "note": "video fifty-a-month"
     }
    ]
   },
