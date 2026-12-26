@@ -1,0 +1,16 @@
+Sources for "The Brand-New Ship That Snapped In Two At The Dock" (all opened 2026-12-26)
+
+1. TWI Ltd, "Schenectady T2 tanker" (case study citing TWI Report 632/1998). https://www.twi-global.com/media-and-events/insights/schenectady-t2-tanker
+   16 January 1943, Portland, Oregon: the new T2 tanker, a few days after sea trials, lying at the outfitting dock in still, freezing weather (air about -3 C), broke in two amidships with a loud report; the fracture ran through the deck and sides, hinging on the bottom plate; the central part rose clear of the water; it began at a defective weld in a stressed spot in notch-sensitive steel; the failure highlighted the influence of temperature on steel toughness.
+2. Wei Zhang, "Technical Problem Identification for the Failures of the Liberty Ships", Challenges 7(2), 20, 2016. https://www.mdpi.com/2078-1547/7/2/20/html
+   The Schenectady, docked in Portland a few days after sea trials, in calm water and cold weather, fractured through deck and sides from a defective weld; numerous welded wartime ships suffered sudden fractures, some breaking in two.
+3. Finn J.D. John, "Brand-new ship broke in half at Swan Island dock", Offbeat Oregon History (from the Portland Morning Oregonian, January 1943). https://offbeatoregon.com/1606c.schenectady-cracked-ship-396.html
+   The night of 16 January 1943 at the Swan Island fitting dock; a cracking crash; bow and stern dropped into the mud while the middle rose; faulty welding suspected first; the ship was patched, refloated and carrying cargo across the Atlantic a few months later.
+4. Imperial College London, "Who was Constance Tipper?". https://www.imperial.ac.uk/Stories/constance-tipper/
+   Liberty ships were all-welded rather than riveted and cracked in freezing seas, sometimes in half; many assumed the welding was to blame; C.F. Tipper was tasked with finding out why; the steel became dangerously brittle at low temperatures; her test of the ductile-brittle transition temperature (flexible above it, breaking suddenly and without warning below it) is now the standard method for this brittleness in steel.
+5. University of Cambridge, DoITPOMS, "Ductile-brittle transition". https://doitpoms.ac.uk/tlplib/mechanical_properties/ductile.php
+   The ductile-brittle transition was first identified by Constance Tipper of the Engineering Department in Cambridge while studying the Liberty ship failures.
+6. University of Kiel, Materials Science, "The Liberty Ships". https://www.tf.uni-kiel.de/matwis/amat/iss/kap_3/illustr/i3_2_1.html
+   All simple steels turn brittle when cold enough; the Liberty ship steel's transition temperature was easily reached in the cold North Atlantic.
+7. The Mariners' Museum, "Brittle fracture: when ships split in two", 2021. https://www.marinersmuseum.org/2021/01/brittle-fracture-when-ships-split-in-two/
+   The new T-2 Schenectady split while sitting at its dock in 1943; welded wartime ships that split in two.

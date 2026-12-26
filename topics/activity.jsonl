@@ -754,3 +754,5 @@
 {"at": "2026-12-26T15:05:12+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0006 \"How Many Steps Does An Ant Take In A Day?\" -> reserved", "topic": "kurzgesagt-0006"}
 {"at": "2026-12-26T15:25:47+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0006 \"How Many Steps Does An Ant Take In A Day?\" -> in_production", "topic": "kurzgesagt-0006"}
 {"at": "2026-12-26T15:30:37+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "kurzgesagt", "message": "caption saved for ant-step-counter.mp4: \"A desert ant can measure the way home without landmarks\"", "usd": 0.00071}
+{"at": "2026-12-26T15:08:18+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0008 \"The Ship That Broke In Half In A Harbor\" -> reserved", "topic": "stick-figure-0008"}
+{"at": "2026-12-26T15:32:50+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0008 \"The Ship That Broke In Half In A Harbor\" -> in_production", "topic": "stick-figure-0008"}
