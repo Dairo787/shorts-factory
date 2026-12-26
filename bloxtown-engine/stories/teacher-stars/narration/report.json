@@ -1,0 +1,458 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 2,
+ "takes": [
+  {
+   "dur": 57.595,
+   "wps": 4.24,
+   "wer": 0.012,
+   "gap": 0.76,
+   "runon": [
+    "him five stars. But that",
+    "knew the answers. We all",
+    "to our parents. That night,",
+    "the same app. Every parent",
+    "head at dinner. So I",
+    "did not move. She told",
+    "my homework again. So now",
+    "he gives it. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.52,
+   "heard": "In this town, kids can rate their teachers from one to five stars, tap the stars on your phone, and boom, the rating floats over your teacher's head. My teacher, Mr. Stone, gives us a huge pile of homework every night. So my whole class gave him one star, and it floated over his head all day. To win us back, he brought cookies the next morning, so we changed our rating to two stars. Then he canceled all our homework, and we gave him three. Then he let us play video games in class every day, and we gave him four. On Friday, he threw a pizza party, and we finally gave him five stars. But that afternoon we had a big math test and after all those games, nobody knew the answers We all failed and our test papers went home to our parents that night Our parents found out that they can rate their kids with the same app Every parent in my class gave their kid one star and mine floated over my head at dinner So I brought my mom cookies just like mr. Stone did but my star did not move She told me my star would only go up when I did my homework again So now my whole class begs mr. Stone for homework and we give him five stars every time he gives it So tell me how many stars would you give your teacher?",
+   "seed": 1000,
+   "gen_s": 314.1,
+   "rtf": 5.45,
+   "tempo": 0.92,
+   "duration": 63.64,
+   "faults": [
+    "sentences run together: 'stars. But' at 30.87 s, pause 0 ms (min 30)",
+    "sentences run together: 'answers. We' at 35.56 s, pause 0 ms (min 30)",
+    "sentences run together: 'dinner. So' at 46.98 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'She told' at 52.2 s, 330 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 57.504,
+   "wps": 4.24,
+   "wer": 0.012,
+   "gap": 0.6,
+   "runon": [
+    "him five stars. But that",
+    "knew the answers. We all",
+    "to our parents. That night,",
+    "head at dinner. So I",
+    "did not move. She told",
+    "my homework again. So now",
+    "he gives it. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.22,
+   "heard": "In this town, kids can rate their teachers from one to five stars, tap the stars on your phone, and boom, the rating floats over your teacher's head. My teacher, Mr. Stone, gives us a huge pile of homework every night, so my whole class gave him one star, and it floated over his head all day. To win us back, he brought cookies the next morning, so we changed our rating to two stars. Then he canceled all our homework, and we gave him three, then he let us play video games in class every day, and we gave him four. On Friday, he threw a pizza party, and we finally gave him five stars. But that afternoon we had a big math test and after all those games nobody knew the answers We all failed and our test papers went home to our parents that night our parents found out that they can rate their kids with the same app Every parent in my class gave their kid one star and mine floated over my head at dinner So I brought my mom cookies just like mr. Stone did but my star did not move She told me my star would only go up when I did my homework again So now my whole class begs mr. Stone for homework and we give him five stars every time he gives it So tell me, how many stars would you give your teacher?",
+   "seed": 1001,
+   "gen_s": 351.4,
+   "rtf": 6.11,
+   "tempo": 0.92,
+   "duration": 63.54,
+   "faults": [
+    "sentences run together: 'stars. But' at 30.26 s, pause 20 ms (min 30)",
+    "sentences run together: 'answers. We' at 35.2 s, pause 10 ms (min 30)",
+    "sentences run together: 'parents. That' at 38.33 s, pause 20 ms (min 30)",
+    "sentences run together: 'dinner. So' at 47.2 s, pause 0 ms (min 30)",
+    "sentences run together: 'move. She' at 51.89 s, pause 0 ms (min 30)",
+    "sentences run together: 'again. So' at 54.85 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'and we' at 58.04 s, 320 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 59.028,
+   "wps": 4.13,
+   "wer": 0.012,
+   "gap": 0.62,
+   "runon": [
+    "gave him four. On Friday",
+    "him five stars. But that",
+    "knew the answers. We all",
+    "to our parents. That night,",
+    "the same app. Every parent",
+    "head at dinner. So I",
+    "did not move. She told",
+    "my homework again. So now"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.52,
+   "heard": "In this town, kids can rate their teachers from one to five stars, tap the stars on your phone, and boom, the rating floats over your teacher's head. My teacher, Mr. Stone, gives us a huge pile of homework every night, so my whole class gave him one star, and it floated over his head all day. To win us back, he brought cookies the next morning, so we changed our rating to two stars, then he canceled all our homework, and we gave him three, then he let us play video games in class every day, and we gave him four. On Friday he threw a pizza party and we finally gave him five stars But that afternoon we had a big math test and after all those games nobody knew the answers We all failed and our test papers went home to our parents that night Our parents found out that they can rate their kids with the same app Every parent in my class gave their kid one star and mine floated over my head at dinner So I brought my mom cookies just like mr. Stone did but my star did not move She told me my star would only go up when I did my homework again So now my whole class begs Mr. Stone for homework, and we give him five stars every time he gives it. So tell me, how many stars would you give your teacher?",
+   "seed": 1002,
+   "gen_s": 491.0,
+   "rtf": 8.32,
+   "tempo": 0.92,
+   "duration": 65.19,
+   "faults": [
+    "sentences run together: 'four. On' at 27.96 s, pause 20 ms (min 30)",
+    "sentences run together: 'answers. We' at 37.11 s, pause 10 ms (min 30)",
+    "sentences run together: 'dinner. So' at 49.24 s, pause 0 ms (min 30)",
+    "sentences run together: 'move. She' at 53.59 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'That night,' at 41.04 s, 370 ms",
+    "hard pause inside a sentence: 'So now' at 57.3 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 58.59,
+   "wps": 4.16,
+   "wer": 0.016,
+   "gap": 0.6,
+   "runon": [
+    "gave him four. On Friday",
+    "him five stars. But that",
+    "he gives it. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.0599999999999998,
+   "heard": "In this town, kids can rate their teachers from 1 to 5 stars, tap the stars on your phone, and boom, the rating floats over your teacher's head. My teacher, Mr. Stone, gives us a huge pile of homework every night. So my whole class gave him 1 star and it floated over his head all day. To win us back, he brought cookies the next morning, so he changed our rating to 2 stars. Then he canceled all our homework, and we gave him 3. Then he let us play video games in class every day, and we gave him 4 on Friday he threw a pizza party. And we finally gave him 5 stars. But that afternoon we had a big math test, and after all those games, nobody knew the answers. We all failed, and our test papers went home to our parents. That night our parents found out that they can rate their kids with the same app. Every parent in my class gave their kid one star, and mine floated over my head at dinner. So I brought my mom cookies, just like Mr. Stone did, but my star did not move. She told me my star would only go up when I did my homework again. So now my whole class begs Mr. Stone for homework, and we give him five stars every time he gives it. So tell me, how many stars would you give your teacher?",
+   "seed": 1003,
+   "gen_s": 517.0,
+   "rtf": 8.82,
+   "tempo": 0.92,
+   "duration": 64.72,
+   "faults": [
+    "sentences run together: 'stars. But' at 29.85 s, pause 20 ms (min 30)",
+    "hard pause inside a sentence: 'But that' at 30.59 s, 360 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.197,
+   "wps": 4.05,
+   "wer": 0.02,
+   "gap": 0.64,
+   "runon": [
+    "head all day. To win",
+    "my homework again. So now"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.8,
+   "heard": "In this town, kids can rate their teachers from one to five stars, tap the stars on your phone, and boom, the rating floats over your teacher's head. My teacher Mr. Stone gives us a huge pile of homework every night, so my whole class gave him one star, and it floated over his head all day to win us back. He brought cookies the next morning, so we changed our rating to two stars. Then he canceled all our homework, and we gave him three. Then he let us play video games and class every day, and we gave him four. 4. On Friday he threw a pizza party and we finally gave him 5 stars, but that afternoon we had a big math test. And after all those games nobody knew the answers. We all failed and our test papers went home to our parents. That night our parents found out that they can rate their kids with the same app. Every parent in my class gave their kid one star and mine floated over my head at dinner. So I brought my mom cookies just like Mr. Stone did, but my star did not move. She told me my star would only go up when I did my homework again. So now my whole class begs Mr. Stone for homework, and we give him five stars every time he gives it. So tell me, how many stars would you give your teacher?",
+   "seed": 1004,
+   "gen_s": 295.1,
+   "rtf": 4.9,
+   "tempo": 0.92,
+   "duration": 66.46,
+   "faults": [
+    "sentences run together: 'again. So' at 56.94 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.243,
+   "wps": 4.05,
+   "wer": 0.012,
+   "gap": 0.86,
+   "runon": [
+    "gave him four. On Friday",
+    "him five stars. But that"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.72,
+   "heard": "In this town, kids can rate their teachers from 1 to 5 stars, tap the stars on your phone, and boom, the rating floats over your teacher's head. My teacher, Mr. Stone, gives us a huge pile of homework every night. So my whole class gave him one star, and it floated over his head all day. To win us back, he brought cookies the next morning, so we changed our rating to two stars. Then he canceled all our homework, and we gave him three. Then he let us play video games in class every day, and we gave him four on Friday he threw a pizza party. And we finally gave him five stars. But that afternoon, we had a big math test, and after all those games, nobody knew the answers. We all failed, and our test papers went home to our parents. That night, our parents found out that they can rate their kids with the same app. Every parent in my class gave their kid one star, and mine floated over my head at dinner. So I brought my mom cookies just like Mr. Stone did, but my star did not move. She told me my star would only go up when I did my homework again. So now my whole class begs Mr. Stone for homework, and we give him five stars every time he gives it. So tell me, how many stars would you give your teacher?",
+   "seed": 1005,
+   "gen_s": 515.0,
+   "rtf": 8.55,
+   "tempo": 0.92,
+   "duration": 66.51,
+   "faults": [
+    "sentences run together: 'stars. But' at 30.67 s, pause 20 ms (min 30)",
+    "hard pause inside a sentence: 'But that' at 31.35 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 59.62,
+   "wps": 4.09,
+   "wer": 0.012,
+   "gap": 0.52,
+   "runon": [
+    "him five stars. But that",
+    "knew the answers. We all",
+    "to our parents. That night,",
+    "the same app. Every parent",
+    "head at dinner. So I",
+    "did not move. She told",
+    "my homework again. So now",
+    "he gives it. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.52,
+   "heard": "In this town, kids can rate their teachers from 1 to 5 stars, tap the stars on your phone, and boom, the rating floats over your teacher's head. My teacher, Mr. Stone, gives us a huge pile of homework every night. So my whole class gave him one star, and it floated over his head all day. To win us back, he brought cookies the next morning. So we changed our rating to two stars. Then he canceled all our homework, and we gave him three. Then he let us play video games in class every day, and we gave him four. On Friday, he threw a pizza party, and we finally gave him five stars. But that afternoon we had a big math test and after all those games nobody knew the answers We all failed and our test papers went home to our parents that night our parents found out that they can rate their kids with the same app Every parent in my class gave their kid one star and mine floated over my head at dinner So I brought my mom cookies just like mr. Stone did but my star did not move She told me my star would only go up when I did my homework again So now my whole class begs mr. Stone for homework and we give him five stars every time he gives it So tell me, how many stars would you give your teacher?",
+   "seed": 1006,
+   "gen_s": 435.8,
+   "rtf": 7.31,
+   "tempo": 0.92,
+   "duration": 65.84,
+   "faults": [
+    "sentences run together: 'stars. But' at 31.06 s, pause 10 ms (min 30)",
+    "sentences run together: 'answers. We' at 36.35 s, pause 10 ms (min 30)",
+    "sentences run together: 'again. So' at 56.94 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'and after' at 34.2 s, 310 ms",
+    "hard pause inside a sentence: 'We all' at 37.04 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.156,
+   "wps": 3.99,
+   "wer": 0.012,
+   "gap": 0.8,
+   "runon": [
+    "gave him four. On Friday",
+    "my homework again. So now"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.72,
+   "heard": "In this town, kids can rate their teachers from one to five stars, tap the stars on your phone and boom, the rating floats over your teacher's head. My teacher, Mr. Stone, gives us a huge pile of homework every night. So my whole class gave him one star and it floated over his head all day. To win us back, he brought cookies the next morning, so we changed our rating to two stars. Then he canceled all our homework and we gave him three. Then he let us play video games in class every day, and we gave him four. On Friday, he threw a pizza party, and we finally gave him five stars. But that afternoon, we had a big math test, and after all those games, nobody knew the answers. We all failed, and our test papers went home to our parents. That night, our parents found out that they can rate their kids with the same app. Every parent in my class gave their kid one star, and mine floated over my head at dinner. So I brought my mom cookies just like Mr. Stone did, but my star did not move. She told me my star would only go up when I did my homework again. So now my whole class begs Mr. Stone for homework, and we give him five stars every time he gives it. So tell me how many stars would you give your teacher?",
+   "seed": 1007,
+   "gen_s": 434.6,
+   "rtf": 7.11,
+   "tempo": 0.932,
+   "duration": 66.64,
+   "faults": [
+    "sentences run together: 'four. On' at 28.0 s, pause 20 ms (min 30)",
+    "sentences run together: 'again. So' at 57.62 s, pause 10 ms (min 30)",
+    "hard pause inside a sentence: 'So now' at 58.41 s, 350 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.203,
+   "wps": 3.99,
+   "wer": 0.016,
+   "gap": 0.78,
+   "runon": [
+    "him five stars. But that"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.45999999999999996,
+   "heard": "In this town, kids can rate their teachers from one to five stars, tap the stars on your phone, and boom, the rating floats over your teacher's head. My teacher, Mr. Stone, gives us a huge pile of homework every night. So my whole class gave him one star, and it floated over his head all day. To win us back, he brought cookies the next morning, so we changed our rating to two stars. Then he canceled all our homework, and we gave him three. Then he let us play video games in class every day, and we gave him four. On Friday he threw a pizza party, and we finally gave him five stars. But that afternoon, we had a big math test, and after all those games, nobody knew the answers. We all failed, and our test papers went home to our parents. That night, our parents found out that they can rate their kids with the same app. Every parent in my class gave their kid one star, and mine floated over my head at dinner, so I brought my mom cookies just like Mr. Stone did, but my star did not move. She told me my star would only go up when I did my homework again. So now, my whole class begs Mr. Stone for homework, and we give him five stars every every time he gives it. So tell me, how many stars would you give your teacher?",
+   "seed": 1008,
+   "gen_s": 484.9,
+   "rtf": 7.92,
+   "tempo": 0.933,
+   "duration": 66.62,
+   "faults": [
+    "sentences run together: 'stars. But' at 31.02 s, pause 20 ms (min 30)",
+    "hard pause inside a sentence: 'But that' at 31.77 s, 370 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.119,
+   "wps": 3.99,
+   "wer": 0.012,
+   "gap": 0.68,
+   "runon": [
+    "head all day. To win",
+    "him five stars. But that"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.72,
+   "heard": "In this town, kids can rate their teachers from 1 to 5 stars, tap the stars on your phone, and boom, the rating floats over your teacher's head. My teacher, Mr. Stone, gives us a huge pile of homework every night. So my whole class gave him 1 star, and it floated over his head all day to win us back. He brought cookies the next morning, so we changed our rating to 2 stars. Then he canceled all our homework, and we gave him 3. Then he let us play video games in class every day, and we gave him 4. On Friday, he threw a pizza party, and we finally gave him 5 stars. But that afternoon we had a big math test, and after all those games, nobody knew the answers. We all failed, and our test papers went home to our parents. That night, our parents found out that they can rate their kids with the same app. Every parent in my class gave their kid one star, and mine floated over my head at dinner. So I brought my mom cookies, just like Mr. Stone did, but my star did not move. She told me my star would only go up when I did my homework again. So now my whole class begs Mr. Stone for homework, and we give him five stars every time he gives it. So tell me, how many stars would you give your teacher?",
+   "seed": 1009,
+   "gen_s": 542.6,
+   "rtf": 8.88,
+   "tempo": 0.932,
+   "duration": 66.6,
+   "faults": [
+    "sentences run together: 'day. To' at 15.41 s, pause 0 ms (min 30)",
+    "sentences run together: 'stars. But' at 31.14 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.877,
+   "wps": 3.94,
+   "wer": 0.012,
+   "gap": 0.56,
+   "runon": [
+    "gave him four. On Friday",
+    "my homework again. So now"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.72,
+   "heard": "In this town, kids can rate their teachers from one to five stars, tap the stars on your phone, and boom, the rating floats over your teacher's head. My teacher, Mr. Stone, gives us a huge pile of homework every night. So my whole class gave him one star, and it floated over his head all day. To win us back, he brought cookies the next morning, so we changed our rating to two stars. Then he canceled all our homework, and we gave him three. Then he let us play video games in class every day, and we gave him four. On Friday, he threw a pizza party, and we finally gave him five stars. But that afternoon, we had a big math test, and after all those games, nobody knew the answers. We all failed, and our test papers went home to our parents. That night, our parents found out that they can rate their kids with the same app. Every parent in my class gave their kid one star, and mine floated over my head at dinner. So I brought my mom cookies, just like Mr. Stone did, but my star did not move. She told me my star would only go up when I did my homework again. So now my whole class begs Mr. Stone for homework, and we give him five stars every time he gives it. So tell me, how many stars would you give your teacher?",
+   "seed": 1010,
+   "gen_s": 524.0,
+   "rtf": 8.47,
+   "tempo": 0.943,
+   "duration": 66.62,
+   "faults": [
+    "sentences run together: 'four. On' at 27.28 s, pause 10 ms (min 30)",
+    "sentences run together: 'again. So' at 56.73 s, pause 10 ms (min 30)",
+    "hard pause inside a sentence: 'So now' at 57.58 s, 370 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 57.449,
+   "wps": 4.25,
+   "wer": 0.012,
+   "gap": 0.68,
+   "runon": [
+    "head all day. To win",
+    "knew the answers. We all",
+    "to our parents. That night,",
+    "the same app. Every parent",
+    "head at dinner. So I",
+    "did not move. She told",
+    "my homework again. So now"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.22,
+   "heard": "In this town, kids can rate their teachers from 1 to 5 stars, tap the stars on your phone, and boom, the rating floats over your teacher's head. My teacher, Mr. Stone, gives us a huge pile of homework every night. So my whole class gave him 1 star, and it floated over his head all day to win us back. He brought cookies the next morning, so we changed our rating to 2 stars, then he canceled all our homework, and we gave him 3. Then he let us play video games in class every day, and we gave him 4. On Friday, he threw a pizza party, and we finally gave him 5 stars. But that afternoon we had a big math test and after all those games nobody knew the answers We all failed and our test papers went home to our parents that night our parents found out that they can rate their kids with the same app Every parent in my class gave their kid one star and mine floated over my head at dinner So I brought my mom cookies just like mr. Stone did but my star did not move She told me my star would only go up when I did my homework again So now my whole class begs mr. Stone for homework and we give him five stars every time he gives it So tell me, how many stars would you give your teacher?",
+   "seed": 1011,
+   "gen_s": 497.2,
+   "rtf": 8.66,
+   "tempo": 0.92,
+   "duration": 63.48,
+   "faults": [
+    "sentences run together: 'answers. We' at 34.94 s, pause 10 ms (min 30)",
+    "sentences run together: 'dinner. So' at 46.59 s, pause 10 ms (min 30)",
+    "hard pause inside a sentence: 'but my' at 50.17 s, 310 ms",
+    "hard pause inside a sentence: 'So now' at 54.98 s, 320 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.345,
+   "wps": 4.04,
+   "wer": 0.016,
+   "gap": 0.62,
+   "runon": [
+    "gave him four. On Friday"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.45999999999999996,
+   "heard": "In this town, kids can rate their teachers from one to five stars, tap the stars on your phone and boom the rating floats over your teacher's head. My teacher, Mr. Stone, gives us a huge pile of homework every night, so my whole class gave him one star and it floated over his head all day. To win us back, he brought cookies the next morning, so we changed our rating to two stars. Then he canceled all our homework and we gave him three, then he let us play video games in class every day, and we gave him four on Friday he threw a pizza party and we finally gave him five stars. But that afternoon we had a big math test and after all those games nobody knew the answers. We all failed and our test papers went home to our parents. That night our parents found out that they can rate their kids with the same app. Every parent in my class gave their kid one star and mine floated over my head at dinner. So I brought my mom cookies just like Mr. Stone did but my star did not move. She told me my star would only go up when I did my homework again. So now my whole class begs Mr. Stone for homework and we give him five stars every time he He gives it. So tell me. How many stars would you give your teacher?",
+   "seed": 1012,
+   "gen_s": 349.1,
+   "rtf": 5.79,
+   "tempo": 0.92,
+   "duration": 66.63,
+   "faults": [
+    "sentences run together: 'four. On' at 27.63 s, pause 10 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.05,
+   "wps": 4.0,
+   "wer": 0.016,
+   "gap": 0.72,
+   "runon": [
+    "gave him four. On Friday"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.45999999999999996,
+   "heard": "In this town, kids can rate their teachers from one to five stars, tap the stars on your phone, and boom. The rating floats over your teacher's head. My teacher, Mr. Stone, gives us a huge pile of homework every night. So my whole class gave him one star, and it floated over his head all day. To win us back, he brought cookies the next morning. So we changed our rating to two stars. Then he canceled all our homework, and we gave him three. Then he let us play video games in class every day, and we gave him four on Friday he threw a pizza party, party, and we finally gave him five stars, but that afternoon we had a big math test. And after all those games, nobody knew the answers. We all failed, and our test papers went home to our parents. That night, our parents found out that they can rate their kids with the same app. Every parent in my class gave their kid one star, and mine floated over my head at dinner. So I brought my mom cookies, just like Mr. Stone did, but my star did not move. She told me my star would only go up when I did my homework again. So now my whole class begs Mr. Stone for homework and we give him five stars every time he gives it. So tell me, how many stars would you give your teacher?",
+   "seed": 1013,
+   "gen_s": 316.1,
+   "rtf": 5.18,
+   "tempo": 0.931,
+   "duration": 66.6,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 56.672,
+   "wps": 4.31,
+   "wer": 0.012,
+   "gap": 0.62,
+   "runon": [
+    "him five stars. But that",
+    "he gives it. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.72,
+   "heard": "In this town, kids can rate their teachers from one to five stars, tap the stars on your phone, and boom, the rating floats over your teacher's head. My teacher, Mr. Stone, gives us a huge pile of homework every night, so my whole class gave him one star, and it floated over his head all day. To win us back, he brought cookies the next morning, so we changed our rating to two stars, then he canceled all our homework, and we gave him three. Then he let us play video games in class every day, and we gave him four, on Friday he threw a pizza party, and we finally gave him five stars, but that afternoon we had a big math test, And after all those games, nobody knew the answers. We all failed and our test papers went home to our parents. That night, our parents found out that they can rate their kids with the same app. Every parent in my class gave their kid one star and mine floated over my head at dinner. So I brought my mom cookies, just like Mr. Stone did, but my star did not move. She told me my star would only go up when I did my homework again. So now my whole class begs Mr. Stone for homework and we give him five stars every time he gives it. So tell me, how many stars would you give your teacher?",
+   "seed": 1014,
+   "gen_s": 473.8,
+   "rtf": 8.36,
+   "tempo": 0.92,
+   "duration": 62.63,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 59.593,
+   "wps": 4.09,
+   "wer": 0.012,
+   "gap": 0.54,
+   "runon": [
+    "him five stars. But that",
+    "knew the answers. We all",
+    "to our parents. That night,",
+    "the same app. Every parent",
+    "did not move. She told",
+    "my homework again. So now",
+    "he gives it. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.22,
+   "heard": "In this town, kids can rate their teachers from 1 to 5 stars, tap the stars on your phone, and boom, the rating floats over your teacher's head. My teacher, Mr. Stone, gives us a huge pile of homework every night. So my whole class gave him 1 star, and it floated over his head all day. To win us back, he brought cookies the next morning, so we changed our rating to 2 stars. Then he canceled all our homework, and we gave him 3. Then he let us play video games in class every day, and we gave him 4. On Friday he threw a pizza party, and we finally gave him 5 stars. But that afternoon we had a big math test and after all those games nobody knew the answers We all failed and our test papers went home to our parents that night Our parents found out that they can rate their kids with the same app every parent in my class gave their kid one star and Mine floated over my head at dinner. So I brought my mom cookies just like mr. Stone did But my star did not move she told me my star would only go up when I did my homework again So now my whole class begs mr. Stone for homework and we give him five stars every time he gives it So tell me, how many stars would you give your teacher?",
+   "seed": 1015,
+   "gen_s": 370.4,
+   "rtf": 6.22,
+   "tempo": 0.92,
+   "duration": 65.81,
+   "faults": [
+    "sentences run together: 'stars. But' at 31.06 s, pause 10 ms (min 30)",
+    "sentences run together: 'answers. We' at 35.83 s, pause 20 ms (min 30)",
+    "hard pause inside a sentence: 'That night,' at 40.17 s, 350 ms",
+    "hard pause inside a sentence: 'So now' at 56.72 s, 340 ms",
+    "hard pause inside a sentence: 'and we' at 59.74 s, 310 ms"
+   ],
+   "clean": false
+  }
+ ],
+ "kept": 1013,
+ "tempo": 0.931,
+ "duration": 66.6,
+ "wps_overall": 3.66,
+ "flagged": []
+}
