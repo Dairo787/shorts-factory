@@ -1,0 +1,7 @@
+A desert ant runs straight home across open sand. How does it know how far it has to go?
+
+Sources:
+Wittlinger M, Wehner R, Wolf H (2006). "The Ant Odometer: Stepping on Stilts and Stumps." Science 312: 1965-1967. doi:10.1126/science.1126912 (celestial compass; habitat often without landmarks; direct route home; pedometer idea first proposed in 1904 and untested until this study; 10 m training channel; pig-bristle stilts; median homing distances 15.30 m on stilts vs 10.20 m normal; 10.55 m on a later trip out and back on stilts; strides 13.0 mm normal and 14.8 mm on stilts; "most probably do not literally count"). Copy read: https://www.staff.uni-mainz.de/cduch/Softskills_SS2013/3-4_Ants%20on%20Stilts%20Pedometers/12_ants%20on%20stilts_paper.pdf
+Phys.org (UPI), "Scientists: Ants have internal pedometer" (2006): https://phys.org/news/2006-07-scientists-ants-internal-pedometer.html
+Scientific American, "Ants on Stilts" (2006): https://www.scientificamerican.com/article/ants-on-stilts/
+Roughly 770 strides: 10 m divided by the mean normal stride of 13.0 mm is about 769 (our calculation; stride length varies with ant size and speed).
