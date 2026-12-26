@@ -595,7 +595,7 @@
    "idea": "Show divers recovering a strange corroded mechanism from a shipwreck near Antikythera in 1901 and scholars slowly realizing what it was. The payoff is the verified ancient Greek calculating device now seen as one of the most remarkable finds in archaeology.",
    "hook": "A corroded bronze fragment turns over in a diver’s hand.",
    "subarea": "historical mysteries and remarkable moments",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -608,6 +608,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-26T15:32:33+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T15:53:00+00:00",
+     "status": "in_production",
+     "note": "video the-lump-full-of-gears"
     }
    ]
   },

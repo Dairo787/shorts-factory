@@ -1,0 +1,14 @@
+Sponge divers sheltering from a storm found an ancient wreck full of statues, and one crusted lump that nobody paid much attention to.
+
+The lump itself came up in the second season of salvage, in 1901. Who first noticed a gear in it, and on which day in May 1902, is told differently: one account names the archaeologist Valerios Stais, another his cousin Spyridon Stais.
+
+Sources:
+T. Freeth et al., "Decoding the ancient Greek astronomical calculator known as the Antikythera Mechanism", Nature 444, 587-591 (2006) (eclipse prediction, sun and moon in the zodiac, made 150-100 BC, more complex than any known device for at least a millennium afterwards, the 82 fragments in Athens): https://www.cse.buffalo.edu/faculty/rapaport/Papers/Papers.by.Others/ComprHist/freethetal06-antikythera.pdf
+Tony Freeth, "Decoding an Ancient Computer", Scientific American, December 2009 (the storm of 1900, the calcified lump that fell apart, gears once thought crude, the eight-ton X-ray machine, 2,000 hidden characters, the Olympiad dial, the fragments on display among bronze statues): https://www.cs.virginia.edu/~robins/Decoding_an_Ancient_Computer.pdf
+T. Freeth, A. Jones, J. M. Steele and Y. Bitsakis, "Calendars with Olympiad display and eclipse prediction on the Antikythera Mechanism", Nature 454 (2008): https://doi.org/10.1038/nature07130
+Linda Hall Library, "Scientist of the Day: The Antikythera Mechanism" (the 1902 gear, the later-date assumption, Price in 1951, "some sort of an astronomical computer"): https://www.lindahall.org/about/news/scientist-of-the-day/the-antikythera-mechanism/
+German Patent and Trade Mark Office, "The Antikythera mechanism" (Stadiatis and the bronze arm, Price's X-rays): https://www.dpma.de/en/explore/milestones/computer-pioneers/the-antikythera-mechanism
+Woods Hole Oceanographic Institution, "Antikythera Shipwreck" (sponge divers sheltering from a storm in 1900, the lump from the first excavation): https://www.whoi.edu/know-your-ocean/ocean-topics/underwater-archaeology/antikythera-shipwreck/
+Jo Marchant, "Exploring the Titanic of the Ancient World", Smithsonian Magazine, February 2015 (Stadiatis's report of dead bodies, the government hiring the divers, one dead and two paralysed): https://www.smithsonianmag.com/history/exploring-titanic-ancient-world-180953977/
+Elizabeth Djinis, "Divers Pull Marble Head of Hercules From Shipwreck", Smithsonian Magazine, 2022 (the divers thought they saw corpses; marble and bronze statues): https://www.smithsonianmag.com/smart-news/divers-pull-marble-head-hercules-shipwreck-greece-180980306/
+Philip J. Hilts, "Diving to Antikythera Shipwreck, Technology Tackles Dangers of the Deep", Scientific American blog, 2014 (one diver died of decompression sickness, two were paralysed): https://www.scientificamerican.com/blog/expeditions/diving-to-antikythera-shipwreck-technology-tackles-dangers-of-the-deep/
