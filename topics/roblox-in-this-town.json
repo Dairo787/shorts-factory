@@ -1081,6 +1081,16 @@
      "at": "2026-12-24T15:26:47+00:00",
      "status": "unused",
      "note": "added from batch owner-2026-12-24"
+    },
+    {
+     "at": "2026-12-26T03:20:35+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T03:26:09+00:00",
+     "status": "unused",
+     "note": "failed day: cold read still had unclear lines after five rounds"
     }
    ]
   },
