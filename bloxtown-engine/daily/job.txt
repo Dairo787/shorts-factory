@@ -1,2 +1,2 @@
-FAIL The script still had an unclear line after five cold reads, so no video was made.
-2026-12-26T13:38:36Z
+FAIL Both topics still had a line the cold reader marked unclear after five rounds, so no video was made today.
+2026-12-26T18:14:22Z

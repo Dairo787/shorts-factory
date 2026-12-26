@@ -1145,7 +1145,7 @@
    "idea": "One kid keeps avoiding dinner, until his parents discover why he's been sneaking out.",
    "hook": "In this town, Every Family Has to Eat Dinner Together at Exactly 6 PM.",
    "subarea": "school and parents",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1166,6 +1166,16 @@
      "at": "2026-12-26T13:38:36+00:00",
      "status": "unused",
      "note": "failed day: cold read still found an unclear line after 5 rounds"
+    },
+    {
+     "at": "2026-12-26T18:07:36+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T18:11:21+00:00",
+     "status": "rejected",
+     "note": "failed twice: cold read still found unclear lines after 5 rounds"
     }
    ]
   },
@@ -1200,7 +1210,7 @@
    "idea": "One person gets hundreds of messages and can't keep up.",
    "hook": "In this town, Ignoring Someone's Message Is Illegal.",
    "subarea": "friends and social life",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1211,6 +1221,16 @@
      "at": "2026-12-24T15:26:47+00:00",
      "status": "unused",
      "note": "added from batch owner-2026-12-24"
+    },
+    {
+     "at": "2026-12-26T18:11:21+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T18:11:26+00:00",
+     "status": "rejected",
+     "note": "repeats on-seen (ignored text brings the sender to your door; popular kid with a hundred texts)"
     }
    ]
   },
@@ -1256,6 +1276,16 @@
      "at": "2026-12-24T15:26:47+00:00",
      "status": "unused",
      "note": "added from batch owner-2026-12-24"
+    },
+    {
+     "at": "2026-12-26T18:11:27+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T18:14:22+00:00",
+     "status": "unused",
+     "note": "failed day: cold read still found an unclear line after 5 rounds"
     }
    ]
   },
