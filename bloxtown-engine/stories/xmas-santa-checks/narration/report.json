@@ -1,0 +1,403 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 1,
+ "takes": [
+  {
+   "dur": 61.725,
+   "wps": 3.95,
+   "wer": 0.004,
+   "gap": 0.62,
+   "runon": [
+    "plate three times. On Christmas"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.33999999999999997,
+   "heard": "In this town, Santa picks one person in every house and watches them every single day. If that person has been bad, Christmas comes, and boom, their presents turn into coal. This year I was sure he picked me, so I decided to be the most perfect kid in town. I cleaned my room, I ate my broccoli, and I gave the dog a bath. Every night, Santa stood outside our window, writing in a big red notebook, but he never looked at me, not even when I washed the same plate three times on Christmas Eve. I found him asleep on our porch, so I quietly opened the notebook. book. Every single page was about Mom. Day two. Mom ate the last cookie and blamed Dad. Day nine Mom told grandma she loved her soup and then poured it into a plant. Day fifteen Mom told her boss she was stuck in traffic while she was lying on our couch. Santa had picked Mom and she had been bad for a whole month. On Christmas morning Mom opened her presents and every box was full of coal. I was still laughing when Santa tapped me on the shoulder. He was holding a new notebook with my name on it. You read my private notes? He said. So next year I pick you. Then he wrote down that I had just laughed at my own mother. So tell me, would you have opened the notebook?",
+   "seed": 1000,
+   "gen_s": 540.7,
+   "rtf": 8.76,
+   "tempo": 0.941,
+   "duration": 66.6,
+   "faults": [
+    "sentences run together: 'times. On' at 26.16 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 66.95,
+   "wps": 3.64,
+   "wer": 0.0,
+   "gap": 0.9,
+   "runon": [
+    "plate three times. On Christmas",
+    "on the shoulder. He was"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6,
+   "heard": "In this town, Santa picks one person in every house and watches them every single day. If that person has been bad, Christmas comes and boom, their presents turn into coal. This year, I was sure he picked me, so I decided to be the most perfect kid in town. I cleaned my room, I ate my broccoli, and I gave the dog a bath. Every night, Santa stood outside our window, writing in a big red notebook, but he never looked at me, not even when I washed the same plate three times. On Christmas Eve, I found him asleep on our porch, so I quietly opened the notebook. Every single page was about Mom, Day 2. Mom ate the last cookie and blamed Dad. Day 9, Mom told grandma she loved her soup and then poured it into a plant. Day 15, Mom told her boss she was stuck in traffic while she was lying on our couch. Santa had picked Mom and she had been bad for a whole month. On Christmas morning, Mom opened her presents and every box was full of coal. I was still laughing when Santa tapped me on the shoulder. He was holding a new notebook with my name on it. You read my private notes, he said. So next year, I pick you. Then he wrote down that I had just laughed at my own mother. So tell me, would you have opened the notebook?",
+   "seed": 1001,
+   "gen_s": 328.2,
+   "rtf": 4.9,
+   "tempo": 1.021,
+   "duration": 66.5,
+   "faults": [
+    "sentences run together: 'times. On' at 25.17 s, pause 0 ms (min 30)",
+    "sentences run together: 'shoulder. He' at 53.75 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'He was' at 54.44 s, 350 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.109,
+   "wps": 3.93,
+   "wer": 0.012,
+   "gap": 0.82,
+   "runon": [
+    "was about Mom. Day two,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.42,
+   "heard": "In this town, Santa picks one person in every house and watches them every single day. If that person has been bad, Christmas comes and boom, their presents turn into coal. This year I was sure he picked me, so I decided to be the most perfect kid in town. I cleaned my room, I ate my broccoli, and I gave the dog a bath. Every night, Santa stood outside our window, writing in a big red notebook. But he never looked at me, not even when I watched the same plate three times. On Christmas Eve I found him asleep on our porch, so I quietly opened the notebook. book. Every single page was about mom day two. Mom ate the last cookie and blame dad. Day nine, mom told grandma she loved her soup and then poured it into a plant. Day 15, mom told her boss she was stuck in traffic while she was lying on our couch. Santa had picked mom and she had been bad for a whole month. On Christmas morning, mom opened her presents and every box was full of coal. I was still laughing when Santa tapped me on the shoulder. He was holding a new notebook with my name on it. You read my private notes? He said, so next year I pick you, then he wrote down that I had just laughed at my own mother. So tell me, would you have opened the notebook?",
+   "seed": 1002,
+   "gen_s": 313.0,
+   "rtf": 5.04,
+   "tempo": 0.947,
+   "duration": 66.59,
+   "faults": [
+    "sentences run together: 'Mom. Day' at 32.48 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.414,
+   "wps": 3.91,
+   "wer": 0.0,
+   "gap": 0.7,
+   "runon": [
+    "plate three times. On Christmas",
+    "was about Mom. Day two,",
+    "name on it. \"You read"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.8999999999999999,
+   "heard": "In this town Santa picks one person in every house and watches them every single day. If that person has been bad, Christmas comes and boom, their presents turn into coal. This year I was sure he picked me, so I decided to be the most perfect kid in town. I cleaned my room, I ate my broccoli, and I gave the dog a bath. Every night Santa stood outside our window writing in a big red notebook, but he never looked at me, not even when I washed the same plate three times. On Christmas Eve, I found him asleep on our porch, so I quietly opened the notebook. Every single page was about Mom Day 2. Mom ate the last cookie and blamed Dad. Day 9, Mom told grandma she loved her soup and then poured it into a plant. Day 15, Mom told her boss she was stuck in traffic while she was lying on our couch. Santa had picked Mom and she had been bad for a whole month. On Christmas morning, Mom opened her presents and every box was full of coal. I was still laughing when Santa tapped me on the shoulder. He was holding a new notebook with my name on it. You read my private notes. He said, so next year I pick you. Then he wrote down that I had just laughed at my own mother. So tell me, would you have opened the notebook?",
+   "seed": 1003,
+   "gen_s": 521.9,
+   "rtf": 8.36,
+   "tempo": 0.952,
+   "duration": 66.56,
+   "faults": [
+    "sentences run together: 'times. On' at 26.22 s, pause 0 ms (min 30)",
+    "sentences run together: 'Mom. Day' at 32.63 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.254,
+   "wps": 3.98,
+   "wer": 0.012,
+   "gap": 0.62,
+   "runon": [
+    "was about Mom. Day two,",
+    "into a plant. Day fifteen,",
+    "a whole month. On Christmas",
+    "full of coal. I was",
+    "I pick you.\" Then he"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.62,
+   "heard": "In this town, Santa picks one person in every house and watches them every single day. If that person has been bad, Christmas comes and boom, their presents turn into coal. This year I was sure he picked me, so I decided to be the most perfect kid in town. I cleaned my room, I ate my broccoli, and I gave the dog a bath. Every night, Santa stood outside our window, writing in a big red notebook, but he never looked at me, not even when I watched the same plate three times. On Christmas Eve, I found him asleep on our porch, so I quietly opened the notebook. book. Every single page was about mom day two. Mom ate the last cookie and blamed dad. Day nine mom told grandma she loved her soup and then poured it into a plant day 15. Mom told her boss she was stuck in traffic while she was lying on our couch. Santa had picked mom and she had been bad for a whole month on Christmas morning. Mom opened her presents and every box was full of coal I was still laughing when Santa tapped me on the shoulder. He was holding a new notebook with my name on it. You read my private notes he said. So next year I pick you then he wrote down that I had just just laughed at my own mother. So tell me, would you have opened the notebook?",
+   "seed": 1004,
+   "gen_s": 570.7,
+   "rtf": 9.32,
+   "tempo": 0.934,
+   "duration": 66.6,
+   "faults": [
+    "sentences run together: 'Mom. Day' at 33.1 s, pause 0 ms (min 30)",
+    "sentences run together: 'plant. Day' at 41.05 s, pause 0 ms (min 30)",
+    "sentences run together: 'coal. I' at 52.74 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.001,
+   "wps": 3.94,
+   "wer": 0.012,
+   "gap": 0.7,
+   "runon": [
+    "was about Mom. Day two,",
+    "on the shoulder. He was",
+    "I pick you.\" Then he"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.02,
+   "heard": "In this town, Santa picks one person in every house and watches them every single day. If that person has been bad, Christmas comes and boom, their presents turn into coal. This year I was sure he picked me, so I decided to be the most perfect kid in town. I cleaned my room, I ate my broccoli, and I gave the dog a bath. Every night, Santa stood outside our window, writing in a big red notebook. But he never looked at me, not even when I watched the same plate three times. On Christmas Eve, I found him asleep on our porch, so I quietly opened the notebook. book. Every single page was about mom day two. Mom ate the last cookie and blame dad. Day nine mom told grandma she loved her soup and then poured it into a plant. Day 15 mom told her boss she was stuck in traffic while she was lying on our couch. Santa had picked mom and she had been bad for a whole month. On Christmas morning mom opened her presents and every box was full of coal. I was still laughing when Santa tapped me on the shoulder he was holding a new notebook with my name on it. You read my private notes he said so next year I pick you then he wrote down that I had just laughed at my own mother. So tell me, would you have opened the notebook?",
+   "seed": 1005,
+   "gen_s": 526.8,
+   "rtf": 8.5,
+   "tempo": 0.945,
+   "duration": 66.61,
+   "faults": [
+    "sentences run together: 'Mom. Day' at 32.15 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'Mom told' at 37.48 s, 320 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 58.571,
+   "wps": 4.17,
+   "wer": 0.008,
+   "gap": 0.78,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.08,
+   "heard": "In this town, Santa picks one person in every house and watches them every single day. If that person has been bad, Christmas comes, and boom, their presents turn into coal. This year I was sure he picked me, so I decided to be the most perfect kid in town. I cleaned my room, I ate my broccoli, and I gave the dog a bath. Every night Santa stood outside our window, writing in a big red notebook, but he never looked at me, not even when I watched the same plate three times. On Christmas Eve I found him asleep on our porch, so I quietly opened the notebook. book. Every single page was about Mom. Day two, Mom ate the last cookie and blamed Dad. Day nine, Mom told grandma she loved her soup and then poured it into a plant. Day 15, Mom told her boss she was stuck in traffic while she was lying on our couch. Santa had picked Mom and she had been bad for a whole month. On Christmas morning, Mom opened her presents and every box was full of coal. I was still laughing when Santa tapped me on the shoulder. He was holding a new notebook with my name on it. You read my private notes, he said. So next year, I pick you. Then he wrote down that I had just laughed at my own mother. So tell me, would you have opened the notebook?",
+   "seed": 1006,
+   "gen_s": 492.0,
+   "rtf": 8.4,
+   "tempo": 0.92,
+   "duration": 64.7,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 60.396,
+   "wps": 4.04,
+   "wer": 0.008,
+   "gap": 0.62,
+   "runon": [
+    "was about Mom. Day two,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.38,
+   "heard": "In this town, Santa picks one person in every house and watches them every single day. If that person has been bad, Christmas comes and boom, their presents turn into coal. This year, I was sure he picked me, so I decided to be the most perfect kid in town. I cleaned my room, I ate my broccoli, and I gave the dog a bath. Every night, Santa stood outside our window, writing in a big red notebook, but he never looked at me, not even when I watched the same plate three times. On Christmas Eve, I found him asleep on our porch, so I quietly opened the notebook. book. Every single page was about mom day two. Mom ate the last cookie and blamed dad. Day nine, mom told grandma she loved her soup and then poured it into a plant. Day 15, mom told her boss she was stuck in traffic while she was lying on our couch. Santa had picked mom and she had been bad for a whole month. On Christmas morning, mom opened her presents and every box was full of coal. I was still laughing when Santa tapped me on the shoulder. He was holding a new notebook with my name on it. You read my private notes? He said. So next year, I pick you. Then he wrote down that I had just laughed at my own mother. So tell me, would you have opened the notebook?",
+   "seed": 1007,
+   "gen_s": 353.3,
+   "rtf": 5.85,
+   "tempo": 0.921,
+   "duration": 66.61,
+   "faults": [
+    "sentences run together: 'Mom. Day' at 32.92 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 64.22,
+   "wps": 3.8,
+   "wer": 0.012,
+   "gap": 0.82,
+   "runon": [
+    "was about Mom. Day two,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.42,
+   "heard": "In this town, Santa picks one person in every house and watches them every single day. If that person has been bad, Christmas comes and boom, their presents turn into coal. This year, I was sure he picked me, so I decided to be the most perfect kid in town. I cleaned my room, I ate my broccoli, and I gave the dog a bath. Every night, Santa stood outside our window, riding in a big red notebook, but he never looked at me not even when I washed the same plate three times. On Christmas Eve, I found him asleep on our porch, so I quietly opened the notebook. book, every single page was about mom day two. Mom ate the last cookie and blame dad. Day nine, mom told grandma she loved her soup and then poured it into a plant. Day 15, mom told her boss she was stuck in traffic while she was lying on our couch. Santa had picked mom and she had been bad for a whole month. On Christmas morning, mom opened her presents and every box was full of coal. I was still laughing when Santa tapped me on the shoulder. He was holding a new notebook with my name on it. You read my private notes, he said, so next year I pick you. Then he wrote down that I had just laughed at my own mother. So tell me, would you have opened the notebook?",
+   "seed": 1008,
+   "gen_s": 524.6,
+   "rtf": 8.17,
+   "tempo": 0.979,
+   "duration": 66.57,
+   "faults": [
+    "sentences run together: 'Mom. Day' at 31.46 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.97,
+   "wps": 3.87,
+   "wer": 0.004,
+   "gap": 0.74,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.04,
+   "heard": "In this town, Santa picks one person in every house and watches them every single day. If that person has been bad, Christmas comes and boom, their presents turn into coal. This year I was sure he picked me, so I decided to be the most perfect kid in town. I cleaned my room, I ate my broccoli, and I gave the dog a bath. Every night, Santa stood outside our window, writing in a big red notebook, but he never looked at me, not even when I washed the same plate three times. On Christmas Eve, I found him asleep on our porch, so I quietly opened the notebook. book. Every single page was about mom. Day two, mom ate the last cookie and blamed dad. Day nine, mom told grandma she loved her soup and then poured it into a plant. Day 15, mom told her boss she was stuck in traffic while she was lying on our couch. Santa had picked mom and she had been bad for a whole month. On Christmas morning, mom opened her presents and every box was full of coal. I was still laughing when Santa tapped me on the shoulder. He was holding a new notebook with my name on it. You read my private notes,\" he said. So next year I pick you, then he wrote down that I had just laughed at my own mother. So tell me, would you have opened the notebook?",
+   "seed": 1009,
+   "gen_s": 347.3,
+   "rtf": 5.52,
+   "tempo": 0.96,
+   "duration": 66.58,
+   "faults": [
+    "hard pause inside a sentence: 'Mom told' at 41.56 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.104,
+   "wps": 4.06,
+   "wer": 0.012,
+   "gap": 0.7,
+   "runon": [
+    "was about Mom. Day two,",
+    "a whole month. On Christmas",
+    "name on it. \"You read"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.02,
+   "heard": "In this town, Santa picks one person in every house and watches them every single day. If that person has been bad, Christmas comes and boom, their presents turn into coal. This year I was sure he picked me, so I decided to be the most perfect kid in town. I cleaned my room, I ate my broccoli, and I gave the dog a bath. Every night, Santa stood outside our window, riding in a big red notebook, but he never looked at me, not even when I washed the same plate three times. On Christmas Eve, I found him asleep on our porch, so I quietly opened the notebook. book. Every single page was about mom day two. Mom ate the last cookie and blame dad. Day nine mom told grandma she loved her soup and then poured it into a plant. Day 15 mom told her boss she was stuck in traffic while she was lying on our couch. Santa had picked mom and she had been bad for a whole month on Christmas morning. Mom opened her presents and every box was full of coal. I was still laughing when Santa tapped me on the shoulder. He was holding a new notebook with my name on it. You read my private notes, he said, so next year I pick you. Then he wrote down that I had just laughed at my own mother. So tell me, would you have opened the notebook?",
+   "seed": 1010,
+   "gen_s": 535.2,
+   "rtf": 8.9,
+   "tempo": 0.92,
+   "duration": 66.36,
+   "faults": [
+    "sentences run together: 'Mom. Day' at 31.11 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 59.871,
+   "wps": 4.08,
+   "wer": 0.012,
+   "gap": 0.58,
+   "runon": [
+    "was about Mom. Day two,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.42,
+   "heard": "In this town, Santa picks one person in every house and watches them every single day. If that person has been bad, Christmas comes and boom, their presents turn into coal. This year I was sure he picked me, so I decided to be the most perfect kid in town. I cleaned my room, I ate my broccoli, and I gave the dog a bath. Every night, Santa stood outside our window, writing in a big red notebook, but he never looked at me, not even when I watched the same plate three times. On Christmas Eve, I found him asleep on our porch, so I quietly opened the notebook. Every single page was about Mom Day 2. 2. Mom ate the last cookie and blamed Dad. Day 9. Mom told grandma she loved her soup, and then poured it into a plant. Day 15. Mom told her boss she was stuck in traffic while she was lying on our couch. Santa had picked Mom, and she had been bad for a whole month. On Christmas morning, Mom opened her presents, and every box was full of coal. I was still laughing when Santa tapped me on the shoulder. He was holding a new notebook with my name on it. You read my private notes, he said. So next year I pick you, then he wrote down that I had had just laughed at my own mother. So tell me, would you have opened the notebook?",
+   "seed": 1011,
+   "gen_s": 515.2,
+   "rtf": 8.61,
+   "tempo": 0.92,
+   "duration": 66.11,
+   "faults": [
+    "sentences run together: 'Mom. Day' at 31.02 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.084,
+   "wps": 3.93,
+   "wer": 0.004,
+   "gap": 0.62,
+   "runon": [
+    "plate three times. On Christmas",
+    "was about Mom. Day two,",
+    "name on it. \"You read",
+    "I pick you.\" Then he",
+    "my own mother. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.54,
+   "heard": "In this town, Santa picks one person in every house and watches them every single day. If that person has been bad, Christmas comes and boom, their presents turn into coal. This year, I was sure he picked me, so I decided to be the most perfect kid in town. I cleaned my room, I ate my broccoli, and I gave the dog a bath. Every night Santa stood outside our window, riding in a big red notebook. But he never looked at me, not even when I washed the same plate three times. On Christmas Eve, I found him asleep on our porch, so I quietly opened the notebook. Every single page was about Mom Day 2. Mom ate the last cookie and blamed Dad. Day 9, Mom told Grandma she loved her soup and then poured it into a plant. Day 15, Mom told her boss she was stuck in traffic while she was lying on our couch. Santa had picked Mom and she had been bad for a whole month. On Christmas morning, Mom opened her presents and every box was full of coal. I was still laughing when Santa tapped me on the shoulder. He was holding a new notebook with my name on it. You read my private notes he said so next year I pick you then he wrote down that I had just laughed at my own mother So tell me would you have opened the notebook?",
+   "seed": 1012,
+   "gen_s": 523.2,
+   "rtf": 8.43,
+   "tempo": 0.947,
+   "duration": 66.56,
+   "faults": [
+    "sentences run together: 'times. On' at 26.57 s, pause 0 ms (min 30)",
+    "sentences run together: 'Mom. Day' at 33.26 s, pause 0 ms (min 30)",
+    "sentences run together: 'mother. So' at 63.55 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'On Christmas' at 27.31 s, 320 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.1,
+   "wps": 3.93,
+   "wer": 0.008,
+   "gap": 0.54,
+   "runon": [
+    "was about Mom. Day two,",
+    "a whole month. On Christmas"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6799999999999999,
+   "heard": "In this town, Santa picks one person in every house and watches them every single day. If that person has been bad, Christmas comes, and boom, their presents turn into coal. This year, I was sure he picked me, so I decided to be the most perfect kid in town. I cleaned my room, I ate my broccoli, and I gave the dog a bath. Every night, Santa stood outside our window, writing in a big red notebook, but he never looked at me, not even when I watched the same plate three times. On Christmas Eve, I found him asleep on our porch, so I quietly opened the notebook, book. Every single page was about Mom Day 2. Mom ate the last cookie and blamed Dad. Day 9, Mom told grandma she loved her soup and then poured it into a plant. Day 15, Mom told her boss she was stuck in traffic while she was lying on our couch. Santa had picked Mom and she had been bad for a whole month on Christmas morning. Mom opened her presents and every box was full of coal. I was still laughing when Santa tapped me on the shoulder. He was holding a new notebook with my name on it. You read my private notes, he said. So next year I pick you, then he wrote down that I had just laughed at my own mother. So tell me, would you have opened the notebook?",
+   "seed": 1013,
+   "gen_s": 580.7,
+   "rtf": 9.35,
+   "tempo": 0.947,
+   "duration": 66.58,
+   "faults": [
+    "sentences run together: 'Mom. Day' at 33.16 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 59.794,
+   "wps": 4.08,
+   "wer": 0.004,
+   "gap": 0.8,
+   "runon": [
+    "was about Mom. Day two,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.33999999999999997,
+   "heard": "In this town, Santa picks one person in every house and watches them every single day. If that person has been bad, Christmas comes, and boom, their presents turn into coal. This year I was sure he picked me, so I decided to be the most perfect kid in town. I cleaned my room, I ate my broccoli, and I gave the dog a bath. Every night, Santa stood outside our window, writing in a big red notebook, but he never looked at me, not even when I washed the same plate three times. On Christmas Eve, I found him asleep on our porch, so I quietly opened the notebook. book. Every single page was about Mom Day 2. Mom ate the last cookie and blamed Dad. Day 9. Mom told grandma she loved her soup and then poured it into a plant. Day 15. Mom told her boss she was stuck in traffic while she was lying on our couch. Santa had picked Mom and she had been bad for a whole month. On Christmas morning Mom opened her presents and every box was full of coal. I was still laughing when Santa tapped me on the shoulder. He was holding a new notebook with my name on it. You read my private notes he said, So next year I pick you. Then he wrote down that I had just laughed at my own mother. So tell me, would you have opened the notebook?",
+   "seed": 1014,
+   "gen_s": 333.0,
+   "rtf": 5.57,
+   "tempo": 0.92,
+   "duration": 66.03,
+   "faults": [
+    "sentences run together: 'Mom. Day' at 32.33 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.902,
+   "wps": 4.01,
+   "wer": 0.008,
+   "gap": 0.46,
+   "runon": [
+    "was about Mom. Day two,",
+    "and blamed Dad. Day nine,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6799999999999999,
+   "heard": "In this town, Santa picks one person in every house and watches them every single day. If that person has been bad, Christmas comes and boom, their presents turn into coal. This year I was sure he picked me, so I decided to be the most perfect kid in town. I cleaned my room, I ate my broccoli, and I gave the dog a bath. Every night, Santa stood outside our window, riding in a big red notebook. But he never looked at me, not even when I washed the same plate three times. On Christmas Eve, I found him asleep on our porch, so I quietly opened the notebook. book. Every single page was about Mom Day 2. Mom ate the last cookie and blamed Dad Day 9. Mom told grandma she loved her soup and then poured it into a plant. Day 15, Mom told her boss she was stuck in traffic while she was lying on our couch. Santa had picked Mom and she had been bad for a whole month. On Christmas morning Mom opened her presents and every box was full of coal. I was still laughing when Santa tapped me on the shoulder. He was holding a new notebook with my name on it. You read my private notes he said? So next year I pick you? Then he wrote down that I had just laughed at my own mother. So tell me, would you have opened the notebook?",
+   "seed": 1015,
+   "gen_s": 443.5,
+   "rtf": 7.28,
+   "tempo": 0.929,
+   "duration": 66.58,
+   "faults": [
+    "sentences run together: 'Mom. Day' at 33.22 s, pause 0 ms (min 30)",
+    "sentences run together: 'Dad. Day' at 36.51 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  }
+ ],
+ "kept": 1006,
+ "tempo": 0.92,
+ "duration": 64.7,
+ "wps_overall": 3.77,
+ "flagged": []
+}
