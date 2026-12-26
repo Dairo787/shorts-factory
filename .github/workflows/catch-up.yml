@@ -1,0 +1,24 @@
+# Daily retry for Glow of Wealth and WireFocus: a finished video with no public YouTube post in publish/log.jsonl
+# (e.g. refused with uploadLimitExceeded) is handed to publish.yml again, which gives it the next free slot.
+name: catch-up
+on:
+  schedule: [{ cron: '0 9 * * *' }]
+  workflow_dispatch:
+    inputs:
+      dry_run: { description: 'only list what is missing (yes/no)', default: 'no' }
+permissions: { contents: read, actions: write }
+jobs:
+  catch-up:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: '${{ github.token }}', DRY: '${{ inputs.dry_run }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: |
+          gh release list -L 1000 --json tagName --jq '.[].tagName' | grep -E '^(dan-koe|minimalistic-graphics)--' | while read -r t; do
+            st=${t%%--*}; slug=${t#*--}
+            n=$(jq -s --arg s "$st" --arg v "$slug" '[.[]|select(.platform=="youtube" and .privacy=="public" and .style==$s and .slug==$v)]|length' publish/log.jsonl)
+            [ "$n" = 0 ] || continue
+            echo "missing: $st $slug"
+            [ "$DRY" = yes ] || gh workflow run publish.yml -f style="$st" -f slug="$slug" -f platforms=youtube
+          done

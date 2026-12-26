@@ -36,6 +36,7 @@ jobs:
           mkdir -p pub && gh release download "$T" -p "$SLUG.mp4" -p "$SLUG.txt" -D pub
           ls -l pub
       - name: youtube
+        shell: bash   # pipefail: a refused upload must fail the run, not be hidden by tee
         if: ${{ !cancelled() && contains(inputs.platforms, 'youtube') }}
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
