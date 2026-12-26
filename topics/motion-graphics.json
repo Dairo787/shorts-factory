@@ -346,7 +346,7 @@
    "idea": "Break the turbine into blades, hub, shaft, gearbox, and generator, then animate the rotation path through each part. The payoff is a simple mechanical chain showing how spinning air becomes usable power.",
    "hook": "Three blades snap apart into a labeled machine stack.",
    "subarea": "how things are built",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -359,6 +359,16 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-26T09:34:10+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T09:49:48+00:00",
+     "status": "in_production",
+     "note": "video wind-turbine-97-to-1"
     }
    ]
   },

@@ -1,0 +1,10 @@
+A large wind turbine at full power turns its blades only 12 times a minute.
+Yet the generator it drives has to spin far faster.
+Its blades sweep a circle 126 metres across.
+So the tips race around that circle at about 290 kilometres an hour.
+At that speed, even raindrops wear down the front edges.
+Back at the hub, the main shaft turns slowly, with great twisting force.
+It feeds a gearbox in the nacelle.
+Inside, several stages of gears speed it up.
+For every turn of the blades, the last shaft turns 97 times.
+So the generator behind those slow blades spins almost 1,200 times a minute.
