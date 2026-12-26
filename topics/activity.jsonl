@@ -711,3 +711,4 @@
 {"at": "2026-12-26T10:32:02+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0015 \"A Day In Qing Market Towns\" -> rejected", "topic": "low-poly-0015"}
 {"at": "2026-12-26T10:32:02+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0016 \"Tutankhamun\u2019s Tomb Was Hidden\" -> reserved", "topic": "low-poly-0016"}
 {"at": "2026-12-26T10:51:21+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0016 \"Tutankhamun\u2019s Tomb Was Hidden\" -> in_production", "topic": "low-poly-0016"}
+{"at": "2026-12-26T11:03:57+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "low-poly", "message": "caption saved for the-tomb-under-the-hut.mp4: \"Howard Carter thought he\u2019d found an intact tomb\u2014but the seals told a different story.\"", "usd": 0.001}
