@@ -1,0 +1,8 @@
+Sources:
+OpenStax, University Physics Volume 3, 2.4 Thin Lenses (thin-lens equation 1/do + 1/di = 1/f, distances from the lens; magnification -di/do): https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses
+OpenStax, University Physics Volume 3, 2.6 The Camera (a movable lens changes the lens-to-image distance; a nearer object's image forms farther from the lens): https://openstax.org/books/university-physics-volume-3/pages/2-6-the-camera
+HyperPhysics, Georgia State University, Accommodation in eye and camera (a camera focuses on closer objects by moving the lens farther from the film; its focal length is fixed): https://hyperphysics.gsu.edu/hbase/geoopt/camacc.html
+HyperPhysics, Georgia State University, Thin Lens Equation: https://hyperphysics.gsu.edu/hbase/geoopt/lenseq.html
+Nikon, NIKKOR Lens Glossary (all-element focusing: all lens elements move with focusing): https://imaging.nikon.com/imaging/lineup/lens/glossary/
+Fujifilm X, Lens options for close-up and macro photography (an extension tube extends the distance between lens and sensor so the lens can focus more closely; life-size reproduction on the sensor): https://fujifilm-x.com/en-gb/learning-centre/lens-options-for-close-up-and-macro-photography/
+The 50 mm lens and the coin are example values. The travel figures (about 0.25 mm from the horizon to 10 m, about 2.6 mm at 1 m, 50 mm for a life-size coin 10 cm from the glass, 200 times the quarter millimetre) are our own thin-lens arithmetic for a lens that moves all its glass; real lenses differ slightly. The lens, sensor, coin and extension tube are generic drawings, not to scale.

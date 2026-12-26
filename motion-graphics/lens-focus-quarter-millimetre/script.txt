@@ -1,0 +1,12 @@
+A camera lens moves about a quarter millimetre to refocus from horizon to 10 metres.
+How far must it travel for something close?
+Take a 50 millimetre lens that moves all its glass as one block.
+Aimed at the horizon, it sits 50 millimetres from the sensor.
+A nearer object's sharp image forms farther behind the glass.
+To catch that image on the sensor, the whole block slides forward, toward the object.
+At 1 metre, the slide has grown to about 2.6 millimetres.
+Ten times closer costs about ten times the travel.
+A true-size image of a coin would need the coin 10 centimetres from the glass.
+Then the glass would sit twice as far from the sensor, 50 millimetres farther out.
+Photographers add extension tubes behind the lens to make that room.
+That 50 millimetres is the quarter millimetre from the start, 200 times over.

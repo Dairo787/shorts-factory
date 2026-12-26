@@ -398,7 +398,7 @@
    "idea": "Explode a lens assembly and slide the elements forward and back as the focus distance changes. The payoff is a visual proof that focusing is mostly about moving glass, not changing the sensor.",
    "hook": "A lens opens into stacked glass rings and one moving element.",
    "subarea": "how things are built",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -411,6 +411,16 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-26T14:34:25+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T14:49:14+00:00",
+     "status": "in_production",
+     "note": "video lens-focus-quarter-millimetre"
     }
    ]
   },
