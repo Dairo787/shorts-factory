@@ -295,6 +295,16 @@
      "at": "2026-12-24T05:24:14+00:00",
      "status": "unused",
      "note": "pillar balance"
+    },
+    {
+     "at": "2026-12-26T05:07:22+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T05:25:38+00:00",
+     "status": "unused",
+     "note": "pillar balance"
     }
    ]
   },
@@ -349,6 +359,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-26T05:07:26+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T05:25:38+00:00",
+     "status": "unused",
+     "note": "script failed review: round 3 BLOCKED on M4 (neighbouring lines L01/L02 and L15/L16 share a sentence shape); mandatory pass in round 1 (74/100), round 2 M4 (L09/L10 shape), advisory 74/73/70"
     }
    ]
   },
