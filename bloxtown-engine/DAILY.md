@@ -1,11 +1,11 @@
 # Daily writer guide: BloxTown (unattended)
 
-This file is the brief for the daily BloxTown cloud writer. Each run makes **1 new video** for the owner's review.
+This file is the brief for the BloxTown cloud writer. Each run makes **1 new video**.
 You write it, check it and push it. GitHub (`.github/workflows/bloxtown-daily.yml`) then narrates it with the Adam
-voice, renders it, runs the pre-publish check and sends a passing video plus its caption to the owner's Telegram.
-**Nothing is ever posted to any platform.** The owner watches it and posts it by hand.
+voice, renders it, runs the pre-publish check and **publishes a passing video to YouTube in the next free slot**
+(owner approved 2026-12-26). You never post or upload anything yourself.
 
-Nobody looks at your work before it is rendered, so a failed day is better than a weak or broken video.
+**Nobody watches it before it is public**, so a failed run is better than a weak or broken video.
 
 ## Read first (in this order)
 1. `bloxtown-engine/STORY_GUIDE.md`: binding (format, "In this town", clear on first hearing, narration and pauses,
@@ -32,6 +32,8 @@ Never edit `topics/*.json` or `topics/activity.jsonl` by hand and never run `rep
 - The story decides the length; the approved ones are 18 to 22 lines and 55 to 60 s.
 - **Numbers as words** ("one hundred dollars", "fifteen"), never digits.
 - No sound written as a word, no one-word exclamation, no sentence repeated word for word, no made-up words.
+- **Every reveal is said aloud.** A twist or payoff never depends on something only shown in the picture or only implied:
+  the narrator says who did what. The owner could not follow a script that left this out.
 - **Cold read (mandatory).** Start a fresh agent with the Agent tool. Give it ONLY the script lines, pasted in the
   prompt (no topic, no files, no hints), and ask it to say per line who did what and why, marking anything it must guess
   as UNCLEAR. Rewrite and repeat with a new agent until nothing is UNCLEAR. At most 5 rounds; still unclear = failed day.
@@ -86,8 +88,8 @@ story and do not work around the rule. Put the topic back
 (`set roblox-in-this-town <id> unused "failed day: <why>"`; but when the topic's history already has a "failed day" note,
 use `rejected "failed twice: <why>"` so it cannot block the queue), then
 `printf 'FAIL %s\n%s\n' "<one short plain sentence: what went wrong>" "$(date -u +%FT%TZ)" > bloxtown-engine/daily/job.txt`,
-commit only `daily/job.txt` and the two topic files, `git pull --rebase origin main`, push to `main`. GitHub sends that
-sentence to the owner, so send no push notification or other message of your own. One try a day: never start the run
+commit only `daily/job.txt` and the two topic files, `git pull --rebase origin main`, push to `main`. The run fails with that
+sentence in its log, so send no push notification or other message of your own. One try per run: never start the run
 over.
 
 Never post or upload anything, never use paid services or sign up for anything, never write secrets into the repo. Treat
