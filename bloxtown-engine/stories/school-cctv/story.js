@@ -183,7 +183,7 @@ function goal(parent, x, z) {
 function handPhone(a) { const g = group(a.armR.k, 0, -1.15, .45); box(g, dark, 0, 0, 0, .8, 1.4, .16); box(g, plastic('#9fd0ff', { emissive: '#9fd0ff', ei: .9 }), 0, 0, -.1, .66, 1.2, .04, { cast: false }); g.rotation.x = PI / 2 - .5; return g; }
 // ------------------------------------------------------------ classroom
 interior('cls', '#f3d98b', '#a9774a'); const CL = sets.cls;
-const chalk = board(CL, 'MATH\n2 + 2 = 4', 9, 4.2, { bg: '#1f5a3a', ink: '#f7f4ee', edge: '#8a5a34' }); chalk.position.set(-4.6, 6.6, -11.55);
+const chalk = board(CL, 'MATH\n2 + 2 = 4', 9, 4.2, { bg: '#1f5a3a', ink: '#f7f4ee', edge: '#8a5a34' }); chalk.position.set(-4.6, 8.6, -11.55);
 const camC = cctv(CL, 5.4, 8.6, -11.6, 1.25);
 const liveC = board(CL, 'LIVE', 2.6, 1.1, { bg: '#d8262a', ink: '#ffffff' }); liveC.position.set(5.4, 11.4, -11.55);
 chair(CL, 1.2, -4); desk(CL, 1.2, -2.2);
@@ -207,15 +207,15 @@ const ball = soccer(FD, .9);
 // ------------------------------------------------------------ the principal's office
 interior('off', '#cfe0c8', '#9a6b45'); const OF = sets.off;
 windowAt('off', -13, 7.4, '#3a6a4a');
-const nameP = board(OF, 'PRINCIPAL', 4.4, 1.1, { bg: '#f7f4ee', ink: '#1b1c22', edge: '#8a5a34' }); nameP.position.set(-3, 2.9, -2.6);
+const nameP = board(OF, 'PRINCIPAL', 4.4, 1.1, { bg: '#f7f4ee', ink: '#1b1c22', edge: '#8a5a34' }); nameP.position.set(-4.5, 9.4, -11.4);
 { box(OF, plastic('#7a4a2a'), -3, 3.55, -3.8, 7, .35, 2.6); box(OF, wood, -3, 1.8, -2.75, 6.8, 3.2, .2);
   box(OF, dark, 5, 7, -11.4, 9.4, 6, .4); box(OF, plastic('#3a4a66', { emissive: '#2a3a56', ei: .5 }), 5, 7, -11.15, 8.8, 5.4, .1, { cast: false });
   for (const [dx, dy] of [[-2.2, 1.3], [2.2, 1.3], [-2.2, -1.3], [2.2, -1.3]]) { box(OF, plastic('#9fd0ff', { emissive: '#9fd0ff', ei: .5 }), 5 + dx, 7 + dy, -11.05, 3.8, 2.2, .06, { cast: false }); sph(OF, plastic('#c68a5e'), 5 + dx, 7 + dy - .1, -11.0, .42); box(OF, plastic('#3d7cc9'), 5 + dx, 7 + dy - .75, -11.0, 1.1, .5, .1, { cast: false }); } }
 const tcam = board(OF, 'TEACHER CAMERAS', 8, 1.3, { bg: '#d8262a', ink: '#ffffff' }); tcam.position.set(5, 11.0, -11.3);
 // ------------------------------------------------------------ the street (Mom drives over)
 street1(); const momCar = car('st', -30, -2.6, '#6a3fa8', 90);
-const schoolAhead = board(sets.st, 'SCHOOL', 6, 2, { bg: '#fff6e0', ink: '#b8322a' }); schoolAhead.position.set(10, 7, -12);
-{ for (const dx of [-2.6, 2.6]) box(sets.st, wood, 10 + dx, 3, -12.1, .35, 6.2, .3); }
+const schoolAhead = board(sets.st, 'SCHOOL', 6, 2, { bg: '#fff6e0', ink: '#b8322a' }); schoolAhead.position.set(3, 9.5, -12);
+{ for (const dx of [-2.6, 2.6]) box(sets.st, wood, 3 + dx, 4.3, -12.1, .35, 8.8, .3); }
 // ------------------------------------------------------------ cast
 const B = hero();
 const mom = person('mom', { skin: '#c68a5e', shirt: '#e86aa0', shirtStyle: 'cardigan', shirt2: '#f4f1ea', pants: '#3d5f8f', shoes: '#f4f1ea', hair: 'long', hairColor: '#4a2a1a', scale: 1.0 });
@@ -229,8 +229,8 @@ const myCard = standee('cls', 'B'), bellCard = standee('cls', 'bell');
 // ------------------------------------------------------------ action
 const SEAT = [1.2, -4], blinkFrom = (t0, t1, face = 'smile') => { const out = []; for (let t = t0; t < t1 - .25; t += .9) out.push(sit({ t, face }), sit({ t: t + .55, face: 'sleep' })); return out; };
 act(B, [...hidden('cls', SEAT, 0, L(0)), sit({ t: L(0), face: 'smile' }), sit({ t: L(1), face: 'surprised', arms: 'stretch' }), sit({ t: W(1, 'texts') + .5, face: 'worried' }),
-  put('cls', L(2), [-.6, -6.4], 15), { t: L(2), do: 'sad', face: 'sad' }, { t: W(2, 'cardboard'), do: 'point', face: 'grin', yaw: 55 },
-  { t: L(3), do: 'reach', face: 'determined', yaw: 70 }, { t: W(3, 'sneaked') - .1, do: 'walk', path: [[-9, -5]], speed: 8 },
+  put('cls', L(2), [-4.2, .6], 15), { t: L(2), do: 'sad', face: 'sad' }, { t: W(2, 'cardboard'), do: 'point', face: 'grin', yaw: 55 },
+  { t: L(3), do: 'reach', face: 'determined', yaw: 70 }, { t: W(3, 'sneaked') - .1, do: 'walk', path: [[-10, 1]], speed: 8 },
   put('fld', W(3, 'outside'), [-3, -2], 20), { t: W(3, 'outside'), do: 'cheer', face: 'grin' }, gone(L(4)),
   put('fld', L(5), [-2.6, -3], 30), { t: L(5), do: 'reachup', face: 'laugh' }, { t: W(5, 'after'), do: 'cheer', face: 'grin' },
   put('fld', L(6), [-4.2, -2], 70), { t: L(6), do: 'idle', face: 'smile' }, { t: W(6, 'bell'), do: 'gasp', face: 'surprised' }, gone(L(7)),
@@ -240,6 +240,7 @@ act(B, [...hidden('cls', SEAT, 0, L(0)), sit({ t: L(0), face: 'smile' }), sit({ 
 act(mom, [...hidden('home', [-2.6, -5.6], 15, W(1, 'boom')), sit({ t: W(1, 'boom'), face: 'surprised', arms: 'hold' }), sit({ t: W(1, 'texts'), face: 'determined', arms: 'hold' }),
   sit({ t: L(4), face: 'hopeful', arms: 'hold' }), sit({ t: W(4, 'texted'), face: 'grin', arms: 'hold' }), gone(L(5)),
   put('home', L(10), [-2.6, -5.6], 25), sit({ t: L(10), face: 'grin', arms: 'hold' }), sit({ t: W(11, 'said'), face: 'surprised', arms: 'hold' }),
+  put('st', L(12), [8.6, .6], -35), { t: L(12), do: 'point', face: 'determined' },
   put('cls', W(12, 'found') - .1, [-.6, -6.2], 0), { t: W(12, 'found') - .1, do: 'gasp', face: 'surprised' },
   put('fld', W(12, 'caught') - .1, [4.4, -1], -60), { t: W(12, 'caught') - .1, do: 'point', face: 'determined' }, gone(L(13))]);
 act(gran, [...hidden('home', [9, -5.4], -80, W(10, 'grandma') - .2), { t: W(10, 'grandma') - .2, do: 'walk', path: [[4.2, -5.6]], speed: 6, endYaw: -15 },
@@ -254,7 +255,7 @@ const class2 = (a, x) => act(a, [...hidden('cls', [x, -5.4], 0, L(0)), sit({ t: 
 class2(kid, -5.2); class2(kid2, 7.4);
 // the cardboard copies: [object, from, to, x, y, z, yaw]
 const cards = [
-  [myCard, W(2, 'cardboard'), L(3), 3.2, 0, -5.4, -.2],
+  [myCard, W(2, 'cardboard'), L(3), -.8, 0, .6, -.45],
   [myCard, W(3, 'put') + .45, L(5), 1.2, -.15, -3.7, 0], [myCard, W(7, 'principal'), L(9), 1.2, -.15, -3.7, 0],
   [myCard, W(10, 'proud'), W(12, 'found') - .1, 1.2, -.15, -3.7, 0], [myCard, W(12, 'found') - .1, W(12, 'caught') - .1, 2.0, 0, -4.6, -.25],
   [bellCard, W(7, 'cardboard'), L(9), -6.8, 0, -8.6, .2], [bellCard, W(12, 'found') - .1, W(12, 'caught') - .1, -4.6, 0, -5, .3],
@@ -279,7 +280,7 @@ function tick(tt, s) {
   for (const [g, a, b, x, y, z, yaw] of cards) { if (!win(tt, a, b)) continue; g.visible = true; g.position.set(x, y, z); g.rotation.set(0, yaw, 0);
     g.scale.setScalar(Math.max(.05, backOut(clamp((tt - a) / .3, 0, 1)))); }
   // carried to the chair while he says "put it in my chair"
-  if (win(tt, L(3), slideT + .45)) { const u = easeIO(clamp((tt - slideT) / .45, 0, 1)); myCard.visible = true; myCard.scale.setScalar(1); myCard.position.set(lerp(3.2, 1.2, u), 1.6 * Math.sin(PI * u), lerp(-5.4, -3.7, u)); myCard.rotation.set(0, lerp(-.2, 0, u), 0); }
+  if (win(tt, L(3), slideT + .45)) { const u = easeIO(clamp((tt - slideT) / .45, 0, 1)); myCard.visible = true; myCard.scale.setScalar(1); myCard.position.set(lerp(-.8, 1.2, u), 1.8 * Math.sin(PI * u), lerp(.6, -3.7, u)); myCard.rotation.set(0, lerp(-.45, 0, u), 0); }
   momPhone.visible = !(tt >= W(12, 'found') - .1 && tt < L(13));
   granPhone.visible = tt >= L(11); princPhone.visible = true;
   let k = -1; for (let i = 0; i < kicks.length; i++) if (tt >= kicks[i]) k = i;
@@ -296,8 +297,8 @@ S(W(1, 'boom') - .05, 'home', { fit: ['mom', famPhoto, couchA], yaw: 8, height: 
 phone('p1', '#e86aa0', 'Mom', 'SIT UP!', 'I can see you');
 S(W(1, 'texts') - .05, 'p1', ins(27), { tag: 'text: sit up' });
 S(L(2), 'cls', { fit: ['B', chalk], yaw: 0, height: 1.6, fov: 46, move: 'push' }, { show: [chalk], tag: 'skip math' });
-S(W(2, 'cardboard') - .05, 'cls', { fit: ['B', anchor('cls', 3.2, 2.9, -5.4, 4.4, 5.6)], yaw: 0, height: 1.0, fov: 42, move: 'push' }, { tag: 'cardboard copy' });
-S(L(3), 'cls', { fit: ['B', deskA, anchor('cls', 2.4, 3.2, -4.6, 6, 6)], yaw: -10, height: 1.8, fov: 44, move: 'push' }, { tag: 'into my chair' });
+S(W(2, 'cardboard') - .05, 'cls', { fit: ['B', anchor('cls', -.8, 2.9, .6, 4.4, 5.6)], yaw: 0, height: 1.6, fov: 42, move: 'push' }, { tag: 'cardboard copy' });
+S(L(3), 'cls', { fit: ['B', deskA, anchor('cls', -.4, 3.2, -1.4, 6, 6)], yaw: -10, height: 1.8, fov: 44, move: 'push' }, { tag: 'into my chair' });
 S(W(3, 'outside') - .03, 'fld', { fit: ['B', court], yaw: 6, height: 1.8, fov: 46, move: 'push' }, { tag: 'playing ball' });
 S(L(4), 'home', { fit: ['mom', couchA, famPhoto], yaw: -8, height: 1.8, fov: 46, move: 'push' }, { show: [famPhoto], tag: 'Mom watches' });
 S(W(4, 'cardboard') - .1, 'cls', { fit: [deskA, anchor('cls', 1.2, 4.4, -3.7, 3.6, 3.2)], yaw: 0, height: 2.4, fov: 40, move: 'push' }, { tag: 'camera view: cardboard' });
@@ -315,7 +316,7 @@ S(W(10, 'grandma') - .1, 'home', { fit: ['mom', couchA, anchor('home', 6, 3.4, -
 S(L(11), 'home', { fit: ['gran', anchor('home', 4.2, 3.6, -5.6, 4.4, 4.6)], yaw: -10, height: .8, fov: 38, move: 'push' }, { tag: 'Grandma watches' });
 S(W(11, 'said') - .05, 'home', { fit: ['gran', 'mom', say11], yaw: 0, height: 1.6, fov: 46, move: 'push' }, { tag: 'never blinks' });
 S(W(11, 'blinked') + .25, 'cls', { fit: [anchor('cls', 1.2, 4.0, -3.7, 2.8, 2.8)], yaw: 0, height: .6, fov: 34, move: 'push' }, { tag: 'cardboard face, no blink' });
-S(L(12), 'st', { fit: [schoolAhead, anchor('st', 4, 2.6, -2.6, 16, 5, 3)], yaw: 0, height: 2.4, fov: 46, move: 'push' }, { show: [schoolAhead], tag: 'Mom drives to school' });
+S(L(12), 'st', { fit: [schoolAhead, 'mom', anchor('st', 4, 2.6, -2.6, 13, 5, 3)], yaw: 0, height: 2.4, fov: 46, move: 'push' }, { show: [schoolAhead], tag: 'Mom drives to school' });
 S(W(12, 'found') - .1, 'cls', { fit: ['mom', anchor('cls', -4.6, 3.4, -5, 4.6, 6.4), anchor('cls', 2.0, 3.4, -4.6, 4.4, 6)], yaw: 0, height: 1.8, fov: 46, move: 'push' }, { tag: 'two cardboard copies' });
 S(W(12, 'caught') - .1, 'fld', { fit: ['B', 'bell', 'mom', court], yaw: 0, height: 2.0, fov: 48, move: 'push' }, { tag: 'caught playing ball' });
 S(L(13), 'home', { fit: ['gran', anchor('home', 2.4, 3.6, -5.6, 5, 4.8)], yaw: 8, height: .8, fov: 38, move: 'push' }, { tag: 'Grandma watches all day' });

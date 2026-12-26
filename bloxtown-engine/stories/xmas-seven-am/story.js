@@ -169,8 +169,8 @@ function lightString(parent, x0, x1, y, z, step = 1.1) {
   const on = group(parent), off = group(parent);
   box(parent, dark, (x0 + x1) / 2, y + .28, z, x1 - x0, .07, .07, { cast: false });
   let i = 0; for (let x = x0; x <= x1 + .01; x += step, i++) { const c = BULBS[i % 4];
-    sph(on, plastic(c, { emissive: c, ei: 1.6 }), x, y, z, .27, { seg: 8, cast: false }); if (i % 2 === 0) glow(on, x, y, z + .2, 1.7, c).material.opacity = .7;
-    sph(off, plastic('#4a4f5c'), x, y, z, .24, { seg: 8, cast: false }); }
+    sph(on, plastic(c, { emissive: c, ei: 1.6 }), x, y, z, .4, { seg: 8, cast: false }); if (i % 2 === 0) glow(on, x, y, z + .2, 2.6, c).material.opacity = .7;
+    sph(off, plastic('#4a4f5c'), x, y, z, .34, { seg: 8, cast: false }); }
   return { on, off };
 }
 function snow(parent, n = 150, w = 70, h = 22, d = 34, z = 0) {
@@ -189,7 +189,7 @@ const strings = XS.map((x, i) => {
   const tr = xtree(ST, x - 5.2, -13.5, .85), c = lightString(tr, -1.7, 1.7, 2.0, 2.0, .85), e = lightString(tr, -1.0, 1.0, 3.9, 1.5, .8);
   return { on: [a.on, b.on, c.on, e.on], off: [a.off, b.off, c.off, e.off] };
 });
-const flakes = snow(ST);
+const flakes = snow(ST, 120, 80, 20, 24, -17); const flakeG = ST.children[ST.children.length - 1];
 const sign7 = board(ST, '7:00 AM', 7, 2.4, { bg: '#1b1c22', ink: '#35c759', edge: '#5a5a66' }); sign7.position.set(17, 17.5, -19);
 // ------------------------------------------------------------ rooms
 function room2(name, wall, floor) {
@@ -205,7 +205,7 @@ const BR = room2('bed', '#bcd4ef', '#a9774a');
 { box(BR, plastic('#7a4a2a'), 0, 2.4, -8.4, 5.4, 4.4, .4); box(BR, wood, 0, .8, -4.6, 5.0, .9, 8.0); box(BR, white, 0, 1.3, -4.6, 4.8, .5, 7.8); box(BR, white, 0, 1.75, -7.5, 3.4, .5, 1.4);
   box(BR, plastic('#7a4a2a'), 4.8, 1.3, -7.2, 2.2, 2.6, 2.0); }
 const blanket = box(BR, redB, 0, 1.95, -3.0, 4.95, .8, 4.6);
-const clk6 = board(BR, '6:00 AM', 4.2, 1.8, { bg: '#1b1c22', ink: '#ff3a2a', edge: '#5a5a66' }); clk6.position.set(4.9, 4.0, -7.0);
+const clk6 = board(BR, '6:00 AM', 4.2, 1.8, { bg: '#1b1c22', ink: '#ff3a2a', edge: '#5a5a66' }); clk6.position.set(5.4, 4.8, -6.8);
 xtree(BR, 9.5, -8, .8);
 // Mr. Frost's kitchen
 const FK = room2('fk', '#9aaca2', '#8a6a4a');
@@ -216,7 +216,7 @@ table('fk', 4.6, -6, 5.4, 3);
 function mug(parent, s = 1) { const g = group(parent); g.scale.setScalar(s); cyl(g, white, 0, .7, 0, .7, 1.4, { seg: 20 }); cyl(g, plastic('#4a2a18'), 0, 1.42, 0, .6, .04, { seg: 20 }); box(g, white, .85, 1.0, 0, .4, .14, .14); box(g, white, .85, .45, 0, .4, .14, .14); box(g, white, 1.03, .72, 0, .14, .7, .14);
   const steam = [0, 1, 2].map((i) => sph(g, plastic('#ffffff', { transparent: true, opacity: .65 }), -.25 + i * .25, 1.9, 0, .16, { seg: 8, cast: false })); g.userData.steam = steam; return g; }
 const tableMug = mug(FK, 1.1); tableMug.position.set(4.0, 2.52, -5.6);
-const milk = group(FK, 6.0, 2.52, -5.8); box(milk, white, 0, .9, 0, 1.1, 1.8, 1.1); box(milk, plastic('#2f6fd8'), 0, .7, .57, 1.12, .7, .04, { cast: false }); { const t = box(milk, white, 0, 1.95, 0, 1.1, .6, .6); t.rotation.x = PI / 4; }
+const milk = group(FK, 6.0, 2.52, -5.8); box(milk, white, 0, .9, 0, 1.1, 1.8, 1.1); box(milk, new THREE.MeshBasicMaterial({ map: canvasTex(128, 80, (c, w, h) => { c.fillStyle = '#2f6fd8'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.font = '800 46px Poppins'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('MILK', w / 2, h / 2 + 3); }) }), 0, .7, .57, 1.12, .7, .04, { cast: false }); { const t = box(milk, white, 0, 1.95, 0, 1.1, .6, .6); t.rotation.x = PI / 4; }
 { const m = plastic('#6a4a7a', { rough: .9 }); box(FK, m, -2.6, .7, -6.8, 3.4, 1.0, 2.6); box(FK, m, -2.6, 2.6, -8.1, 3.4, 3.4, .6); for (const s of [-1, 1]) box(FK, m, -2.6 + s * 1.9, 1.5, -6.9, .5, 1.6, 2.8); }
 box(FK, plastic('#b8574a', { rough: .95 }), 3.4, .06, -2.6, 8, .08, 5, { cast: false });   // the rug
 // my living room on Christmas Day
@@ -232,9 +232,10 @@ const mom = person('mom', { skin: '#c68a5e', shirt: '#d8262a', shirtStyle: 'card
 const dad = person('dad', { skin: '#c68a5e', shirt: '#2f5a3a', shirtStyle: 'hoodie', pants: '#3a3a44', shoes: '#2a2a2e', hair: 'short', hairColor: '#3b2a20', scale: 1.06 });
 const kid = person('kid', { skin: 'light', shirt: '#2f6fd8', shirtStyle: 'hoodie', pants: '#3a3a44', shoes: '#e4e4ea', hair: 'long', hairColor: '#e0b040', scale: .8 });
 const kid2 = person('kid2', { skin: 'brown', shirt: '#e8782a', shirtStyle: 'stripes', shirt2: '#f4f1ea', pants: '#3d5f8f', shoes: '#e4e4ea', hair: 'curly', hairColor: '#1a120c', scale: .8 });
-const held = group(frost.armR.k, 0, -1.3, .5); { const m = mug(held, .75); m.position.y = -.5; held.userData.mug = m; }
-const bMug = group(B.armR.k, 0, -1.4, .55); { const m = mug(bMug, .8); m.position.y = -.5; }
-const toy = group(frost.armR.k, 0, -1.4, .6); { box(toy, plastic('#d8262a'), 0, 0, 0, 1.4, .5, .7); box(toy, plastic('#2f6fd8'), -.2, .4, 0, .7, .4, .6); for (const x of [-.45, .45]) for (const z of [-.4, .4]) cyl(toy, dark, x, -.3, z, .24, .16, { seg: 10 }).rotation.x = PI / 2; }
+const held = group(frost.armR.k, 0, -1.2, .6); held.rotation.x = 1.6; { const m = mug(held, .75); m.position.y = -.5; held.userData.mug = m; }
+const bMug = group(B.armR.k, 0, -1.3, .6); bMug.rotation.x = 1.6; { const m = mug(bMug, .8); m.position.y = -.5; }
+const glass = group(frost.armR.k, 0, -1.2, .65); glass.rotation.x = 1.6; { const g = group(glass, 0, -.5, 0); cyl(g, plastic('#ffffff'), 0, .55, 0, .42, 1.1, { seg: 18 }); cyl(g, plastic('#bfe4ff', { transparent: true, opacity: .55 }), 0, 1.22, 0, .46, .24, { seg: 18 }); }
+const toy = group(frost.armR.k, 0, -1.4, .6); toy.rotation.x = 1.3; { box(toy, plastic('#d8262a'), 0, 0, 0, 1.4, .5, .7); box(toy, plastic('#2f6fd8'), -.2, .4, 0, .7, .4, .6); for (const x of [-.45, .45]) for (const z of [-.4, .4]) cyl(toy, dark, x, -.3, z, .24, .16, { seg: 10 }).rotation.x = PI / 2; }
 // ------------------------------------------------------------ action
 const lie = (o) => ({ do: 'fall', face: 'sleep', ...o });
 act(B, [...hidden('bed', [0, -6.2], 0, L(1)), sit({ t: L(1), legsOut: true, face: 'sleep' }), sit({ t: W(1, 'open') + .1, legsOut: true, face: 'surprised' }),
@@ -257,12 +258,12 @@ town(mom, [19, -8], 30); town(dad, [15, -6], 45, 'grin'); town(kid, [22, -4], 10
 const boom = W(1, 'boom'), woke = W(3, 'woke'), seven = W(11, 'seven'), mineOut = W(10, 'dark');
 const darkNow = (i, tt) => {
   if (tt >= seven) return false;
-  if (tt >= boom && tt < L(3)) return i !== 0 && tt >= boom + (5 - i) * .55;
+  if (tt >= boom && tt < L(3)) return i !== 0 && tt >= boom + .2 + Math.max(0, 3 - i) * .7;
   if (tt < woke) return false;
-  if (tt < L(8)) return i >= 3;
+  if (tt < L(8)) return i >= 2;
   return i !== 0 || tt >= mineOut + .15;
 };
-const times = [0, boom, ...[5, 4, 3, 2].map((i) => boom + (5 - i) * .55), L(3), woke, L(8), mineOut + .15, seven].sort((a, b) => a - b);
+const times = [0, boom, ...[0, 1, 2].map((k) => boom + .2 + k * .7), L(3), woke, L(8), mineOut + .15, seven].sort((a, b) => a - b);
 houses.forEach((h, i) => windowLight(h, i === 1 ? [[0, 0], [L(3), 1], [W(9, 'snoring'), 0], [seven, 1]] : times.map((t) => [t, darkNow(i, t + .001) ? 0 : 1])));
 const lalala = bubble('fk', 'LA LA LA', 1.2, 7.4, -3.8, 3.4, W(9, 'sang'), W(9, 'snoring') - .1);
 const zzz = bubble('fk', 'Z Z Z', -.9, 7.2, -5.6, 2.6, W(9, 'snoring'), L(11));
@@ -275,18 +276,18 @@ function tick(tt, s) {
   clk6.visible = show.includes(clk6); mine.visible = show.includes(mine);
   sign7.visible = sign7.visible && tt >= seven - .05;
   strings.forEach((h, i) => { if (!h) return; let d = darkNow(i, tt); if (i === 0 && tt >= L(10) && tt < mineOut + .15) d = Math.floor(tt * 7) % 3 === 0; for (const g of h.on) g.visible = !d; for (const g of h.off) g.visible = d; });
-  flakes(tt);
+  flakes(tt); flakeG.visible = !show.includes(sign7);
   const awake = tt >= W(7, 'drank') && tt < W(9, 'took');
   held.visible = awake || (tt >= L(6) && tt < L(7)); tableMug.visible = !held.visible && !(tt >= W(9, 'took') && tt < L(12));
   bMug.visible = win(tt, W(9, 'took'), W(9, 'gave'));
-  milk.position.set(...(win(tt, W(9, 'gave'), L(10)) ? [-1.2, 2.3, -5.2] : [6.0, 2.52, -5.8]));
+  glass.visible = win(tt, W(9, 'gave'), W(9, 'snoring') - .2);
   toy.visible = tt >= W(12, 'frost') - .1;
   for (const m of [held.userData.mug, tableMug]) m.userData.steam.forEach((b, i) => { b.position.y = 1.7 + ((tt * .9 + i * .33) % 1) * .9; });
   blanket.visible = !(tt >= L(4) && tt < L(9));
 }
 const S = shooter(tick);
-const N_ = { look: 'night' }, IN = { look: 'interior' };
-const street3 = { pos: [46, 17, 14], look: [-4, 6, -20], pos2: [43, 16, 12], look2: [-4, 6, -20], fov: 46 };
+const N_ = { look: 'night' }, IN = { look: 'day' };
+const street3 = { fit: [anchor('st', -2, 7, -19, 62, 14, 5)], yaw: 66, height: 9, fov: 46, move: 'push' };
 const bedA = anchor('bed', .4, 3.6, -5, 8.6, 5.6, 2), tableA = anchor('fk', 1, 3.8, -5.6, 9, 6.6, 1);
 S(0, 'st', street3, { ...N_, tag: 'hook: the lit street' });
 S(W(0, 'wakes') - .1, 'bed', { fit: [clk6, anchor('bed', 0, 3.4, -5.4, 5.6, 5)], yaw: 0, height: 1.6, fov: 44, move: 'push' }, { ...IN, show: [clk6], tag: 'awake before seven' });
@@ -309,7 +310,7 @@ S(W(9, 'sang') - .05, 'fk', { fit: ['B', 'frost', lalala], yaw: 0, height: 1.6, 
 S(W(9, 'snoring') - .05, 'fk', { fit: ['frost', zzz], yaw: -8, height: .6, fov: 38, move: 'push' }, { ...IN, tag: 'snoring' });
 S(L(10), 'fk', { fit: [anchor('fk', 3.4, 1.4, -2.6, 8, 3.4, 4), zzz], yaw: 0, height: 6, fov: 44, move: 'push' }, { ...IN, tag: 'asleep on his rug' });
 S(W(10, 'before') - .1, 'st', { fit: [anchor('st', 24, 7, -20, 17, 13, 2)], yaw: -14, height: 2, fov: 40, move: 'push' }, { ...N_, tag: 'my house flickers out' });
-S(L(11), 'st', { fit: [sign7, anchor('st', 20, 6, -18, 20, 12, 2)], yaw: 0, height: 2, fov: 46, move: 'push' }, { ...N_, show: [sign7], tag: 'seven: lights back' });
+S(L(11), 'st', { fit: [sign7, anchor('st', 20, 6, -18, 20, 12, 2)], yaw: 0, height: 2, fov: 46, move: 'push' }, { look: 'dusk', show: [sign7], tag: 'seven: lights back' });
 S(W(11, 'whole') - .05, 'st', { fit: ['mom', 'dad', 'kid', 'kid2', anchor('st', 17, 5, -13, 10, 8, 2)], yaw: 18, height: 2.6, fov: 46, move: 'push' }, { look: 'morning', tag: 'perfect Christmas' });
 S(L(12), 'fk', { fit: [anchor('fk', 3.4, 1.4, -2.6, 8, 3.4, 4), clk6pm], yaw: 0, height: 4.5, fov: 46, move: 'push' }, { ...IN, show: [clk6pm], tag: 'slept until dinner' });
 S(W(12, 'frost') - .1, 'lr', { fit: ['frost', mine, anchor('lr', 0, 3.2, -6, 12, 6, 2)], yaw: 0, height: 2.4, fov: 46, move: 'push' }, { ...IN, show: [mine], tag: 'Frost opened my presents' });
@@ -318,7 +319,7 @@ S(L(13), 'bed', { on: 'B', at: 'chest', size: 'full', zoom: 1.0, side: 0, move: 
 // ------------------------------------------------------------ sound effects
 cue(0, 'wind', { db: -14, dur: 4 });
 cue(W(1, 'open'), 'cloth', { db: -12 });
-for (let k = 0; k < 5; k++) cue(boom + k * .55, 'tap', { db: -8, rate: .7 });
+for (let k = 0; k < 3; k++) cue(boom + .2 + k * .7, 'tap', { db: -8, rate: .7 });
 cue(woke, 'ding', { db: -9, rate: 1.4 }); cue(W(4, 'dark'), 'wind', { db: -12, dur: 2 });
 cue(W(7, 'coffee'), 'clink', { db: -10 }); cue(W(9, 'took'), 'clink', { db: -9 }); cue(W(9, 'gave'), 'plate', { db: -12 });
 cue(W(9, 'snoring'), 'dog_pant', { db: -14, rate: .6, dur: 1.2 }); cue(W(10, 'lay'), 'cloth', { db: -11 }); cue(mineOut + .15, 'tap', { db: -7, rate: .6 });
