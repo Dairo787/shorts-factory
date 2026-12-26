@@ -1,0 +1,20 @@
+[
+ {
+  "name": "records-2026-12-26.tar.gz",
+  "made": "2026-12-26T05:37:16+00:00",
+  "bytes": 267462,
+  "sha256": "76caf7b1b4e423c3eb259dfdaa461fe285ea5d207ef1987a17c3d2059c10287e",
+  "run": "51903890228",
+  "artifact": "maintenance-backup-monthly",
+  "recovery_test": "passed"
+ },
+ {
+  "name": "project-2026-12-26.bundle",
+  "made": "2026-12-26T05:37:16+00:00",
+  "bytes": 397416837,
+  "sha256": "fa2c2838aae82ee3273c63d498f6937f3ae2b04d2bf70467e59b91633bab3b72",
+  "run": "51903890228",
+  "artifact": "maintenance-backup-monthly",
+  "recovery_test": "passed"
+ }
+]
