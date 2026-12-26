@@ -1,0 +1,371 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 9,
+ "takes": [
+  {
+   "dur": 67.218,
+   "wps": 4.0,
+   "wer": 0.007,
+   "gap": 0.66,
+   "runon": [
+    "name on it. Mom and"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.37,
+   "heard": "In this town, you can only open a Christmas present if you guess what is inside it. Guess wrong, and boom. The present grows legs and walks away until next Christmas. Last year, I guessed wrong on two little boxes that barked, and they both walked away. So this year, I practiced all December by shaking every box in the house. On Christmas morning, I guessed Mom's gift was socks, and the box popped open. Then I guess Dad's gift was a football, and that one popped open too. I kept winning until I found a giant box with no name on it. Mom and Dad said they did not buy it, and so did Grandpa, who forgets everything. I shook it, and something inside barked in a very deep voice. It was one of the little boxes from last year, and a year is long enough for a puppy to get huge. So I guessed a giant puppy, the lid flew off, and a dog as big as a car licked my face. Then Grandpa slapped his head and said those two boxes were his presence to me. I was still hugging my dog when something knocked on the front door. It was the other box, and it had grown even bigger than the first one. Grandpa tried to help me, forgot what was inside, and shouted that it was a goldfish. That guess was wrong, so the box walked away again. Next Christmas, the puppy in that box is going to be as big as our house. So tell me, would you open a box that big?",
+   "seed": 1000,
+   "gen_s": 390.0,
+   "rtf": 5.8,
+   "tempo": 0.93,
+   "duration": 73.3,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 68.187,
+   "wps": 3.95,
+   "wer": 0.007,
+   "gap": 0.66,
+   "runon": [
+    "name on it. Mom and",
+    "was a goldfish. That guess"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6699999999999999,
+   "heard": "In this town, you can only open a Christmas present if you guess what is inside it. Guess wrong? And boom, the present grows legs and walks away until next Christmas. Last year I guessed wrong on two little boxes that barked, and they both walked away. So this year, I practiced all December by shaking every box in the house. On Christmas morning, I guessed Mom's gift was socks, and the box popped open, then I guess Dad's gift was a football. And that one popped open too. I kept winning until I found a giant box with no name on it. Mom and Dad said they did not buy it, and so did Grandpa, who forgets everything. I shook it, and something inside barked in a very deep voice. It was one of the little boxes from last year, and a year is long enough for a puppy to get huge. So I guessed a giant puppy, the lid flew off, and a dog as big as a car licked my face. Then Grandpa slapped his head and said those two boxes were his presence to me. I was still hugging my dog when something knocked on the front door. It was the other box, and it had grown even bigger than the first one. Grandpa tried to help me, forgot what was inside, and shouted that it was a goldfish that guess was wrong. So the box walked away again, next Christmas, the puppy in that box is going to be as big as our house. So tell me, would you open a box that big?",
+   "seed": 1001,
+   "gen_s": 544.9,
+   "rtf": 7.99,
+   "tempo": 0.943,
+   "duration": 73.32,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 65.128,
+   "wps": 4.13,
+   "wer": 0.011,
+   "gap": 0.82,
+   "runon": [
+    "name on it. Mom and",
+    "the first one. Grandpa tried"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.71,
+   "heard": "In this town, you can only open a Christmas present if you guess what is inside it. Guess wrong? And boom, the present grows legs and walks away until next Christmas. Last year I guessed wrong on two little boxes that barked, and they both walked away. So this year, I practiced all December by shaking every box in the house. On Christmas morning, I guess mom's gift was socks, and the box popped open. Then I guess dad's gift was a football, and that one popped open too. I kept winning until I found a giant box with no name on it. Mom and Dad said they did not buy it and so did Grandpa who forgets everything. I shook it and something inside barked in a very deep voice. It was one of the little boxes from last year and a year is long enough for a puppy to get huge. So I guessed a giant puppy the lid flew off and a dog as big as a car licked my face. Then Grandpa slapped his head and said those two boxes were his presence to me. I was still hugging my dog when something knocked on the front door. It was the other box and it had grown even bigger than the first one. Grandpa tried to help me, forgot what was inside, and shouted that it was a goldfish, that guess was wrong, so the box walked away again. Next Christmas, the puppy in that box is going to be as big as our house. So tell me, would you open a box that big?",
+   "seed": 1002,
+   "gen_s": 522.4,
+   "rtf": 8.02,
+   "tempo": 0.92,
+   "duration": 71.82,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 68.234,
+   "wps": 3.94,
+   "wer": 0.004,
+   "gap": 0.96,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.04,
+   "heard": "In this town, you can only open a Christmas present if you guess what is inside it. Guess wrong and boom, the present grows legs and walks away until next Christmas. Last year, I guessed wrong on two little boxes that barked and they both walked away. So this year, I practiced all December by shaking every box in the house. On Christmas morning, I guessed mom's gift was socks and the box popped open. Then I guessed dad's gift was a football and that one popped open too. I kept winning until I found a giant box with no name on it. Mom and Dad said they did not buy it, and so did Grandpa, who forgets everything. I shook it, and something inside barked in a very deep voice. It was one of the little boxes from last year, and a year is long enough for a puppy to get huge. So I guessed a giant puppy, the lid flew off, and a dog as big as a car licked my face. Then Grandpa slapped his head and said those two boxes were his presence to me. I was still hugging my dog when something knocked on the front door. It was the other box, and it had grown even bigger than the first one. Grandpa tried to help me, forgot what was inside and shouted that it was a goldfish. That guess was wrong, so the box walked away again. Next Christmas, the puppy in that box is going to be as big as our house. So tell me, would you open a box that big?",
+   "seed": 1003,
+   "gen_s": 389.3,
+   "rtf": 5.7,
+   "tempo": 0.944,
+   "duration": 73.29,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 67.705,
+   "wps": 3.97,
+   "wer": 0.011,
+   "gap": 0.72,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.10999999999999999,
+   "heard": "In this town, you can only open a Christmas present if you guess what is inside it. Guess wrong, and boom, the present grows legs and walks away until next Christmas. Last year I guessed wrong on two little boxes that barked and they both walked away. So this year I practiced all December by shaking every box in the house. On Christmas morning, I guessed Mom's gift was socks and the box popped open. Then I guessed Dad's gift was a football and that one popped open too. I kept winning until I found a giant box with no name on it. Mom and Dad said they did not buy it. it. And so did Grandpa, who forgets everything. I shook it, and something inside barked in a very deep voice. It was one of the little boxes from last year, and a year is long enough for a puppy to get huge. So I guessed a giant puppy, the lid flew off and the dog as big as a car licked my face. Then Grandpa slapped his head and said those two boxes were his presence to me. I was still hugging my dog when something knocked on the front door. It was the other box, and it had grown even bigger than the first one. Grandpa tried to help me, forgot what was inside and shouted that it was a goldfish. That guess was wrong, so the box walked away again. Next Christmas, the puppy in that box is going to be as big as our house. So tell me, would you open a box that big?",
+   "seed": 1004,
+   "gen_s": 576.2,
+   "rtf": 8.51,
+   "tempo": 0.936,
+   "duration": 73.35,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 69.197,
+   "wps": 3.89,
+   "wer": 0.019,
+   "gap": 0.76,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.19,
+   "heard": "In this town, you can only open a Christmas present if you guess what is inside it. Guess wrong and boom, the present grows legs and walks away until next Christmas. Last year, I guess wrong on two little boxes that barked and they both walked away. So this year, I practiced all December by shaking every box in the house. On Christmas morning, I guess mom's gift was socks and the box popped open. Then I guess dad's gift was a football and that one popped open too. I kept winning until I found a giant box with no name on it. But mom and dad said they did not buy it, and so did Grandpa, who forgets everything. I shook it, and something inside barked in a very deep voice. It was one of the little boxes from last year, and a year is long enough for a puppy to get huge, so I guessed a giant puppy, the lid flew off, and a dog as big as a car licked my face. Then Grandpa slapped his head, and said those two boxes were his presence to me. I was still hugging my dog when something knocked on the front door. It was the other box, and it had grown even bigger than the first one. Grandpa tried to help me forgot what was inside, and shouted that it was a goldfish. That guess was wrong, so the box walked away again. Next Christmas, the puppy in that box is going to be as big as our house, so tell me. Would you open a box that big?",
+   "seed": 1005,
+   "gen_s": 341.6,
+   "rtf": 4.94,
+   "tempo": 0.957,
+   "duration": 73.3,
+   "faults": [
+    "hard pause inside a sentence: 'and the' at 20.65 s, 330 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 65.03,
+   "wps": 4.14,
+   "wer": 0.004,
+   "gap": 0.5,
+   "runon": [
+    "name on it. Mom and"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.33999999999999997,
+   "heard": "In this town, you can only open a Christmas present if you guess what is inside it. Guess wrong, and boom, the present grows legs and walks away until next Christmas. Last year I guessed wrong on two little boxes that barked, and they both walked away. So this year, I practiced all December by shaking every box in the house. On Christmas morning, I guessed mom's gift was socks, and the box popped open, then I guessed dad's gift was a football, and that one popped open too. I kept winning until I found a giant box with no name on it. Mom and Dad said they did not buy it, and so did Grandpa, who forgets everything. I shook it, and something inside barked in a very deep voice. It was one of the little boxes from last year, and a year is long enough for a puppy to get huge. So I guessed a giant puppy. The lid flew off, and a dog as big as a car licked my face. Then Grandpa slapped his head and said those two boxes were his presence to me. I was still hugging my dog when something knocked on the front door. It was the other box, and it had grown even bigger than the first one. Grandpa tried to help me, forgot what was inside, and shouted that it was a goldfish. That guess was wrong, so the box walked away again. Next Christmas, the puppy in that box is going to be as big as our house. So tell me, would you open a box that big?",
+   "seed": 1006,
+   "gen_s": 327.3,
+   "rtf": 5.03,
+   "tempo": 0.92,
+   "duration": 71.72,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 67.636,
+   "wps": 3.98,
+   "wer": 0.004,
+   "gap": 0.64,
+   "runon": [
+    "name on it. Mom and"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.33999999999999997,
+   "heard": "In this town, you can only open a Christmas present if you guess what is inside it, guess wrong, and boom, the present grows legs and walks away until next Christmas. Last year I guessed wrong on two little boxes that barked and they both walked away. So this year, I practiced all December by shaking every box in the house. On Christmas morning I guessed Mom's gift was socks and the box popped open. Then I guessed Dad's gift was a football and that one popped open too. I kept winning until I found a giant box with no name on it. Mom and Dad said they did not buy it and so did Grandpa who forgets everything. I shook it and something inside barked in a very deep voice. It was one of the little boxes from last year and a year is long enough for a puppy to get huge. So I guessed a giant puppy, the lid flew off and a dog as big as a car licked my face. Then Grandpa slapped his head and said those two boxes were his presence to me, I was still hugging my dog when something knocked on the front door. It was the other box and it had grown even bigger than the first one. Grandpa tried to help me, forgot what was inside, and shouted that it was a goldfish. That guess was wrong, so the box walked away again. Next Christmas, the puppy in that box is going to be as big as our house. So tell me, would you open a box that big?",
+   "seed": 1007,
+   "gen_s": 520.9,
+   "rtf": 7.7,
+   "tempo": 0.935,
+   "duration": 73.35,
+   "faults": [
+    "sentences run together: 'again. Next' at 66.59 s, pause 10 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.06,
+   "wps": 3.95,
+   "wer": 0.004,
+   "gap": 0.56,
+   "runon": [
+    "name on it. Mom and",
+    "as our house. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.64,
+   "heard": "In this town, you can only open a Christmas present if you guess what is inside it. Guess wrong, and boom, the present grows legs and walks away until next Christmas. Last year, I guessed wrong on two little boxes that barked and they both walked away. So this year, I practiced all December by shaking every box in the house. On Christmas morning, I guessed mom's gift was socks, and the box popped open. Then I guessed dad's gift was a football, and that one popped open too. I kept winning until I found a giant box with no name on it. Mom and Dad said they did not buy it, and so did Grandpa, who forgets everything. I shook it, and something inside barked in a very deep voice. It was one of the little boxes from last year, and a year is long enough for a puppy to get huge. So I guessed a giant puppy. The lid flew off, and a dog as big as a car licked my face. Then Grandpa slapped his head and said those two boxes were his presence to me. I was still hugging my dog when something knocked on the front door. It was the other box, and it had grown even bigger than the first one. Grandpa tried to help me, forgot what was inside, and shouted that it was a goldfish, that guess was wrong, so the box walked away again. Next Christmas, the puppy in that box is going to be as big as our house, so tell me, would you open a box that big?",
+   "seed": 1008,
+   "gen_s": 556.8,
+   "rtf": 8.18,
+   "tempo": 0.941,
+   "duration": 73.34,
+   "faults": [
+    "sentences run together: 'house. So' at 70.14 s, pause 10 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 66.103,
+   "wps": 4.07,
+   "wer": 0.015,
+   "gap": 0.6,
+   "runon": [
+    "name on it. Mom and"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.44999999999999996,
+   "heard": "In this town, you can only open a Christmas present if you guess what is inside it. Guess wrong, and boom, the present grows legs and walks away until next Christmas. Last year, I guess wrong on two little boxes that barked, and they both walked away. So this year I practiced all December by shaking every box in the house. On Christmas morning, I guess mom's gift was socks, and the box popped open. Then I guess dad's gift was a football, and that one popped open too. I kept winning until I found a giant box with no name on it. Mom and Dad said they did not buy it, and so did Grandpa, who forgets everything. I shook it, and something inside barked in a very deep voice. It was one of the little boxes from last year, and a year is long enough for a puppy to get huge, so I guessed a giant puppy, the lid flew off, and a dog as big as a car licked my face. Then Grandpa slapped his head and said those two boxes were his presence to me. I was still hugging my dog when something knocked on the front door, it was the other box, and it had grown even bigger than the first one. Grandpa tried to help me, forgot what was inside, and shouted that it was a goldfish. That guess was wrong, so the box walked away again. Next Christmas, the puppy in that box is going to be as big as our house. So tell me, would you open a box that big?",
+   "seed": 1009,
+   "gen_s": 389.6,
+   "rtf": 5.89,
+   "tempo": 0.92,
+   "duration": 72.88,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 65.262,
+   "wps": 4.12,
+   "wer": 0.007,
+   "gap": 0.7,
+   "runon": [
+    "who forgets everything. I shook"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.37,
+   "heard": "In this town, you can only open a Christmas present if you guess what is inside it. Guess wrong and boom, the present grows legs and walks away until next Christmas. Last year, I guessed wrong on two little boxes that barked and they both walked away. So this year I practiced all December by shaking every box in the house. On Christmas morning, I guessed Mom's gift was socks and the box popped open. Then I guess Dad's gift was a football and that one popped open too. I kept winning until I found a giant box with no name on it. Mom and Dad said they did not buy it and so did Grandpa, who forgets everything I shook it, and something inside barked in a very deep voice. It was one of the little boxes from last year, and a year is long enough for a puppy to get huge. So I guessed a giant puppy the lid flew off, and a dog as big as a car licked my face. Then Grandpa slapped his head and said those two boxes were his presence to me. I was still hugging my dog when something knocked on the front door. It was the other box, and it had grown even bigger than the first one. Grandpa tried to help me, forgot what was inside, and shouted that it was a goldfish. That guess was wrong so the box walked away again. Next Christmas, the puppy in that box is going to be as big as our house. So tell me, would you open a box that big?",
+   "seed": 1010,
+   "gen_s": 416.0,
+   "rtf": 6.37,
+   "tempo": 0.92,
+   "duration": 71.97,
+   "faults": [
+    "sentences run together: 'everything. I' at 32.39 s, pause 20 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 66.653,
+   "wps": 4.04,
+   "wer": 0.007,
+   "gap": 0.7,
+   "runon": [
+    "name on it. Mom and"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.37,
+   "heard": "In this town, you can only open a Christmas present if you guess what is inside it. Guess wrong and boom, the present grows legs and walks away until next Christmas. Last year, I guessed wrong on two little boxes that barked and they both walked away. So this year, I practiced all December by shaking every box in the house. On Christmas morning, I guessed mom's gift was socks and the box popped open. Then I guess dad's gift was a football and that one popped open too. I kept winning until I found a giant box with no name on it. Mom and Dad said they did not buy it, and so did Grandpa, who forgets everything. I shook it, and something inside barked in a very deep voice. It was one of the little boxes from last year, and a year is long enough for a puppy to get huge. So I guessed a giant puppy, the lid flew off, and a dog as big as a car licked my face. Then Grandpa slapped his head and said those two boxes were his presence to me. I was still hugging my dog when something knocked on the front door. It was the other box, and it had grown even bigger than the first one. Grandpa tried to help me, forgot what was inside, and shouted that it was a goldfish. That guess was wrong, so the box walked away again. Next Christmas, the puppy in that box is going to be as big as our house. So tell me, would you open a box that big?",
+   "seed": 1011,
+   "gen_s": 397.3,
+   "rtf": 5.96,
+   "tempo": 0.922,
+   "duration": 73.32,
+   "faults": [
+    "hard pause inside a sentence: 'Mom and' at 29.52 s, 320 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 65.952,
+   "wps": 4.08,
+   "wer": 0.007,
+   "gap": 0.72,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.07,
+   "heard": "In this town you can only open a Christmas present if you guess what is inside it. Guess wrong and boom the present grows legs and walks away until next Christmas. Last year I guessed wrong on two little boxes that barked and they both walked away. So this year I practiced all December by shaking every box in the house. On Christmas morning I guess mom's gift was socks and the box popped open. Then I guess dad's gift was a football and that one popped open too. I kept winning until I found a giant box with no name on it. Mom and Dad said they did not buy it, and so did Grandpa, who forgets everything. I shook it, and something inside barked in a very deep voice. It was one of the little boxes from last year, and a year is long enough for a puppy to get huge. So I guessed a giant puppy, the lid flew off, and a dog as big as a car licked my face. Then Grandpa slapped his head and said those two boxes were his presents to me. I was still hugging my dog when something knocked on the front door. It was the other box, and it had grown even bigger than the first one. Grandpa tried to help me forgot what was inside and shouted that it was a goldfish. That guess was wrong, so the box walked away again. Next Christmas, the puppy in that box is going to be as big as our house. So tell me, would you open a box that big?",
+   "seed": 1012,
+   "gen_s": 531.6,
+   "rtf": 8.06,
+   "tempo": 0.92,
+   "duration": 72.72,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 65.496,
+   "wps": 4.11,
+   "wer": 0.004,
+   "gap": 0.46,
+   "runon": [
+    "name on it. Mom and",
+    "the first one. Grandpa tried"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.64,
+   "heard": "In this town, you can only open a Christmas present if you guess what is inside it, guess wrong, and boom, the present grows legs and walks away until next Christmas. Last year, I guessed wrong on two little boxes that barked, and they both walked away. So this year, I practiced all December by shaking every box in the house. On Christmas morning, I guessed mom's gift was socks, and the box popped open. Then I guessed dad's gift was a football, and that one popped open too? I kept winning until I found a giant box with no name on it. Mom and Dad said they did not buy it, and so did Grandpa who forgets everything. I shook it, and something inside barked in a very deep voice. It was one of the little boxes from last year, and a year is long enough for a puppy to get huge. So I guessed a giant puppy, the lid flew off, and a dog as big as a car licked my face. Then Grandpa slapped his head and said those two boxes were his presence to me. I was still hugging my dog when something knocked on the front door. It was the other box, and it had grown even bigger than the first one. Grandpa tried to help me, forgot what was inside, and shouted that it was a goldfish. That guess was wrong, so the box walked away again. Next Christmas, the puppy in that box is going to be as big as our house. So tell me, would you open a box that big?",
+   "seed": 1013,
+   "gen_s": 499.1,
+   "rtf": 7.62,
+   "tempo": 0.92,
+   "duration": 72.22,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 66.529,
+   "wps": 4.04,
+   "wer": 0.007,
+   "gap": 0.6,
+   "runon": [
+    "name on it. Mom and",
+    "who forgets everything. I shook",
+    "very deep voice. It was",
+    "to get huge. So I",
+    "licked my face. Then Grandpa",
+    "presents to me. I was",
+    "the front door. It was",
+    "the first one. Grandpa tried"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.4699999999999998,
+   "heard": "In this town, you can only open a Christmas present if you guess what is inside it, guess wrong and boom, the present grows legs and walks away until next Christmas. Last year I guessed wrong on two little boxes that barked and they both walked away. So this year, I practiced all December by shaking every box in the house. On Christmas morning, I guessed Mom's gift was socks, and the box popped open. Then I guessed Dad's gift was a football, and that one popped open too. I kept winning until I found a giant box with no name on it. mom and dad said they did not buy it and so did grandpa who forgets everything I shook it and something inside barked in a very deep voice it was one of the little boxes from last year and a year is long enough for a puppy to get huge so I guess a giant puppy the lid flew off and a dog as big as a car licked my face then grandpa slapped his head and said those two boxes were his presence to me I was still hugging my dog when something knocked on the front door it was the other box and it had grown even bigger than the first one grandpa tried to help me, forgot what was inside and shouted that it was a goldfish. That guess was wrong, so the box walked away again. Next Christmas, the puppy in that box is going to be as big as our house. So tell me, would you open a box that big?",
+   "seed": 1014,
+   "gen_s": 550.8,
+   "rtf": 8.28,
+   "tempo": 0.92,
+   "duration": 73.35,
+   "faults": [
+    "sentences run together: 'voice. It' at 37.85 s, pause 0 ms (min 30)",
+    "sentences run together: 'huge. So' at 42.59 s, pause 10 ms (min 30)",
+    "sentences run together: 'face. Then' at 47.8 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I was' at 52.85 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 67.287,
+   "wps": 4.0,
+   "wer": 0.004,
+   "gap": 0.76,
+   "runon": [
+    "in the house. On Christmas",
+    "name on it. Mom and"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.64,
+   "heard": "In this town, you can only open a Christmas present if you guess what is inside it, guess wrong, and boom, the present grows legs and walks away until next Christmas. Last year, I guessed wrong on two little boxes that barked, and they both walked away. So this year, I practiced all December by shaking every box in the house on Christmas morning. I guessed Mom's gift was socks, and the box popped open. Then I guessed Dad's gift was a football, and that one popped open too. I kept winning until I found a giant box with no name on it. Mom and Dad said they did not buy it, and so did Grandpa, who forgets everything. I shook it, and something inside barked in a very deep voice. It was one of the little boxes from last year, and a year is long enough for a puppy to get huge. So I guessed a giant puppy, the lid flew off, and a dog as big as a car licked my face. Then Grandpa slapped his head and said, those two boxes were his presence to me. I was still hugging my dog when something knocked on the front door. It was the other box, and it had grown even bigger than the first one. Grandpa tried to help me, forgot what was inside, and shouted that it was a goldfish. That guess was wrong, so the box walked away again. Next Christmas, the puppy in that box is going to be as big as our house. So tell me, would you open a box that big?",
+   "seed": 1015,
+   "gen_s": 410.8,
+   "rtf": 6.11,
+   "tempo": 0.931,
+   "duration": 73.29,
+   "faults": [
+    "sentences run together: 'house. On' at 18.17 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  }
+ ],
+ "kept": 1003,
+ "tempo": 0.944,
+ "duration": 73.29,
+ "wps_overall": 3.67,
+ "flagged": []
+}
