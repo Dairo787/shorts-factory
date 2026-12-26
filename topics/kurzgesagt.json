@@ -176,7 +176,7 @@
    "idea": "Compress every ocean, lake, river, and cloud into one sphere and place it beside Earth. The payoff is the shock that almost all of our planet’s water is salt water, and the usable part is tiny.",
    "hook": "If all Earth’s water became one ball…",
    "subarea": "Earth / scale comparison",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -189,6 +189,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2026-12-26T05:04:22+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T05:14:18+00:00",
+     "status": "in_production",
+     "note": "video earth-water-ball"
     }
    ]
   },

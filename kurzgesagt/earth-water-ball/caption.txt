@@ -1,0 +1,12 @@
+If every drop of water on Earth were rolled into one ball, how big would it be?
+
+Sources:
+USGS Water Science School, "All water on Earth: a sphere placed over a dry globe" (all water about 1,385 km across; liquid fresh water 272.8 km, 99 per cent groundwater; fresh water in lakes and rivers 56.2 km, 93,113 km3): https://www.usgs.gov/media/files/all-water-earth-a-sphere-placed-over-a-dry-globe
+USGS, "How much water is there on, in, and above the Earth?" (about 860 miles / 1,385 km; 1,386,000,000 km3; includes the water in living things): https://water.usgs.gov/edu/gallery/watercyclekids/global-water-volume.html
+USGS Water Science School, "Where is Earth's Water?" (over 96 per cent in the oceans; 68.7 per cent of fresh water in ice and glaciers; data from Shiklomanov 1993): https://www.usgs.gov/special-topics/water-science-school/science/where-earths-water
+NASA Science, "Earth: Facts" (equatorial diameter 12,756 km): https://science.nasa.gov/earth/facts/
+Data behind the USGS figures: I. Shiklomanov, "World fresh water resources", in P. H. Gleick (ed.), Water in Crisis, Oxford University Press, 1993.
+Earth vs the water ball: 12,756 / 1,385 = 9.2 times wider.
+By volume: (12,756 / 1,385) cubed = about 781 times bigger.
+Lake-and-river balls to fill the all-water ball: 1,386,000,000 / 93,113 km3 = about 14,900, rounded to 15,000.
+"Barely a dot": 12,756 / 56.2 = Earth is about 227 times wider than the lake-and-river ball; the pictures are drawn to true scale (the smallest dot is drawn slightly larger so it can be seen).
