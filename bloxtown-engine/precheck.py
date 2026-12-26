@@ -314,11 +314,21 @@ def one_frame(path, t):
     return np.frombuffer(p.stdout, np.uint8).astype(np.float32)
 
 
+def caption_starts(words):
+    """When each caption appears: the same rule as capS in engine/bt.js."""
+    out = []
+    for i, w in enumerate(words):
+        end = min(words[i + 1]['s'], w['e'] + .35) if i + 1 < len(words) else w['e'] + .4
+        out.append(min(w['s'], max(out[-1] + .1 if out else 0, end - .12)) if end - w['s'] < .07 else w['s'])
+    return out
+
+
 def check_captions(v):
     short, bad = [], []
-    for w, n in zip(v.words, v.words[1:] + [None]):
-        end = min(n['s'], w['e'] + .35) if n else w['e'] + .4
-        if end - w['s'] < 1 / 30: short.append(f"\"{w['w']}\" at {w['s']:.1f} s")
+    starts = caption_starts(v.words)
+    for i, w in enumerate(v.words):
+        end = min(starts[i + 1], w['e'] + .35) if i + 1 < len(v.words) else w['e'] + .4
+        if end - starts[i] < 1 / 30: short.append(f"\"{w['w']}\" at {w['s']:.1f} s")
         if len(w['w'].strip('",.;:!?')) > 16: bad.append(f"caption \"{w['w']}\" is too long for one line")
     if not hasattr(v, 'no_caption'): return bad + ['the picture was not read: captions not verified']
     # a word the aligner gave no time is a known small flaw of the approved videos: a few are a note, many are a fault

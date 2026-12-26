@@ -881,12 +881,16 @@ function activeShot(t) { let s = shots[0]; for (const x of shots) if (x.t <= t) 
 
 // ------------------------------------------------------------ captions: one spoken word at a time
 const capEl = $('cap'), vig = $('vig'), flashEl = $('flash'), fadeEl = $('fade'), gradeEl = $('c');
+// a word the aligner gave (almost) no time would never be seen: its caption starts earlier (only the caption, not at())
+const capS = [];
+words.forEach((w, i) => { const nx = words[i + 1], end = nx ? Math.min(nx.s, w.e + .35) : w.e + .4;
+  capS.push(end - w.s < .07 ? Math.min(w.s, Math.max(i ? capS[i - 1] + .1 : 0, end - .12)) : w.s); });
 function caption(t) {
-  let w = null;
-  for (let i = 0; i < words.length; i++) { const x = words[i], nx = words[i + 1]; const end = nx ? Math.min(nx.s, x.e + .35) : x.e + .4; if (t >= x.s - .02 && t < end) { w = x; break; } }
+  let w = null, ws = 0;
+  for (let i = 0; i < words.length; i++) { const x = words[i]; const end = i + 1 < words.length ? Math.min(capS[i + 1], x.e + .35) : x.e + .4; if (t >= capS[i] - .02 && t < end) { w = x; ws = capS[i]; break; } }
   const txt = w ? w.w.replace(/[",.;:!?]+$/g, '').replace(/^["]+/, '') : '';
   if (capEl.textContent !== txt) capEl.textContent = txt;
-  const k = w ? clamp((t - w.s) / .07, 0, 1) : 1; capEl.style.transform = `translate(-50%,-50%) scale(${.86 + .14 * k})`;
+  const k = w ? clamp((t - ws) / .07, 0, 1) : 1; capEl.style.transform = `translate(-50%,-50%) scale(${.86 + .14 * k})`;
 }
 
 // ------------------------------------------------------------ frame
