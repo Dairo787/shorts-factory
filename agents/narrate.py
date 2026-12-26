@@ -9,7 +9,7 @@
 Port of the 'jessica' profile in voice-lab/narrator.py (Jessica now on JESSICA_MODEL; other voices: inworld-tts-2, BALANCED),
 speakingRate 1.0, 48 kHz (the 'mark' profile for stick-figure and motion-graphics is identical except the voice), the whole script read in one request per chunk (the engine's own pauses); chunks split only
 at <pause s> markers, blank lines and 1800 characters; 0.45 s between chunks, 0.65 s after a blank line, 0.4 s tail;
--16 LUFS. Not ported: the Mac's whisper word check. Script: one sentence per line.
+-16 LUFS (Jessica: -14). Not ported: the Mac's whisper word check. Script: one sentence per line.
 The key comes only from the environment (a GitHub secret); it is never written anywhere.
 """
 from __future__ import annotations
@@ -19,9 +19,11 @@ from pathlib import Path
 VOICE, MODEL, DELIVERY, SR, SPEED = 'Jessica', 'inworld-tts-2', 'BALANCED', 48000, 1.0
 PAUSE = {'sentence': 0.45, 'paragraph': 0.65, 'tail': 0.4}
 JESSICA_MODEL = 'inworld-tts-1.5-max'  # owner's pick 2026-12-25 (audition clip 12), default delivery
-# owner's pick 2026-12-25 (audition E): 4% deeper at the same length, warmer, compressed; volume stays -16 LUFS
-JESSICA_SOUND = ('asetrate=48000*0.96,aresample=48000,atempo=1.0417,equalizer=f=160:t=q:w=1:g=3,equalizer=f=350:t=q:w=1:g=-1.5,'
-                 'acompressor=threshold=-20dB:ratio=3:attack=10:release=150,')
+# owner's pick 2026-12-26 (audition B2, "full radio DJ"): 4% deeper at the same length, heavy radio compression
+JESSICA_SOUND = ('asetrate=48000*0.96,aresample=48000,atempo=1.0417,highpass=f=70,equalizer=f=120:t=q:w=1:g=6,'
+                 'equalizer=f=500:t=q:w=1:g=-5,equalizer=f=3000:t=q:w=1:g=5,aexciter=amount=2:freq=6000,'
+                 'acompressor=threshold=-30dB:ratio=8:attack=2:release=80:makeup=4,'
+                 'acompressor=threshold=-14dB:ratio=4:attack=1:release=50,asoftclip=type=tanh:threshold=0.8,')
 ONE_TAKE = False  # True (--one-take): ignore <pause> markers and blank lines, so no dead air between takes (owner 2026-12-22)
 EST_WPS = 2.93  # Jessica's measured pace (voices.json, 2026-12-12); used only by `estimate`
 
@@ -145,7 +147,7 @@ def make(vd, estimate=False):
         write_wav(out / 'voice.wav', b''.join(pcm)); (out / 'ESTIMATE').write_text('stand-in timing; CI replaces it\n')
     else:
         raw = out / 'voice.raw.wav'; write_wav(raw, b''.join(pcm))
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', (JESSICA_SOUND if VOICE == 'Jessica' else '') + 'loudnorm=I=-16:TP=-1.5:LRA=11',
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', JESSICA_SOUND + 'loudnorm=I=-14:TP=-1:LRA=11' if VOICE == 'Jessica' else 'loudnorm=I=-16:TP=-1.5:LRA=11',
                         '-ar', str(SR), str(out / 'voice.wav')], check=True)
         raw.unlink(); (out / 'ESTIMATE').unlink(missing_ok=True)
         (out / 'report.json').write_text(json.dumps(dict(voice=VOICE, model=voice_settings()[0], delivery_mode=voice_settings()[1], speed=SPEED,
