@@ -94,11 +94,17 @@ class Desk:
         """Something only the owner may decide. The same proposal is never made twice, also not after a no."""
         pid = hashlib.sha256(json.dumps([action, sorted(targets)]).encode()).hexdigest()[:8]
         box = proposals()
-        if any(p['id'] == pid for p in box): return
-        box.append({'id': pid, 'agent': self.agent, 'action': action, 'targets': targets, 'title': title, 'why': why, 'risk': risk,
-                    'undo': undo, 'status': 'open', 'created': iso(NOW)})
+        old = next((p for p in box if p['id'] == pid), None)
+        if old and old['status'] != 'open': return
+        for p in box:  # an open one that asks for less of the same is out of date
+            if p['status'] == 'open' and p['action'] == action and set(p['targets']) < set(targets):
+                p.update(status='replaced', decided=iso(NOW), by=pid)
+                self.log('propose', f"{p['title']}: replaced by a newer proposal", 'done', proposal=p['id'])
+        if not old:
+            box.append({'id': pid, 'agent': self.agent, 'action': action, 'targets': targets, 'title': title, 'why': why, 'risk': risk,
+                        'undo': undo, 'status': 'open', 'created': iso(NOW)})
+            self.log('propose', title, 'waiting for the owner', why=why, undo=undo, proposal=pid)
         save_proposals(box)
-        self.log('propose', title, 'waiting for the owner', why=why, undo=undo, proposal=pid)
 
     def quarantine(self, paths: list[str], why: str, approved=False) -> list[str]:
         """Move files aside, never delete them. Protected files are refused, whoever asks."""
@@ -578,6 +584,8 @@ def selftest() -> None:
         decide('nope', '', ''); assert (ROOT / 'notes/odd.dat').exists()
         decide(proposals()[0]['id'], '', ''); assert not (ROOT / 'notes/odd.dat').exists() and proposals()[0]['status'] == 'done'
         decide(proposals()[0]['id'], '', '')                                             # a second yes does nothing
+        d.propose('mark', ['a'], 'Mark a', 'w', 'low', 'u'); d.propose('mark', ['a', 'b'], 'Mark a and b', 'w', 'low', 'u')
+        assert [p['status'] for p in proposals()] == ['done', 'replaced', 'open']       # the newer question takes over
         for r in rows(HERE / 'quarantine/manifest.jsonl'): decide('', '', r['id'])
         assert (ROOT / 'notes/odd.dat').read_text() == 'notes/odd.dat' and (ROOT / 'low-poly/.DS_Store').exists()
         log = rows(HERE / 'activity.jsonl')
