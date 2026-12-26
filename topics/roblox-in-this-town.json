@@ -1663,6 +1663,106 @@
      "note": "added from batch owner-2026-12-24"
     }
    ]
+  },
+  {
+   "id": "roblox-in-this-town-0067",
+   "title": "In This Town, Santa Checks If You've Been Good Every Single Day",
+   "idea": "One kid tries to behave perfectly all December, but discovers Santa has been watching something completely different.",
+   "hook": "In this town, Santa Checks If You've Been Good Every Single Day.",
+   "subarea": "christmas",
+   "status": "in_production",
+   "created": "2026-12-26T06:03:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-christmas-2026-12-26"
+   },
+   "history": [
+    {
+     "at": "2026-12-26T06:03:47+00:00",
+     "status": "in_production",
+     "note": "owner Christmas batch, video xmas-santa-checks"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0068",
+   "title": "In This Town, Everyone Gets Their Christmas Presents Based on How Much They Spent on Others",
+   "idea": "One boy buys everyone expensive gifts but receives nothing himself.",
+   "hook": "In this town, Everyone Gets Their Christmas Presents Based on How Much They Spent on Others.",
+   "subarea": "christmas",
+   "status": "in_production",
+   "created": "2026-12-26T06:03:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-christmas-2026-12-26"
+   },
+   "history": [
+    {
+     "at": "2026-12-26T06:03:47+00:00",
+     "status": "in_production",
+     "note": "owner Christmas batch, video xmas-spent"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0069",
+   "title": "In This Town, Christmas Is Cancelled If Anyone Wakes Up Before 7 AM",
+   "idea": "One excited kid wakes up early and accidentally puts the entire town's Christmas at risk.",
+   "hook": "In this town, Christmas Is Cancelled If Anyone Wakes Up Before 7 AM.",
+   "subarea": "christmas",
+   "status": "in_production",
+   "created": "2026-12-26T06:03:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-christmas-2026-12-26"
+   },
+   "history": [
+    {
+     "at": "2026-12-26T06:03:47+00:00",
+     "status": "in_production",
+     "note": "owner Christmas batch, video xmas-seven-am"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0070",
+   "title": "In This Town, Everyone Must Invite a Stranger to Christmas Dinner",
+   "idea": "One family invites a mysterious old man, who seems to know everything about them.",
+   "hook": "In this town, Everyone Must Invite a Stranger to Christmas Dinner.",
+   "subarea": "christmas",
+   "status": "in_production",
+   "created": "2026-12-26T06:03:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-christmas-2026-12-26"
+   },
+   "history": [
+    {
+     "at": "2026-12-26T06:03:47+00:00",
+     "status": "in_production",
+     "note": "owner Christmas batch, video xmas-stranger"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0071",
+   "title": "In This Town, You Can Only Open Presents If You Guess What's Inside",
+   "idea": "One kid keeps guessing correctly until he receives a present that nobody remembers buying.",
+   "hook": "In this town, You Can Only Open Presents If You Guess What's Inside.",
+   "subarea": "christmas",
+   "status": "in_production",
+   "created": "2026-12-26T06:03:47+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-christmas-2026-12-26"
+   },
+   "history": [
+    {
+     "at": "2026-12-26T06:03:47+00:00",
+     "status": "in_production",
+     "note": "owner Christmas batch, video xmas-guess"
+    }
+   ]
   }
  ]
 }
