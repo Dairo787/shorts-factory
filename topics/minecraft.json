@@ -762,7 +762,7 @@
    "idea": "Show snow blocks accumulating on a roof in clear steps, each layer heavier than the last. The payoff is the peak line sagging only after the final pile lands.",
    "hook": "A bare roof sits under falling snow cubes with a test label at the top of frame.",
    "subarea": "Escalating physics tests",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -780,6 +780,16 @@
      "at": "2026-12-20T21:14:59+00:00",
      "status": "unused",
      "note": "direction 2026-12-20: kept; anchor on real roof snow-load limits from building codes or official guidance; real numbers only"
+    },
+    {
+     "at": "2026-12-26T16:04:04+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T16:04:25+00:00",
+     "status": "rejected",
+     "note": "generic made-up roof with no named real test; its guideline-step shape near-duplicates How Thick Ice Must Be and the icebreaker ice limits; a sagging-peak payoff would be an invented result"
     }
    ]
   },
@@ -915,6 +925,16 @@
      "at": "2026-12-20T21:14:59+00:00",
      "status": "unused",
      "note": "direction 2026-12-20: kept; anchor on a real named zipline and how its cable is strung; sources first"
+    },
+    {
+     "at": "2026-12-26T16:04:25+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-26T16:04:32+00:00",
+     "status": "unused",
+     "note": "put back for the next run: needs a named zipline first; minecraft-0030 taken out of order for a structures subject after two machine/transport videos"
     }
    ]
   },
@@ -951,7 +971,7 @@
    "idea": "A real bridge deck assembles itself over a river while tiny block vehicles keep moving underneath, with each segment dropping in, bouncing, and locking into place. The payoff is the last span sliding in just as the traffic lane opens through the completed crossing.",
    "hook": "First frame: half a bridge is already hanging over the river, and the next piece is midair.",
    "subarea": "famous buildings, structures and infrastructure",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -964,6 +984,16 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-26T16:04:32+00:00",
+     "status": "reserved",
+     "note": "taken for production (out of order, format rotation)"
+    },
+    {
+     "at": "2026-12-26T16:17:41+00:00",
+     "status": "in_production",
+     "note": "video bridge-raised-its-road"
     }
    ]
   },
