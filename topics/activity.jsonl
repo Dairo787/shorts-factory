@@ -880,3 +880,5 @@
 {"at": "2026-12-27T15:25:17+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0016 \"The Day A Whale Got Stranded In A City Street\" -> in_production", "topic": "stick-figure-0016"}
 {"at": "2026-12-27T15:25:17+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0013 \"Why Do Eggs Spin But Water Stops Them\" -> unused", "topic": "stick-figure-0013"}
 {"at": "2026-12-27T15:25:17+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0015 \"Why Clouds Sometimes Look Heavy Enough To Touch\" -> unused", "topic": "stick-figure-0015"}
+{"at": "2026-12-27T15:04:41+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0009 \"How Fast Does Your Blood Make A Full Loop?\" -> reserved", "topic": "kurzgesagt-0009"}
+{"at": "2026-12-27T15:25:50+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0009 \"How Fast Does Your Blood Make A Full Loop?\" -> in_production", "topic": "kurzgesagt-0009"}

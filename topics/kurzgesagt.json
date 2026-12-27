@@ -334,7 +334,7 @@
    "idea": "Track a red blood cell through the heart, lungs, and body in a looping path with numbered timing labels. The payoff is a vivid sense of how quickly your circulation can move the oxygen you need.",
    "hook": "How fast does your blood circle you?",
    "subarea": "Human body / how it works",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -347,6 +347,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2026-12-27T15:04:41+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T15:25:50+00:00",
+     "status": "in_production",
+     "note": "video blood-full-loop"
     }
    ]
   },

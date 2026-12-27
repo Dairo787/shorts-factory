@@ -1,0 +1,51 @@
+# 01 Research: blood-full-loop
+
+Topic: kurzgesagt-0009 "How Fast Does Your Blood Make A Full Loop?" (Topic Intelligence queue, reserved 2026-12-27). Area: body (previous two videos: space, body; a second body video in a row is allowed, a third would not be).
+
+## Topic check (step 0)
+The single surprising true thing: at rest, your heart pumps about as much blood every minute as your whole body holds (about 5 litres a minute against about 5 litres of blood), so on average a red blood cell gets all the way round in about a minute; on the way it passes through the heart twice, squeezes through tubes barely wider than itself, and spends only about three quarters of a second in the lungs. A red cell lives about 120 days, so it makes on the order of 170,000 loops. It can be shown: one red disc travelling a figure-eight route (heart, body, heart, lungs, heart), a capillary close-up, a filling-jug comparison, counters. It can be sourced from an open peer-reviewed textbook (OpenStax Anatomy and Physiology 2e, Rice University), the Oxford Companion to the Body, a university physiology atlas (University of Minnesota), a university pulmonary physiology text (Virginia Tech), Harvard BioNumbers entries citing textbooks, a StatPearls chapter (abstract via Europe PMC) and a cancer centre's patient education page. The angle (follow one cell, then ask how long) is the queue's idea; no other creator's video was watched or used.
+
+Topic test (topics/briefs/kurzgesagt.md): one question, stated in L01 in 12 words; the body plus a jump in scale (a 7-8 µm cell, a loop of the whole body, 170,000 loops in a life); one plain rule (the heart pumps about your whole blood volume a minute); more than 3 numbers; a twist (the loop goes through the heart twice; the lung stop lasts under a second); and a loop ending (in the time the video takes, your blood has gone round about once). Not a repeat: "how-much-of-you-is-new" is about cell replacement, not circulation; nothing on circulation in the brief's lists or LOG.md.
+
+## Sources opened (all 2026-12-27)
+- [OS-18.1] OpenStax, Anatomy and Physiology 2e, 18.1 "An Overview of Blood" (tier 2, peer-reviewed open textbook, Rice University): https://openstax.org/books/anatomy-and-physiology-2e/pages/18-1-an-overview-of-blood . "Adult males typically average about 5 to 6 liters of blood." "Females average 4–5 liters."
+- [OS-18.3] OpenStax A&P 2e, 18.3 "Erythrocytes": https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes . Mean diameter "about 7–8 micrometers (µm)"; "Capillary beds are extremely narrow"; erythrocytes "may have to fold in on themselves if they are to make their way through"; "Erythrocytes live up to 120 days in the circulation".
+- [OS-19.1] OpenStax A&P 2e, 19.1 "Heart Anatomy": https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy . "There are two distinct but linked circuits in the human circulation"; "The right ventricle pumps deoxygenated blood into the pulmonary trunk, which leads toward the lungs"; "The left ventricle is the major pumping chamber for the systemic circuit"; the systemic circuit returns deoxygenated blood to the heart.
+- [OS-19.4] OpenStax A&P 2e, 19.4 "Cardiac Physiology": https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology . "the mean CO is 5.25 L/min, with a range of 4.0–8.0 L/min"; in exercise "This would increase CO to approximately 19.5 L/min, 4–5 times the resting rate."
+- [OS-20.1] OpenStax A&P 2e, 20.1 "Structure and Function of Blood Vessels": https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels . "The diameter of a capillary lumen ranges from 5–10 micrometers; the smallest are just barely wide enough for an erythrocyte to squeeze through."
+- [OS-20.2] OpenStax A&P 2e, 20.2 "Blood Flow, Blood Pressure, and Resistance": https://openstax.org/books/anatomy-and-physiology-2e/pages/20-2-blood-flow-blood-pressure-and-resistance . "the velocity (speed) of blood flow decreases dramatically as the blood moves from arteries to arterioles to capillaries. This slow flow rate allows more time for exchange processes to occur." No numeric velocities given.
+- [OX] Hainsworth & Tansey, "Blood circulation", The Oxford Companion to the Body, via Encyclopedia.com (tier 3, edited reference by physiologists): https://www.encyclopedia.com/medicine/encyclopedias-almanacs-transcripts-and-maps/blood-circulation-0 . "The 5 litres of blood contained in the blood vessels of a typical adult at rest complete the circuit in about one minute"; "At rest the cardiac output is typically about 5 litres/min"; it "can increase during exercise to as much as 25 litres/min in fit young people". Read through a fetch tool that returns quotes; quotes were asked for verbatim.
+- [UMN] University of Minnesota, Atlas of Human Cardiac Anatomy, "Cardiovascular Function" (tier 2): https://www.vhlab.umn.edu/atlas/physiology-tutorial/cardiovascular-function.shtml . "Cardiac output in a normal individual at rest ranges between 4 to 6 liters per minute", "during severe exercise the heart may be required to pump three to four times this amount".
+- [SP-BV] Sharma & Sharma, "Physiology, Blood Volume", StatPearls (abstract via Europe PMC, PMID 30252333) (tier 2): https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:30252333&resultType=core&format=json . "the average human adult has nearly 5 liters of circulating blood. Women tend to have a lower blood volume than men."
+- [VT] Binks, Pulmonary Physiology for Pre-Clinical Students, ch. 8 "Perfusion and Diffusion Limitations in Gas Exchange", Virginia Tech (tier 2): https://pressbooks.lib.vt.edu/pulmonaryphysiology/?p=41 . "it takes 0.75 seconds for blood to pass the alveolar surface"; oxygen "equilibrates with alveolar pressures within 0.25 seconds"; in exercise "transit time is reduced".
+- [BN-0.75] Harvard BioNumbers BNID 101731, "typical transit time for erythrocyte in pulmonary capillary" (tier 2 database; cites Nunn, Applied Respiratory Physiology, 1993): https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101731 . "0.75 s", human.
+- [BN-120] Harvard BioNumbers BNID 101706, "Average life span of an erythrocyte" (cites Vander et al., Human Physiology, 2001): https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101706 . "~120 days"; old cells destroyed in spleen and liver and replaced.
+- [MSK] Memorial Sloan Kettering, "Facts About Blood and Blood Cells" (tier 2): https://www.mskcc.org/cancer-care/patient-education/facts-about-blood-and-blood-cells . "The lifespan of a red blood cell is around 120 days." "Red blood cells carry oxygen from your lungs to your tissues."
+
+- [BN-RBC] Harvard BioNumbers BNID 108239, "Red blood cell diameter" (cites T. Ryan Gregory, Cell Size Database): https://bionumbers.hms.harvard.edu/bionumber.aspx?id=108239 . "7.7 µm", human. (Added round 2.)
+- [BN-CAP] Harvard BioNumbers BNID 100795, "Characteristic radius of capillary" (cites Rosen 1967; comment cites PMID 20387977): https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100795 . "~5 µm" radius in mammals; human inner diameter "as small as 3µm". (Added round 2.)
+- [MAU] Mauroy, "Following red blood cells in a pulmonary capillary", ESAIM: Proc. 23 (2008), arXiv:0710.5399 (tier 1, abstract): https://arxiv.org/abs/0710.5399 . The membrane "is highly deformable and allows the cells to go through narrow passages like the capillaries which diameters can be much smaller than red blood cells one." (Added round 2.)
+- [SEER] U.S. National Cancer Institute, SEER Training, "Physiology of Circulation" (tier 2): https://www.training.seer.cancer.gov/anatomy/cardiovascular/blood/physiology.html . "Blood flow is slowest in the capillaries, which allows time for exchange of gases and nutrients." (Added round 2.)
+- [ASU] Arizona State University, Ask a Biologist, "Is blood blue?" (tier 2): https://askabiologist.asu.edu/questions/is-blood-blue . "When more oxygen is attached to hemoglobin, it's brighter red. When less is attached, it's a darker red." (Added round 2.)
+- [OX] (round 2 addition): the same Oxford Companion page also says "The heart is not actually a single pump but, rather, two pumps in series" and "The right ventricle pumps blood to the lungs at relatively low pressure (pulmonary circulation)."
+
+## Could not be opened
+- NCBI Bookshelf (StatPearls "Physiology, Cardiac Output" NBK470455, NBK54473, NBK2263): reCAPTCHA wall. StatPearls blood volume was read as its abstract through Europe PMC instead.
+- Daily Mail / PressReader article quoting a British Heart Foundation nurse ("about a minute"): HTTP 403. Not cited.
+- Michigan State University circulation page (s4.lite.msu.edu): HTTP 503. Not cited.
+- Pearson practice question (lead only, tier 4): not cited.
+- University of Rochester red blood cell page: redirected to a general page without the content. Not cited.
+
+## Conflicts found
+- Popular "how long does a loop take" answers range from about 20 seconds to about a minute (Live Science, Almanac, wellness sites; leads only). The difference is mean circulation (volume divided by flow, about a minute: [OX], and derived from [OS-19.4]/[SP-BV]) against the fastest short routes. We narrate only "on average, about a minute", which [OX] states and our arithmetic reproduces. We do not narrate the 20 s figure.
+- Exercise output: OpenStax 19.5 L/min (4-5 times), UMN 3-4 times, Oxford up to 25 L/min in fit young people. We say "can take about fifteen seconds" (5 L / 19.5 L/min = 15.4 s; at 25 L/min 12 s; at 3 times 5 L/min, 20 s), and show "about 4 times" as a pill.
+- Blood volume: 5-6 L men, 4-5 L women ([OS-18.1]); "nearly 5 L" ([SP-BV]); "5 litres" ([OX]). Narrated only as "about as much as your whole body holds", the pill says "≈ 5 L".
+- Red cell life: "up to 120 days" ([OS-18.3]), "around 120 days" ([MSK]), "~120 days" ([BN-120]). Narrated as "about four months".
+
+## Sensitive points
+- Health: no advice, no disease. Exercise is mentioned only as a cause of faster pumping, from textbooks.
+- No gore: blood shown as flat red discs in tubes, no wounds.
+
+## Open questions (not used)
+- Real blood speeds in the aorta and capillaries (OpenStax gives no numbers; not narrated).
+- The shortest single route time (not narrated).

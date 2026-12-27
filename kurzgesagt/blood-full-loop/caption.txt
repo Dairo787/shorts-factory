@@ -1,0 +1,23 @@
+Follow one red blood cell out of your heart and see how long it takes to come back.
+
+Sources:
+Hainsworth & Tansey, "Blood circulation", The Oxford Companion to the Body (via Encyclopedia.com) (5 litres of blood complete the circuit in about one minute at rest; cardiac output about 5 litres a minute, up to 25 in exercise; the heart is two pumps in series): https://www.encyclopedia.com/medicine/encyclopedias-almanacs-transcripts-and-maps/blood-circulation-0
+OpenStax, Anatomy and Physiology 2e, 18.1 An Overview of Blood (adult blood volume 4 to 6 litres): https://openstax.org/books/anatomy-and-physiology-2e/pages/18-1-an-overview-of-blood
+OpenStax, Anatomy and Physiology 2e, 18.3 Erythrocytes (7 to 8 micrometres; may fold to pass capillaries; live up to 120 days; bright vs darker red): https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes
+OpenStax, Anatomy and Physiology 2e, 19.1 Heart Anatomy (two linked circuits; left side to the body, right side to the lungs): https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy
+OpenStax, Anatomy and Physiology 2e, 19.4 Cardiac Physiology (resting output about 5.25 litres a minute; about 19.5 in exercise, 4 to 5 times rest): https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology
+OpenStax, Anatomy and Physiology 2e, 20.1 and 20.2 (capillaries 5 to 10 micrometres, the smallest barely wide enough for a red cell; flow slows in capillaries): https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels and https://openstax.org/books/anatomy-and-physiology-2e/pages/20-2-blood-flow-blood-pressure-and-resistance
+University of Minnesota, Atlas of Human Cardiac Anatomy, Cardiovascular Function (output 4 to 6 litres a minute at rest, three to four times that in severe exercise): https://www.vhlab.umn.edu/atlas/physiology-tutorial/cardiovascular-function.shtml
+Sharma & Sharma, "Physiology, Blood Volume", StatPearls (adults have nearly 5 litres of blood): https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:30252333&resultType=core&format=json
+National Cancer Institute, SEER Training, Physiology of Circulation (blood flow is slowest in capillaries, which allows time for exchange): https://www.training.seer.cancer.gov/anatomy/cardiovascular/blood/physiology.html
+Binks, Pulmonary Physiology for Pre-Clinical Students, Virginia Tech (0.75 seconds to pass the lung's gas-exchange surface): https://pressbooks.lib.vt.edu/pulmonaryphysiology/?p=41
+Harvard BioNumbers 101731 (red cell transit time in a lung capillary 0.75 s, after Nunn 1993): https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101731
+Harvard BioNumbers 101706 (red cell life span about 120 days): https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101706
+Harvard BioNumbers 108239 and 100795 (red cell diameter 7.7 micrometres; capillary radius about 5 micrometres): https://bionumbers.hms.harvard.edu/bionumber.aspx?id=108239 and https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100795
+Mauroy, "Following red blood cells in a pulmonary capillary", ESAIM: Proceedings 23 (2008) (red cells deform to pass capillaries narrower than themselves): https://arxiv.org/abs/0710.5399
+Memorial Sloan Kettering, Facts About Blood and Blood Cells (red cells live around 120 days and carry oxygen to the tissues): https://www.mskcc.org/cancer-care/patient-education/facts-about-blood-and-blood-cells
+Arizona State University, Ask a Biologist, "Is blood blue?" (more oxygen, brighter red; less oxygen, darker red): https://askabiologist.asu.edu/questions/is-blood-blue
+About a minute per loop: about 5 litres of blood divided by about 5 litres pumped a minute.
+About fifteen seconds in hard exercise: 5 litres divided by about 19.5 litres a minute is 15.4 seconds.
+About four months: 120 days divided by 30.4 days a month is 3.9 months.
+Roughly 170,000 loops: 120 days x 24 hours x 60 minutes = 172,800 minutes, at about one loop a minute.
