@@ -1,7 +1,7 @@
 {
- "at": "2026-12-27T16:37:36+00:00",
- "mode": "daily",
- "run": "52138724816",
+ "at": "2026-12-27T17:06:00+00:00",
+ "mode": "weekly",
+ "run": "52142184010",
  "status": "problem",
  "title": "1 things need attention",
  "findings": [
@@ -9,7 +9,7 @@
    "agent": "inspector",
    "level": "problem",
    "title": "5 failed production runs still need attention",
-   "detail": "203 runs in the last 36 hours, 63 failed, 58 of those have a later good run of the same workflow",
+   "detail": "202 runs in the last 36 hours, 63 failed, 58 of those have a later good run of the same workflow",
    "items": [
     "bloxtown-daily: BloxTown: Fined Every Time You Gossip (gossip-fine) (2026-12-27 12:17 UTC, run 52107225517)",
     "bloxtown-daily: BloxTown daily: failed day (cold read unclear on both topics) (2026-12-27 06:17 UTC, run 52067791831)",
@@ -117,6 +117,14 @@
    "more": 0
   },
   {
+   "agent": "organizer",
+   "level": "ok",
+   "title": "Every video folder is complete and named by the rules",
+   "detail": "",
+   "items": [],
+   "more": 0
+  },
+  {
    "agent": "database",
    "level": "ok",
    "title": "Publishing log has no double posts",
@@ -135,28 +143,172 @@
   {
    "agent": "database",
    "level": "info",
-   "title": "22 topics still say \"in production\" although their video is posted",
+   "title": "26 topics still say \"in production\" although their video is posted",
    "detail": "",
    "items": [
-    "Explainer Atlas: 2",
+    "Explainer Atlas: 3",
     "Poly Jitter: 3",
-    "Cubic Curious: 3",
+    "Cubic Curious: 4",
     "WireFocus: 3",
-    "InfoMotion Daily: 3",
+    "InfoMotion Daily: 4",
     "BloxTown: 6",
-    "StickFolkFacts: 2"
+    "StickFolkFacts: 3"
    ],
+   "more": 0
+  },
+  {
+   "agent": "database",
+   "level": "ok",
+   "title": "Every result record belongs to a posted video",
+   "detail": "",
+   "items": [],
+   "more": 0
+  },
+  {
+   "agent": "database",
+   "level": "info",
+   "title": "10 posted videos have no file on the Releases page",
+   "detail": "",
+   "items": [
+    "dan-koe: busy",
+    "dan-koe: the-signs",
+    "dan-koe: two-jars",
+    "dan-koe: the-ladder",
+    "dan-koe: the-door",
+    "dan-koe: the-empty-chair",
+    "dan-koe: the-machine",
+    "dan-koe: other-windows",
+    "dan-koe: lights-on",
+    "minimalistic-graphics: two-neighbours"
+   ],
+   "more": 0
+  },
+  {
+   "agent": "code",
+   "level": "ok",
+   "title": "Every script can be read by its language",
+   "detail": "",
+   "items": [],
+   "more": 0
+  },
+  {
+   "agent": "code",
+   "level": "ok",
+   "title": "No unused scripts",
+   "detail": "Possibly run by hand or by a cloud writer. Nothing is removed without the owner.",
+   "items": [],
+   "more": 0
+  },
+  {
+   "agent": "code",
+   "level": "info",
+   "title": "5 pairs of scripts are nearly the same",
+   "detail": "Technical debt: a fix in one is easily forgotten in the other.",
+   "items": [
+    "bloxtown-engine/engine/render.mjs and low-poly/engine/render.mjs",
+    "bloxtown-engine/engine/render.mjs and minecraft/engine/render.mjs",
+    "kurzgesagt/engine/render.mjs and low-poly/engine/render.mjs",
+    "kurzgesagt/engine/render.mjs and minecraft/engine/render.mjs",
+    "low-poly/engine/render.mjs and minecraft/engine/render.mjs"
+   ],
+   "more": 0
+  },
+  {
+   "agent": "code",
+   "level": "info",
+   "title": "5 files carry a to-do note",
+   "detail": "",
+   "items": [
+    "bloxtown-engine/engine/vendor/three.module.js: 25",
+    "low-poly/engine/vendor/three.module.js: 25",
+    "minecraft/engine/vendor/three.module.js: 25",
+    "night-parable/stories/the-desk-that-pays/story.js: 7",
+    "night-parable/stories/the-desk-that-pays/timeline.js: 2"
+   ],
+   "more": 0
+  },
+  {
+   "agent": "code",
+   "level": "info",
+   "title": "7 building blocks have a newer version or are unused",
+   "detail": "Updates can break rendering, so they need a test render and the owner.",
+   "items": [
+    "playwright 1.49.1, newest is 1.66.1 (package.json)",
+    "actions/cache v4, newest is v6",
+    "actions/checkout v4, newest is v7",
+    "actions/download-artifact v4, newest is v8",
+    "actions/setup-node v4, newest is v7",
+    "actions/setup-python v5, newest is v7",
+    "actions/upload-artifact v4, newest is v7"
+   ],
+   "more": 0
+  },
+  {
+   "agent": "code",
+   "level": "info",
+   "title": "30 places in the documents name a file that is not in this project",
+   "detail": "Some of these files exist only on the owner's computer.",
+   "items": [
+    "bloxtown-engine/README.md mentions narration/heard.json",
+    "stick-figure/README.md mentions work/scenes.json",
+    "topics/briefs/SOURCES.md mentions channels/explainer-atlas/channel.json",
+    "topics/briefs/SOURCES.md mentions channels/stickfolkfacts/CONTENT-STRATEGY.md",
+    "topics/briefs/SOURCES.md mentions channels/explainer-atlas/CONTENT-STRATEGY.md",
+    "topics/briefs/SOURCES.md mentions roblox-town/TOOLS.md",
+    "topics/briefs/SOURCES.md mentions channels/stickfolkfacts/channel.json",
+    "topics/briefs/SOURCES.md mentions channels/poly-jitter/channel.json",
+    "topics/briefs/SOURCES.md mentions deliveries/ready-to-post/ready.json",
+    "topics/briefs/SOURCES.md mentions channels/poly-jitter/CONTENT-STRATEGY.md",
+    "topics/briefs/SOURCES.md mentions scripts/batch-2026-12-15-topics.md",
+    "topics/briefs/SOURCES.md mentions ai-town/shared/styles.json",
+    "writing-standard/STANDARD.md mentions research/gate-c-calibration-2026-12-05.md",
+    "writing-standard/STANDARD.md mentions research/gate-c-calibration-2026-12-06.md",
+    "writing-standard/STANDARD.md mentions ../.claude/skills/shortform-script/SKILL.md",
+    "writing-standard/STANDARD.md mentions tools/spec_qc.py",
+    "writing-standard/STANDARD.md mentions research/zack-d-films-study.md",
+    "writing-standard/captions.md mentions ../animation-style-tests/REPO-INSPECTION.md",
+    "writing-standard/creative-review.md mentions research/gate-c-calibration-2026-12-05.md",
+    "writing-standard/creative-review.md mentions research/gate-c-calibration-2026-12-06.md",
+    "writing-standard/hooks.md mentions research/zack-d-films-study.md",
+    "writing-standard/hooks.md mentions research/gate-c-calibration-2026-12-06.md",
+    "writing-standard/knowledge-base.md mentions research/gate-c-calibration-2026-12-05.md",
+    "writing-standard/knowledge-base.md mentions research/gate-c-calibration-2026-12-06.md",
+    "writing-standard/narration.md mentions research/zack-d-films-study.md",
+    "writing-standard/narration.md mentions ../voiceover-lab/research/style-profiles.md",
+    "writing-standard/qc-scorecard.md mentions research/gate-c-calibration-2026-12-06.md",
+    "writing-standard/structures.md mentions research/zack-d-films-study.md",
+    "writing-standard/styles/README.md mentions tools/stickfig_breaks.py",
+    "writing-standard/styles/README.md mentions tools/spec_qc.py"
+   ],
+   "more": 0
+  },
+  {
+   "agent": "code",
+   "level": "warn",
+   "title": "1 documents contradict the channel settings",
+   "detail": "",
+   "items": [
+    "bloxtown-engine/README.md: says BloxTown is not posting, but it is live"
+   ],
+   "more": 0
+  },
+  {
+   "agent": "backup",
+   "level": "ok",
+   "title": "Records backup made and restored in a test: 90 files, 480 topics",
+   "detail": "Topics, publishing log, results, captions, channel settings, workflows.",
+   "items": [],
    "more": 0
   }
  ],
  "waiting": [
-  "9d67ca5b",
   "c5addae5",
-  "12f072a4",
   "b98fb888",
-  "bc312490",
   "93358409",
-  "f989f879"
+  "f85f070a",
+  "86f37095",
+  "e7f10a2c",
+  "0b9645d8"
  ],
  "did_not_finish": []
 }

@@ -25,5 +25,14 @@
   "run": "51906486660",
   "artifact": "maintenance-backup-weekly",
   "recovery_test": "passed"
+ },
+ {
+  "name": "records-2026-12-27.tar.gz",
+  "made": "2026-12-27T17:05:59+00:00",
+  "bytes": 299354,
+  "sha256": "4ea2365b7774e6a57276f72d0fbd1fd475994e110624b4387071aed555a6679c",
+  "run": "52142184010",
+  "artifact": "maintenance-backup-weekly",
+  "recovery_test": "passed"
  }
 ]
