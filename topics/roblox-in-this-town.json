@@ -1410,7 +1410,7 @@
    "idea": "One kid becomes obsessed with walking, until he discovers that every step also costs him something.",
    "hook": "In this town, You Get Paid for Every Step You Take.",
    "subarea": "money and competition",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1431,6 +1431,16 @@
      "at": "2026-12-27T06:17:14+00:00",
      "status": "unused",
      "note": "failed day: cold read still unclear after 5 rounds"
+    },
+    {
+     "at": "2026-12-27T18:08:28+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T18:22:37+00:00",
+     "status": "in_production",
+     "note": "video step-pay"
     }
    ]
   },
