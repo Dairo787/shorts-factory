@@ -1,0 +1,33 @@
+# 01 Research: storm-drain-to-the-river
+
+Topic id: motion-graphics-0013. Queue title: "The 7-Step Path Of Rain Through A City Drain" (idea: a raindrop through gutters, pipes, junctions "and a treatment line"; payoff: where stormwater actually goes).
+
+## Topic check
+The queue idea is only half true: in most built-up areas the rain that enters a curb drain is carried by a separate storm sewer straight to a nearby stream or river and is often discharged untreated (EPA), so there is no "treatment line" step. The surprising true thing: the grate on the street often leads straight to the river, and in about 700 US communities the same pipe is also the sewer, so in heavy rain rain and sewage overflow into rivers together; EPA's last national estimate (2004) was about 850 billion gallons a year. It can be shown almost entirely with diagrams and counters: a cross-section of a street drain and its pipe drawing to a stream (how things are built), an acre counter (27,154 gallons per inch of rain, USGS), bars for a city block against woodland (more than 5 times the runoff, EPA), a one-pipe diagram with a treatment plant and an overflow, and a final counter. Sources are federal agencies (EPA, USGS, GAO), most tier 1-2. Not a retelling of another creator's video: the angle and order are ours.
+
+Fit with the brief: one surprising true thing about a piece of technology (city drainage); numbers escalate 27,000 gallons -> five times -> about 700 communities -> 850 billion gallons a year, the reveal in the last line; no repeat of the brief's list or LOG.md (no water or sewer video yet). Variety: the last videos were a lens diagram and an elevator (built/mechanism); this one is a cross-section diagram plus counters, with the flow path as a route.
+
+## Sources opened (all 2026-12-27)
+1. EPA, "Stormwater Discharges from Municipal Sources" (tier 2): https://www.epa.gov/npdes/stormwater-discharges-municipal-sources. MS4s are storm drains, pipes, ditches; polluted runoff is "often discharged, untreated, into local water bodies". (Read through a summarising fetch tool, exact quote requested.)
+2. EPA, "Protecting Water Quality from Urban Runoff", fact sheet EPA 841-F-03-003, February 2003 (tier 2): https://archive.epa.gov/water/test/web/pdf/2007_04_30_nps_toolbox_other_epa_nps_urban_facts.pdf. Read as raw PDF text (pdftotext). "Most developed areas rely on storm drains to carry large amounts of runoff from roofs and paved areas to nearby waterways." Runoff carries pollutants "directly to streams and rivers". Natural landscapes "trap rainwater and snowmelt and allow them to filter slowly into the ground". Impervious surfaces prevent soaking in. "A typical city block generates more than 5 times more runoff than a woodland area of the same size."
+3. USGS Water Science School, "Rain and Precipitation" (tier 2): https://www.usgs.gov/water-science-school/science/rain-and-precipitation. "One inch of rain falling on 1 acre of ground is equal to about 27,154 gallons and weighs about 113 tons." (Summarising tool, exact quote.) The search also surfaced an NDSU extension sheet computing 27,154.29 gallons per acre-inch, and a USGS circular rounding to 27,200 (leads only, not opened). The figure is also simple arithmetic: 43,560 sq ft x 1/12 ft x 7.4805 gal per cu ft = 27,154 gallons (our check).
+4. EPA, "Combined Sewer Overflow Basics" (tier 2): https://www.epa.gov/npdes/combined-sewer-overflow-basics. "In a combined sewer system, both wastewater and stormwater flow through the same pipes." "In dry weather, all wastewater flows to a wastewater treatment plant where it is treated." "During wet weather, stormwater also enters the system ... can overwhelm the system." Outfalls "discharge untreated or partially treated stormwater and wastewater into nearby waterbodies." "Approximately 700 communities in the United States." (Summarising tool, exact quotes.)
+5. EPA, "Combined Sewer Overflows (CSOs)" (tier 2): https://www.epa.gov/npdes/combined-sewer-overflows-csos. One pipe for rainwater runoff, domestic sewage and industrial wastewater; when runoff exceeds capacity, untreated stormwater and wastewater flows into nearby waterbodies.
+6. EPA, Fact Sheet for the 2004 Report to Congress on Impacts and Control of CSOs and SSOs (tier 1 for the estimate, EPA's own report summary): https://www.epa.gov/sites/production/files/2015-10/documents/csosso_rtc_factsheet.pdf. Read as raw PDF text. Single pipe for sewage and storm water; "designed to overflow when collection system capacity is exceeded ... discharges directly to surface waters". 746 communities, 9,348 outfalls, 32 states incl. DC, concentrated in older Northeast and Great Lakes communities. "EPA estimates that about 850 billion gallons of untreated wastewater and storm water are released as CSO each year in the United States." PDF metadata: 2004-08-25.
+7. GAO, "Clean Water Act: EPA Should Track Control of Combined Sewer Overflows and Water Quality Improvements", GAO-23-105285 (tier 2): https://www.gao.gov/products/gao-23-105285. "About 700 U.S. municipalities have such systems." "In EPA's last estimate from 2004, 850 billion gallons of contaminated CSO discharges were released each year." Later control efforts have likely reduced CSOs since then. (Summarising tool, exact quotes.)
+
+## Pages that would not open or were not used
+- https://www3.epa.gov/region1/eco/uep/cso.html redirected to an unrelated page; not used.
+- NYC DEP / NY DEC / NRDC pages (NYC 60 % combined, about 18-20 billion gallons a year, "a tenth of an inch of rain") seen only as search snippets; not opened, not used.
+
+## Conflicts
+- Number of combined-sewer communities: 746 (EPA 2004), about 700 (EPA today, GAO 2023), 772 and 828 in other documents (snippets). Narrate "about 700" (current, two sources).
+- Volume: 850 billion gallons a year is EPA's 2004 estimate and the last national one (GAO). Narrated with the year said aloud ("EPA last estimated ... in 2004") and "about". GAO says volumes have likely fallen since; we do not claim a current figure.
+- Overflow is "untreated or partially treated" (EPA basics); the script says the mix overflows into rivers (EPA 2004: "discharges directly to surface waters") and does not claim every drop is raw.
+- "Often" untreated for separate storm sewers (EPA MS4 page). Some cities treat some stormwater (ponds, filters); the script keeps "often".
+
+## Sensitive points
+Public health: CSOs contain raw sewage. No health advice, no danger claim beyond the sources; the script states only where the water goes and the volume.
+
+## Open questions
+None needed for the script. Not used: health effects, beach closures, costs.

@@ -472,7 +472,7 @@
    "idea": "Show a raindrop entering gutters, pipes, junctions, and a treatment line, with the path drawing itself as each stage appears. The payoff is a concrete view of where stormwater actually goes after it leaves the street.",
    "hook": "One raindrop drops into a curb drain from the first frame.",
    "subarea": "how things are built",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -485,6 +485,16 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-27T14:33:59+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T14:51:14+00:00",
+     "status": "in_production",
+     "note": "video storm-drain-to-the-river"
     }
    ]
   },
