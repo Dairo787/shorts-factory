@@ -828,3 +828,5 @@
 {"at": "2026-12-27T09:17:25+00:00", "agent": "topic-intelligence", "action": "review", "channel": "dan-koe", "message": "kept 29, rejected 0 as duplicates or unusable", "rejected": []}
 {"at": "2026-12-27T09:17:25+00:00", "agent": "topic-intelligence", "action": "save", "channel": "dan-koe", "message": "saved 29 topics; 31 unused now", "batch": "b-20261227-091725"}
 {"at": "2026-12-27T09:17:25+00:00", "agent": "topic-intelligence", "action": "check", "channel": "minimalistic-graphics", "message": "42 unused, 0 reserved, 10 in production, 1 published", "counts": {"unused": 42, "reserved": 0, "in_production": 10, "published": 1, "rejected": 5}}
+{"at": "2026-12-27T09:33:42+00:00", "agent": "topic-intelligence", "action": "status", "channel": "motion-graphics", "message": "motion-graphics-0012 \"Why An Elevator Needs Counterweights Almost Its Own Weight\" -> reserved", "topic": "motion-graphics-0012"}
+{"at": "2026-12-27T09:51:38+00:00", "agent": "topic-intelligence", "action": "status", "channel": "motion-graphics", "message": "motion-graphics-0012 \"Why An Elevator Needs Counterweights Almost Its Own Weight\" -> in_production", "topic": "motion-graphics-0012"}

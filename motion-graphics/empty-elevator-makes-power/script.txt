@@ -1,0 +1,15 @@
+An empty elevator car is lighter than the stack of weights that balances it.
+So why hang more metal on the ropes than the car itself weighs?
+The ropes run over a wheel at the top, with the weights on the far side.
+Take, for example, a car that weighs 1,000 kilograms.
+It is rated to carry another 1,000 kilograms of passengers.
+Engineers size the weights to match the car plus up to half that load.
+In this example, that adds up to 1,500 kilograms of metal.
+Empty, the weights win by 500 kilograms.
+Load it about halfway, and the two sides hang in balance.
+At its full rated load, the car side ends up heavier by the same 500.
+Without the weights, the motor would have to lift all 2,000 kilograms.
+In this example, the weights leave the motor only the difference, at most 500 kilograms.
+But send the empty car up, and the heavier weights are falling.
+The motor now has to brake their fall.
+With a regenerative drive, that braking motor becomes a generator, feeding the building electricity.

@@ -430,7 +430,7 @@
    "idea": "Diagram the elevator car and counterweight on opposite sides of a pulley, then step through the balance as passengers board. The payoff is the mechanical trick that makes the motor work with far less force.",
    "hook": "An elevator car and a counterweight hang on the same cable.",
    "subarea": "how things are built",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -453,6 +453,16 @@
      "at": "2026-12-27T04:49:50+00:00",
      "status": "unused",
      "note": "script failed review: 3 rounds BLOCKED (R1 M1/R3 L12 500 kg stated exactly + M4 rhythm; R2 M4 two numbers in L01, five in script; R3 M1/R3 L01/L03 lost the 13-person scope after the fix)"
+    },
+    {
+     "at": "2026-12-27T09:33:42+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T09:51:38+00:00",
+     "status": "in_production",
+     "note": "video empty-elevator-makes-power"
     }
    ]
   },
