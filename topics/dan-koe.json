@@ -1640,7 +1640,7 @@
    "idea": "A character keeps burning days on distractions until the calendar itself becomes a pile of wasted ash, while another marks each day with one meaningful action. The ending makes time feel like money and shows why the careful path glows brighter.",
    "hook": "A wall calendar flickers as one day at a time turns red.",
    "subarea": "time awareness and discipline",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1653,6 +1653,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-27T03:02:37+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T03:02:41+00:00",
+     "status": "rejected",
+     "note": "too close to one-good-hour (hours going dark vs gold) and proof-on-the-wall (one small win a day on a wall)"
     }
    ]
   },
@@ -1662,7 +1672,7 @@
    "idea": "One home changes with noisy purchases while another improves through repairs, better light, and cleaner systems. The payoff is that the quiet home ends up richer in comfort, function, and peace.",
    "hook": "Two lamps switch on: one over a flashy room, one over a repaired room.",
    "subarea": "home improvement and smart spending",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1675,6 +1685,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-27T03:02:41+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T03:02:44+00:00",
+     "status": "rejected",
+     "note": "too close to the-upgrade-trap and looking-rich (flashy buys vs quiet choice); payoff (comfort, peace) is not instantly visible"
     }
    ]
   },
@@ -1684,7 +1704,7 @@
    "idea": "A person dumps every receipt into a drawer until it becomes too heavy to open, while another sorts theirs immediately and sees the pattern clearly. The ending shows organized records helping control money instead of hiding the problem.",
    "hook": "A drawer cracks open with receipts spilling out under warm light.",
    "subarea": "tracking and financial awareness",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1697,6 +1717,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-27T03:02:45+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T03:20:33+00:00",
+     "status": "in_production",
+     "note": "story the-receipt-drawer"
     }
    ]
   },
@@ -1706,7 +1736,7 @@
    "idea": "A faceless builder returns to the same workbench every night and adds one finished part to a larger project, while nearby clutter never moves. The payoff is the finished object becoming the source of pride, income, or both.",
    "hook": "A half-built object sits on a workbench beside one glowing tool.",
    "subarea": "craft, side projects, and persistence",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1719,6 +1749,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-27T03:02:59+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T03:03:01+00:00",
+     "status": "rejected",
+     "note": "too close to the-toolbox (garage workbench, posted yesterday) and the-second-light (nightly side project)"
     }
    ]
   },
@@ -1728,7 +1768,7 @@
    "idea": "A character takes a shortcut through a dark alley of easy choices and pays for it later in lost money, lost trust, or lost progress. The ending makes the longer road look brighter because it actually arrives somewhere solid.",
    "hook": "A lit path and a dark shortcut split at a street corner.",
    "subarea": "decision-making and ethics",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1741,6 +1781,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-27T03:03:01+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T03:20:33+00:00",
+     "status": "in_production",
+     "note": "story the-shortcut"
     }
    ]
   },
