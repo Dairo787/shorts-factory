@@ -1335,7 +1335,7 @@
    "idea": "Two friends try to communicate without speaking, but the town introduces a new rule.",
    "hook": "In this town, You Get Fined for Gossiping.",
    "subarea": "friends and social life",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1366,6 +1366,16 @@
      "at": "2026-12-27T06:13:11+00:00",
      "status": "unused",
      "note": "failed day: cold read still unclear after 5 rounds"
+    },
+    {
+     "at": "2026-12-27T12:08:08+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T12:16:58+00:00",
+     "status": "in_production",
+     "note": "video gossip-fine"
     }
    ]
   },
