@@ -691,7 +691,7 @@
    "idea": "Show scribes pressing signs into clay in early Mesopotamia and turning records into a system that outlasted the city that made it. The payoff is the birth of writing as a practical tool for trade, taxes, and power.",
    "hook": "A reed stylus marks wet clay in a sunlit courtyard.",
    "subarea": "ancient civilizations",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -704,6 +704,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-27T10:31:14+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T10:31:28+00:00",
+     "status": "rejected",
+     "note": "generic origin topic with no single person, decision or turning point; no verifiable story with stakes (a fact, not a story)"
     }
    ]
   },
@@ -713,7 +723,7 @@
    "idea": "Show grain ships arriving from Egypt and North Africa to feed the city of Rome, with officials controlling the flow. The payoff is how food supply became a political weapon that helped hold the empire together.",
    "hook": "A ship unloads sacks while hungry crowds wait at the dock.",
    "subarea": "ancient civilizations",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -726,6 +736,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-27T10:31:28+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T10:48:46+00:00",
+     "status": "in_production",
+     "note": "video pompey-sailed-into-the-storm"
     }
    ]
   },
