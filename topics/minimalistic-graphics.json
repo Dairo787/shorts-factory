@@ -965,7 +965,7 @@
    "idea": "A figure stands between a blank notebook and a simple tool icon, choosing the notebook. The payoff is that wealth starts as a skill you can explain, practice, and get better at before it ever becomes money.",
    "hook": "Blank notebook beside a simple tool icon.",
    "subarea": "Motivation: earning more through skill",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-20T04:36:30+00:00",
    "source": {
     "provider": "openai",
@@ -978,6 +978,16 @@
      "at": "2026-12-20T04:36:30+00:00",
      "status": "unused",
      "note": "added from batch b-20261220-043630"
+    },
+    {
+     "at": "2026-12-27T04:14:28+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T04:22:02+00:00",
+     "status": "in_production",
+     "note": "video one-line-short"
     }
    ]
   },
