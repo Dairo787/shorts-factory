@@ -935,6 +935,16 @@
      "at": "2026-12-26T16:04:32+00:00",
      "status": "unused",
      "note": "put back for the next run: needs a named zipline first; minecraft-0030 taken out of order for a structures subject after two machine/transport videos"
+    },
+    {
+     "at": "2026-12-27T06:03:19+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T06:03:38+00:00",
+     "status": "unused",
+     "note": "put back for the next run: a third built-block-by-block video in a row (elevator, Bayonne); still needs a named zipline; minecraft-0035 taken out of order for a how-it-works subject"
     }
    ]
   },
@@ -1091,7 +1101,7 @@
    "idea": "A blocky marshalling yard builds itself around a lone railcar, then the track layout sends cars rolling into different lines by slope alone. The payoff is the final car locking into the correct track as the yard reveals its full sorting logic.",
    "hook": "First frame: one railcar sits at the top of a split track maze.",
    "subarea": "machines, inventions and transportation",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1104,6 +1114,16 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-27T06:03:41+00:00",
+     "status": "reserved",
+     "note": "taken out of order for format rotation (how it works after two built-block-by-block videos)"
+    },
+    {
+     "at": "2026-12-27T06:27:47+00:00",
+     "status": "in_production",
+     "note": "video hill-that-sorts-trains"
     }
    ]
   },
