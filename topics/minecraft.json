@@ -1055,7 +1055,7 @@
    "idea": "A self-climbing tower crane builds a taller version of itself as the tower sections stack upward and the top frame lifts to a new level. The payoff is the crane reaching a height that makes the whole site look tiny below it.",
    "hook": "First frame: the crane base is standing alone, with the next mast piece hovering above it.",
    "subarea": "machines, inventions and transportation",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1068,6 +1068,16 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-27T16:03:45+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T16:03:48+00:00",
+     "status": "rejected",
+     "note": "near-duplicate of crane-grows-itself (self-climbing tower crane already made)"
     }
    ]
   },
@@ -1077,7 +1087,7 @@
    "idea": "A spillway gate structure assembles in stages, then water starts rushing through as each moving part locks into place. The payoff is the final gate segment revealing how the structure controls an enormous flow without flooding the rest of the scene.",
    "hook": "First frame: water is already pressing against a half-built dam gate.",
    "subarea": "famous buildings, structures and infrastructure",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1090,6 +1100,16 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-27T16:03:48+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T16:04:36+00:00",
+     "status": "rejected",
+     "note": "second dam after the Hoover Dam example; queue angle (a gate assembling in layers) names no real spillway"
     }
    ]
   },
@@ -1099,7 +1119,7 @@
    "idea": "A giant mirror array assembles from smaller hexagonal blocks that drop into a precise honeycomb pattern. The payoff is the finished reflective surface snapping into focus and revealing how a segmented mirror becomes one giant eye.",
    "hook": "First frame: a single mirror segment floats above a dark telescope frame.",
    "subarea": "machines, inventions and transportation",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1112,6 +1132,11 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-27T16:04:36+00:00",
+     "status": "rejected",
+     "note": "near-duplicate of mirrors-spun-under-stadium (GMT mirror segments)"
     }
    ]
   },
@@ -1197,7 +1222,7 @@
    "idea": "A canal lock chamber assembles around a small boat as gates, side walls, and water levels change in sequence. The payoff is the boat rising to the upper canal and sliding out as if the whole structure was a giant elevator.",
    "hook": "First frame: a boat sits in a dry lock chamber with the upper canal visible above it.",
    "subarea": "famous buildings, structures and infrastructure",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1210,6 +1235,16 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-27T16:04:36+00:00",
+     "status": "reserved",
+     "note": "taken out of queue order for subject rotation (two machine topics in a row); 0036 and 0037 left unused (bridges already made four times)"
+    },
+    {
+     "at": "2026-12-27T16:21:57+00:00",
+     "status": "in_production",
+     "note": "video canal-that-runs-on-rain"
     }
    ]
   },
