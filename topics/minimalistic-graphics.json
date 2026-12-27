@@ -933,7 +933,7 @@
    "idea": "A pawn figure looks at a glowing phone showing someone else’s new car, while their own work table sits untouched. The payoff is to mute comparison and put that energy into one thing you can actually build tonight.",
    "hook": "Phone glow: someone else’s highlight. Your table in the dark.",
    "subarea": "Motivation: comparison and envy",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-20T04:36:30+00:00",
    "source": {
     "provider": "openai",
@@ -946,6 +946,16 @@
      "at": "2026-12-20T04:36:30+00:00",
      "status": "unused",
      "note": "added from batch b-20261220-043630"
+    },
+    {
+     "at": "2026-12-27T04:03:40+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T04:13:21+00:00",
+     "status": "in_production",
+     "note": "video only-light"
     }
    ]
   },

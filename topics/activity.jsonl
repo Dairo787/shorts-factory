@@ -787,3 +787,5 @@
 {"at": "2026-12-27T03:03:01+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0056 \"The Price of a Shortcut\" -> reserved", "topic": "dan-koe-0056"}
 {"at": "2026-12-27T03:20:33+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0054 \"The Receipt Drawer\" -> in_production", "topic": "dan-koe-0054"}
 {"at": "2026-12-27T03:20:33+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0056 \"The Price of a Shortcut\" -> in_production", "topic": "dan-koe-0056"}
+{"at": "2026-12-27T04:03:40+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minimalistic-graphics", "message": "minimalistic-graphics-0036 \"The Weeknight When Envy Shows Up\" -> reserved", "topic": "minimalistic-graphics-0036"}
+{"at": "2026-12-27T04:13:21+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minimalistic-graphics", "message": "minimalistic-graphics-0036 \"The Weeknight When Envy Shows Up\" -> in_production", "topic": "minimalistic-graphics-0036"}
