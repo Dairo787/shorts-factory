@@ -443,6 +443,16 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-27T04:34:13+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T04:49:50+00:00",
+     "status": "unused",
+     "note": "script failed review: 3 rounds BLOCKED (R1 M1/R3 L12 500 kg stated exactly + M4 rhythm; R2 M4 two numbers in L01, five in script; R3 M1/R3 L01/L03 lost the 13-person scope after the fix)"
     }
    ]
   },
