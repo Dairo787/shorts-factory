@@ -1,2 +1,2 @@
-embarrass-memory
-2026-12-27T00:30:09Z
+FAIL Both topics (gossip fines, paid per step) still had unclear lines in the cold read after five rounds each.
+2026-12-27T06:17:14Z
