@@ -1,0 +1,375 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 8,
+ "takes": [
+  {
+   "dur": 59.005,
+   "wps": 4.03,
+   "wer": 0.008,
+   "gap": 0.56,
+   "runon": [
+    "banned those too. Then I",
+    "day, even inside. After school,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6799999999999999,
+   "heard": "In this town, you get fined for gossiping. Talk about someone behind their back and boom, a $10 ticket sticks to your forehead. My best friend Mia loves gossip, so her forehead is always covered in tickets. So Mia and I made a plan to gossip without saying a single word. We wrote our gossip on paper notes, and no tickets came, but Mayor Grant caught us, and the next day he put up a sign that said gossip notes cost $50, so we used secret hand signals until the Mayor caught us again and banned those too. Then, I noticed that the mayor wears a tall hat every day, even inside after school. I peeked through his office window and saw him take off his hat. His whole forehead was covered in hundreds of gossip tickets. The mayor was the biggest gossip in town, and his hat was hiding it. So me and I decided the whole town should see what was under that hat. At the town fair, while the mayor gave a speech, Mia sneaked behind him and tied a big red balloon to the top of his hat. The balloon lifted his hat away and the whole town saw his forehead. By dinner, everyone in town had a ticket, because nobody could stop talking about the mayor's forehead behind his back. So tell me, could you go one whole day without gossiping?",
+   "seed": 1000,
+   "gen_s": 564.2,
+   "rtf": 9.56,
+   "tempo": 0.922,
+   "duration": 65.03,
+   "faults": [
+    "sentences run together: 'inside. After' at 32.04 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 58.55,
+   "wps": 4.06,
+   "wer": 0.025,
+   "gap": 0.5,
+   "runon": [
+    "banned those too. Then I"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.55,
+   "heard": "In this town, you get fined for gossiping, talk about someone behind their back, and boom, a $10 ticket sticks to your forehead. My best friend Mia loves gossip, so her forehead is always covered in tickets. So Mia and I made a plan to gossip without saying a single word. We wrote our gossip on paper notes, and no tickets came. But Mayor Grant caught us, and the next day he put up a sign that said, gossip notes cost $50, so we use secret hand signals until the Mayor caught us again and banned those two. Then I noticed that the Mayor wears a tall hat every day, even inside. side. After school, I peeked through his office window and saw him take off his hat. His whole forehead was covered in hundreds of gossip tickets. The mayor was the biggest gossip in town, and his hat was hiding it. So me and I decided the whole town should see what was under that hat. At the town fair, while the mayor gave a speech, Mia sneaked behind him and tied a big red balloon to the top of his hat. The balloon lifted his hat away, and the whole town saw his forehead. By dinner, everyone in town had a ticket because nobody could stop talking about the the mayor's forehead behind his back. So tell me, could you go one whole day without gossiping?",
+   "seed": 1001,
+   "gen_s": 518.0,
+   "rtf": 8.85,
+   "tempo": 0.92,
+   "duration": 64.67,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 62.718,
+   "wps": 3.79,
+   "wer": 0.008,
+   "gap": 0.72,
+   "runon": [
+    "banned those too. Then I"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.38,
+   "heard": "In this town, you get fined for gossiping. Talk about someone behind their back. And boom, a $10 ticket sticks to your forehead. My best friend Mia loves gossip, so her forehead is always covered in tickets. So Mia and I made a plan to gossip without saying a single word. We wrote our gossip on paper notes and no tickets came. But Mayor Grant caught us and the next day he put up a sign that said gossip notes cost $50. So we used secret hand signals until the mayor caught us again and banned those two. Then I noticed that the mayor wears a tall hat every day even inside. After school, I peeked through his office window and saw him take off his hat. His whole forehead was covered in hundreds of gossip tickets. The mayor was the biggest gossip in town and his hat was hiding it. So Mia and I decided the whole town should see what was under that hat. At the town fair, while the mayor gave a speech, Mia sneaked behind him and tied a big red balloon to the top of his hat. The balloon lifted his hat away and the whole town saw his forehead. By dinner, everyone in town had a ticket because nobody could stop talking about the mayor's forehead behind his back. So tell me, could you go one whole day without gossiping?",
+   "seed": 1002,
+   "gen_s": 497.4,
+   "rtf": 7.93,
+   "tempo": 0.98,
+   "duration": 64.97,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 61.858,
+   "wps": 3.85,
+   "wer": 0.021,
+   "gap": 0.78,
+   "runon": [
+    "banned those too. Then I"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.51,
+   "heard": "In this town, you get fined for gossiping, talk about someone behind their back, and boom, a $10 ticket sticks to your forehead. My best friend Mia loves gossip, so her forehead is always covered in tickets. So Mia and I made a plan to gossip without saying a single word. We wrote our gossip on paper notes, and no tickets came, but Mayor Grant caught us, and the next day he put up a sign that said gossip notes cost $50. So we use secret hand signals until the Mayor caught us again and banned those two. Then I noticed that the mayor wears a tall hat every day, even inside. After school, I peeked through his office window and saw him take off his hat. His whole forehead was covered in hundreds of gossip tickets. The mayor was the biggest gossip in town, and his hat was hiding it. So me and I decided the whole town should see what was under that hat. At the town fair, while the mayor gave a speech, Mia sneaked behind him and tied a big red balloon to the top of his hat. The balloon lifted his hat away and the whole town saw his forehead. head. By dinner, everyone in town had a ticket, because nobody could stop talking about the mayor's forehead behind his back. So tell me, could you go one whole day without gossiping?",
+   "seed": 1003,
+   "gen_s": 407.3,
+   "rtf": 6.58,
+   "tempo": 0.967,
+   "duration": 64.95,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 58.258,
+   "wps": 4.09,
+   "wer": 0.017,
+   "gap": 0.58,
+   "runon": [
+    "banned those too. Then I"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.47,
+   "heard": "In this town, you get fined for gossiping. Talk about someone behind their back, and boom, a $10 ticket sticks to your forehead. My best friend Mia loves gossip, so her forehead is always covered in tickets. So Mia and I made a plan to gossip without saying a single word. We wrote our gossip on paper notes, and no tickets came. But Mayor Grant caught us, and the next day he put up a sign that said gossip notes cost $50. So we use secret hand signals until the Mayor caught us again and banned those two. Then I noticed that the Mayor wears a tall hat every day, even inside. side. After school, I peeked through his office window and saw him take off his hat. His whole forehead was covered in hundreds of gossip tickets. The mayor was the biggest gossip in town, and his hat was hiding it. So, Mia and I decided the whole town should see what was under that hat. At the town fair, while the mayor gave a speech, Mia sneaked behind him and tied a big red balloon to the top of his hat. The balloon lifted his hat away, and the whole town saw his forehead. By dinner, everyone in town had a ticket because nobody could stop talking about the mayor's forehead behind his back. So tell me, could you go one whole day without gossiping?",
+   "seed": 1004,
+   "gen_s": 311.0,
+   "rtf": 5.34,
+   "tempo": 0.92,
+   "duration": 64.36,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 59.184,
+   "wps": 4.02,
+   "wer": 0.004,
+   "gap": 0.82,
+   "runon": [
+    "behind his back. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.33999999999999997,
+   "heard": "In this town, you get fined for gossiping. Talk about someone behind their back. And boom, a $10 ticket sticks to your forehead. My best friend Mia loves gossip, so her forehead is always covered in tickets. So Mia and I made a plan to gossip without saying a single word. We wrote our gossip on paper notes and no tickets came, but Mayor Grant caught us, and the next day he put up a sign that said gossip notes cost $50. So we used secret hand signals until the Mayor caught us again and banned those too. Then I noticed that the Mayor wears a tall hat every day, even inside. After school I peeked through his office window and saw him take off his hat, his whole forehead was covered in hundreds of gossip tickets. The mayor was the biggest gossip in town and his hat was hiding it. So Mia and I decided the whole town should see what was under that hat. At the town fair, while the mayor gave a speech, Mia sneaked behind him and tied a big red balloon to the top of his hat. The balloon lifted his hat away and the whole town saw his forehead. By dinner, everyone in town had a ticket because nobody could stop talking about the mayor's forehead behind his back. So tell me, could you go one whole day without gossiping?",
+   "seed": 1005,
+   "gen_s": 544.3,
+   "rtf": 9.2,
+   "tempo": 0.925,
+   "duration": 65.01,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 64.518,
+   "wps": 3.69,
+   "wer": 0.013,
+   "gap": 0.76,
+   "runon": [
+    "banned those too. Then I"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.43,
+   "heard": "In this town you get fined for gossiping, talk about someone behind their back, and boom, a $10 ticket sticks to your forehead. My best friend Mia loves gossip, so her forehead is always covered in tickets. So Mia and I made a plan to gossip without saying a single word. We wrote our gossip on paper notes, and no tickets came. But Mayor Grant caught us, and the next day he put up a sign that said gossip notes cost $50, so we used secret hand signals until the Mayor caught us again and banned those too. Then I noticed that the mayor wears a tall hat every day, even inside, after school. I peeked through his office window and saw him take off his hat. His whole forehead was covered in hundreds of gossip tickets. The mayor was the biggest gossip in town and his hat was hiding it. So me and I decided the whole town should see what was under that hat. At the town fair, while the mayor gave a speech Mia sneaked behind him and tied a big red balloon to the top of his hat, the balloon lifted his hat away and the whole town saw his forehead head by dinner, everyone in town had a ticket because nobody could stop talking about the mayor's forehead behind his back. So tell me, could you go one whole day without gossiping?",
+   "seed": 1006,
+   "gen_s": 551.7,
+   "rtf": 8.55,
+   "tempo": 1.008,
+   "duration": 64.95,
+   "faults": [
+    "sentences run together: 'forehead. By' at 55.12 s, pause 20 ms (min 30)",
+    "hard pause inside a sentence: 'Then I' at 27.32 s, 380 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 59.712,
+   "wps": 3.99,
+   "wer": 0.008,
+   "gap": 0.6,
+   "runon": [
+    "day, even inside. After school,",
+    "under that hat. At the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6799999999999999,
+   "heard": "In this town you get fined for gossiping, talk about someone behind their back and boom, a $10 ticket sticks to your forehead, my best friend Mia loves gossip, so her forehead is always covered in tickets. So Mia and I made a plan to gossip without saying a single word, we wrote our gossip on paper notes and no tickets came. But Mayor Grant caught us and the next day he put up a sign that said gossip notes cost $50, so we used secret hand signals until the Mayor caught us again and banned those too. Then I noticed that the mayor wears a tall hat every day. Even inside, after school, I peeked through his office window and saw him take off his hat. His whole forehead was covered in hundreds of gossip tickets. The mayor was the biggest gossip in town and his hat was hiding it. So me and I decided the whole town should see what was under that hat at the town fair. While the mayor gave a speech, Mia sneaked behind him and tied a big red balloon to the top of his hat. The balloon lifted his hat away and the whole town saw his forehead. By dinner, everyone in town had a ticket because nobody could stop talking about the mayor's forehead behind his back. So tell me, could you go one whole day without gossiping?",
+   "seed": 1007,
+   "gen_s": 352.4,
+   "rtf": 5.9,
+   "tempo": 0.933,
+   "duration": 65.02,
+   "faults": [
+    "sentences run together: 'inside. After' at 32.54 s, pause 0 ms (min 30)",
+    "sentences run together: 'hat. At' at 46.26 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.436,
+   "wps": 3.87,
+   "wer": 0.013,
+   "gap": 0.68,
+   "runon": [
+    "banned those too. Then I",
+    "saw his forehead. By dinner,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.73,
+   "heard": "In this town, you get fined for gossiping, talk about someone behind their back, and boom, a $10 ticket sticks to your forehead. My best friend Mia loves gossip, so her forehead is always covered in tickets. So Mia and I made a plan to gossip without saying a single word. We wrote our gossip on paper notes, and no tickets came. But Mayor Grant caught us, and the next day he put up a sign that said gossip notes cost $50, so we use secret hand signals until the Mayor caught us again and banned those too. Then I noticed that the mayor wears a tall hat every day, even inside. After school, I peeked through his office window and saw him take off his hat. His whole forehead was covered in hundreds of gossip tickets. The mayor was the biggest gossip in town, and his hat was hiding it. So me and I decided the whole town should see what was under that hat. At the town fair, while the mayor gave a speech, Mia sneaked behind him and tied a big red balloon to the top of his hat. The balloon lifted his hat away, and the whole town saw his forehead. By dinner, everyone in town had a ticket because nobody could stop talking about the mayor's forehead behind his back. So tell me, could you go one whole day without gossiping?",
+   "seed": 1008,
+   "gen_s": 492.1,
+   "rtf": 8.01,
+   "tempo": 0.96,
+   "duration": 64.99,
+   "faults": [
+    "sentences run together: 'forehead. By' at 54.5 s, pause 20 ms (min 30)",
+    "hard pause inside a sentence: 'Then I' at 27.42 s, 370 ms",
+    "hard pause inside a sentence: 'By dinner,' at 55.35 s, 390 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.293,
+   "wps": 3.88,
+   "wer": 0.008,
+   "gap": 0.76,
+   "runon": [
+    "banned those too. Then I"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.38,
+   "heard": "In this town, you get fined for gossiping. Talk about someone behind their back and boom, a $10 ticket sticks to your forehead. My best friend Mia loves gossip, so her forehead is always covered in tickets, so Mia and I made a plan to gossip without saying a single word. We wrote our gossip on paper notes and no tickets came, but Mayor Grant caught us, and the next day he put up a sign that said gossip notes cost $50, so we used secret hand signals until the Mayor caught us again and banned those too. Then I noticed that the mayor wears a tall hat every day, even inside. After school, I peeked through his office window and saw him take off his hat. His whole forehead was covered in hundreds of gossip tickets. The mayor was the biggest gossip in town, and his hat was hiding it. So Mia and I decided the whole town should see what was under that hat. At the town fair, while the mayor gave a speech, Mia sneaked behind him and tied a big red balloon to the top of his hat. The balloon lifted his hat away, and the whole town saw his forehead. By dinner, everyone in town had a ticket. it, because nobody could stop talking about the mayor's forehead behind his back. So tell me, could you go one whole day without gossiping?",
+   "seed": 1009,
+   "gen_s": 527.7,
+   "rtf": 8.61,
+   "tempo": 0.958,
+   "duration": 64.97,
+   "faults": [
+    "hard pause inside a sentence: 'Then I' at 28.14 s, 320 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 57.689,
+   "wps": 4.13,
+   "wer": 0.013,
+   "gap": 0.7,
+   "runon": [
+    "banned those too. Then I",
+    "saw his forehead. By dinner,",
+    "behind his back. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.0299999999999998,
+   "heard": "In this town, you get fined for gossiping, talk about someone behind their back, and boom, a $10 ticket sticks to your forehead. My best friend Mia loves gossip, so her forehead is always covered in tickets, so Mia and I made a plan to gossip without saying a single word. We wrote our gossip on paper notes, and no tickets came, but Mayor Grant caught us. And the next day he put up a sign that said, gossip notes cost $50, so we use secret hand signals until the Mayor caught us again and banned those two. Then I noticed that the mayor wears a tall hat every day, even inside, after school I peeked through his office window and saw him take off his hat. His whole forehead was covered in hundreds of gossip tickets. The mayor was the biggest gossip in town and his hat was hiding it. So Mia and I decided the whole town should see what was under that hat. At the town fair, while the mayor gave a speech Mia sneaked behind him and tied a big red balloon to the top of his hat. The balloon lifted his hat away and the whole town saw his forehead by dinner. Everyone in town had a ticket because nobody could stop talking about the mayor's forehead behind his back. So tell me, could you go one whole day without gossiping?",
+   "seed": 1010,
+   "gen_s": 498.0,
+   "rtf": 8.63,
+   "tempo": 0.92,
+   "duration": 63.74,
+   "faults": [
+    "sentences run together: 'came. But' at 17.72 s, pause 20 ms (min 30)",
+    "sentences run together: 'forehead. By' at 54.06 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.675,
+   "wps": 3.8,
+   "wer": 0.017,
+   "gap": 0.6,
+   "runon": [
+    "banned those too. Then I"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.47,
+   "heard": "In this town, you get fined for gossiping, talk about someone behind their back, and boom, a $10 ticket sticks to your forehead. My best friend Mia loves gossip, so her forehead is always covered in tickets. So Mia and I made a plan to gossip without saying a single word. We wrote our gossip on paper notes, and no tickets came. But Mayor Grant caught us, and the next day he put up a sign that said gossip notes cost $50, so we used secret hand signals until the Mayor caught us again and banned those two. Then I noticed that the mayor wears a tall hat every day, even inside. After school, I peeked through his office window and saw him take off his hat. His whole forehead was covered in hundreds of gossip tickets. The mayor was the biggest gossip in town and his hat was hiding it. So me and I decided the whole town should see what was under that hat. At the town fair, while the mayor gave a speech, Mia sneaked behind him and tied a big red balloon to the top of his hat. The balloon lifted his hat away and the whole town saw his forehead. head. By dinner, everyone in town had a ticket because nobody could stop talking about the mayor's forehead behind his back. So tell me, could you go one whole day without gossiping?",
+   "seed": 1011,
+   "gen_s": 535.6,
+   "rtf": 8.55,
+   "tempo": 0.98,
+   "duration": 64.92,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 62.565,
+   "wps": 3.8,
+   "wer": 0.021,
+   "gap": 0.78,
+   "runon": [
+    "banned those too. Then I"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.51,
+   "heard": "In this town, you get fined for gossiping, talk about someone behind their back, and boom, a $10 ticket sticks to your forehead. My best friend Mia loves gossip, so her forehead is always covered in tickets. So me and I made a plan to gossip without saying a single word. We wrote our gossip on paper notes, and no tickets came. But Mayor Grant caught us, and the next day he put up a sign that said gossip notes cost $50, so we used secret hand signals until the Mayor caught us again and banned those two. Then I noticed that the mayor wears a tall hat every day, even inside. After school I peeked through his office window and saw him take off his hat. His whole forehead was covered in hundreds of gossip tickets. The mayor was the biggest gossip in town, and his hat was hiding it. So me and I decided the whole town should see what was under that hat, at the town fair. While the mayor gave a speech Mia sneaked behind him and tied a big red balloon to the top of his hat. The balloon lifted his hat away, and the whole town saw his forehead. head. By dinner, everyone in town had a ticket, because nobody could stop talking about the mayor's forehead behind his back. So tell me, could you go one whole day without gossiping?",
+   "seed": 1012,
+   "gen_s": 490.6,
+   "rtf": 7.84,
+   "tempo": 0.978,
+   "duration": 64.94,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 60.869,
+   "wps": 3.91,
+   "wer": 0.008,
+   "gap": 0.62,
+   "runon": [
+    "saw his forehead. By dinner,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.38,
+   "heard": "In this town, you get fined for gossiping. Talk about someone behind their back, and boom, a $10 ticket sticks to your forehead. My best friend Mia loves gossip, so her forehead is always covered in tickets. So Mia and I made a plan to gossip without saying a single word. We wrote our gossip on paper notes, and no tickets came. But Mayor Grant caught us, and the next day he put up a sign that said gossip notes cost $50, so we used secret hand signals until the Mayor caught us again and banned those too. Then I noticed that the mayor wears a tall hat every day, even inside. After school, I peeked through his office window and saw him take off his hat. His whole forehead was covered in hundreds of gossip tickets. The mayor was the biggest gossip in town, and his hat was hiding it. So me and I decided the whole town should see what was under that hat. At the town fair, while the mayor gave a speech, Mia sneaked behind him and tied a big red balloon to the top of his hat. The balloon lifted his hat away, and the whole town saw his forehead. By dinner, everyone in town had a ticket because nobody could stop talking about the mayor's forehead behind his back. So tell me, could you go one whole day without gossiping?",
+   "seed": 1013,
+   "gen_s": 552.6,
+   "rtf": 9.08,
+   "tempo": 0.951,
+   "duration": 65.0,
+   "faults": [
+    "sentences run together: 'forehead. By' at 55.16 s, pause 10 ms (min 30)",
+    "hard pause inside a sentence: 'By dinner,' at 55.84 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 59.576,
+   "wps": 3.99,
+   "wer": 0.013,
+   "gap": 0.66,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.13,
+   "heard": "In this town you get fined for gossiping, talk about someone behind their back and boom, a $10 ticket sticks to your forehead. My best friend Mia loves gossip, so her forehead is always covered in tickets. So Mia and I made a plan to gossip without saying a single word, we wrote our gossip on paper notes, and no tickets came. But Mayor Grant caught us, and the next day he put up a sign that said gossip notes cost $50. So we used secret hand signals until the Mayor caught us again and banned those too. Then I noticed that the Mayor wears a tall hat every day even inside. side. After school, I peeked through his office window and saw him take off his hat. His whole forehead was covered in hundreds of gossip tickets. The mayor was the biggest gossip in town, and his hat was hiding it. So Mia and I decided the whole town should see what was under that hat. At the town fair, while the mayor gave a speech Mia sneaked behind him and tied a big red balloon to the top of his hat. The balloon lifted his hat away, and the whole town saw his forehead. By dinner, everyone in town had a ticket, because nobody could stop talking about the mayor's forehead behind his back. So tell me, could Could you go one whole day without gossiping?",
+   "seed": 1014,
+   "gen_s": 346.2,
+   "rtf": 5.81,
+   "tempo": 0.931,
+   "duration": 65.01,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 62.292,
+   "wps": 3.82,
+   "wer": 0.013,
+   "gap": 0.6,
+   "runon": [
+    "banned those too. Then I"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.43,
+   "heard": "In this town, you get fined for gossiping. Talk about someone behind their back, and boom, a $10 ticket sticks to your forehead. My best friend Mia loves gossip, so her forehead is always covered in tickets. So Mia and I made a plan to gossip without saying a single word. We wrote our gossip on paper notes, and no tickets came. But Mayor Grant caught us, and the next day he put up a sign that said gossip notes cost $50. So we used secret hand signals, until the Mayor caught us again and banned those too. Then, I noticed that the mayor wears a tall hat every day, even inside. After school, I peeked through his office window and saw him take off his hat. His whole forehead was covered in hundreds of gossip tickets. The mayor was the biggest gossip in town, and his hat was hiding it. So me and I decided the whole town should see what was under that hat. At the town fair, while the mayor gave a speech, Mia sneaked behind him and tied a big red balloon to the top of his hat. The balloon lifted his hat away, and the whole town saw his forehead. head by dinner everyone in town had a ticket because nobody could stop talking about the mayor's forehead behind his back. So tell me, could you go one whole day without gossiping?",
+   "seed": 1015,
+   "gen_s": 532.8,
+   "rtf": 8.55,
+   "tempo": 0.974,
+   "duration": 64.93,
+   "faults": [
+    "hard pause inside a sentence: 'Then I' at 27.64 s, 330 ms"
+   ],
+   "clean": false
+  }
+ ],
+ "kept": 1014,
+ "tempo": 0.931,
+ "duration": 65.01,
+ "wps_overall": 3.66,
+ "flagged": []
+}
