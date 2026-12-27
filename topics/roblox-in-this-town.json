@@ -1265,7 +1265,7 @@
    "idea": "One kid tries to throw a secret party, but the invitation system has other plans.",
    "hook": "In this town, You Must Invite Everyone to Your Birthday Party.",
    "subarea": "friends and social life",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1286,6 +1286,16 @@
      "at": "2026-12-26T18:14:22+00:00",
      "status": "unused",
      "note": "failed day: cold read still found an unclear line after 5 rounds"
+    },
+    {
+     "at": "2026-12-27T00:08:28+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T00:16:34+00:00",
+     "status": "rejected",
+     "note": "failed twice: cold read still found an unclear line after 5 rounds"
     }
    ]
   },
@@ -1295,7 +1305,7 @@
    "idea": "A new student arrives, and somehow nobody can remember anything embarrassing about him.",
    "hook": "In this town, Everyone Remembers Your Most Embarrassing Moment.",
    "subarea": "friends and social life",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1306,6 +1316,16 @@
      "at": "2026-12-24T15:26:47+00:00",
      "status": "unused",
      "note": "added from batch owner-2026-12-24"
+    },
+    {
+     "at": "2026-12-27T00:16:34+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T00:30:09+00:00",
+     "status": "in_production",
+     "note": "video embarrass-memory"
     }
    ]
   },
