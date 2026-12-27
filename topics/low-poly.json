@@ -755,7 +755,7 @@
    "idea": "Show Maya priests and astronomer-scribes tracking Venus and marking its cycle on codices and temple walls. The payoff is how precise sky watching shaped ritual, politics, and calendars in Mesoamerica.",
    "hook": "A priest points to Venus rising over a stepped temple.",
    "subarea": "ancient civilizations",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -768,6 +768,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-27T15:32:34+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T15:51:38+00:00",
+     "status": "in_production",
+     "note": "video the-book-that-counted-venus"
     }
    ]
   },

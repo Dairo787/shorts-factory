@@ -1,0 +1,13 @@
+One of the last Maya books on Earth survived the fires of 1562, and then the water came.
+
+The year the book reached Dresden is given as 1739 by the library that owns it and by its librarian's own list; one modern account gives 1734. How it reached Vienna is unknown. Landa's words come from his own account, as quoted by Nikolai Grube.
+
+Sources:
+Christa Bittinger, Antje Trautmann, Manfred Mayer, Gerhard Banik, "Codex Dresdensis: Zustandsbeschreibung, Aufbewahrungs- und Ausstellungsbedingungen, Transportkonzeption" (conservation study of the SLUB's codex: in Dresden since 1739, the flooded cellar after the raids of 13 February 1945, the paint stuck to the glass on twelve leaves): https://cool.culturalheritage.org/iada/pr01jb_e.pdf
+Gregory Reddick, "Ernst Förstemann's Introduction to the Dresden Codex", Mesoweb, 2021 (Götze's 1739 trip, the book obtained for free in Vienna, the glass frames, Förstemann's 1880 photographic edition): https://www.mesoweb.com/articles/Reddick/Dresden.pdf
+Gerardo Aldana y V., "Discovering Discovery: Chich'en Itza, the Dresden Codex Venus Table and 10th Century Mayan Astronomical Innovation", Journal of Astronomy in Culture 1(1), 2016 (Förstemann's work on the Venus pages in the 1880s, multiples of 584 days, before the script was deciphered, 2920 = 5 x 584): https://escholarship.org/content/qt6cr1s6jd/qt6cr1s6jd_noSplash_b0c8be70e767c931a4c92a0323fa1c06.pdf
+Nikolai Grube, "A 'Priceless Mexican Book Written in Hieroglyphs'", Artefact of the Month 23, CSMC, University of Hamburg (one of only four Maya books; Landa at Maní, 1562, "we burned them all"; the only Maya codex visitors can see): https://www.csmc.uni-hamburg.de/publications/aom/023-en.html
+FAMSI, "The Dresden Codex" (Vienna, 1739; Förstemann's editions, perhaps only 60 copies each; pre-war facsimiles still used for study after the wartime water damage): https://www.famsi.org/mayawriting/codices/dresden.html
+EBSCO Research Starters, "Maya books (destruction of)", 2023 (Landa at Maní in 1562; four books known to have survived): https://www.ebsco.com/research-starters/literature-and-writing/maya-books-destruction
+J J O'Connor and E F Robertson, "Mayan mathematics", MacTutor, University of St Andrews (Venus returns to the same position every 584 days): https://mathshistory.st-andrews.ac.uk/HistTopics/Mayan_mathematics
+David Lippman, Math in Society, "The Mayan Numeral System" (a dot for one, a bar for five): https://math.libretexts.org/Bookshelves/Applied_Mathematics/Math_in_Society_(Lippman)/14%3A_Historical_Counting_Systems/14.05%3A_The_Mayan_Numeral_System
