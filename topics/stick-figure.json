@@ -433,7 +433,7 @@
    "idea": "A bowl of soup sits steaming, then the first sip is great and the second feels dull, even though nothing changed. The payoff is how smell, heat, and adaptation team up to change flavor in real time.",
    "hook": "A steaming spoon goes in and the character instantly reacts.",
    "subarea": "Everyday questions - taste and smell",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -446,6 +446,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-27T05:07:45+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T05:28:38+00:00",
+     "status": "in_production",
+     "note": "video why-cold-soup-tastes-flat"
     }
    ]
   },
