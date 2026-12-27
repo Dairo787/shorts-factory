@@ -270,7 +270,7 @@
    "idea": "Translate data into sound waves and show how black holes can be “heard” only through the ripples they make in spacetime. The payoff is a clear picture of gravitational waves as real events, not just abstract math.",
    "hook": "Could a black hole make a sound?",
    "subarea": "Space / mystery",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -283,6 +283,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2026-12-27T05:04:54+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T05:19:19+00:00",
+     "status": "in_production",
+     "note": "video black-hole-sound"
     }
    ]
   },
