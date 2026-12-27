@@ -868,3 +868,4 @@
 {"at": "2026-12-27T11:04:20+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0028 \"The Canyon Zipline That Assembles Midair\" -> rejected", "topic": "minecraft-0028"}
 {"at": "2026-12-27T11:04:20+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0031 \"The Tunnel Boring Machine That Eats The Mountain\" -> reserved", "topic": "minecraft-0031"}
 {"at": "2026-12-27T11:33:52+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0031 \"The Tunnel Boring Machine That Eats The Mountain\" -> in_production", "topic": "minecraft-0031"}
+{"at": "2026-12-27T12:16:44+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "minecraft", "message": "caption saved for tunnel-machine-built-its-walls.mp4: \"Bertha built its tunnel walls as it dug, one ring at a time.\"", "usd": 0.00074}
