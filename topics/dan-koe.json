@@ -1800,7 +1800,7 @@
    "idea": "One envelope is always filled before anything else, and over time it becomes the quiet safety net that saves the room from panic. The payoff is a simple image of preparedness beating fear, one envelope at a time.",
    "hook": "An empty envelope labeled in a white pill rests under a lamp.",
    "subarea": "saving habits and safety buffer",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1813,6 +1813,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-27T10:02:54+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T10:02:57+00:00",
+     "status": "rejected",
+     "note": "too close to the-gap (envelopes, BUFFER jar) and the-umbrella (emergency fund)"
     }
    ]
   },
@@ -1822,7 +1832,7 @@
    "idea": "Instead of buying something new, a character spends one night repairing a broken item, restoring it with care and patience. The payoff is a warm visual of value preserved, showing that keeping money often starts with fixing what you already own.",
    "hook": "A broken object is placed on a table with a screwdriver and lamp.",
    "subarea": "frugality and repair mindset",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-22T09:25:41+00:00",
    "source": {
     "provider": "openai",
@@ -1835,6 +1845,16 @@
      "at": "2026-12-22T09:25:41+00:00",
      "status": "unused",
      "note": "added from batch b-20261222-092541"
+    },
+    {
+     "at": "2026-12-27T10:02:57+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T10:26:47+00:00",
+     "status": "in_production",
+     "note": "story fix-it-first"
     }
    ]
   },
@@ -1844,7 +1864,7 @@
    "idea": "A worker keeps sliding part of each paycheck into the back of a drawer while the front stays almost empty, and the drawer slowly fills with warm gold slips over many nights. The payoff is a calm reveal that small, boring consistency can become a real safety net.",
    "hook": "A nearly empty drawer opens in warm lamplight, with one gold bill sliding to the back.",
    "subarea": "saving",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -1857,6 +1877,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-27T10:03:07+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T10:03:09+00:00",
+     "status": "rejected",
+     "note": "too close to the-receipt-drawer (drawer) and two-jars (plain nightly saving)"
     }
    ]
   },
@@ -1866,7 +1896,7 @@
    "idea": "Two faceless figures leave the same apartment: one keeps buying little status items while the other reuses simple clothes and stacks the difference into a savings box. By the end, one is still chasing appearances while the other has a growing glow of money and options.",
    "hook": "A gold shirt tag is ripped off and tossed beside a stack of coins.",
    "subarea": "spending choices",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -1879,6 +1909,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-27T10:03:09+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T10:03:12+00:00",
+     "status": "rejected",
+     "note": "too close to looking-rich and past-the-glass (status spending vs saving, two people)"
     }
    ]
   },
@@ -1888,7 +1928,7 @@
    "idea": "A phone screen flashes sale alerts, delivery deals, and quick-buy popups while a hand keeps reaching for it in the dark, each tap draining a small gold pile. The ending shows the phone face down, quiet, while the money glow returns to a work table and useful tools.",
    "hook": "A phone lights up the room with red sale alerts in the middle of the night.",
    "subarea": "impulse spending",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -1901,6 +1941,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-27T10:03:12+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T10:03:17+00:00",
+     "status": "rejected",
+     "note": "too close to the-upgrade-trap (parcels from alerts), free-for-now (screen taps draining savings) and one-good-hour (phone face down ending)"
     }
    ]
   },
@@ -1910,7 +1960,7 @@
    "idea": "Two people start with the same small room and the same single lamp: one spends the night scrolling and buying, the other studies, plans, and packs orders. The split ending shows one room full of waste and one room slowly turning into a business setup.",
    "hook": "The same lamp lights two identical rooms, then the scene splits down the middle.",
    "subarea": "discipline",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -1923,6 +1973,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-27T10:03:17+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T10:03:22+00:00",
+     "status": "rejected",
+     "note": "too close to two-jars (two side-by-side rooms) and the-second-light / the-desk-that-pays (night side business setup)"
     }
    ]
   },
@@ -1932,7 +1992,7 @@
    "idea": "A person builds a simple system at home with labeled boxes, a cash envelope, a charging station, and a calendar, placing each item one by one in warm amber light. The payoff is that the room stops feeling chaotic and starts working like a quiet machine for better choices.",
    "hook": "An empty shelf appears, then the first labeled box is set down in gold light.",
    "subarea": "systems",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -1945,6 +2005,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-27T10:03:23+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T10:26:48+00:00",
+     "status": "in_production",
+     "note": "story a-place-for-it"
     }
    ]
   },
