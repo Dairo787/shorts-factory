@@ -1017,7 +1017,7 @@
    "idea": "A glowing pawn figure sits at a desk while the bed waits nearby, untouched. The payoff is one honest push: use one hour tonight on the goal instead of letting it vanish into scrolling.",
    "hook": "Desk light on. Bed glowing in the corner.",
    "subarea": "Motivation: building wealth slowly",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-20T04:36:30+00:00",
    "source": {
     "provider": "openai",
@@ -1030,6 +1030,16 @@
      "at": "2026-12-20T04:36:30+00:00",
      "status": "unused",
      "note": "added from batch b-20261220-043630"
+    },
+    {
+     "at": "2026-12-27T11:12:32+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T11:12:33+00:00",
+     "status": "rejected",
+     "note": "repeat: night desk vs phone and one hour tonight are only-light and seven-errands"
     }
    ]
   },
@@ -1039,7 +1049,7 @@
    "idea": "A figure stands beside a calendar with one date circled and a lot of empty space after it. The payoff is that most goals die from waiting for the “right time,” so you move on the first available day.",
    "hook": "One circled date on an otherwise empty calendar.",
    "subarea": "Motivation: excuses and someday",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-20T04:36:30+00:00",
    "source": {
     "provider": "openai",
@@ -1052,6 +1062,16 @@
      "at": "2026-12-20T04:36:30+00:00",
      "status": "unused",
      "note": "added from batch b-20261220-043630"
+    },
+    {
+     "at": "2026-12-27T11:12:33+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T11:18:07+00:00",
+     "status": "in_production",
+     "note": "video circled-date"
     }
    ]
   },
