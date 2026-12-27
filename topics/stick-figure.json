@@ -465,7 +465,7 @@
    "idea": "A stick figure sits on one arm and suddenly loses feeling, with the numbness spreading in a very visual way. The payoff is the simple pressure-and-nerve explanation for that creepy pins-and-needles moment.",
    "hook": "A bent arm turns into a map of tingles and numbness.",
    "subarea": "Everyday questions - body mechanics",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -478,6 +478,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-27T10:07:45+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T10:33:32+00:00",
+     "status": "in_production",
+     "note": "video why-your-hand-tingles-awake"
     }
    ]
   },

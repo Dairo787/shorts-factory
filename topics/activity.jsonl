@@ -847,3 +847,5 @@
 {"at": "2026-12-27T10:26:48+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0063 \"The Shelf of Small Systems\" -> in_production", "topic": "dan-koe-0063"}
 {"at": "2026-12-27T10:04:27+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0008 \"Why Do We Yawn?\" -> reserved", "topic": "kurzgesagt-0008"}
 {"at": "2026-12-27T10:28:23+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0008 \"Why Do We Yawn?\" -> in_production", "topic": "kurzgesagt-0008"}
+{"at": "2026-12-27T10:07:45+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0012 \"Why Your Hand Falls Asleep So Fast\" -> reserved", "topic": "stick-figure-0012"}
+{"at": "2026-12-27T10:33:32+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0012 \"Why Your Hand Falls Asleep So Fast\" -> in_production", "topic": "stick-figure-0012"}
