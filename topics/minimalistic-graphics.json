@@ -274,7 +274,7 @@
    "idea": "Show a pawn admiring a shiny car while monthly payment labels, insurance, fuel, and repairs orbit around it. The payoff is the full ownership cost that makes a car look affordable in public and expensive in private.",
    "hook": "The sticker price is only the beginning.",
    "subarea": "transportation costs",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:26+00:00",
    "source": {
     "provider": "openai",
@@ -287,6 +287,16 @@
      "at": "2026-12-19T07:47:26+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074726"
+    },
+    {
+     "at": "2026-12-27T11:04:02+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T11:04:28+00:00",
+     "status": "rejected",
+     "note": "repeat: sticker-vs-total-cost shape of cheaper-rent and the status angle of The Price of Looking Rich; its real cost figure (AAA) cannot be opened from the cloud session"
     }
    ]
   },
@@ -296,7 +306,7 @@
    "idea": "Show a pawn holding a random purchase next to a stack of work hours labeled in dollars. The payoff is a calculation that turns impulse spending into the time it costs you to earn it.",
    "hook": "How many work hours is that really?",
    "subarea": "spending decisions",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:47:26+00:00",
    "source": {
     "provider": "openai",
@@ -309,6 +319,16 @@
      "at": "2026-12-19T07:47:26+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074726"
+    },
+    {
+     "at": "2026-12-27T11:04:28+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T11:11:36+00:00",
+     "status": "in_production",
+     "note": "video real-hours"
     }
    ]
   },
