@@ -1837,6 +1837,644 @@
      "note": "added from batch b-20261222-092541"
     }
    ]
+  },
+  {
+   "id": "dan-koe-0059",
+   "title": "The Drawer That Grew Quietly",
+   "idea": "A worker keeps sliding part of each paycheck into the back of a drawer while the front stays almost empty, and the drawer slowly fills with warm gold slips over many nights. The payoff is a calm reveal that small, boring consistency can become a real safety net.",
+   "hook": "A nearly empty drawer opens in warm lamplight, with one gold bill sliding to the back.",
+   "subarea": "saving",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0060",
+   "title": "The Outfit Tax",
+   "idea": "Two faceless figures leave the same apartment: one keeps buying little status items while the other reuses simple clothes and stacks the difference into a savings box. By the end, one is still chasing appearances while the other has a growing glow of money and options.",
+   "hook": "A gold shirt tag is ripped off and tossed beside a stack of coins.",
+   "subarea": "spending choices",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0061",
+   "title": "The Phone That Kept Asking",
+   "idea": "A phone screen flashes sale alerts, delivery deals, and quick-buy popups while a hand keeps reaching for it in the dark, each tap draining a small gold pile. The ending shows the phone face down, quiet, while the money glow returns to a work table and useful tools.",
+   "hook": "A phone lights up the room with red sale alerts in the middle of the night.",
+   "subarea": "impulse spending",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0062",
+   "title": "One Lamp, Two Nights",
+   "idea": "Two people start with the same small room and the same single lamp: one spends the night scrolling and buying, the other studies, plans, and packs orders. The split ending shows one room full of waste and one room slowly turning into a business setup.",
+   "hook": "The same lamp lights two identical rooms, then the scene splits down the middle.",
+   "subarea": "discipline",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0063",
+   "title": "The Shelf of Small Systems",
+   "idea": "A person builds a simple system at home with labeled boxes, a cash envelope, a charging station, and a calendar, placing each item one by one in warm amber light. The payoff is that the room stops feeling chaotic and starts working like a quiet machine for better choices.",
+   "hook": "An empty shelf appears, then the first labeled box is set down in gold light.",
+   "subarea": "systems",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0064",
+   "title": "The Rain Check",
+   "idea": "At a street-side café, one figure buys a small comfort in the rain while another waits, keeps the cash, and walks home with a brighter future glow. The ending shows the saved money redirected into something practical and lasting.",
+   "hook": "Rain hits a café table as two coins sit beside a steaming cup.",
+   "subarea": "delay of gratification",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0065",
+   "title": "The Fridge Before Payday",
+   "idea": "A nearly empty fridge and a few simple groceries become the backdrop for two choices: one person orders expensive takeout, the other cooks from what is already there. The payoff is a fuller pantry, a calmer week, and less money lost in the dark.",
+   "hook": "A fridge opens to a single light and a half-empty shelf.",
+   "subarea": "food budgeting",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0066",
+   "title": "The Spare Tire Lesson",
+   "idea": "A driver ignores a warning light and spends on polish and extras, while another keeps a spare tire and a repair fund in the trunk. The ending shows the prepared driver rolling on while the other sits in the cold with a costly delay.",
+   "hook": "A car dashboard warning glows red beside a spare tire in warm shadow.",
+   "subarea": "preparedness",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0067",
+   "title": "The Broken Tool, Fixed Future",
+   "idea": "A worn tool on a workbench is repaired instead of replaced, and the saved money is moved into a growing asset jar. The payoff is the clear visual message that maintenance protects wealth better than constant replacement.",
+   "hook": "A cracked tool lies under a warm lamp with coins waiting beside it.",
+   "subarea": "maintenance and durability",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0068",
+   "title": "The Late Invoice Light",
+   "idea": "A small business owner watches an unpaid invoice sit under a dim lamp while bills stack nearby, then follows up, organizes, and finally gets paid. The ending turns the room from tense red shadow to warm gold relief.",
+   "hook": "An unpaid invoice slides under a lamp and stops the room from feeling still.",
+   "subarea": "cash flow",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0069",
+   "title": "The Quiet Side Hustle",
+   "idea": "After a long day, one figure works a small side project in a corner of the room while another in the next apartment keeps saying yes to distractions. The payoff is a modest but steady stream of extra income that quietly changes the future.",
+   "hook": "A second glow turns on in the corner of a dark room after midnight.",
+   "subarea": "extra income",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0070",
+   "title": "The Tax Envelope",
+   "idea": "A person who used to treat every dollar as spendable starts setting aside a small gold envelope for taxes each time money comes in. The payoff is a clean, calm tax season instead of a sudden red hit.",
+   "hook": "A gold envelope is placed beside a stack of incoming cash.",
+   "subarea": "tax discipline",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0071",
+   "title": "The Workbench Before the Order",
+   "idea": "Before any customers arrive, one figure prepares tools, materials, and packaging while another waits for motivation to appear. The payoff is that readiness brings speed, confidence, and the first sale before the other person even starts.",
+   "hook": "An empty workbench gets arranged in one fast, silent sequence.",
+   "subarea": "business preparation",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0072",
+   "title": "The Subscription Leak",
+   "idea": "A hand keeps approving tiny monthly charges on a phone while a bucket below slowly fills with lost coins in cold shadow. The ending shows the same money redirected into one useful subscription, one tool, or one savings goal instead of many dead leaks.",
+   "hook": "A tiny red monthly charge appears again and again on a phone screen.",
+   "subarea": "recurring costs",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0073",
+   "title": "The Emergency Drawer",
+   "idea": "A household builds an emergency drawer with cash, flashlights, batteries, and documents while the neighbor keeps everything scattered. When a blackout or surprise bill hits, the prepared drawer glows while the unprepared home goes dim.",
+   "hook": "A drawer opens to reveal a flashlight, cash, and papers in gold light.",
+   "subarea": "emergency planning",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0074",
+   "title": "The Extra Shift Window",
+   "idea": "While the city is asleep, one figure uses a few quiet hours to work, learn, or sell something useful instead of drifting into distractions. The payoff is a visible rise in money and confidence without ever needing a speech.",
+   "hook": "A lit apartment window stays on while the whole building sleeps.",
+   "subarea": "time use",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0075",
+   "title": "The Old Car, New Future",
+   "idea": "One person keeps pouring money into showy upgrades for a car that already works, while another keeps an older car maintained and uses the savings for growth. The ending makes the tradeoff clear: transportation as a tool versus transportation as a sinkhole.",
+   "hook": "Two parked cars sit under amber streetlight, one polished, one practical.",
+   "subarea": "transport choices",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0076",
+   "title": "The Borrowed Purchase",
+   "idea": "A figure borrows to buy something flashy and watches the payments cling to them like a shadow, while another waits and buys only when it fits. The payoff is freedom versus pressure, shown with no dialogue at all.",
+   "hook": "A glowing item is handed over with a debt shadow following behind it.",
+   "subarea": "debt and leverage",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0077",
+   "title": "The Small Business Sign",
+   "idea": "A simple sign goes up outside a dark room, then the room slowly fills with orders, tools, receipts, and warm activity as the business grows. The ending shows that one clear offer, repeated well, can turn a corner of home into income.",
+   "hook": "A blank shop sign is lifted into place under a streetlamp.",
+   "subarea": "entrepreneurship",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0078",
+   "title": "The Budget Before the Feast",
+   "idea": "Before a celebration, one person decides the budget in advance while another spends as emotion rises, and the difference plays out through the evening. The payoff is a happy night that does not become a financial regret the next morning.",
+   "hook": "A dinner table is set beside a small budget note and a stack of bills.",
+   "subarea": "event spending",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0079",
+   "title": "The Locked Cash Box",
+   "idea": "A household keeps savings in a simple locked box, and each family member adds to it in small amounts instead of raiding it for impulse buys. The ending reveals a goal finally reached because the money stayed protected long enough to matter.",
+   "hook": "A small lock clicks shut on a cash box under warm light.",
+   "subarea": "family saving",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0080",
+   "title": "The Habit of Packing Lunch",
+   "idea": "One character packs lunch night after night while another buys every meal outside, and the difference accumulates visibly on the counter. The payoff is that one ordinary habit becomes a quiet stream of saved money over time.",
+   "hook": "A lunch container closes beside a stack of takeout receipts.",
+   "subarea": "daily routines",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0081",
+   "title": "The Repair or Replace Choice",
+   "idea": "A broken household item is placed beside a repair kit and a shopping cart icon on a phone, and the choice is made in silence. The ending shows the repaired item working again while the saved money glows in reserve.",
+   "hook": "A damaged item sits between a toolbox and a glowing shopping cart screen.",
+   "subarea": "consumer decisions",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0082",
+   "title": "The Nightly Count",
+   "idea": "At the end of each day, one person counts cash, checks expenses, and writes down the numbers while another ignores the totals. The payoff is that the one who tracks gets control, and the one who avoids it stays in confusion.",
+   "hook": "Coins are counted under a desk lamp, one by one, in perfect silence.",
+   "subarea": "tracking money",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0083",
+   "title": "The Window Display Trap",
+   "idea": "A bright storefront pulls one person in for a flashy buy, while another keeps walking and saves that same money for a better use. The ending makes the temptation clear as a beautiful thing that cost more than it looked.",
+   "hook": "A glowing shop window reflects a hand reaching toward a tempting item.",
+   "subarea": "temptation",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0084",
+   "title": "The First Invoice",
+   "idea": "A person doing useful work finally sends the first invoice, then waits under warm light while the payment arrives and changes the room. The payoff is the shift from “doing work” to “owning a real business process.”",
+   "hook": "A freshly written invoice slides into an envelope for the first time.",
+   "subarea": "pricing and payment",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0085",
+   "title": "The Sinking Chair",
+   "idea": "A comfortable chair becomes a trap as a person sinks into hours of passive spending, scrolling, and drifting while the room grows colder. The ending shows them standing up, switching on a work light, and reclaiming the night.",
+   "hook": "A soft chair sits in warm light while a phone glow washes over it.",
+   "subarea": "comfort traps",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0086",
+   "title": "The Spare Key Habit",
+   "idea": "One person keeps a spare key, a spare plan, and a spare bit of cash, while another lives with no backup and pays for every surprise. The payoff is resilience: small redundancy prevents expensive panic.",
+   "hook": "A spare key hangs beside a small emergency cash note by the door.",
+   "subarea": "redundancy and backup",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
+  },
+  {
+   "id": "dan-koe-0087",
+   "title": "The Long Walk Home",
+   "idea": "After missing one expensive ride, a person chooses the long walk and notices how many unnecessary purchases they usually make in a week. The ending turns the walk into a quiet reset that saves money and clears the mind.",
+   "hook": "A lone figure walks past parked cars and glowing storefronts at night.",
+   "subarea": "frugality",
+   "status": "unused",
+   "created": "2026-12-27T09:17:25+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_03101a5a52ec26ae006b30d79a57ac87d2816ed4a862c348a6",
+    "batch": "b-20261227-091725"
+   },
+   "history": [
+    {
+     "at": "2026-12-27T09:17:25+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261227-091725"
+    }
+   ]
   }
  ]
 }
