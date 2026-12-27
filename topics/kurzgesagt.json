@@ -302,7 +302,7 @@
    "idea": "Show a tired brain, a bored face, and the body’s timing cues to explain what is known and what is still debated about yawning. The payoff is that one of the most common human actions is still partly mysterious.",
    "hook": "Why do humans yawn at all?",
    "subarea": "Human body / mystery",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -315,6 +315,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2026-12-27T10:04:27+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T10:28:23+00:00",
+     "status": "in_production",
+     "note": "video why-we-yawn"
     }
    ]
   },

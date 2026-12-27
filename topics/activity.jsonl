@@ -845,3 +845,5 @@
 {"at": "2026-12-27T10:03:23+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0063 \"The Shelf of Small Systems\" -> reserved", "topic": "dan-koe-0063"}
 {"at": "2026-12-27T10:26:47+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0058 \"The Late Night Repair\" -> in_production", "topic": "dan-koe-0058"}
 {"at": "2026-12-27T10:26:48+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0063 \"The Shelf of Small Systems\" -> in_production", "topic": "dan-koe-0063"}
+{"at": "2026-12-27T10:04:27+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0008 \"Why Do We Yawn?\" -> reserved", "topic": "kurzgesagt-0008"}
+{"at": "2026-12-27T10:28:23+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0008 \"Why Do We Yawn?\" -> in_production", "topic": "kurzgesagt-0008"}

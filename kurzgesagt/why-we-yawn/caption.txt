@@ -1,0 +1,15 @@
+You yawned for the first time before you ever breathed air, so what is a yawn for?
+
+Sources:
+Gallup & Eldakar, "The thermoregulatory theory of yawning: what we know from over 5 years of research", Frontiers in Neuroscience 6:188 (2013) (fetal yawning from about 11 weeks of gestation; the oxygen test; rat brain temperature; the fetal-yawning criticism and the authors' reply): https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2012.00188/full
+Reissland, Francis & Mason, "Development of Fetal Yawn Compared with Non-Yawn Mouth Openings from 24-36 Weeks Gestation", PLOS ONE (2012) (yawning reported from the end of the first trimester; its function still unclear): https://pmc.ncbi.nlm.nih.gov/articles/PMC3503956/
+NIH NHLBI, "Newborn Breathing Conditions: causes" (in the womb the lungs are filled with fluid; the placenta supplies oxygen): https://www.nhlbi.nih.gov/health/newborn-breathing-conditions/causes
+MedlinePlus, "Transient tachypnea - newborn" (lungs filled with fluid at birth; oxygen through the placenta): https://medlineplus.gov/ency/article/002395.htm
+Provine, Tate & Geldmacher, "Yawning: no effect of 3-5% CO2, 100% O2, and exercise", Behavioral and Neural Biology 48:382-393 (1987), abstract: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:3120687%20AND%20SRC:MED&resultType=core&format=json
+Utrecht University, "The longer the yawn, the bigger the brain" (2021) (yawning does not oxygenate the blood despite popular belief; jaw stretch and cool air raise the flow of cooler blood to the brain): https://www.uu.nl/en/news/the-longer-the-yawn-the-bigger-the-brain
+Shoup-Knox, Gallup, Gallup & McNay, "Yawning and stretching predict brain temperature changes in rats", Frontiers in Evolutionary Neuroscience 2:108 (2010) (temperature rose before yawns; average fall of 0.11 °C after): https://pmc.ncbi.nlm.nih.gov/articles/PMC2965053/
+Gallup & Eldakar, "Contagious yawning and seasonal climate variation", Frontiers in Evolutionary Neuroscience 3:3 (2011) (Tucson, Arizona; 45.0% yawned in winter at 22 °C vs 23.8% in summer at 37 °C): https://pmc.ncbi.nlm.nih.gov/articles/PMC3178034/
+Massen et al., "Brain size and neuron numbers drive differences in yawn duration across mammals and birds", Communications Biology 4:503 (2021): https://pmc.ncbi.nlm.nih.gov/articles/PMC8102614/
+Gallup, Church & Pelegrino, "Yawn duration predicts brain weight and cortical neuron number in mammals", Biology Letters 12:20160545 (2016), as reported by Phys.org (mice 0.8 s, humans 6.5 s): https://phys.org/news/2016-10-longer-mammals-higher-cortical.amp
+Scientific American, "The Bigger Your Brain, the Longer Your Yawn" (2016) (mice 0.8 s, humans 6.5 s; brain cooling still contentious): https://www.scientificamerican.com/article/the-bigger-your-brain-the-longer-your-yawn/
+"Nearly twice as many": 45.0% / 23.8% = 1.89.
