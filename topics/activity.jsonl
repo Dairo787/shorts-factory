@@ -803,3 +803,4 @@
 {"at": "2026-12-27T05:31:33+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0018 \"The Library Of Nineveh Was Buried\" -> rejected", "topic": "low-poly-0018"}
 {"at": "2026-12-27T05:31:33+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0019 \"Genghis Khan United The Steppe\" -> reserved", "topic": "low-poly-0019"}
 {"at": "2026-12-27T05:51:35+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0019 \"Genghis Khan United The Steppe\" -> in_production", "topic": "low-poly-0019"}
+{"at": "2026-12-27T06:00:34+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "low-poly", "message": "caption saved for the-brother-who-refused.mp4: \"Five men betrayed Jamukha at the table\u2014and sent him to Temujin, the sworn brother he had once called kin.\"", "usd": 0.00106}
