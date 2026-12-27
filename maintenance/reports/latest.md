@@ -1,68 +1,25 @@
-# Daily maintenance report, 2026-12-26 15:53 UTC
+# Daily maintenance report, 2026-12-27 16:37 UTC
 
 **1 things need attention.**
 
 ## Needs attention
 
-- **35 failed production runs still need attention** (System Inspector). 182 runs in the last 36 hours, 41 failed, 6 of those have a later good run of the same workflow
-  - publish: publish (2026-12-26 15:27 UTC, run 51968115659)
-  - publish: publish (2026-12-26 15:27 UTC, run 51968112244)
-  - publish: publish (2026-12-26 15:27 UTC, run 51968108949)
-  - publish: publish (2026-12-26 15:27 UTC, run 51968105411)
-  - publish: publish (2026-12-26 15:27 UTC, run 51968102046)
-  - publish: publish (2026-12-26 15:27 UTC, run 51968098973)
-  - publish: publish (2026-12-26 15:27 UTC, run 51968095744)
-  - publish: publish (2026-12-26 15:27 UTC, run 51968092361)
-  - publish: publish (2026-12-26 15:27 UTC, run 51968089233)
-  - publish: publish (2026-12-26 15:27 UTC, run 51968085953)
-  - publish: publish (2026-12-26 15:27 UTC, run 51968082754)
-  - publish: publish (2026-12-26 15:27 UTC, run 51968079568)
-  - publish: publish (2026-12-26 15:27 UTC, run 51968076279)
-  - publish: publish (2026-12-26 15:27 UTC, run 51968072915)
-  - publish: publish (2026-12-26 15:27 UTC, run 51968069963)
-  - publish: publish (2026-12-26 15:26 UTC, run 51968067012)
-  - publish: publish (2026-12-26 15:26 UTC, run 51968064152)
-  - publish: publish (2026-12-26 15:26 UTC, run 51968061132)
-  - publish: publish (2026-12-26 15:26 UTC, run 51968058237)
-  - publish: publish (2026-12-26 15:26 UTC, run 51968055188)
-  - publish: publish (2026-12-26 15:26 UTC, run 51968052150)
-  - publish: publish (2026-12-26 15:26 UTC, run 51968048981)
-  - publish: publish (2026-12-26 15:26 UTC, run 51968046060)
-  - publish: publish (2026-12-26 15:26 UTC, run 51968043254)
-  - publish: publish (2026-12-26 15:26 UTC, run 51968040288)
+- **5 failed production runs still need attention** (System Inspector). 203 runs in the last 36 hours, 63 failed, 58 of those have a later good run of the same workflow
+  - bloxtown-daily: BloxTown: Fined Every Time You Gossip (gossip-fine) (2026-12-27 12:17 UTC, run 52107225517)
+  - bloxtown-daily: BloxTown daily: failed day (cold read unclear on both topics) (2026-12-27 06:17 UTC, run 52067791831)
+  - bloxtown-daily: BloxTown daily: embarrass-memory (Nobody Forgets Your Worst Moment) (2026-12-27 00:30 UTC, run 52031749293)
+  - bloxtown-daily: BloxTown daily: failed day (cold read unclear on two topics) (2026-12-26 18:14 UTC, run 51988195238)
   - bloxtown-daily: bloxtown-daily (2026-12-26 13:54 UTC, run 51957282273)
-  - publish: publish (2026-12-26 13:31 UTC, run 51954761705)
-  - publish: publish (2026-12-26 13:31 UTC, run 51954751284)
-  - publish: publish (2026-12-26 13:31 UTC, run 51954740982)
-  - publish: publish (2026-12-26 13:31 UTC, run 51954730464)
-  - publish: publish (2026-12-26 13:30 UTC, run 51954719926)
-  - publish: publish (2026-12-26 13:30 UTC, run 51954708760)
-  - render: WireFocus: Fifty a Month (fifty-a-month) (2026-12-26 11:24 UTC, run 51940779756)
-  - render: WireFocus: Seven Errands (seven-errands) (2026-12-26 11:15 UTC, run 51939739935)
-  - render: Dan Koe stories: The Borrowed Car (the-borrowed-car), The Toolbox (th… (2026-12-26 10:16 UTC, run 51933484458)
 
 ## Good to know
 
-- **27 finished videos on live channels are not on YouTube** (System Inspector). Often on purpose (test or replaced versions). Nothing is posted or removed by maintenance.
-  - BloxTown: BloxTown · In this town, you can trade your age for money.
-  - BloxTown: BloxTown · In this town, if you open a text and don't answer, that person shows up at your door.
-  - BloxTown: BloxTown · In this town, every lie you tell makes you one inch shorter.
-  - BloxTown: BloxTown · In this town, every lie you tell makes a copy of you.
-  - BloxTown: BloxTown · In this town, your parents get a notification every time you lie.
-  - BloxTown: BloxTown · In this town, you get a warning right before something embarrassing happens.
-  - BloxTown: BloxTown · In this town, every vegetable you hide grows ten times bigger.
-  - BloxTown: BloxTown · In this town, anything you borrow and never give back starts yelling your name.
-  - BloxTown: BloxTown · In this town, everyone can see how much money you have. It floats over your head.
-  - WireFocus: WireFocus · Every few weeks you open one note, change one word, and close it again.
-  - Glow of Wealth: Glow of Wealth · The Lighter Bag
-  - Glow of Wealth: Glow of Wealth · Pay It While It's Small
+- **14 finished videos on live channels are not on YouTube** (System Inspector). Often on purpose (test or replaced versions). Nothing is posted or removed by maintenance.
   - BloxTown: BloxTown · In this town, the school fire alarm only rings for strangers.
   - BloxTown: BloxTown · In this town, the fountain gives back your last goodbye.
   - BloxTown: BloxTown · In this town, every birthday gives you one extra shadow. So why does the mayor have none?
   - InfoMotion Daily: InfoMotion Daily · Why a New York Tower's Midday Shadow Outgrows It Five Months a Year
   - BloxTown: BloxTown · In this town, a broken promise turns your hair green. The principal had the most to hide.
   - BloxTown: BloxTown · In this town, every laugh lifts you off the ground. So who would you make laugh first?
-  - Glow of Wealth: Glow of Wealth · Not Ready Yet
   - StickFolkFacts: StickFolkFacts · A traffic jam can appear from nothing but tiny slowdowns.
   - Cubic Curious: Cubic Curious · How does a train climb the steepest cog railway in the world without its gear popping out?
   - Cubic Curious: Cubic Curious · Hoover Dam had a heat problem, and the fix was hidden inside every block.
@@ -81,8 +38,14 @@
   - glow-figure/fonts/OFL-inter.txt = low-poly/engine/fonts/OFL-inter.txt = motion-graphics/engine/fonts/OFL-inter.txt = night-parable/fonts/OFL-inter.txt
   - glow-figure/fonts/OFL-intertight.txt = motion-graphics/engine/fonts/OFL-intertight.txt = night-parable/fonts/OFL-intertight.txt
   - bloxtown-engine/engine/fonts/OFL-poppins.txt = kurzgesagt/engine/fonts/OFL-poppins.txt = stick-figure/engine/fonts/OFL-poppins.txt
-- **1 topics still say "in production" although their video is posted** (Database Caretaker)
-  - BloxTown: 1
+- **22 topics still say "in production" although their video is posted** (Database Caretaker)
+  - Explainer Atlas: 2
+  - Poly Jitter: 3
+  - Cubic Curious: 3
+  - WireFocus: 3
+  - InfoMotion Daily: 3
+  - BloxTown: 6
+  - StickFolkFacts: 2
 
 ## Fine
 
@@ -91,10 +54,10 @@
 - **All data files can be read** (System Inspector)
 - **Build caches use 4.5 of 10 GB** (Digital Janitor). Nothing old enough to remove.
 - **No junk files** (Digital Janitor)
-- **9 temporary run files, 417 MB** (Digital Janitor). Each has an expiry date and is removed by GitHub.
-- **Storage: project 536 MB, 125 finished videos 2.27 GB** (File Organizer). All free on GitHub. Since 2026-12-26: project +166 MB, videos +0.41 GB.
+- **13 temporary run files, 458 MB** (Digital Janitor). Each has an expiry date and is removed by GitHub.
+- **Storage: project 671 MB, 150 finished videos 2.77 GB** (File Organizer). All free on GitHub. Since 2026-12-26: project +301 MB, videos +0.91 GB.
 - **Publishing log has no double posts** (Database Caretaker)
-- **451 topics checked, no mistakes** (Database Caretaker)
+- **480 topics checked, no mistakes** (Database Caretaker)
 
 ## What was done
 
@@ -102,6 +65,12 @@
 
 ## Waiting for the owner
 
-- `c3252c33` Mark 1 posted BloxTown topics as published. Their videos are on YouTube, but the queue still says "in production". Risk: Low: only the status changes, the history stays.
+- `9d67ca5b` Mark 2 posted Explainer Atlas topics as published. Their videos are on YouTube, but the queue still says "in production". Risk: Low: only the status changes, the history stays.
+- `c5addae5` Mark 3 posted Poly Jitter topics as published. Their videos are on YouTube, but the queue still says "in production". Risk: Low: only the status changes, the history stays.
+- `12f072a4` Mark 3 posted Cubic Curious topics as published. Their videos are on YouTube, but the queue still says "in production". Risk: Low: only the status changes, the history stays.
+- `b98fb888` Mark 3 posted WireFocus topics as published. Their videos are on YouTube, but the queue still says "in production". Risk: Low: only the status changes, the history stays.
+- `bc312490` Mark 3 posted InfoMotion Daily topics as published. Their videos are on YouTube, but the queue still says "in production". Risk: Low: only the status changes, the history stays.
+- `93358409` Mark 6 posted BloxTown topics as published. Their videos are on YouTube, but the queue still says "in production". Risk: Low: only the status changes, the history stays.
+- `f989f879` Mark 2 posted StickFolkFacts topics as published. Their videos are on YouTube, but the queue still says "in production". Risk: Low: only the status changes, the history stays.
 
 Approve or decline: Actions, maintenance, Run workflow (or the Maintenance building in AI Town).
