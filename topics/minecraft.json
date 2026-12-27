@@ -907,7 +907,7 @@
    "idea": "Show a zipline route building itself across a canyon, with supports and cable segments dropping in as the gap stays visible the whole time. The payoff is the first ride shot racing across a line that was not there seconds before.",
    "hook": "A huge canyon opens under an empty sky while the first support tower starts dropping into place.",
    "subarea": "Real things built block by block",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:28+00:00",
    "source": {
     "provider": "openai",
@@ -945,6 +945,16 @@
      "at": "2026-12-27T06:03:38+00:00",
      "status": "unused",
      "note": "put back for the next run: a third built-block-by-block video in a row (elevator, Bayonne); still needs a named zipline; minecraft-0035 taken out of order for a how-it-works subject"
+    },
+    {
+     "at": "2026-12-27T11:03:59+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T11:04:20+00:00",
+     "status": "rejected",
+     "note": "no real named zipline whose cable-stringing method is documented in sources found (searched; only generic drone pilot-line reports); put back twice already"
     }
    ]
   },
@@ -1013,7 +1023,7 @@
    "idea": "A blocky tunnel boring machine advances through a hillside as its shield, cutter head, and conveyor sections assemble one by one around it. The payoff is seeing the spoil pile vanish into the machine while the tunnel emerges clean behind it.",
    "hook": "First frame: the tunnel face is closed, then the cutter head drops in and starts chewing forward.",
    "subarea": "machines, inventions and transportation",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1026,6 +1036,16 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-27T11:04:20+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T11:33:52+00:00",
+     "status": "in_production",
+     "note": "video tunnel-machine-built-its-walls"
     }
    ]
   },
