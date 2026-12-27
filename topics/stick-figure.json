@@ -510,6 +510,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-27T15:07:24+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T15:25:17+00:00",
+     "status": "unused",
+     "note": "pillar balance"
     }
    ]
   },
@@ -559,6 +569,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-27T15:07:26+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T15:25:17+00:00",
+     "status": "unused",
+     "note": "pillar balance"
     }
    ]
   },
@@ -568,7 +588,7 @@
    "idea": "A giant animal appears where it absolutely should not be, forcing a crowd to react and improvise. The payoff is the unusual rescue or removal method that gets it back out safely.",
    "hook": "A whale is somehow lying across a street between buildings.",
    "subarea": "Entertaining history - unusual animal incidents",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -581,6 +601,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-27T15:07:31+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T15:25:17+00:00",
+     "status": "in_production",
+     "note": "video the-whale-they-blew-up"
     }
    ]
   },
