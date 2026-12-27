@@ -627,7 +627,7 @@
    "idea": "Show workers uncovering clay tablets in the ruins of Nineveh in the 1800s and revealing a royal Assyrian library. The payoff is how those texts preserved epics, records, and a whole lost world of Mesopotamia.",
    "hook": "A stack of mud tablets emerges from collapsed walls.",
    "subarea": "historical mysteries and remarkable moments",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -640,6 +640,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-27T05:31:25+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T05:31:33+00:00",
+     "status": "rejected",
+     "note": "area rotation: would be the third mysteries/excavation-discovery video in a row (after the-tomb-under-the-hut and the-lump-full-of-gears)"
     }
    ]
   },
@@ -649,7 +659,7 @@
    "idea": "Show Temujin rising from factional war to become Genghis Khan in 1206, with rival clans falling or joining him. The payoff is how unification of the steppe launched an empire that would reshape Eurasia.",
    "hook": "Horsemen circle one leader on open grassland as banners whip in the wind.",
    "subarea": "rulers and leaders",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -662,6 +672,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-27T05:31:33+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-27T05:51:35+00:00",
+     "status": "in_production",
+     "note": "video the-brother-who-refused"
     }
    ]
   },

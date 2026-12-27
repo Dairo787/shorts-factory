@@ -1,0 +1,33 @@
+# 01 Research: The Brother Who Refused
+
+Topic: low-poly-0019 (queue title "Genghis Khan United The Steppe", area rulers and leaders). Queue idea: Temujin's rise to 1206 with clans "falling or joining him". Angle corrected to one chain of cause and effect the primary source tells in full: Temujin and his sworn brother Jamukha, from the knucklebone oath on the Onon to Jamukha's betrayal by his own five companions, Temujin's verdict on the betrayers, Jamukha's refusal and bloodless death, and the 1206 assembly at the source of the same river.
+
+## Topic check (step 0)
+- The single surprising true thing: when Jamukha's last five companions seized him and handed him to Temujin, Temujin had the five killed for betraying their lord, offered Jamukha his friendship back, and Jamukha refused and asked to die without his blood being shed (Secret History §§200-201).
+- Why it can be shown: steppe, felt tents, a frozen river, a roasted sheep over a fire, two boys trading knucklebones, a council tent, a white banner (plain, no symbol), a burial mound on a high place. All buildable from the engine (field set, tents built from cylinders, snow, crowds, horses).
+- Why it can be sourced: the Secret History of the Mongols (13th century) in Igor de Rachewiltz's English translation (open licence, opened as PDF text), plus World History Commons (Roy Rosenzweig Center / World History Association) for the oath and the death, and Jack R. Wilson (Medievalists.net, 2025) with the de Rachewiltz introduction for how the text survived.
+- Not a retelling of another creator's beat order: built from the chronicle's own sections.
+- Better here than StickFolkFacts: a serious turning point (the last rival removed before the 1206 assembly), not a funny incident.
+- Area rotation: rulers and leaders; the last two videos were mysteries. Last rulers video was 2026-12-23.
+- Characters: Temujin and Jamukha (named), Temujin's wife (unnamed, one line), five generic companions (a group).
+
+## Sources opened (all 2026-12-27)
+| Key | Source | Tier | What it gave |
+|---|---|---|---|
+| SH | The Secret History of the Mongols: A Mongolian Epic Chronicle of the Thirteenth Century, tr. Igor de Rachewiltz, shorter version ed. John C. Street (Western Washington University, CEDAR, 2015, CC BY-NC-ND 4.0). PDF: https://cedar.wwu.edu/cedarbooks/4/ (file _SH_deRachewiltzTransl_Dec_2015b.pdf). Read as raw PDF text | 1 (primary text in a scholarly translation) | §116 knucklebones on the ice of the Onan at eleven, arrows in spring; §115-117 joined forces against the Merkit, renewed the oath, shared a blanket; §118 "loved each other one year and half of the second year", Jamukha's words Temujin could not understand, Börte: Jamukha "grows easily tired of his friends", leave travelling at night; §129 Dalan Baljut, Temujin repulsed and took refuge in the Jerene Gorge; §193 Naiman campaign set out 17 May 1204; §200 Jamukha with the Naiman lost his people, five companions, the wild sheep, seized and brought to Chinggis, the crows-and-duck message, "How could we let men live who have raised their hands against their rightful lord?", betrayers cut down in Jamukha's presence, "Let us be companions!"; §201 Jamukha refuses ("a louse in your collar ... a thorn in the inner lapel of your coat"), asks to be killed "without shedding blood", Temujin grants it and orders a fitting burial; §202 Year of the Tiger (1206), gathering at the source of the Onan, white standard with nine tails, title of qan |
+| SHi | Same volume, Introduction (J. C. Street, quoting de Rachewiltz) pp. xi-xiii | 1-2 | Ming College of Literature after 1369; interlinear phonetic transcription of the Mongol text in Chinese characters with word-by-word Chinese; Ming trained interpreters; editors' aim "essentially linguistic" |
+| WHC | World History Commons, "Anda Bond" (primary source page; text from Paul Kahn's adaptation of the Secret History, 1984). https://worldhistorycommons.org/anda-bond | 2 (RRCHNM / World History Association) | Knucklebones on the Onan at eleven, roebuck and brass knucklebones; arrows that spring; renewal, one year and a half; Jamukha "later becomes Chinggis Khan's bitter enemy"; at capture he admits disloyalty; asks to die "without shedding blood"; Chinggis grants it and gives a proper burial. Read through a summarising fetch tool (medium confidence on wording; it agrees with SH) |
+| JW | Jack R. Wilson, "The Secret History of the Mongols: The First Mongolian Chronicle", Medievalists.net, Sept 2025. https://www.medievalists.net/2025/09/THE-SECRET-HISTORY-OF-THE-MONGOLS-THE-FIRST-MONGOLIAN-CHRONICLE/ | 3 (named author, doctoral candidate, CEU) | "the Uighur-script original of the Secret History does not survive"; Ming officials produced it in the 1380s, likely as a tool for officials learning Mongolian; Mongolian written in Chinese characters with a Chinese translation "allowed the original Mongolian (via Chinese characters) to survive". Read through a summarising fetch tool |
+
+Leads only (not cited): Wikipedia "Jamukha" (capture late 1205 or early 1206; another account of his death); executedtoday.com; ancientpages; search snippets.
+
+Could not be opened: Britannica "Genghis Khan" (fetch refused; curl returned a 5 KB stub). WorldHistory.org "The Secret History of the Mongols" (HTTP 403).
+
+## Conflicts and sensitive points
+- Single primary source: the capture, the five executions, the dialogue and the bloodless death rest on the Secret History; WHC (another translation) agrees on the oath, the request and the burial. The narration attributes the story to the chronicle twice (L03, L10) and in the description. Other chronicles' versions of Jamukha's death were not opened, so they are not mentioned.
+- Dalan Baljut: the outcome is told by the Secret History (§129); attributed in L10 ("The chronicle says").
+- Year of the capture: not stated in the SH; it sits after the Year of the Ox (1205) entries and before 1206. The narration gives no year for it. Years spoken: 1204 (the Naiman campaign, §193) and 1206 (§202).
+- Title: in the SH Temujin was already called Chinggis Qan years earlier (§123); in 1206 the assembly gave him the title of qan over "the people of the felt-walled tents". So L23 says "made Temujin khan of all the felt-tent peoples", not "named him Genghis Khan".
+- Violence: §129 (cauldrons) is left out. The five executions are stated, not shown (cut away); Jamukha's death is never shown; burial mound only.
+- Survival of the text: the Uighur-script original is lost (JW); a shorter Mongolian copy exists in a later chronicle (search snippets, not opened), so the narration does not say "only".
+- Real people: generic figures in plain steppe clothes, no likeness, no symbols; the white banner is plain white.
