@@ -814,3 +814,4 @@
 {"at": "2026-12-27T06:03:38+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0028 \"The Canyon Zipline That Assembles Midair\" -> unused", "topic": "minecraft-0028"}
 {"at": "2026-12-27T06:03:41+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0035 \"The Rail Yard That Sorts A Train By Gravity\" -> reserved", "topic": "minecraft-0035"}
 {"at": "2026-12-27T06:27:47+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0035 \"The Rail Yard That Sorts A Train By Gravity\" -> in_production", "topic": "minecraft-0035"}
+{"at": "2026-12-27T06:55:49+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "minecraft", "message": "caption saved for hill-that-sorts-trains.mp4: \"Bailey Yard sorts freight one car at a time, by gravity alone.\"", "usd": 0.00073}
