@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       slugs: { description: 'one video folder in minecraft/', required: true }
-permissions: { contents: read }
+permissions: { contents: read, actions: read }
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -21,6 +21,10 @@ jobs:
         run: |
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund
+      - name: reuse the paid narration take of the first test run
+        uses: actions/download-artifact@v4
+        with: { name: video, run-id: 52290093198, github-token: '${{ github.token }}', path: previous }
+      - run: mkdir -p "minecraft/$SLUG/narration" && cp -r "previous/minecraft/$SLUG/narration/lines" "minecraft/$SLUG/narration/"
       - name: narrate (Inworld Bryce; a take in narration/lines is reused, never paid twice)
         env: { INWORLD_API_KEY: '${{ secrets.INWORLD_API_KEY }}' }
         run: python3 agents/narrate.py make "minecraft/$SLUG" --voice "$(jq -r .voice minecraft/voice.json)" --one-take

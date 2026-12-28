@@ -90,9 +90,9 @@ const carX = (tr, i, t) => tr.front(t) - PITCH * i - PITCH / 2;
 const loadOn = (tr, t, [a, b]) => tr.kinds.reduce((sum, k, i) => { const c = carX(tr, i, t); return sum + WEIGHT[k] * clamp((Math.min(c + PITCH / 2, b) - Math.max(c - PITCH / 2, a)) / PITCH, 0, 1); }, 0);
 
 const G14 = [[-7, 7]], G7 = [[-8, -1], [1, 8]];
-const T0 = train(['engine', 'wagon', 'wagon', 'wagon'], 0, L(1) - .2, keys([[0, -10.6], [L(1), -8.2]]));
+const T0 = train(['engine', 'wagon', 'wagon', 'wagon'], 0, L(1) - .2, keys([[0, -9.4], [L(1), -6.4]]));
 const T1 = train(['engine'], L(5) - .1, L(7) - .15, keys([[L(5), -9], [word(5, 4).s, 1.75], [E(5), 3], [E(6), 4.2], [L(7) - .15, 17]]));
-const T2 = train(['engine', 'wagon', 'wagon'], L(7) - .15, L(9) - .1, keys([[L(7), -7], [word(7, 5).s, 5.25], [E(8) - .2, 5.25], [L(9) - .1, 15]]));
+const T2 = train(['engine', 'wagon', 'wagon'], L(7) - .15, L(9) - .1, keys([[L(7), -7], [word(7, 5).s, 5.25]]));
 const tReb = word(11, 3).s;                                   // the collapse stays on screen into the next line
 const T3 = train(['engine', 'wagon', 'wagon', 'wagon'], L(9) - .1, tReb, keys([[L(9) - .1, -6], [E(9), 4.2], [E(10) + 3, 4.2]]));
 const T4 = train(['engine', 'gold', 'gold', 'gold', 'gold', 'gold'], L(14) - .1, DUR + 1, keys([[L(14) - .1, -6], [L(16) + .2, 12]]));
@@ -236,12 +236,12 @@ each((t) => {
 // ---------------------------------------------------------------- camera
 const cam = (az, el, d, tx, ty) => { const a = az * Math.PI / 180, e = el * Math.PI / 180; return [[tx + d * Math.sin(a) * Math.cos(e), ty + d * Math.sin(e), d * Math.cos(a) * Math.cos(e)], [tx, ty, 0]]; };
 const sh = (t0, a, b, o = {}) => shot(t0, S, a, b, { ease: 'inout', ...o });
-sh(0, cam(-58, 18, 50, -5, -1), cam(-52, 17, 44, -4, -1));                    // hook: the train at the edge
+sh(0, cam(-56, 22, 62, -5, -1), cam(-48, 20, 54, -3.5, -1));                    // hook: the train at the edge
 sh(L(1) - .15, cam(48, 30, 66, 0, -2), cam(36, 26, 60, 0, -2));               // build
 sh(L(3), cam(30, 16, 68, 0, -2), cam(20, 14, 64, 0, -2));                     // the rule, gap marked
 sh(L(5) - .1, cam(-52, 22, 58, -1, -1), cam(-42, 20, 56, 1, -1));             // test one
 sh(L(7) - .15, cam(46, 20, 58, 0, -1), cam(36, 17, 54, 0, -1));               // test two
-sh(L(8), cam(-40, 5, 52, 0, -1.5), cam(-34, 4, 48, 0, -1.5));                 // low: it holds
+sh(L(8), cam(-22, 13, 58, 0, -1.5), cam(-14, 11, 50, 0, -1.5));               // closer: it holds
 sh(L(9) - .1, cam(-44, 22, 62, -1, -1), cam(-30, 18, 56, 0, -1.5));           // test three
 sh(tb1 + .3, cam(40, 30, 54, 0, -3), cam(34, 28, 48, 0, -4), { ease: 'out' }); // collapse
 sh(tReb, cam(34, 28, 66, 0, -2), cam(24, 22, 64, 0, -2));                     // rebuild
