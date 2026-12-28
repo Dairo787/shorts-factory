@@ -1450,7 +1450,7 @@
    "idea": "One selfish millionaire tries to cheat the system.",
    "hook": "In this town, Your House Gets Bigger Every Time You Help Someone.",
    "subarea": "money and competition",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1481,6 +1481,16 @@
      "at": "2026-12-28T00:14:04+00:00",
      "status": "unused",
      "note": "failed day: cold read still had UNCLEAR marks after 5 rounds (re-reserved by mistake, put back)"
+    },
+    {
+     "at": "2026-12-28T06:08:20+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T06:13:30+00:00",
+     "status": "rejected",
+     "note": "failed twice: cold read still had an UNCLEAR line after 5 rounds"
     }
    ]
   },
@@ -1490,7 +1500,7 @@
    "idea": "One family wakes up unable to afford their house, even though they paid yesterday.",
    "hook": "In this town, Everyone Has to Pay Rent Every Day.",
    "subarea": "money and competition",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1511,6 +1521,16 @@
      "at": "2026-12-28T00:19:05+00:00",
      "status": "unused",
      "note": "failed day: cold read still had UNCLEAR marks after 5 rounds"
+    },
+    {
+     "at": "2026-12-28T06:13:30+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T06:30:18+00:00",
+     "status": "rejected",
+     "note": "failed twice: stills still failed the sign check after 3 fix rounds"
     }
    ]
   },
