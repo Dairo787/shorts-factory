@@ -2248,7 +2248,7 @@
    "idea": "Before any customers arrive, one figure prepares tools, materials, and packaging while another waits for motivation to appear. The payoff is that readiness brings speed, confidence, and the first sale before the other person even starts.",
    "hook": "An empty workbench gets arranged in one fast, silent sequence.",
    "subarea": "business preparation",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2261,6 +2261,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-28T10:03:22+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T10:16:44+00:00",
+     "status": "in_production",
+     "note": "story ready-before-the-order"
     }
    ]
   },
@@ -2270,7 +2280,7 @@
    "idea": "A hand keeps approving tiny monthly charges on a phone while a bucket below slowly fills with lost coins in cold shadow. The ending shows the same money redirected into one useful subscription, one tool, or one savings goal instead of many dead leaks.",
    "hook": "A tiny red monthly charge appears again and again on a phone screen.",
    "subarea": "recurring costs",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2283,6 +2293,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-28T10:03:37+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T10:03:40+00:00",
+     "status": "rejected",
+     "note": "too close to free-for-now (forgotten subscriptions draining savings) and the-receipt-drawer (leaks)"
     }
    ]
   },
@@ -2292,7 +2312,7 @@
    "idea": "A household builds an emergency drawer with cash, flashlights, batteries, and documents while the neighbor keeps everything scattered. When a blackout or surprise bill hits, the prepared drawer glows while the unprepared home goes dim.",
    "hook": "A drawer opens to reveal a flashlight, cash, and papers in gold light.",
    "subarea": "emergency planning",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2305,6 +2325,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-28T10:03:40+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T10:03:43+00:00",
+     "status": "rejected",
+     "note": "too close to the-umbrella (emergency fund vs neighbours when the storm hits) and a-place-for-it (scattered things vs one prepared place)"
     }
    ]
   },
@@ -2314,7 +2344,7 @@
    "idea": "While the city is asleep, one figure uses a few quiet hours to work, learn, or sell something useful instead of drifting into distractions. The payoff is a visible rise in money and confidence without ever needing a speech.",
    "hook": "A lit apartment window stays on while the whole building sleeps.",
    "subarea": "time use",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2327,6 +2357,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-28T10:03:43+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T10:03:46+00:00",
+     "status": "rejected",
+     "note": "too close to the-second-light (evening side work at home) and one-good-hour (night hours used instead of scrolling)"
     }
    ]
   },
@@ -2336,7 +2376,7 @@
    "idea": "One person keeps pouring money into showy upgrades for a car that already works, while another keeps an older car maintained and uses the savings for growth. The ending makes the tradeoff clear: transportation as a tool versus transportation as a sinkhole.",
    "hook": "Two parked cars sit under amber streetlight, one polished, one practical.",
    "subarea": "transport choices",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2349,6 +2389,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-28T10:03:46+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T10:03:49+00:00",
+     "status": "rejected",
+     "note": "too close to looking-rich (shiny car vs investing the difference) and the-upgrade-trap (upgrading what already works)"
     }
    ]
   },
@@ -2358,7 +2408,7 @@
    "idea": "A figure borrows to buy something flashy and watches the payments cling to them like a shadow, while another waits and buys only when it fits. The payoff is freedom versus pressure, shown with no dialogue at all.",
    "hook": "A glowing item is handed over with a debt shadow following behind it.",
    "subarea": "debt and leverage",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2371,6 +2421,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-28T10:03:50+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T10:04:07+00:00",
+     "status": "rejected",
+     "note": "too close to the-bill-comes-twice (buy now pay later, payments piling up) and looking-rich (borrowed flash vs patience)"
     }
    ]
   },
@@ -2380,7 +2440,7 @@
    "idea": "A simple sign goes up outside a dark room, then the room slowly fills with orders, tools, receipts, and warm activity as the business grows. The ending shows that one clear offer, repeated well, can turn a corner of home into income.",
    "hook": "A blank shop sign is lifted into place under a streetlamp.",
    "subarea": "entrepreneurship",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2393,6 +2453,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-28T10:04:07+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T10:04:07+00:00",
+     "status": "rejected",
+     "note": "too close to the-second-light (OPEN sign, side business filling with sales), the-desk-that-pays and the-toolbox (small business system growing)"
     }
    ]
   },
@@ -2402,7 +2472,7 @@
    "idea": "Before a celebration, one person decides the budget in advance while another spends as emotion rises, and the difference plays out through the evening. The payoff is a happy night that does not become a financial regret the next morning.",
    "hook": "A dinner table is set beside a small budget note and a stack of bills.",
    "subarea": "event spending",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2415,6 +2485,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-28T10:04:07+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T10:16:44+00:00",
+     "status": "in_production",
+     "note": "story budget-before-the-party"
     }
    ]
   },
