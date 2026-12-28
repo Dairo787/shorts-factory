@@ -125,3 +125,4 @@
 {"at": "2026-12-28T11:43:17+00:00", "purpose": "caption:motion-graphics", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_09b1bc29116a7ca0006b324b53816487d1910bcf4e33cc736f", "input_tokens": 759, "output_tokens": 45, "usd": 0.00077}
 {"at": "2026-12-28T11:47:49+00:00", "purpose": "caption:motion-graphics", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_039eb83a5b93312d006b324c64583087d1a90acd4d26bfaa60", "input_tokens": 771, "output_tokens": 46, "usd": 0.00079}
 {"at": "2026-12-28T11:47:51+00:00", "purpose": "caption:motion-graphics", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_088086dd51d8b0f8006b324c65b29c87d19deac31847b5709a", "input_tokens": 803, "output_tokens": 49, "usd": 0.00082}
+{"at": "2026-12-28T11:58:25+00:00", "purpose": "caption:motion-graphics", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_07a2ec186df5d43c006b324ee00d1087d0a50393bf1c9d6b21", "input_tokens": 714, "output_tokens": 46, "usd": 0.00074}
