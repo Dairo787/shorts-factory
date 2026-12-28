@@ -4,7 +4,7 @@
 // triangle bass, a square lead every other 4-bar phrase. Music is loudness-matched (BS.1770 K-weighting) to the voice while it
 // speaks, set 16.5 dB under it (gain 0.15), ducked -6 dB under speech and dipped in longer pauses between lines; voice at unity.
 // Made general: the music fades out over FADE_END s from the narration's LAST word. The chiptune end sting of the approved video
-// was removed on the owner's request (2026-12-20: "loud and annoying"); sting() is kept unused for reference. Not ported: the ambience beds and sound effects (they were cued to that video's scenes).
+// was removed on the owner's request (2026-12-20: "loud and annoying"); sting() is kept unused for reference. Sound effects: story.js sound() cues, recorded CC0 files (SFX=<cue file>).
 //   node music.mjs <voice.wav 48 kHz> <words.json> <out.wav> <duration s> [tense <cue word>]
 // "tense" (low-poly/<slug>/music.txt, 2026-12-22 suspense test): a low minor drone with a pulse that speeds up to the cue word, stops just
 // before it, and one low note on it. Without music.txt: the jig, unchanged.
@@ -94,6 +94,12 @@ shape(music, fades(.6, .3, DUR));
 const bed = music.map((x, i) => x * GAIN * (1 - (1 - DUCK) * env[i]));
 const mix = new Float32Array(N); let pk = 0;
 for (let i = 0; i < N; i++) { mix[i] = VO[i] + bed[i]; pk = Math.max(pk, Math.abs(mix[i])); }
+// story.js sound() cues (render.mjs writes them next to the frames; SFX = that file): each scaled to the same quiet peak
+if (process.env.SFX) { const cues = JSON.parse(fs.readFileSync(process.env.SFX, 'utf8'));
+  for (const [name, t, g] of cues) { const x = readWav(new URL(`../../bloxtown-engine/sfx/${name}.wav`, import.meta.url)), top = x.reduce((m, s) => Math.max(m, Math.abs(s)), 1e-6);
+    place(mix, x, t, .16 * g / top); }
+  for (const s of mix) pk = Math.max(pk, Math.abs(s));
+  console.log(`sfx: ${cues.length} cues`); }
 if (pk > .89) for (let i = 0; i < N; i++) mix[i] *= .89 / pk;  // keep headroom; the final mux normalises loudness anyway
 const under = 10 * Math.log10(Pv / pw(bed, mask));
 if (!mix.every(Number.isFinite) || !(under > 15 && under < 30)) throw new Error(`mix self-check failed: music ${under.toFixed(1)} dB under the voice`);

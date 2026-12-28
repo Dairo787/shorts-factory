@@ -36,6 +36,7 @@ await page.waitForTimeout(300);
 if (!pageErr && !(await page.evaluate(() => !!window.__timelines?.main))) pageErr = new Error('no timeline (story.js failed?)');
 if (!pageErr) console.log('page:', JSON.stringify(await page.evaluate(() => ({ ...window.__stats, gl: (() => { const g = document.getElementById('c').getContext('webgl2'); const e = g && g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'unknown'; })() }))));
 if (pageErr) { console.error('page failed to build:', pageErr.message); process.exit(1); }
+await writeFile(path.join(DIR, 'sfx.json'), JSON.stringify(await page.evaluate(() => window.__stats.sfx)));   // read by music.mjs
 const seek = t => page.evaluate(t => { window.__timelines.main.seek(t); return new Promise(r => requestAnimationFrame(() => r())); }, t);
 if (AT) {
   await mkdir(out, { recursive: true });
