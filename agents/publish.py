@@ -425,6 +425,7 @@ def selftest():
     assert all(CH[s].get('send_to_phone') and CH[s]['auto_publish'] for s in ('dan-koe', 'minimalistic-graphics'))
     noon = lambda d, h=17: datetime(2026, 12, d, h, tzinfo=timezone.utc)
     assert len(slots_for('dan-koe')) == 4 and slots_for('minimalistic-graphics') == [12] and slots_for('no-such-style') == SLOT_HOURS
+    assert slots_for('low-poly') == [8, 14]   # Poly Jitter: 2 a day (owner 2026-12-28)
     assert next_slot([], noon(22, 9)) == noon(22, 13) and next_slot([], noon(22, 13)) == noon(22)
     assert next_slot([noon(22, 13), noon(22)], noon(22, 9)) == noon(22, 23)
     assert next_slot([noon(22, 13), noon(22), noon(22, 23)], noon(22, 9)) == noon(23, 13)

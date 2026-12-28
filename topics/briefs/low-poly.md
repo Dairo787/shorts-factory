@@ -1,8 +1,9 @@
 # Poly Jitter (low-poly)
 
 ## Format
-- PS1/N64-era low-poly 3D, 9:16. Hard pixels, wobbly vertices, flat warm light, small yellow captions, and fast cuts every 1.5-3 s.
-- One narrator and a game-style music bed.
+- PS1/N64-era low-poly 3D, 9:16. Smooth picture (no wobble or dithering), soft shadows, warm light, controlled camera moves, small yellow captions, cuts every 1.5-3 s with no repeated angle.
+- Exactly 2 videos a day (owner 2026-12-28).
+- One narrator, a quiet music bed and recorded sound effects matched to the action.
 - Length: no fixed length; the story decides, up to the 180 s Shorts ceiling (owner 2026-12-20).
 - At most 3 generic period-dressed figures, never a real person's likeness. Sets the engine can build: map, ship, camp, fort, field, town.
 - The narration names the person, place and year; the year also shows on screen as text (owner 2026-12-22).
@@ -25,6 +26,9 @@ Serious historical storytelling, one story at a time: the people, battles and ev
 - Sentence 1 has an actor and an act, and the strangeness shows from the first frame. Never open on a date.
 - The ending resolves, with the outcome plus one verified detail that links to today. Unresolved "nobody knows" endings scored 0 of 7 hits.
 - Every claim is sourced. Disputed accounts are called disputed.
+
+## Story test (owner 2026-12-28)
+Accept a topic only if the sources give all of these: a hook, a clear situation, characters with a motive and an opponent or obstacle, rising tension, a turning point or surprising detail, and an ending that pays off. A topic that can only be told as a summary of facts is rejected. Nothing is invented to fill a gap; disputed accounts are called disputed. Full story and picture rules: `LOW-POLY.md`.
 
 ## Variety
 Rotate the 8 areas, never 3 videos in a row from one. Structures: historical story, mystery, consequences and survival (battles, voyages, sieges, disasters), unexpected discovery (inventions, finds).
