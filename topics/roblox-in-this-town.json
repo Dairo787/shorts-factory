@@ -1551,6 +1551,26 @@
      "at": "2026-12-24T15:26:47+00:00",
      "status": "unused",
      "note": "added from batch owner-2026-12-24"
+    },
+    {
+     "at": "2026-12-28T12:08:16+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T12:13:20+00:00",
+     "status": "unused",
+     "note": "failed day: cold read still unclear after five rounds"
+    },
+    {
+     "at": "2026-12-28T12:13:21+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T12:13:28+00:00",
+     "status": "unused",
+     "note": "failed day: cold read still unclear after five rounds"
     }
    ]
   },
@@ -1596,6 +1616,16 @@
      "at": "2026-12-24T15:26:47+00:00",
      "status": "unused",
      "note": "added from batch owner-2026-12-24"
+    },
+    {
+     "at": "2026-12-28T12:13:28+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T12:17:57+00:00",
+     "status": "unused",
+     "note": "failed day: cold read still unclear after five rounds"
     }
    ]
   },
