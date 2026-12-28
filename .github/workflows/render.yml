@@ -67,7 +67,7 @@ jobs:
           for v in ${{ steps.pick.outputs.videos }}; do st=${v%%:*}; sl=${v#*:}
             # send_to_phone channels: "tiktok" means Telegram; with auto_publish they also post to YouTube (owner 2026-12-26)
             P=$(jq -r --arg s "$st" '.channels[$s] | if .auto_publish == true and .live == true then (if .send_to_phone == true then "youtube tiktok" else "youtube instagram tiktok" end) elif .send_to_phone == true then "tiktok" else "" end' agents/channels.json)
-            PHONE=$(jq -r --arg s "$st" '.channels[$s].send_to_phone == true' agents/channels.json)
+            PHONE=$(jq -r --arg s "$st" '.channels[$s] | .send_to_phone == true and .tiktok_via != "zernio"' agents/channels.json)
             if [ -n "$MANUAL" ]; then if [ "$PHONE" = true ]; then P=tiktok; else P=; fi; fi
             if [ -z "$P" ]; then echo "$v: channel not live or manual run, not posted"
             else J=$(echo "$J" | jq -c --arg s "$st" --arg l "$sl" --arg p "$P" '. + [{style: $s, slug: $l, platforms: $p}]'); fi

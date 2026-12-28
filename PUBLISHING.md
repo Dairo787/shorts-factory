@@ -18,10 +18,10 @@ cd "/Users/dairosilvaboldescu/AI Automation/shorts-factory-setup"
 
 | Code name | Channel | YouTube + Instagram | TikTok |
 |---|---|---|---|
-| `stick-figure` | StickFolkFacts | posts automatically | automatic (Zernio) |
-| `kurzgesagt` | Explainer Atlas | posts automatically | automatic (Zernio) |
-| `dan-koe` | Glow of Wealth | automatic (2026-12-26) | by hand (Telegram) |
-| `minimalistic-graphics` | WireFocus | automatic (2026-12-26) | by hand (Telegram) |
+| `stick-figure` | StickFolkFacts | posts automatically | none |
+| `kurzgesagt` | Explainer Atlas | posts automatically | none |
+| `dan-koe` | Glow of Wealth | automatic (2026-12-26) | automatic (Zernio) once connected |
+| `minimalistic-graphics` | WireFocus | automatic (2026-12-26) | automatic (Zernio) once connected |
 | `motion-graphics` | InfoMotion Daily | posts automatically | not set up yet |
 | `minecraft` | Cubic Curious | posts automatically | not set up yet |
 | `low-poly` | Poly Jitter | after you approve the channel | not set up yet |
@@ -147,7 +147,7 @@ Instagram tokens last 60 days. GitHub renews them every Monday by itself (`ig-re
 ### D1. Zernio: automatic TikTok for 2 channels (free)
 For StickFolkFacts and Explainer Atlas. Glow of Wealth and WireFocus are not connected: you post them by hand and choose the sound.
 1. Sign up at https://zernio.com. No card is needed for 2 accounts. If Zernio asks for a card, you are adding a 3rd account: stop.
-2. Connect the 2 TikTok accounts in Zernio. Log in to each one when Zernio asks.
+2. Connect the WireFocus and Glow of Wealth TikTok accounts in Zernio. Log in to each one when Zernio asks.
 3. In Zernio's settings, create an **API key** and copy it.
 4. In Terminal run this, paste, press Enter:
 ```
@@ -187,7 +187,7 @@ Each new video for Glow of Wealth and WireFocus arrives in your Telegram with it
 
 ## Reference (for Claude)
 - A channel posts only if `agents/channels.json` has `"auto_publish": true` and `"live": true`.
-- TikTok goes through Zernio when the channel has `"tiktok_via": "zernio"` and a `TIKTOK_ACCOUNT_<STYLE>` secret. For a `send_to_phone` channel, `publish.py tiktok` sends the video and caption to Telegram (secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`). Every other channel posts no TikTok copy. A video over 49 MB gets a smaller copy for Telegram.
+- TikTok goes through Zernio when the channel has `"tiktok_via": "zernio"` and a `TIKTOK_ACCOUNT_<STYLE>` secret. For a `send_to_phone` channel without that secret, `publish.py tiktok` sends the video and caption to Telegram (secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`). Every other channel posts no TikTok copy. A video over 49 MB gets a smaller copy for Telegram.
 - To send a Glow of Wealth or WireFocus video to Telegram again: run `publish.yml` with `platforms=tiktok`.
 - `metrics.py` snapshot windows: 48 h is taken up to 96 h, 7 d up to 10 days, 28 d up to 35 days. A missed window is skipped. "Stayed to watch" and the retention curve stay a manual YouTube Studio reading.
 - Checked 2026-12-21:

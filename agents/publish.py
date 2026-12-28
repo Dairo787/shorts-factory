@@ -312,12 +312,13 @@ def tiktok_accounts():
 
 def tiktok(style, video, text):
     known(style)
-    if CH[style].get('send_to_phone'): return telegram(style, video, text)  # posted by hand (owner 2026-12-22)
+    name = secret_name('TIKTOK_ACCOUNT', style)
+    acct = os.environ.get(name) or json.loads(os.environ.get('SECRETS_JSON') or '{}').get(name)
+    if CH[style].get('send_to_phone') and not (acct and CH[style].get('tiktok_via') == 'zernio'):
+        return telegram(style, video, text)  # posted by hand until its Zernio account id is stored
     if CH[style].get('tiktok_via') != 'zernio':
         print(f'{style}: TikTok is not set up: nothing posted there', file=sys.stderr); return None
     c = channel(style); _, caption = read_text(text)
-    name = secret_name('TIKTOK_ACCOUNT', style)
-    acct = os.environ.get(name) or json.loads(os.environ.get('SECRETS_JSON') or '{}').get(name)
     if not acct:
         print(f'::warning::{style}: TikTok is not connected yet: nothing posted there', file=sys.stderr); return None
     size = os.path.getsize(video)
@@ -444,7 +445,7 @@ def selftest():
     assert social('Hi. #Money', ('#money', '#goals')) == 'Hi. #money #goals'
     assert all(CH[s].get('hashtags') for s, c in CH.items() if c.get('send_to_phone'))
     assert tiktok('low-poly', 'no.mp4', 'no.txt') is None  # only send_to_phone channels reach Telegram
-    assert sorted(s for s, c in CH.items() if c.get('tiktok_via') == 'zernio') == ['kurzgesagt', 'stick-figure']
+    assert sorted(s for s, c in CH.items() if c.get('tiktok_via') == 'zernio') == ['dan-koe', 'minimalistic-graphics']
     assert tg_paused() in (True, False, None)
     assert already_posted('dan-koe', 'the-ladder')['id'] == '-ZDqWCDhcT4' and not already_posted('dan-koe', 'no-such-video')
     for st, c in CH.items():
