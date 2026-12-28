@@ -566,7 +566,7 @@
    "idea": "A stick figure reaches up at a low cloud illusion, then the camera reveals the real scale difference. The payoff is the simple reason clouds look solid while being mostly air and tiny droplets.",
    "hook": "A hand stretches toward a fluffy cloud that seems close enough to grab.",
    "subarea": "Everyday questions - weather and atmosphere",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -589,6 +589,11 @@
      "at": "2026-12-27T15:25:17+00:00",
      "status": "unused",
      "note": "pillar balance"
+    },
+    {
+     "at": "2026-12-28T10:29:30+00:00",
+     "status": "in_production",
+     "note": "video why-a-cloud-looks-solid"
     }
    ]
   },
