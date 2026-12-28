@@ -939,6 +939,446 @@
      "note": "owner 2026-12-28: channel now teaches how to do things"
     }
    ]
+  },
+  {
+   "id": "motion-graphics-0030",
+   "title": "How To Change A Flat Tire Safely",
+   "idea": "Show the simple roadside steps for parking safely, loosening the lug nuts, lifting the car, swapping the wheel, and tightening everything back down. The payoff is helping a beginner get moving again without guesswork.",
+   "hook": "A car on the shoulder with one tire flat, then a hand reaching for the spare.",
+   "subarea": "car and transport",
+   "status": "unused",
+   "created": "2026-12-28T13:28:46+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6",
+    "batch": "b-20261228-132846"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:28:46+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261228-132846"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0031",
+   "title": "How To Check Your Tire Pressure",
+   "idea": "Show how to find the valve, use a basic pressure gauge, compare it with the sticker inside the car, and add air if needed. The payoff is better safety, smoother driving, and avoiding underinflated tires.",
+   "hook": "A gauge clicks onto a tire valve as the numbers appear on screen.",
+   "subarea": "car and transport",
+   "status": "unused",
+   "created": "2026-12-28T13:28:46+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6",
+    "batch": "b-20261228-132846"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:28:46+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261228-132846"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0032",
+   "title": "How To Jump-Start A Car",
+   "idea": "Show the safe order for connecting jumper cables, starting the working car, then starting the dead car and removing the cables in reverse. The payoff is a beginner-friendly rescue for a dead battery, with a note that battery layouts can differ by car.",
+   "hook": "Two cars parked nose-to-nose with red and black cables held up in frame.",
+   "subarea": "car and transport",
+   "status": "unused",
+   "created": "2026-12-28T13:28:46+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6",
+    "batch": "b-20261228-132846"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:28:46+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261228-132846"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0033",
+   "title": "How To Parallel Park In A Normal Street Spot",
+   "idea": "Show the basic mirror-and-turn method for lining up, backing in, straightening, and finishing within the space. The payoff is a clear beginner routine that works for many everyday curbside spots, with a note that local rules and car size can change the spacing.",
+   "hook": "A car beside two parked vehicles, with a highlighted empty space behind it.",
+   "subarea": "car and transport",
+   "status": "unused",
+   "created": "2026-12-28T13:28:46+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6",
+    "batch": "b-20261228-132846"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:28:46+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261228-132846"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0034",
+   "title": "How To Check Engine Oil On A Car",
+   "idea": "Show how to park level, pull the dipstick, wipe it, check the level, and top up only if needed. The payoff is a simple habit that helps a beginner avoid low oil and know when to ask for help.",
+   "hook": "A hood open and a dipstick held up with an oil line marked on screen.",
+   "subarea": "car and transport",
+   "status": "unused",
+   "created": "2026-12-28T13:28:46+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6",
+    "batch": "b-20261228-132846"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:28:46+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261228-132846"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0035",
+   "title": "How To Sweep A Floor Without Spreading Dust",
+   "idea": "Show the short steps for clearing corners, using a dustpan correctly, and moving debris into one pile before collection. The payoff is a cleaner room with less mess pushed around.",
+   "hook": "A messy kitchen floor with crumbs gathered into one neat line.",
+   "subarea": "home and cleaning",
+   "status": "unused",
+   "created": "2026-12-28T13:28:46+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6",
+    "batch": "b-20261228-132846"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:28:46+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261228-132846"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0036",
+   "title": "How To Unclog A Slow Sink Drain",
+   "idea": "Show a safe beginner method using a stopper, a plunger, and a simple check of the trap or drain basket. The payoff is a practical fix for a slow drain without calling for help first, with a note that sink types differ.",
+   "hook": "Water sitting in a sink basin and draining only a little at a time.",
+   "subarea": "home and cleaning",
+   "status": "unused",
+   "created": "2026-12-28T13:28:46+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6",
+    "batch": "b-20261228-132846"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:28:46+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261228-132846"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0037",
+   "title": "How To Wash Windows Without Streaks",
+   "idea": "Show the steps for dusting first, spraying lightly, wiping in sections, and drying the edges clean. The payoff is a clear, streak-free finish using a simple repeatable routine.",
+   "hook": "A cloudy window pane that becomes clear after one wipe.",
+   "subarea": "home and cleaning",
+   "status": "unused",
+   "created": "2026-12-28T13:28:46+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6",
+    "batch": "b-20261228-132846"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:28:46+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261228-132846"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0038",
+   "title": "How To Fold A Fitted Sheet",
+   "idea": "Show the corner-tucking method in a few visual steps that turn a wrinkled sheet into a neat rectangle. The payoff is a frustrating laundry task made easy to copy at home.",
+   "hook": "A tangled fitted sheet held up like a puzzle before folding begins.",
+   "subarea": "home and cleaning",
+   "status": "unused",
+   "created": "2026-12-28T13:28:46+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6",
+    "batch": "b-20261228-132846"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:28:46+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261228-132846"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0039",
+   "title": "How To Cook Rice On The Stove",
+   "idea": "Show how to rinse optional, measure water, simmer with a lid, and rest the pot before fluffing. The payoff is a basic rice method that works for many kitchens, with a note that rice type and pot size can change the water ratio.",
+   "hook": "A pot of rice bubbling gently under a lid on the stove.",
+   "subarea": "cooking",
+   "status": "unused",
+   "created": "2026-12-28T13:28:46+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6",
+    "batch": "b-20261228-132846"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:28:46+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261228-132846"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0040",
+   "title": "How To Boil An Egg To Your Liking",
+   "idea": "Show the simple timing steps for soft, medium, or hard-boiled eggs, then cooling and peeling them. The payoff is a dependable breakfast or snack with clear timing choices.",
+   "hook": "A spoon lifting an egg from simmering water and a timer on screen.",
+   "subarea": "cooking",
+   "status": "unused",
+   "created": "2026-12-28T13:28:46+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6",
+    "batch": "b-20261228-132846"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:28:46+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261228-132846"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0041",
+   "title": "How To Make Toast More Evenly",
+   "idea": "Show how to set the slice, choose a browning level, toast once, and finish with a quick check instead of burning it. The payoff is a quick everyday kitchen result that looks and tastes better.",
+   "hook": "A toaster ejects one pale slice and one too-dark slice side by side.",
+   "subarea": "cooking",
+   "status": "unused",
+   "created": "2026-12-28T13:28:46+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6",
+    "batch": "b-20261228-132846"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:28:46+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261228-132846"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0042",
+   "title": "How To Pack A Carry-On Bag",
+   "idea": "Show how to choose essentials, roll or fold clothes, place liquids and valuables separately, and leave room for quick access. The payoff is a bag that stays organized and easier to carry through a trip.",
+   "hook": "An open suitcase with items laid out in neat groups before packing.",
+   "subarea": "money and admin",
+   "status": "unused",
+   "created": "2026-12-28T13:28:46+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6",
+    "batch": "b-20261228-132846"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:28:46+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261228-132846"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0043",
+   "title": "How To Make A Simple Weekly Budget",
+   "idea": "Show the steps for listing income, writing fixed bills, estimating daily spending, and checking what is left. The payoff is a beginner budget that helps someone see where money goes without using complex tools.",
+   "hook": "A notebook page with income and bills listed in two simple columns.",
+   "subarea": "money and admin",
+   "status": "unused",
+   "created": "2026-12-28T13:28:46+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6",
+    "batch": "b-20261228-132846"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:28:46+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261228-132846"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0044",
+   "title": "How To Renew An ID Or License Online",
+   "idea": "Show the usual flow of checking eligibility, finding the official site, uploading details, paying the fee, and saving confirmation. The payoff is a simple admin task made less confusing, with a note that country and state rules differ.",
+   "hook": "A phone screen showing an official government form with a checkbox highlighted.",
+   "subarea": "money and admin",
+   "status": "unused",
+   "created": "2026-12-28T13:28:46+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6",
+    "batch": "b-20261228-132846"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:28:46+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261228-132846"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0045",
+   "title": "How To Add A Calendar Event On Your Phone",
+   "idea": "Show how to open the calendar, choose a date, enter the title, set the time, and save a reminder. The payoff is a quick phone habit that helps a beginner remember appointments and deadlines.",
+   "hook": "A thumb taps a blank calendar square and a new event card pops up.",
+   "subarea": "tech on your phone",
+   "status": "unused",
+   "created": "2026-12-28T13:28:46+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6",
+    "batch": "b-20261228-132846"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:28:46+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261228-132846"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0046",
+   "title": "How To Turn On Do Not Disturb On Your Phone",
+   "idea": "Show the few taps needed to silence notifications for a set time and let important calls through if needed. The payoff is a calmer phone setup for sleep, work, or focus, with wording that can differ by phone model.",
+   "hook": "A phone screen filled with notifications, then one switch turns them quiet.",
+   "subarea": "tech on your phone",
+   "status": "unused",
+   "created": "2026-12-28T13:28:46+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6",
+    "batch": "b-20261228-132846"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:28:46+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261228-132846"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0047",
+   "title": "How To Send Your Location From Your Phone",
+   "idea": "Show how to open a map or chat app, drop a pin, and share the location with one contact. The payoff is a simple way to meet up or explain where you are, with app steps that vary by phone.",
+   "hook": "A map pin appears on a phone, then a share button is tapped.",
+   "subarea": "tech on your phone",
+   "status": "unused",
+   "created": "2026-12-28T13:28:46+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6",
+    "batch": "b-20261228-132846"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:28:46+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261228-132846"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0048",
+   "title": "How To Tie A Simple Shoelace Bow",
+   "idea": "Show the overhand, loop, wrap, and pull steps for a standard bow on everyday shoes. The payoff is a fast, useful skill a beginner can copy from the visuals alone.",
+   "hook": "Two untied laces cross over each other against a shoe close-up.",
+   "subarea": "clothes and care",
+   "status": "unused",
+   "created": "2026-12-28T13:28:46+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6",
+    "batch": "b-20261228-132846"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:28:46+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261228-132846"
+    }
+   ]
+  },
+  {
+   "id": "motion-graphics-0049",
+   "title": "How To Sew On A Button By Hand",
+   "idea": "Show how to thread a needle, make a few secure stitches, and finish the knot on the inside. The payoff is a small repair that saves a shirt or coat, with a note that button style can change the stitch pattern.",
+   "hook": "A loose button dangling from fabric with a needle and thread beside it.",
+   "subarea": "clothes and care",
+   "status": "unused",
+   "created": "2026-12-28T13:28:46+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6",
+    "batch": "b-20261228-132846"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:28:46+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261228-132846"
+    }
+   ]
   }
  ]
 }

@@ -1022,3 +1022,8 @@
 {"at": "2026-12-28T13:27:51+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0058 \"The Bridge Pier That Grows Out Of Deep Water\" -> rejected", "topic": "minecraft-0058"}
 {"at": "2026-12-28T13:27:51+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0059 \"The Bulldozer That Tries To Outbuild The Wall\" -> rejected", "topic": "minecraft-0059"}
 {"at": "2026-12-28T13:27:51+00:00", "agent": "topic-intelligence", "action": "save", "channel": "minecraft", "message": "added 19 owner example topics; 19 unused now", "batch": "owner-20261228"}
+{"at": "2026-12-28T13:28:38+00:00", "agent": "topic-intelligence", "action": "check", "channel": "motion-graphics", "message": "0 unused, 0 reserved, 8 in production, 4 published", "counts": {"unused": 0, "reserved": 0, "in_production": 8, "published": 4, "rejected": 17}}
+{"at": "2026-12-28T13:28:38+00:00", "agent": "topic-intelligence", "action": "replenish", "channel": "motion-graphics", "message": "requesting 20 topics (reserve low: 0 < 10)"}
+{"at": "2026-12-28T13:28:46+00:00", "agent": "topic-intelligence", "action": "request", "channel": "motion-graphics", "message": "received 20 ideas from gpt-5.4-mini-2026-03-17", "tokens": 2613, "usd": 0.00795, "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6"}
+{"at": "2026-12-28T13:28:46+00:00", "agent": "topic-intelligence", "action": "review", "channel": "motion-graphics", "message": "kept 20, rejected 0 as duplicates or unusable", "rejected": []}
+{"at": "2026-12-28T13:28:46+00:00", "agent": "topic-intelligence", "action": "save", "channel": "motion-graphics", "message": "saved 20 topics; 20 unused now", "batch": "b-20261228-132846"}
