@@ -325,7 +325,7 @@ def tiktok(style, video, text, at=None):
     _, _, ps = http('POST', f'{ZN}/media/presign', data=json.dumps(dict(filename=Path(video).name, contentType='video/mp4', size=size)).encode(),
                     headers={**zn_auth(), 'Content-Type': 'application/json'})
     http('PUT', ps['uploadUrl'], data=Path(video).read_bytes(), headers={'Content-Type': 'video/mp4'})  # no auth header (presigned)
-    body = dict(content=social(caption), mediaItems=[dict(type='video', url=ps['publicUrl'])],
+    body = dict(content=social(caption, c.get('hashtags', ())), mediaItems=[dict(type='video', url=ps['publicUrl'])],
                 platforms=[dict(platform='tiktok', accountId=acct)],
                 **(dict(scheduledFor=at) if at else dict(publishNow=True)),  # at: UTC like 2026-12-29T13:00:00Z
                 tiktokSettings=dict(privacy_level='PUBLIC_TO_EVERYONE', allow_comment=True, allow_duet=True, allow_stitch=True,
