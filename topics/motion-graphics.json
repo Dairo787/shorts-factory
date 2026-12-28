@@ -946,7 +946,7 @@
    "idea": "Show the simple roadside steps for parking safely, loosening the lug nuts, lifting the car, swapping the wheel, and tightening everything back down. The payoff is helping a beginner get moving again without guesswork.",
    "hook": "A car on the shoulder with one tire flat, then a hand reaching for the spare.",
    "subarea": "car and transport",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-28T13:28:46+00:00",
    "source": {
     "provider": "openai",
@@ -959,6 +959,16 @@
      "at": "2026-12-28T13:28:46+00:00",
      "status": "unused",
      "note": "added from batch b-20261228-132846"
+    },
+    {
+     "at": "2026-12-28T14:34:16+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T14:41:19+00:00",
+     "status": "in_production",
+     "note": "video change-a-flat-tire"
     }
    ]
   },

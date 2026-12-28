@@ -1027,3 +1027,5 @@
 {"at": "2026-12-28T13:28:46+00:00", "agent": "topic-intelligence", "action": "request", "channel": "motion-graphics", "message": "received 20 ideas from gpt-5.4-mini-2026-03-17", "tokens": 2613, "usd": 0.00795, "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6"}
 {"at": "2026-12-28T13:28:46+00:00", "agent": "topic-intelligence", "action": "review", "channel": "motion-graphics", "message": "kept 20, rejected 0 as duplicates or unusable", "rejected": []}
 {"at": "2026-12-28T13:28:46+00:00", "agent": "topic-intelligence", "action": "save", "channel": "motion-graphics", "message": "saved 20 topics; 20 unused now", "batch": "b-20261228-132846"}
+{"at": "2026-12-28T14:34:16+00:00", "agent": "topic-intelligence", "action": "status", "channel": "motion-graphics", "message": "motion-graphics-0030 \"How To Change A Flat Tire Safely\" -> reserved", "topic": "motion-graphics-0030"}
+{"at": "2026-12-28T14:41:19+00:00", "agent": "topic-intelligence", "action": "status", "channel": "motion-graphics", "message": "motion-graphics-0030 \"How To Change A Flat Tire Safely\" -> in_production", "topic": "motion-graphics-0030"}
