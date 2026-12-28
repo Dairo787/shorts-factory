@@ -1,2 +1,2 @@
-step-pay
-2026-12-27T18:22:37Z
+FAIL Both topics (0051 help-house, 0052 daily rent) still had UNCLEAR lines after five cold-read rounds each.
+2026-12-28T00:19:05Z
