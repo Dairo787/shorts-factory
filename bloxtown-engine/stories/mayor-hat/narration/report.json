@@ -1,0 +1,400 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 4,
+ "takes": [
+  {
+   "dur": 69.944,
+   "wps": 4.25,
+   "wer": 0.024,
+   "gap": 0.82,
+   "runon": [
+    "every single cone. By the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.54,
+   "heard": "In this town, the richest person is always the mayor. Have the most money in town and boom, the golden mayor hat flies onto your head. For years, our mayor was Mr. Grant, who owns the only ice cream shop in town. I was the poorest kid on my street, with $4 in my piggy bank. Then I dug up a box of old gold coins in my backyard. They were worth more than all of Mr. Grant's money, so the hat flew from his head onto mine. My first rule as mayor was simple, the mayor pays for every kid's ice cream. Every kid in town lined up at Mr. Grant's shop, and I paid for every single cone. by the end of the week all my gold was in Mr. Grant's cash register. So the hat flew back onto his head, and I was broke again, but in this town a mayor's rule lasts a whole year, and my rule said the mayor pays not me. So my best friend Max helped me open an ice cream stand right across the street from Mr. Grant's shop. Every kid came to my stand because I gave them two scoops instead of one. And Mr. Grant, the mayor again, had to pay for every one of those cones. By the end of the next week, all his money was in my jar and the hat flew back onto my head. Now, the mayor pays for the ice cream, but it comes from my own stand, so I just pay myself. And Mr. Grant was so broke that he closed his shop, and now he scoops ice cream at my stand for $4 an hour. So tell me, what would your first rule be as mayor?",
+   "seed": 1000,
+   "gen_s": 581.4,
+   "rtf": 8.31,
+   "tempo": 0.92,
+   "duration": 77.06,
+   "faults": [
+    "sentences run together: 'cone. By' at 31.37 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 71.082,
+   "wps": 4.18,
+   "wer": 0.03,
+   "gap": 0.76,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.3,
+   "heard": "In this town, the richest person is always the mayor, have the most money in town, and boom, the golden mayor hat flies onto your head. For years, our mayor was Mr. Grant, who owns the only ice cream shop in town. I was the poorest kid on my street, with $4 in my piggy bank. Then I dug up a box of old gold coins in my backyard. They were worth more than all of Mr. Grant's money, so the hat flew from his head onto mine. My first rule as mayor was simple. The mayor pays for every kid's ice cream, every kid in town, lined up at Mr. Grant's shop, and I paid for every single cone. By the end of the week, all my gold was in Mr. Grant's cash register. So the hat flew back onto his head and I was broke again. But in this town, a mayor's rule lasts a whole year. And my rules said the mayor pays, not me. So my best friend Max helped me open an ice cream stand right across the street from Mr. Grant's shop. Every kid came to my stand because I gave them two scoops instead of one. And Mr. Grant, the mayor again, had to pay for every one of those cones. By the end of the next week, all his money was in my jar and the hat flew back onto my head. Now the mayor pays for the ice cream but it comes from my own stand so I just pay myself. And Mr. Grant was so broke that he closed his shop and now he scoops ice cream at my stand for $4 an hour. So tell me, what would your first This rule be as mayor. //",
+   "seed": 1001,
+   "gen_s": 586.2,
+   "rtf": 8.25,
+   "tempo": 0.92,
+   "duration": 78.3,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 71.815,
+   "wps": 4.14,
+   "wer": 0.034,
+   "gap": 0.66,
+   "runon": [
+    "every single cone. By the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.64,
+   "heard": "In this town, the richest person is always the mayor. Have the most money in town, and boom, the golden mayor hat flies onto your head. For years, our mayor was Mr. Grant, who owns the only ice cream shop in town. I was the poorest kid on my street, with four dollars in my piggy bank. Then I dug up a box of old gold coins in my backyard. They were worth more than all of Mr. Grant's money, so the hat flew from his head on to mine. My first rule as mayor was simple. The mayor pays for every kid's ice cream, every kid in town lined up at Mr. Grant's shop, and I paid for every single cone by the end of the week all my gold was in Mr. Grant's cash register. So the hat flew back onto his head and I was broke again, but in this town a mayor's rule last a whole year and my rule said the mayor pays not me, so my best friend Max helped me open an ice cream stand right across the street from Mr. Grant's shop. Every kid came to my stand because I gave them two scoops instead of one, and Mr. Grant the mayor again had to pay for every one of those cones. By the end of the next week all his money was in my jar and the hat flew back onto my head. Now the mayor pays for the ice cream, but it comes from my own stand, so I just pay myself. And Mr. Grant was so broke that he closed his shop, and now he scoops ice cream at my stand for four dollars an hour. So tell me what would your first rule be as mayor?",
+   "seed": 1002,
+   "gen_s": 573.7,
+   "rtf": 7.99,
+   "tempo": 0.92,
+   "duration": 79.09,
+   "faults": [
+    "sentences run together: 'cone. By' at 34.09 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 74.795,
+   "wps": 3.97,
+   "wer": 0.03,
+   "gap": 0.8,
+   "runon": [
+    "of those cones. By the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6,
+   "heard": "In this town, the richest person is always the mayor. Have the most money in town, and boom, the golden mayor hat flies onto your head. For years, our mayor was Mr. Grant who owns the only ice cream shop in town. I was the poorest kid on my street with $4 in my piggy bank. Then I dug up a box of old gold coins in my backyard. They were worth more than all of Mr. Grant's money, so the hat flew from his head onto mine. My first rule is mayor was simple. The mayor pays for every kid's ice cream. Every kid in town lined up at Mr. Grant's shop and I paid for every single cone. By the end of the week, all my gold was in Mr. Grant's cash register. So the hat flew back onto his head and I was broke again. But in this town, a mayor's rule lasts a whole year. And my rule said the mayor pays, not me. So my best friend Max helped me open an ice cream stand right across the street from Mr. Grant's shop. Every kid came to my stand because I gave them two scoops instead of one. And Mr. Grant, the mayor again, had to pay for every one of those cones by the end of the next week. week, all his money was in my jar, and the hat flew back onto my head. Now the mayor pays for the ice cream, but it comes from my own stand. So I just pay myself. And Mr. Grant was so broke that he closed his shop, and now he scoops ice cream at my stand for $4 an hour. So tell me, what would your first rule be as mayor?",
+   "seed": 1003,
+   "gen_s": 542.0,
+   "rtf": 7.25,
+   "tempo": 0.937,
+   "duration": 80.84,
+   "faults": [
+    "sentences run together: 'cones. By' at 59.74 s, pause 20 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 70.153,
+   "wps": 4.23,
+   "wer": 0.027,
+   "gap": 0.74,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.27,
+   "heard": "In this town, the richest person is always the mayor, have the most money in town, and boom, the golden mayor hat flies onto your head. For years, our mayor was Mr. Grant, who owns the only ice cream shop in town, I was the poorest kid on my street with $4 in my piggy bank. Then I dug up a box of old gold coins in my backyard. They were worth more than all of Mr. Grant's money, so the hat flew from his head onto mine. My first rule is mayor was simple. The mayor pays for every kid's ice cream, every kid in town lined up at Mr. Grant's shop, and I paid for every single cone. By the end of the week, all my gold was in Mr. Grant's cash register. So the hat flew back onto his head, and I was broke again. But in this town, a mayor's rule lasts a whole year, and my rule said the mayor pays not me. So my best friend Max helped me open an ice cream stand right across the street from Mr. Grant's shop. Every kid came to my stand because I gave them two scoops instead of one. And Mr. Grant, the mayor again, had to pay for every one of those cones. By the end of the next week, all his money was in my jar, and the hat flew back onto my head. Now the mayor pays for the ice cream but it comes from my own stand, so I just pay myself. And Mr. Grant was so broke that he closed his shop and now he scoops ice cream at my stand. For four dollars an hour. So tell me what would your first rule be as mayor?",
+   "seed": 1004,
+   "gen_s": 598.3,
+   "rtf": 8.53,
+   "tempo": 0.92,
+   "duration": 77.29,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 67.735,
+   "wps": 4.38,
+   "wer": 0.027,
+   "gap": 0.78,
+   "runon": [
+    "always the mayor. Have the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.5700000000000001,
+   "heard": "In this town, the richest person is always the mayor have the most money in town, and boom, the golden mayor hat flies onto your head. For years, our mayor was Mr. Grant who owns the only ice cream shop in town. I was the poorest kid on my street, with $4 in my piggy bank, then I dug up a box of old gold coins in my backyard. They were worth more than all of Mr. Grant's money, so the hat flew from his head onto mine. My first rule as mayor was simple, the mayor pays for every kid's ice cream. Every kid in town lined up at Mr. Grant's shop, and I paid for every single cone by By the end of the week, all my gold was in Mr. Grant's cash register. So the hat flew back onto his head and I was broke again. But in this town, a mayor's rule lasts a whole year, and my rule said the mayor pays not me. So my best friend, Max, helped me open an ice cream stand right across the street from Mr. Grant's shop. Every kid came to my stand because I gave them two scoops instead of one, and Mr. Grant the mayor again had to pay for every one of those cones. By the end of the next week, all his money was in my jar, and the hat flew back onto my head. Now, the mayor pays for the ice cream, but it comes from my own stand, so I just pay myself, and Mr. Grant was so broke that he closed his shop, and now he scoops ice cream at my stand for $4 an hour. So tell me, what would your first rule be as mayor?",
+   "seed": 1005,
+   "gen_s": 348.6,
+   "rtf": 5.15,
+   "tempo": 0.92,
+   "duration": 74.66,
+   "faults": [
+    "sentences run together: 'mayor. Have' at 2.44 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 72.667,
+   "wps": 4.09,
+   "wer": 0.054,
+   "gap": 0.76,
+   "runon": [
+    "kid's ice cream. Every kid",
+    "every single cone. By the",
+    "was broke again. But in",
+    "instead of one. And Mister",
+    "of those cones. By the"
+   ],
+   "rushed_lines": [
+    14
+   ],
+   "flags": [],
+   "score": 2.34,
+   "heard": "In this town, the richest person is always the mayor, have the most money in town, and boom the golden mayor hat flies onto your head. For years, our mayor was Mr. Grant who owns the only ice cream shop in town. I was the poorest kid on my street with $4 in my piggy bank, then I dug up a box of old gold coins in my backyard, they were worth more than all of Mr. Grant's money. So the hat flew from his head onto mine. My first rule is mayor was simple, the mayor pays for every kid's ice cream. Every kid in town lined up at Mr. Grant's shop and I paid for every single cone by the end of the week all my gold was in Mr. Grant's cash register. So the hat flew back onto his head and I was broke again but in this town a mayor's rule lasts a whole year and my rule said the mayor pays not me. So my best friend Max helped me open an ice cream stand right across the street from Mr. Grant's shop. Every kid came to my stand because I gave them two scoops instead of one and Mr. Grant the mayor again had to pay for every one of those All his money was in my jar and the hat flew back onto my head. Now the mayor pays for the ice cream, but it comes from my own stand, so I just pay myself. And Mr. Grant was so broke that he closed his shop and now he scoops ice cream at my stand for $4 an hour. So tell me, what would your first rule be as mayor?",
+   "seed": 1006,
+   "gen_s": 595.3,
+   "rtf": 8.19,
+   "tempo": 0.92,
+   "duration": 80.02,
+   "faults": [
+    "sentences run together: 'cone. By' at 33.61 s, pause 0 ms (min 30)",
+    "sentences run together: 'again. But' at 40.74 s, pause 0 ms (min 30)",
+    "sentences run together: 'cones. By' at 61.66 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 71.632,
+   "wps": 4.15,
+   "wer": 0.027,
+   "gap": 0.74,
+   "runon": [
+    "every single cone. By the",
+    "Grant's cash register. So the",
+    "was broke again. But in",
+    "pays, not me. So my",
+    "Mister Grant's shop. Every kid",
+    "instead of one. And Mister",
+    "of those cones. By the",
+    "just pay myself. And Mister"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.67,
+   "heard": "In this town, the richest person is always the mayor. Have the most money in town, and boom, the golden mayor hat flies onto your head. For years, our mayor was Mr. Grant, who owns the only ice cream shop in town. I was the poorest kid on my street with $4 in my piggy bank. Then I dug up a box of old gold coins in my backyard. They were worth more than all of Mr. Grant's money. So the hat flew from his head onto mine. My first rule is mayor was simple. The mayor pays for every kid's ice cream, every kid in town, lined up at Mr. Grant's shop and I paid for every single cone by the end of the week all my gold was in Mr. Grant's cash register so the hat flew back onto his head and I was broke again but in this town a mayor's rule lasts a whole year and my rule said the mayor pays not me so my best friend Max helped me open an ice cream stand right across the street from Mr. Grant's shop every kid came to my stand because I gave them two scoops instead of one and Mr. Grant the mayor again had to pay for every one of those cones by the end of the next week all his money was in my jar and the hat flew back onto my head. Now the mayor pays for the ice cream but it comes from my own stand so I just pay myself and Mr. Grant was so broke that he closed his shop and now he scoops ice cream at my stand for four dollars an hour. So tell me, what would your first rule be as mayor?",
+   "seed": 1007,
+   "gen_s": 584.4,
+   "rtf": 8.16,
+   "tempo": 0.92,
+   "duration": 78.89,
+   "faults": [
+    "sentences run together: 'cone. By' at 34.28 s, pause 20 ms (min 30)",
+    "sentences run together: 'register. So' at 37.85 s, pause 0 ms (min 30)",
+    "sentences run together: 'cones. By' at 59.91 s, pause 10 ms (min 30)",
+    "hard pause inside a sentence: 'But in' at 41.89 s, 370 ms",
+    "hard pause inside a sentence: 'So my' at 47.96 s, 340 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.776,
+   "wps": 4.32,
+   "wer": 0.027,
+   "gap": 0.76,
+   "runon": [
+    "just pay myself. And Mister"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.5700000000000001,
+   "heard": "In this town, the richest person is always the mayor, have the most money in town and boom, the Golden Mayor hat flies onto your head. For years, our mayor was Mr. Grant who owns the only ice cream shop in town. I was the poorest kid on my street with $4 in my piggy bank. Then I dug up a box of old gold coins in my backyard. They were worth more than all of Mr. Grant's money, so the hat flew from his head onto mine. My first rule as mayor was simple, the mayor pays for every kid's ice cream, every kid in town lined up at Mr. Grant's shop and I paid for every single cone. By the end of the week, all my gold was in Mr. Grant's cash register, so the hat flew back onto his head and I was broke again. But in this town, a mayor's rule lasts a whole year and my rule said the mayor pays, not me. So my best friend Max helped me open an ice cream stand right across the street from Mr. Grant's shop. Every kid came to my stand because I gave them two scoops instead of one. And Mr. Grant, the mayor again, had to pay for every one of those cones. By the end of the next Next week, all his money was in my jar and the hat flew back onto my head. Now the mayor pays for the ice cream, but it comes from my own stand, so I just pay myself and Mr. Grant was so broke that he closed his shop and now he scoops ice cream at my stand for $4 an hour. So tell me, what would your first rule be as mayor?",
+   "seed": 1008,
+   "gen_s": 605.1,
+   "rtf": 8.8,
+   "tempo": 0.92,
+   "duration": 75.79,
+   "faults": [
+    "sentences run together: 'myself. And' at 66.28 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 69.257,
+   "wps": 4.29,
+   "wer": 0.03,
+   "gap": 0.76,
+   "runon": [
+    "every single cone. By the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6,
+   "heard": "In this town, the richest person is always the mayor, have the most money in town, and boom, the Golden Mayor hat flies onto your head. For years, our mayor was Mr. Grant who owns the only ice cream shop in town. I was the poorest kid on my street with $4 in my piggy bank. Then I dug up a box of old gold coins in my backyard. They were worth more than all of Mr. Grant's money, so the hat flew from his head onto mine. My first rule as mayor was simple, the mayor pays for every kid's ice cream. Every kid in town lined up at Mr. Grant's shop and I paid for every single cone by the the end of the week, all my gold was in Mr. Grant's cash register. So the hat flew back onto his head, and I was broke again, but in this town a mayor's rule lasts a whole year, and my rule said the mayor pays not me. So my best friend Max helped me open an ice cream stand right across the street from Mr. Grant's shop. Every kid came to my stand because I gave them two scoops instead of one. And Mr. Grant the mayor again had to pay for every one of those cones. By the end of the next week all his money was in my jar and the hat flew back onto my head. Now the mayor pays for the ice cream, but it comes from my own stand, so I'd just pay myself. And Mr. Grant was so broke that he closed his shop, and now he scoops ice cream at my stand for $4 an hour. So tell me what would your first rule be as mayor?",
+   "seed": 1009,
+   "gen_s": 335.5,
+   "rtf": 4.84,
+   "tempo": 0.92,
+   "duration": 76.31,
+   "faults": [
+    "sentences run together: 'cone. By' at 31.59 s, pause 20 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 71.886,
+   "wps": 4.13,
+   "wer": 0.027,
+   "gap": 0.8,
+   "runon": [
+    "every single cone. By the",
+    "instead of one. And Mister"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.87,
+   "heard": "In this town, the richest person is always the mayor. Have the most money in town, and boom, the Golden Mayor hat flies onto your head. For years, our mayor was Mr. Grant, who owns the only ice cream shop in town. I was the poorest kid on my street with $4 in my piggy bank. Then I dug up a box of old gold coins in my backyard. They were worth more than all of Mr. Grant's money. So the hat flew from his head onto mine. My first rule is mayor was simple. The mayor pays for every kid's ice cream. Every kid in town lined up at Mr. Grant's shop, and I paid for every single cone by the end of the week all my gold was in Mr. Grant's cash register. So the hat flew back onto his head and I was broke again. But in this town a mayor's rule lasts a whole year and my rule said the mayor pays not me. So my best friend Max helped me open an ice cream stand right across the street from Mr. Grant's shop. Every kid came to my stand because I gave them two scoops instead of one and Mr. Grant the mayor again had to pay for every one of those cones. By the end of the next week all his money was in my jar and the hat flew back onto my head. Now the mayor pays for the ice cream, but it comes from my own stand, so I just pay myself. And Mr. Grant was so broke that he closed his shop, and now he scoops ice cream at my stand for four dollars an hour. So tell me what would your first rule be as mayor?",
+   "seed": 1010,
+   "gen_s": 353.3,
+   "rtf": 4.91,
+   "tempo": 0.92,
+   "duration": 79.17,
+   "faults": [
+    "sentences run together: 'cone. By' at 32.2 s, pause 0 ms (min 30)",
+    "sentences run together: 'one. And' at 54.59 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.77,
+   "wps": 4.32,
+   "wer": 0.047,
+   "gap": 0.82,
+   "runon": [
+    "every single cone. By the",
+    "onto my head. Now the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.0699999999999998,
+   "heard": "In this town, the richest person is always the mayor. Have the most money in town, and boom, the golden mayor hat flies onto your head. For years, our mayor was Mr. Grant, who owns the only ice cream shop in town. I was the poorest kid on my street, with $4 in my piggy bank, then I dug up a box of old gold coins in my backyard. They were worth more than all of Mr. Grant's money, so the hat flew from his head onto mine. My first rule as mayor was simple, the mayor pays for every kid's ice cream, every kid in town lined up at Mr. Grant's shop, and I paid for every single cone by the end of the week all my gold was in Mr. Grant's cash register. So the hat flew back onto his head and I was broke again. But in this town a mayor's rule lasts a whole year and my rule said the mayor pays not me. So my best friend Max helped me open an ice cream stand right across the street from Mr. Grant's shop. Every kid came to my stand because I gave them two scoops instead of one. And Mr. Grant the mayor again had to pay for every one of those cones. By the end of the next week all his money was in my jar and the The mayor pays for the ice cream, but it comes from my own stand, so I just pay myself. And Mr. Grant was so broke that he closed his shop, and now he scoops ice cream at my stand for $4 an hour. So tell me, what would your first rule be as mayor?",
+   "seed": 1011,
+   "gen_s": 511.9,
+   "rtf": 7.44,
+   "tempo": 0.92,
+   "duration": 75.78,
+   "faults": [
+    "sentences run together: 'cone. By' at 32.13 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'and the' at 62.54 s, 610 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 71.881,
+   "wps": 4.13,
+   "wer": 0.027,
+   "gap": 0.58,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.27,
+   "heard": "In this town, the richest person is always the mayor. Have the most money in town and boom, the golden mayor hat flies onto your head. For years, our mayor was Mr. Grant, who owns the only ice cream shop in town. I was the poorest kid on my street with $4 in my piggy bank. Then I dug up a box of old gold coins in my backyard. They were worth more than all of Mr. Grant's money. So the hat flew from his head onto mine. My first rule is mayor was simple. The mayor pays for every kid's ice cream. Every kid in town lined up at Mr. Grant's shop. and I paid for every single cone. By the end of the week, all my gold was in Mr. Grant's cash register. So the hat flew back onto his head, and I was broke again. But in this town, a mayor's rule lasts a whole year, and my rule said, the mayor pays not me. So my best friend Max helped me open an ice cream stand right across the street from Mr. Grant's shop. Every kid came to my stand because I gave them two scoops instead of one. And Mr. Grant, the mayor again, had to pay for every one of those cones. By the end of the next week, all his money was in my jar, and the hat flew back onto my head. Now the mayor pays for the ice cream, but it comes from my own stand, so I just pay myself. And Mr. Grant was so broke that he closed his shop, and now he scoops ice cream at my stand for $4 an hour. So tell me, what would your first rule be as mayor?",
+   "seed": 1012,
+   "gen_s": 615.5,
+   "rtf": 8.56,
+   "tempo": 0.92,
+   "duration": 79.16,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 71.8,
+   "wps": 4.14,
+   "wer": 0.027,
+   "gap": 0.66,
+   "runon": [
+    "every single cone. By the",
+    "was broke again. But in",
+    "instead of one. And Mister",
+    "of those cones. By the",
+    "just pay myself. And Mister"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.77,
+   "heard": "In this town, the richest person is always the mayor, have the most money in town and boom, the golden mayor hat flies onto your head. For years, our mayor was Mr. Grant who owns the only ice cream shop in town. I was the poorest kid on my street with $4 in my piggy bank. Then I dug up a box of old gold coins in my backyard. They were worth more than all of Mr. Grant's money. So the hat flew from his head onto mine. My first rule as mayor was simple. The mayor pays for every kid's ice cream, every kid in town lined up at Mr. Grant's shop. and I paid for every single cone by the end of the week all my gold was in Mr. Grant's cash register. So the hat flew back onto his head and I was broke again but in this town a mayor's rule lasts a whole year and my rule said the mayor pays not me. So my best friend Max helped me open an ice cream stand right across the street from Mr. Grant's shop. Every kid came to my stand because I gave them two scoops instead of one and Mr. Grant the mayor again had to pay for every one of those cones by the end of the next week all his money was in my jar and the the hat flew back onto my head. Now the mayor pays for the ice cream, but it comes from my own stand. So I just pay myself and Mr. Grant was so broke that he closed his shop and now he scoops ice cream at my stand for $4 an hour. So tell me, what would your first rule be as mayor?",
+   "seed": 1013,
+   "gen_s": 425.3,
+   "rtf": 5.92,
+   "tempo": 0.92,
+   "duration": 79.08,
+   "faults": [
+    "sentences run together: 'cone. By' at 32.46 s, pause 0 ms (min 30)",
+    "sentences run together: 'again. But' at 40.0 s, pause 0 ms (min 30)",
+    "sentences run together: 'cones. By' at 58.13 s, pause 20 ms (min 30)",
+    "sentences run together: 'myself. And' at 68.24 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'And Mister' at 68.96 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.142,
+   "wps": 4.36,
+   "wer": 0.03,
+   "gap": 0.62,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.3,
+   "heard": "In this town, the richest person is always the mayor. Have the most money in town and boom, the golden mayor hat flies onto your head. For years, our mayor was Mr. Grant who owns the only ice cream shop in town. I was the poorest kid on my street with $4 in my piggy bank. Then I dug up a box of old gold coins in my backyard. They were worth more than all of Mr. Grant's money, so the hat flew from his head onto mine. My first rule is mayor was simple. The mayor pays for every kid's ice cream, every kid in town lined up at Mr. Grant's shop, and I paid for every single cone. By the end of the week, all my gold was in Mr. Grant's cash register. So the hat flew back onto his head and I was broke again. But in this town, a mayor's rule lasts a whole year and my rule said the mayor pays not me. So my best friend Max helped me open an ice cream stand right across the street from Mr. Grant's shop. Every kid came to my stand because I gave them two scoops instead of one. And Mr. Grant, the mayor again, had to pay for every one of those cones. By the end of the next week, all his money was in my jar and the the hat flew back onto my head. Now the mayor pays for the ice cream, but it comes from my own stand, so I just pay myself. And Mr. Grant was so broke that he closed his shop, and now he scoops ice cream at my stand for $4 an hour. So tell me, what would your first rule be as mayor?",
+   "seed": 1014,
+   "gen_s": 474.3,
+   "rtf": 6.96,
+   "tempo": 0.92,
+   "duration": 75.1,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 69.324,
+   "wps": 4.28,
+   "wer": 0.027,
+   "gap": 0.66,
+   "runon": [
+    "every single cone. By the",
+    "of those cones. By the",
+    "just pay myself. And Mister"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.17,
+   "heard": "In this town, the richest person is always the mayor. Have the most money in town, and boom, the golden mayor hat flies onto your head. For years, our mayor was Mr. Grant who owns the only ice cream shop in town. I was the poorest kid on my street, with $4 in my piggy bank. Then I dug up a box of old gold coins in my backyard. They were worth more than all of Mr. Grant's money, so the hat flew from his head onto mine. My first rule as mayor was simple. The mayor pays for every kid's ice cream. Every kid in town lined up at Mr. Grant's shop. and I paid for every single cone by the end of the week all my gold was in Mr. Grant's cash register. So the hat flew back onto his head and I was broke again, but in this town a mayor's rule lasts a whole year and my rule said the mayor pays not me. So my best friend Max helped me open an ice cream stand right across the street from Mr. Grant's shop. Every kid came to my stand because I gave them two scoops instead of one. And Mr. Grant the mayor again had to pay for every one of those cones by the end of the next week all his money was in my jar and the The hat flew back onto my head. Now the mayor pays for the ice cream but it comes from my own stand so I just pay myself and Mr. Grant was so broke that he closed his shop and now he scoops ice cream at my stand for $4 an hour. So tell me what would your first rule be as mayor.",
+   "seed": 1015,
+   "gen_s": 538.7,
+   "rtf": 7.77,
+   "tempo": 0.92,
+   "duration": 76.39,
+   "faults": [
+    "sentences run together: 'cone. By' at 32.26 s, pause 0 ms (min 30)",
+    "sentences run together: 'myself. And' at 66.0 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  }
+ ],
+ "kept": 1004,
+ "tempo": 0.92,
+ "duration": 77.29,
+ "wps_overall": 3.84,
+ "flagged": []
+}
