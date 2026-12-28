@@ -1540,7 +1540,7 @@
    "idea": "A broke kid accidentally becomes the richest person overnight.",
    "hook": "In this town, The Richest Person Becomes Mayor.",
    "subarea": "money and competition",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1571,6 +1571,16 @@
      "at": "2026-12-28T12:13:28+00:00",
      "status": "unused",
      "note": "failed day: cold read still unclear after five rounds"
+    },
+    {
+     "at": "2026-12-28T18:08:35+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T18:21:35+00:00",
+     "status": "in_production",
+     "note": "video mayor-hat"
     }
    ]
   },
