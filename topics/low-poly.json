@@ -819,7 +819,7 @@
    "idea": "Show the elite Persian force moving in ordered ranks as imperial armies campaign across the ancient Near East. The payoff is a look at a real military unit whose reputation came from discipline, not myth.",
    "hook": "A bronze spear line advances through dust in perfect spacing.",
    "subarea": "ancient civilizations",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -832,6 +832,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-28T10:31:44+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T10:51:43+00:00",
+     "status": "in_production",
+     "note": "video the-mountain-path"
     }
    ]
   },
