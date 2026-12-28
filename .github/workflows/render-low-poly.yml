@@ -1,30 +1,19 @@
-# Poly Jitter (low-poly style): narration by the voice in low-poly/voice.json (Inworld Bryce, the Cubic Curious voice, the owner's
-# pick of 2026-12-21, secret INWORLD_API_KEY, about $0.02 a minute; or a Kokoro profile, free on the runner; or qwen:<speaker> = Qwen3-TTS CustomVoice,
-# low-poly/engine/narrate_qwen.py; the dispatch input "voice" overrides it for one run), render (three.js through SwiftShader in
-# headless Chrome), caption, GitHub Release, the narration timing committed back, then posting through publish.yml. Posting happens
-# only when agents/channels.json marks low-poly "live" (the owner flips it after approving the first video); before that, only an
-# optional PRIVATE YouTube test (dispatch input). A push that adds low-poly/<slug>/ (the daily writer, LOW-POLY.md) starts it.
+# TEST BRANCH polyjitter-quality-test ONLY. Renders one video and uploads it as a run artifact. No release, no publish job,
+# no push to any branch, no caption writer. Do not merge this file into main.
 name: render-low-poly
 on:
-  push:
-    branches: [main]
-    paths: ['low-poly/*/script.txt', 'low-poly/*/story.js', 'low-poly/*/caption.txt']
   workflow_dispatch:
     inputs:
-      slugs: { description: 'space-separated video folders in low-poly/, e.g. pig-war', required: true }
-      youtube_private_test: { description: 'also upload a PRIVATE YouTube test (needs the YouTube secrets)', type: boolean, default: false }
-      post: { description: 'post publicly if the channel is live (a manual re-render never posts otherwise)', type: boolean, default: false }
-      voice: { description: 'one-off narrator override as engine:voice, e.g. qwen:ryan (empty = low-poly/voice.json)', required: false, default: '' }
-permissions: { contents: write }
-concurrency: { group: render-low-poly, cancel-in-progress: false, queue: max }
+      slugs: { description: 'space-separated video folders in low-poly/', required: true }
+      youtube_private_test: { description: 'unused on this branch', type: boolean, default: false }
+      post: { description: 'unused on this branch', type: boolean, default: false }
+      voice: { description: 'one-off narrator override as engine:voice', required: false, default: '' }
+permissions: { contents: read }
+concurrency: { group: render-low-poly-test, cancel-in-progress: false }
 jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 180
-    outputs:
-      slugs: ${{ steps.pick.outputs.json }}
-      platforms: ${{ steps.post.outputs.platforms }}
-      privacy: ${{ steps.post.outputs.privacy }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -84,67 +73,9 @@ jobs:
         if: steps.pick.outputs.videos != ''
         env: { CHROME_PATH: /usr/bin/google-chrome }
         run: for s in ${{ steps.pick.outputs.videos }}; do bash low-poly/make.sh $s; done
-      - name: caption (agents/captions.py; the writer's caption.txt line 1 and sources otherwise)
-        if: steps.pick.outputs.videos != ''
-        env: { OPENAI_API_KEY: '${{ secrets.OPENAI_API_KEY }}' }
-        run: |
-          for s in ${{ steps.pick.outputs.videos }}; do
-            C=low-poly/$s/caption.txt; [ -f "$C" ] || echo "$s" > "$C"
-            if [ -n "$OPENAI_API_KEY" ] && python3 agents/captions.py low-poly --script low-poly/$s/script.txt --video out/$s.mp4 --topic "$(head -1 $C)"; then
-              { head -1 out/$s.caption.txt; tr '\n' ' ' < out/$s.caption.txt | sed 's/ *$//'; echo; tail -n +2 "$C"; } > out/$s.txt
-            else
-              echo "::warning::$s: no generated caption (OPENAI_API_KEY missing or caption failed); using caption.txt"; cp "$C" out/$s.txt
-            fi
-            echo "--- out/$s.txt"; cat out/$s.txt
-          done
-      - name: release (one per video, tag low-poly--<slug>, updated in place on a re-render)
-        if: steps.pick.outputs.videos != ''
-        env: { GH_TOKEN: '${{ github.token }}' }
-        run: for s in ${{ steps.pick.outputs.videos }}; do python3 agents/release.py put low-poly $s out/$s.mp4 out/$s.txt out/$s.sheet.jpg; done
-      - name: posting decision
-        id: post
-        if: steps.pick.outputs.videos != ''
-        run: |
-          LIVE=$(python3 -c "import json; print(json.load(open('agents/channels.json'))['channels']['low-poly'].get('live', False))")
-          MANUAL=$([ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.post }}" != true ] && echo yes || true)
-          DEAD=""; for s in ${{ steps.pick.outputs.videos }}; do python3 agents/dead_air.py low-poly/$s || DEAD="$DEAD $s"; done
-          if [ -n "$DEAD" ]; then echo "::error::silence over 1 s between words in:$DEAD (agents/dead_air.py): nothing posted; fix the script and re-render"
-          elif [ "$LIVE" = True ] && [ -z "$MANUAL" ]; then echo "platforms=youtube instagram tiktok" >> "$GITHUB_OUTPUT"; echo "privacy=public" >> "$GITHUB_OUTPUT"; echo "posting publicly"
-          elif [ "${{ inputs.youtube_private_test }}" = true ]; then echo "platforms=youtube" >> "$GITHUB_OUTPUT"; echo "privacy=private" >> "$GITHUB_OUTPUT"; echo "private YouTube test only"
-          elif [ "$LIVE" = True ]; then echo "manual run without post: nothing posted"
-          else echo "not live: nothing posted (owner approves the first video, then sets live: true)"; fi
-      - name: keep the paid narration takes, timing and captions
-        # also after a failed render: the take is paid for and a retry must reuse it (2026-12-22)
-        if: ${{ !cancelled() && steps.narrate.outcome == 'success' }}
-        env: { GIT_AUTHOR_NAME: narration-bot, GIT_AUTHOR_EMAIL: narration-bot@users.noreply.github.com, GIT_COMMITTER_NAME: narration-bot, GIT_COMMITTER_EMAIL: narration-bot@users.noreply.github.com }
-        run: |
-          # The logs are append-only and other workflows append too: keep only the lines this run added, then re-apply them
-          # on the newest main (a plain rebase conflicts on the shared .jsonl files).
-          L="agents/usage.jsonl captions/history.jsonl topics/activity.jsonl"; mkdir -p /tmp/keep
-          for f in $L; do K=/tmp/keep/$(basename $f)
-            if git cat-file -e HEAD:"$f" 2>/dev/null; then git diff --no-color HEAD -- "$f" | sed -n 's/^+\([^+]\)/\1/p' > $K; elif [ -f "$f" ]; then cp "$f" $K; else : > $K; fi
-          done
-          # checkout -f below resets TRACKED files, so a re-render's new words.json/report.json would be lost: snapshot and restore them
-          for s in ${{ steps.pick.outputs.videos }}; do mkdir -p /tmp/keep/nar/$s; cp -R low-poly/$s/narration/. /tmp/keep/nar/$s/; done
-          for i in 1 2 3; do
-            git fetch -q origin main && git checkout -q -f -B main origin/main
-            for s in ${{ steps.pick.outputs.videos }}; do cp -R /tmp/keep/nar/$s/. low-poly/$s/narration/; done
-            for f in $L; do mkdir -p "$(dirname $f)"; [ -f "$f" ] || touch "$f"; cat "/tmp/keep/$(basename $f)" >> "$f"; [ -s "$f" ] && git add "$f"; done
-            for s in ${{ steps.pick.outputs.videos }}; do git add -f low-poly/$s/narration/words.json low-poly/$s/narration/report.json
-              [ "${{ steps.voice.outputs.engine }}" = inworld ] && git add -f low-poly/$s/narration/lines; done
-            git diff --cached --quiet && exit 0
-            git commit -q -m "Poly Jitter narration timing and captions [skip ci]" && git push -q origin HEAD:main && exit 0; sleep 5
-          done; exit 1
-  publish:
-    needs: render
-    if: needs.render.outputs.platforms != ''
-    strategy:
-      max-parallel: 1
-      matrix: { slug: '${{ fromJSON(needs.render.outputs.slugs) }}' }
-    uses: ./.github/workflows/publish.yml
-    with:
-      style: low-poly
-      slug: ${{ matrix.slug }}
-      platforms: ${{ needs.render.outputs.platforms }}
-      privacy: ${{ needs.render.outputs.privacy }}
-    secrets: inherit
+      - name: silence check (report only)
+        run: for s in ${{ steps.pick.outputs.videos }}; do python3 agents/dead_air.py low-poly/$s || echo "::warning::$s has a long silence"; done
+      - name: upload the video and the narration take (artifact only)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with: { name: polyjitter-test, path: "out/\nlow-poly/the-bridge-without-armor/narration/", retention-days: 7, if-no-files-found: warn }

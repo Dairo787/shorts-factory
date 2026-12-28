@@ -8,7 +8,7 @@
 import * as THREE from 'three';
 
 const D = window.DATA, words = D.words, DUR = D.dur;
-const RW = 360, RH = 640, PI = Math.PI;
+const RW = 540, RH = 960, PI = Math.PI;
 const $ = (id) => document.getElementById(id);
 
 // ------------------------------------------------------------ time: word anchors (as the Explainer Atlas engine)
@@ -36,24 +36,13 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const UP = V(0, 1, 0), UPZ = V(0, 0, -1);
 
 // ------------------------------------------------------------ renderer + PS1 shader patch
-const renderer = new THREE.WebGLRenderer({ canvas: $('c'), antialias: false, preserveDrawingBuffer: true });
+const renderer = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(RW, RH, false);
-const camera = new THREE.PerspectiveCamera(52, RW / RH, 0.1, 420);
-const SNX = (RW / 2).toFixed(1), SNY = (RH / 2).toFixed(1);
-function ps1(m) {
-  m.onBeforeCompile = (sh) => {
-    sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
-      if (gl_Position.w > 0.0) { vec2 sn = vec2(${SNX}, ${SNY});
-        gl_Position.xy = floor(gl_Position.xy / gl_Position.w * sn + 0.5) / sn * gl_Position.w; }`);
-    sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', `#include <dithering_fragment>
-      { const float BY[16] = float[16](0.,8.,2.,10.,12.,4.,14.,6.,3.,11.,1.,9.,15.,7.,13.,5.);
-        ivec2 q = ivec2(mod(gl_FragCoord.xy, 4.0));
-        float th = (BY[q.x + q.y * 4] + 0.5) / 16.0 - 0.5;
-        gl_FragColor.rgb = clamp(floor(gl_FragColor.rgb * 31.0 + th + 0.5) / 31.0, 0.0, 1.0); }`);
-  };
-  m.customProgramCacheKey = () => 'ps1';
-  return m;
-}
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const camera = new THREE.PerspectiveCamera(52, RW / RH, 0.25, 420);
+// The first version snapped every vertex to the 360x640 pixel grid and dithered each frame ("PS1 wobble"). Both made the
+// picture shake on any camera move, so they are gone; the low-poly look comes from the models and flat shading.
+const ps1 = (m) => m;
 const MATS = {};
 // lam(0xcc8844) or lam({ map, color, emissive, ... }): flat-shaded Lambert with the PS1 patch; plain colours are shared
 const lam = (o) => {
@@ -67,7 +56,7 @@ function tex(w, h, draw) {
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
   const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; draw(g, w, h);
   const t = new THREE.CanvasTexture(cv);
-  t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false;
+  t.magFilter = THREE.NearestFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 8;   // mipmaps stop far ground shimmering
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
@@ -180,13 +169,15 @@ const each = (f) => { EACH.push(f); return f; };   // f(t) runs every frame befo
 // ------------------------------------------------------------ sets
 // set({ sky: 'day'|'dusk'|'night'|'grey'|false, bg, fog: [near, far], ground: 'grass'|'soil'|'dirt'|'sand'|'snow'|'water'|null, light })
 // Outdoor sets sit inside a 200-unit sky sphere (no void can ever show). Indoor or map sets: sky false, cover the frustum yourself.
-function set({ sky = 'day', bg, fog = [18, 80], ground = 'grass', size = 600, light = 1 } = {}) {
+function set({ sky = 'day', bg, fog = [18, 80], ground = 'grass', size = 600, light = 1, shadow = 28, sun = [9, 13, 7] } = {}) {
   const S = sky ? SKIES[sky] : null; if (sky && !S) throw new Error(`unknown sky ${sky}`);
   const haze = bg ?? (S ? S[2] : 0x2a1a10);
   const s = new THREE.Scene(); s.background = new THREE.Color(S ? S[0] : haze); s.fog = new THREE.Fog(haze, fog[0], fog[1]);
   const dim = sky === 'night' ? .45 : sky === 'dusk' ? .8 : 1;
-  s.add(new THREE.HemisphereLight(sky === 'night' ? 0x8090c0 : 0xffeccc, 0x5e4a36, 1.7 * light * dim));
-  const k = new THREE.DirectionalLight(sky === 'dusk' ? 0xffa070 : sky === 'night' ? 0x9aa8e0 : 0xffd09a, 1.25 * light * dim); k.position.set(4, 7, 5); s.add(k);
+  s.add(new THREE.HemisphereLight(sky === 'night' ? 0x8090c0 : 0xe8ecff, 0x5e4a36, 1.45 * light * dim));
+  const k = new THREE.DirectionalLight(sky === 'dusk' ? 0xffa070 : sky === 'night' ? 0x9aa8e0 : 0xffd09a, 1.9 * light * dim); k.position.set(...sun).normalize().multiplyScalar(60); s.add(k);
+  k.castShadow = true; k.shadow.mapSize.set(2048, 2048); k.shadow.bias = -0.0006; k.shadow.normalBias = 0.03;
+  Object.assign(k.shadow.camera, { left: -shadow, right: shadow, top: shadow, bottom: -shadow, near: 1, far: 140 });
   if (S) {
     s.add(new THREE.Mesh(new THREE.SphereGeometry(200, 16, 12), basic({ map: skyTex(S[1], S[2], sky === 'night'), side: THREE.BackSide, fog: false })));
     if (sky !== 'night') { const cm = basic({ color: sky === 'dusk' ? 0xf2c0a0 : 0xfbf6ea, fog: false });
@@ -253,6 +244,7 @@ function person(o = {}) {
   const head = group(g, 0, 1.74, 0);
   box(head, 0.25, 0.29, 0.27, sk, 0, 0, 0);
   if (!['hood', 'headcloth', 'turban'].includes(o.hat)) box(head, 0.26, 0.1, 0.08, hair, 0, 0.05, -0.11);
+  if (!o.hat) box(head, 0.27, 0.07, 0.25, hair, 0, 0.165, -0.015);
   const eyes = [];
   for (const s of [-1, 1]) { eyes.push(box(head, 0.04, 0.035, 0.02, darkM, s * 0.06, 0.02, 0.136)); box(head, 0.03, 0.07, 0.05, sk, s * 0.135, 0, 0); }
   box(head, 0.04, 0.06, 0.04, sk, 0, -0.03, 0.15); box(head, 0.08, 0.014, 0.02, lam(0x8a4a3a), 0, -0.095, 0.136);
@@ -279,6 +271,15 @@ function person(o = {}) {
   return { g, legs, arms, hands, head, eyes };
 }
 const walkPose = (p, t, on, f = 1.7) => { const ph = t * 2 * PI * f; for (let i = 0; i < 2; i++) { p.legs[i].rotation.x = on ? (i ? 1 : -1) * 0.45 * Math.sin(ph) : 0; p.arms[i].rotation.x = on ? (i ? -1 : 1) * 0.35 * Math.sin(ph) : 0; } };
+// walk(p, [x, z] from, [x, z] to, t0, t1, t): eased start and stop, faces the way it goes, one stride per 0.7 units (no sliding feet)
+function walk(p, from, to, t0, t1, t, { face, y = 0 } = {}) {
+  const k = smooth(t0, t1, t), dx = to[0] - from[0], dz = to[1] - from[1], dist = Math.hypot(dx, dz);
+  p.g.position.set(from[0] + dx * k, y, from[1] + dz * k);
+  const amp = Math.sin(clamp((t - t0) / (t1 - t0), 0, 1) * PI) > 0.05 ? Math.min(1, 4 * Math.min(k, 1 - k) + 0.3) : 0;
+  p.g.rotation.y = face !== undefined && (t >= t1 || !dist) ? face : Math.atan2(dx, dz);
+  const sw = Math.sin(k * dist / 1.4 * 2 * PI) * amp;
+  for (let i = 0; i < 2; i++) { p.legs[i].rotation.x = (i ? 1 : -1) * 0.5 * sw; p.arms[i].rotation.x = (i ? -1 : 1) * 0.3 * sw; }
+}
 // period outfits (plain colours, no badges or insignia). Use: person({ ...OUTFIT.viking, beard: true })
 const OUTFIT = {
   settler: { shirt: 0xd8c8a0, trousers: 0x5a4a3a, braces: 0x3a2a1e, hat: 'wide', hatM: 0x6a5032, hair: 0x5a3a20 },
@@ -320,7 +321,7 @@ function horse(parent, c = 0x7a5232, mane = 0x2a1a10) {   // legs[] swing for a 
   box(g, 1.5, 0.6, 0.55, m, 0, 1.25, 0);
   for (const [x, z] of [[-.55, -.18], [-.55, .18], [.55, -.18], [.55, .18]]) { const l = group(g, x, 1.0, z); box(l, 0.14, 0.95, 0.14, m, 0, -0.47, 0); box(l, 0.16, 0.1, 0.16, darkM, 0, -0.95, 0); legs.push(l); }
   const neck = group(g, 0.7, 1.45, 0, 0); neck.rotation.z = -0.7; box(neck, 0.32, 0.75, 0.3, m, 0, 0.3, 0); box(neck, 0.08, 0.7, 0.1, mm, -0.17, 0.3, 0);
-  const head = group(neck, 0, 0.7, 0); head.rotation.z = 1.6; box(head, 0.6, 0.26, 0.26, m, 0.15, 0, 0); for (const s of [-1, 1]) { box(head, 0.03, 0.05, 0.05, darkM, 0.05, 0.08, s * 0.13); box(head, 0.06, 0.14, 0.06, m, -0.1, 0.18, s * 0.08); }
+  const head = group(neck, 0, 0.7, 0); head.rotation.z = 0.25;   // nose forward and a little down (1.6 pointed it at the sky) box(head, 0.6, 0.26, 0.26, m, 0.15, 0, 0); for (const s of [-1, 1]) { box(head, 0.03, 0.05, 0.05, darkM, 0.05, 0.08, s * 0.13); box(head, 0.06, 0.14, 0.06, m, -0.1, 0.18, s * 0.08); }
   box(g, 0.08, 0.55, 0.1, mm, -0.8, 1.15, 0, 0, 0, -0.4);
   return { g, legs, neck, head };
 }
@@ -553,15 +554,17 @@ function weather(parent, { kind = 'snow', x = 0, z = 0, w = 12, d = 12, h = 6, n
 function crowd(parent, outfit, { rows = 6, cols = 10, x = 0, z = 0, dx = 0.86, dz = 0.95, face = PI, t0 = 0, more, dt = 0.17, first = 1, y = 0 } = {}) {
   const o = OUTFIT[outfit] ?? outfit, mat = (c, d) => c === undefined ? lam(d) : typeof c === 'number' ? lam(c) : c;
   const top = mat(o.coat ?? o.robe ?? o.shirt, 0xd8c8a0), legsM = mat(o.trousers, 0x5a4a3a), hatM = o.hat ? mat(o.hatM, 0x3a2a1e) : mat(o.hair, 0x4a2e1a);
-  const N = rows * cols, parts = [[new THREE.BoxGeometry(0.32, 0.86, 0.17), legsM, 0.43], [new THREE.BoxGeometry(0.52, 0.82, 0.32), top, 1.18],
-    [new THREE.BoxGeometry(0.72, 0.5, 0.14), top, 1.3], [new THREE.BoxGeometry(0.25, 0.29, 0.27), skinM(o.skin ?? SKIN.light), 1.74], [new THREE.CylinderGeometry(0.13, 0.145, 0.17, 8), hatM, 1.95]]
-    .map(([g, m, yy]) => { const im = new THREE.InstancedMesh(g, m, N); im.count = 0; parent.add(im); return { im, y: yy }; });
+  const N = rows * cols, leg = new THREE.BoxGeometry(0.15, 0.86, 0.17), arm = new THREE.BoxGeometry(0.13, 0.62, 0.15);
+  const parts = [[leg, legsM, 0.43, -0.1], [leg, legsM, 0.43, 0.1], [new THREE.BoxGeometry(0.46, 0.72, 0.28), top, 1.2, 0],
+    [arm, top, 1.2, -0.31], [arm, top, 1.2, 0.31], [new THREE.BoxGeometry(0.25, 0.29, 0.27), skinM(o.skin ?? SKIN.light), 1.74, 0], [new THREE.CylinderGeometry(0.13, 0.16, 0.17, 8), hatM, 1.94, 0]]
+    .map(([g, m, yy, xx]) => { const im = new THREE.InstancedMesh(g, m, N); im.count = 0; im.frustumCulled = false; parent.add(im); return { im, y: yy, x: xx }; });
   const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion().setFromAxisAngle(UP, face), v3 = new THREE.Vector3(), s3 = new THREE.Vector3();
   each((t) => { let n = 0;
     for (let r = 0; r < rows; r++) { const tr = r < first ? t0 : (more ?? t0 + dt) + (r - first) * dt, k = lin(tr, tr + 0.25, t); if (k <= 0) break;
       for (let c = 0; c < cols; c++) { const sy = Math.max(0.02, backOut(k)), bob = 0.015 * Math.sin(t * 2 + c + r);
         const px0 = x + (c - (cols - 1) / 2) * dx + (r % 2) * 0.2, pz = z + r * dz;
-        parts.forEach(({ im, y: yy }) => { m4.compose(v3.set(px0, y + yy * sy + bob, pz), q4, s3.set(1, sy, 1)); im.setMatrixAt(n, m4); }); n++; } }
+        const jx = 0.16 * Math.sin(c * 12.9 + r * 4.1), jz = 0.14 * Math.sin(c * 5.3 + r * 9.7);   // ragged ranks, not a grid
+        parts.forEach(({ im, y: yy, x: xx }) => { m4.compose(v3.set(px0 + jx + xx * Math.cos(face), y + yy * sy + bob, pz + jz - xx * Math.sin(face)), q4, s3.set(1, sy, 1)); im.setMatrixAt(n, m4); }); n++; } }
     parts.forEach(({ im }) => { im.count = n; im.instanceMatrix.needsUpdate = true; }); });
   return parts;
 }
@@ -615,17 +618,17 @@ function mapTable({ w = 6.4, h = 10.4, desk = true } = {}) {
 // shot(t0, set, [camPos, lookAt], [camPos, lookAt] (end of the move, optional), { ease: 'linear'|'out'|'inout'|fn, up: 'map' })
 // A shot runs until the next shot's t0. Call them in time order; the first starts at 0. Positions are [x, y, z] arrays.
 const SHOTS = [];
-const EASE = { linear: (k) => k, out: eo, inout: (k) => k * k * (3 - 2 * k), in: (k) => k * k * k };
-function shot(t0, scene, from, to = from, { ease = 'linear', up } = {}) {
+const EASE = { soft: (k) => 0.4 * k + 0.6 * k * k * (3 - 2 * k), linear: (k) => k, out: eo, inout: (k) => k * k * (3 - 2 * k), in: (k) => k * k * k };
+function shot(t0, scene, from, to = from, { ease = 'soft', up, fov = 52 } = {}) {
   if (!(scene instanceof THREE.Scene)) throw new Error(`shot at ${t0}: the second argument must be a set`);
   if (SHOTS.length && !(t0 > SHOTS[SHOTS.length - 1].t0)) throw new Error(`shot at ${t0.toFixed(2)} s is not after the previous shot (${SHOTS[SHOTS.length - 1].t0.toFixed(2)} s)`);
   const vv = (a) => Array.isArray(a) ? V(...a) : a;
-  SHOTS.push({ t0: SHOTS.length ? t0 : 0, set: scene, c0: vv(from[0]), l0: vv(from[1]), c1: vv(to[0]), l1: vv(to[1]), ease: typeof ease === 'function' ? ease : EASE[ease], up: up === 'map' ? UPZ : UP });
+  SHOTS.push({ t0: SHOTS.length ? t0 : 0, set: scene, c0: vv(from[0]), l0: vv(from[1]), c1: vv(to[0]), l1: vv(to[1]), fov, ease: typeof ease === 'function' ? ease : EASE[ease], up: up === 'map' ? UPZ : UP });
 }
 
 // ------------------------------------------------------------ overlays: white flashes, name labels, captions
 const FLASH = [], LABELS = [];
-const flash = (t, { d = 0.15, o = 1 } = {}) => FLASH.push([t, d, o]);   // a white flash centred on t (a cut between sets)
+const flash = (t, { d = 0.12, o = 0.45 } = {}) => FLASH.push([t, d, o]);   // a white flash centred on t (a cut between sets)
 // a name label (typed on), screen position as fractions of the frame; keep y between 0.12 and 0.5 (captions sit at 0.58)
 const label = (text, t0, t1, { x = 0.1, y = 0.18 } = {}) => { if (/[^ -~À-ſ]/.test(text)) throw new Error(`label "${text}": plain Latin text only`); LABELS.push({ text, s: t0, e: t1, x, y }); };
 // the year, big at the top of the frame (owner 2026-12-22: on screen, not only in the captions). Spoken years are found and shown by
@@ -684,7 +687,7 @@ function overlayAt(t) {
   let o = 0; for (const [c, d, oo] of FLASH) if (Math.abs(t - c) < d) o = Math.max(o, oo * (1 - Math.abs(t - c) / d));
   ov.style.opacity = o.toFixed(3);
   const L = LABELS.find((l) => t >= l.s && t < l.e);
-  if (L) { lab.style.left = `${Math.round(L.x * 1080)}px`; lab.style.top = `${Math.round(L.y * 1920)}px`; lab.textContent = L.text.slice(0, Math.ceil(clamp((t - L.s) / 0.45, 0, 1) * L.text.length)); }
+  if (L) { lab.style.left = `${Math.round(L.x * 1080)}px`; lab.style.top = `${Math.round(L.y * 1920)}px`; lab.textContent = L.text; lab.style.opacity = clamp(Math.min(t - L.s, L.e - t) / 0.25, 0, 1).toFixed(3); }
   else lab.textContent = '';
   const Y = YEARS.findLast((y) => t >= y.s && t < y.e); yr.textContent = Y ? Y.text : '';
   const c = CHUNKS.find((x) => t >= x.s && t < x.e), html = c ? c.html : '';
@@ -699,6 +702,7 @@ function renderAt(t) {
   let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0) s = x;
   const k = s.ease(clamp((t - s.t0) / (s.t1 - s.t0), 0, 1));
   cp.lerpVectors(s.c0, s.c1, k); ct.lerpVectors(s.l0, s.l1, k);
+  if (camera.fov !== s.fov) { camera.fov = s.fov; camera.updateProjectionMatrix(); }
   camera.up.copy(s.up); camera.position.copy(cp); camera.lookAt(ct); camera.updateMatrixWorld();
   renderer.render(s.set, camera);
   overlayAt(t);
@@ -708,15 +712,17 @@ function finish() {
   SHOTS.forEach((s, i) => { s.t1 = i + 1 < SHOTS.length ? SHOTS[i + 1].t0 : DUR; });
   const short = SHOTS.filter((s) => s.t1 - s.t0 < 0.5);
   if (short.length) console.warn(`shots under 0.5 s at ${short.map((s) => s.t0.toFixed(2)).join(', ')}`);
+  new Set(SHOTS.map((s) => s.set)).forEach((sc) => sc.traverse((m) => { if (!m.isMesh || !m.material.isMeshLambertMaterial) return;
+    m.receiveShadow = true; m.castShadow = m.geometry.type !== 'PlaneGeometry' && m.geometry.type !== 'ShapeGeometry'; }));
   captions();
   if (!YEARS.length) throw new Error("no year on screen: say the year in the narration, or call year('about 2000 BC', t0) in story.js");
   window.__timelines = { main: { seek: (t) => renderAt(t), duration: () => DUR } };
-  window.__stats = { shots: SHOTS.length, captions: CHUNKS.length, years: YEARS.map((y) => y.text), dur: DUR, longest: Math.max(...SHOTS.map((s) => s.t1 - s.t0)) };
+  window.__stats = { shots: SHOTS.length, captions: CHUNKS.length, years: YEARS.map((y) => y.text), mids: SHOTS.map((s) => +((s.t0 + s.t1) / 2).toFixed(2)), dur: DUR, longest: Math.max(...SHOTS.map((s) => s.t1 - s.t0)) };
   renderAt(0);
 }
 
 window.LP = { THREE, DUR, words, at, lineStart, lineEnd, lineWords, nLines, PI, rnd, clamp, smooth, lin, lerp, backOut, eo, V, UP, UPZ,
   renderer, camera, ps1, lam, basic, tex, col, px, noise, T, uvs, box, plane, cyl, ball, prism, flatShape, shapeUV, inside, group, each,
-  set, hills, forest, scatter, person, walkPose, OUTFIT, SKIN, pig, sheep, horse, gallop, bird, cabin, house, hut, tent, fence, wall, tower, fort,
+  set, hills, forest, scatter, person, walk, walkPose, OUTFIT, SKIN, pig, sheep, horse, gallop, bird, cabin, house, hut, tent, fence, wall, tower, fort,
   temple, pyramid, ship, longship, row, rowboat, cannon, crate, barrel, chest, coins, table, notice, scroll, spear, sword, shield, rifle, torch,
   telescope, flag, puff, smokeColumn, fire, campfire, splash, weather, crowd, mapTable, shot, flash, label, year, emph, finish };
