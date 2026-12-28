@@ -310,7 +310,7 @@ def tiktok_accounts():
         print(f'{style}: ' + ('connected' if len(hit) == 1 else f'{len(hit)} matches: the TikTok name must contain "{c["name"]}"'))
 
 
-def tiktok(style, video, text):
+def tiktok(style, video, text, at=None):
     known(style)
     name = secret_name('TIKTOK_ACCOUNT', style)
     acct = os.environ.get(name) or json.loads(os.environ.get('SECRETS_JSON') or '{}').get(name)
@@ -326,7 +326,8 @@ def tiktok(style, video, text):
                     headers={**zn_auth(), 'Content-Type': 'application/json'})
     http('PUT', ps['uploadUrl'], data=Path(video).read_bytes(), headers={'Content-Type': 'video/mp4'})  # no auth header (presigned)
     body = dict(content=social(caption), mediaItems=[dict(type='video', url=ps['publicUrl'])],
-                platforms=[dict(platform='tiktok', accountId=acct)], publishNow=True,
+                platforms=[dict(platform='tiktok', accountId=acct)],
+                **(dict(scheduledFor=at) if at else dict(publishNow=True)),  # at: UTC like 2026-12-29T13:00:00Z
                 tiktokSettings=dict(privacy_level='PUBLIC_TO_EVERYONE', allow_comment=True, allow_duet=True, allow_stitch=True,
                                     content_preview_confirmed=True, express_consent_given=True,
                                     video_made_with_ai=bool(c.get('ai_label', True))))
@@ -336,6 +337,7 @@ def tiktok(style, video, text):
     if post.get('status') in ('failed', 'partial') or pl.get('status') == 'failed':
         sys.exit(f'TikTok post failed: {pl.get("errorMessage") or post.get("status")}')
     out = dict(platform='tiktok', style=style, id=post.get('_id'), status=pl.get('status') or post.get('status'), url=pl.get('platformPostUrl'))
+    if at: out['publish_at'] = at
     print(json.dumps(out)); return out
 
 
@@ -465,7 +467,7 @@ if __name__ == '__main__':
     elif cmd == 'youtube': youtube(a[1], a[2], a[3], opt('--privacy', 'public'), opt('--at') or None)
     elif cmd == 'uploads': list_uploads(a[1])
     elif cmd == 'instagram': instagram(a[1], a[2], a[3])
-    elif cmd == 'tiktok': tiktok(a[1], a[2], a[3])
+    elif cmd == 'tiktok': tiktok(a[1], a[2], a[3], opt('--at') or None)
     elif cmd == 'tiktok-accounts': tiktok_accounts()
     elif cmd == 'telegram': telegram(a[1], a[2], a[3])
     elif cmd == 'telegram-connect': telegram_connect()

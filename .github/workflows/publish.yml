@@ -10,7 +10,7 @@ on:
       slug: { description: 'video file name without .mp4', required: true }
       platforms: { description: 'youtube instagram tiktok', default: 'youtube instagram tiktok' }
       privacy: { description: 'YouTube privacy: public, unlisted or private', default: 'public' }
-      publish_at: { description: 'public YouTube only: UTC time like 2026-12-27T17:00:00Z; empty = next free daily slot', required: false, default: '' }
+      publish_at: { description: 'public YouTube and TikTok: UTC time like 2026-12-27T17:00:00Z; empty = next free daily slot (TikTok: now)', required: false, default: '' }
   workflow_call:
     inputs:
       style: { type: string, required: true }
@@ -72,6 +72,7 @@ jobs:
           trap 'GH_TOKEN="$PUB_TOKEN" gh release delete "$T" -R Dairo787/shorts-public --yes --cleanup-tag' EXIT
           python3 agents/publish.py instagram "$S" "$URL" "pub/$SLUG.txt" | tee -a pub/result.jsonl
       - name: tiktok (Zernio where tiktok_via is zernio; send_to_phone channels to Telegram; others skipped)
+        shell: bash   # pipefail: a refused post must fail the run
         if: ${{ !cancelled() && contains(inputs.platforms, 'tiktok') }}
         env:
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
@@ -84,7 +85,7 @@ jobs:
         run: |
           # Telegram takes at most 50 MB; a bigger video gets a smaller copy, which needs ffmpeg
           [ "$(stat -c%s "pub/$SLUG.mp4")" -gt 51380224 ] && ! which ffmpeg >/dev/null && sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-          python3 agents/publish.py tiktok "$S" "pub/$SLUG.mp4" "pub/$SLUG.txt" | tee -a pub/result.jsonl
+          python3 agents/publish.py tiktok "$S" "pub/$SLUG.mp4" "pub/$SLUG.txt" --at "${{ inputs.publish_at }}" | tee -a pub/result.jsonl
       - name: log
         if: always()
         run: |
