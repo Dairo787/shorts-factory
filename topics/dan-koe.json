@@ -2024,7 +2024,7 @@
    "idea": "At a street-side café, one figure buys a small comfort in the rain while another waits, keeps the cash, and walks home with a brighter future glow. The ending shows the saved money redirected into something practical and lasting.",
    "hook": "Rain hits a café table as two coins sit beside a steaming cup.",
    "subarea": "delay of gratification",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2037,6 +2037,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-28T03:03:04+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T03:03:07+00:00",
+     "status": "rejected",
+     "note": "two-people shape was used last run (fix-it-first); small-comfort vs saving is too close to two-jars / past-the-glass"
     }
    ]
   },
@@ -2046,7 +2056,7 @@
    "idea": "A nearly empty fridge and a few simple groceries become the backdrop for two choices: one person orders expensive takeout, the other cooks from what is already there. The payoff is a fuller pantry, a calmer week, and less money lost in the dark.",
    "hook": "A fridge opens to a single light and a half-empty shelf.",
    "subarea": "food budgeting",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2059,6 +2069,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-28T03:03:07+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T03:03:10+00:00",
+     "status": "rejected",
+     "note": "too close to money-in-the-fridge (takeout vs cooking from the fridge) and two-people shape used last run"
     }
    ]
   },
@@ -2068,7 +2088,7 @@
    "idea": "A driver ignores a warning light and spends on polish and extras, while another keeps a spare tire and a repair fund in the trunk. The ending shows the prepared driver rolling on while the other sits in the cold with a costly delay.",
    "hook": "A car dashboard warning glows red beside a spare tire in warm shadow.",
    "subarea": "preparedness",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2081,6 +2101,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-28T03:03:10+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T03:03:14+00:00",
+     "status": "rejected",
+     "note": "too close to the-umbrella (emergency fund saves him) and pay-it-small (ignored warning grows); two-people shape used last run"
     }
    ]
   },
@@ -2090,7 +2120,7 @@
    "idea": "A worn tool on a workbench is repaired instead of replaced, and the saved money is moved into a growing asset jar. The payoff is the clear visual message that maintenance protects wealth better than constant replacement.",
    "hook": "A cracked tool lies under a warm lamp with coins waiting beside it.",
    "subarea": "maintenance and durability",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2103,6 +2133,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-28T03:03:14+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T03:03:18+00:00",
+     "status": "rejected",
+     "note": "same idea as fix-it-first (repair instead of replace, savings to a jar), made yesterday"
     }
    ]
   },
@@ -2112,7 +2152,7 @@
    "idea": "A small business owner watches an unpaid invoice sit under a dim lamp while bills stack nearby, then follows up, organizes, and finally gets paid. The ending turns the room from tense red shadow to warm gold relief.",
    "hook": "An unpaid invoice slides under a lamp and stops the room from feeling still.",
    "subarea": "cash flow",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2125,6 +2165,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-28T03:03:18+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T03:23:42+00:00",
+     "status": "in_production",
+     "note": "story ask-for-it"
     }
    ]
   },
@@ -2134,7 +2184,7 @@
    "idea": "After a long day, one figure works a small side project in a corner of the room while another in the next apartment keeps saying yes to distractions. The payoff is a modest but steady stream of extra income that quietly changes the future.",
    "hook": "A second glow turns on in the corner of a dark room after midnight.",
    "subarea": "extra income",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2147,6 +2197,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-28T03:03:34+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T03:03:36+00:00",
+     "status": "rejected",
+     "note": "same idea as the-second-light (evening side business beside the job) and two-people shape used last run"
     }
    ]
   },
@@ -2156,7 +2216,7 @@
    "idea": "A person who used to treat every dollar as spendable starts setting aside a small gold envelope for taxes each time money comes in. The payoff is a clean, calm tax season instead of a sudden red hit.",
    "hook": "A gold envelope is placed beside a stack of incoming cash.",
    "subarea": "tax discipline",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2169,6 +2229,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-28T03:03:36+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T03:23:42+00:00",
+     "status": "in_production",
+     "note": "story the-tax-envelope"
     }
    ]
   },
