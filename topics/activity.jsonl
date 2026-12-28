@@ -925,3 +925,4 @@
 {"at": "2026-12-28T05:26:50+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0010 \"Could You Survive On The Moon For 10 Seconds?\" -> unused", "topic": "kurzgesagt-0010"}
 {"at": "2026-12-28T05:07:26+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0013 \"Why Do Eggs Spin But Water Stops Them\" -> reserved", "topic": "stick-figure-0013"}
 {"at": "2026-12-28T05:27:26+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0013 \"Why Do Eggs Spin But Water Stops Them\" -> in_production", "topic": "stick-figure-0013"}
+{"at": "2026-12-28T05:31:54+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "stick-figure", "message": "caption saved for why-a-raw-egg-wont-stand-up.mp4: \"A quick spin can reveal whether an egg is cooked\u2014without cracking it open.\"", "usd": 0.00074}
