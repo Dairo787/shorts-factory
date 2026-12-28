@@ -13,7 +13,7 @@
    "identity": "Curiosity-driven, entertaining and informative. Reinforce the surprising fact, historical event or central lesson. Hashtags reflect the actual subject: history, science, facts, unusual events.",
    "required": [], "banned": []},
   "motion-graphics": {"name": "InfoMotion Daily", "style": "motion graphics",
-   "identity": "Educational, clear and informative. Highlight the most interesting discovery or explanation. Hashtags relate to the specific technology, science or subject covered.",
+   "identity": "Simple, practical how-to. Say plainly what the viewer will learn to do. Hashtags relate to that task (howto, the object, the skill).",
    "required": [], "banned": []},
   "kurzgesagt": {"name": "Explainer Atlas", "style": "flat-vector science",
    "identity": "Fascinating, educational and discovery-oriented. Make viewers curious about the science, animal, body, Earth, space or historical subject. Hashtags reflect the actual scientific subject.",

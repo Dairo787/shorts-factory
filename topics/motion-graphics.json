@@ -568,7 +568,7 @@
    "idea": "Show a grid frequency line wobbling around 50 Hz and multiple generators correcting it in sync. The payoff is understanding why tiny frequency errors matter across an entire national grid.",
    "hook": "A 50 Hz number starts oscillating by a tiny amount.",
    "subarea": "data over time",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -581,6 +581,11 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-28T13:27:13+00:00",
+     "status": "rejected",
+     "note": "owner 2026-12-28: channel now teaches how to do things"
     }
    ]
   },
@@ -590,7 +595,7 @@
    "idea": "Plot two cities on a globe and draw the great-circle route versus a flat map line, with distance counters comparing them. The payoff is the reveal that the shortest path bends on a map because Earth is round.",
    "hook": "Two cities connect with one line that looks curved for no reason.",
    "subarea": "places and distances",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -603,6 +608,11 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-28T13:27:13+00:00",
+     "status": "rejected",
+     "note": "owner 2026-12-28: channel now teaches how to do things"
     }
    ]
   },
@@ -612,7 +622,7 @@
    "idea": "Animate a rail line across a mountainous map and count each bridge as the route climbs and drops with the terrain. The payoff is a compact route story that turns geography into engineering costs.",
    "hook": "A train route snakes into a valley with bridge counts appearing one by one.",
    "subarea": "places and distances",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -625,6 +635,11 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-28T13:27:13+00:00",
+     "status": "rejected",
+     "note": "owner 2026-12-28: channel now teaches how to do things"
     }
    ]
   },
@@ -634,7 +649,7 @@
    "idea": "Show a parcel moving through three sorting hubs, with each transfer adding distance and time to the route. The payoff is a clean explanation of why logistics routes optimize networks, not directness.",
    "hook": "A package icon leaves home and immediately heads away from it.",
    "subarea": "places and distances",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -647,6 +662,11 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-28T13:27:13+00:00",
+     "status": "rejected",
+     "note": "owner 2026-12-28: channel now teaches how to do things"
     }
    ]
   },
@@ -656,7 +676,7 @@
    "idea": "Reveal a cross-section of a subway route as tunnels, stations, and shafts appear in order beneath a city map. The payoff is the hidden scale of underground construction and why a few stops take years.",
    "hook": "A city map opens to show one tunnel segment under it.",
    "subarea": "how things are built",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -669,6 +689,11 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-28T13:27:13+00:00",
+     "status": "rejected",
+     "note": "owner 2026-12-28: channel now teaches how to do things"
     }
    ]
   },
@@ -678,7 +703,7 @@
    "idea": "Use a map and postal boundary layers to show a zip area splitting, merging, or stretching around new development. The payoff is how a mailing code follows delivery efficiency, not human intuition about neighborhoods.",
    "hook": "A boundary line redraws itself around a cluster of streets.",
    "subarea": "places and distances",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -691,6 +716,11 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-28T13:27:13+00:00",
+     "status": "rejected",
+     "note": "owner 2026-12-28: channel now teaches how to do things"
     }
    ]
   },
@@ -700,7 +730,7 @@
    "idea": "Explode the watch into gears, springs, escapement, and balance wheel, then animate the energy moving from spring to hand. The payoff is a compact machine story showing how tiny parts make timed motion.",
    "hook": "A watch face breaks into a floating stack of gears.",
    "subarea": "how things are built",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -713,6 +743,11 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-28T13:27:13+00:00",
+     "status": "rejected",
+     "note": "owner 2026-12-28: channel now teaches how to do things"
     }
    ]
   },
@@ -722,7 +757,7 @@
    "idea": "Break down the blade assembly, angle adjustment, and plow path as snow volume piles to one side. The payoff is the geometry of how a simple wedge clears a road instead of just pushing snow around.",
    "hook": "A plow blade tilts, and a wedge of snow splits away.",
    "subarea": "how things are built",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -735,6 +770,11 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-28T13:27:13+00:00",
+     "status": "rejected",
+     "note": "owner 2026-12-28: channel now teaches how to do things"
     }
    ]
   },
@@ -744,7 +784,7 @@
    "idea": "Graph water level, evaporation, and seepage over time, then show the lake shrinking from the edges inward. The payoff is a clear visual of how closed-basin lakes disappear even with no obvious outlet.",
    "hook": "A lake surface counter drops while the shoreline pulls inward.",
    "subarea": "data over time",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -757,6 +797,11 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-28T13:27:13+00:00",
+     "status": "rejected",
+     "note": "owner 2026-12-28: channel now teaches how to do things"
     }
    ]
   },
@@ -766,7 +811,7 @@
    "idea": "Track a warning polygon expanding, shifting, and overlapping county borders on a map as the path updates. The payoff is how a warning is not a perfect line but a moving forecast box tied to uncertainty.",
    "hook": "A warning shape appears over a map before the storm is centered.",
    "subarea": "places and distances",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -779,6 +824,11 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-28T13:27:13+00:00",
+     "status": "rejected",
+     "note": "owner 2026-12-28: channel now teaches how to do things"
     }
    ]
   },
@@ -788,7 +838,7 @@
    "idea": "Explode the refrigerator loop into compressor, condenser, expansion valve, and evaporator, then trace the refrigerant through each stage. The payoff is the hidden reason a fridge is really a heat pump, not a cold box.",
    "hook": "A refrigerator splits open to show a loop inside it.",
    "subarea": "how things are built",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -801,6 +851,11 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-28T13:27:13+00:00",
+     "status": "rejected",
+     "note": "owner 2026-12-28: channel now teaches how to do things"
     }
    ]
   },
@@ -810,7 +865,7 @@
    "idea": "Draw a switchback route climbing a slope while the straight-line distance stays short and the road distance keeps rising. The payoff is a simple map explanation for why terrain makes roads longer than they look.",
    "hook": "A road zigzags up a mountain while a straight line sits below it.",
    "subarea": "places and distances",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -823,6 +878,11 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-28T13:27:13+00:00",
+     "status": "rejected",
+     "note": "owner 2026-12-28: channel now teaches how to do things"
     }
    ]
   },
@@ -832,7 +892,7 @@
    "idea": "Explode the bridge deck into sections, joints, and supports, then animate heat expansion through the span. The payoff is why giant structures need deliberate gaps to survive daily temperature swings.",
    "hook": "A bridge deck opens at a joint with a small gap already visible.",
    "subarea": "how things are built",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -845,6 +905,11 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-28T13:27:13+00:00",
+     "status": "rejected",
+     "note": "owner 2026-12-28: channel now teaches how to do things"
     }
    ]
   },
@@ -854,7 +919,7 @@
    "idea": "Show sediment splitting into multiple distributary channels, with the delta edge advancing branch by branch over time. The payoff is a clean visual for how one river can build a fan-shaped landform from carried sediment.",
    "hook": "A single river mouth splits into three channels on a map.",
    "subarea": "data over time",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:53+00:00",
    "source": {
     "provider": "openai",
@@ -867,6 +932,11 @@
      "at": "2026-12-19T07:46:53+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074653"
+    },
+    {
+     "at": "2026-12-28T13:27:13+00:00",
+     "status": "rejected",
+     "note": "owner 2026-12-28: channel now teaches how to do things"
     }
    ]
   }
