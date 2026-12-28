@@ -408,7 +408,7 @@
    "idea": "Build a sky scene from cloud layers, droplets, and moving air to explain why clouds are so hard to count. The payoff is a striking estimate framework that makes the atmosphere feel like a living system.",
    "hook": "How many clouds are up there now?",
    "subarea": "Earth / why it is like that",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -421,6 +421,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2026-12-28T15:04:53+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T15:21:55+00:00",
+     "status": "in_production",
+     "note": "video how-many-clouds"
     }
    ]
   },

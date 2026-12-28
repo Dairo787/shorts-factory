@@ -1,0 +1,10 @@
+Satellites photograph the whole planet every day or two, so how many clouds are up there right now?
+
+Sources:
+Wood, R. and Field, P. R. (2011), "The Distribution of Cloud Horizontal Sizes", Journal of Climate 24, 4800-4816 (cloud sizes studied from 0.1 km up to sample lengths of 8,000 km, with clouds observed up to thousands of kilometres; the smallest clouds are the most numerous; clouds 200 km or wider give about 50% of cloud cover; clouds under 10 km give about 15%): https://atmos.washington.edu/~robwood/papers/my_papers/Wood_Field_JCLI_2011.pdf
+King, M. D. et al. (2013), "Spatial and Temporal Distribution of Clouds Observed by MODIS Onboard the Terra and Aqua Satellites", IEEE Transactions on Geoscience and Remote Sensing 51(7) (global cloud cover about 67%; global coverage every one to two days): https://atmosphere-imager.gsfc.nasa.gov/sites/default/files/ModAtmo/King_et_al.2013.pdf
+NASA, "Cloudy Earth" (2015) (about 67 percent of Earth's surface typically covered by clouds): https://www.nasa.gov/image-article/cloudy-earth
+Koren, I. et al. (2007), "On the twilight zone between clouds and aerosols", Geophysical Research Letters (a belt of forming and evaporating cloud fragments extending tens of kilometres from clouds): https://doi.org/10.1029/2007GL029253
+NASA Goddard news release, "Widespread 'Twilight Zone' Detected Around Clouds" (2007): https://www.eurekalert.org/news-releases/788435
+"About a seventh": 15% of cover is close to one seventh (1/7 = 14.3%).
+"Depends on how closely you look": our reading of the two papers above (small clouds dominate the count, and cloud edges fade out gradually); no source gives a count of clouds.
