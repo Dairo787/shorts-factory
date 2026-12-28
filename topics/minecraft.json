@@ -1223,6 +1223,16 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-28T11:03:42+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T11:04:21+00:00",
+     "status": "unused",
+     "note": "put back: would be the third structures/infrastructure video in a row; for the next run"
     }
    ]
   },
@@ -1433,7 +1443,7 @@
    "idea": "A launch pad assembles beneath a rocket site with flame deflectors, support legs, and service trenches dropping into place. The payoff is the first blast of engine fire showing why the pad has to be built so tough.",
    "hook": "First frame: the pad is half-built and the rocket flame trench is still open.",
    "subarea": "machines, inventions and transportation",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1446,6 +1456,16 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-28T11:04:21+00:00",
+     "status": "reserved",
+     "note": "taken out of queue order for subarea rotation (last two videos were structures/infrastructure)"
+    },
+    {
+     "at": "2026-12-28T11:22:45+00:00",
+     "status": "in_production",
+     "note": "video launch-pad-floods-itself"
     }
    ]
   },
