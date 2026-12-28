@@ -379,6 +379,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2026-12-28T05:04:51+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T05:26:50+00:00",
+     "status": "unused",
+     "note": "script failed review: round 3 blocked on R4 at the last line (survival ceiling of a minute or two stated without the hedge; sources give 3+ min cases); rounds 1-2 blocked on sourcing (only-radiate claim, 'same tests', 37 C pill)"
     }
    ]
   },
