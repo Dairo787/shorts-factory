@@ -57,12 +57,14 @@ const XS = [220, 433, 647, 860], OFF = [0, 540, 180, 360];   // firing order 1-3
 function four(p, k) {
   add(p, `<rect x="110" y="420" width="860" height="330" rx="26" fill="${DARK}"/>` + XS.map((x, i) => `<rect x="${x - 72}" y="450" width="144" height="300" fill="#0A0F26" stroke="${METAL}" stroke-width="6"/>
     <rect id="${k}g${i}" x="${x - 69}" y="453" width="138" height="0" fill="${AMB}" opacity="0"/>`).join('')
-    + `<path d="M130,880 H950" stroke="${METAL}" stroke-width="30" stroke-linecap="round"/>` + XS.map((x, i) => `<line id="${k}r${i}" stroke="${DIM}" stroke-width="22" stroke-linecap="round"/><circle id="${k}c${i}" r="24" fill="${CYN}"/>
-    <rect id="${k}p${i}" x="${x - 68}" width="136" height="76" rx="12" fill="${METAL}" stroke="${WHT}" stroke-width="3"/>`).join(''));
+    + `<path d="M130,880 H950" stroke="${METAL}" stroke-width="30" stroke-linecap="round"/>` + XS.map((x, i) => `<line id="${k}r${i}" stroke="${DIM}" stroke-width="22" stroke-linecap="round"/><line id="${k}a${i}" stroke="${CYN}" stroke-width="30" stroke-linecap="round"/><circle cx="${x}" cy="880" r="20" fill="${WHT}"/><circle id="${k}c${i}" r="24" fill="${CYN}"/>
+<rect id="${k}p${i}" x="${x - 68}" width="136" height="76" rx="12" fill="${METAL}" stroke="${WHT}" stroke-width="3"/>`).join('')
+    + `<g id="${k}fw"><circle cx="985" cy="880" r="46" fill="${DARK}" stroke="${CYN}" stroke-width="8"/><path d="M943,880 H1027 M985,838 V922" stroke="${CYN}" stroke-width="9"/></g>`);
 }
 function runFour(k, th, fire) {
+  set(k + 'fw', { transform: `rotate(${(th % 360).toFixed(1)} 985 880)` });
   XS.forEach((x, i) => { const phi = ((th - OFF[i]) % 720 + 720) % 720, s = slider(x, 880, 65, 215, phi % 360), top = s.y - 40;
-    set(k + 'p' + i, { y: top }); set(k + 'r' + i, { x1: x, y1: s.y, x2: s.px, y2: s.py }); set(k + 'c' + i, { cx: s.px, cy: s.py });
+    set(k + 'p' + i, { y: top }); set(k + 'r' + i, { x1: x, y1: s.y, x2: s.px, y2: s.py }); set(k + 'c' + i, { cx: s.px, cy: s.py }); set(k + 'a' + i, { x1: x, y1: 880, x2: s.px, y2: s.py });
     const power = fire && phi >= 360 && phi < 540; set(k + 'g' + i, { height: Math.max(0, top - 453), opacity: power ? (1 - (phi - 360) / 180) * .95 : 0 }); });
 }
 const B = scene('B'); show('B', S(4), S(5)); cutPop('B', S(4));
