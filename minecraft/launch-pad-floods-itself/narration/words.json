@@ -1,0 +1,1316 @@
+{
+ "words": [
+  {
+   "w": "Seconds",
+   "s": 0.03,
+   "e": 0.45,
+   "line": 0
+  },
+  {
+   "w": "before",
+   "s": 0.45,
+   "e": 0.79,
+   "line": 0
+  },
+  {
+   "w": "a",
+   "s": 0.79,
+   "e": 0.82,
+   "line": 0
+  },
+  {
+   "w": "rocket",
+   "s": 0.82,
+   "e": 1.18,
+   "line": 0
+  },
+  {
+   "w": "lifts",
+   "s": 1.18,
+   "e": 1.45,
+   "line": 0
+  },
+  {
+   "w": "off,",
+   "s": 1.45,
+   "e": 1.81,
+   "line": 0
+  },
+  {
+   "w": "its",
+   "s": 2.0,
+   "e": 2.19,
+   "line": 0
+  },
+  {
+   "w": "launch",
+   "s": 2.19,
+   "e": 2.48,
+   "line": 0
+  },
+  {
+   "w": "pad",
+   "s": 2.48,
+   "e": 2.7,
+   "line": 0
+  },
+  {
+   "w": "in",
+   "s": 2.7,
+   "e": 2.8,
+   "line": 0
+  },
+  {
+   "w": "Florida",
+   "s": 2.8,
+   "e": 3.19,
+   "line": 0
+  },
+  {
+   "w": "floods",
+   "s": 3.19,
+   "e": 3.54,
+   "line": 0
+  },
+  {
+   "w": "itself",
+   "s": 3.54,
+   "e": 3.91,
+   "line": 0
+  },
+  {
+   "w": "with",
+   "s": 3.91,
+   "e": 4.02,
+   "line": 0
+  },
+  {
+   "w": "water.",
+   "s": 4.02,
+   "e": 4.49,
+   "line": 0
+  },
+  {
+   "w": "A",
+   "s": 4.76,
+   "e": 4.86,
+   "line": 1
+  },
+  {
+   "w": "tower",
+   "s": 4.86,
+   "e": 5.2,
+   "line": 1
+  },
+  {
+   "w": "beside",
+   "s": 5.2,
+   "e": 5.56,
+   "line": 1
+  },
+  {
+   "w": "the",
+   "s": 5.56,
+   "e": 5.63,
+   "line": 1
+  },
+  {
+   "w": "pad",
+   "s": 5.63,
+   "e": 5.97,
+   "line": 1
+  },
+  {
+   "w": "holds",
+   "s": 5.97,
+   "e": 6.22,
+   "line": 1
+  },
+  {
+   "w": "about",
+   "s": 6.22,
+   "e": 6.43,
+   "line": 1
+  },
+  {
+   "w": "four",
+   "s": 6.43,
+   "e": 6.71,
+   "line": 1
+  },
+  {
+   "w": "hundred",
+   "s": 6.71,
+   "e": 7.02,
+   "line": 1
+  },
+  {
+   "w": "thousand",
+   "s": 7.02,
+   "e": 7.43,
+   "line": 1
+  },
+  {
+   "w": "gallons.",
+   "s": 7.43,
+   "e": 7.97,
+   "line": 1
+  },
+  {
+   "w": "In",
+   "s": 8.49,
+   "e": 8.63,
+   "line": 2
+  },
+  {
+   "w": "under",
+   "s": 8.63,
+   "e": 8.82,
+   "line": 2
+  },
+  {
+   "w": "thirty",
+   "s": 8.82,
+   "e": 9.1,
+   "line": 2
+  },
+  {
+   "w": "seconds,",
+   "s": 9.1,
+   "e": 9.71,
+   "line": 2
+  },
+  {
+   "w": "it",
+   "s": 9.71,
+   "e": 9.84,
+   "line": 2
+  },
+  {
+   "w": "pours",
+   "s": 9.84,
+   "e": 10.18,
+   "line": 2
+  },
+  {
+   "w": "onto",
+   "s": 10.18,
+   "e": 10.35,
+   "line": 2
+  },
+  {
+   "w": "the",
+   "s": 10.35,
+   "e": 10.44,
+   "line": 2
+  },
+  {
+   "w": "rocket's",
+   "s": 10.44,
+   "e": 10.85,
+   "line": 2
+  },
+  {
+   "w": "launch",
+   "s": 10.85,
+   "e": 11.16,
+   "line": 2
+  },
+  {
+   "w": "platform",
+   "s": 11.16,
+   "e": 11.69,
+   "line": 2
+  },
+  {
+   "w": "and",
+   "s": 11.69,
+   "e": 11.79,
+   "line": 2
+  },
+  {
+   "w": "into",
+   "s": 11.79,
+   "e": 12.01,
+   "line": 2
+  },
+  {
+   "w": "a",
+   "s": 12.01,
+   "e": 12.06,
+   "line": 2
+  },
+  {
+   "w": "trench",
+   "s": 12.06,
+   "e": 12.4,
+   "line": 2
+  },
+  {
+   "w": "below.",
+   "s": 12.4,
+   "e": 12.93,
+   "line": 2
+  },
+  {
+   "w": "One",
+   "s": 13.21,
+   "e": 13.46,
+   "line": 3
+  },
+  {
+   "w": "side",
+   "s": 13.46,
+   "e": 13.71,
+   "line": 3
+  },
+  {
+   "w": "of",
+   "s": 13.71,
+   "e": 13.78,
+   "line": 3
+  },
+  {
+   "w": "that",
+   "s": 13.78,
+   "e": 13.94,
+   "line": 3
+  },
+  {
+   "w": "trench",
+   "s": 13.94,
+   "e": 14.28,
+   "line": 3
+  },
+  {
+   "w": "is",
+   "s": 14.28,
+   "e": 14.42,
+   "line": 3
+  },
+  {
+   "w": "lined",
+   "s": 14.42,
+   "e": 14.75,
+   "line": 3
+  },
+  {
+   "w": "with",
+   "s": 14.75,
+   "e": 14.88,
+   "line": 3
+  },
+  {
+   "w": "about",
+   "s": 14.88,
+   "e": 15.11,
+   "line": 3
+  },
+  {
+   "w": "ninety-six",
+   "s": 15.11,
+   "e": 15.77,
+   "line": 3
+  },
+  {
+   "w": "thousand",
+   "s": 15.77,
+   "e": 16.18,
+   "line": 3
+  },
+  {
+   "w": "heat-resistant",
+   "s": 16.18,
+   "e": 16.9,
+   "line": 3
+  },
+  {
+   "w": "bricks.",
+   "s": 16.9,
+   "e": 17.37,
+   "line": 3
+  },
+  {
+   "w": "A",
+   "s": 17.64,
+   "e": 17.72,
+   "line": 4
+  },
+  {
+   "w": "steel",
+   "s": 17.72,
+   "e": 18.08,
+   "line": 4
+  },
+  {
+   "w": "ramp",
+   "s": 18.08,
+   "e": 18.39,
+   "line": 4
+  },
+  {
+   "w": "turns",
+   "s": 18.39,
+   "e": 18.69,
+   "line": 4
+  },
+  {
+   "w": "the",
+   "s": 18.69,
+   "e": 18.78,
+   "line": 4
+  },
+  {
+   "w": "rocket's",
+   "s": 18.78,
+   "e": 19.18,
+   "line": 4
+  },
+  {
+   "w": "flame",
+   "s": 19.18,
+   "e": 19.57,
+   "line": 4
+  },
+  {
+   "w": "toward",
+   "s": 19.57,
+   "e": 19.82,
+   "line": 4
+  },
+  {
+   "w": "those",
+   "s": 19.82,
+   "e": 20.02,
+   "line": 4
+  },
+  {
+   "w": "bricks.",
+   "s": 20.02,
+   "e": 20.54,
+   "line": 4
+  },
+  {
+   "w": "Yet",
+   "s": 20.72,
+   "e": 20.92,
+   "line": 5
+  },
+  {
+   "w": "NASA",
+   "s": 20.92,
+   "e": 21.27,
+   "line": 5
+  },
+  {
+   "w": "says",
+   "s": 21.27,
+   "e": 21.54,
+   "line": 5
+  },
+  {
+   "w": "the",
+   "s": 21.54,
+   "e": 21.63,
+   "line": 5
+  },
+  {
+   "w": "water's",
+   "s": 21.63,
+   "e": 21.98,
+   "line": 5
+  },
+  {
+   "w": "main",
+   "s": 21.98,
+   "e": 22.26,
+   "line": 5
+  },
+  {
+   "w": "job",
+   "s": 22.26,
+   "e": 22.57,
+   "line": 5
+  },
+  {
+   "w": "on",
+   "s": 22.57,
+   "e": 22.69,
+   "line": 5
+  },
+  {
+   "w": "launch",
+   "s": 22.69,
+   "e": 23.03,
+   "line": 5
+  },
+  {
+   "w": "day",
+   "s": 23.03,
+   "e": 23.24,
+   "line": 5
+  },
+  {
+   "w": "has",
+   "s": 23.24,
+   "e": 23.47,
+   "line": 5
+  },
+  {
+   "w": "to",
+   "s": 23.47,
+   "e": 23.57,
+   "line": 5
+  },
+  {
+   "w": "do",
+   "s": 23.57,
+   "e": 23.72,
+   "line": 5
+  },
+  {
+   "w": "with",
+   "s": 23.72,
+   "e": 23.84,
+   "line": 5
+  },
+  {
+   "w": "sound.",
+   "s": 23.84,
+   "e": 24.39,
+   "line": 5
+  },
+  {
+   "w": "At",
+   "s": 24.6,
+   "e": 24.76,
+   "line": 6
+  },
+  {
+   "w": "liftoff,",
+   "s": 24.76,
+   "e": 25.34,
+   "line": 6
+  },
+  {
+   "w": "NASA's",
+   "s": 25.37,
+   "e": 25.85,
+   "line": 6
+  },
+  {
+   "w": "Moon",
+   "s": 25.85,
+   "e": 26.11,
+   "line": 6
+  },
+  {
+   "w": "rocket",
+   "s": 26.11,
+   "e": 26.46,
+   "line": 6
+  },
+  {
+   "w": "roars",
+   "s": 26.46,
+   "e": 26.83,
+   "line": 6
+  },
+  {
+   "w": "louder",
+   "s": 26.83,
+   "e": 27.15,
+   "line": 6
+  },
+  {
+   "w": "than",
+   "s": 27.15,
+   "e": 27.29,
+   "line": 6
+  },
+  {
+   "w": "a",
+   "s": 27.29,
+   "e": 27.34,
+   "line": 6
+  },
+  {
+   "w": "jetliner.",
+   "s": 27.34,
+   "e": 28.01,
+   "line": 6
+  },
+  {
+   "w": "Its",
+   "s": 28.26,
+   "e": 28.43,
+   "line": 7
+  },
+  {
+   "w": "pressure",
+   "s": 28.43,
+   "e": 28.8,
+   "line": 7
+  },
+  {
+   "w": "waves",
+   "s": 28.8,
+   "e": 29.1,
+   "line": 7
+  },
+  {
+   "w": "cause",
+   "s": 29.1,
+   "e": 29.33,
+   "line": 7
+  },
+  {
+   "w": "shaking",
+   "s": 29.33,
+   "e": 29.81,
+   "line": 7
+  },
+  {
+   "w": "that",
+   "s": 29.81,
+   "e": 29.96,
+   "line": 7
+  },
+  {
+   "w": "could",
+   "s": 29.96,
+   "e": 30.12,
+   "line": 7
+  },
+  {
+   "w": "damage",
+   "s": 30.12,
+   "e": 30.51,
+   "line": 7
+  },
+  {
+   "w": "the",
+   "s": 30.51,
+   "e": 30.59,
+   "line": 7
+  },
+  {
+   "w": "platform.",
+   "s": 30.59,
+   "e": 31.25,
+   "line": 7
+  },
+  {
+   "w": "Falling",
+   "s": 31.64,
+   "e": 32.01,
+   "line": 8
+  },
+  {
+   "w": "water",
+   "s": 32.01,
+   "e": 32.32,
+   "line": 8
+  },
+  {
+   "w": "soaks",
+   "s": 32.32,
+   "e": 32.65,
+   "line": 8
+  },
+  {
+   "w": "up",
+   "s": 32.65,
+   "e": 32.75,
+   "line": 8
+  },
+  {
+   "w": "that",
+   "s": 32.75,
+   "e": 32.93,
+   "line": 8
+  },
+  {
+   "w": "energy",
+   "s": 32.93,
+   "e": 33.39,
+   "line": 8
+  },
+  {
+   "w": "and",
+   "s": 33.39,
+   "e": 33.54,
+   "line": 8
+  },
+  {
+   "w": "knocks",
+   "s": 33.54,
+   "e": 33.81,
+   "line": 8
+  },
+  {
+   "w": "the",
+   "s": 33.81,
+   "e": 33.9,
+   "line": 8
+  },
+  {
+   "w": "noise",
+   "s": 33.9,
+   "e": 34.24,
+   "line": 8
+  },
+  {
+   "w": "down",
+   "s": 34.24,
+   "e": 34.47,
+   "line": 8
+  },
+  {
+   "w": "a",
+   "s": 34.47,
+   "e": 34.51,
+   "line": 8
+  },
+  {
+   "w": "few",
+   "s": 34.51,
+   "e": 34.75,
+   "line": 8
+  },
+  {
+   "w": "decibels.",
+   "s": 34.75,
+   "e": 35.38,
+   "line": 8
+  },
+  {
+   "w": "The",
+   "s": 35.62,
+   "e": 35.74,
+   "line": 9
+  },
+  {
+   "w": "rocket's",
+   "s": 35.74,
+   "e": 36.15,
+   "line": 9
+  },
+  {
+   "w": "first",
+   "s": 36.15,
+   "e": 36.47,
+   "line": 9
+  },
+  {
+   "w": "launch",
+   "s": 36.47,
+   "e": 36.85,
+   "line": 9
+  },
+  {
+   "w": "still",
+   "s": 36.85,
+   "e": 37.08,
+   "line": 9
+  },
+  {
+   "w": "hit",
+   "s": 37.08,
+   "e": 37.22,
+   "line": 9
+  },
+  {
+   "w": "harder",
+   "s": 37.22,
+   "e": 37.59,
+   "line": 9
+  },
+  {
+   "w": "than",
+   "s": 37.59,
+   "e": 37.77,
+   "line": 9
+  },
+  {
+   "w": "NASA",
+   "s": 37.77,
+   "e": 38.07,
+   "line": 9
+  },
+  {
+   "w": "expected.",
+   "s": 38.07,
+   "e": 38.7,
+   "line": 9
+  },
+  {
+   "w": "It",
+   "s": 38.99,
+   "e": 39.12,
+   "line": 10
+  },
+  {
+   "w": "blew",
+   "s": 39.12,
+   "e": 39.33,
+   "line": 10
+  },
+  {
+   "w": "the",
+   "s": 39.33,
+   "e": 39.43,
+   "line": 10
+  },
+  {
+   "w": "doors",
+   "s": 39.43,
+   "e": 39.83,
+   "line": 10
+  },
+  {
+   "w": "off",
+   "s": 39.83,
+   "e": 39.97,
+   "line": 10
+  },
+  {
+   "w": "the",
+   "s": 39.97,
+   "e": 40.06,
+   "line": 10
+  },
+  {
+   "w": "launch",
+   "s": 40.06,
+   "e": 40.37,
+   "line": 10
+  },
+  {
+   "w": "tower's",
+   "s": 40.37,
+   "e": 40.73,
+   "line": 10
+  },
+  {
+   "w": "elevators.",
+   "s": 40.73,
+   "e": 41.36,
+   "line": 10
+  },
+  {
+   "w": "Those",
+   "s": 41.59,
+   "e": 41.84,
+   "line": 11
+  },
+  {
+   "w": "doors",
+   "s": 41.84,
+   "e": 42.15,
+   "line": 11
+  },
+  {
+   "w": "were",
+   "s": 42.15,
+   "e": 42.27,
+   "line": 11
+  },
+  {
+   "w": "only",
+   "s": 42.27,
+   "e": 42.5,
+   "line": 11
+  },
+  {
+   "w": "fiberglass,",
+   "s": 42.5,
+   "e": 43.3,
+   "line": 11
+  },
+  {
+   "w": "built",
+   "s": 43.47,
+   "e": 43.73,
+   "line": 11
+  },
+  {
+   "w": "to",
+   "s": 43.73,
+   "e": 43.8,
+   "line": 11
+  },
+  {
+   "w": "keep",
+   "s": 43.8,
+   "e": 44.03,
+   "line": 11
+  },
+  {
+   "w": "the",
+   "s": 44.03,
+   "e": 44.12,
+   "line": 11
+  },
+  {
+   "w": "wind",
+   "s": 44.12,
+   "e": 44.41,
+   "line": 11
+  },
+  {
+   "w": "out",
+   "s": 44.41,
+   "e": 44.57,
+   "line": 11
+  },
+  {
+   "w": "of",
+   "s": 44.57,
+   "e": 44.64,
+   "line": 11
+  },
+  {
+   "w": "the",
+   "s": 44.64,
+   "e": 44.78,
+   "line": 11
+  },
+  {
+   "w": "elevator",
+   "s": 44.78,
+   "e": 45.17,
+   "line": 11
+  },
+  {
+   "w": "shafts.",
+   "s": 45.17,
+   "e": 45.75,
+   "line": 11
+  },
+  {
+   "w": "NASA",
+   "s": 46.06,
+   "e": 46.48,
+   "line": 12
+  },
+  {
+   "w": "officials",
+   "s": 46.48,
+   "e": 46.94,
+   "line": 12
+  },
+  {
+   "w": "told",
+   "s": 46.94,
+   "e": 47.16,
+   "line": 12
+  },
+  {
+   "w": "the",
+   "s": 47.16,
+   "e": 47.25,
+   "line": 12
+  },
+  {
+   "w": "inspector",
+   "s": 47.25,
+   "e": 47.71,
+   "line": 12
+  },
+  {
+   "w": "general",
+   "s": 47.71,
+   "e": 48.1,
+   "line": 12
+  },
+  {
+   "w": "that",
+   "s": 48.1,
+   "e": 48.24,
+   "line": 12
+  },
+  {
+   "w": "sound",
+   "s": 48.24,
+   "e": 48.6,
+   "line": 12
+  },
+  {
+   "w": "did",
+   "s": 48.6,
+   "e": 48.72,
+   "line": 12
+  },
+  {
+   "w": "the",
+   "s": 48.72,
+   "e": 48.8,
+   "line": 12
+  },
+  {
+   "w": "most",
+   "s": 48.8,
+   "e": 49.14,
+   "line": 12
+  },
+  {
+   "w": "damage.",
+   "s": 49.14,
+   "e": 49.63,
+   "line": 12
+  },
+  {
+   "w": "Low",
+   "s": 49.79,
+   "e": 50.06,
+   "line": 13
+  },
+  {
+   "w": "rumbles",
+   "s": 50.06,
+   "e": 50.44,
+   "line": 13
+  },
+  {
+   "w": "in",
+   "s": 50.44,
+   "e": 50.51,
+   "line": 13
+  },
+  {
+   "w": "that",
+   "s": 50.51,
+   "e": 50.7,
+   "line": 13
+  },
+  {
+   "w": "sound",
+   "s": 50.7,
+   "e": 51.09,
+   "line": 13
+  },
+  {
+   "w": "shook",
+   "s": 51.09,
+   "e": 51.4,
+   "line": 13
+  },
+  {
+   "w": "open",
+   "s": 51.4,
+   "e": 51.63,
+   "line": 13
+  },
+  {
+   "w": "electrical",
+   "s": 51.63,
+   "e": 52.1,
+   "line": 13
+  },
+  {
+   "w": "cabinets,",
+   "s": 52.1,
+   "e": 52.75,
+   "line": 13
+  },
+  {
+   "w": "and",
+   "s": 52.85,
+   "e": 53.02,
+   "line": 13
+  },
+  {
+   "w": "NASA's",
+   "s": 53.02,
+   "e": 53.41,
+   "line": 13
+  },
+  {
+   "w": "tests",
+   "s": 53.41,
+   "e": 53.81,
+   "line": 13
+  },
+  {
+   "w": "had",
+   "s": 53.81,
+   "e": 53.95,
+   "line": 13
+  },
+  {
+   "w": "not",
+   "s": 53.95,
+   "e": 54.16,
+   "line": 13
+  },
+  {
+   "w": "measured",
+   "s": 54.16,
+   "e": 54.48,
+   "line": 13
+  },
+  {
+   "w": "them.",
+   "s": 54.48,
+   "e": 54.75,
+   "line": 13
+  },
+  {
+   "w": "Before",
+   "s": 55.02,
+   "e": 55.37,
+   "line": 14
+  },
+  {
+   "w": "the",
+   "s": 55.37,
+   "e": 55.45,
+   "line": 14
+  },
+  {
+   "w": "next",
+   "s": 55.45,
+   "e": 55.76,
+   "line": 14
+  },
+  {
+   "w": "launch,",
+   "s": 55.76,
+   "e": 56.19,
+   "line": 14
+  },
+  {
+   "w": "NASA",
+   "s": 56.19,
+   "e": 56.57,
+   "line": 14
+  },
+  {
+   "w": "stiffened",
+   "s": 56.57,
+   "e": 56.98,
+   "line": 14
+  },
+  {
+   "w": "the",
+   "s": 56.98,
+   "e": 57.04,
+   "line": 14
+  },
+  {
+   "w": "doors",
+   "s": 57.04,
+   "e": 57.48,
+   "line": 14
+  },
+  {
+   "w": "and",
+   "s": 57.48,
+   "e": 57.58,
+   "line": 14
+  },
+  {
+   "w": "redesigned",
+   "s": 57.58,
+   "e": 58.09,
+   "line": 14
+  },
+  {
+   "w": "the",
+   "s": 58.09,
+   "e": 58.15,
+   "line": 14
+  },
+  {
+   "w": "nozzles",
+   "s": 58.15,
+   "e": 58.61,
+   "line": 14
+  },
+  {
+   "w": "to",
+   "s": 58.61,
+   "e": 58.7,
+   "line": 14
+  },
+  {
+   "w": "pour",
+   "s": 58.7,
+   "e": 58.92,
+   "line": 14
+  },
+  {
+   "w": "more",
+   "s": 58.92,
+   "e": 59.16,
+   "line": 14
+  },
+  {
+   "w": "water.",
+   "s": 59.16,
+   "e": 59.63,
+   "line": 14
+  },
+  {
+   "w": "That",
+   "s": 59.95,
+   "e": 60.21,
+   "line": 15
+  },
+  {
+   "w": "launch",
+   "s": 60.21,
+   "e": 60.5,
+   "line": 15
+  },
+  {
+   "w": "carried",
+   "s": 60.5,
+   "e": 60.82,
+   "line": 15
+  },
+  {
+   "w": "astronauts",
+   "s": 60.82,
+   "e": 61.4,
+   "line": 15
+  },
+  {
+   "w": "in",
+   "s": 61.4,
+   "e": 61.48,
+   "line": 15
+  },
+  {
+   "w": "twenty",
+   "s": 61.48,
+   "e": 61.78,
+   "line": 15
+  },
+  {
+   "w": "twenty-six,",
+   "s": 61.78,
+   "e": 62.56,
+   "line": 15
+  },
+  {
+   "w": "and",
+   "s": 62.63,
+   "e": 62.75,
+   "line": 15
+  },
+  {
+   "w": "the",
+   "s": 62.75,
+   "e": 62.81,
+   "line": 15
+  },
+  {
+   "w": "pad",
+   "s": 62.81,
+   "e": 63.15,
+   "line": 15
+  },
+  {
+   "w": "took",
+   "s": 63.15,
+   "e": 63.35,
+   "line": 15
+  },
+  {
+   "w": "minimal",
+   "s": 63.35,
+   "e": 63.69,
+   "line": 15
+  },
+  {
+   "w": "damage.",
+   "s": 63.69,
+   "e": 64.21,
+   "line": 15
+  }
+ ],
+ "lines": [
+  {
+   "text": "Seconds before a rocket lifts off, its launch pad in Florida floods itself with water.",
+   "s": 0.03,
+   "e": 4.49
+  },
+  {
+   "text": "A tower beside the pad holds about four hundred thousand gallons.",
+   "s": 4.76,
+   "e": 7.97
+  },
+  {
+   "text": "In under thirty seconds, it pours onto the rocket's launch platform and into a trench below.",
+   "s": 8.49,
+   "e": 12.93
+  },
+  {
+   "text": "One side of that trench is lined with about ninety-six thousand heat-resistant bricks.",
+   "s": 13.21,
+   "e": 17.37
+  },
+  {
+   "text": "A steel ramp turns the rocket's flame toward those bricks.",
+   "s": 17.64,
+   "e": 20.54
+  },
+  {
+   "text": "Yet NASA says the water's main job on launch day has to do with sound.",
+   "s": 20.72,
+   "e": 24.39
+  },
+  {
+   "text": "At liftoff, NASA's Moon rocket roars louder than a jetliner.",
+   "s": 24.6,
+   "e": 28.01
+  },
+  {
+   "text": "Its pressure waves cause shaking that could damage the platform.",
+   "s": 28.26,
+   "e": 31.25
+  },
+  {
+   "text": "Falling water soaks up that energy and knocks the noise down a few decibels.",
+   "s": 31.64,
+   "e": 35.38
+  },
+  {
+   "text": "The rocket's first launch still hit harder than NASA expected.",
+   "s": 35.62,
+   "e": 38.7
+  },
+  {
+   "text": "It blew the doors off the launch tower's elevators.",
+   "s": 38.99,
+   "e": 41.36
+  },
+  {
+   "text": "Those doors were only fiberglass, built to keep the wind out of the elevator shafts.",
+   "s": 41.59,
+   "e": 45.75
+  },
+  {
+   "text": "NASA officials told the inspector general that sound did the most damage.",
+   "s": 46.06,
+   "e": 49.63
+  },
+  {
+   "text": "Low rumbles in that sound shook open electrical cabinets, and NASA's tests had not measured them.",
+   "s": 49.79,
+   "e": 54.75
+  },
+  {
+   "text": "Before the next launch, NASA stiffened the doors and redesigned the nozzles to pour more water.",
+   "s": 55.02,
+   "e": 59.63
+  },
+  {
+   "text": "That launch carried astronauts in twenty twenty-six, and the pad took minimal damage.",
+   "s": 59.95,
+   "e": 64.21
+  }
+ ]
+}
