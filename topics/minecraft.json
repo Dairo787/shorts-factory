@@ -1210,7 +1210,7 @@
    "idea": "The bridge begins with anchor blocks, then cable strands and deck pieces assemble in a sequence that makes the span look impossible until it is finished. The payoff is the final deck segment bouncing into place over the empty gap.",
    "hook": "First frame: two towers stand apart with nothing between them except a single cable strand.",
    "subarea": "famous buildings, structures and infrastructure",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1233,6 +1233,11 @@
      "at": "2026-12-28T11:04:21+00:00",
      "status": "unused",
      "note": "put back: would be the third structures/infrastructure video in a row; for the next run"
+    },
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "rejected",
+     "note": "retired: old build-a-real-structure format, replaced by Build It. Test It. Break It. (owner 2026-12-28)"
     }
    ]
   },
@@ -1274,7 +1279,7 @@
    "idea": "A wind turbine tower assembles upward in stacked sections, then the nacelle and blades arrive in a dramatic final lift. The payoff is the blades catching the wind at full height after the build finishes around them.",
    "hook": "First frame: a turbine foundation is there, but the tower is still a stack of loose pieces.",
    "subarea": "machines, inventions and transportation",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1287,6 +1292,11 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "rejected",
+     "note": "retired: old build-a-real-structure format, replaced by Build It. Test It. Break It. (owner 2026-12-28)"
     }
    ]
   },
@@ -1296,7 +1306,7 @@
    "idea": "A massive roof structure assembles over an open stadium as panels and trusses glide into place one by one. The payoff is the last roof segment closing the circle and turning the open bowl into a covered arena.",
    "hook": "First frame: the stadium is open to the sky, and the first roof panel is mid-assembly.",
    "subarea": "famous buildings, structures and infrastructure",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1309,6 +1319,11 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "rejected",
+     "note": "retired: old build-a-real-structure format, replaced by Build It. Test It. Break It. (owner 2026-12-28)"
     }
    ]
   },
@@ -1355,7 +1370,7 @@
    "idea": "A launch tower assembles around a rocket in sections, with service arms and platforms snapping into place from below and the side. The payoff is the tower finished and wrapped around the rocket like a mechanical suit before the launch window closes.",
    "hook": "First frame: a rocket stands alone, and the tower skeleton is only half-built beside it.",
    "subarea": "machines, inventions and transportation",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1368,6 +1383,11 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "rejected",
+     "note": "retired: old build-a-real-structure format, replaced by Build It. Test It. Break It. (owner 2026-12-28)"
     }
    ]
   },
@@ -1377,7 +1397,7 @@
    "idea": "A stone arch bridge assembles from the ground up, with each block leaning into the next until the center keystone drops in. The payoff is the instant the arch holds itself and the temporary supports can disappear.",
    "hook": "First frame: two bridge halves rise toward each other with a missing center block.",
    "subarea": "famous buildings, structures and infrastructure",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1390,6 +1410,11 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "rejected",
+     "note": "retired: old build-a-real-structure format, replaced by Build It. Test It. Break It. (owner 2026-12-28)"
     }
    ]
   },
@@ -1399,7 +1424,7 @@
    "idea": "A quarry conveyor system assembles across terraces, lifting rock blocks step by step from the pit to the top. The payoff is the final belt segment carrying material out of the hole while the entire route becomes visible at once.",
    "hook": "First frame: loose stone blocks are waiting at the bottom of a deep quarry cut.",
    "subarea": "machines, inventions and transportation",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1412,6 +1437,11 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "rejected",
+     "note": "retired: old build-a-real-structure format, replaced by Build It. Test It. Break It. (owner 2026-12-28)"
     }
    ]
   },
@@ -1421,7 +1451,7 @@
    "idea": "A flood barrier assembles along a waterfront as water rises behind it and each new layer locks on top of the last. The payoff is the wall reaching its final height just before the waterline overtops the earlier sections.",
    "hook": "First frame: water is already slapping against a half-built barrier.",
    "subarea": "famous buildings, structures and infrastructure",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1434,6 +1464,11 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "rejected",
+     "note": "retired: old build-a-real-structure format, replaced by Build It. Test It. Break It. (owner 2026-12-28)"
     }
    ]
   },
@@ -1475,7 +1510,7 @@
    "idea": "A monumental staircase assembles into a steep slope as each landing and riser drops into place, making the climb look impossible at first. The payoff is the pullback revealing the whole route and how the stairs tame the cliff face.",
    "hook": "First frame: the cliff is vertical, and one stair landing hangs in front of it.",
    "subarea": "famous buildings, structures and infrastructure",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1488,6 +1523,11 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "rejected",
+     "note": "retired: old build-a-real-structure format, replaced by Build It. Test It. Break It. (owner 2026-12-28)"
     }
    ]
   },
@@ -1497,7 +1537,7 @@
    "idea": "A dry dock assembles around a large ship as the side walls, gates, and pumping system build up block by block. The payoff is the dock draining and leaving the ship resting high and dry with its hull fully exposed.",
    "hook": "First frame: the ship is floating, and the dry dock walls are only half there.",
    "subarea": "machines, inventions and transportation",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1510,6 +1550,11 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "rejected",
+     "note": "retired: old build-a-real-structure format, replaced by Build It. Test It. Break It. (owner 2026-12-28)"
     }
    ]
   },
@@ -1519,7 +1564,7 @@
    "idea": "A mountainside avalanche barrier assembles in stepped rows as the slope gets steeper and the fence line keeps climbing. The payoff is the final row completing the full protection line across the hazard zone.",
    "hook": "First frame: snow is piled under a mountain face, and the first fence frame drops into it.",
    "subarea": "famous buildings, structures and infrastructure",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1532,6 +1577,11 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "rejected",
+     "note": "retired: old build-a-real-structure format, replaced by Build It. Test It. Break It. (owner 2026-12-28)"
     }
    ]
   },
@@ -1541,7 +1591,7 @@
    "idea": "A floating crane assembles on the water, then its boom and counterweights rise as it prepares to lift a bridge segment. The payoff is the huge blocky span swinging through the air and locking onto its supports.",
    "hook": "First frame: a bridge segment hangs beside the water with the crane boom still incomplete.",
    "subarea": "machines, inventions and transportation",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1554,6 +1604,11 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "rejected",
+     "note": "retired: old build-a-real-structure format, replaced by Build It. Test It. Break It. (owner 2026-12-28)"
     }
    ]
   },
@@ -1563,7 +1618,7 @@
    "idea": "A long inverted siphon assembles across a valley with pipes, support piers, and sealed joints dropping into place. The payoff is water starting to move through the hidden low point and reappear on the far side without a pump in sight.",
    "hook": "First frame: two ends of pipe sit on opposite sides of a gap with water waiting to cross.",
    "subarea": "famous buildings, structures and infrastructure",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1576,6 +1631,11 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "rejected",
+     "note": "retired: old build-a-real-structure format, replaced by Build It. Test It. Break It. (owner 2026-12-28)"
     }
    ]
   },
@@ -1585,7 +1645,7 @@
    "idea": "A roller coaster track assembles piece by piece until the lift hill and first drop are fully in place. The payoff is the first car cresting the top and plunging through the finished track layout.",
    "hook": "First frame: the first drop is missing, and the next track piece is falling toward it.",
    "subarea": "machines, inventions and transportation",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1598,6 +1658,11 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "rejected",
+     "note": "retired: old build-a-real-structure format, replaced by Build It. Test It. Break It. (owner 2026-12-28)"
     }
    ]
   },
@@ -1607,7 +1672,7 @@
    "idea": "A coastal breakwater assembles from the shore outward as armored blocks are dropped into the surf and stacked against the waves. The payoff is the finished barrier visibly calming the water behind it while the ocean keeps crashing outside.",
    "hook": "First frame: waves hit an unfinished line of rock blocks in the sea.",
    "subarea": "famous buildings, structures and infrastructure",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1620,6 +1685,11 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "rejected",
+     "note": "retired: old build-a-real-structure format, replaced by Build It. Test It. Break It. (owner 2026-12-28)"
     }
    ]
   },
@@ -1629,7 +1699,7 @@
    "idea": "A tall elevator shaft assembles around a lift car as the guide rails, walls, and counterweight zone drop into place. The payoff is the car rising through the completed shaft and showing how little space the machinery actually uses.",
    "hook": "First frame: a lift car is already hanging in open air with no shaft around it.",
    "subarea": "machines, inventions and transportation",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1642,6 +1712,11 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "rejected",
+     "note": "retired: old build-a-real-structure format, replaced by Build It. Test It. Break It. (owner 2026-12-28)"
     }
    ]
   },
@@ -1651,7 +1726,7 @@
    "idea": "A water tower assembles from its legs to its tank as each structural ring and support beam drops into position. The payoff is the finished tank towering over the town blockscape like a giant stored battery for water.",
    "hook": "First frame: four legs stand alone, and the tank ring is floating above them.",
    "subarea": "famous buildings, structures and infrastructure",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1664,6 +1739,11 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "rejected",
+     "note": "retired: old build-a-real-structure format, replaced by Build It. Test It. Break It. (owner 2026-12-28)"
     }
    ]
   },
@@ -1673,7 +1753,7 @@
    "idea": "A port crane assembles beside a container ship, then begins stacking colorful cargo blocks in a deliberate, visible sequence. The payoff is the final container snapping into place just before the ship leaves the quay.",
    "hook": "First frame: a shipping container hangs over an empty deck with the crane arm half-built.",
    "subarea": "machines, inventions and transportation",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1686,6 +1766,11 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "rejected",
+     "note": "retired: old build-a-real-structure format, replaced by Build It. Test It. Break It. (owner 2026-12-28)"
     }
    ]
   },
@@ -1695,7 +1780,7 @@
    "idea": "A domed observatory assembles in layers, then the slit roof panels rotate apart to reveal the telescope inside. The payoff is the dome opening at the exact moment the sky view becomes clear.",
    "hook": "First frame: the dome is closed, and the roof slit is only a thin line of light.",
    "subarea": "famous buildings, structures and infrastructure",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1708,6 +1793,11 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "rejected",
+     "note": "retired: old build-a-real-structure format, replaced by Build It. Test It. Break It. (owner 2026-12-28)"
     }
    ]
   },
@@ -1717,7 +1807,7 @@
    "idea": "A bridge pier assembles underwater and rises section by section until the deck support finally reaches the surface. The payoff is the bridge span dropping onto the pier and completing a crossing that seemed impossible at the start.",
    "hook": "First frame: the water is deep and empty except for the first submerged foundation block.",
    "subarea": "famous buildings, structures and infrastructure",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1730,6 +1820,11 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "rejected",
+     "note": "retired: old build-a-real-structure format, replaced by Build It. Test It. Break It. (owner 2026-12-28)"
     }
    ]
   },
@@ -1739,7 +1834,7 @@
    "idea": "A heavy bulldozer rolls into a construction site where a retaining wall is assembling itself faster than it can push debris away. The payoff is the machine losing the race as the wall closes the gap and finishes first.",
    "hook": "First frame: the wall is half-built, and the bulldozer is already charging toward it.",
    "subarea": "machines, inventions and transportation",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-21T09:29:01+00:00",
    "source": {
     "provider": "openai",
@@ -1752,6 +1847,391 @@
      "at": "2026-12-21T09:29:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261221-092901"
+    },
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "rejected",
+     "note": "retired: old build-a-real-structure format, replaced by Build It. Test It. Break It. (owner 2026-12-28)"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0060",
+   "title": "Can a Block Tower Survive an Earthquake?",
+   "idea": "Build a block tower and shake the ground in stronger steps. One change to the design may let it stand.",
+   "hook": "The ground starts to shake under a finished tower.",
+   "subarea": "natural forces",
+   "status": "unused",
+   "created": "2026-12-28T13:27:51+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-20261228"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "unused",
+     "note": "added from batch owner-20261228"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0061",
+   "title": "What Happens When a Dam Is Built Too High?",
+   "idea": "Raise a block dam in steps while the water behind it rises. The payoff is the height where the base gives way.",
+   "hook": "Water is already creeping up a thin wall.",
+   "subarea": "height and depth limits",
+   "status": "unused",
+   "created": "2026-12-28T13:27:51+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-20261228"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "unused",
+     "note": "added from batch owner-20261228"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0062",
+   "title": "How Much Weight Can a Block Tower Hold?",
+   "idea": "Stack heavier loads on a block tower until it fails, then strengthen it and try again.",
+   "hook": "A giant weight hangs over a small tower.",
+   "subarea": "load tests",
+   "status": "unused",
+   "created": "2026-12-28T13:27:51+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-20261228"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "unused",
+     "note": "added from batch owner-20261228"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0063",
+   "title": "Can a House Survive a Hurricane?",
+   "idea": "A block house faces rising wind speeds. Roof and wall changes decide what is left.",
+   "hook": "The first roof block lifts off.",
+   "subarea": "natural forces",
+   "status": "unused",
+   "created": "2026-12-28T13:27:51+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-20261228"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "unused",
+     "note": "added from batch owner-20261228"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0064",
+   "title": "Can This Boat Float 100 Cars?",
+   "idea": "Build a block boat and load cars one group at a time while the waterline rises toward the deck.",
+   "hook": "Cars queue up beside a small boat.",
+   "subarea": "vehicles and transport",
+   "status": "unused",
+   "created": "2026-12-28T13:27:51+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-20261228"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "unused",
+     "note": "added from batch owner-20261228"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0065",
+   "title": "What If a Tunnel Is Dug Too Deep?",
+   "idea": "A block tunnel goes deeper in steps while the weight above grows. Stronger rings push the limit.",
+   "hook": "The first crack appears in a tunnel roof.",
+   "subarea": "height and depth limits",
+   "status": "unused",
+   "created": "2026-12-28T13:27:51+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-20261228"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "unused",
+     "note": "added from batch owner-20261228"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0066",
+   "title": "Can a Glass Bridge Hold a Train?",
+   "idea": "A bridge of glass blocks takes an engine, then wagons, until the panels crack or surprise everyone.",
+   "hook": "A heavy train stops before a see-through bridge.",
+   "subarea": "load tests",
+   "status": "unused",
+   "created": "2026-12-28T13:27:51+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-20261228"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "unused",
+     "note": "added from batch owner-20261228"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0067",
+   "title": "How High Can We Build Before It Collapses?",
+   "idea": "Add floors to a block tower while a height counter climbs, then widen the base and go again.",
+   "hook": "A thin tower already sways.",
+   "subarea": "height and depth limits",
+   "status": "unused",
+   "created": "2026-12-28T13:27:51+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-20261228"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "unused",
+     "note": "added from batch owner-20261228"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0068",
+   "title": "Can a Block Wall Stop a Flood?",
+   "idea": "A wall faces water rising in steps. Its thickness and shape decide whether the town behind stays dry.",
+   "hook": "A wave rolls toward a single wall.",
+   "subarea": "natural forces",
+   "status": "unused",
+   "created": "2026-12-28T13:27:51+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-20261228"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "unused",
+     "note": "added from batch owner-20261228"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0069",
+   "title": "Remove One Support: Does the Skyscraper Fall?",
+   "idea": "Take supports out of an empty block skyscraper one by one. Find the one that matters.",
+   "hook": "A support block slides out from a tall tower.",
+   "subarea": "what-if structures",
+   "status": "unused",
+   "created": "2026-12-28T13:27:51+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-20261228"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "unused",
+     "note": "added from batch owner-20261228"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0070",
+   "title": "Can the Bridge Take 10, 100 or 1000 Tonnes?",
+   "idea": "One block bridge, three loads ten times apart, with a redesign before the biggest one.",
+   "hook": "Three weights stand in a row, each far bigger.",
+   "subarea": "load tests",
+   "status": "unused",
+   "created": "2026-12-28T13:27:51+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-20261228"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "unused",
+     "note": "added from batch owner-20261228"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0071",
+   "title": "What Happens in a City With No Roads?",
+   "idea": "Build a block city without roads and try to deliver to every house, then add roads in steps.",
+   "hook": "A delivery truck faces a wall of houses.",
+   "subarea": "what-if structures",
+   "status": "unused",
+   "created": "2026-12-28T13:27:51+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-20261228"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "unused",
+     "note": "added from batch owner-20261228"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0072",
+   "title": "What If the Dam Suddenly Breaks?",
+   "idea": "A fictional block dam opens and the water meets barriers of growing strength before an empty block town.",
+   "hook": "One block pops out of a full dam.",
+   "subarea": "natural forces",
+   "status": "unused",
+   "created": "2026-12-28T13:27:51+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-20261228"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "unused",
+     "note": "added from batch owner-20261228"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0073",
+   "title": "Can a House Survive a Giant Wave?",
+   "idea": "An empty block house takes bigger waves. Stilts, walls and shape are tried in turn.",
+   "hook": "A wave taller than the house stands behind it.",
+   "subarea": "natural forces",
+   "status": "unused",
+   "created": "2026-12-28T13:27:51+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-20261228"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "unused",
+     "note": "added from batch owner-20261228"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0074",
+   "title": "Can a Train Climb a Near-Vertical Mountain?",
+   "idea": "Make a block railway steeper in steps and switch drive systems when wheels slip. The last step is fictional.",
+   "hook": "A train looks up a wall of track.",
+   "subarea": "vehicles and transport",
+   "status": "unused",
+   "created": "2026-12-28T13:27:51+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-20261228"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "unused",
+     "note": "added from batch owner-20261228"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0075",
+   "title": "How Much Can a Floating Platform Carry?",
+   "idea": "Load a block raft until it sinks, then make it wider and test again.",
+   "hook": "A crate drops onto a tiny raft.",
+   "subarea": "load tests",
+   "status": "unused",
+   "created": "2026-12-28T13:27:51+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-20261228"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "unused",
+     "note": "added from batch owner-20261228"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0076",
+   "title": "Can Any Building Survive a Giant Explosion?",
+   "idea": "A clearly fictional blast, growing in steps, hits empty block buildings of different shapes.",
+   "hook": "A round bunker and a glass tower wait side by side.",
+   "subarea": "what-if structures",
+   "status": "unused",
+   "created": "2026-12-28T13:27:51+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-20261228"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "unused",
+     "note": "added from batch owner-20261228"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0077",
+   "title": "Could We Build a City Underwater?",
+   "idea": "A fictional block city under a dome is built deeper in steps while the pressure meter climbs.",
+   "hook": "A dome creaks as water closes over it.",
+   "subarea": "what-if structures",
+   "status": "unused",
+   "created": "2026-12-28T13:27:51+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-20261228"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "unused",
+     "note": "added from batch owner-20261228"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-0078",
+   "title": "How Tall Can a One-Block-Type Tower Get?",
+   "idea": "Towers of a single block type race upward: sand, wood, stone, glass. One wins.",
+   "hook": "Four short towers, four materials, one question.",
+   "subarea": "height and depth limits",
+   "status": "unused",
+   "created": "2026-12-28T13:27:51+00:00",
+   "source": {
+    "provider": "owner",
+    "batch": "owner-20261228"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T13:27:51+00:00",
+     "status": "unused",
+     "note": "added from batch owner-20261228"
     }
    ]
   }

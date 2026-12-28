@@ -1,53 +1,35 @@
 # Cubic Curious (minecraft)
 
+## Channel direction: Build It. Test It. Break It. (owner, permanent, 2026-12-28)
+Voxel construction challenges, engineering experiments and visual demonstrations. Each video is one interesting question: we build something, test it, increase the difficulty and reveal the result. It replaces the old format of recreating real structures and explaining how they were built.
+
 ## Format
-- Original blocky voxel 3D world and characters with procedural 16x16 textures, vertical 9:16. Proportions and textures stay the same throughout. The signature move is a build that assembles itself, with blocks dropping in and bouncing.
-- The current pipeline is narrated, with captions and a music bed. Because the narration is fixed, the picture must stay busy on every line. Shots change on phrase boundaries, about every 1.5-2 s.
-- One twist in the last 25%. The last line falls within the final 2 s.
-- At most 3 characters on screen. The premise is visible in the first frame.
-- No Minecraft logos, names or mobs (Steve, villager, Herobrine) and no third-party characters.
+- Original blocky voxel 3D world with procedural 16x16 textures, vertical 9:16, about 35-50 s, narrated, with captions.
+- Hook (the challenge at once), construction, first test, escalation (weight, pressure, height, water, speed), payoff (final result, failure or unexpected outcome). Flexible, but no long construction timelapses: every scene adds information, tension or a result.
+- Readable with the sound off. Blocks drop into place and bounce; the camera moves and changes angle between stages; the lower frame is never empty; a success is as big a moment as a collapse.
+- At most 3 characters, nobody hurt, no gore. No Minecraft logos, names or mobs and no third-party characters.
 
-## Niche and direction
-Owner direction (permanent, 2026-12-20): Cubic Curious is a real-world curiosity and discovery channel. It explores physical things, how they are built and how they work, in a block-world animation style. Subject areas:
-- famous buildings, structures and infrastructure;
-- engineering achievements and construction;
-- machines, inventions and transportation;
-- natural wonders;
-- physical experiments and escalating tests.
-
-The signature visual is the self-assembling build (blocks drop into place and bounce), with visual demonstrations and storytelling.
-
-Keep it distinct from InfoMotion Daily. Cubic Curious = physical objects, structures and real-world construction. InfoMotion Daily = scientific concepts, technology, discoveries and abstract systems. A topic whose subject is an idea, an effect or a system (not a physical thing you can build, show or test) belongs to InfoMotion, not here.
-
-Every factual claim must be verifiable and supported by reliable sources. No fictional mysteries, invented lore or fabricated facts. Prioritize surprising subjects, strong hooks, clear explanations and satisfying visual storytelling.
-
-Earlier research notes (2026-12-19, kept for reference):
-
-The docs do not set a subject niche for this channel. The one channel-specific script, Hoover Dam, was picked because the true story is literally a block-by-block build, the style's signature move. The research found these proven voxel formats elsewhere:
-- dialogue skits (15-35 s)
-- silent gags
-- escalating physics tests (8-20 s)
-
-No voxel creator who leads with narration has proven reach on Shorts.
+## Accuracy
+Engineering claims are accurate. A simplified simulation is labelled on screen as one; a fictional or exaggerated scenario is labelled fictional. Never present an impossible simulation or an invented number as real engineering fact.
 
 ## What makes a good topic here
-- It passes the master standard topic check: one surprising true thing that can be shown, can be sourced, and does not retell another creator's video beat for beat.
-- The premise reads in the first frame (11 of 11 reference videos).
-- Something visibly builds, is tested or escalates. In the physics-test format, one locked shot carries a label at the top, about 4 escalation steps of about 4 s each, and the payoff at 75% of the runtime.
-- It names or points to a real, specific subject (a named bridge, machine, place or test) that sources can confirm. Generic made-up scenarios ("how much can this tiny roof hold?") with no real test or real numbers behind them are not topics.
-- The reference creators put a recurring character plus a conflict or test in the title. Here a character is only a frame around a real subject (example: a crane "racing" its building is the real self-climbing tower crane); the facts never come from the character.
+- A question a viewer wants answered in the first second: Can it hold? Will it survive? How high, deep or heavy before it fails?
+- One thing that can be built from blocks and tested on screen, one simple rule that decides the result, and steps that visibly get harder.
+- A payoff that is not obvious: the failure point, a surprising survivor, or one change that flips the result.
+- Comparisons and counts work well (100 cars; 10, 100, 1000 tonnes; one block type).
+
+Owner's examples: a tower against an earthquake; a dam built too high; how much weight a block tower holds; a house against a hurricane; a boat floating 100 cars; a tunnel dug too deep; a glass bridge holding a train; how high a tower gets before collapse; a flood against a block wall; removing a skyscraper's support; a city without roads; a dam that suddenly breaks; a house against a giant wave; a railway up a near-vertical mountain; a floating platform's load; a building against a giant explosion; a city underwater; a tower from one block type.
 
 ## Variety
-Spread topics across the documented formats: real things that were built or work block by block, escalating tests (a real test or real measured limits, never invented results), and conflicts with a recurring character (wrapped around a real physical subject). Spread them across the five subject areas too.
+Rotate between load tests, natural forces (wind, water, quakes), height and depth limits, vehicles and transport, and "what if" structures. Vary what is built and what attacks it; never the same kind of test twice running.
 
 ## Avoid
-- Abstract science concepts, effects and systems (InfoMotion Daily's ground).
-- Fictional mysteries, invented lore, fabricated facts or made-up test results.
-- Narrator lore dumps.
-- Gameplay-style footage or static tours.
-- Topics that need heavy simulations, which the MacBook cannot run.
+- "How it was built" explainers of real structures (the old format).
+- Abstract science concepts, effects and systems with nothing to build and test (InfoMotion Daily's ground).
+- Real disasters, attacks or accidents with victims, or recreations of them.
+- Gameplay-style footage, static tours, narrator lore dumps.
+- Simulations far too heavy to animate from simple rules.
 - Minecraft branding or borrowed characters.
-- One long walk-and-talk shot.
 
 ## Already made or planned
 Hoover Dam Was Poured in Blocks
@@ -56,3 +38,17 @@ America's Biggest Hailstone
 The Train With Sideways Teeth (listed as: The Train That Climbed A 4,000-Foot Rack Railway)
 How Thick Ice Must Be (listed as: The Ice Road That Only Exists In Winter)
 The Crane That Grows Itself (listed as: The Grumpy Crane Keeps Building The Wrong Side)
+Can a Bridge Made of 100 Blocks Hold a Train?
+The Concrete Bridge That Floats
+Telescope Mirrors Spun Under a Stadium
+The Bridge Tested With Steam Engines
+The Terraces Holding Up Machu Picchu
+The Stairway You Can't Climb
+The Ship That Climbs the Ice
+The Elevator With No Rope
+The Bridge That Raised Its Road
+The Hill That Sorts Trains
+The Machine That Built Its Tunnel
+The Canal That Runs on Rain
+The Road That Counts Down
+The Launch Pad That Floods Itself

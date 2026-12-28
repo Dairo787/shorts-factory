@@ -19,7 +19,7 @@
    "identity": "Fascinating, educational and discovery-oriented. Make viewers curious about the science, animal, body, Earth, space or historical subject. Hashtags reflect the actual scientific subject.",
    "required": [], "banned": []},
   "minecraft": {"name": "Cubic Curious", "style": "voxel / Minecraft",
-   "identity": "Curiosity and discovery. Reinforce what is being built, explored or explained. Use relevant voxel, Minecraft, construction, discovery or subject-specific hashtags where they fit.",
+   "identity": "Build It. Test It. Break It. Tease the challenge without giving away whether it holds. These are simplified block simulations or clearly fictional scenarios: never claim real engineering results. Use relevant voxel, Minecraft, construction, engineering-experiment or subject-specific hashtags where they fit.",
    "required": [], "banned": []},
   "low-poly": {"name": "Poly Jitter", "style": "low-poly 3D history",
    "identity": "Historical storytelling. Create interest in the historical person, civilization, battle, empire or event. Hashtags are historically relevant and specific to the video.",

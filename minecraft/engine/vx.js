@@ -37,6 +37,14 @@
 //             A shot runs until the next shot's t0. each((t, shot) => ...) runs every frame before the render.
 //   overlays  label('726 feet', t0, t1, { x: 120, y: 330 }) (px; keep y 150-700), emph('word', ['blocks', 2]) (yellow in the
 //             captions), flash(t) (white), dip(t) (dip to black around a cut), shake(t, amp=.03)
+//   challenge (Build It. Test It. Break It.; see minecraft/examples/bridge-vs-train/story.js)
+//             orbit(az, el, dist, x, y, z=0) -> [camPos, lookAt] in degrees (use for shot() ends), keys([[t, v], ...]) -> f(t),
+//             tile(parent, x, y, z, mat) one countable block with a dark outline (own mesh, move it freely),
+//             fall(x, y, t, t0, spin, floor) -> { x, y, rz, hit } for anything that collapses,
+//             readout((t) => html | null) the live panel low in the frame, meter(value, max, unit) -> html (green/yellow/red),
+//             digits('40 t') pixel digits for html, banner(html, t0, t1) title plate, disclaimer(text) persistent line at the top,
+//             verdict(t, holds, { text, until, set, x, y, z }) stamp + shake + sound + (with set) confetti or dust: use it for
+//             BOTH outcomes, so "it holds" lands as hard as a collapse; sfx(t, 'clack'|'crack'|'splash'|'win'|'boom')
 //   Captions are built for you from the narration: 1-3 words, big white pixel letters at y 1150 (the 1060-1240 band).
 import * as THREE from 'three';
 
@@ -513,7 +521,42 @@ function renderAt(t) {
   for (const f of EACH) f(t, s);
   renderer.render(s.set, camera);
   overlayAt(t);
+  platesAt(t);
 }
+// ------------------------------------------------------------ challenge helpers (all optional; nothing is drawn until used)
+const SFX = [], sfx = (t, kind) => SFX.push([+t.toFixed(3), kind]);
+const orbit = (az, el, d, x = 0, y = 0, z = 0) => { const a = az * PI / 180, e = el * PI / 180; return [[x + d * Math.sin(a) * Math.cos(e), y + d * Math.sin(e), z + d * Math.cos(a) * Math.cos(e)], [x, y, z]]; };
+const keys = (list) => (t) => { if (t <= list[0][0]) return list[0][1]; for (let i = 1; i < list.length; i++) if (t <= list[i][0]) { const [a, x] = list[i - 1], [b, y] = list[i]; return lerp(x, y, lin(a, b, t)); } return list[list.length - 1][1]; };
+const edgeGeo = new THREE.EdgesGeometry(boxGeo), edgeMat = new THREE.LineBasicMaterial({ color: 0x2b2018 });
+function tile(parent, x, y, z, m) { const b = box(parent, m, x, y, z, 1); b.add(new THREE.LineSegments(edgeGeo, edgeMat)); return b; }
+function fall(x, y, t, t0, spin = 1, floor = 0, g = 11) {
+  const d = Math.max(0, t - t0), th = Math.sqrt(Math.max(0, y - floor) / g), k = Math.min(d, th);
+  return { x: x + spin * .5 * k, y: y - g * k * k - Math.min(.35, Math.max(0, d - th) * .3), rz: spin * k / Math.max(th, .1), hit: t0 + th };
+}
+const digits = (s) => String(s).replace(/[0-9]/g, (d) => DLAB[d]);
+const meter = (value, max, unit = 't') => { const c = value > max + 1e-6 ? '#ff4436' : value > max * .9 ? '#ffd23a' : '#6fdc5a';
+  return `<div style="color:${c};font-size:88px;margin-top:6px">${digits(Math.ceil(value - 1e-6))} ${unit} <span style="color:#fff;font-size:56px">/ ${digits(max)} ${unit}</span></div><div style="height:38px;background:#15100c;margin-top:12px"><div style="height:38px;width:${Math.min(100, value / max * 100)}%;background:${c}"></div></div>`; };
+const PLATES = [];   // { el, f: (t) => html|null, style?: (t) => css object }
+function plate(css, f, style) {
+  const el = document.createElement('div');
+  el.style.cssText = `position:absolute;left:540px;transform:translateX(-50%);white-space:nowrap;text-align:center;font-family:Pixelify;font-weight:700;color:#fff;display:none;font-variant-ligatures:none;${css}`;
+  $('root').appendChild(el); PLATES.push({ el, f, style }); return el;
+}
+const PL = 'background:#2e251dee;border:7px solid #15100c;box-shadow:10px 10px 0 rgba(0,0,0,.35);padding:16px 30px;';
+const readout = (f, { y = 1300 } = {}) => plate(`top:${y}px;width:860px;font-size:52px;${PL}`, f);   // below the captions: fills the lower frame
+const banner = (html, t0, t1, { y = 250 } = {}) => plate(`top:${y}px;font-size:74px;line-height:1.15;${PL}`, (t) => t >= t0 && t < t1 ? digits(html) : null);
+const disclaimer = (text = 'Simplified block simulation') => plate('top:150px;font-size:40px;padding:8px 18px;background:#000a;', () => digits(text));
+function verdict(t0, holds, { text = holds ? 'It holds!' : 'Broke!', until = t0 + 1.4, set: s = null, x = 0, y = 0, z = 0 } = {}) {
+  plate(`top:330px;font-size:120px;padding:6px 36px 14px;border:10px solid #fff;box-shadow:12px 12px 0 rgba(0,0,0,.35);background:${holds ? '#2e9e3a' : '#c8271b'};`,
+    (t) => t >= t0 && t < until ? digits(text) : null, (t) => ({ transform: `translateX(-50%) scale(${(1 + .6 * Math.max(0, 1 - (t - t0) / .18)).toFixed(3)}) rotate(-5deg)` }));
+  sfx(t0, holds ? 'win' : 'boom'); shake(t0, holds ? .07 : .09); flash(t0, { o: holds ? .45 : .3 });
+  if (s) puffs(s, (holds ? ['#ffd23a', '#6fdc5a', '#ffffff', '#5aa2da'] : ['#e8d9c0']).map((col, i) => ({ t: t0 + i * .05, x: x + (holds ? (i - 1.5) * 2 : 0), y, z, n: 26, r: holds ? 2.2 : 1.6, s: .34, col, g: holds ? 1 : 1.4 })), 120);
+}
+function platesAt(t) {
+  for (const p of PLATES) { const h = p.f(t); p.el.style.display = h == null ? 'none' : 'block'; if (h == null) continue;
+    if (p.el._h !== h) { p.el.innerHTML = h; p.el._h = h; } if (p.style) Object.assign(p.el.style, p.style(t)); }
+}
+
 function finish() {
   if (!SHOTS.length) throw new Error('story.js made no shots');
   SHOTS.forEach((s, i) => { s.t1 = i + 1 < SHOTS.length ? SHOTS[i + 1].t0 : DUR; });
@@ -521,11 +564,12 @@ function finish() {
   if (short.length) console.warn(`shots under 0.5 s at ${short.map((s) => s.t0.toFixed(2)).join(', ')}`);
   captions();
   window.__timelines = { main: { seek: (t) => renderAt(t), duration: () => DUR } };
-  window.__stats = { shots: SHOTS.length, captions: CHUNKS.length, dur: DUR, longest: +Math.max(...SHOTS.map((s) => s.t1 - s.t0)).toFixed(2) };
+  window.__stats = { shots: SHOTS.length, captions: CHUNKS.length, dur: DUR, longest: +Math.max(...SHOTS.map((s) => s.t1 - s.t0)).toFixed(2), sfx: SFX };
   renderAt(0);
 }
 
 window.VX = { THREE, DUR, words, at, lineStart, lineEnd, lineWords, nLines, PI, rnd, hash2, clamp, smooth, lin, lerp, easeIO, easeOut, backOut, V,
   renderer, camera, C, mul, pick, tex16, texFrom, pxGrid, noisy, noisePair, desat, wmat, lam, basic, TX, M, WM, solid,
   boxGeo, ZERO, QI, B, box, inst, group, path, pathAt, along, each, drop, puffs, set, SKIES, terrain, trees, water,
-  cuboid, build, person, walk, shot, shake, flash, dip, label, emph, finish };
+  cuboid, build, person, walk, shot, shake, flash, dip, label, emph, finish,
+  sfx, orbit, keys, tile, fall, digits, meter, readout, banner, disclaimer, verdict };
