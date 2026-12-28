@@ -1,0 +1,28 @@
+# Research: desert-night-21-degrees-colder
+
+Topic id: motion-graphics-0014. Queue title: "Why A Desert Can Be Colder Than A Forest At Night" (idea: temperature curves for dry and humid ground that split after dark).
+
+## Topic check (step 0)
+The single surprising true thing: on an average August afternoon a desert town (Winnemucca, Nevada) and a humid city (Little Rock, Arkansas) are both at 90 °F, yet by early morning the desert is about 21 °F colder, because the humid city's night stalls at its dew point (about 69 °F) while the desert's dew point (about 32 °F) leaves almost nothing to stop the cooling. It can be shown: two hourly temperature lines drawn from NOAA normals that start together and split after dark, two dew-point "floor" lines, a gap counter. It can be sourced: NOAA NCEI 1991-2020 hourly and monthly normals (primary data, opened as CSV), the mechanism in Penn State METEO 3 and NOAA Climate.gov. Not a retelling of another creator's video: built from our own reading of the NOAA station normals.
+
+Angle correction: the queue says "colder than a forest". No source we opened compares a desert with a forest at night, and forest-vs-open-land studies show small, mixed effects (search lead only). The true, sourced version compares a desert town with a humid city at the same afternoon temperature. We do not mention forests.
+
+## Sources opened (2026-12-28)
+1. NOAA NCEI, U.S. Climate Normals 1991-2020, hourly normals, Winnemucca Muni AP NV (USW00024128): https://www.ncei.noaa.gov/data/normals-hourly/1991-2020/access/USW00024128.csv (tier 1, dataset). Downloaded and read directly. August mean of the daily hourly normals: 3 pm (hour 15, local standard time) 90.0 °F; 5 am 51.7 °F; 6 am 54.7 °F; dew point 31.2 (5 am) to 32.3 (3 pm) °F. Clear-sky share at night about 86-90% (HLY-CLOD-PCTCLR, 15 Aug). Elevation 1,309.4 m.
+2. NOAA NCEI hourly normals, Little Rock AP Adams Fld AR (USW00013963): https://www.ncei.noaa.gov/data/normals-hourly/1991-2020/access/USW00013963.csv (tier 1). August mean: 3 pm 89.9 °F; 5 am 73.1 °F; 6 am 73.0 °F; dew point 68.4 (3 pm) to 69.2 °F. Elevation 78.6 m.
+3. NOAA NCEI monthly normals, both stations: https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00024128.csv and .../USW00013963.csv (tier 1). August: Winnemucca max 93.2, min 50.0, mean daily range 43.2 °F; Little Rock max 91.5, min 70.1, range 21.4 °F. Cross-check of the hourly figures (the hourly lows sit a little above the daily minima, as expected).
+4. NOAA NCEI annual/seasonal normals, both stations: https://www.ncei.noaa.gov/data/normals-annualseasonal/1991-2020/access/USW00024128.csv and .../USW00013963.csv (tier 1). Annual precipitation: Winnemucca 8.28 in; Little Rock 50.42 in.
+5. Penn State, METEO 3 Introductory Meteorology, "Clouds, Water Vapor, and Temperature" (S. Seman, L. Grenci): https://courses.ems.psu.edu/meteo3/node/1972 (tier 2). Read through a summarising fetch tool, exact quotes requested: "invisible water vapor acts as a temperature controller, especially at night"; "On a night with high dew points, ample water vapor emits infrared radiation to the readily absorbing ground"; "reduced concentrations of water vapor limit the amount of infrared radiation that the ground receives from the atmosphere"; "dew point temperature is a way to assess the concentration of water vapor present"; on clear, relatively calm nights "the dew point serves as a reasonable lower bound for the nighttime minimum temperature"; "dry continental-Tropical (cT) air masses with low dew points allow for major cooling at night"; "in arid, desert regions, nighttime temperatures can fall considerably".
+6. NOAA Climate.gov, D. Arndt, "Soggy May in the U.S. Southeast steers day and nighttime temperatures in different directions", 13 June 2018: https://www.climate.gov/news-features/blogs/beyond-data/soggy-may-us-southeast-steers-day-and-nighttime-temperatures (tier 2). Read as raw HTML (WebFetch got 403; curl worked). "Warmed in the daytime by sunlight, the Earth's surface radiates heat all night. On a dry, cloud-free night, a lot of that heat just escapes toward space. But on a warmish, humid night, more of that would-be-escaping-to-space heat energy is absorbed by cloud droplets and water vapor. Heat is recycled in the lower atmosphere, keeping things from cooling off as much." Also: dry northern Maine, "less moisture to trap nighttime heat=cool nights".
+7. weather.gov training page "Atmospheric Controllers Of Local Nighttime Temperature" (https://www.weather.gov/source/zhu/ZHU_Training_Page/winds/nighttime_influences/Nighttime_Influences.htm): same Penn State text mirrored; not independent, not cited separately.
+
+## Pages that would not open
+- Climate.gov through WebFetch (403); read with curl instead.
+
+## Conflicts and uncertainty
+- Hourly normals are in local standard time; in August clocks show daylight time (5 am LST = 6 am on the clock). The script therefore says "afternoon" and "morning", no clock times.
+- Elevation: Winnemucca sits about 1,231 m higher (1,309.4 m vs 78.6 m). Little Rock's August nights are also cloudier (clear-sky share about 28-47% vs 87-90%). Search leads (Wikipedia, a Journal of Climate paper abstract via search) say the largest daily ranges occur in high, arid places and that aridity matters more than elevation; we opened no source that splits the 21 °F between dryness and height. So the script states the mechanism (water vapor sends heat back; the dew point is a rough floor) and the measured temperatures, and never says the whole gap is caused by dryness alone. Flagged for the owner.
+- Forest comparison from the queue title: dropped (no source).
+
+## Sensitive points
+None (weather data, no people, no safety advice).
