@@ -635,7 +635,7 @@
    "idea": "Workers finish a huge bridge, but the path to actually use it is still blocked, creating an awkward scramble. The payoff is the strange real-world result of building the ending before the beginning.",
    "hook": "A bridge stands finished, but nobody can reach it yet.",
    "subarea": "Entertaining history - engineering oddities",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -648,6 +648,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-28T15:07:37+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T15:24:46+00:00",
+     "status": "in_production",
+     "note": "video the-bridge-with-no-road"
     }
    ]
   },
