@@ -366,7 +366,7 @@
    "idea": "Strip away air, pressure, and temperature step by step to show what the Moon actually does to an unprotected human. The payoff is a strict, number-based answer that separates movie myth from reality.",
    "hook": "What happens on the Moon in 10 seconds?",
    "subarea": "Space / what-if at scale",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -389,6 +389,16 @@
      "at": "2026-12-28T05:26:50+00:00",
      "status": "unused",
      "note": "script failed review: round 3 blocked on R4 at the last line (survival ceiling of a minute or two stated without the hedge; sources give 3+ min cases); rounds 1-2 blocked on sourcing (only-radiate claim, 'same tests', 37 C pill)"
+    },
+    {
+     "at": "2026-12-28T10:04:40+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T10:26:31+00:00",
+     "status": "in_production",
+     "note": "video moon-ten-seconds"
     }
    ]
   },

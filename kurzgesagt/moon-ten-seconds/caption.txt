@@ -1,0 +1,10 @@
+Ten seconds on the Moon without a spacesuit: what would happen to you?
+
+Sources:
+NASA, Bioastronautics Data Book, 2nd ed., NASA SP-3006 (1973), eds. J. F. Parker and V. R. West, ch. 1 "Barometric Pressure", Survival Under Near-Vacuum Conditions (water boils at 37 °C below 47 mm Hg; rush of gas from the lungs; mouth and nose cooled to near freezing, the rest of the body more slowly; consciousness probably 9 to 11 seconds; 5 to 10 seconds to help oneself; animals usually survived if recompressed within about 90 seconds): https://ntrs.nasa.gov/citations/19730006364
+NASA Science, "Earth's Moon: Lunar Atmosphere" (about 10^15 times fewer molecules per cubic centimeter than Earth's air): https://science.nasa.gov/moon/lunar-atmosphere/
+NASA Science, "Moon Facts" (a very thin exosphere): https://science.nasa.gov/moon/facts/
+Scientific American, A. Gosline, "Survival in Space Unprotected Is Possible--Briefly" (2008) (unconscious in under 15 seconds from lack of oxygen; dog studies up to 90 seconds; the NASA chamber accident): https://www.scientificamerican.com/article/survival-in-space-unprotected-possible/
+Guinness World Records, "Highest equivalent altitude exposure survived" (Jim LeBlanc, Houston, 14 December 1966: suit hose disconnected, saliva boiled, chamber repressurized, no long-term effects): https://www.guinnessworldrecords.com/world-records/447311-highest-equivalent-altitude-exposure-survived
+University of Houston, "Engines of Our Ingenuity" episode 2691, M. Barratt (the 1966 vacuum chamber accident): https://engines.egr.uh.edu/episode/2691
+Derived: "ten seconds would probably not kill you" is our reading of the data book: 10 s is well inside the 60 to 90 s recompression window it gives (with no guarantee), and the 1966 tester recovered.
