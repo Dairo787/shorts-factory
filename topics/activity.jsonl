@@ -928,3 +928,4 @@
 {"at": "2026-12-28T05:31:54+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "stick-figure", "message": "caption saved for why-a-raw-egg-wont-stand-up.mp4: \"A quick spin can reveal whether an egg is cooked\u2014without cracking it open.\"", "usd": 0.00074}
 {"at": "2026-12-28T05:31:39+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0023 \"The Battle Of Cannae Shocked Rome\" -> reserved", "topic": "low-poly-0023"}
 {"at": "2026-12-28T05:52:30+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0023 \"The Battle Of Cannae Shocked Rome\" -> in_production", "topic": "low-poly-0023"}
+{"at": "2026-12-28T06:01:15+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "low-poly", "message": "caption saved for the-trap-at-cannae.mp4: \"At Cannae, Hannibal turned Rome\u2019s strength into its trap.\"", "usd": 0.001}
