@@ -497,7 +497,7 @@
    "idea": "Two spinning objects look similar at first, then one keeps going while the other quickly sloshes to a halt. The payoff is the difference between a solid inside and a liquid inside, shown with a cartoon swirl.",
    "hook": "An egg spins fast while a water-filled blob barely moves.",
    "subarea": "Everyday questions - physics in daily life",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -520,6 +520,16 @@
      "at": "2026-12-27T15:25:17+00:00",
      "status": "unused",
      "note": "pillar balance"
+    },
+    {
+     "at": "2026-12-28T05:07:26+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-28T05:27:26+00:00",
+     "status": "in_production",
+     "note": "video why-a-raw-egg-wont-stand-up"
     }
    ]
   },
