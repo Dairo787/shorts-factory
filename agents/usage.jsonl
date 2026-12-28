@@ -124,3 +124,4 @@
 {"at": "2026-12-28T11:03:20+00:00", "purpose": "caption:low-poly", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_0849cf3578c37a5e006b3241f6b95087d0956bd620d98fe773", "input_tokens": 1136, "output_tokens": 55, "usd": 0.0011}
 {"at": "2026-12-28T11:53:22+00:00", "purpose": "caption:minecraft", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_0cd22ed1c71a7bba006b324db141dc87d2b967fbc171c3a2a5", "input_tokens": 804, "output_tokens": 45, "usd": 0.00081}
 {"at": "2026-12-28T13:28:46+00:00", "purpose": "topics:motion-graphics", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_0bce50445078a2f7006b32640742b487d1b938b90ed6f309a6", "input_tokens": 1016, "output_tokens": 1597, "usd": 0.00795}
+{"at": "2026-12-28T14:44:48+00:00", "purpose": "caption:motion-graphics", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_002e55a5de278a66006b3275dff51887d08eb738fe29d99d1b", "input_tokens": 710, "output_tokens": 46, "usd": 0.00074}
