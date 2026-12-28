@@ -321,7 +321,8 @@ function horse(parent, c = 0x7a5232, mane = 0x2a1a10) {   // legs[] swing for a 
   box(g, 1.5, 0.6, 0.55, m, 0, 1.25, 0);
   for (const [x, z] of [[-.55, -.18], [-.55, .18], [.55, -.18], [.55, .18]]) { const l = group(g, x, 1.0, z); box(l, 0.14, 0.95, 0.14, m, 0, -0.47, 0); box(l, 0.16, 0.1, 0.16, darkM, 0, -0.95, 0); legs.push(l); }
   const neck = group(g, 0.7, 1.45, 0, 0); neck.rotation.z = -0.7; box(neck, 0.32, 0.75, 0.3, m, 0, 0.3, 0); box(neck, 0.08, 0.7, 0.1, mm, -0.17, 0.3, 0);
-  const head = group(neck, 0, 0.7, 0); head.rotation.z = 0.25;   // nose forward and a little down (1.6 pointed it at the sky) box(head, 0.6, 0.26, 0.26, m, 0.15, 0, 0); for (const s of [-1, 1]) { box(head, 0.03, 0.05, 0.05, darkM, 0.05, 0.08, s * 0.13); box(head, 0.06, 0.14, 0.06, m, -0.1, 0.18, s * 0.08); }
+  const head = group(neck, 0, 0.7, 0); head.rotation.z = 0.25;
+  box(head, 0.6, 0.26, 0.26, m, 0.15, 0, 0); for (const s of [-1, 1]) { box(head, 0.03, 0.05, 0.05, darkM, 0.05, 0.08, s * 0.13); box(head, 0.06, 0.14, 0.06, m, -0.1, 0.18, s * 0.08); }
   box(g, 0.08, 0.55, 0.1, mm, -0.8, 1.15, 0, 0, 0, -0.4);
   return { g, legs, neck, head };
 }

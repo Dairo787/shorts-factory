@@ -36,13 +36,14 @@ const mail = (parent, x, z, ry, y = 0.07) => { const g = group(parent, x, y, z, 
   box(g, 0.55, 0.12, 0.8, m, 0, 0, 0); for (const s of [-1, 1]) box(g, 0.16, 0.09, 0.55, d, s * 0.38, -0.01, -0.12, 0, s * 0.45, 0); box(g, 0.2, 0.13, 0.12, lam(0x3a3632), 0, 0, -0.4); return g; };
 
 // ------------------------------------------------------------ set A: the river, the bridge and the field
-function field(sky) {
+function field(sky, deck = 0.3) {
   const s = set({ sky, ground: 'grass', fog: [34, 120], shadow: 30, sun: [10, 14, 4] });
   plane(s, 200, 6, lam({ map: T.water.clone(), color: 0xb0c4cc }), 0, 0.03, 0, -PI / 2, 0, 60, 2, 20, 2).material.map.needsUpdate = true;
   for (const z of [-3.2, 3.2]) plane(s, 200, 0.7, lam({ map: T.dirt }), 0, 0.045, z, -PI / 2, 0, 60, 1, 40, 1);
   const wd = lam({ map: T.plank, color: 0xb89468 }), dk = lam(0x5a3e28);
-  box(s, 2.4, 0.16, 8.4, wd, 0, 0.3, 0);
-  for (const x of [-1.15, 1.15]) { box(s, 0.12, 0.1, 8.4, dk, x, 1.15, 0); for (let z = -4; z <= 4; z += 1.6) box(s, 0.14, 1.3, 0.14, dk, x, 0.55, z); }
+  box(s, 2.4, 0.16, 8.4, wd, 0, deck, 0);
+  if (deck > 0.5) for (const e of [-1, 1]) box(s, 2.4, 0.14, Math.hypot(2.4, deck), wd, 0, deck / 2, e * 5.4, e * Math.atan2(deck, 2.4), 0, 0);   // ramps
+  for (const x of [-1.15, 1.15]) { box(s, 0.12, 0.1, 8.4, dk, x, deck + 0.85, 0); for (let z = -4; z <= 4; z += 1.6) box(s, 0.14, deck + 1, 0.14, dk, x, (deck + 1) / 2, z); }
   plane(s, 3, 40, lam({ map: T.dirt }), 0, 0.02, -24, -PI / 2, 0, 1, 14, 4, 30); plane(s, 3, 18, lam({ map: T.dirt }), 0, 0.02, 13, -PI / 2, 0, 1, 6, 4, 10);
   hills(s, { z: -75 });
   forest(s, scatter(46, -40, 40, -60, -12, [1.1, 2.1], (x) => Math.abs(x) > 9), 'oak');
@@ -100,38 +101,39 @@ for (let i = 0; i < 32; i++) saxon(C, i, (i % 8 - 3.5) * 1.1, -13 - Math.floor(i
 flag(C, -5.2, 0, -12, { cols: [0x7a2030, 0xd8b048], pole: 3.6, w: 1.4 });
 each((t) => {
   const k = smooth(lineStart(10), lineStart(10) + 3.2, t);
-  R.g.position.set(0, 0.35 * (k > 0.6 ? clamp((k - 0.6) * 6, 0, 1) : 0), lerp(-9.5, 0.4, k)); const turn = smooth(lineStart(10) + 2.4, lineStart(10) + 3.4, t);
+  R.g.position.set(0, 0.38 * clamp((lerp(-9.5, 0.4, k) + 4.9) / 0.7, 0, 1), lerp(-9.5, 0.4, k)); const turn = smooth(lineStart(10) + 2.4, lineStart(10) + 3.4, t);
   R.g.rotation.y = -PI / 2 * (1 - turn) + (t > lineStart(18) - 0.05 ? -PI / 2 * turn : 0);
   R.p.head.rotation.y = -1.25 * turn * (t > lineStart(18) - 0.05 ? 0 : 1);
   if (t > lineStart(18) - 0.05) { R.g.position.set(-1, 0, -10.5); R.g.rotation.y = -PI / 2; }
   R.p.arms[1].rotation.x = t > lineStart(18) - 0.05 ? -2.6 : -0.5;
   gallop(R.h, t, k > 0.01 && k < 0.99, 1.3);
-  walk(tost3, [-0.3, 6.4], [-0.15, 4.1], lineStart(10) + 0.5, lineStart(10) + 3.4, t, { face: N });
+  walk(tost3, [-0.3, 6.4], [-0.15, 4.7], lineStart(10) + 0.5, lineStart(10) + 3.4, t, { face: N });
   hard3.g.position.set(1.5, 0, 6.0); hard3.g.rotation.y = N - 0.2;
   hard3.head.rotation.y = t > lineStart(13) ? -0.45 * smooth(lineStart(13), lineStart(13) + 0.8, t) : 0;
   tost3.arms[1].rotation.x = t > lineStart(11) && t < lineEnd(11) ? -1.1 * smooth(lineStart(11), lineStart(11) + 0.4, t) : tost3.arms[1].rotation.x;
 });
 
 // the bridge
-const D = field('grey');
+const D = field('grey', 1.5);
 const lone = person({ shirt: 0x8a4a32, trousers: 0x3a3a40, armour: 0x8c9096, belt: 0x2a1c12, hair: 0xb07a3a, beard: true, hat: 'cone', hatM: 0x8a8a8a }); D.add(lone.g);
 { const a = group(lone.hands[1]); cyl(a, 0.03, 0.03, 1.3, 5, lam(0x6a4a2c), 0, 0.45, 0); box(a, 0.34, 0.24, 0.04, lam(0xb8bcc4), 0.15, 1.0, 0); }
 const front = []; for (let i = 0; i < 9; i++) front.push(saxon(D, i, (i % 3 - 1) * 0.75, -5 - Math.floor(i / 3) * 1.1, S));
 for (let i = 9; i < 27; i++) saxon(D, i, (i % 9 - 4) * 1.0, -9 - Math.floor(i / 9) * 1.3, S);
 for (let i = 0; i < 12; i++) norse(D, i, (i % 6 - 2.5) * 1.3, 7 + Math.floor(i / 6) * 1.4, N);
 const boat = group(D);
-box(boat, 0.9, 0.25, 2.0, lam({ map: T.plank, color: 0x8a6a48 }), 0, 0.2, 0);
-const under = saxon(boat, 1, 0, 0, -PI / 2); under.g.scale.setScalar(0.7); under.g.position.y = -0.45;
+box(boat, 0.9, 0.25, 2.0, lam({ map: T.plank, color: 0x8a6a48 }), 0, 0.14, 0);
+const thrust = spear(boat); thrust.position.set(0.4, -0.7, -0.1); thrust.scale.set(2.2, 1, 2.2);
+const under = saxon(boat, 1, 0, 0, -PI / 2); under.g.scale.setScalar(0.7); under.g.position.y = -0.25; under.hands[1].visible = false;
 const tStab = lineStart(15) + (lineEnd(15) - lineStart(15)) * 0.62, tFall = tStab + 1.3;
 each((t) => {
-  lone.g.position.set(0, 0.38, 0.6); lone.g.rotation.y = N;
+  lone.g.position.set(0, 1.58, 0.6); lone.g.rotation.y = N;
   const sw = t < tStab ? Math.max(0, Math.sin((t - lineStart(15)) * 4.2)) : 0;
   lone.arms[1].rotation.x = -0.4 - 1.7 * sw;
   const f = smooth(tFall, tFall + 0.7, t);   // he sinks to his knees behind the rail: nothing graphic
-  lone.g.position.y = 0.38 - 0.55 * f; lone.g.rotation.x = -0.35 * f;
+  lone.g.position.y = 1.58 - 0.55 * f; lone.g.rotation.x = -0.35 * f;
   front.forEach((p, i) => { p.g.position.z = -5 - Math.floor(i / 3) * 1.1 + 0.25 * Math.sin(t * 2.2 + i) - 0.3; });
   boat.position.set(lerp(-7, -0.45, smooth(tStab - 2.2, tStab, t)), 0, 0.7);
-  under.arms[1].rotation.x = -2.6 * smooth(tStab - 0.3, tStab, t);
+  const up = smooth(tStab - 0.25, tStab, t); under.arms[1].rotation.x = -1.2 - 1.4 * up; thrust.position.y = -0.7 + 1.1 * up;
 });
 
 // after: the empty field, the fallen banner and shields
@@ -219,14 +221,14 @@ shot(0, A, [[1.9, 2.15, 1.5], [0.25, 1.75, 5.4]], [[1.3, 2.1, 2.3], [0.35, 1.85,
 shot(at('collect'), A, [[-6.5, 5.5, 15], [0, 0.6, 2]], [[-5.2, 4.8, 13.4], [0, 0.6, 1]], { fov: 46 });
 shot(lineStart(1), B, [[2.2, 2.9, 9.2], [0, 1.2, -6]], [[1.5, 2.6, 7.8], [0, 1.3, -14]], { fov: 40 });
 // 2-3: who and with what
-shot(lineStart(2), M.set, [[0.8, 14.5, -1.2], [0.8, 0, -1.2]], [[0.9, 12.6, -1.6], [0.9, 0, -1.6]], { up: 'map' });
+shot(lineStart(2), M.set, [[0.3, 14.5, -1.2], [0.3, 0, -1.2]], [[0.6, 12.4, -1.6], [0.6, 0, -1.6]], { up: 'map' });
 shot(at('Hardrada', 2), A, [[-1.8, 1.9, 1.2], [0.4, 1.7, 5.3]], [[-1.0, 2.0, 1.7], [0.45, 1.8, 5.3]], { fov: 42 });
 shot(lineStart(3), F.s, [[6, 8, 30], [0, 2, -8]], [[2, 11, 34], [0, 1, -20]], { fov: 46 });
 shot(at('English'), A, [[-2.6, 2.0, 2.4], [-0.3, 1.45, 5.6]], [[-2.0, 1.9, 2.7], [-0.5, 1.45, 5.7]], { fov: 40 });
 // 4-5: York
-shot(lineStart(4), I, [[5.5, 3.6, 8], [0, 1.4, 0]], [[4.2, 3.0, 6.8], [0, 1.4, -0.5]], { fov: 46 });
+shot(lineStart(4), I, [[5.0, 4.8, 8], [0, 1.2, 0]], [[3.8, 4.0, 6.8], [0, 1.2, -0.5]], { fov: 46 });
 shot(at('city'), I, [[0.5, 2.5, 4.6], [0, 1.4, -2]], [[0.4, 2.3, 4.0], [0, 1.4, -1.5]], { fov: 40 });
-shot(lineStart(5), A, [[10, 3.2, 3], [0, 1.2, 4]], [[8.5, 2.8, 1], [0, 1.2, 3]], { fov: 46 });
+shot(lineStart(5), A, [[10.5, 3.4, 4], [0, 1.2, 5.2]], [[9, 3.0, 2], [0, 1.2, 4.4]], { fov: 46 });
 // 6: the mail left behind
 shot(lineStart(6), H, [[1.2, 3.0, 9.6], [0, 0.9, -1]], [[0.6, 2.8, 8.4], [0, 0.9, -1]], { fov: 46 });
 shot(at('left'), H, [[2.6, 1.9, 3.4], [0, 1.0, -0.6]], [[1.6, 1.8, 3.0], [-0.3, 1.05, -0.6]], { fov: 46 });
@@ -241,15 +243,15 @@ shot(at('then'), B, [[4.6, 2.4, -6.5], [0, 1.3, -15]], [[3.2, 2.1, -7], [-0.5, 1
 shot(lineStart(10), C, [[3.4, 3.0, 9.4], [0, 1.6, -2]], [[3.0, 2.8, 8.4], [0, 1.6, -1]], { fov: 40 });
 shot(at('offered'), C, [[5.4, 2.6, 4.8], [-0.1, 1.5, 1.6]], [[4.8, 2.5, 4.4], [-0.1, 1.55, 1.6]], { fov: 46 });
 shot(lineStart(11), C, [[1.3, 2.3, 0.9], [-0.25, 1.45, 4.3]], [[1.0, 2.2, 1.2], [-0.25, 1.45, 4.3]], { fov: 46 });
-shot(lineStart(12), C, [[-0.9, 2.2, 5.6], [0.2, 2.0, 0.4]], [[-0.6, 2.2, 4.8], [0.2, 2.1, 0.4]], { fov: 40 });
-shot(at('or'), C, [[3.2, 1.3, 3.4], [1.4, 1.9, 6.0]], [[2.8, 1.4, 3.6], [1.45, 2.0, 6.0]], { fov: 40 });
+shot(lineStart(12), C, [[-1.0, 2.3, 6.4], [0.5, 1.9, 0.4]], [[-0.7, 2.3, 5.6], [0.45, 2.0, 0.4]], { fov: 46 });
+shot(at('or'), C, [[3.3, 1.3, 2.9], [1.4, 2.05, 6.0]], [[2.9, 1.4, 3.1], [1.45, 2.15, 6.0]], { fov: 40 });
 shot(lineStart(13), C, [[-0.4, 2.0, 2.5], [1.2, 1.9, 5.9]], [[-0.2, 2.0, 3.0], [1.35, 1.95, 6.0]], { fov: 40 });
 shot(at('Harold', 3), C, [[1.2, 2.4, 4.6], [0, 2.25, 0.4]], [[0.3, 2.45, 3.2], [-0.05, 2.35, 0.4]], { fov: 36, ease: 'out' });
 // 14-16: the battle
 shot(lineStart(14), B, [[7.5, 3.0, 2], [-1, 1.0, -7]], [[6.5, 2.7, 3], [-1, 1.0, -4]], { fov: 46 });
-shot(lineStart(15), D, [[3.6, 2.6, 6.4], [0, 1.2, -1]], [[3.0, 2.3, 5.4], [0, 1.2, -0.5]], { fov: 42 });
-shot(at('held'), D, [[0.7, 2.5, -3.4], [0, 1.6, 0.6]], [[0.5, 2.35, -2.8], [0, 1.6, 0.6]], { fov: 46 });
-shot(at('until'), D, [[-6.2, 1.5, 4.6], [-1.0, 0.9, 0.4]], [[-5.0, 1.45, 4.2], [-0.4, 0.9, 0.5]], { fov: 40 });
+shot(lineStart(15), D, [[4.6, 3.4, 8.0], [0, 1.6, -1]], [[3.8, 3.1, 6.8], [0, 1.8, -0.5]], { fov: 46 });
+shot(at('held'), D, [[0.7, 3.7, -3.8], [0, 2.6, 0.6]], [[0.5, 3.55, -3.2], [0, 2.6, 0.6]], { fov: 46 });
+shot(at('until'), D, [[-7.2, 2.1, 4.6], [-0.6, 1.4, 0.5]], [[-6.0, 2.0, 4.2], [-0.2, 1.45, 0.5]], { fov: 40 });
 shot(lineStart(16), E, [[4.5, 4.2, 0], [0, 0.2, 8]], [[3.4, 3.6, 1], [0, 0.2, 8]], { fov: 46 });
 // 17: the fleet, and what was left of it
 shot(lineStart(17), F.s, [[0, 24, 34], [0, 0, -26]], [[0, 28, 38], [0, 0, -30]], { fov: 46 });
@@ -265,6 +267,6 @@ label('Harald Hardrada', 0.15, lineEnd(0));
 label('Tostig', at('Tostig'), at('Tostig') + 2.2);
 label('York', at('York'), at('York') + 2.2);
 label('Stamford Bridge', at('Stamford'), at('Stamford') + 2.2);
-label('King Harold', at('Harold'), at('Harold') + 2.2);
+label('King Harold', at('who', 2), at('who', 2) + 2.2);
 label('Hastings', at('Hastings') - 1.6, DUR, { y: 0.24 });
 emph('hostages', 'army', 'rider', 'dead', 'twenty-four');
