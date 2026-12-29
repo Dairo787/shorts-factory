@@ -3,6 +3,8 @@
 # headless Chrome) with the narration, the soundtrack "Numbers" and the story's sound effects (bloxtown-engine/make.sh). Result: a run artifact (kept
 # 2 days, never a public release) with the MP4, a contact sheet and the narration report. The narration is committed back
 # ([skip ci]) so a re-render of the same script.txt does not synthesise it again.
+# A cinema story (story.js line 1 "// cinema") in mode full is drawn in 8 parallel parts (job parts) and joined, given its
+# event sounds and checked in job join (bloxtown-engine/engine/join.sh), with the same result file names.
 name: render-bloxtown-test
 on:
   workflow_call:   # bloxtown-daily.yml
@@ -29,13 +31,14 @@ jobs:
   # Is there already a narration for this exact script.txt and voice? Then nothing is spoken again.
   plan:
     runs-on: ubuntu-latest
-    outputs: { hash: '${{ steps.narr.outputs.hash }}', reuse: '${{ steps.narr.outputs.reuse }}' }
+    outputs: { hash: '${{ steps.narr.outputs.hash }}', reuse: '${{ steps.narr.outputs.reuse }}', cinema: '${{ steps.narr.outputs.cinema }}' }
     env: { D: 'bloxtown-engine/stories/${{ inputs.slug }}' }
     steps:
       - uses: actions/checkout@v4
       - name: does the committed narration match script.txt?
         id: narr
         run: |
+          if head -n1 $D/story.js | grep -q '^// cinema'; then echo "cinema=1" >> "$GITHUB_OUTPUT"; fi
           H=$(sha1sum $D/script.txt | cut -c1-12); echo "hash=$H" >> "$GITHUB_OUTPUT"
           if [ -f $D/narration/voice.wav ] && [ "$(cat $D/narration/SCRIPT_SHA 2>/dev/null)" = "$H-${{ inputs.voice }}" ]; then echo "reuse=1" >> "$GITHUB_OUTPUT"; echo "reusing narration $H"; fi
   # Adam voice: 16 whole-script takes with different seeds, all at once (one take ~6 min of CPU; a take is clean only
@@ -159,13 +162,13 @@ jobs:
             *) echo "::error::unknown fault"; exit 1 ;;
           esac
       - name: render (length, loudness, peak, sync checks)
-        if: inputs.mode == 'full'
+        if: inputs.mode == 'full' && needs.plan.outputs.cinema != '1'
         env: { CHROME_PATH: /usr/bin/google-chrome, BT_HOUSES: '${{ inputs.houses }}' }
         run: bash bloxtown-engine/make.sh $S
       # Pre-publish check of the finished video (bloxtown-engine/precheck.py). The verdict goes into the artifact only, not
       # into this public log. No check.json in the artifact = BLOCK.
       - name: pre-publish check
-        if: success() && inputs.mode == 'full'
+        if: success() && inputs.mode == 'full' && needs.plan.outputs.cinema != '1'
         env: { CHROME_PATH: /usr/bin/google-chrome }
         run: |
           python3 bloxtown-engine/precheck.py --transcribe $D/narration/voice.wav $D/narration/heard.json
@@ -175,7 +178,7 @@ jobs:
       # run artifact that only lives 2 days (download: gh run download <run> -R Dairo787/shorts-factory). The song-only
       # files of mode=music (loop preview, instrumental) are never uploaded.
       - name: collect results (test only; nothing is posted)
-        if: success() && inputs.mode != 'bench' && inputs.mode != 'narrate'
+        if: success() && inputs.mode != 'bench' && inputs.mode != 'narrate' && !(needs.plan.outputs.cinema == '1' && inputs.mode == 'full')
         run: |
           mkdir -p result
           cp out/$S.mp4 out/$S.sheet.jpg out/$S.stills1.jpg out/$S.stills2.jpg out/$S.report.json out/$S.loop.json out/$S.check.json result/ 2>/dev/null || true
@@ -184,8 +187,13 @@ jobs:
           cp $D/narration/report.json result/$S.narration.json 2>/dev/null || true
           ls -la result
       - uses: actions/upload-artifact@v4
-        if: success() && inputs.mode != 'bench' && inputs.mode != 'narrate'
+        if: success() && inputs.mode != 'bench' && inputs.mode != 'narrate' && !(needs.plan.outputs.cinema == '1' && inputs.mode == 'full')
         with: { name: 'bloxtown-${{ inputs.slug }}-${{ inputs.mode }}', path: result, retention-days: 2, if-no-files-found: error }
+      # cinema: the part and join jobs check out the commit that started the run, which may not hold this narration yet.
+      # The name must not match bloxtown-<slug>-* (daily.py downloads those).
+      - uses: actions/upload-artifact@v4
+        if: success() && inputs.mode == 'full' && needs.plan.outputs.cinema == '1'
+        with: { name: 'narr-${{ inputs.slug }}', path: '${{ env.D }}/narration/*.*\n${{ env.D }}/narration/SCRIPT_SHA', retention-days: 1, if-no-files-found: error }
       # every take's measurements (each word join's silence), also when no take was clean: for tuning the script rules
       - uses: actions/upload-artifact@v4
         if: always() && inputs.voice == 'qwen-adam' && needs.plan.outputs.reuse == '' && (inputs.mode == 'full' || inputs.mode == 'narrate')
@@ -208,3 +216,62 @@ jobs:
             git diff --cached --quiet && exit 0
             git commit -q -m "BloxTown test narration ($S, ${{ inputs.voice }}) [skip ci]" && git push -q origin HEAD:main && exit 0; sleep 5
           done; exit 1
+  # Cinema stories only: the picture in 8 parallel parts (every shot is a pure function of time).
+  parts:
+    needs: [plan, render]
+    if: always() && needs.render.result == 'success' && needs.plan.outputs.cinema == '1' && inputs.mode == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: true, matrix: { k: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    env: { D: 'bloxtown-engine/stories/${{ inputs.slug }}', CHROME_PATH: /usr/bin/google-chrome }
+    steps:
+      - uses: actions/checkout@v4
+      - run: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund && sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - uses: actions/download-artifact@v4
+        with: { name: 'narr-${{ inputs.slug }}', path: '${{ env.D }}/narration' }
+      - name: frames of part ${{ matrix.k }}
+        env: { K: '${{ matrix.k }}' }
+        run: |
+          DUR=$(python3 bloxtown-engine/engine/build.py $D)
+          AT=$(DUR=$DUR python3 -c "
+          import os
+          k=int(os.environ['K']); n=round(float(os.environ['DUR'])*30)
+          print(','.join(f'{i/30:.5f}' for i in range(n*k//8, n*(k+1)//8)))")
+          node bloxtown-engine/engine/render.mjs $D/work out/f 0 --at "$AT"
+          mkdir -p part && cp $D/work/events.json part/events.json
+          ffmpeg -v error -y -framerate 30 -pattern_type glob -i 'out/f/*.jpg' -vf scale=1080:1920:flags=lanczos -c:v libx264 -preset medium -crf 17 -pix_fmt yuv420p part/p$K.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: 'part-${{ matrix.k }}', path: part, retention-days: 1 }
+  join:
+    needs: [plan, render, parts]
+    if: always() && needs.parts.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { S: '${{ inputs.slug }}', D: 'bloxtown-engine/stories/${{ inputs.slug }}', CHROME_PATH: /usr/bin/google-chrome }
+    steps:
+      - uses: actions/checkout@v4
+      - name: private audio (Numbers loop)
+        uses: actions/checkout@v4
+        with: { repository: Dairo787/shorts-factory-assets, ssh-key: '${{ secrets.ASSETS_DEPLOY_KEY }}', path: .private-assets, persist-credentials: false }
+      - run: cp .private-assets/bloxtown-engine/music/numbers-loop.m4a bloxtown-engine/music/ && rm -rf .private-assets
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: bloxtown-qwen3tts06-whisperbase-kokoro-1 }
+      - name: tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q numpy==2.2.6 scipy soundfile==0.13.1 faster-whisper==1.2.1 av==15.1.0
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'part-*', path: parts, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: 'narr-${{ inputs.slug }}', path: '${{ env.D }}/narration' }
+      - name: join, sound, pre-publish check
+        run: bash bloxtown-engine/engine/join.sh "$S"
+      - uses: actions/upload-artifact@v4
+        with: { name: 'bloxtown-${{ inputs.slug }}-full', path: result, retention-days: 2, if-no-files-found: error }
+      - name: delete the part and narration files
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          for id in $(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100" --jq '.artifacts[]|select(.name|test("^(part|narr)-"))|.id'); do gh api -X DELETE repos/${{ github.repository }}/actions/artifacts/$id; done
