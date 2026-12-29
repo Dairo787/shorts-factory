@@ -4,7 +4,7 @@ from lib import *
 import fx, world
 
 VMAX = 200 / 3.6
-RED, YEL, WHT = (.85, .015, .008), (1, .60, .02), (1, 1, 1)
+RED, YEL, WHT = (.85, .015, .008), (1, .64, .03), (1, 1, 1)
 SHOTS = [
     # name, first and end frame in the video (30 fps); cuts sit just before the line they belong to
     ('s1', 0, 79), ('s2', 79, 176), ('s3a', 176, 221), ('s3b', 221, 264), ('s4', 264, 339), ('s5', 339, 421), ('s6', 421, 482),
@@ -101,7 +101,7 @@ def gear(P, pack=True, helmet=(.60, .61, .62)):
 
 
 def trim(P, pack):
-    """Belt, yoke, shin bands and harness cut from the suit itself, so they follow the cloth and can never float; the pack is
+    """Belt, shin bands and harness cut from the suit itself, so they follow the cloth and can never float; the pack is
     a stuffed box sunk into the measured back."""
     B = P.rig.data.bones; W = P.rig.matrix_world; hip = (W @ B['root'].head_local).z; sh = (W @ B['upperarm01.L'].head_local).z; mid = (W @ B['spine01'].head_local).y; suit = P.part('worksuit'); h = sh - hip
     def cut(name, x0, x1, z0, z1, side, thick, m, lift=0., sm=12):
@@ -113,7 +113,7 @@ def trim(P, pack):
         if sm: q = o.modifiers.new('sm', 'SMOOTH'); q.iterations = sm; q.factor = .5
         if lift: q = o.modifiers.new('l', 'DISPLACE'); q.mid_level = 0; q.strength = lift / k
         q = o.modifiers.new('s', 'SOLIDIFY'); q.thickness = thick / k; q.offset = 1; q = o.modifiers.new('b', 'BEVEL'); q.width = min(thick * .3, .022) / k; q.segments = 3; q.limit_method = 'ANGLE'; P.parts.append(o); return o
-    grey = mat('yoke', (.045, .048, .055), .8); shin = (W @ B['lowerleg01.L'].head_local).z * .55; cut('yoke', -1, 1, sh - .055, sh + .4, 0, .002, grey, .003, 0); cut('belt', -1, 1, hip + .02, hip + .06, 0, .004, grey, .005, 2); cut('shin', -1, 1, shin, shin + .05, 0, .002, mat('reflect', (.55, .56, .58), .35), .003, 0)
+    grey = mat('yoke', (.045, .048, .055), .8); shin = (W @ B['lowerleg01.L'].head_local).z * .55; cut('belt', -1, 1, hip + .02, hip + .06, 0, .004, grey, .005, 2); cut('shin', -1, 1, shin, shin + .05, 0, .002, mat('reflect', (.55, .56, .58), .35), .003, 0)
     if not pack: return
     blk = mat('pack', (.016, .018, .022), .8); st = mat('strap', (.05, .052, .058), .7); org = mat('trim', (.65, .60, .52), .6)
     M = np.array(suit.matrix_world); q = coords(suit) @ M[:3, :3].T + M[:3, 3]; q = q[abs(q[:, 0]) < .10]; zs = np.linspace(hip + .22 * h, sh - .06, 9); by = [q[abs(q[:, 2] - z) < .02][:, 1].max() for z in zs]; s_, i_ = np.polyfit(zs, by, 1); ax = V((0, s_, 1)).normalized(); no = V((0, ax.z, -ax.y)); print('BACK', [round(float(v), 3) for v in by], flush=True)
@@ -166,10 +166,10 @@ def falling(n, pack, wob=1., speed=1.):
 
 
 def s4(n):   # a skydiver at the same speed
-    sky(az=-125, strength=1.05); fields(); P = falling(n, True); hip = P.rig.data.bones['root'].head_local.z * P.rig.scale.z; c = Cam(31, 4.5)
+    sky(az=-125, strength=1.05); fields(); P = falling(n, True); hip = P.rig.data.bones['root'].head_local.z * P.rig.scale.z; c = Cam(30, 4.5)
     for f in range(0, n + 2):
         t = f / FPS; e = Euler((math.radians(90 + 5 * math.sin(t * 1.9)), math.radians(4 * math.sin(t * 1.4 + 1)), math.radians(8 * math.sin(t * .9)))); key(P.rig, f, rotation_euler=e, location=V((0, 0, .10 * math.sin(t * 2.3))) - e.to_matrix() @ V((0, 0, hip)))
-        a = math.radians(-64 + 17 * f / n); c.key(f, (3.2 * math.cos(a), 3.2 * math.sin(a), .95 - .3 * f / n), (0, -.12, -.10), roll=-5 + 5 * f / n, shake=.09)
+        a = math.radians(-64 + 17 * f / n); c.key(f, (3.2 * math.cos(a), 3.2 * math.sin(a), .95 - .3 * f / n), (-.11, -.17, -.10), roll=-5 + 5 * f / n, shake=.09)
     pf = fx.Puffs(fx.puff_mat('cloud', (.95, .96, 1), 1.1, 1.8), c); r = random.Random(4)
     for i in range(4): a = r.uniform(1.6, 2.7); d = r.uniform(90, 190); pf.add(-6 + i * 20, (d * math.cos(a), d * math.sin(a), -70 - d * .25), (0, 0, 0), d * .12, d * .14, 80, .28, rise=VMAX)
     for _ in range(13):   # a layer of fair-weather clouds far below
@@ -199,7 +199,7 @@ def s6(n):   # skin rippling in slow motion
     hs = np.empty(len(P.body.data.vertices) * 3, np.float32); P.body.data.attributes['head_space'].data.foreach_get('vector', hs); q = hs.reshape(-1, 3) * (1, 1, 1); q[:, 0] = abs(q[:, 0]); w = np.zeros(len(q))
     for x, y_, z, r in ((.046, -.118, .672, .040), (.056, -.088, .640, .040), (.052, -.075, .690, .036), (.020, -.135, .628, .024)): w = np.maximum(w, 1 - (np.linalg.norm(q - (x, y_, z), axis=1) / r) ** 2)
     cheek = w * np.clip((.716 - q[:, 2]) / .02, 0, 1); print('CHEEK points', int((cheek > .2).sum()))
-    flutter(P.body, .0062, 62, 5.5, .0012, cheek, .9, .5, (0, 1, 0), 0); P.face(eyeSquintLeft=.72, eyeSquintRight=.72, browDownLeft=.6, browDownRight=.6, mouthStretchLeft=.45, mouthStretchRight=.45, cheekSquintLeft=.4, cheekSquintRight=.4, noseSneerLeft=.25, noseSneerRight=.25, mouthClose=.0)
+    flutter(P.body, .0040, 30, 5, .0008, cheek, .28, .5, (0, 1, 0), 0, 0, (.5, 1, .4)); P.face(eyeSquintLeft=.72, eyeSquintRight=.72, browDownLeft=.6, browDownRight=.6, mouthStretchLeft=.45, mouthStretchRight=.45, cheekSquintLeft=.4, cheekSquintRight=.4, noseSneerLeft=.25, noseSneerRight=.25, mouthClose=.0)
     y = go(P, k, n, u0=.2, slow=.35, v=VMAX); c = Cam(80, 2.8); sc = bpy.context.scene; hb = P.rig.pose.bones['head']; pos = []
     for f in range(0, n + 2): sc.frame_set(f); p = P.rig.matrix_world @ hb.matrix @ hb.bone.matrix_local.inverted() @ (P.body.matrix_parent_inverse @ P.body.matrix_basis @ E); pos.append(V((p.x, p.y - y(f), p.z)))
     m = sum(pos, V()) / len(pos)
@@ -228,12 +228,12 @@ def s8a(n):   # a real sprinter lands: five times body weight
     fa = next(f for f in range(n) if U[f] >= a); fe = next((f for f in range(n) if U[f] >= b), n); print('LAND', fa, 'OFF', fe); c = Cam(35, 4); ar = fx.arrow('force', RED, .45, .062); tag = Tag(c, '5x BODY WEIGHT', .165, YEL, max(fa + 6, 50), font=world.FONT); gm = mat('crumb', (.30, .06, .035), .8); fx.debris('crumb', 260, (.61, 0, .004), fa, gm, (.3, 2.2), (.4, 2.2), .6, (.001, .0045), slow=.22, seed=5, spot=.05)
     for f in range(0, n + 2):
         g = ease(f, fa, fa + 9) * (1 + .03 * math.sin(f * .7)) * (1 - ease(f, fe - 4, fe + 3)) * .68; key(ar, f, location=(.34, -.32, g + .01), scale=(1, 1, max(g, .001)) if g > .01 else (0, 0, 0)); t = ease(f / n); d = .6 * (by[f] - by[fa])
-        c.key(f, (3.5 - .55 * t, -2.35 + .3 * t + d, .55), (.56, .02 + d, .98 - .10 * t), focus=(.7, by[f] - by[fa], .7), shake=.012); cam_at(c, f); tag.key(f, c.now @ V((0, 1.02, -3.0)))
+        c.key(f, (3.5 - .55 * t, -2.35 + .3 * t + d, .55), (.56, .02 + d, .98 + .10 * t), focus=(.7, by[f] - by[fa], .7), shake=.012); cam_at(c, f); tag.key(f, c.now @ V((0, 1.15, -3.0)))
     done(L)
 
 
 def s8b(n):   # the same run without skin: which muscles take it
-    sky(az=-52); world.highway(-420, 120, 9, (-120, 30), (-120, 30)); P, k = runner('muscle', wind=0, shoes='muscle'); sl = .30; y = go(P, k, n, slow=sl, u0=.52); c = Cam(37, 4); sc = bpy.context.scene; T = Tag(c, 'THIGH', .084, YEL, 5, font=world.FONT); C = Tag(c, 'CALF', .084, YEL, 14, font=world.FONT); st = mat('lead', (1, 1, 1), .5, Emission_Color=(1, 1, 1, 1), Emission_Strength=1.); st['haze'] = 1; ln = [tube('lead', (0, 0, 0), (0, 0, 1), .0045, st, 8) for _ in range(2)]
+    sky(az=-52); world.highway(-420, 120, 9, (-120, 30), (-120, 30)); P, k = runner('muscle', wind=0, shoes='muscle'); sl = .30; y = go(P, k, n, slow=sl, u0=.52); c = Cam(37, 4); sc = bpy.context.scene; T = Tag(c, 'THIGH', .10, YEL, 5, font=world.FONT); C = Tag(c, 'CALF', .10, YEL, 14, font=world.FONT); st = mat('lead', (1, 1, 1), .5, Emission_Color=(1, 1, 1, 1), Emission_Strength=1.); st['haze'] = 1; ln = [tube('lead', (0, 0, 0), (0, 0, 1), .0045, st, 8) for _ in range(2)]
     for l in ln: l.visible_shadow = False; l.rotation_mode = 'QUATERNION'
     pt = []
     for f in range(0, n + 2): sc.frame_set(f); W = P.rig.matrix_world; b = P.rig.pose.bones; pt.append((W @ b['upperleg01.L'].head.lerp(b['upperleg01.L'].tail, .55), W @ b['lowerleg01.L'].head.lerp(b['lowerleg01.L'].tail, .3)))
@@ -275,9 +275,9 @@ def s9a(n):
 def s9b(n):   # it stops only after 140 metres
     sky(az=-58); world.highway(-260, 160, 11, (-190, 60), (-172, 30)); c = Cam(33, 6); T = 1.52; D = 13.2; v0 = 2 * D / T; y, pf = brake(n, 0, -140 + 2.2 + D, v0, v0 / T, c, 2, 5, (.15, .4)); w = paint_mat('mark', (.95, .80, .10), .30); z = .008
     for d in range(10, 141, 10): quads('m', [(-1.75, 1.75, -d - .11, -d + .11)], z, w)
-    for d in (50, 100, 120, 130): text(f'{d} m', 1.5, w, (3.6, -d + .1, z), extrude=0, font=world.FONT)
+    for d in (50, 100, 120, 130): text(f'{d} m', 1.15, w, (3.25, -d + .1, z), extrude=0, font=world.FONT)
     text('140 m', 1.75, w, (0, -141.6, z), extrude=0, font=world.FONT)
-    for f in range(0, n + 2): t = ease(f / n); c.key(f, (5.4 - 1.2 * t, -153.5 + 2.2 * t, 4.4 + 1.4 * t), (.35, -138.5 + .5 * t, .1), focus=(0, max(y(f), -140) if y(f) < -128 else -134, .7), shake=.05); pf.key(f)
+    for f in range(0, n + 2): t = ease(f / n); c.key(f, (5.4 - 1.2 * t, -153.5 + 2.2 * t, 4.4 + 1.4 * t), (.75, -138.5 + .5 * t, .1), focus=(0, max(y(f), -140) if y(f) < -128 else -134, .7), shake=.05); pf.key(f)
     done()
 
 

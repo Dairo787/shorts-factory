@@ -124,7 +124,7 @@ def ground(name, tex, size=3., tint=(1, 1, 1), var=.35, bump=.02, rough=1., seco
     c = g.mix(1, c, (*tint, 1), 'MULTIPLY'); v = g.math('MULTIPLY_ADD', big, 2 * var, 1 - var); c = g.vmath('SCALE', c, scale=v)
     r = g.math('MULTIPLY', r, rough, clamp=True)
     if extra: c, r = extra(g, pos, c, r)
-    g.put(p.inputs['Base Color'], c); g.put(p.inputs['Roughness'], r); g.put(p.inputs['Normal'], g.bump(h, 1, bump)); p.inputs['Specular IOR Level'].default_value = .35
+    g.put(p.inputs['Base Color'], c); g.put(p.inputs['Roughness'], r); g.put(p.inputs['Normal'], g.bump(h, 1, bump)); p.inputs['Specular IOR Level'].default_value = .03 if 'grass' in tex else .35   # grass has no pale sheen at low angles
     return m
 
 
@@ -464,7 +464,7 @@ class Person:
         for o in s.parts: o.hide_viewport = on
 
 
-def flutter(o, amp=.012, scale=9, freq=7, loose=.004, weight=None, stream=.6, slow=1., wind=(0, 1, 0), fold=.004):
+def flutter(o, amp=.012, scale=9, freq=7, loose=.004, weight=None, stream=.6, slow=1., wind=(0, 1, 0), fold=.004, detail=2, stretch=(1, 1, 1)):
     """Wind on cloth or skin: ripples run along the wind, strongest where weight(rest position) is high. loose = overall
     puff in metres, fold = still wrinkles. Pure function of time, so frames can be rendered in any order."""
     o.add_rest_position_attribute = True; n = len(o.data.vertices); c = coords(o); w = np.ones(n) if weight is None else weight if isinstance(weight, np.ndarray) else np.array([weight(V(p)) for p in c]); vg = o.vertex_groups.get('wind') or o.vertex_groups.new(name='wind')
@@ -472,7 +472,7 @@ def flutter(o, amp=.012, scale=9, freq=7, loose=.004, weight=None, stream=.6, sl
     ng = bpy.data.node_groups.new('wind', 'GeometryNodeTree'); ng.interface.new_socket('G', in_out='INPUT', socket_type='NodeSocketGeometry'); ng.interface.new_socket('G', in_out='OUTPUT', socket_type='NodeSocketGeometry'); g = G(ng)
     gi, go = g.n('NodeGroupInput'), g.n('NodeGroupOutput'); at = lambda k, t: (lambda x: (setattr(x.inputs[0], 'default_value', k), x.outputs[0])[1])(g.n('GeometryNodeInputNamedAttribute', data_type=t))
     P, w_ = at('rest_position', 'FLOAT_VECTOR'), at('wind', 'FLOAT'); T = g.math('MULTIPLY', g.n('GeometryNodeInputSceneTime').outputs[0], slow); wd = V(wind).normalized()
-    drift = g.vmath('SCALE', tuple(-wd * stream), scale=T); mv = g.vmath('ADD', P, drift); a = g.noise(mv, scale, 2, .45, g.math('MULTIPLY', T, freq)); b = g.noise(P, scale * 1.7, 3, .55)
+    drift = g.vmath('SCALE', tuple(-wd * stream), scale=T); mv = g.vmath('MULTIPLY', g.vmath('ADD', P, drift), stretch); a = g.noise(mv, scale, detail, .45, g.math('MULTIPLY', T, freq)); b = g.noise(P, scale * 1.7, 3, .55)
     N = g.n('GeometryNodeInputNormal').outputs[0]; s1 = g.math('MULTIPLY', g.math('SUBTRACT', a.outputs[0], .5), 2 * amp * 2.2); s2 = g.math('MULTIPLY', g.math('SUBTRACT', b.outputs[0], .35), fold * 2)
     k = g.math('ADD', g.math('MULTIPLY', w_, g.math('ADD', s1, loose)), s2); off = g.vmath('SCALE', N, scale=k); back = g.vmath('SCALE', tuple(wd), scale=g.math('MULTIPLY', w_, g.math('MULTIPLY', a.outputs[0], amp)))
     sp = g.n('GeometryNodeSetPosition'); g.put(sp.inputs['Geometry'], gi.outputs[0]); g.put(sp.inputs['Offset'], g.vmath('ADD', off, back)); g.put(go.inputs[0], sp.outputs[0])
