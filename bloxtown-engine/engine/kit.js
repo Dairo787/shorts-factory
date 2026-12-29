@@ -357,10 +357,16 @@ function __done() {
     if (!CAMS.includes(move)) fail(`unknown camera "${move}" (have: ${CAMS.join(', ')})`);
     const things = [], on = [].concat(c.on ?? []);
     let subj = on.filter((x) => x.isPerson).map((h) => people.find((p) => p.h === h) || fail(`cam.on: ${h.id} is not in this shot`));
+    // a thing's own size, so a tall prop a story built itself is not cut
+    const addThing = (th, x, y, z) => { const g = th.in(set), b = new THREE.Box3().setFromObject(g), o_ = g.getWorldPosition(V()), k = b.isEmpty() ? 1.3 : null;
+      const r = k ?? Math.max(.6, o_.x - b.min.x, b.max.x - o_.x), lo = k ? 0 : b.min.y - o_.y, hi = k ? 2.6 : b.max.y - o_.y;
+      things.push([V(x - r, y + lo, z), V(x + r, y + lo, z), V(x, y + hi, z)]); };
     for (const th of on.filter((x) => x.isThing)) { const it = (o.with || []).find((w_) => w_.thing === th), holder = people.find((p) => p.spec.hold === th || p.spec.wear === th);
-      const at_ = it && it.at ? where(pl, it.at) : holder ? { ...holder.a, y: holder.y + 2.4 * holder.sc, z: holder.a.z + 1.2 } : null; if (!at_) fail('cam.on: that thing is not in this shot');
-      const y = it?.y ?? at_.y, r = 1.3 * th.scale; things.push([V(at_.x - r, y, at_.z), V(at_.x + r, y, at_.z), V(at_.x, y + 2 * r, at_.z)]); }
-    if (!subj.length && !things.length) subj = people;
+      const at_ = it ? (it.at ? where(pl, it.at) : it.to?.isPerson ? null : where(pl, it.to)) : holder ? { ...holder.a, y: holder.y + 2.4 * holder.sc, z: holder.a.z + 1.2 } : null; if (!at_) fail('cam.on: that thing is not in this shot');
+      addThing(th, at_.x, it?.y ?? at_.y, at_.z); }
+    // what a shot lists is on screen: its things are framed with its people (a flying thing where it lands)
+    if (!on.length) for (const it of o.with || []) { if (!it.thing || it.hidden || it.to?.isPerson) continue; const a_ = where(pl, it.at ?? it.to); addThing(it.thing, a_.x, it.y ?? a_.y, a_.z); }
+    if (!on.length || (!subj.length && !things.length)) subj = people;
     if (!subj.length && !things.length) things.push([V(-6, 0, -2), V(6, 0, -2), V(0, 8, -4)]);        // an empty place: show it
     const size = c.size ?? (things.length && !subj.length ? 'close' : !subj.length ? 'wide' : subj.length > 2 ? 'full' : subj.some((p) => p.v.move || p.v.fall || p.v.lie) ? 'full' : 'medium');
     const sz = SIZES[size] || fail(`unknown size "${size}" (have: ${names(SIZES)})`), fov = c.fov ?? sz.fov;
@@ -390,7 +396,7 @@ function __done() {
       if (lk?.isPerson) { const x = people.find((y) => y.h === lk); if (x) target = [x.a.x, x.a.z, headY(x)]; } else if (lk && lk !== 'camera') { const sp = where(pl, lk); target = [sp.x, sp.z, 3]; }
       else if (!lk && people.length > 1) { const rest = people.filter((x) => x !== p); target = [rest.reduce((n, x) => n + x.a.x, 0) / rest.length, rest.reduce((n, x) => n + x.a.z, 0) / rest.length, null]; }
       let face = p.a.yaw ?? yaw0;
-      if (target) { const to = Math.atan2(target[0] - p.a.x, target[1] - p.a.z) / DEG, rel = ((to - yaw0 + 540) % 360) - 180; face = yaw0 + clamp(rel, -55, 55) * (lk ? 1 : .6); if (target[2] !== null && Math.abs(rel) < 85) p.lookAt = [target[0], target[2], target[1]]; }
+      if (target) { const to = Math.atan2(target[0] - p.a.x, target[1] - p.a.z) / DEG, rel = ((to - yaw0 + 540) % 360) - 180, turn = size === 'close' ? 28 : 55; face = yaw0 + clamp(rel, -turn, turn) * (lk ? 1 : .6); if (target[2] !== null && Math.abs(rel) < 85 && size !== 'close') p.lookAt = [target[0], target[2], target[1]]; }
       p.face = face;
     }
     // ---- sounds that follow from the actions
@@ -464,9 +470,8 @@ function __done() {
     for (const it of o.with || []) if (it.drop) { const tt = t0 + (it.delay ?? 0) + Math.sqrt(it.drop / 30); if (tt < t0 + dur - .03) snd(tt, 'thud', { db: -11, on: 'thing drops' }); }
     // ---- the camera
     const still = best.cam;
-    const cam = (t, u) => {
-      let f = still;
-      if (tracking) { const p = frame(ptsAt([t]), signs, sz, yaw0, pit, fov); f = p; }
+    const view = (still, yaw, pitch) => (t, u) => {
+      const f = tracking ? frame(ptsAt([t]), signs, sz, yaw, pitch, fov) : still;
       const p = f.pos.clone(), l = f.look.clone(), d = p.clone().sub(l); const e = EASE.io(u), q_ = EASE.out(u);
       let fv = f.fov;
       if (move === 'push' || move === 'over') d.multiplyScalar(1.13 - .13 * q_); else if (move === 'pull') d.multiplyScalar(1 + .15 * q_);
@@ -478,7 +483,11 @@ function __done() {
       p.copy(l).add(d); p.y = Math.max(.7, p.y);
       return { p: [p.x, p.y, p.z], l: [l.x, l.y, l.z], fov: fv };
     };
-    rows.push({ t: t0, set, look, tag: s.tag, cam, act, weather: s.weather });
+    rows.push({ t: t0, set, look, tag: s.tag, cam: view(still, yaw0, pit), act, weather: s.weather });
+    // the video runs on after the last word (whole bars of the song), which a writer cannot time: a long last shot gets a
+    // second view of the same moment
+    if (s === SHOTS.at(-1) && dur > 4.5) { const yaw = clamp(yaw0 + (yaw0 > 0 ? -30 : 30), -lim, lim);
+      rows.push({ t: t0 + dur * .55, set, look, tag: s.tag, cam: view(frame(whole, signs, sz, yaw, pit + 8, fov), yaw, pit + 8), act, weather: s.weather }); }
   }
   for (const r of rows) S(r.t, r.set, r.look, { tag: r.tag, cam: r.cam, act: r.act, weather: r.weather });
   window.__kit = { shots: rows.map((r) => ({ t: r.t, set: r.set, look: r.look })) };
