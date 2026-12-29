@@ -1,0 +1,14 @@
+Twenty years of drilling made the deepest hole on Earth. How deep did it really get?
+
+Sources:
+Lobanov, K. V., Chicherov, M. V. & Sharov, N. V. (2021), "The 50th Anniversary of the Start of Drilling the Kola Superdeep Well", Arktika i Sever 44: 267-284, DOI 10.37482/issn2221-2698.2021.44.267 (begun May 1970 in Arctic Russia; 12,262 m; 180 °C at 10 km and 212 °C at about 12 km instead of the expected 120 °C; cracked rock soaked with mineralised water at 9-12 km; drilling stopped in 1992; not surpassed since): https://www.arcticandnorth.ru/upload/iblock/df4/267_284.pdf
+S. Stierwalt, "How Deep Is the Deepest Hole in the World?", Scientific American (2020) (12,262 m; about 23 cm wide; about 20 years; almost twice as hot as predicted; stopped in 1992): https://www.scientificamerican.com/article/how-deep-is-the-deepest-hole-in-the-world/
+EarthDate, "Kola Superdeep" (about 20 years; 23 cm; expected 100 °C, found 180 °C; deeper than Challenger Deep; fractured rock filled with hot mineralised water at about 7 km; only part of the way through the crust): https://www.earthdate.org/episodes/kola-superdeep
+Guinness World Records, "Deepest penetration into the Earth's crust" (bottom rock about 210 °C): https://www.guinnessworldrecords.com/world-records/66177-deepest-penetration-into-the-earths-crust
+L. Gedney, "The World's Deepest Hole", Alaska Science Forum, University of Alaska Fairbanks Geophysical Institute (1985): https://gi.alaska.edu/alaska-science-forum/worlds-deepest-hole
+NOAA Ocean Service, "How deep is the ocean?" (Challenger Deep about 10,935 m): https://oceanservice.noaa.gov/facts/oceandepth.html
+NASA Science, "Earth: Facts" (crust on land about 30 km deep on average; the mantle lies between the crust and the outer core; inner core 1,221 km radius; outer core 2,300 km thick): https://science.nasa.gov/earth/facts/
+NASA NSSDCA, Earth Fact Sheet (mean radius 6,371 km): https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
+"0.19%": 12.262 km / 6,371 km = 0.19% of the way to the centre.
+"Less than a millimetre on a one-metre Earth": 12.262 km / 12,742 km (Earth's mean diameter) x 1,000 mm = 0.96 mm.
+The depth bars (hole vs ocean trench) and the person beside the hole and the one-metre ball are drawn to scale; the crust's thickness in the crust scene and the cut-away Earth is schematic (sources give about 30 to 40 km); the cut-away's core rings follow NASA (inner core 1,221 km radius, outer core 2,300 km thick).

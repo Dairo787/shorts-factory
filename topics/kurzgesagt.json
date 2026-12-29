@@ -504,7 +504,7 @@
    "idea": "Compare the deepest boreholes with the thickness of Earth’s crust and the size of the planet. The payoff is the huge gap between human drilling power and the scale of Earth itself.",
    "hook": "How far have we actually drilled?",
    "subarea": "Earth / scale comparison",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -517,6 +517,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2026-12-29T15:04:48+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T15:25:01+00:00",
+     "status": "in_production",
+     "note": "video deepest-hole"
     }
    ]
   },
