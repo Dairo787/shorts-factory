@@ -200,6 +200,11 @@ def take(vd, seed):
     raw.unlink()
     (out / 'words.json').write_text(json.dumps(dict(words=words, lines=spans(words, lines)), indent=1))
     faults, joins = precheck.pause_faults(out / 'voice.wav', words)
+    # the publish check's own word test, on the finished file: a take with an added or wrong word is never kept
+    precheck.transcribe(out / 'voice.wav', out / 'heard.json'); nk._eng.pop('w', None)
+    missed = [f'script says "{x or "-"}", voice heard as "{y or "-"}"' for _, _, x, y in
+              precheck.confirmed(' '.join(lines), [t['text'] for t in json.loads((out / 'heard.json').read_text())['takes']])]
+    if missed: m['flags'].append('misheard'); m['score'] += 1; m['misheard'] = missed
     m.update(heard=h['text'], seed=seed, gen_s=round(gen, 1), rtf=round(gen / max(len(a) / SR, .1), 2), tempo=T,
              duration=round(len(full) / SR / T, 2), faults=faults, clean=not faults and not m['flags'], joins=joins)
     (out / 'take.json').write_text(json.dumps(m, indent=1))
