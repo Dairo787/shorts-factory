@@ -28,7 +28,7 @@ The owner judges consistency through the whole video, not the best frame.
 | Clothes looked cheap | puffy sleeves, jagged pack | fitted sport clothes; stuffed, rounded packs with straps |
 
 ## Look settings (one place: `cinema/lib.py`)
-Cycles, AgX with medium-high contrast, light bloom, a trace of lens fringe, soft vignette and fine grain. Captions: Montserrat bold white, 1 to 3 words, below the middle. Voice loudest (about -15 LUFS), recorded CC0 effects only, no music.
+Cycles, AgX with medium-high contrast, light bloom, a trace of lens fringe, soft vignette, fine grain and one mild colour lift for the whole video (`grade` in `edit.py`), never a different grade per shot. Captions: Montserrat bold white, 1 to 3 words, below the middle. Voice loudest (about -15 LUFS), recorded CC0 effects only, no music.
 
 ## Checks before a full render
 | Check | How |
@@ -37,7 +37,7 @@ Cycles, AgX with medium-high contrast, light bloom, a trace of lens fringe, soft
 | Feet on the ground | `Person.ground` prints the lowest shoe point over a stride |
 | Movement | `every4` frames of a shot, looked at as a strip |
 | Missing pictures | `render.py` stops when a texture is not found |
-| Black, frozen or flashing frames, missing frames | `video/<name>/edit.py` on every frame |
+| Black, frozen or flashing frames, missing frames | `video/<name>/edit.py` on every frame; look at each reported frame, a sign or car passing the lens is reported too |
 | Clipping, floating, cut-off labels, dull shots | looked at by eye on a contact sheet of the whole video, next to the last video |
 
 A shot that fails is fixed and rendered again. Quality is never lowered to save time.
@@ -55,5 +55,7 @@ A shot that fails is fixed and rendered again. Quality is never lowered to save 
 
 ## Production
 Everything heavy runs on free cloud machines from the `zany-cinema` branch; the MacBook only edits code and cuts the
-final video. Any machine can render any frame, so a failed part is simply run again. Models with a licence that needs a
+final video. Any machine can render any frame, so a failed part is simply run again.
+Measured on the first video (980 frames, 864x1536, 32 samples, scaled up to 1080x1920): 154 seconds per frame on average, about 42 machine-hours,
+about 4.5 hours of waiting. Free machines are sometimes stopped by GitHub in the middle of a part; `gather.sh` lists what is missing. Models with a licence that needs a
 name (CC BY) are credited in the video description: see `credits.py`.
