@@ -1470,7 +1470,7 @@
    "idea": "One selfish millionaire tries to cheat the system.",
    "hook": "In this town, Your House Gets Bigger Every Time You Help Someone.",
    "subarea": "money and competition",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1516,6 +1516,16 @@
      "at": "2026-12-29T12:28:04+00:00",
      "status": "unused",
      "note": "restored 2026-12-29: rejected only by the old over-strict cold read"
+    },
+    {
+     "at": "2026-12-29T18:08:20+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T18:23:42+00:00",
+     "status": "in_production",
+     "note": "video help-house"
     }
    ]
   },
