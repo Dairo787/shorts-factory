@@ -29,6 +29,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/cache/restore@v4
         with: { path: ~/cinema, key: "cinema-${{ hashFiles('cinema/assets.json', 'cinema/fetch.py') }}", fail-on-cache-miss: true }
+      - uses: actions/checkout@v4   # characters live in the private assets repo, on their own branch
+        with: { repository: Dairo787/shorts-factory-assets, ref: zany-cinema, ssh-key: '${{ secrets.ASSETS_DEPLOY_KEY }}', path: .private, persist-credentials: false }
+      - run: mv .private/people people && rm -rf .private
       - run: sudo apt-get update -q >/dev/null; sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 >/dev/null
       - run: bash cinema/run.sh "${{ needs.assets.outputs.what }}" "${{ matrix.part }}"
       - uses: actions/upload-artifact@v4
