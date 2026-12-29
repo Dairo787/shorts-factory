@@ -1,0 +1,405 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 5,
+ "takes": [
+  {
+   "dur": 61.927,
+   "wps": 4.05,
+   "wer": 0.008,
+   "gap": 0.78,
+   "runon": [
+    "their backpacks too. Soon I",
+    "kid in school. Every morning"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6799999999999999,
+   "heard": "In this town, nobody is allowed to say no to anyone, try to say no, and boom, your mouth says yes instead. I am the nicest kid at school, so everyone asks me for favors. My best friend Leo asked me to carry his backpack, and I had to say yes. Then 11 more kids asked me to carry their backpacks too. Shuna was carrying 12 backpacks to school every morning, and I could barely walk. And the scariest kid asking me for things was Max, the biggest kid in school every morning that week. he asked me for my lunch and my mouth said yes, then Leo told me something I had never thought of. He said Max can't say no either, so ask him for something.\" So I walked up to Max and asked him to carry all 12 backpacks for me. Max tried to say no, but his mouth said yes, then I asked him to buy me lunch every day for a week and he had to say yes again. But then Max asked me a question and he looked really nervous. He asked will you be my friend? He told me he only took my lunch because he was too shy to ask that. So I said yes and this time I really meant it. Now Max still carries the backpacks but I share my lunch with him because I want to. So tell me, what would you ask for if nobody could say no?",
+   "seed": 1000,
+   "gen_s": 306.9,
+   "rtf": 4.96,
+   "tempo": 0.92,
+   "duration": 68.34,
+   "faults": [
+    "sentences run together: 'too. Soon' at 17.83 s, pause 20 ms (min 30)",
+    "hard pause inside a sentence: 'Soon I' at 18.18 s, 360 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.642,
+   "wps": 4.14,
+   "wer": 0.02,
+   "gap": 0.72,
+   "runon": [
+    "says yes instead. I am",
+    "their backpacks too. Soon I",
+    "looked really nervous. He asked,",
+    "really meant it. Now Max"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.4,
+   "heard": "In this town, nobody is allowed to say no to anyone, try to say no, and boom, your mouth says yes instead. I'm the nicest kid at school, so everyone asked me for favors. My best friend Leo asked me to carry his backpack, and I had to say yes. Then 11 more kids asked me to carry their backpacks too. Shun I was carrying 12 backpacks to school every morning, and I could barely walk, and the scariest kid asking me for things was Max the biggest kid in school. Every morning that week, he asked me for my lunch, and my mouth said yes. Yes? Then Leo told me something I had never thought of. He said Max can't say no either, so ask him for something. So I walked up to Max and asked him to carry all 12 backpacks for me. Max tried to say no, but his mouth said yes. Then I asked him to buy me lunch every day for a week, and he had to say yes again. But then Max asked me a question, and he looked really nervous, he asked, Will you be my friend? He told me he only took my lunch because he was too shy to ask that. So I said yes, and this time I really meant it. Now, Max still carries the backpacks, but I share my lunch with him because I want to. So tell me, what would you ask for if nobody could say no?",
+   "seed": 1001,
+   "gen_s": 466.8,
+   "rtf": 7.7,
+   "tempo": 0.92,
+   "duration": 66.95,
+   "faults": [
+    "sentences run together: 'nervous. He' at 51.11 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 6.99 s, 360 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.025,
+   "wps": 4.05,
+   "wer": 0.004,
+   "gap": 0.6,
+   "runon": [
+    "really meant it. Now Max"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.33999999999999997,
+   "heard": "In this town, nobody is allowed to say no to anyone. Try to say no, and boom, your mouth says yes instead. I am the nicest kid at school, so everyone asks me for favors. My best friend Leo asked me to carry his backpack, and I had to say yes. Then 11 more kids asked me to carry their backpacks too. Soon I was carrying 12 backpacks to school every morning, and I could barely walk. And the scariest kid asking me for things was Max, the biggest kid in school. Every morning that week he asked me for my lunch, and my mouth said yes. Yes, then Leo told me something I had never thought of. He said Max can't say no either, so ask him for something. So I walked up to Max and asked him to carry all 12 backpacks for me. Max tried to say no, but his mouth said yes, then I asked him to buy me lunch every day for a week, and he had to say yes again. But then Max asked me a question and he looked really nervous. He asked, Will you be my friend? He told me he only took my lunch because he was too shy to ask that. So I said yes, and this time I really meant it. Now, Max still carries the backpacks, but I share my lunch with him because I want to. So tell me, what would you ask for if nobody could say no?",
+   "seed": 1002,
+   "gen_s": 555.6,
+   "rtf": 8.96,
+   "tempo": 0.92,
+   "duration": 68.45,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 61.369,
+   "wps": 4.09,
+   "wer": 0.02,
+   "gap": 0.72,
+   "runon": [
+    "says yes instead. I am",
+    "their backpacks too. Soon I",
+    "could barely walk. And the",
+    "looked really nervous. He asked,",
+    "I want to. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.7,
+   "heard": "In this town, nobody is allowed to say no to anyone? Try to say no and boom, your mouth says yes instead. I'm the nicest kid at school, so everyone asks me for favors. My best friend Leo asked me to carry his backpack and I had to say yes. Then 11 more kids asked me to carry their backpacks too. Shun I was carrying 12 backpacks to school every morning and I could barely walk and the scariest kid asking me for things was Max, the biggest kid in school. Every morning that week, he asked me for my lunch and my mouth said yes. Yes. Then Leo told me something I had never thought of. He said, Max can't say no either, so ask him for something. So I walked up to Max and asked him to carry all 12 backpacks for me. Max tried to say no, but his mouth said yes. Then I asked him to buy me lunch every day for a week. And he had to say yes again. But then Max asked me a question and he looked really nervous. He asked, Will you be my friend? He told me he only took my lunch because he was too shy to ask that. So I said yes, and this time I really meant it. Now Max still carries the backpacks, but I share my lunch with him because I want So tell me, what would you ask for if nobody could say no?",
+   "seed": 1003,
+   "gen_s": 532.0,
+   "rtf": 8.67,
+   "tempo": 0.92,
+   "duration": 67.74,
+   "faults": [
+    "sentences run together: 'nervous. He' at 50.63 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 6.82 s, 460 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 59.711,
+   "wps": 4.2,
+   "wer": 0.008,
+   "gap": 0.7,
+   "runon": [
+    "their backpacks too. Soon I",
+    "I want to. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6799999999999999,
+   "heard": "In this town, nobody is allowed to say no to anyone. Try to say no, and boom, your mouth says yes instead. I am the nicest kid at school, so everyone asks me for favors. My best friend Leo asked me to carry his backpack and I had to say yes. Then 11 more kids asked me to carry their backpacks too. Shun I was carrying 12 backpacks to school every morning, and I could barely walk. And the scariest kid asking me for things was Max, the biggest kid in school. Every morning that week he asked me for my lunch and my mouth said yes. Yes, then Leo told me something I had never thought of. He said, Max can't say no either, so ask him for something. So I walked up to Max and asked him to carry all 12 backpacks for me. Max tried to say no, but his mouth said yes, then I asked him to buy me lunch every day for a week and he had to say yes again. But then Max asked me a question and he looked really nervous. He asked, Will you be my friend? He told me he only took my lunch because he was too shy to ask that. So I said yes, and this time I really meant it. Now Max still carries the backpacks, but I share my lunch with him because I want to. So tell me, what would you ask for if nobody could say no?",
+   "seed": 1004,
+   "gen_s": 506.4,
+   "rtf": 8.48,
+   "tempo": 0.92,
+   "duration": 65.94,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 61.475,
+   "wps": 4.08,
+   "wer": 0.004,
+   "gap": 0.62,
+   "runon": [
+    "their backpacks too. Soon I",
+    "kid in school. Every morning",
+    "never thought of. He said,",
+    "I want to. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.24,
+   "heard": "In this town, nobody is allowed to say no to anyone. Try to say no and boom, your mouth says yes instead. I am the nicest kid at school, so everyone asks me for favors. My best friend Leo asked me to carry his backpack and I had to say yes. Then 11 more kids asked me to carry their backpacks too. Shun I was carrying 12 backpacks to school every morning and I could barely walk. And the scariest kid asking me for things was Max, the biggest kid in school every morning that week. He asked me for my lunch and my mouth said yes. Then Leo told me something I had never thought of. He said Max can't say no either, so ask him for something. So I walked up to Max and asked him to carry all 12 backpacks for me. Max tried to say no, but his mouth said yes. Then I asked him to buy me lunch every day for a week, and he had to say yes again, but then Max asked me a question, and he looked really nervous. He asked, will you be my friend? He told me he only took my lunch because he was too shy to ask that. So I said yes, and this time I really meant it. Now Max still carries the backpacks, but I share my lunch with him because I want to. So tell me, what would you ask for if nobody could say no?",
+   "seed": 1005,
+   "gen_s": 504.4,
+   "rtf": 8.21,
+   "tempo": 0.92,
+   "duration": 67.85,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 60.004,
+   "wps": 4.18,
+   "wer": 0.004,
+   "gap": 0.78,
+   "runon": [
+    "never thought of. He said,",
+    "backpacks for me. Max tried",
+    "say yes again. But then",
+    "really meant it. Now Max",
+    "I want to. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.54,
+   "heard": "In this town, nobody is allowed to say no to anyone. Try to say no and boom, your mouth says yes instead. I am the nicest kid at school, so everyone asked me for favors. My best friend Leo asked me to carry his backpack and I had to say yes. Then 11 more kids asked me to carry their backpacks too. Soon I was carrying 12 backpacks to school every morning and I could barely walk. And the scariest kid asking me for things was Max, the biggest kid in school. Every morning that week he asked me for my lunch and my mouth said yes. Then Leo told me something I had never thought of. He said Max can't say no either. So ask him for something. So I walked up to Max and asked him to carry all 12 backpacks for me Max tried to say no, but his mouth said yes Then I asked him to buy me lunch every day for a week and he had to say yes again But then Max asked me a question and he looked really nervous. He asked will you be my friend? He told me he only took my lunch because he was too shy to ask that So I said yes and this time I really meant it now Max still carries the backpacks But I share my lunch with him because I want to so tell me what would you ask for if nobody could say no",
+   "seed": 1006,
+   "gen_s": 432.3,
+   "rtf": 7.2,
+   "tempo": 0.92,
+   "duration": 66.25,
+   "faults": [
+    "sentences run together: 'again. But' at 45.39 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.22,
+   "wps": 4.03,
+   "wer": 0.004,
+   "gap": 0.76,
+   "runon": [
+    "kid in school. Every morning"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.33999999999999997,
+   "heard": "In this town, nobody is allowed to say no to anyone. Try to say no and boom, your mouth says yes instead. I am the nicest kid at school, so everyone asks me for favors. My best friend Leo asked me to carry his backpack, and I had to say yes. Then 11 more kids asked me to carry their backpacks too. Soon, I was carrying 12 backpacks to school every morning, and I could barely walk, and the scariest kid asking me for things was Max, the biggest kid in school every morning that week he asked me for my lunch. lunch, and my mouth said yes, then Leo told me something I had never thought of. He said, Max can't say no either, so ask him for something. So I walked up to Max and asked him to carry all 12 backpacks for me. Max tried to say no, but his mouth said yes, then I asked him to buy me lunch every day for a week, and he had to say yes again. But then Max asked me a question, and he looked really nervous. He asked, will you be my friend? He told me he only took my lunch because he was too shy to ask that. So I said yes, and this time I really meant it. Now Max still carries the backpacks, but I share my lunch with him because I want to. So tell me, what would you ask for if nobody could say no?",
+   "seed": 1007,
+   "gen_s": 356.7,
+   "rtf": 5.73,
+   "tempo": 0.922,
+   "duration": 68.51,
+   "faults": [
+    "sentences run together: 'school. Every' at 27.01 s, pause 20 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 58.585,
+   "wps": 4.28,
+   "wer": 0.008,
+   "gap": 0.48,
+   "runon": [
+    "looked really nervous. He asked,",
+    "I want to. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6799999999999999,
+   "heard": "In this town, nobody is allowed to say no to anyone. Try to say no, and boom, your mouth says yes instead. I am the nicest kid at school, so everyone asked me for favors. My best friend Leo asked me to carry his backpack, and I had to say yes. Then 11 more kids asked me to carry their backpacks too. Soon, I was carrying 12 backpacks to school every morning, and I could barely walk, and the scariest kid asking me for things was Max, the biggest kid in school, every morning that week he asked me for my lunch, and my mouth said yes. Yes. Then Leo told me something I had never thought of. He said, Max can't say no either. So ask him for something. So I walked up to Max and asked him to carry all 12 backpacks for me. Max tried to say no, but his mouth said yes. Then I asked him to buy me lunch every day for a week and he had to say yes again. But then Max asked me a question and he looked really nervous. He asked, will you be my friend? He told me he only took my lunch because he was too shy to ask that. So I said yes and this time I really meant it. Now Max still carries the backpacks, but I share my lunch with him because I want to. So tell me, what would you ask for if nobody could say no?",
+   "seed": 1008,
+   "gen_s": 345.4,
+   "rtf": 5.9,
+   "tempo": 0.92,
+   "duration": 64.71,
+   "faults": [
+    "sentences run together: 'nervous. He' at 48.76 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.762,
+   "wps": 4.06,
+   "wer": 0.008,
+   "gap": 0.78,
+   "runon": [
+    "their backpacks too. Soon I",
+    "looked really nervous. He asked,",
+    "really meant it. Now Max"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.9799999999999999,
+   "heard": "In this town, nobody is allowed to say no to anyone. Try to say no, and boom, your mouth says yes instead. I am the nicest kid at school, so everyone asks me for favors. My best friend Leo asked me to carry his backpack, and I had to say yes. Then 11 more kids asked me to carry their backpacks too. Shun I was carrying 12 backpacks to school every morning, and I could barely walk, and the scariest kid asking me for things was Max, the biggest kid in school. Every morning that week, he asked me for my lunch, and my mouth said yes. Yes. Then Leo told me something I had never thought of. He said, Max can't say no either. So ask him for something. So I walked up to Max and asked him to carry all 12 backpacks for me. Max tried to say no, but his mouth said yes. Then I asked him to buy me lunch every day for a week and he had to say yes again. But then Max asked me a question and he looked really nervous. He asked, Will you be my friend? He told me he only took my lunch because he was too shy to ask that. So I said yes, and this time I really meant it. Now, Max still carries the backpacks, but I share my lunch with him because I want to. So tell me, what would you ask for if nobody could say no?",
+   "seed": 1009,
+   "gen_s": 324.5,
+   "rtf": 5.25,
+   "tempo": 0.92,
+   "duration": 68.16,
+   "faults": [
+    "sentences run together: 'too. Soon' at 17.76 s, pause 20 ms (min 30)",
+    "sentences run together: 'nervous. He' at 51.52 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 58.706,
+   "wps": 4.28,
+   "wer": 0.004,
+   "gap": 0.48,
+   "runon": [
+    "I want to. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.33999999999999997,
+   "heard": "In this town, nobody is allowed to say no to anyone. Try to say no, and boom, your mouth says yes instead. I am the nicest kid at school, so everyone asks me for favors. My best friend Leo asked me to carry his backpack, and I had to say yes. Then 11 more kids asked me to carry their backpacks too. Soon I was carrying 12 backpacks to school every morning, and I could barely walk. And the scariest kid asking me for things was Max, the biggest kid in school. Every morning that week he asked me for my lunch, and my mouth said yes. ass. Then Leo told me something I had never thought of. He said Max can't say no either, so ask him for something. So I walked up to Max and asked him to carry all 12 backpacks for me. Max tried to say no but his mouth said yes, then I asked him to buy me lunch every day for a week and he had to say yes again. But then Max asked me a question and he looked really nervous. He asked, Will you be my friend? He told me he only took my lunch because he was too shy to ask that. So I said yes and this time I really meant it. Now Max still carries the backpacks, but I share my lunch with him because I want to so tell me, what would you ask for if nobody could say no?",
+   "seed": 1010,
+   "gen_s": 292.8,
+   "rtf": 4.99,
+   "tempo": 0.92,
+   "duration": 64.84,
+   "faults": [
+    "sentences run together: 'to. So' at 61.35 s, pause 20 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 57.619,
+   "wps": 4.36,
+   "wer": 0.012,
+   "gap": 0.7,
+   "runon": [
+    "says yes instead. I am",
+    "looked really nervous. He asked,",
+    "I want to. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.02,
+   "heard": "In this town, nobody is allowed to say no to anyone. Try to say no, and boom, your mouth says yes, instead. I'm the nicest kid at school, so everyone asked me for favors. My best friend Leo asked me to carry his backpack, and I had to say yes. Then 11 more kids asked me to carry their backpacks too. Soon I was carrying 12 backpacks to school every morning, and I could barely walk. And the scariest kid asking me for things was Max, the biggest kid in school. Every morning that week, he asked me for my lunch, and my mouth said yes. Then Leo told me something I had never thought of, he said. Max can't say no either, so ask him for something. So I walked up to Max and asked him to carry all 12 backpacks for me. Max tried to say no, but his mouth said yes. Then I asked him to buy me lunch every day for a week, and he had to say yes again. But then Max asked me a question, and he looked really nervous, he asked. Will you be my friend? He told me he only took my lunch because he was too shy to ask that. So I said yes, and this time I really meant it. Now Max still carries the backpacks, but I share my lunch with him because I want to. So tell me, what would you ask for if nobody could say no?",
+   "seed": 1011,
+   "gen_s": 593.2,
+   "rtf": 10.3,
+   "tempo": 0.92,
+   "duration": 63.66,
+   "faults": [
+    "sentences run together: 'nervous. He' at 47.44 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.585,
+   "wps": 4.08,
+   "wer": 0.004,
+   "gap": 0.7,
+   "runon": [
+    "mouth said yes. Then Leo",
+    "really meant it. Now Max"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.64,
+   "heard": "In this town, nobody is allowed to say no to anyone. Try to say no, and boom, your mouth says yes instead. I am the nicest kid at school, so everyone asked me for favors. My best friend Leo asked me to carry his backpack and I had to say yes. Then 11 more kids asked me to carry their backpacks too. Soon I was carrying 12 backpacks to school every morning and I could barely walk. And the scariest kid asking me for things was Max, the biggest kid in school? Every morning that week, he asked me for my lunch and my mouth said yes. Then Leo told me something I had never thought of. He said Max can't say no either, so ask him for something. So I walked up to Max and asked him to carry all 12 backpacks for me. Max tried to say no, but his mouth said yes, then I asked him to buy me lunch every day for a week and he had to say yes again. But then Max asked me a question and he looked really nervous. He asked will you be my friend? He told me he only took my lunch because he was too shy to ask that. So I said yes, and this time I really meant it. Now, Max still carries the backpacks, but I share my lunch with him because I want to, so tell me what would you ask for if nobody could say no?",
+   "seed": 1012,
+   "gen_s": 570.3,
+   "rtf": 9.26,
+   "tempo": 0.92,
+   "duration": 67.97,
+   "faults": [
+    "sentences run together: 'yes. Then' at 30.06 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.985,
+   "wps": 4.12,
+   "wer": 0.008,
+   "gap": 0.48,
+   "runon": [
+    "really meant it. Now Max"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.38,
+   "heard": "In this town, nobody is allowed to say no to anyone. Try to say no, and boom, your mouth says yes instead. I am the nicest kid at school, so everyone asked me for favors. My best friend Leo asked me to carry his backpack, and I had to say yes. Then 11 more kids asked me to carry their backpacks too. Soon I was carrying 12 backpacks to school every morning, and I could barely walk. And the scariest kid asking me for things was Max, the biggest kid in school. Every morning that week he asked me for my lunch and my mouth said yes. Yes. Then Leo told me something I had never thought of. He said, Max can't say no either. So ask him for something. So I walked up to Max and asked him to carry all 12 backpacks for me. Max tried to say no. But his mouth said yes, then I asked him to buy me lunch every day for a week. And he had to say yes again, but then Max asked me a question and he looked really nervous. He asked, Will you be my friend? He told me he only took my lunch because he was too shy to ask that. So I said yes and this time I really meant it. Now Max still carries the backpacks, but I share my lunch with him because I want to. So tell me, what would you ask for if nobody could say no?",
+   "seed": 1013,
+   "gen_s": 498.9,
+   "rtf": 8.18,
+   "tempo": 0.92,
+   "duration": 67.32,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 60.41,
+   "wps": 4.15,
+   "wer": 0.016,
+   "gap": 0.8,
+   "runon": [
+    "says yes instead. I am",
+    "could barely walk. And the",
+    "kid in school. Every morning",
+    "never thought of. He said,",
+    "mouth said yes. Then I",
+    "say yes again. But then"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.9599999999999997,
+   "heard": "In this town, nobody is allowed to say no to anyone. Try to say no, and boom, your mouth says yes instead. I'm the nicest kid at school, so everyone asked me for favors. My best friend Leo asked me to carry his backpack, and I had to say yes. Then 11 more kids asked me to carry their backpacks too. Soon I was carrying 12 backpacks to school every morning, and I could barely walk, and the scariest kid asking me for things was Max. The biggest kid in school every morning that week, he asked me for my lunch. And my mouth said yes. Then Leo told me something I had never thought of. he said Max can't say no either so ask him for something. So I walked up to Max and asked him to carry all 12 backpacks for me. Max tried to say no but his mouth said yes then I asked him to buy me lunch every day for a week and he had to say yes again but then Max asked me a question and he looked really nervous. He asked will you be my friend? He told me he only took my lunch because he was too shy to ask that. So I said yes and this time I really meant it. Now Max still carries the the backpacks but I share my lunch with him because I want to. So tell me what would you ask for if nobody could say no.",
+   "seed": 1014,
+   "gen_s": 358.4,
+   "rtf": 5.93,
+   "tempo": 0.92,
+   "duration": 66.7,
+   "faults": [
+    "sentences run together: 'yes. Then' at 42.13 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 7.04 s, 390 ms",
+    "hard pause inside a sentence: 'But then' at 46.39 s, 330 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 63.464,
+   "wps": 3.95,
+   "wer": 0.004,
+   "gap": 0.8,
+   "runon": [
+    "really meant it. Now Max"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.33999999999999997,
+   "heard": "In this town, nobody is allowed to say no to anyone. Try to say no. And boom, your mouth says yes instead. I am the nicest kid at school, so everyone asks me for favors. My best friend Leo asked me to carry his backpack, and I had to say yes. Then 11 more kids asked me to carry their backpacks too. Soon I was carrying 12 backpacks to school every morning, and I could barely walk. And the scariest kid asking me for things was Max, the biggest kid in school. Every morning that week he asked me for my lunch, and my mouth said yes. Yes, then Leo told me something I had never thought of. He said, Max can't say no either, so ask him for something. So I walked up to Max and asked him to carry all 12 backpacks for me. Max tried to say no, but his mouth said yes. Then I asked him to buy me lunch every day for a week, and he had to say yes again. But then Max asked me a question, and he looked really nervous. He asked, will you be my friend? He told me he only took my lunch because he was too shy to ask that. So I said yes, and this time I really meant it. Now, Max still carries the backpacks, but I share my lunch with him because I want to. So tell me, what would you ask for if nobody could say no?",
+   "seed": 1015,
+   "gen_s": 579.1,
+   "rtf": 9.12,
+   "tempo": 0.941,
+   "duration": 68.45,
+   "faults": [],
+   "clean": true
+  }
+ ],
+ "kept": 1002,
+ "tempo": 0.92,
+ "duration": 68.45,
+ "wps_overall": 3.67,
+ "flagged": []
+}
