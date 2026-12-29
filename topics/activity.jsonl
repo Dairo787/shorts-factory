@@ -1115,3 +1115,5 @@
 {"at": "2026-12-29T10:13:43+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0087 \"The Long Walk Home\" -> in_production", "topic": "dan-koe-0087"}
 {"at": "2026-12-29T10:04:31+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0013 \"What If The Sun Vanished For One Minute?\" -> reserved", "topic": "kurzgesagt-0013"}
 {"at": "2026-12-29T10:21:45+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0013 \"What If The Sun Vanished For One Minute?\" -> in_production", "topic": "kurzgesagt-0013"}
+{"at": "2026-12-29T10:07:39+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0019 \"Why Your Voice Sounds Weird On A Recording\" -> reserved", "topic": "stick-figure-0019"}
+{"at": "2026-12-29T10:23:02+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0019 \"Why Your Voice Sounds Weird On A Recording\" -> in_production", "topic": "stick-figure-0019"}

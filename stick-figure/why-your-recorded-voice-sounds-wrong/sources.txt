@@ -1,0 +1,13 @@
+Why Your Voice Sounds Wrong On A Recording: sources (opened 2026-12-29)
+
+1. 80 men and women rated recordings of voices without being told their own recorded voices were included; they rated their own voices more attractive than others had rated them, and more attractive than other people's voices:
+   Hughes S. M., Harrison M. A., "I like my voice better: self-enhancement bias in perceptions of voice attractiveness", Perception 42(9):941-949, 2013, doi:10.1068/p7526. Abstract (PubMed 24386714): https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24386714&rettype=abstract&retmode=text
+2. The recordings were of people counting from one to 10; three samples of each participant's own voice were included (Albright College press release):
+   ScienceDaily, release on the Hughes and Harrison study from Albright College, 12 September 2013. https://sciencedaily.com/releases/2013/09/130912112733.htm
+   The Hearing Review, "Study Says We Actually Like Our Own Voice", 20 September 2013. https://hearingreview.com/inside-hearing/research/study-says-we-actually-like-our-own-voice
+3. Your own voice reaches your inner ear through the air and through the bones of your skull; bone conduction appears to boost the lower frequencies, so you hear yourself deeper; a recording reaches you only through the air and can sound thinner and higher:
+   Neel Bhatt (UW Medicine, University of Washington), "Why do we hate the sound of our own voices?", The Conversation, 17 May 2021. https://theconversation.com/why-do-we-hate-the-sound-of-our-own-voices-158376
+4. Bone-conducted sound reaches the cochlea through the head, which enhances the lower-frequency vibrations; a recording leaves out the bone-conducted part and keeps only the air-conducted part, which is what others hear:
+   Timothy E. Hullar (Washington University School of Medicine in St. Louis), "Why does my voice sound different on a recording?", Scientific American, 13 January 2009. https://www.scientificamerican.com/article/why-does-my-voice-sound-different/
+5. Measurement of the bone-conducted and air-conducted parts of one's own voice (the bone part dominated at 1-2 kHz for most phonemes; the "low notes" explanation is the clinicians' account):
+   Reinfeldt S., Östli P., Håkansson B., Stenfelt S., "Hearing one's own voice during phoneme vocalization: transmission by air and bone conduction", J. Acoust. Soc. Am. 128(2):751-762, 2010, doi:10.1121/1.3458855. https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20707445&rettype=abstract&retmode=text

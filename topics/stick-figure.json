@@ -699,7 +699,7 @@
    "idea": "A character hears their own recorded voice and recoils, then the video switches between inside-your-head sound and outside sound. The payoff is why you usually hear yourself differently than everyone else does.",
    "hook": "A stick figure listens back and immediately winces.",
    "subarea": "Everyday questions - hearing and sound",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -712,6 +712,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-29T10:07:39+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T10:23:02+00:00",
+     "status": "in_production",
+     "note": "video why-your-recorded-voice-sounds-wrong"
     }
    ]
   },
