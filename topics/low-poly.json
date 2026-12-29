@@ -915,7 +915,7 @@
    "idea": "Show Anne Bonny in Jamaica after her capture in 1720, surrounded by the legal and social pressure closing in on her. The payoff is the rare survival of a documented female pirate story from the Caribbean.",
    "hook": "A woman in rough seafaring clothes stands before a colonial court.",
    "subarea": "pirates",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -928,6 +928,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-29T10:31:15+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T10:31:24+00:00",
+     "status": "rejected",
+     "note": "too close to the previous video (the-pirates-kept-their-carpenter): another pirate trial in a colonial court with the gallows spared, back to back; retry later"
     }
    ]
   },
@@ -937,7 +947,7 @@
    "idea": "Show giant siege guns firing on the walls of Constantinople in 1453 and the defenders trying to hold the city. The payoff is the fall of the Byzantine capital and the end of an empire that had lasted over a thousand years.",
    "hook": "A massive cannon recoils as stones shake from the wall.",
    "subarea": "wars and battles",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -950,6 +960,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-29T10:31:24+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T10:31:29+00:00",
+     "status": "rejected",
+     "note": "near-duplicate of the-fall-of-constantinople (2026-12-21), which already covers the cannons, their maker and the fall"
     }
    ]
   },
@@ -959,7 +979,7 @@
    "idea": "Show rival heirs of Alexander’s empire battling for Egypt as dynastic conflict grips Alexandria. The payoff is how the Ptolemaic kingdom survived through family power struggles until Rome absorbed it.",
    "hook": "Torchlight flickers over rival banners inside a palace court.",
    "subarea": "rulers and leaders",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -972,6 +992,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-29T10:31:29+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T11:00:35+00:00",
+     "status": "in_production",
+     "note": "video ptolemy-took-alexanders-body"
     }
    ]
   },
