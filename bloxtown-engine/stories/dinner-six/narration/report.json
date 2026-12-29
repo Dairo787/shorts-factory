@@ -1,0 +1,467 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 3,
+ "takes": [
+  {
+   "dur": 61.965,
+   "wps": 4.0,
+   "wer": 0.004,
+   "gap": 0.54,
+   "runon": [
+    "dinner into rocks. Every night",
+    "could finally eat. He made",
+    "sorry for him. My mom",
+    "and walked home. Then she",
+    "pot of soup. From that",
+    "of our family. Soon the",
+    "us get rocks. And tonight"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.14,
+   "heard": "In this town, every family has to eat dinner together at exactly six. Leave one chair empty and boom, all the food on the table turns into rocks. But this week, I sneaked out of the house before six every night. My chair was empty so my mom and dad got rocks on Monday, Tuesday and Wednesday, on Thursday dad locked the front door and hid my shoes, but I climbed out of the kitchen window anyway. My hungry parents followed me down the dark street. They watched me knock on the door of our neighbor, old Mr. Ben. His wife died last year, and since then her empty chair has turned his dinner into rocks every night at six I sat in her chair so he could finally eat he made me promise not to tell because he hates it when people feel sorry for him my mom did not yell at me she got tears in her eyes and walked home then she came back with my dad our kitchen table and a giant pot of soup from that night on mr. Ben was part of our family soon the whole town heard about it and every lonely person wanted a chair now our family has 40 people and if just one is late all 40 of us get rocks and Then tonight, we all got rocks because mom was late, looking for one more lonely person. So tell me, who would you save a chair for?",
+   "seed": 1000,
+   "gen_s": 609.9,
+   "rtf": 9.84,
+   "tempo": 0.929,
+   "duration": 67.72,
+   "faults": [
+    "sentences run together: 'home. Then' at 43.04 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.464,
+   "wps": 4.03,
+   "wer": 0.004,
+   "gap": 0.74,
+   "runon": [
+    "could finally eat. He made",
+    "sorry for him. My mom",
+    "and walked home. Then she",
+    "pot of soup. From that",
+    "of our family. Soon the",
+    "wanted a chair. Now our",
+    "us get rocks. And tonight"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.14,
+   "heard": "In this town, every family has to eat dinner together at exactly six, leave one chair empty, and boom, all the food on the table turns into rocks. But this week, I sneaked out of the house before six every night. My chair was empty, so my mom and dad got rocks on Monday, Tuesday, and Wednesday. On Thursday, dad locked the front door and hid my shoes. But I climbed out of the kitchen window anyway. My hungry parents followed me down the dark street. They watched me knock on the door of our neighbor, old Mr. Ben. His wife died last year, and since then, her empty chair has turned his dinner into rocks. every night at six I sat in her chair so he could finally eat he made me promise not to tell because he hates it when people feel sorry for him my mom did not yell at me she got tears in her eyes and walked home then she came back with my dad our kitchen table and a giant pot of soup from that night on mr. Ben was part of our family soon the whole town heard about it and every lonely person wanted a chair now our family has 40 people and if just one is late all 40 of us get rocks and tonight we all got rocks because mom was late looking for one more lonely only person. So tell me, who would you save a chair for?",
+   "seed": 1001,
+   "gen_s": 309.4,
+   "rtf": 5.03,
+   "tempo": 0.922,
+   "duration": 67.69,
+   "faults": [
+    "sentences run together: 'home. Then' at 44.14 s, pause 0 ms (min 30)",
+    "sentences run together: 'chair. Now' at 54.71 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.159,
+   "wps": 3.99,
+   "wer": 0.004,
+   "gap": 0.7,
+   "runon": [
+    "us get rocks. And tonight",
+    "more lonely person. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.64,
+   "heard": "In this town, every family has to eat dinner together at exactly six, leave one chair empty, and boom, all the food on the table turns into rocks. But this week I sneaked out of the house before six every night. My chair was empty, so my mom and dad got rocks on Monday, Tuesday, and Wednesday. On Thursday, dad locked the front door and hid my shoes. But I climbed out of the kitchen window anyway. My hungry parents followed me down the dark street. They watched me knock on the door of our neighbor, old Mr. Ben. His wife died last year. here, and since then, her empty chair has turned his dinner into rocks. Every night at six I sat in her chair, so he could finally eat. He made me promise not to tell, because he hates it when people feel sorry for him. My mom did not yell at me. She got tears in her eyes and walked home. Then she came back with my dad, our kitchen table, and a giant pot of soup. From that night on, Mr. Ben was part of our family. Soon the whole town heard about it, and every lonely person wanted a chair. Now our family has forty people, and if just one is late, all forty of us get rocks. and tonight we all got rocks because mom was late looking for one more lonely person so tell me who would you save a chair for",
+   "seed": 1002,
+   "gen_s": 521.3,
+   "rtf": 8.39,
+   "tempo": 0.932,
+   "duration": 67.71,
+   "faults": [
+    "sentences run together: 'person. So' at 64.68 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'And tonight' at 60.28 s, 520 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.625,
+   "wps": 4.02,
+   "wer": 0.004,
+   "gap": 0.72,
+   "runon": [
+    "Tuesday and Wednesday. On Thursday,",
+    "dinner into rocks. Every night",
+    "and walked home. Then she",
+    "of our family. Soon the",
+    "us get rocks. And tonight"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.54,
+   "heard": "In this town, every family has to eat dinner together at exactly six. Leave one chair empty, and boom, all the food on the table turns into rocks. But this week, I sneaked out of the house before six every night. My chair was empty, so my mom and dad got rocks on Monday, Tuesday, and Wednesday on Thursday. Dad locked the front door and hid my shoes. But I climbed out of the kitchen window anyway. My hungry parents followed me down the dark street. They watched me knock on the door of our neighbor, old Mr. Ben. His wife died last year, and since then, her empty chair has turned his dinner into rocks. every night at six I sat in her chair so he could finally eat. He made me promise not to tell because he hates it when people feel sorry for him. My mom did not yell at me she got tears in her eyes and walked home then she came back with my dad our kitchen table and a giant pot of soup. From that night on Mr. Ben was part of our family soon the whole town heard about it and every lonely person wanted a chair. Now our family has 40 people and if just one is late all 40 of us get rocks and tonight we all got rocks because mom was late looking for one more lonely only person. So tell me, who would you save a chair for?",
+   "seed": 1003,
+   "gen_s": 588.6,
+   "rtf": 9.55,
+   "tempo": 0.924,
+   "duration": 67.72,
+   "faults": [
+    "sentences run together: 'Wednesday. On' at 16.02 s, pause 20 ms (min 30)",
+    "sentences run together: 'home. Then' at 44.16 s, pause 0 ms (min 30)",
+    "sentences run together: 'family. Soon' at 50.87 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 63.173,
+   "wps": 3.93,
+   "wer": 0.004,
+   "gap": 0.7,
+   "runon": [
+    "Tuesday and Wednesday. On Thursday,",
+    "us get rocks. And tonight",
+    "more lonely person. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "misheard"
+   ],
+   "score": 1.94,
+   "misheard": [
+    "script says \"-\", voice heard as \"ben\""
+   ],
+   "heard": "In this town, every family has to eat dinner together at exactly six. Leave one chair empty, and boom, all the food on the table turns into rocks. But this week, I sneaked out of the house before six every night. My chair was empty, so my mom and dad got rocks on Monday, Tuesday and Wednesday on Thursday. Dad locked the front door and hid my shoes, but I climbed out of the kitchen window anyway. My hungry parents followed me down the dark street. They watched me knock on the door of our neighbor, old Mr. Ben. Ben. His wife died last year, and since then her empty chair has turned his dinner into rocks. Every night at six I sat in her chair, so he could finally eat. He made me promise not to tell, because he hates it when people feel sorry for him. My mom did not yell at me. She got tears in her eyes and walked home. Then she came back with my dad, our kitchen table, and a giant pot of soup. From that night on, Mr. Ben was part of our family. Soon the whole town heard about it, and every lonely person wanted a chair. Now our family has 40 people and if just one is late all 40 of us get rocks and tonight we all got rocks because mom was late looking for one more lonely person so tell me who would you save a chair for?",
+   "seed": 1004,
+   "gen_s": 528.7,
+   "rtf": 8.37,
+   "tempo": 0.948,
+   "duration": 67.64,
+   "faults": [
+    "sentences run together: 'Wednesday. On' at 15.8 s, pause 10 ms (min 30)",
+    "sentences run together: 'person. So' at 63.86 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'who would' at 65.55 s, 330 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.118,
+   "wps": 4.06,
+   "wer": 0.004,
+   "gap": 0.7,
+   "runon": [
+    "old Mr. Ben. His wife",
+    "could finally eat. He made",
+    "sorry for him. My mom",
+    "and walked home. Then she",
+    "pot of soup. From that",
+    "of our family. Soon the",
+    "wanted a chair. Now our",
+    "us get rocks. And tonight"
+   ],
+   "rushed_lines": [
+    5
+   ],
+   "flags": [],
+   "score": 2.7399999999999998,
+   "heard": "In this town, every family has to eat dinner together at exactly six. Leave one chair empty, and boom, all the food on the table turns into rocks. But this week, I sneaked out of the house before six every night. My chair was empty, so my mom and dad got rocks on Monday, Tuesday, and Wednesday. On Thursday, dad locked the front door and hid my shoes. But I climbed out of the kitchen window anyway. My hungry parents followed me down the dark street. They watched me knock on the door of our neighbor, old Mr. Ben, his wife died last year. And since then, her empty chair has turned his dinner into rocks. every night at six I sat in her chair so he could finally eat he made me promise not to tell because he hates it when people feel sorry for him my mom did not yell at me she got tears in her eyes and walked home then she came back with my dad our kitchen table and a giant pot of soup from that night on mr. Ben was part of our family soon the whole town heard about it and every lonely person wanted a chair now our family has 40 people and if just one is late all 40 of us get rocks and tonight we all got rocks because mom was late looking for one more lonely only person. So tell me, who would you save a chair for?",
+   "seed": 1005,
+   "gen_s": 483.4,
+   "rtf": 7.91,
+   "tempo": 0.92,
+   "duration": 67.47,
+   "faults": [
+    "sentences run together: 'Ben. His' at 26.41 s, pause 0 ms (min 30)",
+    "sentences run together: 'home. Then' at 43.46 s, pause 0 ms (min 30)",
+    "sentences run together: 'chair. Now' at 54.37 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'And tonight' at 59.59 s, 320 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.976,
+   "wps": 4.0,
+   "wer": 0.0,
+   "gap": 0.76,
+   "runon": [
+    "Tuesday and Wednesday. On Thursday,",
+    "dinner into rocks. Every night",
+    "and walked home. Then she",
+    "of our family. Soon the",
+    "us get rocks. And tonight"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.5,
+   "heard": "In this town, every family has to eat dinner together at exactly six, leave one chair empty, and boom, all the food on the table turns into rocks. But this week I sneaked out of the house before six every night. My chair was empty, so my mom and dad got rocks on Monday, Tuesday, and Wednesday on Thursday. Dad locked the front door and hid my shoes, but I climbed out of the kitchen window anyway. My hungry parents followed me down the dark street. They watched me knock on the door of our neighbor, old Mr. Ben. His wife died last year, and since then her empty chair has turned his dinner into rocks. every night at six I sat in her chair so he could finally eat. He made me promise not to tell because he hates it when people feel sorry for him. My mom did not yell at me. She got tears in her eyes and walked home then she came back with my dad our kitchen table and a giant pot of soup. From that night on Mr. Ben was part of our family soon the whole town heard about it and every lonely person wanted a chair. Now our family has 40 people and if just one is late all 40 of us get rocks And tonight we all got rocks because mom was late looking for one more lonely person, so tell me who would you save a chair for?",
+   "seed": 1006,
+   "gen_s": 421.4,
+   "rtf": 6.8,
+   "tempo": 0.93,
+   "duration": 67.66,
+   "faults": [
+    "sentences run together: 'Wednesday. On' at 15.36 s, pause 0 ms (min 30)",
+    "sentences run together: 'home. Then' at 43.2 s, pause 0 ms (min 30)",
+    "sentences run together: 'family. Soon' at 50.97 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.842,
+   "wps": 3.95,
+   "wer": 0.004,
+   "gap": 0.64,
+   "runon": [
+    "pot of soup. From that"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.33999999999999997,
+   "heard": "In this town, every family has to eat dinner together at exactly six. Leave one chair empty and boom, all the food on the table turns into rocks, but this week I sneaked out of the house before six every night. My chair was empty, so my mom and dad got rocks on Monday, Tuesday and Wednesday, on Thursday dad locked the front door and hid my shoes. But I climbed out of the kitchen window anyway. My hungry parents followed me down the dark street. They watched me knock on the door of our neighbor, old Mr. Ben. Then, his wife died last year, and since then her empty chair has turned his dinner into rocks. Every night at six I sat in her chair, so he could finally eat. He made me promise not to tell, because he hates it when people feel sorry for him. My mom did not yell at me. She got tears in her eyes and walked home. Then she came back with my dad, our kitchen table and a giant pot of soup from that night on. Mr. Ben was part of our family. Soon, the whole town heard about it, and every lonely person wanted a chair. Now, our family has 40 people, and if just one is late, all 40 of us get rocks. And tonight, we all got rocks because mom was late, looking for one more lonely person. So tell me, who would you save a chair for?",
+   "seed": 1007,
+   "gen_s": 532.1,
+   "rtf": 8.47,
+   "tempo": 0.943,
+   "duration": 67.65,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 58.978,
+   "wps": 4.2,
+   "wer": 0.008,
+   "gap": 0.76,
+   "runon": [
+    "dinner into rocks. Every night",
+    "could finally eat. He made",
+    "sorry for him. My mom",
+    "and walked home. Then she",
+    "pot of soup. From that",
+    "of our family. Soon the",
+    "wanted a chair. Now our",
+    "us get rocks. And tonight"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.48,
+   "heard": "In this town, every family has to eat dinner together at exactly six. Leave one chair empty, and boom, all the food on the table turns into rocks, but this week, I sneaked out of the house before six every night. My chair was empty, so my mom and dad got rocks on Monday, Tuesday, and Wednesday. On Thursday, dad locked the front door and hid my shoes, but I climbed out of the kitchen window anyway. My hungry parents followed me down the dark street. They watched me knock on the door of our neighbor, old Mr. Ben. His wife died last year, and since then, her empty chair has turned his dinner into rocks. every night at six I sat in her chair so he could finally eat he made me promise not to tell because he hates it when people feel sorry for him my mom did not yell at me she got tears in her eyes and walked home then she came back with my dad our kitchen table and a giant pot of soup from that night on mr. Ben was part of our family shoon the whole town heard about it and every lonely person wanted a chair now our family has 40 people and if just one is late all 40 of us get rocks and tonight we all got rocks because mom was late looking for one more lonely only person. So tell me, who would you save a chair for?",
+   "seed": 1008,
+   "gen_s": 623.4,
+   "rtf": 10.57,
+   "tempo": 0.92,
+   "duration": 65.14,
+   "faults": [
+    "sentences run together: 'home. Then' at 42.94 s, pause 0 ms (min 30)",
+    "sentences run together: 'soup. From' at 46.65 s, pause 20 ms (min 30)",
+    "sentences run together: 'chair. Now' at 52.76 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 63.578,
+   "wps": 3.9,
+   "wer": 0.008,
+   "gap": 0.64,
+   "runon": [
+    "pot of soup. From that"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.38,
+   "heard": "In this town, every family has to eat dinner together at exactly six, leave one chair empty, and boom, all the food on the table turns into rocks, but this week I sneaked out of the house before six every night. My chair was empty, so my mom and dad got rocks on Monday, Tuesday and Wednesday, on Thursday dad locked the front door and hid my shoes. But I climbed out of the kitchen window anyway. My hungry parents followed me down the dark street. They watched me knock on the door of our neighbor, old Mr. Ben, his wife died last year, and since Since then, her empty chair has turned his dinner into rocks. Every night at six I sat in her chair, so he could finally eat. He made me promise not to tell, because he hates it when people feel sorry for him. My mom did not yell at me, she got tears in her eyes and walked home. Then she came back with my dad, our kitchen table, and a giant pot of soup from that night on. Mr. Ben was part of our family, soon the whole town heard about it, and every lonely person wanted a chair. Now our family has 40 people, and if just one is late, all 40 of us get rocks. rocks. And tonight we all got rocks because mom was late, looking for one more lonely person. So tell me, who would you save a chair for?",
+   "seed": 1009,
+   "gen_s": 559.1,
+   "rtf": 8.79,
+   "tempo": 0.954,
+   "duration": 67.64,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 62.848,
+   "wps": 3.95,
+   "wer": 0.0,
+   "gap": 1.0,
+   "runon": [
+    "dinner into rocks. Every night",
+    "us get rocks. And tonight"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "misheard"
+   ],
+   "score": 1.6,
+   "misheard": [
+    "script says \"-\", voice heard as \"ben\""
+   ],
+   "heard": "In this town, every family has to eat dinner together at exactly six. Leave one chair empty, and boom, all the food on the table turns into rocks. But this week, I sneaked out of the house before six every night. My chair was empty, so my mom and dad got rocks on Monday, Tuesday, and Wednesday. On Thursday, dad locked the front door and hid my shoes. But I climbed out of the kitchen window anyway. My hungry parents followed me down the dark street. They watched me knock on the door of our neighbor, old Mr. Ben. His wife died last year, and since then her empty chair has turned his dinner into rocks. Every night at 6, I sat in her chair so he could finally eat. He made me promise not to tell because he hates it when people feel sorry for him. My mom did not yell at me. She got tears in her eyes and walked home. Then she came back with my dad, our kitchen table, and a giant pot of soup. From that night on Mr. Ben was part of our family. Soon, the whole town heard about it and every lonely person wanted a chair. Now our family has 40 people, and if just one is late, all 40 of us get rocks. And tonight we all got rocks because mom was late looking for one more lonely person. So tell me, who would you save a chair for?",
+   "seed": 1010,
+   "gen_s": 433.1,
+   "rtf": 6.89,
+   "tempo": 0.943,
+   "duration": 67.65,
+   "faults": [
+    "hard pause inside a sentence: 'And tonight' at 59.72 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 57.411,
+   "wps": 4.32,
+   "wer": 0.004,
+   "gap": 0.8,
+   "runon": [
+    "old Mr. Ben. His wife",
+    "and walked home. Then she",
+    "of our family. Soon the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.94,
+   "heard": "In this town, every family has to eat dinner together at exactly six. Leave one chair empty and boom, all the food on the table turns into rocks. But this week I sneaked out of the house before six every night. My chair was empty, so my mom and dad got rocks on Monday, Tuesday and Wednesday. On Thursday, Dad locked the front door and hid my shoes, but I climbed out of the kitchen window anyway. My hungry parents followed me down the dark street. They watched me knock on the door of our neighbor. Old Mr. Ben, his wife died last year, and since then, her empty chair has turned his dinner into rocks. every night at six I sat in her chair so he could finally eat. He made me promise not to tell because he hates it when people feel sorry for him. My mom did not yell at me she got tears in her eyes and walked home then she came back with my dad our kitchen table and a giant pot of soup. From that night on Mr. Ben was part of our family soon the whole town heard about it and every lonely person wanted a chair. Now our family has 40 people and if just one is late all 40 of us get rocks. And tonight we all got rocks because mom was late looking for one more lonely only person. So tell me, who would you save a chair for?",
+   "seed": 1011,
+   "gen_s": 414.0,
+   "rtf": 7.21,
+   "tempo": 0.92,
+   "duration": 63.44,
+   "faults": [
+    "sentences run together: 'Ben. His' at 25.78 s, pause 0 ms (min 30)",
+    "sentences run together: 'family. Soon' at 47.06 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 63.211,
+   "wps": 3.92,
+   "wer": 0.004,
+   "gap": 0.56,
+   "runon": [
+    "pot of soup. From that"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "misheard"
+   ],
+   "score": 1.3399999999999999,
+   "misheard": [
+    "script says \"-\", voice heard as \"neighbor\""
+   ],
+   "heard": "In this town, every family has to eat dinner together at exactly six. Leave one chair empty and boom, all the food on the table turns into rocks. But this week, I sneaked out of the house before six every night. My chair was empty, so my mom and dad got rocks on Monday, Tuesday and Wednesday. On Thursday, dad locked the front door and hid my shoes. But I climbed out of the kitchen window anyway. My hungry parents followed me down the dark street. They watched me knock on the door of our neighbor. Old Mr. Ben, his wife died last year, and since then, her empty chair has turned his dinner into rocks. Every night at six I sat in her chair so he could finally eat. He made me promise not to tell because he hates it when people feel sorry for him. My mom did not yell at me. She got tears in her eyes and walked home. Then she came back with my dad, our kitchen table and a giant pot of soup from that night on Mr. Ben was part of our family. Soon the whole town heard about it and every lonely person wanted a chair. Now our family has 40 people. And if just one is late, late, all 40 of us get rocks. And tonight we all got rocks because mom was late looking for one more lonely person. So tell me, who would you save a chair for?",
+   "seed": 1012,
+   "gen_s": 515.6,
+   "rtf": 8.16,
+   "tempo": 0.948,
+   "duration": 67.68,
+   "faults": [],
+   "clean": false
+  },
+  {
+   "dur": 62.784,
+   "wps": 3.95,
+   "wer": 0.012,
+   "gap": 0.8,
+   "runon": [
+    "Tuesday and Wednesday. On Thursday,",
+    "of our family. Soon the",
+    "us get rocks. And tonight"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "misheard"
+   ],
+   "score": 2.02,
+   "misheard": [
+    "script says \"-\", voice heard as \"again\""
+   ],
+   "heard": "In this town, every family has to eat dinner together at exactly six. Leave one chair empty, and boom! All the food on the table turns into rocks. But this week I sneaked out of the house before six every night. My chair was empty, so my mom and dad got rocks on Monday, Tuesday and Wednesday on Thursday. Dad locked the front door and hid my shoes. But I climbed out of the kitchen window anyway. My hungry parents followed me down the dark street. They watched me knock on the door of our neighbor, old Mr. Ben. His wife died last year, and since then, Then her empty chair has turned his dinner into rocks. Every night at 6, I sat in her chair, so he could finally eat. He made me promise not to tell, because he hates it when people feel sorry for him. My mom did not yell at me, she got tears in her eyes and walked home. Then she came back with my dad, our kitchen table and a giant pot of soup. From that night on Mr. Ben was part of our family's shoon. The whole town heard about it, and every lonely person wanted a chair. Now our family has 40 people, and if just one is late, all 40 of us get rocks. And tonight we all got rocks because mom was late looking for one more lonely person, so tell me, who would you save a chair for?",
+   "seed": 1013,
+   "gen_s": 502.7,
+   "rtf": 8.01,
+   "tempo": 0.942,
+   "duration": 67.66,
+   "faults": [
+    "sentences run together: 'Wednesday. On' at 15.9 s, pause 20 ms (min 30)",
+    "sentences run together: 'family. Soon' at 51.55 s, pause 0 ms (min 30)",
+    "sentences run together: 'rocks. And' at 60.04 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'Soon the' at 52.12 s, 350 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 63.953,
+   "wps": 3.88,
+   "wer": 0.0,
+   "gap": 0.62,
+   "runon": [
+    "at exactly six. Leave one",
+    "turns into rocks. But this",
+    "six every night. My chair",
+    "Tuesday and Wednesday. On Thursday,",
+    "hid my shoes. But I",
+    "kitchen window anyway. My hungry",
+    "the dark street. They watched"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.1,
+   "heard": "In this town every family has to eat dinner together at exactly six leave one chair empty and boom all the food on the table turns into rocks But this week I sneaked out of the house before six every night my chair was empty So my mom and dad got rocks on Monday Tuesday and Wednesday on Thursday dad locked the front door and hid my shoes But I climbed out of the kitchen window anyway my hungry parents followed me down the dark street They watched me knock on the door of our neighbor old mr Ben. His wife died last year, and since then her empty chair has turned his dinner into rocks. Every night at six I sat in her chair, so he could finally eat. He made me promise not to tell, because he hates it when people feel sorry for him. My mom did not yell at me. She got tears in her eyes and walked home. Then she came back with my dad, our kitchen table, and a giant pot of soup. From that night on Mr. Ben was part of our family. Soon the whole town heard about it, and every lonely person wanted a chair. Now our family has forty people, and if just one is late all 40 of us get rocks. And tonight we all got rocks because mom was late, looking for one more lonely person. So tell me who would you save a chair for?",
+   "seed": 1014,
+   "gen_s": 344.1,
+   "rtf": 5.38,
+   "tempo": 0.959,
+   "duration": 67.68,
+   "faults": [
+    "sentences run together: 'Wednesday. On' at 15.7 s, pause 20 ms (min 30)",
+    "sentences run together: 'shoes. But' at 19.04 s, pause 0 ms (min 30)",
+    "sentences run together: 'anyway. My' at 21.15 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'On Thursday,' at 16.5 s, 340 ms",
+    "hard pause inside a sentence: 'My hungry' at 21.92 s, 330 ms",
+    "hard pause inside a sentence: 'They watched' at 24.48 s, 350 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.343,
+   "wps": 4.11,
+   "wer": 0.0,
+   "gap": 0.68,
+   "runon": [
+    "dinner into rocks. Every night",
+    "pot of soup. From that"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6,
+   "heard": "In this town, every family has to eat dinner together at exactly six. Leave one chair empty, and boom, all the food on the table turns into rocks. But this week, I sneaked out of the house before six every night. My chair was empty, so my mom and dad got rocks on Monday, Tuesday and Wednesday. On Thursday, dad locked the front door and hid my shoes. But I climbed out of the kitchen window anyway. My hungry parents followed me down the dark street. They watched me knock on the door of our neighbor, old Mr. Ben. His wife died last year, and since then, her empty chair has turned his dinner into rocks. Every night at six I sat in her chair so he could finally eat. He made me promise not to tell because he hates it when people feel sorry for him. My mom did not yell at me. She got tears in her eyes and walked home. Then she came back with my dad, our kitchen table, and a giant pot of soup from that night on. Mr. Ben was part of our family. Soon the whole town heard about it, and every lonely person wanted a chair. Now our family has 40 people, and if just one is late, all 40 of us get rocks, and tonight we all got rocks. because mom was late looking for one more lonely person. So tell me who would you save a chair for?",
+   "seed": 1015,
+   "gen_s": 441.8,
+   "rtf": 7.32,
+   "tempo": 0.92,
+   "duration": 66.62,
+   "faults": [],
+   "clean": true
+  }
+ ],
+ "kept": 1007,
+ "tempo": 0.943,
+ "duration": 67.65,
+ "wps_overall": 3.67,
+ "flagged": []
+}
