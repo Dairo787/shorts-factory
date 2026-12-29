@@ -1067,3 +1067,4 @@
 {"at": "2026-12-29T04:24:03+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minimalistic-graphics", "message": "minimalistic-graphics-0014 \"The Side Hustle Trap Nobody Mentions\" -> in_production", "topic": "minimalistic-graphics-0014"}
 {"at": "2026-12-29T04:34:54+00:00", "agent": "topic-intelligence", "action": "status", "channel": "motion-graphics", "message": "motion-graphics-0031 \"How To Check Your Tire Pressure\" -> reserved", "topic": "motion-graphics-0031"}
 {"at": "2026-12-29T04:42:19+00:00", "agent": "topic-intelligence", "action": "status", "channel": "motion-graphics", "message": "motion-graphics-0031 \"How To Check Your Tire Pressure\" -> in_production", "topic": "motion-graphics-0031"}
+{"at": "2026-12-29T04:45:14+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "motion-graphics", "message": "caption saved for check-tire-pressure.mp4: \"Check your tire pressure the right way.\"", "usd": 0.0007}
