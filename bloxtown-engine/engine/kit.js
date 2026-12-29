@@ -338,6 +338,9 @@ const solidsOf = (set) => SOLIDS[set] ??= (() => { const L = []; sets[set].trave
 function __done() {
   if (!SHOTS.length) fail('the story has no shot()');
   SHOTS.sort((a, b) => a.t - b.t); if (SHOTS[0].t > .05) fail('the first shot must start at 0'); SHOTS[0].t = 0;
+  // the writer times shots on a stand-in voice and the real one is faster: a shot under .6 s pushes the next one later
+  for (let i = 1; i < SHOTS.length; i++) { const gap = SHOTS[i].t - SHOTS[i - 1].t; if (gap < .01) fail(`two shots start at ${SHOTS[i].t.toFixed(2)} s: two shots on the same word?`);
+    if (gap < .6) SHOTS[i].t = Math.min(SHOTS[i - 1].t + .6, DUR - .3); }
   SHOTS.forEach((s, i) => { s.dur = (SHOTS[i + 1]?.t ?? DUR) - s.t; if (s.dur < .25) fail(`shot at ${s.t.toFixed(2)} s is only ${s.dur.toFixed(2)} s long: two shots on the same word?`); });
   const rows = [], WEATHER = {};
   // boards, things and crowds are built first, so the framing sees them
