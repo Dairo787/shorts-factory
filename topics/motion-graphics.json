@@ -978,7 +978,7 @@
    "idea": "Show how to find the valve, use a basic pressure gauge, compare it with the sticker inside the car, and add air if needed. The payoff is better safety, smoother driving, and avoiding underinflated tires.",
    "hook": "A gauge clicks onto a tire valve as the numbers appear on screen.",
    "subarea": "car and transport",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-28T13:28:46+00:00",
    "source": {
     "provider": "openai",
@@ -991,6 +991,16 @@
      "at": "2026-12-28T13:28:46+00:00",
      "status": "unused",
      "note": "added from batch b-20261228-132846"
+    },
+    {
+     "at": "2026-12-29T04:34:54+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T04:42:19+00:00",
+     "status": "in_production",
+     "note": "video check-tire-pressure"
     }
    ]
   },
