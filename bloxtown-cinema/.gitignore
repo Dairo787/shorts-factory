@@ -1,0 +1,4 @@
+stories/*/work/
+stories/*/story.js
+stories/*/narration/takes/
+out/
