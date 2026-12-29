@@ -9,6 +9,6 @@ case $1 in
   shot) IFS=: read -r n fr w spp <<< "$2"; A=$A PEOPLE=$PWD/people OUT=$PWD/out $B -b --python-exit-code 1 -P cinema/render.py -- run200 $n $fr ${w:-1080} ${spp:-64} 2>&1 | tee out/$n-$fr.log | grep -vE '^Fra:|^Saved' | tee out/$n-$fr.txt ;;
   car) A=$A OUT=$PWD/out $B -b --python-exit-code 1 -P cinema/cars.py -- $2 2>&1 | grep -vE '^Fra:|^Saved' | tee out/car_$2.txt ;;
   people) bash cinema/people_setup.sh $B; A=$A $B -b --python-exit-code 1 -P cinema/people.py -- cinema/people.json $2 out 2>&1 | grep -vE '^Fra:|^Saved' | tee out/$2.txt ;;
-  licence) bash cinema/people_setup.sh $B >/dev/null; for c in $2; do f=$(find ~/.config/blender -name "$c.mhclo" | head -1); echo "## $c"; grep -iE 'author|licen|credit|copyright|homepage|^name|uuid|description' "$f" | head -12; ls "$(dirname "$f")"; done | tee out/licence.txt ;;
+  licence) bash cinema/people_setup.sh $B >/dev/null; for c in $2; do f=$(find ~/.config/blender -ipath "*$c*" -name "*.mhclo" | sort | sed -n 1p); echo "## $c"; echo "$f"; [ -z "$f" ] || grep -iE 'author|licen|credit|copyright|^name|description' "$f" || true; done | tee out/licence.txt ;;
   *) echo "unknown job $1"; exit 1 ;;
 esac

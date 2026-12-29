@@ -64,7 +64,7 @@ def airflow(n=70, seed=0, R=.42, H=1.75, x=1.9, back=2.6, front=2.6, speed=9., c
 
 def arrow(name, color, glow=1.2, w=.10, L=1.):
     """Solid 3D arrow along +Z, tip at the origin, length L (scale z to grow). Rounded, glossy, slightly glowing."""
-    m = mat(name, color, .32, 0, .5, Emission_Color=(*color, 1), Emission_Strength=glow); n = 40; head = w * 2.6; prof = [(0, 0), (w * 1.95, -head), (w * 1.95, -head - .015), (w, -head - .015), (w, -L), (0, -L)]; v, f = [], []
+    m = mat(name, color, .45, 0, .15, Emission_Color=(*color, 1), Emission_Strength=glow); n = 40; head = w * 2.6; prof = [(0, 0), (w * 1.95, -head), (w * 1.95, -head - .015), (w, -head - .015), (w, -L), (0, -L)]; v, f = [], []
     for r_, z in prof: v += [(r_ * math.cos(k * 2 * math.pi / n), r_ * math.sin(k * 2 * math.pi / n), z) for k in range(n)]
     for i in range(len(prof) - 1): f += [(i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k) for k in range(n)]
     o = mesh(name, v, f, m); o.data.shade_smooth(); b = o.modifiers.new('b', 'BEVEL'); b.width = .012; b.segments = 3; b.limit_method = 'ANGLE'; o.visible_shadow = False; m['haze'] = 1; return o

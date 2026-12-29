@@ -10,11 +10,22 @@ The owner judges consistency through the whole video, not the best frame.
 3. **Three depths.** Something near, something in the middle, something far, with air (haze) in between.
 4. **People:** scanned skin with pores and light scattering, strand hair with a natural hairline, folds and weave in cloth, one set of clothes per role. Movement comes from captured human motion, never hand-made cycles. Mouth closed to the narrator. New faces when the story allows.
 5. **Contact.** Feet, wheels and props touch the ground: measured, not guessed. Slow-motion steps stay planted.
-6. **Things react.** Wind moves cloth and hair, tyres smoke and leave marks, steps throw grit, impacts raise dust.
+6. **Things react, and the viewer can see it.** Wind moves cloth and hair, tyres smoke and leave marks, steps throw grit, impacts raise dust. When the line is about an effect (skin rippling, a leg pushed back), the effect must be obvious at phone size.
 7. **Camera is a camera.** Real lens, focus on the subject, motion blur, a little hand shake. Every shot gets its own angle: low chase, roadside pan, macro, aerial, close-up. The same set may be used many times, the same view may not.
 8. **Readable in one second.** Each shot shows the thing the line says. Signs and labels stand inside the scene and stay inside the frame.
-9. **Anatomy shows the real thing** (muscles, bones, organs) in the action itself, and names it with a label. Labels never cover the body.
+9. **Anatomy shows the real thing** (muscles, bones, organs) in the action itself, and names it with a label. Labels never cover the body, and the body never covers a label: check the label spot in every fourth frame, because limbs move through it.
 10. **No gore.** Cut before a hard hit, or show it from far away.
+
+## Mistakes already made once
+| Seen | Cause | Rule |
+|---|---|---|
+| Pale, bluish trees and grass | haze was added to the empty parts of leaf cards; grass had a sheen | haze follows the picture's transparency; grass has almost no shine |
+| Skin looked like warts, then did not move at all | ripples too short, then longer than the cheek itself | ripples about as long as a finger is wide, stretched into bands, a few millimetres high |
+| Dust looked like a beige box | many big, equal, dense cards | many small cards in three shades: a tall column and a low skirt along the ground |
+| Arrow tip glowed white while growing | the arrow was squeezed flat | arrows scale evenly while they are small |
+| Wheels turned out sideways | some car models are built with the steering turned | `CarFile` straightens every wheel |
+| Close-up camera missed the head | position of a hidden object was out of date | print where the subject is in view in the code check |
+| Clothes looked cheap | puffy sleeves, jagged pack | fitted sport clothes; stuffed, rounded packs with straps |
 
 ## Look settings (one place: `cinema/lib.py`)
 Cycles, AgX with medium-high contrast, light bloom, a trace of lens fringe, soft vignette and fine grain. Captions: Montserrat bold white, 1 to 3 words, below the middle. Voice loudest (about -15 LUFS), recorded CC0 effects only, no music.

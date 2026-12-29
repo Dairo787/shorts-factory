@@ -13,7 +13,7 @@ def layer(t):
     if w > W * .86: f = font.font_variant(size=int(70 * W * .86 / w))
     sh = Image.new('RGBA', im.size); ImageDraw.Draw(sh).text((W / 2, 134), t, (0, 0, 0, 235), f, 'mm', stroke_width=5, stroke_fill=(0, 0, 0, 200)); im = sh.filter(ImageFilter.GaussianBlur(7)); ImageDraw.Draw(im).text((W / 2, 130), t, (255, 255, 255, 255), f, 'mm', stroke_width=2, stroke_fill=(0, 0, 0, 150)); return im
 if SRC != 'sound':   # 'sound' instead of a folder: only rebuild the mix
-    L = [(s, layer(t)) for s, t in caps]; yy, xx = np.mgrid[0:HH, 0:W]; vig = (1 - .16 * np.clip(((xx / W - .5) ** 2 * 1.6 + (yy / HH - .5) ** 2 * 1.5) * 2.2, 0, 1))[..., None].astype(np.float32); rng = np.random.default_rng(1); grain = [rng.normal(0, 1.5, (HH, W, 1)).astype(np.float32) for _ in range(6)]
+    L = [(s, layer(t)) for s, t in caps]; yy, xx = np.mgrid[0:HH, 0:W]; vig = (1 - .09 * np.clip(((xx / W - .5) ** 2 * 1.6 + (yy / HH - .5) ** 2 * 1.5) * 2.2, 0, 1))[..., None].astype(np.float32); rng = np.random.default_rng(1); grain = [rng.normal(0, 1.5, (HH, W, 1)).astype(np.float32) for _ in range(6)]
     FF = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{HH}', '-r', '30', '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', OUT + '.v.mp4'], stdin=subprocess.PIPE)
     luma, small, cuts = [], [], {a for _, a, _ in SH}
     for i, f in enumerate(F):

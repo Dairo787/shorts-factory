@@ -189,7 +189,7 @@ def s5(n):   # the air as a wall: streamlines part around him, the push equals h
     sky(az=25); world.highway(-420, 200, 5, (-190, 40), (-190, 40)); P, k = runner(); y = go(P, k, n, u0=.1, lean=9); a = fx.airflow(64, 2, speed=16., width=.0055); c = Cam(38, 4.5)
     ar = fx.arrow('push', RED, .45, .07); ar.rotation_euler = -math.pi / 2, 0, 0; tag = Tag(c, 'AIR', .20, WHT, 14, 40, world.FONT); t2 = Tag(c, '= BODY WEIGHT', .165, YEL, 44, font=world.FONT)
     for f in range(0, n + 2):
-        t = f / n; key(a, f, location=(0, y(f), 0)); b = .08 * math.sin(f * .55); L = max(.001, .95 * ease(f, 16, 26)); key(ar, f, location=(0, y(f) - .42 + b * .4, 1.24), scale=(min(1, L / .3) if L > .01 else 0, min(1, L / .3) if L > .01 else 0, L))
+        t = f / n; key(a, f, location=(0, y(f), 0)); b = .08 * math.sin(f * .55); L = max(.001, .95 * ease(f, 16, 26)); key(ar, f, location=(0, y(f) - .42 + b * .4, 1.24), scale=(min(1, L / .85) if L > .01 else 0, min(1, L / .85) if L > .01 else 0, L))
         c.key(f, (5.1 - .7 * ease(t), y(f) - 1.25 + .5 * t, 1.25), (0, y(f) - .28, 1.06), focus=(0, y(f), 1.2), shake=.04); cam_at(c, f); tag.key(f, c.now @ V((-.42, .30, -3.0))); t2.key(f, c.now @ V((0, .98, -3.0)))
     done(P)
 
@@ -199,7 +199,7 @@ def s6(n):   # skin rippling in slow motion
     hs = np.empty(len(P.body.data.vertices) * 3, np.float32); P.body.data.attributes['head_space'].data.foreach_get('vector', hs); q = hs.reshape(-1, 3) * (1, 1, 1); q[:, 0] = abs(q[:, 0]); w = np.zeros(len(q))
     for x, y_, z, r in ((.046, -.118, .672, .040), (.056, -.088, .640, .040), (.052, -.075, .690, .036), (.020, -.135, .628, .024)): w = np.maximum(w, 1 - (np.linalg.norm(q - (x, y_, z), axis=1) / r) ** 2)
     cheek = w * np.clip((.716 - q[:, 2]) / .02, 0, 1); print('CHEEK points', int((cheek > .2).sum()))
-    flutter(P.body, .0044, 72, 4, .0008, cheek, .24, .5, (0, 1, 0), 0, 0, (.5, 1, .35)); P.face(eyeSquintLeft=.72, eyeSquintRight=.72, browDownLeft=.6, browDownRight=.6, mouthStretchLeft=.45, mouthStretchRight=.45, cheekSquintLeft=.4, cheekSquintRight=.4, noseSneerLeft=.25, noseSneerRight=.25, mouthClose=.0)
+    flutter(P.body, .0058, 72, 4, .0008, cheek, .24, .5, (0, 1, 0), 0, 0, (.5, 1, .35)); P.face(eyeSquintLeft=.72, eyeSquintRight=.72, browDownLeft=.6, browDownRight=.6, mouthStretchLeft=.45, mouthStretchRight=.45, cheekSquintLeft=.4, cheekSquintRight=.4, noseSneerLeft=.25, noseSneerRight=.25, mouthClose=.0)
     y = go(P, k, n, u0=.2, slow=.35, v=VMAX); c = Cam(80, 2.8); sc = bpy.context.scene; hb = P.rig.pose.bones['head']; pos = []
     for f in range(0, n + 2): sc.frame_set(f); p = P.rig.matrix_world @ hb.matrix @ hb.bone.matrix_local.inverted() @ (P.body.matrix_parent_inverse @ P.body.matrix_basis @ E); pos.append(V((p.x, p.y - y(f), p.z)))
     m = sum(pos, V()) / len(pos)
@@ -227,7 +227,7 @@ def s8a(n):   # a real sprinter lands: five times body weight
     for f in range(0, n + 2): L.pose(f, k, U[f], ox, oy, lean=7, travel=True); by.append(L.rig.location.y)
     fa = next(f for f in range(n) if U[f] >= a); fe = next((f for f in range(n) if U[f] >= b), n); print('LAND', fa, 'OFF', fe); c = Cam(35, 4); ar = fx.arrow('force', RED, .45, .062); tag = Tag(c, '5x BODY WEIGHT', .165, YEL, max(fa + 6, 50), font=world.FONT); gm = mat('crumb', (.30, .06, .035), .8); fx.debris('crumb', 260, (.61, 0, .004), fa, gm, (.3, 2.2), (.4, 2.2), .6, (.001, .0045), slow=.22, seed=5, spot=.05)
     for f in range(0, n + 2):
-        g = ease(f, fa, fa + 9) * (1 + .03 * math.sin(f * .7)) * (1 - ease(f, fe - 4, fe + 3)) * .68; key(ar, f, location=(.34, -.32, g + .01), scale=(min(1, g / .3), min(1, g / .3), max(g, .001)) if g > .01 else (0, 0, 0)); t = ease(f / n); d = .6 * (by[f] - by[fa])
+        g = ease(f, fa, fa + 9) * (1 + .03 * math.sin(f * .7)) * (1 - ease(f, fe - 4, fe + 3)) * .68; key(ar, f, location=(.34, -.32, g + .01), scale=(min(1, g / .62), min(1, g / .62), max(g, .001)) if g > .01 else (0, 0, 0)); t = ease(f / n); d = .6 * (by[f] - by[fa])
         c.key(f, (3.5 - .55 * t, -2.35 + .3 * t + d, .55), (.56, .02 + d, .98 + .10 * t), focus=(.7, by[f] - by[fa], .7), shake=.012); cam_at(c, f); tag.key(f, c.now @ V((0, 1.15, -3.0)))
     done(L)
 
@@ -288,17 +288,29 @@ def s10a(n):   # the wall
     done(P)
 
 
+def track(x): return 16 + 5 * math.sin(x / 23)
+
+
+def field_paint(g, pos, c, r):
+    """Dry patches and a worn farm track across the field, so it reads as a real place from the air."""
+    p = g.n('ShaderNodeSeparateXYZ'); g.put(p.inputs[0], pos); dry = g.smooth(g.noise(pos, .045, 5, .6).outputs[0], .48, .66); c = g.mix(g.math('MULTIPLY', dry, .55), c, (.115, .10, .04, 1))
+    y = g.math('ADD', 16, g.math('MULTIPLY', 5, g.math('SINE', g.math('DIVIDE', p.outputs[0], 23)))); d = g.math('ABSOLUTE', g.math('SUBTRACT', p.outputs[1], y)); d = g.math('ADD', d, g.math('MULTIPLY', g.math('SUBTRACT', g.noise(pos, 1.3, 4).outputs[0], .5), .9))
+    rut = g.math('MULTIPLY', g.math('SUBTRACT', 1, g.smooth(d, 1.15, 1.7)), g.smooth(d, .15, .55)); return g.mix(g.math('MULTIPLY', rut, .9), c, (.17, .118, .070, 1)), r
+
+
 def meadow(seed=1, R=46, cam=(0, 0), near=22, grass=52000):
     """Open field ringed by trees; also looks right from a hundred metres up."""
     r = random.Random(seed); h = lambda x, y: .55 * noise.noise(V((x / 19, y / 19, seed))) + .12 * noise.noise(V((x / 5, y / 5, seed))) + 1.5 * ease(math.hypot(x, y), R, R * 3) * (1 + noise.noise(V((x / 60, y / 60, 3))))
-    terrain('meadow', -420, 420, -420, 420, 340, 340, h, ground('meadow', 'leafy_grass', 3.4, (.15, .27, .08), .5, .05)); fields(-6, 1500); world.hills(-1900, 1900, (330, 2300), seed, height=120)
+    terrain('meadow', -420, 420, -420, 420, 340, 340, h, ground('meadow', 'leafy_grass', 3.4, (.155, .245, .085), .5, .05, extra=field_paint)); fields(-6, 1500); world.hills(-1900, 1900, (330, 2300), seed, height=120)
     G1 = world.plants('grass_medium_01', '_LOD1$', .05, .8) + world.plants('grass_medium_02', '_[a-z]$|LOD1', .1, .9); world.leaf_light(G1); pts = []
     for _ in range(grass): a, d = r.random() * 6.283, near * r.random() ** .75; x, y = cam[0] + d * math.cos(a), cam[1] + d * math.sin(a); pts.append((x, y, h(x, y) - .02, r.random() * 6.3, r.uniform(.6, 1.35), r.randrange(len(G1))))
     for _ in range(grass // 2): a, d = r.random() * 6.283, near + (R * 2.2 - near) * r.random() ** .8; x, y = cam[0] + d * math.cos(a), cam[1] + d * math.sin(a); pts.append((x, y, h(x, y) - .04, r.random() * 6.3, r.uniform(1.2, 2.3), r.randrange(len(G1))))   # bigger, sparser tufts further out: no visible edge
     scatter('grass', G1, pts); T = world.tree_set(); pts = []
     for _ in range(1500):
         a, d = r.random() * 6.283, r.uniform(R, 330); x, y = d * math.cos(a), d * math.sin(a)
-        if noise.noise(V((x / 55, y / 55, seed + 9))) > -.05 or d < R + 14: i = r.randrange(len(T)); pts.append((x, y, h(x, y) - .1, r.random() * 6.3, r.uniform(.8, 1.4) * T[i][1], i))
+        if noise.noise(V((x / 55, y / 55, seed + 9))) > -.05 or d < R + 14:
+            if abs(y - track(x)) < 4: continue
+            i = r.randrange(len(T)); pts.append((x, y, h(x, y) - .1, r.random() * 6.3, r.uniform(.8, 1.4) * T[i][1], i))
     scatter('trees', [t for t, _ in T], pts); S1 = world.plants('shrub_02', 'LOD1', .3, 3); world.leaf_light(S1); scatter('shrubs', S1, [(x, y, h(x, y) - .05, r.random() * 6, r.uniform(.6, 1.3), r.randrange(len(S1))) for _ in range(700) for a, d in [(r.random() * 6.283, r.uniform(R * .8, 200))] for x, y in [(d * math.cos(a), d * math.sin(a))]]); return h
 
 
@@ -315,11 +327,11 @@ def s10c(n):   # far away in the field: a thump and a cloud of dust, nothing els
     for f in range(0, n + 2): z = max(z0 + .1 + VMAX * (hit - f) / FPS, z0 - 3); e = Euler((math.radians(84), math.radians(8), math.radians(35))); key(P.rig, f, rotation_euler=e, location=V((0, 0, z)) - e.to_matrix() @ V((0, 0, hip)))
     dirt = mat('dirt', (.075, .045, .022), .95); fx.debris('clods', 420, (0, 0, z0 + .05), hit, dirt, (1, 7.5), (2.5, 10.5), 0, (.015, .085), seed=4, spot=.3); r = random.Random(6)
     dust = [fx.Puffs(fx.puff_mat('dust%d' % i, col, .95, 2.1), c) for i, col in enumerate(((.20, .155, .105), (.34, .28, .20), (.50, .43, .33)))]
-    for i in range(34): a = r.random() * 6.283; s = r.uniform(.1, 1.9); up = r.uniform(1., 9.5) * (1 - s / 3); r.choice(dust).add(hit + r.uniform(0, 5), (r.gauss(0, .25), r.gauss(0, .25), z0 + .2), (math.cos(a) * s, math.sin(a) * s, up), .22, r.uniform(.45, 1.25), r.uniform(45, 90), r.uniform(.3, .75), .65, r.random() * 6, r.uniform(.1, .5), r.uniform(-.4, .4))   # the column
-    for i in range(26): a = r.random() * 6.283; s = r.uniform(2., 7.); r.choice(dust[1:]).add(hit + r.uniform(0, 2), (math.cos(a) * .3, math.sin(a) * .3, z0 + .15), (math.cos(a) * s, math.sin(a) * s, r.uniform(.2, 1.)), .2, r.uniform(.35, .85), r.uniform(35, 70), r.uniform(.25, .55), .8, r.random() * 6, r.uniform(.05, .2), r.uniform(-.3, .3))   # the skirt along the grass
+    for i in range(34): a = r.random() * 6.283; s = r.uniform(.1, 1.9); up = r.uniform(1., 9.5) * (1 - s / 3); r.choice(dust).add(hit + r.uniform(0, 5), (r.gauss(0, .25), r.gauss(0, .25), z0 + .2), (math.cos(a) * s, math.sin(a) * s, up), .22, r.uniform(.45, 1.25), r.uniform(50, 100), r.uniform(.5, .95), .65, r.random() * 6, r.uniform(.1, .5), r.uniform(-.4, .4))   # the column
+    for i in range(26): a = r.random() * 6.283; s = r.uniform(2., 7.); r.choice(dust[1:]).add(hit + r.uniform(0, 2), (math.cos(a) * .3, math.sin(a) * .3, z0 + .15), (math.cos(a) * s, math.sin(a) * s, r.uniform(.2, 1.)), .2, r.uniform(.35, .85), r.uniform(40, 80), r.uniform(.4, .75), .8, r.random() * 6, r.uniform(.05, .2), r.uniform(-.3, .3))   # the skirt along the grass
     for f in range(0, n + 2):
         t = f / n; k = .5 * math.exp(-max(f - hit, 0) / 6) * (f >= hit); c.key(f, (3 - .4 * t, -19 + 1.2 * t, h(3, -19) + 1.15), (0, 0, z0 + 2.9 - .7 * ease(t)), focus=(0, 0, z0 + 1), shake=.03 + k); [d.key(f) for d in dust]
-    done(P)
+    done(P); bpy.context.scene.view_settings.exposure = .5   # backlit field: lift it to match the other shots
 
 
 def placed(fn, loc, turn):
