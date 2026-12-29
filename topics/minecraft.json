@@ -1902,6 +1902,16 @@
      "at": "2026-12-28T13:27:51+00:00",
      "status": "unused",
      "note": "added from batch owner-20261228"
+    },
+    {
+     "at": "2026-12-29T11:04:16+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T11:04:21+00:00",
+     "status": "unused",
+     "note": "put back for variety: water pressure on a wall is a natural-forces test right after tower-vs-earthquake; taking minecraft-0064 out of order"
     }
    ]
   },
@@ -1951,7 +1961,7 @@
    "idea": "Build a block boat and load cars one group at a time while the waterline rises toward the deck.",
    "hook": "Cars queue up beside a small boat.",
    "subarea": "vehicles and transport",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-28T13:27:51+00:00",
    "source": {
     "provider": "owner",
@@ -1962,6 +1972,16 @@
      "at": "2026-12-28T13:27:51+00:00",
      "status": "unused",
      "note": "added from batch owner-20261228"
+    },
+    {
+     "at": "2026-12-29T11:04:21+00:00",
+     "status": "reserved",
+     "note": "taken for production out of queue order (variety: vehicles/load after natural forces)"
+    },
+    {
+     "at": "2026-12-29T11:14:53+00:00",
+     "status": "in_production",
+     "note": "video boat-vs-100-cars"
     }
    ]
   },

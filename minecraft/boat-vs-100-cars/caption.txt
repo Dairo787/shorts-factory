@@ -1,0 +1,3 @@
+A block boat, a quay full of cars, and one rule that decides how many it can carry.
+
+Simplified block simulation with made-up weights, not real engineering.
