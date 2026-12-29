@@ -435,7 +435,7 @@ class Person:
 def flutter(o, amp=.012, scale=9, freq=7, loose=.004, weight=None, stream=.6, slow=1., wind=(0, 1, 0), fold=.004):
     """Wind on cloth or skin: ripples run along the wind, strongest where weight(rest position) is high. loose = overall
     puff in metres, fold = still wrinkles. Pure function of time, so frames can be rendered in any order."""
-    o.add_rest_position_attribute = True; n = len(o.data.vertices); c = coords(o); w = np.ones(n) if weight is None else np.array([weight(V(p)) for p in c]); vg = o.vertex_groups.get('wind') or o.vertex_groups.new(name='wind')
+    o.add_rest_position_attribute = True; n = len(o.data.vertices); c = coords(o); w = np.ones(n) if weight is None else weight if isinstance(weight, np.ndarray) else np.array([weight(V(p)) for p in c]); vg = o.vertex_groups.get('wind') or o.vertex_groups.new(name='wind')
     for i, x in enumerate(w): vg.add([i], float(min(max(x, 0), 1)), 'REPLACE')
     ng = bpy.data.node_groups.new('wind', 'GeometryNodeTree'); ng.interface.new_socket('G', in_out='INPUT', socket_type='NodeSocketGeometry'); ng.interface.new_socket('G', in_out='OUTPUT', socket_type='NodeSocketGeometry'); g = G(ng)
     gi, go = g.n('NodeGroupInput'), g.n('NodeGroupOutput'); at = lambda k, t: (lambda x: (setattr(x.inputs[0], 'default_value', k), x.outputs[0])[1])(g.n('GeometryNodeInputNamedAttribute', data_type=t))

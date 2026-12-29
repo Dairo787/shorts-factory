@@ -153,11 +153,10 @@ def s5(n):   # the air as a wall: streamlines part around him, the push equals h
 
 
 def s6(n):   # skin rippling in slow motion
-    sky(az=-58); world.highway(-420, 160, 6, (-60, 40), (-60, 20)); P, k = runner(slow=.35); E, h = V(P.body['eye']), P.body['hs']; B0 = V((0, -.1245, .7284))
-    def cheek(p):
-        q = (p - E) * h + B0; w = 0
-        for x, y_, z, r in ((.046, -.118, .672, .040), (.056, -.088, .640, .040), (.052, -.075, .690, .036), (.020, -.135, .628, .024)): w = max(w, 1 - ((V((abs(q.x), q.y, q.z)) - V((x, y_, z))).length / r) ** 2)
-        return max(w, 0) * ease(.7284 - .012 - q.z, 0, .02)
+    sky(az=-58); world.highway(-420, 160, 6, (-60, 40), (-60, 20)); P, k = runner(slow=.35); E = V(P.body['eye'])
+    hs = np.empty(len(P.body.data.vertices) * 3, np.float32); P.body.data.attributes['head_space'].data.foreach_get('vector', hs); q = hs.reshape(-1, 3) * (1, 1, 1); q[:, 0] = abs(q[:, 0]); w = np.zeros(len(q))
+    for x, y_, z, r in ((.046, -.118, .672, .040), (.056, -.088, .640, .040), (.052, -.075, .690, .036), (.020, -.135, .628, .024)): w = np.maximum(w, 1 - (np.linalg.norm(q - (x, y_, z), axis=1) / r) ** 2)
+    cheek = w * np.clip((.716 - q[:, 2]) / .02, 0, 1); print('CHEEK points', int((cheek > .2).sum()))
     flutter(P.body, .0062, 62, 5.5, .0012, cheek, .9, .5, (0, 1, 0), 0); P.face(eyeSquintLeft=.72, eyeSquintRight=.72, browDownLeft=.6, browDownRight=.6, mouthStretchLeft=.45, mouthStretchRight=.45, cheekSquintLeft=.4, cheekSquintRight=.4, noseSneerLeft=.25, noseSneerRight=.25, mouthClose=.0)
     y = go(P, k, n, u0=.2, slow=.35, v=VMAX); c = Cam(80, 2.8); sc = bpy.context.scene; hb = P.rig.pose.bones['head']; pos = []
     for f in range(0, n + 2): sc.frame_set(f); p = P.rig.matrix_world @ hb.matrix @ hb.bone.matrix_local.inverted() @ (P.rig.matrix_world.inverted() @ P.body.matrix_world @ E); pos.append(V((p.x, p.y - y(f), p.z)))
