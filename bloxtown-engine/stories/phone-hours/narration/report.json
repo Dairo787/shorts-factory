@@ -1,0 +1,411 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 5,
+ "takes": [
+  {
+   "dur": 66.136,
+   "wps": 4.34,
+   "wer": 0.003,
+   "gap": 0.5,
+   "runon": [
+    "stayed at ten. But my",
+    "way to zero. On Saturday,",
+    "I watched cartoons. He kept",
+    "phone this week.\" Then my",
+    "my racing game. She took",
+    "will spend yours.\" Then she",
+    "phone all day. By dinner,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.13,
+   "heard": "In this town, every hour on your phone takes one hour from your free time. Play on your phone for one hour and boom! The free time clock over your head drops by one. Every Monday, everyone's clock starts again at 10 hours. When your clock hits zero, your free time is gone and you have to do chores all weekend. On Friday, I still had all 10 hours and a new racing game had just come out. But the hours only come off the clock of the person who owns the phone. So I played the game on my dad's phone instead of mine. I played for 10 hours and my clock stayed at 10. But my dad's clock dropped from 10 hours all the way to zero on Saturday He had to mow the lawn and wash the car while I watched cartoons He kept saying I barely even touched my phone this week Then my mom looked at his phone and found 10 hours of my racing game She took my phone and said you spent dad's hours, so I will spend yours then she played her puzzle game on my phone all day by dinner My clock was at zero too. So on Sunday dad and I painted the fence together Since mom used my phone her own clock stayed at 10 and she relaxed on the couch all weekend weekend, but dad had learned her trick, and on Monday he watched football on mom's phone for 10 hours. Now mom's clock says zero, and next Saturday she is the one mowing the lawn. So tell me, if you lived in this town, would you play on your own phone or on someone else's?",
+   "seed": 1000,
+   "gen_s": 554.2,
+   "rtf": 8.38,
+   "tempo": 0.92,
+   "duration": 72.92,
+   "faults": [
+    "sentences run together: 'zero. On' at 32.7 s, pause 0 ms (min 30)",
+    "sentences run together: 'game. She' at 42.96 s, pause 0 ms (min 30)",
+    "sentences run together: 'yours.\" Then' at 46.2 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 67.265,
+   "wps": 4.27,
+   "wer": 0.007,
+   "gap": 0.72,
+   "runon": [
+    "stayed at ten. But my",
+    "way to zero. On Saturday,",
+    "I watched cartoons. He kept",
+    "phone this week.\" Then my",
+    "my racing game. She took",
+    "will spend yours.\" Then she",
+    "phone all day. By dinner,",
+    "the fence together. Since Mom"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.4699999999999998,
+   "heard": "In this town, every hour on your phone takes one hour from your free time, play on your phone for one hour, and boom, the free time clock over your head drops by one. Every Monday, everyone's clock starts again at ten hours. When your clock hits zero, your free time is gone, and you have to do chores all weekend. On Friday, I still had all ten hours, and a new racing game had just come out. But the hours only come off the clock of the person who owns the phone. So I played the game on my dad's phone instead of mine. I played for ten hours, and my clock stayed at ten. But my dad's clock dropped from 10 hours all the way to zero on Saturday He had to mow the lawn and wash the car while I watched cartoons He kept saying I barely even touched my phone this week Then my mom looked at his phone and found 10 hours of my racing game She took my phone and said you spent dad's hours. So I will spend yours Then she played her puzzle game on my phone all day by dinner. My clock was at 0 2 So on Sunday dad and I painted the fence together Since mom used my phone her own clock stayed at 10 and she relaxed on the couch all weekend weekend. But dad had learned her trick, and on Monday he watched football on mom's phone for 10 hours. Now mom's clock says zero, and next Saturday she is the one mowing the lawn. So tell me, if you lived in this town, would you play on your own phone or on someone else's?",
+   "seed": 1001,
+   "gen_s": 436.8,
+   "rtf": 6.49,
+   "tempo": 0.92,
+   "duration": 74.15,
+   "faults": [
+    "sentences run together: 'zero. On' at 32.09 s, pause 0 ms (min 30)",
+    "sentences run together: 'game. She' at 42.67 s, pause 0 ms (min 30)",
+    "sentences run together: 'yours.\" Then' at 46.41 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'Since Mom' at 54.54 s, 360 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.767,
+   "wps": 4.17,
+   "wer": 0.007,
+   "gap": 0.7,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.07,
+   "heard": "In this town, every hour on your phone takes one hour from your free time. Play on your phone for one hour, and boom, the free time clock over your head drops by one. Every Monday, everyone's clock starts again at 10 hours. When your clock hits zero, your free time is gone, and you have to do chores all weekend. On Friday, I still had all 10 hours, and a new racing game had just come out, but the hours only come off the clock of the person who owns the phone. So I played the game on my dad's phone instead of mine. I played for 10 hours, and my clock stayed at 10. again, but my dad's clock dropped from 10 hours all the way to zero. On Saturday he had to mow the lawn and wash the car, while I watched cartoons. He kept saying I barely even touched my phone this week. Then my mom looked at his phone and found 10 hours of my racing game. She took my phone and said, you spent dad's hours, so I will spend yours. Then she played her puzzle game on my phone all day. By dinner, my clock was at zero too, so on Sunday dad and I painted the fence together. Since mom used my phone, her own clock stayed at 10, and she relaxed on the couch all weekend. end, but Dad had learned her trick, and on Monday, he watched football on Mom's phone for 10 hours. Now Mom's clock says zero, and next Saturday, she is the one mowing the lawn. So tell me, if you lived in this town, would you play on your own phone or on someone else's?",
+   "seed": 1002,
+   "gen_s": 597.6,
+   "rtf": 8.69,
+   "tempo": 0.92,
+   "duration": 75.78,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 71.233,
+   "wps": 4.03,
+   "wer": 0.003,
+   "gap": 0.76,
+   "runon": [
+    "your free time. Play on",
+    "phone all day. By dinner,",
+    "the fence together. Since Mom"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.9299999999999999,
+   "heard": "In this town, every hour on your phone takes 1 hour from your free time play on your phone for 1 hour, and boom, the free time clock over your head drops by 1. Every Monday, everyone's clock starts again at 10 hours. When your clock hits zero, your free time is gone, and you have to do chores all weekend. On Friday, I still had all 10 hours, and a new racing game had just come out. But the hours only come off the clock of the person who owns the phone, so I played the game on my dad's phone instead of mine. line. I played for 10 hours and my clock stayed at 10, but my dad's clock dropped from 10 hours all the way to zero. On Saturday, he had to mow the lawn and wash the car. While I watched cartoons, he kept saying, I barely even touched my phone this week. Then my mom looked at his phone and found 10 hours of my racing game. She took my phone and said, you spent dad's hours, so I will spend yours. Then she played her puzzle game on my phone all day by dinner. My clock was at zero too. So on Sunday dad and I painted the fence together. Since mom used my phone, her own clock stayed at 10 and she relaxed on the couch all weekend. But dad had learned her trick, and on Monday, he watched football on mom's phone for 10 hours. Now mom's clock says zero and next Saturday she is the one mowing the lawn. So tell me, if you lived in this town, would you play on your own phone or on someone else's?",
+   "seed": 1003,
+   "gen_s": 425.7,
+   "rtf": 5.98,
+   "tempo": 0.923,
+   "duration": 78.2,
+   "faults": [
+    "sentences run together: 'time. Play' at 3.62 s, pause 0 ms (min 30)",
+    "sentences run together: 'day. By' at 52.55 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.771,
+   "wps": 4.17,
+   "wer": 0.003,
+   "gap": 0.76,
+   "runon": [
+    "the fence together. Since Mom"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.32999999999999996,
+   "heard": "In this town, every hour on your phone takes one hour from your free time, play on your phone for one hour, and boom, the free time clock over your head drops by one. Every Monday, everyone's clock starts again at 10 hours. When your clock hits zero, your free time is gone, and you have to do chores all weekend. On Friday, I still had all 10 hours, and a new racing game had just come out, but the hours only come off the clock of the person who owns the phone, so I played the game on my dad's phone instead of mine. 9. I played for 10 hours, and my clock stayed at 10, but my dad's clock dropped from 10 hours all the way to zero. On Saturday, he had to mow the lawn and wash the car while I watched cartoons. He kept saying, I barely even touched my phone this week. Then my mom looked at his phone and found 10 hours of my racing game. She took my phone and said, You spent dad's hours, so I will spend yours. Then she played her puzzle game on my phone all day. By dinner, my clock was at zero, too, so on Sunday dad and I painted the fence together. Since mom used my phone, her own clock stayed at 10, and she relaxed on the couch all weekend. But dad had learned her trick, and on Monday he watched football on mom's phone for 10 hours. Now mom's clock says zero, and next Saturday she is the one mowing the lawn. So tell me, if you lived in this town, would you play on your own phone or on someone else's?",
+   "seed": 1004,
+   "gen_s": 420.1,
+   "rtf": 6.11,
+   "tempo": 0.92,
+   "duration": 75.78,
+   "faults": [
+    "sentences run together: 'together. Since' at 55.83 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'Since Mom' at 56.65 s, 350 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 69.264,
+   "wps": 4.14,
+   "wer": 0.007,
+   "gap": 0.7,
+   "runon": [
+    "owns the phone. So I",
+    "my racing game. She took"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6699999999999999,
+   "heard": "In this town, every hour on your phone takes one hour from your free time. Play on your phone for one hour and boom, the free time clock over your head drops by one. Every Monday everyone's clock starts again at 10 hours. When your clock hits zero, your free time is gone and you have to do chores all weekend. On Friday I still had all 10 hours and a new racing game had just come out, but the hours only come off the clock of the person who owns the phone so I played the game on my dad's phone instead of mine. I played for 10 hours and my clock stayed at 10. 10. But my dad's clock dropped from 10 hours all the way to zero. On Saturday, he had to mow the lawn and wash the car while I watched cartoons. He kept saying, I barely even touched my phone this week. Then my mom looked at his phone and found 10 hours of my racing game she took my phone and said, You spent dad's hours, so I will spend yours. Then she played her puzzle game on my phone all day. By dinner, my clock was at zero too. So on Sunday dad and I painted the fence together, since mom used my phone, her own clock stayed at 10 and she relaxed on the couch all weekend. But dad had learned her trick, and on Monday he watched football on mom's phone for 10 hours. Now mom's clock says zero, and next Saturday she is the one mowing the lawn. So tell me, if you lived in this town, would you play on your own phone, or on someone else's? this.",
+   "seed": 1005,
+   "gen_s": 557.6,
+   "rtf": 8.05,
+   "tempo": 0.92,
+   "duration": 76.32,
+   "faults": [
+    "sentences run together: 'phone. So' at 24.65 s, pause 0 ms (min 30)",
+    "sentences run together: 'game. She' at 43.76 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 66.37,
+   "wps": 4.32,
+   "wer": 0.003,
+   "gap": 0.42,
+   "runon": [
+    "couch all weekend. But Dad",
+    "for ten hours. Now Mom's",
+    "mowing the lawn. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.9299999999999999,
+   "heard": "In this town, every hour on your phone takes one hour from your free time. Play on your phone for one hour, and boom, the free time clock over your head drops by one. Every Monday, everyone's clock starts again at 10 hours. When your clock hits zero, your free time is gone, and you have to do chores all weekend. On Friday, I still had all 10 hours, and a new racing game had just come out. But the hours only come off the clock of the person who owns the phone. So I played the game on my dad's phone instead of mine. I played for 10 hours, and my clock stayed at 10. 10, but my dad's clock dropped from 10 hours all the way to zero. On Saturday, he had to mow the lawn and wash the car. While I watched cartoons, he kept saying, I barely even touched my phone this week. Then my mom looked at his phone and found 10 hours of my racing game. She took my phone and said, you spent dad's hours, so I will spend yours. Then she played her puzzle game on my phone all day. By dinner, my clock was at zero too, so on Sunday dad and I painted the fence together. Since mom used my phone, her own clock stayed at 10, and she relaxed on the couch all weekend. But dad had learned her trick and on Monday he watched football on mom's phone for 10 hours Now mom's clock says zero and next Saturday. She is the one mowing the lawn So tell me if you lived in this town would you play on your own phone or on someone else's?",
+   "seed": 1006,
+   "gen_s": 551.0,
+   "rtf": 8.3,
+   "tempo": 0.92,
+   "duration": 73.17,
+   "faults": [
+    "sentences run together: 'weekend. But' at 59.41 s, pause 20 ms (min 30)",
+    "sentences run together: 'hours. Now' at 63.87 s, pause 0 ms (min 30)",
+    "sentences run together: 'lawn. So' at 67.8 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 70.777,
+   "wps": 4.05,
+   "wer": 0.003,
+   "gap": 0.72,
+   "runon": [
+    "couch all weekend. But Dad"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.32999999999999996,
+   "heard": "In this town, every hour on your phone takes one hour from your free time. Play on your phone for one hour and boom, the free time clock over your head drops by one. Every Monday, everyone's clock starts again at 10 hours. When your clock hits zero, your free time is gone and you have to do chores all weekend. On Friday, I still had all 10 hours and a new racing game had just come out, but the hours only come off the clock of the person who owns the phone. So I played the game on my dad's phone instead of mine. I played for 10 hours and my clock stayed at 10, but my dad's clock dropped from 10 hours hours all the way to zero. On Saturday, he had to mow the lawn and wash the car while I watched cartoons. He kept saying, I barely even touched my phone this week. Then my mom looked at his phone and found 10 hours of my racing game. She took my phone and said, you spent dad's hours so I will spend yours. Then she played her puzzle game on my phone all day. By dinner, my clock was at zero too, so on Sunday dad and I painted the fence together. Since mom used my phone, her own clock stayed at 10, and she relaxed on the couch all weekend. But dad had learned her trick, and on Monday, he watched football on mom's phone for 10 hours. Now mom's clock says zero, and next Saturday, she is the one mowing the lawn. So tell me, if you lived in this town, would you play on your own phone or on someone else's?",
+   "seed": 1007,
+   "gen_s": 386.3,
+   "rtf": 5.46,
+   "tempo": 0.92,
+   "duration": 77.96,
+   "faults": [
+    "hard pause inside a sentence: 'But Dad' at 62.65 s, 370 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 69.827,
+   "wps": 4.11,
+   "wer": 0.003,
+   "gap": 0.8,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.03,
+   "heard": "In this town, every hour on your phone takes one hour from your free time. Play on your phone for one hour, and boom, the free time clock over your head drops by one. Every Monday, everyone's clock starts again at 10 hours. When your clock hits zero, your free time is gone, and you have to do chores all weekend. On Friday, I still had all 10 hours, and a new racing game had just come out, but the hours only come off the clock of the person who owns the phone. So I played the game on my dad's phone instead of mine, I played for 10 hours, and my clock stayed at 10. 10. But my dad's clock dropped from 10 hours all the way to zero. On Saturday, he had to mow the lawn and wash the car while I watched cartoons. He kept saying, I barely even touched my phone this week. Then my mom looked at his phone and found 10 hours of my racing game. She took my phone and said, You spent dad's hours, so I will spend yours. Then she played her puzzle game on my phone all day. By dinner, my clock was at zero too, so on Sunday dad and I painted the fence together. Since mom used my phone, her own clock stayed at 10, and she relaxed on the couch all weekend, but Dad had learned her trick, and on Monday he watched football on Mom's phone for 10 hours. Now Mom's clock says zero, and next Saturday, she is the one mowing the lawn. So tell me, if you lived in this town, would you play on your own phone or on someone else's?",
+   "seed": 1008,
+   "gen_s": 358.7,
+   "rtf": 5.14,
+   "tempo": 0.92,
+   "duration": 76.93,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 68.595,
+   "wps": 4.18,
+   "wer": 0.003,
+   "gap": 0.7,
+   "runon": [
+    "couch all weekend. But Dad"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.32999999999999996,
+   "heard": "In this town, every hour on your phone takes one hour from your free time, play on your phone for one hour, and boom, the free time clock over your head drops by one. Every Monday, everyone's clock starts again at 10 hours. When your clock hits zero, your free time is gone, and you have to do chores all weekend. On Friday, I still had all 10 hours, and a new racing game had just come out. But the hours only come off the clock of the person who owns the phone. So I played the game on my dad's phone instead of mine. I played for 10 hours, and my clock stayed at 10. But my dad's clock dropped from 10 hours all the way to zero. On Saturday, he had to mow the lawn and wash the car while I watched cartoons. He kept saying, I barely even touched my phone this week. Then my mom looked at his phone and found 10 hours of my racing game. She took my phone and said, you spent dad's hours, so I will spend yours. Then she played her puzzle game on my phone all day. By dinner, my clock was at 0 -2, so on Sunday dad and I painted the fence together. Since mom used my phone, her own clock stayed at 10, and she relaxed on the couch all weekend. but dad had learned her trick and on Monday he watched football on mom's phone for 10 hours. Now mom's clock says zero and next Saturday she is the one mowing the lawn. So tell me, if you lived in this town would you play on your own phone or on someone else's?",
+   "seed": 1009,
+   "gen_s": 514.4,
+   "rtf": 7.5,
+   "tempo": 0.92,
+   "duration": 75.59,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 71.012,
+   "wps": 4.04,
+   "wer": 0.003,
+   "gap": 0.78,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.03,
+   "heard": "In this town, every hour on your phone takes one hour from your free time, play on your phone for one hour, and boom, the free time clock over your head drops by one. Every Monday, everyone's clock starts again at ten hours. When your clock hits zero, your free time is gone, and you have to do chores all weekend. On Friday, I still had all ten hours, and a new racing game had just come out, but the hours only come off the clock of the person who owns the phone. So I played the game on my dad's phone instead of mine, I played for ten hours, and my clock stayed at 10, but my dad's clock dropped from 10 hours all the way to zero. On Saturday, he had to mow the lawn and wash the car. While I watched cartoons, he kept saying, I barely even touched my phone this week. Then my mom looked at his phone and found 10 hours of my racing game. She took my phone and said, You spent dad's hours, so I will spend yours. Then she played her puzzle game on my phone all day. By dinner, my clock was at 0 -2, so on Sunday, dad and I painted the fence together. Since mom used my phone, her own clock stayed at 10, and she relaxed on the couch all weekend, but dad had learned her trick, and on Monday he watched football on mom's phone for 10 hours. Now mom's clock says zero, and next Saturday she is the one mowing the lawn, so tell me if you lived in this town, would you play on your own phone or on someone else's?",
+   "seed": 1010,
+   "gen_s": 391.4,
+   "rtf": 5.51,
+   "tempo": 0.92,
+   "duration": 78.22,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 66.351,
+   "wps": 4.33,
+   "wer": 0.007,
+   "gap": 0.6,
+   "runon": [
+    "way to zero. On Saturday,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.37,
+   "heard": "In this town, every hour on your phone takes one hour from your free time. Play on your phone for one hour, and boom, the free time clock over your head drops by one. Every Monday, everyone's clock starts again at 10 hours. When your clock hits zero, your free time is gone. And you have to do chores all weekend. On Friday, I still had all 10 hours, and a new racing game had just come out. But the hours only come off the clock of the person who owns the phone. So I played the game on my dad's phone instead of mine. I played for 10 hours, and my clock stayed at 10. But my dad's clock dropped from 10 hours all the way to zero. On Saturday, he had to mow the lawn and wash the car while I watched cartoons. He kept saying, I barely even touched my phone this week. Then my mom looked at his phone and found 10 hours of my racing game. She took my phone and said, you spent dad's hours, so I will spend yours. Then she played her puzzle game on my phone all day. By dinner, my clock was at 0 -2, so on Sunday, dad and I painted the fence together. Since mom used my phone, her own clock stayed at 10, and she relaxed on the couch all weekend. weekend, but dad had learned her trick, and on Monday he watched football on mom's phone for 10 hours. Now mom's clock says zero, and next Saturday she is the one mowing the lawn. So tell me, if you lived in this town, would you play on your own phone or on someone else's?",
+   "seed": 1011,
+   "gen_s": 332.2,
+   "rtf": 5.01,
+   "tempo": 0.92,
+   "duration": 73.15,
+   "faults": [
+    "sentences run together: 'zero. On' at 30.83 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 69.653,
+   "wps": 4.12,
+   "wer": 0.01,
+   "gap": 0.6,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.1,
+   "heard": "In this town, every hour on your phone takes one hour from your free time. Play on your phone for one hour, and boom! The free time clock over your head drops by 1. Every Monday, everyone's clock starts again at 10 hours. When your clock hits zero, your free time is gone, and you have to do chores all weekend. On Friday, I still had all 10 hours, and a new racing game had just come out. But the hours only come off the clock of the person who owns the phone. So I played the game on my dad's phone instead of mine. I played for 10 hours, and my clock stayed at 10. 10, but my dad's clock dropped from 10 hours all the way to zero. On Saturday, he had to mow the lawn and wash the car while I watched cartoons. He kept saying, I barely even touched my phone this week. Then my mom looked at his phone and found 10 hours of my racing game. She took my phone and said, you spent dad's hours, so I will spend yours. Then she played her puzzle game on my phone all day. By dinner, my clock was at zero too, so on Sunday dad and I painted the fence together. Since mom used my phone, her own clock stayed at 10 and she relaxed on the couch all weekend. weekend, but dad had learned her trick and on Monday he watched football on mom's phone for 10 hours. Now mom's clock says zero and next Saturday she is the one mowing the lawn. So tell me, if you lived in this town would you play on your own phone or on someone analysis? //",
+   "seed": 1012,
+   "gen_s": 348.7,
+   "rtf": 5.01,
+   "tempo": 0.92,
+   "duration": 76.74,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 63.847,
+   "wps": 4.5,
+   "wer": 0.003,
+   "gap": 0.4,
+   "runon": [
+    "way to zero. On Saturday,",
+    "I watched cartoons. He kept",
+    "phone this week.\" Then my",
+    "my racing game. She took",
+    "will spend yours.\" Then she",
+    "phone all day. By dinner,",
+    "the fence together. Since Mom",
+    "couch all weekend. But Dad",
+    "for ten hours. Now Mom's"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "fast"
+   ],
+   "score": 3.7299999999999995,
+   "heard": "In this town, every hour on your phone takes one hour from your free time. Play on your phone for one hour and boom, the free time clock over your head drops by one. Every Monday, everyone's clock starts again at 10 hours. When your clock hits zero, your free time is gone and you have to do chores all weekend. On Friday, I still had all 10 hours and a new racing game had just come out. But the hours only come off the clock of the person who owns the phone, so I played the game on my dad's phone instead of mine. I played for 10 hours and my clock stayed at 10, but my dad's clock dropped from 10 hours all the way to zero. On Saturday he had to mow the lawn and wash the car while I watched cartoons He kept saying I barely even touched my phone this week Then my mom looked at his phone and found 10 hours of my racing game She took my phone and said you spent dad's hours, so I will spend yours Then she played her puzzle game on my phone all day by dinner My clock was at 0 2 so on Sunday dad and I painted the fence together since mom used my phone her own clock stayed at 10 And she relaxed on the couch all weekend But dad had learned her trick and on Monday He watched football on mom's phone for 10 hours now mom's clock says zero And next Saturday she is the one mowing the lawn. So tell me if you lived in this town Would you play on your own phone or on someone else's?",
+   "seed": 1013,
+   "gen_s": 554.4,
+   "rtf": 8.68,
+   "tempo": 0.92,
+   "duration": 70.43,
+   "faults": [
+    "sentences run together: 'zero. On' at 31.0 s, pause 0 ms (min 30)",
+    "sentences run together: 'game. She' at 41.41 s, pause 0 ms (min 30)",
+    "sentences run together: 'yours.\" Then' at 45.0 s, pause 0 ms (min 30)",
+    "sentences run together: 'together. Since' at 52.35 s, pause 0 ms (min 30)",
+    "sentences run together: 'hours. Now' at 61.35 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.078,
+   "wps": 4.22,
+   "wer": 0.003,
+   "gap": 0.36,
+   "runon": [
+    "stayed at ten. But my",
+    "the fence together. Since Mom",
+    "for ten hours. Now Mom's",
+    "mowing the lawn. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.23,
+   "heard": "In this town, every hour on your phone takes one hour from your free time, play on your phone for one hour, and boom, the free time clock over your head drops by one. Every Monday, everyone's clock starts again at 10 hours. When your clock hits zero, your free time is gone and you have to do chores all weekend. On Friday, I still had all 10 hours and a new racing game had just come out. But the hours only come off the clock of the person who owns the phone, so I played the game on my dad's phone instead of mine. I played for 10 hours and my clock stayed at 10. But my dad's clock dropped from 10 hours all the way to zero. On Saturday he had to mow the lawn and wash the car. While I watched cartoons, he kept saying, I barely even touched my phone this week. Then my mom looked at his phone and found 10 hours of my racing game. She took my phone and said, you spent dad's hours, so I will spend yours. Then she played her puzzle game on my phone all day. By dinner, my clock was at 0 -2. So on Sunday dad and I painted the fence together since mom used my phone, her own clock stayed at 10. And she relaxed on the couch all weekend, but dad had learned her trick and on Monday He watched football on mom's phone for 10 hours now mom's clock says zero and next Saturday She is the one mowing the lawn so tell me if you lived in this town Would you play on your own phone or on someone else's?",
+   "seed": 1014,
+   "gen_s": 390.4,
+   "rtf": 5.73,
+   "tempo": 0.92,
+   "duration": 75.03,
+   "faults": [
+    "sentences run together: 'ten. But' at 29.2 s, pause 0 ms (min 30)",
+    "sentences run together: 'hours. Now' at 64.89 s, pause 10 ms (min 30)",
+    "sentences run together: 'lawn. So' at 69.15 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 67.84,
+   "wps": 4.23,
+   "wer": 0.003,
+   "gap": 0.62,
+   "runon": [
+    "couch all weekend. But Dad"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.32999999999999996,
+   "heard": "In this town, every hour on your phone takes one hour from your free time, play on your phone for one hour, and boom, the free time clock over your head drops by one. Every Monday, everyone's clock starts again at 10 hours. When your clock hits zero, your free time is gone, and you have to do chores all weekend. On Friday, I still had all 10 hours, and a new racing game had just come out. But the hours only come off the clock of the person who owns the phone. So I played the game on my dad's phone instead of mine. I played for 10 hours, and my clock stayed at 10. 10, but my dad's clock dropped from 10 hours all the way to zero. On Saturday, he had to mow the lawn and wash the car. While I watched cartoons, he kept saying, I barely even touched my phone this week. Then my mom looked at his phone and found 10 hours of my racing game. She took my phone and said, You spent dad's hours, so I will spend yours. Then she played her puzzle game on my phone all day. By dinner, my clock was at zero too, so on Sunday dad and I painted the fence together. Since mom used my phone, her own clock stayed at 10, and she relaxed on the couch all weekend. But dad had learned her trick, and on Monday he watched football on mom's phone for 10 hours. Now mom's clock says zero, and next Saturday she is the one mowing the lawn. So tell me, if you lived in this town, would you play on your own phone or on someone else's?",
+   "seed": 1015,
+   "gen_s": 550.9,
+   "rtf": 8.12,
+   "tempo": 0.92,
+   "duration": 74.77,
+   "faults": [
+    "hard pause inside a sentence: 'But Dad' at 60.52 s, 320 ms"
+   ],
+   "clean": false
+  }
+ ],
+ "kept": 1008,
+ "tempo": 0.92,
+ "duration": 76.93,
+ "wps_overall": 3.73,
+ "flagged": []
+}
