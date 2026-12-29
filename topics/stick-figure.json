@@ -731,7 +731,7 @@
    "idea": "A trapped figure studies a ridiculously small gap, then slowly turns the problem into a surprisingly clever escape plan. The payoff is the last squeeze and the consequence of underestimating body size versus opening size.",
    "hook": "A prisoner eyes a window that looks far too small to fit through.",
    "subarea": "Entertaining history - escapes and survival",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -744,6 +744,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-29T15:07:51+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T15:27:06+00:00",
+     "status": "in_production",
+     "note": "video the-thief-and-the-missing-spike"
     }
    ]
   },
