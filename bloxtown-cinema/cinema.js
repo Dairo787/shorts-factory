@@ -82,7 +82,8 @@ function S(t, set, look, o) {
     const c = o.cam(tt, u, s), d = Math.hypot(c.l[0] - c.p[0], c.l[1] - c.p[1], c.l[2] - c.p[2]);
     let p = [...c.p], l = [...c.l], roll = c.roll ?? 0; const hh = (o.hand ?? 1) * .006 * d;   // a little handheld life: no frozen frames
     l[0] += wob(tt, 1) * hh; l[1] += wob(tt, 2) * hh; roll += wob(tt, 3) * .25 * (o.hand ?? 1);
-    for (const k of SHAKES) if (tt >= k.t && tt < k.t + k.dur) { const a = k.amp * (1 - (tt - k.t) / k.dur) ** 2, w = tt * 47; l[0] += Math.sin(w) * a * .05 * d; l[1] += Math.sin(w * 1.31 + 1) * a * .06 * d; roll += Math.sin(w * .77) * a * 2.2; }
+    let a = 0; for (const k of SHAKES) if (tt >= k.t && tt < k.t + k.dur) a = Math.max(a, k.amp * (1 - (tt - k.t) / k.dur) ** 2);   // the strongest one, never the sum
+    if (a) { const w = tt * 40; l[0] += Math.sin(w) * a * .018 * d; l[1] += Math.sin(w * 1.31 + 1) * a * .024 * d; roll += Math.sin(w * .77) * a * 1.1; }
     let blur = 0; for (const w of WHIPS) { const x = tt - w.t; let a = 0; if (x < 0 && x > -.17) a = ((x + .17) / .17) ** 3; else if (x >= 0 && x < .2) a = -((1 - x / .2) ** 3); if (a) { const an = a * 62 * DEG * w.dir, dx = l[0] - p[0], dz = l[2] - p[2]; l[0] = p[0] + dx * Math.cos(an) - dz * Math.sin(an); l[2] = p[2] + dx * Math.sin(an) + dz * Math.cos(an); blur = Math.max(blur, Math.abs(a) * 60); } }
     const el = document.getElementById('cam'), f = blur > 1 ? 'url(#mb)' : ''; if (f) document.getElementById('mbg').setAttribute('stdDeviation', `${blur.toFixed(1)} 0`); if (el.style.filter !== f) el.style.filter = f;
     s.cam = { pos: p, look: l, fov: c.fov ?? 40 }; s.roll = roll;
