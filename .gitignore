@@ -1,3 +1,6 @@
 __pycache__/
 people/
 *.wav
+HANDOFF.md
+tools/
+renders/
