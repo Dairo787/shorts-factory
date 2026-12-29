@@ -70,8 +70,8 @@ def arrow(name, color, glow=1.2, w=.10, L=1.):
     o = mesh(name, v, f, m); o.data.shade_smooth(); b = o.modifiers.new('b', 'BEVEL'); b.width = .012; b.segments = 3; b.limit_method = 'ANGLE'; o.visible_shadow = False; m['haze'] = 1; return o
 
 
-def label(txt, size, color=(1, 1, 1), glow=1.1, font=None):
-    m = mat('label', color, .5, Emission_Color=(*color, 1), Emission_Strength=glow); m['haze'] = 1; o = text(txt, size, m, (0, 0, 0), extrude=size * .06, font=font); o.data.bevel_depth = size * .012; o.visible_shadow = False; o.rotation_mode = 'QUATERNION'
+def label(txt, size, color=(1, 1, 1), glow=.5, font=None):
+    m = mat('label', [x * .35 for x in color], .5, Emission_Color=(*color, 1), Emission_Strength=glow); m['haze'] = 1; o = text(txt, size, m, (0, 0, 0), extrude=size * .06, font=font); o.data.bevel_depth = size * .012; o.visible_shadow = False; o.rotation_mode = 'QUATERNION'
     k = mat('outline', (.004, .004, .005), .9); k['haze'] = 1; b = text(txt, size, k, (0, 0, -size * .05), extrude=size * .02, font=font); b.data.offset = size * .055; b.parent = o; b.visible_shadow = False; return o   # dark edge: readable on sky, road and grass
 
 

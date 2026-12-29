@@ -90,18 +90,11 @@
   "hair_colour": "dark_brown",
   "eyebrows": "mindfront_eyebrows_05",
   "clothes": [
-   "elvs_male_logo_tshirt1",
+   "elvs_male_athletic_tank1",
    "elvs_male_swim_shorts1",
    "culturalibre_sneakers"
   ],
   "fabric": {
-   "tshirt": {
-    "color": [
-     0.3,
-     0.006,
-     0.009
-    ]
-   },
    "shorts": {
     "color": [
      0.014,
@@ -109,6 +102,13 @@
      0.022
     ],
     "plain": true
+   },
+   "tank": {
+    "color": [
+     0.3,
+     0.006,
+     0.009
+    ]
    }
   },
   "race": {

@@ -142,7 +142,9 @@ def haze(color=(.55, .68, .85), dist=2600, skip=()):
         if not o or not o.inputs[0].links: continue
         m['haze'] = 1; g = G(m.node_tree); src = o.inputs[0].links[0].from_socket
         f = g.math('SUBTRACT', 1, g.math('EXPONENT', g.math('DIVIDE', g.n('ShaderNodeCameraData').outputs['View Distance'], -dist)))
-        f = g.math('MULTIPLY', f, g.n('ShaderNodeLightPath').outputs['Is Camera Ray']); e = g.n('ShaderNodeEmission'); e.inputs[0].default_value = (*color, 1); e.inputs[1].default_value = .8
+        f = g.math('MULTIPLY', f, g.n('ShaderNodeLightPath').outputs['Is Camera Ray']); sn = src.node; al = sn.inputs['Alpha'].links if sn.type == 'BSDF_PRINCIPLED' else sn.inputs[0].links if sn.type == 'MIX_SHADER' and sn.inputs[1].links and sn.inputs[1].links[0].from_node.type == 'BSDF_TRANSPARENT' else ()
+        if al: f = g.math('MULTIPLY', f, al[0].from_socket)   # the empty part of a leaf or smoke card must not glow
+        e = g.n('ShaderNodeEmission'); e.inputs[0].default_value = (*color, 1); e.inputs[1].default_value = .8
         x = g.n('ShaderNodeMixShader'); g.put(x.inputs[0], f); g.put(x.inputs[1], src); g.put(x.inputs[2], e.outputs[0]); g.put(o.inputs[0], x.outputs[0])
 
 
