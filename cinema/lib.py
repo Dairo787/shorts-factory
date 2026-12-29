@@ -67,7 +67,7 @@ def mat(name, color=(.5, .5, .5), rough=.5, metal=0, coat=0, **kw):
     return m
 
 
-def principled(m): return next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+def principled(m): return next((n for n in (m.node_tree.nodes if m.node_tree else ()) if n.type == 'BSDF_PRINCIPLED'), None)
 
 
 class G:
