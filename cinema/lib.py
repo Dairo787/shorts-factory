@@ -258,6 +258,8 @@ class Car:
                 c = coords(x); mid = (c.min(0) + c.max(0)) / 2; size = c.max(0) - c.min(0)
                 if mid[2] < .55 and size[1] < 1. and abs(mid[1]) > length * .18: q.setdefault((mid[0] > 0, mid[1] > 0), []).append(x)
                 else: body.append(x)
+        if len(q) < 4:
+            for o in body: c = coords(o); print('  PART', name, o.name, [round(float(x), 2) for x in c.min(0)], [round(float(x), 2) for x in c.max(0)], [sl.material.name for sl in o.material_slots if sl.material])
         s.root = link(bpy.data.objects.new(name, None)); s.sprung = link(bpy.data.objects.new(name + '_s', None)); s.sprung.parent = s.root; s.wheels = []
         b = join(body, name + '_body'); b.parent = s.sprung; s.body = b
         for k2, v in sorted(q.items()):
