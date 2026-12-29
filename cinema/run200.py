@@ -12,7 +12,7 @@ SHOTS = [
 SPRINT = {'UpLeg': 1.28, 'Leg': 1.16, 'Arm': 1.22, 'ForeArm': 1.1}
 
 
-def runner(name='max', clip='09_03', wind=1., power=SPRINT, shoes='shoe|sneaker|tennis', slow=1.):
+def runner(name='ian', clip='09_03', wind=1., power=SPRINT, shoes='shoe|sneaker|tennis', slow=1.):
     """Load a person ready to sprint: captured run pushed to full stride, shoes measured to the ground, clothes in the wind."""
     P = Person(name); k = Clip(clip); P.power = power; P.fast(True); print('LIFT', name, round(P.ground(k, shoes), 3), 'low', [round(x, 3) for x in P.low], flush=True)
     for o in P.parts:
@@ -44,7 +44,7 @@ def passing(c, n, x, f_at, v=27., y=lambda f: -VMAX * (f - 1) / FPS):
 
 def s1(n):   # hook: he comes straight at us through traffic
     sky(az=-52); world.highway(-420, 200, 1, (-170, 60), (-175, 45)); P, k = runner(); y = go(P, k, n)
-    for m, x, f in (('grey', -3.6, 17), ('white', 3.6, 40), ('van', -3.6, 63)): passing(CarFile(m), n, x, f)
+    for m, x, f in (("white", -3.6, 17), ("blue", 3.6, 40), ('van', -3.6, 63)): passing(CarFile(m), n, x, f)
     c = Cam(28, 3.2)
     for f in range(0, n + 2): t = f / n; c.key(f, (1.25 - .5 * t, y(f) - 3.35 + .75 * ease(t), .52 + .12 * t), (-.05, y(f), 1.08), roll=-3, focus=(0, y(f) - .1, 1.4), shake=.05)
     done(P)
@@ -247,7 +247,7 @@ def s10a(n):   # the wall
 def meadow(seed=1, R=46, cam=(0, 0), near=22, grass=52000):
     """Open field ringed by trees; also looks right from a hundred metres up."""
     r = random.Random(seed); h = lambda x, y: .55 * noise.noise(V((x / 19, y / 19, seed))) + .12 * noise.noise(V((x / 5, y / 5, seed))) + 1.5 * ease(math.hypot(x, y), R, R * 3) * (1 + noise.noise(V((x / 60, y / 60, 3))))
-    terrain('meadow', -420, 420, -420, 420, 340, 340, h, ground('meadow', 'leafy_grass', 3.4, (.84, .95, .60), .45, .04, second='sparse_grass')); fields(-6, 1500); world.hills(-1900, 1900, (330, 2300), seed, height=120)
+    terrain('meadow', -420, 420, -420, 420, 340, 340, h, ground('meadow', 'leafy_grass', 3.4, (.64, .92, .42), .45, .04)); fields(-6, 1500); world.hills(-1900, 1900, (330, 2300), seed, height=120)
     G1 = world.plants('grass_medium_01', '_LOD1$', .05, .8) + world.plants('grass_medium_02', '_[a-z]$|LOD1', .1, .9); world.leaf_light(G1); pts = []
     for _ in range(grass): a, d = r.random() * 6.283, near * r.random() ** .75; x, y = cam[0] + d * math.cos(a), cam[1] + d * math.sin(a); pts.append((x, y, h(x, y) - .02, r.random() * 6.3, r.uniform(.6, 1.35), r.randrange(len(G1))))
     scatter('grass', G1, pts); T = world.tree_set(); pts = []

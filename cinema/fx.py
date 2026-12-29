@@ -23,7 +23,7 @@ def debris(name, n, origin, f0, m, speed=(1, 4), up=(1, 4), back=0, size=(.002, 
 def puff_mat(name, color=(.8, .8, .8), dens=1., scale=2.2, soft=1.):
     """Soft smoke or dust card: noise edge, fades with the object colour alpha, lit by the sun and sky."""
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); g = G(nt); o = g.n('ShaderNodeOutputMaterial'); tc = g.n('ShaderNodeTexCoord'); oi = g.n('ShaderNodeObjectInfo'); c = g.vmath('SCALE', tc.outputs['Object'], scale=1.); r = g.vmath('LENGTH', c)
-    seed = g.math('MULTIPLY', oi.outputs['Random'], 90); n = g.noise(c, scale, 6, .62, seed); n2 = g.noise(c, scale * .5, 3, .5, g.math('ADD', seed, 7)); e = g.math('ADD', r, g.math('MULTIPLY', g.math('SUBTRACT', n.outputs[0], .5), 1.25)); a = g.math('SUBTRACT', 1, g.smooth(e, .12, .95)); a = g.math('MULTIPLY', a, g.math('ADD', .25, g.math('MULTIPLY', n2.outputs[0], 1.2))); a = g.math('MULTIPLY', a, g.math('SUBTRACT', 1, g.smooth(r, .72, .98)))
+    seed = g.math('MULTIPLY', oi.outputs['Random'], 90); n = g.noise(c, scale, 4, .6, seed); n2 = g.noise(c, scale * .5, 3, .5, g.math('ADD', seed, 7)); e = g.math('ADD', r, g.math('MULTIPLY', g.math('SUBTRACT', n.outputs[0], .5), 1.25)); a = g.math('SUBTRACT', 1, g.smooth(e, .12, .95)); a = g.math('MULTIPLY', a, g.math('ADD', .25, g.math('MULTIPLY', n2.outputs[0], 1.2))); a = g.math('MULTIPLY', a, g.math('SUBTRACT', 1, g.smooth(r, .72, .98)))
     a = g.math('MULTIPLY', g.math('MULTIPLY', a, oi.outputs['Alpha']), dens, clamp=True); d = g.n('ShaderNodeBsdfDiffuse'); d.inputs[0].default_value = (*color, 1); tl = g.n('ShaderNodeBsdfTranslucent'); tl.inputs[0].default_value = (*color, 1); mx = g.n('ShaderNodeMixShader'); mx.inputs[0].default_value = .5; g.put(mx.inputs[1], d.outputs[0]); g.put(mx.inputs[2], tl.outputs[0])
     b = g.bump(n.outputs[0], .9, .35); g.put(d.inputs['Normal'], b); g.put(tl.inputs['Normal'], b); tr = g.n('ShaderNodeBsdfTransparent'); m2 = g.n('ShaderNodeMixShader'); g.put(m2.inputs[0], a); g.put(m2.inputs[1], tr.outputs[0]); g.put(m2.inputs[2], mx.outputs[0]); g.put(o.inputs[0], m2.outputs[0]); m.cycles.use_transparent_shadow = True if hasattr(m.cycles, 'use_transparent_shadow') else None; return m
 
@@ -32,7 +32,7 @@ class Puffs:
     """Cards that always face the camera: add(birth frame, position, velocity, start and end size, life in frames, peak alpha)."""
     def __init__(s, m, cam): s.m, s.cam, s.P = m, cam, []; s.me = mesh('card', [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [(0, 1, 2, 3)], m); s.me.hide_render = True
     def add(s, f0, p, v=(0, 0, 0), r0=.1, r1=1., life=30, alpha=.6, drag=.9, rot=0, rise=0):
-        o = link(bpy.data.objects.new('puff', s.me.data)); o.color = 1, 1, 1, 0; o.visible_glossy = False; o.rotation_mode = 'QUATERNION'; s.P.append((o, f0, V(p), V(v), r0, r1, life, alpha, drag, rot, rise))
+        o = link(bpy.data.objects.new('puff', s.me.data)); o.color = 1, 1, 1, 0; o.visible_glossy = False; o.visible_shadow = False; o.visible_diffuse = False; o.rotation_mode = 'QUATERNION'; s.P.append((o, f0, V(p), V(v), r0, r1, life, alpha, drag, rot, rise))
     def key(s, f):
         q = s.cam.o.rotation_quaternion
         for o, f0, p, v, r0, r1, life, al, drag, rot, rise in s.P:

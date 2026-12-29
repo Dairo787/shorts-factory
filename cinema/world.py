@@ -20,7 +20,7 @@ def leaf_light(obs):
 
 
 def hills(y0=-3200, y1=2400, x=(160, 2600), seed=0, m=None, height=95):
-    m = m or ground('hills', 'aerial_grass_rock', 60, (.75, .95, .6), .35, .5); r = random.Random(seed); off = V((r.random() * 50, r.random() * 50, 0))
+    m = m or ground('hills', 'aerial_grass_rock', 60, (.50, .92, .34), .35, .5); r = random.Random(seed); off = V((r.random() * 50, r.random() * 50, 0))
     def h(sx):
         def f(X, Y):
             d = (abs(X) - x[0]) / 500; k = min(max(d, 0), 1); n = noise.fractal(V((X / 620, Y / 620, 0)) + off, 1, 2, 5); return k * k * (3 - 2 * k) * height * (.55 + n * .75) - .3
@@ -34,7 +34,7 @@ def hills(y0=-3200, y1=2400, x=(160, 2600), seed=0, m=None, height=95):
 ROAD = dict(lanes=(-3.6, 0, 3.6), right=-8.6, left=7.4)
 
 
-def highway(y0=-1100, y1=260, seed=1, cam=(-60, 20), grass=(-240, 20), trees=True, tex='asphalt_02'):
+def highway(y0=-1100, y1=260, seed=1, cam=(-60, 20), grass=(-240, 20), trees=True, tex='clean_asphalt'):
     """Three-lane road (traffic drives towards -Y, slow lane at x = -3.6), far carriageway, barriers, verge, trees, hills."""
     r = random.Random(seed); Y0, Y1 = y0, y1
     def tracks(g, pos, c, rough):   # darker, smoother wheel tracks and oil line in every lane, tar seams
@@ -60,7 +60,7 @@ def highway(y0=-1100, y1=260, seed=1, cam=(-60, 20), grass=(-240, 20), trees=Tru
     conc = ground('barrier', 'concrete_wall_008', 2.2, (.95, .93, .9), .25, .01); pf = [(-.32, 0), (-.32, .08), (-.14, .33), (-.09, .92), (.09, .92), (.14, .33), (.32, .08), (.32, 0)]; v = [(7.8 + a, y, z) for y in (Y0, Y1) for a, z in pf]; mesh('median', v, [(j, j + 1, 9 + j, 8 + j) for j in range(7)], conc)
     refl = mat('reflector', (.9, .45, .02), .2, Emission_Color=(1, .4, 0, 1), Emission_Strength=.4); boxes('delin', [((7.8, y, .98), (.05, .1, .1)) for y in np.arange(max(Y0, -700), Y1, 12.)], refl)
     # verge and fields
-    gm = ground('verge', 'leafy_grass', 3.2, (.80, .92, .62), .35, .04, second='sparse_grass'); gv = ground('shoulder', 'gravel_road', 2.2, (.85, .8, .74), .3, .03)
+    gm = ground('verge', 'leafy_grass', 3.2, (.62, .92, .40), .40, .04); gv = ground('shoulder', 'gravel_road', 2.2, (.85, .8, .74), .3, .03)
     def bank(x, y): d = max(0, abs(x) - (10 if x < 0 else 24)); return .02 - .28 * ease(d, 0, 4) + noise.noise(V((x / 14, y / 14, 0))) * .5 * ease(d, 3, 20) + .9 * ease(d, 14, 60) * (1 + noise.noise(V((x / 60, y / 60, 5))))
     terrain('gravelR', -10.4, -9.0, Y0, Y1, 2, 2, lambda x, y: -.005, gv); terrain('gravelL', 22.3, 24.4, Y0, Y1, 2, 2, lambda x, y: -.005, gv)
     terrain('fieldR', -170, -10.2, Y0 - 300, Y1 + 300, 60, 260, bank, gm); terrain('fieldL', 24.2, 170, Y0 - 300, Y1 + 300, 56, 260, bank, gm); hills(seed=seed)

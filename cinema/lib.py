@@ -18,7 +18,7 @@ def reset(w=1080, h=1920, spp=64, shutter=.5):
     r.engine = 'CYCLES'; r.fps = FPS; r.resolution_x, r.resolution_y = w, h
     c.device = 'CPU'; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .02
     c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_prefilter = 'ACCURATE'
-    c.max_bounces = 7; c.diffuse_bounces = 3; c.glossy_bounces = 4; c.transmission_bounces = 6; c.transparent_max_bounces = 16; c.volume_bounces = 0
+    c.max_bounces = 5; c.diffuse_bounces = 2; c.glossy_bounces = 3; c.transmission_bounces = 5; c.transparent_max_bounces = 12; c.volume_bounces = 0
     c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 6; c.blur_glossy = .5
     r.use_motion_blur = True; r.motion_blur_shutter = shutter; r.use_persistent_data = True
     s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = .25
@@ -485,7 +485,7 @@ def linear():
                     for c in cb.fcurves:
                         if 'hide' in c.data_path: continue
                         for k in c.keyframe_points: k.interpolation = 'LINEAR'
-                        c.extrapolation = 'LINEAR'
+                        c.extrapolation = 'CONSTANT'
 
 
 def ease(t, a=0, b=1):
