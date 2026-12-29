@@ -33,8 +33,8 @@ blame the dog?\", blame the dog for what?" and "how to blame the cat"; "make sur
 - A joke line says the whole thing: not "is it wrong to blame the dog" but "is it wrong to blame the dog for the vase I
   broke". Every "it", "that" and "the same" has one obvious thing it points to.
 - A chain joke (dad blames the dog, the dog blames the cat) works only when the first link names the deed.
-- Cold read before any narration run: a fresh agent gets ONLY the script lines and says per line who did what and why,
-  marking anything it must guess as UNCLEAR. Rewrite and repeat with a new reader until nothing is UNCLEAR.
+- Cold read before any narration run: a fresh agent gets ONLY the script lines and the fixed reader prompt in DAILY.md
+  step 2. Every LOST line is rewritten and read again by a new reader until "LOST: none". NITS do not block.
 
 Narration and pauses (owner 2026-12-24: "I dont understand why its so difficult for the narrator to speak normally").
 The voice decides its own pauses; we never cut or insert silence inside it (that made glitches). A gate decides instead:

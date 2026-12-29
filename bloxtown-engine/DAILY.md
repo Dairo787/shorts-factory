@@ -34,11 +34,18 @@ Never edit `topics/*.json` or `topics/activity.jsonl` by hand and never run `rep
 - No sound written as a word, no one-word exclamation, no sentence repeated word for word, no made-up words.
 - **Every reveal is said aloud.** A twist or payoff never depends on something only shown in the picture or only implied:
   the narrator says who did what. The owner could not follow a script that left this out.
-- **Cold read (mandatory).** Start a fresh agent with the Agent tool. Give it ONLY the script lines, pasted in the
-  prompt (no topic, no files, no hints), and ask it to say per line who did what and why, marking anything it must guess
-  as UNCLEAR. Rewrite and repeat with a new agent until nothing is UNCLEAR. At most 5 rounds; still unclear = failed day.
-  Most UNCLEAR marks are a claim the earlier lines did not show ("all week" after two days) or a thread dropped: before
-  each round, check every "all", "every", "again" and "that" yourself. A simpler story beats another patch.
+- **Cold read (mandatory).** Start a fresh agent with the Agent tool. Give it the prompt below, word for word, then the
+  script lines, and nothing else (no topic, no files, no hints):
+
+  > Do not use any tools. You are 12 and hear this story once, as a short video. For each line say in one short sentence
+  > who did what and why. Then list LOST: lines where you could not follow the story: you do not know who "he", "it" or
+  > "that" means, who did something, what a line is supposed to mean, why a twist or payoff happened, or two lines
+  > contradict each other. The story's magic rules are true; do not question them. Then list NITS: everything else you
+  > would improve. Write "LOST: none" if nothing qualifies.
+
+  Fix every LOST line and read again with a new agent until it says "LOST: none". **NITS never block**: fix one only if
+  it is easy and cannot confuse anything else. At most 5 rounds; still LOST = failed day. Before each round, check every
+  "all", "every", "again", "it" and "that" yourself. A simpler story beats another patch.
 
 ## 3. Picture: `bloxtown-engine/stories/<slug>/story.js`
 - **Narrator "me" is hero B in the yellow top**, exactly:
