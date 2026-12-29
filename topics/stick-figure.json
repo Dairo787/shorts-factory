@@ -667,7 +667,7 @@
    "idea": "A loaf sits on the counter and changes twice: first it turns hard, then later it spoils. The payoff is the simple reason staling is not the same thing as rotting.",
    "hook": "A slice of bread turns stiff while mold has not appeared yet.",
    "subarea": "Everyday questions - food science",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -680,6 +680,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-29T05:07:21+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T05:29:11+00:00",
+     "status": "in_production",
+     "note": "video why-bread-goes-hard-before-moldy"
     }
    ]
   },

@@ -1,0 +1,18 @@
+Why Bread Goes Hard Before It Goes Moldy: sources (opened 2026-12-29)
+
+1. Bread goes stale even when it cannot dry out; Boussingault's 1852 test; warming stale bread in a tight vessel makes it fresh again, and the cycle could be repeated many times; staling speeds up as temperature drops:
+   Food Research Institute, Stanford University, "The Stale-Bread Problem", Wheat Studies Vol. XII No. 6, February 1936. https://ageconsearch.umn.edu/record/142618/files/wheat-1936-02-12-06.pdf
+2. 1852: staling continues in a moisture-saturated atmosphere, so loss of moisture cannot be the origin; heating above 60 °C reverses it:
+   H. M. R. Hintzer, "The staling of bread", Nordic Cereal Chemists' congress, Bergen 1950 (TNO library copy). https://publications.tno.nl/publication/34619203/sHzlYh/hintzer-1950-staling.pdf
+3. Fridge bread (8 °C) firmed faster than room-temperature bread and grew no mold in 10 days; mold spores are inactivated in baking; contamination comes after baking from the air and surroundings:
+   Alpers T., Kerpes R., Frioli M., Nobis A., Hoi K. I., Bach A., Jekle M., Becker T., "Impact of Storing Condition on Staling and Microbial Spoilage Behavior of Bread and Their Contribution to Prevent Food Waste", Foods 10(1):76, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC7824337
+4. Starch retrogradation is fastest at 4 °C of the temperatures studied:
+   Aguirre J. F. et al., "Effect of storage temperature on starch retrogradation of bread staling", Starch/Stärke 63(9):587-593, 2011. https://agris.fao.org/search/en/records/65df4ed90f3e94b9e5d73a52
+5. Staling is the starch chains lining up into a crystalline structure, not loss of moisture; it speeds up at low temperatures:
+   Ada McVean, "Did You Know: Breadboxes really did help to keep bread fresh?", McGill University Office for Science and Society, 11 January 2019. https://mcgill.ca/oss/article/did-you-know-history/did-you-know-breadboxes-really-did-help-keep-bread-fresh
+6. Molds are fungi; bread leaves the oven virtually sterile and is recontaminated from the air:
+   BAKERpedia, "Mold". https://bakerpedia.com/?p=3446
+7. A sealed loaf still went stale; reheating re-gels the starch, temporarily:
+   Esther Inglis-Arkell, "This Is Why Your Bread Goes Stale", Gizmodo, 29 April 2014. https://gizmodo.com/this-is-why-your-bread-goes-stale-1566737883
+8. Jean-Baptiste Boussingault, French chemist (1802-1887):
+   Encyclopedia.com, "Boussingault, Jean Baptiste Joseph Dieudonné". https://www.encyclopedia.com/people/science-and-technology/chemistry-biographies/jean-baptiste-joseph-dieudonne-boussingault
