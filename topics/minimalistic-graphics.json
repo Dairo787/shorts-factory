@@ -1301,7 +1301,7 @@
    "idea": "A glowing pawn figure sits frozen in front of a closed laptop while the room is dark except for the screen glow. The payoff is that the work you avoid at night is usually the exact thing that would make tomorrow easier.",
    "hook": "It’s 11:00 p.m., and the laptop is still shut.",
    "subarea": "Motivation: starting the work",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-20T04:37:21+00:00",
    "source": {
     "provider": "openai",
@@ -1314,6 +1314,16 @@
      "at": "2026-12-20T04:37:21+00:00",
      "status": "unused",
      "note": "added from batch b-20261220-043721"
+    },
+    {
+     "at": "2026-12-29T04:03:18+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T04:03:18+00:00",
+     "status": "rejected",
+     "note": "repeat: laptop shut at eleven at night is only-light (eleven, night room) and one-tab-left (laptop, plan tonight); 0038 was rejected for the same reason"
     }
    ]
   },
@@ -1323,7 +1333,7 @@
    "idea": "A figure reveals a messy sketch, then replaces it with a second, slightly better version, then a third. The payoff is that progress usually starts as something embarrassing, and shipping that first rough version breaks the stall.",
    "hook": "This is the version nobody wants to show.",
    "subarea": "Motivation: finishing what you start",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-20T04:37:21+00:00",
    "source": {
     "provider": "openai",
@@ -1336,6 +1346,16 @@
      "at": "2026-12-20T04:37:21+00:00",
      "status": "unused",
      "note": "added from batch b-20261220-043721"
+    },
+    {
+     "at": "2026-12-29T04:03:18+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T04:03:18+00:00",
+     "status": "rejected",
+     "note": "repeat: hiding an imperfect first version until it is good is draft-nobody-sees (idea polished in a note, push: send it)"
     }
    ]
   },
@@ -1345,7 +1365,7 @@
    "idea": "A pawn figure holds a tiny receipt in one hand and a stack of bills in the other, showing how small spending adds up against real goals. The payoff is that one skipped impulse purchase can become money for rent, debt, or savings this week.",
    "hook": "That receipt looks tiny until it isn’t.",
    "subarea": "Motivation: building wealth",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-20T04:37:21+00:00",
    "source": {
     "provider": "openai",
@@ -1358,6 +1378,16 @@
      "at": "2026-12-20T04:37:21+00:00",
      "status": "unused",
      "note": "added from batch b-20261220-043721"
+    },
+    {
+     "at": "2026-12-29T04:03:18+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T04:14:55+00:00",
+     "status": "in_production",
+     "note": "video only-eight-dollars"
     }
    ]
   },
