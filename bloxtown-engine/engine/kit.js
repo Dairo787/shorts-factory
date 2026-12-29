@@ -485,7 +485,7 @@ function __done() {
       else if (move === 'low' || move === 'high') d.multiplyScalar(1.09 - .09 * q_);
       else d.multiplyScalar(1.04 - .04 * u);
       // the camera never stops: a slow sideways drift, or a shot of people standing reads as a still picture
-      if (move !== 'orbit' && move !== 'fly') d.applyAxisAngle(V(0, 1, 0), (u - .5) * (pl.indoor ? 7 : 10) * DEG * (SHOTS.indexOf(s) % 2 ? 1 : -1));
+      if (move !== 'orbit' && move !== 'fly' && !s.board) d.applyAxisAngle(V(0, 1, 0), (u - .5) * (pl.indoor ? 7 : 10) * DEG * (SHOTS.indexOf(s) % 2 ? 1 : -1));
       p.copy(l).add(d); p.y = Math.max(.7, p.y);
       return { p: [p.x, p.y, p.z], l: [l.x, l.y, l.z], fov: fv };
     };
