@@ -1,0 +1,17 @@
+If the Sun switched off for one minute, how long before Earth would know?
+
+Sources:
+Smithsonian National Air and Space Museum, "How long does it take light from the Sun to get to Earth?" (about 8 minutes and 20 seconds): https://howthingsfly.si.edu/ask-an-explainer/how-long-does-it-take-light-sun-get-earth
+C. Baird, West Texas A&M University, "What is the speed of gravity?" (2013) (gravity travels at the speed of light; the sky would go dark and Earth would leave its orbit at the same time; the Sun can't really suddenly disappear): https://wtamu.edu/~cbaird/sq/2013/04/30/what-is-the-speed-of-gravity/
+Abbott, B. P. et al. (LIGO, Virgo, Fermi GBM, INTEGRAL) (2017), "Gravitational Waves and Gamma-Rays from a Binary Neutron Star Merger: GW170817 and GRB 170817A", ApJL 848 L13 (delay 1.74 s; speed of gravity equals the speed of light to about one part in a million billion): https://arxiv.org/abs/1710.05834
+NASA, "When Dead Stars Collide!" (neutron stars; 130 million light-years; light and gravitational waves travelled 130 million years; gamma rays 1.7 s after the gravitational waves; 17 August 2017): https://science.nasa.gov/universe/when-dead-stars-collide/
+NASA Science, "Moon Phases" (moonlight is reflected sunlight): https://science.nasa.gov/moon/moon-phases/
+NASA Glenn Research Center, "Newton's Laws of Motion" (a moving object keeps moving in a straight line unless a force acts): https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/
+NASA NSSDCA, Earth Fact Sheet (149.6 million km from the Sun; orbital speed 29.78 km/s): https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
+NASA NSSDCA, Sun Fact Sheet (GM of the Sun): https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html
+NASA NSSDCA, Planetary Fact Sheet, ratio to Earth (distances from the Sun: Mars 1.52, Jupiter 5.20, Saturn 9.57, Uranus 19.17, Neptune 30.18): https://nssdc.gsfc.nasa.gov/planetary/factsheet/planet_table_ratio.html
+NASA Science, "Neptune Facts" (30 AU; sunlight takes 4 hours to reach Neptune): https://science.nasa.gov/neptune/facts/
+"8 min 20 s": 149.6 million km / 299,792 km/s = 499 s (8 min 19 s at the mean distance).
+"≈1,800 km": 29.78 km/s x 60 s = 1,787 km.
+"About ten metres off its usual path": the Sun's pull bends Earth's path by 1/2 x (GM/r^2) x t^2 = 1/2 x 0.00593 m/s^2 x (60 s)^2 = 10.7 m (10.3 to 11.0 m over the year); a simple estimate.
+The planet distances in the outward-gap scene are to scale (30.5 px per astronomical unit, from NASA's planetary fact sheet distance ratios); planet sizes and the Earth's straight-line scene are not.

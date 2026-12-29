@@ -472,7 +472,7 @@
    "idea": "Show light, gravity, and temperature change on a ticking timeline after the Sun is removed. The payoff is that Earth would not freeze instantly, but the Solar System would immediately start revealing who was keeping what in place.",
    "hook": "What if the Sun disappeared for 60 seconds?",
    "subarea": "Space / what-if at scale",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -485,6 +485,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2026-12-29T10:04:31+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T10:21:45+00:00",
+     "status": "in_production",
+     "note": "video sun-gone-one-minute"
     }
    ]
   },
