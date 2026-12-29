@@ -266,11 +266,52 @@ def framing(scene, story):
     return bad + own_boards((Path(story) / 'story.js').read_text()) + head_cuts(scene['samples']) + blocked(scene['samples'])
 
 
+# Variety floor for cinema stories (first line "// cinema"), set clearly under the approved test video (8 places, 10 lights,
+# 48 shots, 94 sound events, 40 sounds, 4 % nearly still) and clearly over the old style (2 places, 11-21 effects, 28-51 %).
+FLOOR = dict(places=4, lights=3, shot_every_s=2.6, longest_shot_s=5.0, sounds_per_s=.6, different_sounds=8, still_share=.15)
+
+
+def cinema(story):
+    return (Path(story) / 'story.js').read_text().startswith('// cinema')
+
+
+def variety(scene, story):
+    if not cinema(story): return []
+    sh, cues, dur = scene['shots'], scene['cues'], scene['dur']; bad = []
+    places, lights = {s['set'] for s in sh}, {s['look'] for s in sh}
+    if len(places) < FLOOR['places']: bad.append(f"too little variety: {len(places)} places on screen, needs {FLOOR['places']}")
+    if len(lights) < FLOOR['lights']: bad.append(f"too little variety: {len(lights)} kinds of light ({', '.join(sorted(lights))}), needs {FLOOR['lights']}")
+    need = int(dur / FLOOR['shot_every_s'])
+    if len(sh) < need: bad.append(f'too few shots: {len(sh)} in {dur:.0f} s, needs {need} (a new shot about every 2 s)')
+    long_ = [f"{s['t']:.1f} s ({s['dur']:.1f} s)" for s in sh if s['dur'] > FLOOR['longest_shot_s']]
+    if long_: bad.append(f"a shot is held too long (over {FLOOR['longest_shot_s']:.0f} s) at {', '.join(long_[:5])}")
+    if len(cues) < dur * FLOOR['sounds_per_s']: bad.append(f"too quiet: {len(cues)} sound events in {dur:.0f} s, needs {int(dur * FLOOR['sounds_per_s']) + 1} (more actions, or snd() on things that happen)")
+    if len(set(cues)) < FLOOR['different_sounds']: bad.append(f"only {len(set(cues))} different sounds, needs {FLOOR['different_sounds']}")
+    return bad
+
+
+def still_share(video):
+    """Share of the video (between cuts) where the picture barely moves; the caption band is left out."""
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(video), '-vf', 'fps=15,scale=54:96', '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'], capture_output=True)
+    f = np.frombuffer(p.stdout, np.uint8).reshape(-1, 96, 54, 3).astype(np.float32); f[:, 52:58] = 0
+    d = np.abs(np.diff(f, axis=0)).mean((1, 2, 3)); return float((d[d <= 22] < .6).mean())
+
+
+def cinema_video(v):
+    """The checks only a cinema story's finished video needs: its event sounds and a picture that keeps moving."""
+    bad = []; rep = Path(v.story) / 'work' / 'sound_report.json'
+    if not rep.exists(): bad.append('no sound report: the sound step did not run or failed')
+    else: bad += [f'sound: {x}' for x in json.loads(rep.read_text())['problems']]
+    share = still_share(v.video)
+    if share > FLOOR['still_share']: bad.append(f"the picture is nearly still {share:.0%} of the time (limit {FLOOR['still_share']:.0%})")
+    return bad
+
+
 def scene_only(story):
     """--scene: the framing checks before any render (stand-in timing is enough), so a bad shot costs minutes, not a run."""
     with tempfile.TemporaryDirectory(prefix='bt-scene-') as tmp:
         scene, why = load_scene(Path(story).resolve(), Path(tmp))
-        bad = [why] if why else framing(scene, story)
+        bad = [why] if why else framing(scene, story) + variety(scene, story)
     for r in bad: print(f'  - {r}')
     print('BLOCK' if bad else 'PASS', 'scene')
     sys.exit(1 if bad else 0)
@@ -287,7 +328,7 @@ def check_scene(v):
     v.still_diffs = [round(d, 2) for d in diffs]
     off = [f'{t:.1f} s ({d:.1f})' for t, d in zip(scene['times'], diffs) if d > STILL_DIFF_MAX]
     if len(off) > len(diffs) // 5: bad.append(f'video does not match the scene code at {", ".join(off[:4])}: the framing checks would not be about this video')
-    return bad + framing(scene, v.story)
+    return bad + framing(scene, v.story) + variety(scene, v.story) + (cinema_video(v) if cinema(v.story) else [])
 
 
 def head_cuts(samples):

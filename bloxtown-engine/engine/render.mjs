@@ -34,7 +34,7 @@ page.on('response', r => { if (r.status() >= 400 && !r.url().endsWith('/favicon.
 await page.goto(`http://127.0.0.1:${server.address().port}/index.html`);
 await page.evaluate(() => document.fonts.ready.then(() => true));
 await page.waitForTimeout(300);
-await page.waitForFunction(() => window.__timelines?.main || window.__btError, null, { timeout: 60000 }).catch(() => {});   // story.js may take a few seconds to build
+await page.waitForFunction(() => window.__timelines?.main || window.__btError, null, { timeout: 180000 }).catch(() => {});   // story.js may take a few seconds to build
 if (!pageErr && !(await page.evaluate(() => !!window.__timelines?.main))) pageErr = new Error('no timeline (story.js failed?)');
 if (!pageErr) await writeFile(path.join(DIR, 'events.json'), JSON.stringify(await page.evaluate(() => ({ cues: window.__cues, sfx: window.__sfx, amb: window.__amb, shots: window.__shots, dur: window.DATA.dur })), null, 0));
 if (!pageErr) console.log('page:', JSON.stringify(await page.evaluate(() => ({ ...window.__stats, gl: (() => { const g = document.getElementById('c').getContext('webgl2'); const e = g && g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'unknown'; })() }))));

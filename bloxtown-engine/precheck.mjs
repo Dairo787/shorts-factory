@@ -83,7 +83,7 @@ const scene = await page.evaluate(() => {
       samples.push({ shot: +s.t.toFixed(2), t: +t.toFixed(2), tag: s.tag || '', near: +(near / total).toFixed(2), heads });
     }
   }
-  return { signCut: window.__signCut || [], samples, shots: I.shots.map((s) => ({ t: s.t, dur: s.dur })), dur: B.DUR };
+  return { signCut: window.__signCut || [], samples, shots: I.shots.map((s) => ({ t: s.t, dur: s.dur, set: s.set, look: s.look })), cues: (window.__cues || []).filter((c) => c.name !== 'bed' && c.name !== 'echo').map((c) => c.name), dur: B.DUR };
 });
 
 // stills spread over the shots, each at 60 % of its shot (same moment render.mjs uses for its stills)

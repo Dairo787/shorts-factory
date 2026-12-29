@@ -24,6 +24,17 @@ data = {'words': [{'w': w['w'], 's': w['s'], 'e': w['e'], 'line': w['line']} for
 work = vd / 'work'
 shutil.rmtree(work, ignore_errors=True)
 shutil.copytree(HERE / 'fonts', work / 'fonts'); shutil.copytree(HERE / 'vendor', work / 'vendor')
-shutil.copy(HERE / 'bt.js', work / 'bt.js'); shutil.copy(vd / 'story.js', work / 'story.js')
+shutil.copy(HERE / 'bt.js', work / 'bt.js')
+story = (vd / 'story.js').read_text()
+if story.startswith('// cinema'):
+    # a writers'-library story: line 1 becomes the import (so error line numbers stay the story's own); the block lets the
+    # story use any name without a clash
+    for f in ('cinema.js', 'kit.js'):
+        shutil.copy(HERE / f, work / f)
+    names = 'cast, place, shot, thing, fx, snd, w, L, END, box, cyl, sph, mesh, grp, plastic, THREE, __done'
+    body = story.split('\n', 1)[1] if '\n' in story else ''
+    (work / 'story.js').write_text(f"import {{ {names} }} from './kit.js'; {{\n{body}\n}}\n__done();\n")
+else:
+    shutil.copy(vd / 'story.js', work / 'story.js')
 (work / 'index.html').write_text((HERE / 'template.html').read_text().replace('__DATA__', json.dumps(data).replace('</', '<\\/')))
 print(f'{dur:.3f}')

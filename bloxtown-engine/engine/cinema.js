@@ -74,7 +74,7 @@ const whip = (t, dir = 1) => WHIPS.push({ t, dir });                          //
 { const c = document.getElementById('c'), w = document.createElement('div'); w.id = 'cam'; w.style.cssText = 'position:absolute;inset:0;overflow:hidden'; c.parentNode.insertBefore(w, c); w.appendChild(c);
   document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute"><filter id="mb" x="0" y="0" width="1" height="1"><feGaussianBlur id="mbg" stdDeviation="0 0" edgeMode="duplicate"/></filter></svg>'); }
 function S(t, set, look, o) {
-  shot({ t, set, look, tag: o.tag || '', ext: o.ext ?? 34, lights: o.lights, allowCut: o.allowCut, clear: !!o.clear, cam: { pos: [0, 5, 20], look: [0, 3, 0], fov: 40 }, each(tt, s) {
+  shot({ t, set, look, tag: o.tag || '', ext: o.ext ?? 34, lights: o.lights, allowCut: o.allowCut, clear: !!o.clear, weather: o.weather, cam: { pos: [0, 5, 20], look: [0, 3, 0], fov: 40 }, each(tt, s) {
     NOW = tt; CUR = s; const u = clamp((tt - s.t) / Math.max(.05, s.dur), 0, 1);
     for (const n in actors) { actors[n].root.visible = false; actors[n].blob.visible = false; }
     for (const d of DYN[set] || []) { d.o.visible = d.vis; d.o.position.copy(d.p); d.o.rotation.copy(d.r); d.o.scale.copy(d.s); }
@@ -232,3 +232,9 @@ function startArch(set, x) {   // checkered start and finish gate over a road al
   const li = []; for (let i = 0; i < 2; i++) for (let j = 0; j < 11; j++) li.push({ p: [(i - .5) * 1.1, .1, -5.5 + j * 1.1], c: (i + j) % 2 ? '#16161c' : '#ffffff' }); inst(sets[set], new THREE.BoxGeometry(1.1, .06, 1.1), plastic('#ffffff', { line: 1 }), li.map((e) => ({ ...e, p: [e.p[0] + x, e.p[1], e.p[2]] })), { cast: false }); return g;
 }
 function bunting(set, a, b, n = 14) { const li = []; for (let i = 0; i <= n; i++) { const u = i / n, p = lerp3(a, b, u); li.push({ p: [p[0], p[1] - Math.sin(u * PI) * 3 - .7, p[2]], c: PARTY[i % 6], r: [0, Math.atan2(b[0] - a[0], b[2] - a[2]) + PI / 2, PI] }); } inst(sets[set], new THREE.ConeGeometry(.8, 1.5, 3), plastic('#ffffff', { rough: .8, b: 1 }), li, { cast: false }); }
+
+// what kit.js (the writers' library) builds on
+export { THREE, V, DEG, PI, TAU, DUR, at, lineStart, clamp, lerp, smooth, hash, plastic, canvasTex, box, cyl, sph, glow, pool, sets, house, tree, actors, shade, LOOKS, EASE, POSE, add, mixPose, pup,
+  cast as newActor, S, snd, bed, fx, dyn, shake, whip, facet, basic, grp, mesh, inst, pines, rocks, ground, peaks, clouds, parts, burst, confetti, crowd, townHall, bunting, goldKey, rocketCar, bathtub, bicycle, fireTruck, PARTY };
+export const { lamp, fence, car, sign } = BT;
+export { BT as bt };

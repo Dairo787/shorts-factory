@@ -1,5 +1,5 @@
 // Quick local stills with the Mac's own graphics chip at half size (render.mjs uses slow software drawing; it stays the judge).
-//   node bloxtown-cinema/preview.mjs <story>/work <out dir> shots|shots:K/N|t1,t2,...   (shots:0/2 and shots:1/2 side by side = half the wait)
+//   node bloxtown-engine/engine/preview.mjs <story>/work <out dir> shots|shots:K/N|t1,t2,...   (shots:0/2 and shots:1/2 side by side = half the wait)
 import { createServer } from 'node:http'; import { readFile, mkdir, writeFile } from 'node:fs/promises'; import path from 'node:path'; import { chromium } from 'playwright';
 const [dir, out, atArg = 'shots'] = process.argv.slice(2), DIR = path.resolve(dir), T = { '.html': 'text/html', '.js': 'text/javascript', '.ttf': 'font/ttf' };
 const srv = createServer(async (q, r) => { try { let p = path.join(DIR, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (!p.startsWith(DIR)) throw 0; if (p.endsWith('/')) p += 'index.html'; const b = await readFile(p); r.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }); r.end(b); } catch { r.writeHead(404); r.end(); } });

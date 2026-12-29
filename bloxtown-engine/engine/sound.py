@@ -3,8 +3,8 @@
 time values that move the picture, and builds: recorded and code-made effects with variations, a background sound per
 place, an echo inside the tunnel, the owner's melody loop and the narration on top.
 
-    python3 bloxtown-cinema/sound.py <work dir> <voice.wav> <out.wav>
-    python3 bloxtown-cinema/sound.py --selftest
+    python3 bloxtown-engine/engine/sound.py <work dir> <voice.wav> <out.wav>
+    python3 bloxtown-engine/engine/sound.py --selftest
 
 Levels are dB against the speaking voice. The voice stays the loudest thing: long sounds, backgrounds and the melody go
 down while it speaks. Writes <work>/sound_report.json (event list, sync error measured in the finished effects track,
@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / 'bloxtown-engine' / 'engine'))
+sys.path.insert(0, str(HERE))
 from audio import SR, load, song, win_db, BED_DB, DUCK_DB  # production loader, melody loop and levels, unchanged
 
 SYNC_MAX = .034      # s, one video frame: a hit may not sound further than this from its picture
@@ -41,15 +41,21 @@ class Kit:
 
     def rec(self, name, r, rate=None):
         """Next recorded variation (never the same file twice in a row), pitch moved up to 5 %, silence before the hit removed."""
-        fs = sorted((HERE / 'sfx').glob(f'{name}_*.flac')) or [HERE / 'sfx' / f'{name}.ogg']
+        fs = sorted((HERE / 'cinema-sfx').glob(f'{name}_*.flac')) or [HERE / 'cinema-sfx' / f'{name}.ogg']
         k = self.turn[name] = self.turn.get(name, -1) + 1; f = fs[k % len(fs)]
         if f not in self.files:
             x = load(f)[:, 0]; on = np.argmax(np.abs(x) > .12 * np.abs(x).max()); self.files[f] = x[max(0, on - 24):] / (np.abs(x).max() + 1e-9)
         x = self.files[f]; q = (rate or 1) * r.uniform(.95, 1.05)
         return np.interp(np.arange(0, len(x) - 1, q), np.arange(len(x)), x)
 
+    def plain(self, f, r):
+        """One of production's recorded effects (engine/../sfx), silence before the hit removed, pitch moved a little."""
+        if f not in self.files:
+            x = load(f)[:, 0]; on = np.argmax(np.abs(x) > .12 * np.abs(x).max()); self.files[f] = x[max(0, on - 24):] / (np.abs(x).max() + 1e-9)
+        x = self.files[f]; q = r.uniform(.96, 1.04)
+        return np.interp(np.arange(0, len(x) - 1, q), np.arange(len(x)), x)
     def bed(self, name, d, r):
-        x = load(HERE / 'sfx' / f'{name}.ogg')[:, 0]; x = x / (np.sqrt(np.mean(x ** 2)) + 1e-9); n = int(d * SR); f = int(.5 * SR); out = x
+        x = load(HERE / 'cinema-sfx' / f'{name}.ogg')[:, 0]; x = x / (np.sqrt(np.mean(x ** 2)) + 1e-9); n = int(d * SR); f = int(.5 * SR); out = x
         while len(out) < n + f: k = np.linspace(0, 1, f); out = np.concatenate([out[:-f], out[-f:] * np.sqrt(1 - k) + x[:f] * np.sqrt(k), x[f:]])
         return out[:n].copy()
 
@@ -57,6 +63,8 @@ class Kit:
     # -- bodies and objects
     def step_stone(s, d, r): return s.rec('step_stone', r)
     def step_wood(s, d, r): return s.rec('step_wood', r)
+    def soft_step(s, d, r): return s.rec('soft', r, 1.6)
+    def latch(s, d, r): return s.rec('latch', r)
     def pop(s, d, r): return mixd([(s.rec('soft', r, 1.35), 1), (s.rec('cloth', r, 1.2), .35)])
     def hat_slip(s, d, r): return mixd([(s.rec('soft', r, 1.1), 1), (s.rec('cloth', r, .9), .4)])
     def ribbon(s, d, r): return mixd([(s.rec('cloth', r, 1.5), 1), (s.rec('whoosh', r, 1.3), .7)])
@@ -115,6 +123,7 @@ class Kit:
     def crowd_murmur(s, d, r): return swell(band(s.bed('crowd', d, r), 150, 1800), .15, .5)
 
 
+PLAIN = {k: HERE.parent / 'sfx' / v['file'] for k, v in json.loads((HERE.parent / 'sfx' / 'sfx.json').read_text()).items()}
 BEDS = dict(crowd_bed=lambda k, d, r: band(k.bed('crowd', d, r), 200, 2500), country=lambda k, d, r: k.bed('countryside', d, r), water=lambda k, d, r: band(k.noise(d, r), 200, 1400) * (1 + .6 * np.sin(T(d) * 1.9)) ,
             room=lambda k, d, r: k.bed('room_tone', d, r), forest_air=lambda k, d, r: k.bed('countryside', d, r) + .5 * band(k.bed('wind', d, r), None, 700), wind=lambda k, d, r: k.bed('wind', d, r), cave=lambda k, d, r: band(k.bed('wind', d, r), None, 260))
 LONG = {'wind', 'rocket_start', 'rocket_pass', 'tub_engine', 'truck_engine', 'engines_rev', 'siren', 'bike', 'rumble', 'rock_strain', 'rock_slide', 'water_drip', 'crowd_cheer', 'crowd_murmur', 'whoosh_long'}
@@ -154,16 +163,23 @@ def build(ev, voice, mus):
     ramp = np.convolve(talk.astype(float), np.ones(5) / 5, 'same'); talkg = np.interp(np.arange(n), np.arange(len(ramp)) * w + w / 2, ramp)
     duck = lambda db: 10 ** (-db * talkg / 20)
     hits, longs, cave, rows = np.zeros(n), np.zeros(n), np.zeros(n), []; shots = ev['shots'] + [dict(t=dur, set='')]
+    echoes = {c['set'] for c in ev['cues'] if c['name'] == 'echo'} | {'tunnel'}
     where = lambda t: next(s['set'] for s, q in zip(shots, shots[1:]) if t < q['t'])
-    for i, c in enumerate(c for c in ev['cues'] if c['name'] != 'bed'):
+    for i, c in enumerate(c for c in ev['cues'] if c['name'] not in ('bed', 'echo')):
         fn = getattr(kit, c['name'], None)
+        if not fn and c['name'] in PLAIN:
+            fn = lambda d, r, f=PLAIN[c['name']]: kit.plain(f, r)
         if not fn or c['name'] in ('rec', 'bed', 'noise'): raise SystemExit(f"unknown sound {c['name']!r}")
         r = np.random.default_rng(1000 + i); d = min(float(c.get('dur') or 1), dur - c['t']); x = fn(d, r)
         k = int(.02 * SR); x = np.append(x[:-k], x[-k:] * np.linspace(1, 0, k)) if len(x) > 2 * k else x
         db = min(float(c.get('db', -10)) + r.uniform(-.8, .8), FX_TOP); g = min(v_rms * 10 ** (db / 20) / (loud(x) + 1e-9), .8 * v_peak / (np.abs(x).max() + 1e-9))
-        lay(longs if c['name'] in LONG else hits, x * g, c['t'])
-        if where(c['t'] + .001) == 'tunnel': lay(cave, x * g, c['t'])
-        rows.append(dict(t=round(c['t'], 3), name=c['name'], on=c.get('on', ''), db=round(20 * np.log10(loud(x * g) / v_rms), 1), solo=(round(c['t'] * SR) / SR, x[:int(.2 * SR)] * g)))
+        at = c['t']
+        if c['name'] not in LONG:
+            late = onset(x[:int(.2 * SR)] * g, 0.0)
+            if abs(late) > SYNC_MAX * .6: at = max(0.0, c['t'] - late)
+        lay(longs if c['name'] in LONG else hits, x * g, at)
+        if where(c['t'] + .001) in echoes: lay(cave, x * g, at)
+        rows.append(dict(t=round(c['t'], 3), name=c['name'], on=c.get('on', ''), db=round(20 * np.log10(loud(x * g) / v_rms), 1), solo=(round(at * SR) / SR, x[:int(.2 * SR)] * g)))
     longs *= duck(4)
     rr = np.random.default_rng(7); t = T(.9); wet = fftconvolve(cave, rr.standard_normal(len(t)) * np.exp(-t / .22) * (t > .012))[:n]
     if np.abs(cave).max() > 0: wet *= .3 * np.sqrt(np.mean(cave ** 2)) / (np.sqrt(np.mean(wet ** 2)) + 1e-9)
