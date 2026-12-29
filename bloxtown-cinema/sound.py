@@ -58,11 +58,11 @@ class Kit:
     def step_stone(s, d, r): return s.rec('step_stone', r)
     def step_wood(s, d, r): return s.rec('step_wood', r)
     def pop(s, d, r): return mixd([(s.rec('soft', r, 1.35), 1), (s.rec('cloth', r, 1.2), .35)])
-    def hat_slip(s, d, r): return mixd([(s.rec('cloth', r, .9), .8), (s.rec('soft', r, 1.1), .9, .1)])
+    def hat_slip(s, d, r): return mixd([(s.rec('soft', r, 1.1), 1), (s.rec('cloth', r, .9), .4)])
     def ribbon(s, d, r): return mixd([(s.rec('cloth', r, 1.5), 1), (s.rec('whoosh', r, 1.3), .7)])
     def flag(s, d, r): return mixd([(s.rec('cloth', r, .85), 1), (s.rec('whoosh', r, .9), .6)])
-    def munch(s, d, r): return mixd([(s.rec('crunch', r, 1.5), 1), (s.rec('crunch', r, 1.7), .7, .13)])
-    def door_open(s, d, r): return mixd([(s.rec('door_open', r), 1), (s.rec('creak', r, 1.1), .3, .1)])
+    def munch(s, d, r): return mixd([(s.rec('crunch', r, 1.5), 1), (s.rec('crunch', r, 1.7), .35, .13)])
+    def door_open(s, d, r): return mixd([(s.rec('latch', r, .9), 1), (s.rec('door_open', r), .55)])
     def hammer(s, d, r): t = T(.35); f = 2350 * r.uniform(.97, 1.03); return mixd([(s.rec('metal', r, 1.15), 1), (osc(np.full(len(t), f)) * env(t, .001, .07), .22)])
     def lever(s, d, r): return mixd([(s.rec('metal_heavy', r, .85), 1), (s.rec('latch', r, .8), .8), (s.rec('creak', r, .8), .3, .05)])
     def rock_hit(s, d, r): t = T(.6); return mixd([(s.rec('soft_heavy', r, .62), 1), (osc(95 * np.exp(-t * 5) + 38) * env(t, .003, .16), .9), (band(s.noise(.6, r), 300, 2600) * env(t, .002, .11), .22)])
@@ -195,8 +195,10 @@ def check(s):
     mar = lambda x: (v - win_db(x, W))[sp]; allm, songm = mar(rest), mar(s['song'])
     if np.median(allm) < VOICE_OVER_ALL: bad.append(f'voice only {np.median(allm):.1f} dB over everything else')
     if np.median(songm) < VOICE_OVER_SONG: bad.append(f'voice only {np.median(songm):.1f} dB over the song')
-    worst = float(np.percentile(allm, 5))
-    if worst < 3: bad.append(f'in the loudest moments the voice is only {worst:.1f} dB over the rest')
+    # only windows with words in them: the breath between two sentences is not a covered voice
+    worst = float(np.percentile(allm[v[sp] > np.median(v[sp]) - 10], 5)); at =  np.flatnonzero(sp)[np.argsort(allm)[:12]]
+    s['tight'] = [dict(t=round(i * .4, 1), over_db=round(float(v[i] - win_db(rest, W)[i]), 1), voice_db=round(float(v[i] - np.median(v[sp])), 1)) for i in at]
+    if worst < 3: bad.append(f'under the loudest effects the voice is only {worst:.1f} dB over the rest')
     return bad, dict(events=len(s['rows']), different_sounds=len({r['name'] for r in s['rows']}), backgrounds=len(s['used']), sync_checked=len(err), sync_median_ms=round(float(np.median(err)), 1), sync_max_ms=round(float(max(err)), 1),
                      voice_over_all_median_db=round(float(np.median(allm)), 1), voice_over_all_p5_db=round(worst, 1), voice_over_song_db=round(float(np.median(songm)), 1))
 
@@ -221,7 +223,7 @@ def main():
     mus, cfg = song(dur); s = build(ev, voice, mus[:n]); bad, rep = check(s)
     mix = s['voice'][:, None] + s['song'] + s['beds'] + s['fx'][:, None]; pk = np.abs(mix).max(); mix = mix / pk * .89 if pk > .89 else mix
     with wave.open(out_p, 'wb') as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((np.clip(mix, -1, 1) * 32767).astype('<i2').tobytes())
-    (work / 'sound_report.json').write_text(json.dumps(dict(rep, music=f"{cfg.get('title')} by {cfg.get('artist')}", problems=bad, events_list=[{k: v for k, v in r.items() if k != 'solo'} for r in s['rows']], backgrounds_list=s['used']), indent=1)); print(json.dumps(rep))
+    (work / 'sound_report.json').write_text(json.dumps(dict(rep, music=f"{cfg.get('title')} by {cfg.get('artist')}", problems=bad, tightest_moments=s['tight'], events_list=[{k: v for k, v in r.items() if k != 'solo'} for r in s['rows']], backgrounds_list=s['used']), indent=1)); print(json.dumps(rep))
     if bad: raise SystemExit('SOUND CHECK FAILED: ' + '; '.join(bad))
 
 
