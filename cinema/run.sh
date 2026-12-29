@@ -6,6 +6,7 @@ B=~/cinema/$BL/blender; A=~/cinema/assets; mkdir -p out
 case $1 in
   sheet) $B -b --python-exit-code 1 -P cinema/sheet.py -- $A out ${2%/*} ${2#*/} 2>&1 | grep -E "ASSET|Error" | tee out/sheet-${2%/*}.txt ;;
   test) A=$A PEOPLE=$PWD/people OUT=$PWD/out $B -b --python-exit-code 1 -P cinema/$2.py 2>&1 | grep -vE '^Fra:|^Saved' | tee out/$2.txt ;;
+  shot) IFS=: read -r n fr w spp <<< "$2"; A=$A PEOPLE=$PWD/people OUT=$PWD/out $B -b --python-exit-code 1 -P cinema/render.py -- run200 $n $fr ${w:-1080} ${spp:-64} 2>&1 | grep -vE '^Fra:|^Saved' | tee out/$n-$fr.txt ;;
   car) A=$A OUT=$PWD/out $B -b --python-exit-code 1 -P cinema/cars.py -- $2 2>&1 | grep -vE '^Fra:|^Saved' | tee out/car_$2.txt ;;
   people) bash cinema/people_setup.sh $B; A=$A $B -b --python-exit-code 1 -P cinema/people.py -- cinema/people.json $2 out 2>&1 | grep -vE '^Fra:|^Saved' | tee out/$2.txt ;;
   *) echo "unknown job $1"; exit 1 ;;
