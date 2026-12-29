@@ -4,8 +4,8 @@ set -eo pipefail
 B=~/cinema/$BL/blender; A=~/cinema/assets; mkdir -p out
 [ $1 = mix ] && set -- ${2%%:*} ${2#*:}   # one run can mix kinds of work: "people:max", "test:moctest"
 case $1 in
-  sheet) $B -b -P cinema/sheet.py -- $A out ${2%/*} ${2#*/} 2>&1 | grep -E "ASSET|Error" | tee out/sheet-${2%/*}.txt ;;
-  test) A=$A PEOPLE=$PWD/people OUT=$PWD/out $B -b -P cinema/$2.py 2>&1 | grep -vE '^Fra:|^Saved' | tee out/$2.txt ;;
-  people) bash cinema/people_setup.sh $B; A=$A $B -b -P cinema/people.py -- cinema/people.json $2 out 2>&1 | grep -vE '^Fra:|^Saved' | tee out/$2.txt ;;
+  sheet) $B -b --python-exit-code 1 -P cinema/sheet.py -- $A out ${2%/*} ${2#*/} 2>&1 | grep -E "ASSET|Error" | tee out/sheet-${2%/*}.txt ;;
+  test) A=$A PEOPLE=$PWD/people OUT=$PWD/out $B -b --python-exit-code 1 -P cinema/$2.py 2>&1 | grep -vE '^Fra:|^Saved' | tee out/$2.txt ;;
+  people) bash cinema/people_setup.sh $B; A=$A $B -b --python-exit-code 1 -P cinema/people.py -- cinema/people.json $2 out 2>&1 | grep -vE '^Fra:|^Saved' | tee out/$2.txt ;;
   *) echo "unknown job $1"; exit 1 ;;
 esac

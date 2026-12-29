@@ -29,7 +29,7 @@ def cover(p):
 def hair(body, style, root, tip, seed=1, n=60000):
     S = STYLES[style]; me = body.data; kb = me.shape_keys.key_blocks[0].data if me.shape_keys else me.vertices
     co = np.empty(len(me.vertices) * 3, np.float32); kb.foreach_get('co', co); co = co.reshape(-1, 3); uvl = me.uv_layers[0].data; rng = np.random.default_rng(seed)
-    at = me.attributes.get('scalp') or me.attributes.new('scalp', 'FLOAT', 'POINT'); cv = np.zeros(len(co), np.float32)
+    at = me.attributes.get('haircover') or me.attributes.new('haircover', 'FLOAT', 'POINT'); cv = np.zeros(len(co), np.float32)
     for i in range(13380):
         if co[i, 2] > CZ - .1: cv[i] = cover(co[i])[0]
     at.data.foreach_set('value', cv); T = []
@@ -71,7 +71,7 @@ def skin(body, texture, tint=(1, 1, 1), gain=1., gamma=1., sat=1., scalp=(.02, .
     """One skin shader for everyone: scanned colour, tint, pores, light scattering and hair shadow on the scalp."""
     m = bpy.data.materials.new('skin'); m.use_nodes = True; nt = m.node_tree; p = nt.nodes['Principled BSDF']; n = nt.nodes.new; L = nt.links.new
     t = n('ShaderNodeTexImage'); t.image = bpy.data.images.load(texture); g = n('ShaderNodeGamma'); g.inputs[1].default_value = gamma; hs = n('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = sat; hs.inputs['Value'].default_value = gain
-    mu = n('ShaderNodeMix'); mu.data_type = 'RGBA'; mu.blend_type = 'MULTIPLY'; mu.inputs[0].default_value = 1; mu.inputs[7].default_value = (*tint, 1); a = n('ShaderNodeAttribute'); a.attribute_name = 'scalp'; hx = n('ShaderNodeMix'); hx.data_type = 'RGBA'; hx.inputs[7].default_value = (*scalp, 1)
+    mu = n('ShaderNodeMix'); mu.data_type = 'RGBA'; mu.blend_type = 'MULTIPLY'; mu.inputs[0].default_value = 1; mu.inputs[7].default_value = (*tint, 1); a = n('ShaderNodeAttribute'); a.attribute_name = 'haircover'; hx = n('ShaderNodeMix'); hx.data_type = 'RGBA'; hx.inputs[7].default_value = (*scalp, 1)
     k = n('ShaderNodeMath'); k.operation = 'MULTIPLY'; k.inputs[1].default_value = .8; L(a.outputs['Fac'], k.inputs[0]); L(t.outputs[0], g.inputs[0]); L(g.outputs[0], hs.inputs['Color']); L(hs.outputs[0], mu.inputs[6]); L(mu.outputs[2], hx.inputs[6]); L(k.outputs[0], hx.inputs[0]); L(hx.outputs[2], p.inputs['Base Color'])
     tc = n('ShaderNodeTexCoord'); v = n('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value = 1100; ns = n('ShaderNodeTexNoise'); ns.inputs['Scale'].default_value = 160; ns.inputs['Detail'].default_value = 6; L(tc.outputs['Object'], v.inputs[0]); L(tc.outputs['Object'], ns.inputs[0])
     b1 = n('ShaderNodeBump'); b1.inputs['Strength'].default_value = .22; b1.inputs['Distance'].default_value = .0004; b2 = n('ShaderNodeBump'); b2.inputs['Strength'].default_value = .25; b2.inputs['Distance'].default_value = .0012; lm = n('ShaderNodeRGBToBW'); L(t.outputs[0], lm.inputs[0]); b3 = n('ShaderNodeBump'); b3.inputs['Strength'].default_value = .3; b3.inputs['Distance'].default_value = .0015
