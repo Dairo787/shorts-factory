@@ -1,0 +1,430 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 3,
+ "takes": [
+  {
+   "dur": 63.055,
+   "wps": 3.98,
+   "wer": 0.008,
+   "gap": 0.72,
+   "runon": [
+    "right back out. So before"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.38,
+   "heard": "In this town, you must invite everyone to your birthday party. Circle your birthday on a calendar, and boom, an invitation flies to every person in town. Last year the whole town ate my cake, and all I got was the candle. So this year I wanted a secret party with only my best friend Max. I never touched the calendar, but Mom circled the day for me, right away a huge pile of invitations popped up on our table, ready to fly. I stuffed them in a bucket, but they jumped right back out. So, before they could fly away, I changed the address on everyone to Mayor Bell's house. It worked, and I watched the whole town march right past our door. Mom lit the candles on my cake, and I waited for Max, but Max never came, because I had changed the address on his invitation too. So I picked up my cake and ran to the Mayor's house to find Max. Everyone thought it was the Mayor's party, so even Max was singing to Mayor Bell. The Mayor was crying happy tears, because nobody had ever come to his party before. He looked so happy that I gave him my whole cake. to thank me. The mayor circled tomorrow on his calendar as a second birthday for me. So tomorrow the whole town is coming to my house, and I have no cake left. So tell me, who would you hate to invite to your party?",
+   "seed": 1000,
+   "gen_s": 375.4,
+   "rtf": 5.95,
+   "tempo": 0.935,
+   "duration": 68.45,
+   "faults": [
+    "hard pause inside a sentence: 'So before' at 27.19 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 64.747,
+   "wps": 3.88,
+   "wer": 0.008,
+   "gap": 0.78,
+   "runon": [
+    "right back out. So before"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.38,
+   "heard": "In this town, you must invite everyone to your birthday party. Circle your birthday on a calendar, and boom, an invitation flies to every person in town. Last year, the whole town ate my cake, and all I got was the candle. So this year, I wanted a secret party. With only my best friend Max, I never touched the calendar, but Mom circled the day for me. Right away, a huge pile of invitations popped up on our table, ready to fly. I stuffed them in a bucket, but they jumped right back out. So before they could fly away, I changed the address on everyone to Mayor Bell's house. It worked and I watched the whole town march right past our door. Mom lit the candles on my cake and I waited for Max. But Max never came because I had changed the address on his invitation too. So I picked up my cake and ran to the mayor's house to find Max. Everyone thought it was the mayor's party so even Max was singing to Mayor Bell. The mayor was crying happy tears because nobody had ever come to his party before. He looked so happy that I gave him my whole cake. To thank me, the mayor circled tomorrow on his calendar as a second birthday for me. So tomorrow the whole town is coming to my house, and I have no cake left. So tell me, who would you hate to invite to your party?",
+   "seed": 1001,
+   "gen_s": 578.9,
+   "rtf": 8.94,
+   "tempo": 0.96,
+   "duration": 68.43,
+   "faults": [
+    "hard pause inside a sentence: 'So before' at 28.1 s, 360 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.852,
+   "wps": 4.12,
+   "wer": 0.012,
+   "gap": 0.46,
+   "runon": [
+    "day for me. Right away,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.42,
+   "heard": "In this town, you must invite everyone to your birthday party, circle your birthday on a calendar, and boom. An invitation flies to every person in town. Last year, the whole town ate my cake, and all I got was the candle. So this year, I wanted a secret party with only my best friend Max. I never touched the calendar, but Mom circled the day for me right away. A huge pile of invitations popped up on our table, ready to fly. I stuffed them in a bucket, but they jumped right back out. So before they could fly away, I changed the address on everyone to Mayor Bell's house. house. It worked and I watched the whole town march right past our door. Mom lit the candles on my cake and I waited for Max, but Max never came, because I had changed the address on his invitation too. So I picked up my cake and ran to the mayor's house to find Max. Everyone thought it was the mayor's party, so even Max was singing to Mayor Bell. The mayor was crying happy tears, because nobody had ever come to his party before. He looked so happy that I gave him my whole cake. To thank me, the mayor circled tomorrow on his calendar as a second birthday for me. So tomorrow the whole town is coming to my house and I have no cake left, so tell me, who would you hate to invite to your party?",
+   "seed": 1002,
+   "gen_s": 504.9,
+   "rtf": 8.3,
+   "tempo": 0.92,
+   "duration": 67.18,
+   "faults": [
+    "sentences run together: 'me. Right' at 19.0 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.27,
+   "wps": 4.1,
+   "wer": 0.008,
+   "gap": 0.68,
+   "runon": [
+    "day for me. Right away,",
+    "his party before. He looked",
+    "my whole cake. To thank"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.9799999999999999,
+   "heard": "In this town, you must invite everyone to your birthday party, circle your birthday on a calendar, and boom, an invitation flies to every person in town. Last year, the whole town ate my cake, and all I got was the candle. So this year, I wanted a secret party, with only my best friend, Max. I never touched the calendar, but Mom circled the day for me right away. A huge pile of invitations popped up on our table, ready to fly. I stuffed them in a bucket, but they jumped right back out. So before they could fly away, I changed the address on every one to Mayor Bell's house. house, it worked, and I watched the whole town march right past our door. Mom lit the candles on my cake and I waited for Max, but Max never came because I had changed the address on his invitation, too. So I picked up my cake and ran to the mayor's house to find Max. Everyone thought it was the mayor's party, so even Max was singing to Mayor Bell. The mayor was crying happy tears because nobody had ever come to his party before he looked so happy that I gave him my whole cake to thank me. The mayor circled tomorrow on his calendar as a second birthday for me. me. So tomorrow the whole town is coming to my house, and I have no cake left. So tell me who would you hate to invite to your party?",
+   "seed": 1003,
+   "gen_s": 513.0,
+   "rtf": 8.37,
+   "tempo": 0.92,
+   "duration": 67.63,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 64.982,
+   "wps": 3.86,
+   "wer": 0.012,
+   "gap": 0.72,
+   "runon": [
+    "right back out. So before"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.42,
+   "heard": "In this town, you must invite everyone to your birthday party, circle your birthday on a calendar, and boom, an invitation flies to every person in town. Last year, the whole town ate my cake, and all I got was the candle. So this year, I wanted a secret party, with only my best friend Max. I never touched the calendar, but Mom circled the day for me. Right away, a huge pile of invitations popped up on our table. Ready to fly, I stuffed them in a bucket, but they jumped right back out. So, before they could fly away, I changed the address on everyone to Mayor Bell's house. It worked, and I watched the whole town march right past our door. Mom lit the candles on my cake, and I waited for Max, but Max never came because I had changed the address on his invitation too, so I picked up my cake and ran to the Mayor's house to find Max. Everyone thought it was the Mayor's party, so even Max was singing to Mayor Bell. The Mayor was crying happy tears because nobody had ever come to his party before. He looks so happy that I gave him my whole cake, to thank me the mayor circled tomorrow on his calendar as a second birthday for me. So tomorrow the whole town is coming to my house, and I have no cake left. So tell me, who would you hate to invite to your party?",
+   "seed": 1004,
+   "gen_s": 524.4,
+   "rtf": 8.07,
+   "tempo": 0.963,
+   "duration": 68.47,
+   "faults": [
+    "hard pause inside a sentence: 'So before' at 26.81 s, 390 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.01,
+   "wps": 4.18,
+   "wer": 0.016,
+   "gap": 0.56,
+   "runon": [
+    "day for me. Right away,",
+    "my whole cake. To thank",
+    "no cake left. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.0599999999999998,
+   "heard": "In this town, you must invite everyone to your birthday party, circle your birthday on a calendar, and boom, an invitation flies to every person in town. Last year, the whole town ate my cake, and all I got was the candle, so this year I wanted a secret party, with only my best friend Max. I never touched the calendar, but Mom circled the day for me right away. A huge pile of invitations popped up on our table, ready to fly. I stuffed them in a bucket, but they jumped right back out. So before they could fly away, I changed the address on everyone to Mayor Bell's house. house. It worked and I watched the whole town march right past our door. Mom lit the candles on my cake and I waited for Max, but Max never came because I had changed the address on his invitation too. So I picked up my cake and ran to the mayor's house to find Max. Everyone thought it was the mayor's party so even Max was singing to Mayor Bell. The mayor was crying happy tears because nobody had ever come to his party before. He looked so happy that I gave him my whole cake to thank me the mayor circled tomorrow on his calendar as a second birthday for me. So tomorrow the whole town is coming to my house and I have no cake So tell me, who would you hate to invite to your party?",
+   "seed": 1005,
+   "gen_s": 512.6,
+   "rtf": 8.54,
+   "tempo": 0.92,
+   "duration": 66.26,
+   "faults": [
+    "sentences run together: 'me. Right' at 18.59 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 64.166,
+   "wps": 3.91,
+   "wer": 0.012,
+   "gap": 0.58,
+   "runon": [
+    "right back out. So before",
+    "my whole cake. To thank"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "misheard"
+   ],
+   "score": 1.72,
+   "misheard": [
+    "script says \"-\", voice heard as \"out\""
+   ],
+   "heard": "In this town, you must invite everyone to your birthday party, circle your birthday on a calendar, and boom, an invitation flies to every person in town. Last year the whole town ate my cake, and all I got was the candle. So this year I wanted a secret party, with only my best friend Max. I never touched the calendar. But Mom circled the day for me, right away, a huge pile of invitations popped up on our table, ready to fly. I stuffed them in a bucket, but they jumped right back out. So, before they could fly away, I changed the address on everyone to Mayor Bell's house. It worked, and I watched the whole town march right past our door. Mom lit the candles on my cake, and I waited for Max. But Max never came, because I had changed the address on his invitation, too. So I picked up my cake and ran to the Mayor's house to find Max. Everyone thought it was the Mayor's party. So even Max was singing to Mayor Bell. The Mayor was crying happy tears, because nobody had ever come to his party before. He looked so happy that I gave him my whole cake to thank me. me. The mayor circled tomorrow on his calendar as a second birthday for me. So tomorrow the whole town is coming to my house and I have no cake left. So tell me, who would you hate to invite to your party?",
+   "seed": 1006,
+   "gen_s": 561.3,
+   "rtf": 8.75,
+   "tempo": 0.951,
+   "duration": 68.47,
+   "faults": [],
+   "clean": false
+  },
+  {
+   "dur": 64.61,
+   "wps": 3.88,
+   "wer": 0.016,
+   "gap": 0.64,
+   "runon": [
+    "day for me. Right away,",
+    "my whole cake. To thank"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.76,
+   "heard": "In this town, you must invite everyone to your birthday party. Circle your birthday on a calendar, and boom, an invitation flies to every person in town. Last year, the whole town ate my cake, and all I got was the candle. So this year I wanted a secret party, with only my best friend Max. I never touched the calendar, but Mom circled the day for me right away. A huge pile of invitations popped up on our table, ready to fly. I stuffed them in a bucket, but they jumped right back out. So before they could fly away, I changed the address on everyone to Mayor Bell's house. house. It worked and I watched the whole town march right past our door. Mom lit the candles on my cake and I waited for Max. But Max never came because I had changed the address on his invitation too. So I picked up my cake and ran to the mayor's house to find Max. Everyone thought it was the mayor's party, so even Max was singing to Mayor Bell. The mayor was crying happy tears because nobody had ever come to his party before. He looked so happy that I gave him my whole cake to thank me. The mayor circled tomorrow on his calendar as second birthday for me. So tomorrow the whole town is coming to my house and I have no cake left. So tell me, who would you hate to invite to your party?",
+   "seed": 1007,
+   "gen_s": 521.8,
+   "rtf": 8.08,
+   "tempo": 0.958,
+   "duration": 68.43,
+   "faults": [
+    "sentences run together: 'me. Right' at 18.41 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 57.92,
+   "wps": 4.33,
+   "wer": 0.004,
+   "gap": 0.64,
+   "runon": [
+    "day for me. Right away,",
+    "past our door. Mom lit",
+    "waited for Max. But Max",
+    "his invitation too. So I",
+    "to find Max. Everyone thought",
+    "to Mayor Bell. The mayor",
+    "his party before. He looked",
+    "my whole cake. To thank",
+    "birthday for me. So tomorrow",
+    "no cake left. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 3.04,
+   "heard": "In this town, you must invite everyone to your birthday party, circle your birthday on a calendar, and boom, an invitation flies to every person in town. Last year, the whole town ate my cake, and all I got was the candle. So this year, I wanted a secret party with only my best friend Max. I never touched the calendar, but Mom circled the day for me right away. A huge pile of invitations popped up on our table, ready to fly. I stuffed them in a bucket, but they jumped right back out. So before they could fly away, I changed the address on every one to Mayor Bell's house. It worked and I watched the whole town march right past our door mom lit the candles on my cake And I waited for Max But Max never came because I had changed the address on his invitation to so I picked up my cake and ran to the mayor's house to find Max Everyone thought it was the mayor's party So even Max was singing to mayor Bell the mayor was crying happy tears because nobody had ever come to his party before He looked so happy that I gave him my whole cake to thank me the mayor circled tomorrow on his calendar as a second birthday for me So tomorrow the whole town is coming to my house and I have no cake left So tell me, who would you hate to invite to your party?",
+   "seed": 1008,
+   "gen_s": 378.3,
+   "rtf": 6.53,
+   "tempo": 0.92,
+   "duration": 63.99,
+   "faults": [
+    "sentences run together: 'me. Right' at 18.52 s, pause 0 ms (min 30)",
+    "sentences run together: 'door. Mom' at 33.59 s, pause 0 ms (min 30)",
+    "sentences run together: 'Bell. The' at 46.76 s, pause 0 ms (min 30)",
+    "sentences run together: 'me. So' at 56.85 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'Mom lit' at 34.3 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 65.649,
+   "wps": 3.82,
+   "wer": 0.008,
+   "gap": 0.76,
+   "runon": [
+    "day for me. Right away,",
+    "right back out. So before",
+    "his party before. He looked",
+    "my whole cake. To thank",
+    "birthday for me. So tomorrow",
+    "no cake left. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.88,
+   "heard": "In this town, you must invite everyone to your birthday party. Circle your birthday on a calendar, and boom, an invitation flies to every person in town. Last year, the whole town ate my cake, and all I got was the candle. So this year, I wanted a secret party, with only my best friend Max. I never touched the calendar, but Mom circled the day for me right away. A huge pile of invitations popped up on our table, ready to fly. I stuffed them in a bucket, but they jumped right back out. So before they could fly away, I changed the address on everyone to Mayor Bell's house. It worked and I watched the whole town march right past our door. Mom lit the candles on my cake and I waited for Max, but Max never came because I had changed the address on his invitation too. So I picked up my cake and ran to the mayor's house to find Max. Everyone thought it was the mayor's party, so even Max was singing to Mayor Bell. The mayor was crying happy tears because nobody had ever come to his party before. He looked so happy that I gave him my whole cake to thank me the mayor circled tomorrow on his calendar as a second birthday for me So tomorrow the whole town is coming to my house and I have no cake left So tell me who would you hate to invite to your party?",
+   "seed": 1009,
+   "gen_s": 430.2,
+   "rtf": 6.55,
+   "tempo": 0.973,
+   "duration": 68.45,
+   "faults": [
+    "sentences run together: 'me. Right' at 20.45 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 63.088,
+   "wps": 3.98,
+   "wer": 0.016,
+   "gap": 0.82,
+   "runon": [
+    "day for me. Right away,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.45999999999999996,
+   "heard": "In this town, you must invite everyone to your birthday party, circle your birthday on a calendar, and boom, an invitation flies to every person in town. Last year the whole town ate my cake and all I got was the candle. So this year I wanted a secret party with only my best friend Max. I never touched the calendar, but Mom circled the day for me right away. A huge pile of invitations popped up on our table ready to fly. I stuffed them in a bucket, but they jumped right back out. So before they could fly away, I changed the address on everyone to Mayor Bell's house. house. It worked, and I watched the whole town march right past our door. Mom lit the candles on my cake and I waited for Max, but Max never came because I had changed the address on his invitation too, so I picked up my cake and ran to the mayor's house to find Max. Everyone thought it was the mayor's party, so even Max was singing to Mayor Bell. The mayor was crying happy tears because nobody had ever come to his party before. He looked so happy that I gave him my whole cake. To thank me, the mayor circled tomorrow on his calendar as second birthday for me. So tomorrow the whole town is coming to my house and I have no cake left. So tell me, who would you hate to invite to your party?",
+   "seed": 1010,
+   "gen_s": 572.1,
+   "rtf": 9.07,
+   "tempo": 0.935,
+   "duration": 68.49,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 62.028,
+   "wps": 4.05,
+   "wer": 0.012,
+   "gap": 0.64,
+   "runon": [
+    "my whole cake. To thank",
+    "birthday for me. So tomorrow",
+    "no cake left. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.02,
+   "heard": "In this town, you must invite everyone to your birthday party. Circle your birthday on a calendar and boom. An invitation flies to every person in town. Last year, the whole town ate my cake and all I got was the candle. So this year I wanted a secret party with only my best friend Max. I never touched the calendar, but Mom circled the day for me. Right away, a huge pile of invitations popped up on our table, ready to fly. I stuffed them in a bucket, but they jumped right back out. So before they could fly away, I changed the address on everyone to Mayor Bell's house. house. It worked and I watched the whole town march right past our door. Mom lit the candles on my cake and I waited for Max. But Max never came because I had changed the address on his invitation, too. So I picked up my cake and ran to the mayor's house to find Max. Everyone thought it was the mayor's party, so even Max was singing to Mayor Bell. The mayor was crying happy tears because nobody had ever come to his party before. He looked so happy that I gave him my whole cake to thank me the mayor circled tomorrow on his calendar as a second birthday for me so tomorrow the whole town is coming to my house and I have no cake left so tell me who would you hate to invite to your party",
+   "seed": 1011,
+   "gen_s": 456.2,
+   "rtf": 7.35,
+   "tempo": 0.92,
+   "duration": 68.45,
+   "faults": [
+    "hard pause inside a sentence: 'and I' at 63.7 s, 320 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.014,
+   "wps": 4.05,
+   "wer": 0.016,
+   "gap": 0.66,
+   "runon": [
+    "day for me. Right away,",
+    "Mayor Bell's house. It worked,",
+    "my whole cake. To thank",
+    "birthday for me. So tomorrow",
+    "no cake left. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "misheard"
+   ],
+   "score": 2.66,
+   "misheard": [
+    "script says \"-\", voice heard as \"it\""
+   ],
+   "heard": "In this town, you must invite everyone to your birthday party. Circle your birthday on a calendar, and boom, an invitation flies to every person in town. Last year the whole town ate my cake, and all I got was the candle. So this year, I wanted a secret party, with only my best friend Max. I never touched the calendar, but Mom circled the day for me right away. A huge pile of invitations popped up on our table, ready to fly, I stuffed them in a bucket. But they jumped right back out, so before they could fly away, I changed the address on everyone to Mayor Bell's house. It worked. And I watched the whole town march right past our door. Mom lit the candles on my cake and I waited for Max. But Max never came because I had changed the address on his invitation too. So I picked up my cake and ran to the mayor's house to find Max. Everyone thought it was the mayor's party. So even Max was singing to Mayor Bell. The mayor was crying happy tears because nobody had ever come to his party before. He looked so happy that I gave him my whole cake to thank me the mayor's circle tomorrow on his calendar as a second birthday for me. So tomorrow the whole town is coming to my house and I have no cake left so tell me who would you hate to invite to your party?",
+   "seed": 1012,
+   "gen_s": 359.4,
+   "rtf": 5.8,
+   "tempo": 0.92,
+   "duration": 68.44,
+   "faults": [
+    "sentences run together: 'me. Right' at 19.91 s, pause 0 ms (min 30)",
+    "sentences run together: 'house. It' at 31.74 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.556,
+   "wps": 4.01,
+   "wer": 0.016,
+   "gap": 0.76,
+   "runon": [
+    "my whole cake. To thank"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.45999999999999996,
+   "heard": "In this town, you must invite everyone to your birthday party. Circle your birthday on a calendar, and boom, an invitation flies to every person in town. Last year, the whole town ate my cake, and all I got was the candle. So this year, I wanted a secret party, with only my best friend Max. I never touched the calendar, but Mom circled the day for me. Right away, a huge pile of invitations popped up on our table, ready to fly. I stuffed them in a bucket, but they jumped right back out. So before they could fly away, I changed the address on everyone to Mayor Bell's house. house. It worked and I watched the whole town march right past our door. Mom lit the candles on my cake and I waited for Max, but Max never came because I had changed the address on his invitation too. So I picked up my cake and ran to the mayor's house to find Max. Everyone thought it was the mayor's party, so even Max was singing to Mayor Bell. The mayor was crying happy tears because nobody had ever come to his party before. He looked so happy that I gave him my whole cake to thank me. The mayor circled tomorrow on his as a second birthday for me. So tomorrow the whole town is coming to my house and I have no cake left. So tell me, who would you hate to invite to your party?",
+   "seed": 1013,
+   "gen_s": 488.0,
+   "rtf": 7.8,
+   "tempo": 0.927,
+   "duration": 68.51,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 65.533,
+   "wps": 3.83,
+   "wer": 0.012,
+   "gap": 0.84,
+   "runon": [
+    "day for me. Right away,",
+    "right back out. So before"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.72,
+   "heard": "In this town you must invite everyone to your birthday party, circle your birthday on a calendar, and boom, an invitation flies to every person in town. Last year the whole town ate my cake and all I got was the candle. So this year I wanted a secret party with only my best friend Max. I never touched the calendar, but Mom circled the day for me right away. A huge pile of invitations popped up on our table, ready to fly. I stuffed them in a bucket, but they jumped right back out. So before they could fly away, I changed the address on everyone to Mayor Bell's house. It worked and I watched the whole town march right past our door. Mom lit the candles on my cake and I waited for Max, but Max never came because I had changed the address on his invitation too. So I picked up my cake and ran to the mayor's house to find Max. Everyone thought it was the mayor's party, so even Max was singing to Mayor Bell. The mayor was crying happy tears because nobody had had ever come to his party before. He looked so happy that I gave him my whole cake. To thank me, the mayor circled tomorrow on his calendar as a second birthday for me. So tomorrow the whole town is coming to my house and I have no cake left. So tell me, who would you hate to invite to your party?",
+   "seed": 1014,
+   "gen_s": 510.5,
+   "rtf": 7.79,
+   "tempo": 0.971,
+   "duration": 68.47,
+   "faults": [
+    "sentences run together: 'me. Right' at 18.78 s, pause 0 ms (min 30)",
+    "sentences run together: 'before. He' at 54.73 s, pause 10 ms (min 30)",
+    "hard pause inside a sentence: 'So before' at 26.76 s, 330 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.655,
+   "wps": 4.14,
+   "wer": 0.012,
+   "gap": 0.5,
+   "runon": [
+    "day for me. Right away,",
+    "Mayor Bell's house. It worked,",
+    "past our door. Mom lit",
+    "waited for Max. But Max",
+    "his invitation too. So I",
+    "to Mayor Bell. The mayor",
+    "his party before. He looked",
+    "my whole cake. To thank",
+    "birthday for me. So tomorrow"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.82,
+   "heard": "In this town, you must invite everyone to your birthday party, circle your birthday on a calendar, and boom, an invitation flies to every person in town. Last year the whole town ate my cake, and all I got was the candle. So this year I wanted a secret party, with only my best friend Max. I never touched the calendar, but Mom circled the day for me right away. A huge pile of invitations popped up on our table, ready to fly. I stuffed them in a bucket, but they jumped right back out. So before they could fly away, I changed the address on everyone to Mayor Bell's house. It worked and I watched the whole town March right past our door mom lit the candles on my cake And I waited for Max but Max never came because I had changed the address on his invitation to so I picked up my cake and ran To the mayor's house to find Max Everyone thought it was the mayor's party. So even Max was singing to Mayor Bell The mayor was crying happy tears because nobody had ever come to his party before He looked so happy that I gave him my whole cake to thank me the mayor circled tomorrow on his calendar as a second birthday for me So tomorrow the whole town is coming to my house and I have no cake left. So tell me who would you hate to invite to your party?",
+   "seed": 1015,
+   "gen_s": 513.2,
+   "rtf": 8.46,
+   "tempo": 0.92,
+   "duration": 66.96,
+   "faults": [
+    "sentences run together: 'house. It' at 30.26 s, pause 10 ms (min 30)",
+    "sentences run together: 'door. Mom' at 33.74 s, pause 0 ms (min 30)",
+    "sentences run together: 'Bell. The' at 49.0 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'The mayor' at 49.7 s, 310 ms",
+    "hard pause inside a sentence: 'because nobody' at 51.8 s, 370 ms"
+   ],
+   "clean": false
+  }
+ ],
+ "kept": 1010,
+ "tempo": 0.935,
+ "duration": 68.49,
+ "wps_overall": 3.66,
+ "flagged": []
+}
