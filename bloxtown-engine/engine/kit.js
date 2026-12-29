@@ -166,9 +166,9 @@ const shelf = (g, x, y, z, n, seed) => { box(g, plastic('#8a5a3a'), x, y, z, n *
 const table = (g, x, z, w, d, c = '#9a6b45', h = 2.1) => { box(g, plastic(c), x, h, z, w, .3, d); for (const a of [-1, 1]) for (const b of [-1, 1]) box(g, plastic(shade(c, .75)), x + a * (w / 2 - .4), h / 2, z + b * (d / 2 - .4), .35, h, .35); };
 const indoor = (o) => Object.assign({ indoor: true, ground: 'wood', bed: 'room', db: -27, light: 'room', echo: 0, spots: {} }, o);
 
-PLACES.kitchen = (g, id) => { room(g, id, '#f2dcae', '#b9855a'); table(g, 0, -2.8, 8, 3, '#9a6b45', 2.2); for (const x of [-2.4, 0, 2.4]) { cyl(g, plastic('#f7f4ee'), x, 2.42, -2.6, .6, .1, { seg: 20 }); sph(g, plastic('#c9803a'), x, 2.6, -2.6, .3); }
+PLACES.kitchen = (g, id) => { room(g, id, '#f2dcae', '#b9855a'); table(g, 0, -2.8, 8, 3, '#9a6b45', 2.2); const food = dyn(id, grp(g), true); for (const x of [-2.4, 0, 2.4]) { cyl(food, plastic('#f7f4ee'), x, 2.42, -2.6, .6, .1, { seg: 20 }); sph(food, plastic('#c9803a'), x, 2.6, -2.6, .3); }
   box(g, plastic('#e8ecf2', { rough: .3 }), -11.5, 5, -6.6, 4, 10, 2.6); box(g, plastic('#aab4c2'), -10, 6, -5.2, .25, 3, .25); box(g, plastic('#3f7f78'), -4.5, 1.6, -7, 9, 3.2, 2); box(g, plastic('#2f3138'), -4.5, 3.35, -7, 9.2, .3, 2.2); shelf(g, -5, 8.6, -7.4, 5, 11);
-  return indoor({ spots: { table: [0, -.2], seat_left: [-4.6, -2.4, 70], seat_right: [4.6, -2.4, -70], seat_back: [0, -5.2], fridge: [-9.5, -3.6], counter: [-4.5, -4.8] } }); };
+  return indoor({ food, spots: { table: [0, -.2], tabletop: [0, -2.6, 0, 2.4], seat_left: [-4.6, -2.4, 70], seat_right: [4.6, -2.4, -70], seat_back: [0, -5.2], fridge: [-9.5, -3.6], counter: [-4.5, -4.8] } }); };
 PLACES.livingroom = (g, id) => { room(g, id, '#cfe0d0', '#a5734d'); strip(g, '#8a5fc9', 0, 0, 15, 8, .05); const so = plastic('#e06a4a', { rough: .95 }); box(g, so, -6.5, 1.1, -5.6, 9, 1.4, 3); box(g, so, -6.5, 3, -6.9, 9, 3, .9); for (const s of [-1, 1]) box(g, so, -6.5 + s * 4.9, 2, -5.6, 1, 2.2, 3.2);
   box(g, plastic('#5a3a22'), 8, 1.1, -6.6, 7, 2.2, 1.8); box(g, plastic('#1c1f2a'), 1, 7.6, -7.6, 6.4, 3.8, .3); box(g, plastic('#6fb8ff', { emissive: '#3a90e0', ei: .7 }), 1, 7.6, -7.4, 5.9, 3.3, .1, { cast: false }); shelf(g, -8, 8.4, -7.3, 4, 23); cyl(g, plastic('#2d3038'), 12.5, 4, -5, .15, 8); cyl(g, plastic('#fff0cf', { emissive: '#ffcf8a', ei: 1 }), 12.5, 8.4, -5, 1.2, 1.4, { r2: .7, cast: false });
   return indoor({ spots: { sofa: [-6.5, -4.7, 0, 1.05], sofa_left: [-8.2, -4.7, 0, 1.05], sofa_right: [-4.8, -4.7, 0, 1.05], tv: [1, -4.6], lamp: [10, -3.5] } }); };
@@ -368,7 +368,7 @@ function __done() {
     if (!on.length) for (const it of o.with || []) { if (!it.thing || it.hidden || it.to?.isPerson) continue; const a_ = where(pl, it.at ?? it.to); addThing(it.thing, a_.x, it.y ?? a_.y, a_.z); }
     if (!on.length || (!subj.length && !things.length)) subj = people;
     if (!subj.length && !things.length) things.push([V(-6, 0, -2), V(6, 0, -2), V(0, 8, -4)]);        // an empty place: show it
-    const size = c.size ?? (things.length && !subj.length ? 'close' : !subj.length ? 'wide' : subj.length > 2 ? 'full' : subj.some((p) => p.v.move || p.v.fall || p.v.lie) ? 'full' : 'medium');
+    const size = c.size ?? (things.length && !subj.length ? 'close' : !subj.length ? 'wide' : subj.length > 2 ? 'full' : subj.some((p) => p.v.move || p.v.fall || p.v.lie || p.spec.verb === 'jump') ? 'full' : 'medium');
     const sz = SIZES[size] || fail(`unknown size "${size}" (have: ${names(SIZES)})`), fov = c.fov ?? sz.fov;
     const bd = s.board, signs = bd ? [V(bd.x - bd.W / 2, bd.y, bd.z), V(bd.x + bd.W / 2, bd.y, bd.z), V(bd.x - bd.W / 2, bd.y + bd.H, bd.z), V(bd.x + bd.W / 2, bd.y + bd.H, bd.z)] : [];
     const tracking = move === 'follow' || move === 'lead';
@@ -456,6 +456,7 @@ function __done() {
           if (p.spec.verb === 'throw' && t - t0 - p.delay > .3) { const to = p.spec.to?.isPerson ? people.find((y) => y.h === p.spec.to) : null, sp = to ? hand(to, false) : (() => { const x_ = where(pl, p.spec.to ?? 'right'); return V(x_.x, x_.y, x_.z); })(), k = clamp((t - t0 - p.delay - .3) / .55, 0, 1); g.position.lerp(sp, k); g.position.y += Math.sin(k * PI) * 3; g.rotation.x = k * 7; } }
         if (p.spec.wear) { const g = p.spec.wear.in(set), A = p.h.actor; A.root.updateMatrixWorld(true); const h = A.head.localToWorld(V(0, .55, 0)); g.visible = true; g.position.set(h.x - ox, h.y, h.z - oz); g.rotation.set(0, p.face * DEG, 0); g.scale.setScalar(A.root.scale.x); }
       }
+      if (pl.food) pl.food.visible = !(o.with || []).some((it) => it.thing && it.from === undefined && (it.y ?? where(pl, it.at).y) > 1.5);
       for (const it of o.with || []) {
         if (!it.thing) fail('"with" takes things, such as cake.at("table")');
         const g = it.thing.in(set); g.visible = true;

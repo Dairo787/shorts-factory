@@ -32,7 +32,9 @@ Never edit `topics/*.json` or `topics/activity.jsonl` by hand and never run `rep
 - One sentence per line. Line 1 starts "In this town," and states the rule. Line 2 shows it with "and boom". The narrator
   is "I", a kid. Named people with short common names (Leo, Max, Mom), at most 3 main characters. Setup, a problem that
   grows, a twist, one more payoff after the twist, then "So tell me, ...?".
-- The story decides the length; the approved ones are 18 to 22 lines and 55 to 60 s.
+- The story decides the length; the approved ones are 18 to 22 lines and 55 to 60 s (about 200 words; the real voice
+  speaks about 3.6 words a second). The silent stand-in voice of section 5 is slower, about 2.85 words a second, so the
+  length it prints is about a quarter too long. STORY_GUIDE's section timing table is not a limit here.
 - **Numbers as words** ("one hundred dollars", "fifteen"), never digits.
 - No sound written as a word, no one-word exclamation, no sentence repeated word for word, no made-up words.
 - **Every reveal is said aloud.** A twist or payoff never depends on something only shown in the picture or only implied:
@@ -61,9 +63,11 @@ shot(time, place, { who: [actions], with: [things], cam, light, sign, crowd, doo
 
 **Time** (never a number of seconds): `0` for the first shot, `L(i)` = start of script line `i` (first line is 0),
 `w('word', n)` = the n-th time that word is spoken (spelled as in the script, punctuation ignored), `END` = video length.
+`n` counts over the whole script, and editing a line can shift it. After `estimate` (section 5) this lists line, word, n:
+`python3 -c 'import json,re,sys,collections as c;n=c.Counter();[print(w["line"],k,n[k]) for w in json.load(open(sys.argv[1]))["words"] for k in [re.sub("[^a-z0-9]","",w["w"].lower())] if not n.update([k])]' $D/narration/words.json`
 
-**Rhythm.** A new shot about every 2 s: every 5 to 8 words, never more than 12. Two shots at least 3 words apart. So a
-60 s video has 28 to 35 shots. Cut to whoever the words name, at the moment they are named.
+**Rhythm.** A new shot every 4 to 7 words, never more than 12. Two shots at least 3 words apart. So a 200-word video has
+30 to 45 shots. Cut to whoever the words name, at the moment they are named.
 
 ### People
 `const me = cast('me', 'hero');` is the narrator, always `hero` (the only yellow top), and in most shots.
@@ -98,7 +102,7 @@ Every place has: `center left right far_left far_right back back_left back_right
 
 | Outdoors (own spots) | Indoors (own spots) |
 |---|---|
-| `street` (car curb) | `kitchen` (table seat_left seat_right seat_back fridge counter) |
+| `street` (car curb) | `kitchen` (table tabletop seat_left seat_right seat_back fridge counter) |
 | `yard`, has a door (door step path mailbox) | `livingroom` (sofa sofa_left sofa_right tv lamp) |
 | `plaza`, town hall (steps fountain) | `bedroom` (bed bedside desk wardrobe) |
 | `park` (bench tree pond) | `classroom` (board teacher desk_left desk_right) |
@@ -126,7 +130,11 @@ Use a `close` on a face or on the important object several times; do not use the
 ### Things
 `const cake = thing('cake');` kinds: `parcel gift cake phone book letter key bag money coin ball balloon plate cup trophy
 hat crown clock bucket sandwich stool remote`; options `{ color, scale }`.
-- lying or standing somewhere: `with: [cake.at('seat_back', { y: 2.4 })]` (`y` = height; a table top is about 2.4).
+- lying or standing somewhere: `with: [cake.at('tabletop')]` (the kitchen table; `tabletop` with `dx: -2.4` or `2.4` for
+  more things side by side). `y` sets the height anywhere else. The kitchen table carries three plates of food; they are
+  hidden in any shot that puts its own thing up there.
+- **one `thing` shows only once in a shot**: for three rocks make three things (`const rocks = [0, 1, 2].map(() => thing(...))`).
+- the built-in `cake` already has candles, `plate` already has a bun on it.
   Options: `grow: [1, 3]`, `spin: 2`, `drop: 8` (falls from that height), `delay`.
 - flying: `with: [ball.fly(me, max)]` (from, to: a person or spot; options `delay`, `arc`).
 - in a hand or on a head: the `hold` / `wear` option of an action. Hand-over: `me.give('left', { hold: gift, to: max })`.
@@ -134,7 +142,8 @@ hat crown clock bucket sandwich stool remote`; options `{ color, scale }`.
 A thing that matters to the story must be seen close (`cam: { on: cake, size: 'close' }`) the moment it is named.
 A prop that is not in the list: `const mirror = thing((g) => { box(g, plastic('#8a5a3a'), 0, 1.5, 0, 2, 3, .2); });`
 (`box(g, material, x, y, z, width, height, depth)`, `cyl(g, material, x, y, z, radius, height)`,
-`sph(g, material, x, y, z, radius)`; a person is about 5 high). Give it its known shape and colour so it reads in one second.
+`sph(g, material, x, y, z, radius)`; a person is about 5 high). Each returns the mesh, so
+`cyl(...).rotation.x = Math.PI / 2` stands a disc up to face the camera. Give it its known shape and colour so it reads in one second.
 
 ### Signs, crowd, door, weather, effects, sound
 - `sign: 'FREE CAKE\nTODAY'`: a board at the back of the place, shown whole. At most two lines of 12 letters.
@@ -143,6 +152,9 @@ A prop that is not in the list: `const mirror = thing((g) => { box(g, plastic('#
 - `weather: 'rain'` or `'snow'`.
 - `fx: [fx.confetti(delay), fx.smoke(spot, delay), fx.dust(spot, delay), fx.splash(spot, delay), fx.sparkle(spot, delay),
   fx.shake(delay), fx.flash(delay), fx.whip()]`
+  Smoke and sparkle hide a small object in a close shot: use them in wider shots.
+- There is no window to climb through, no climbing verb, and shoes cannot be taken off. Do not write a line that only
+  such a picture could show.
 - Sounds come by themselves from steps, actions, doors, things and effects, and each place has its own background. Add one
   where the words or the picture make a noise: `snd(w('ding'), 'ding', { db: -6 });` (`-6` for the sound the story is
   about, `-8` to `-14` for others). Names: `ding doorbell glass_break thud tap plate clink coins paper cloth poof whoosh wind
@@ -209,12 +221,14 @@ Line 1: a title of 3 to 6 words, no full stop. Line 2: the rule and the closing 
    `python3 agents/narrate_kokoro.py estimate $D --profile daniel` (silent stand-in timing; the real voice is made on GitHub)
    `python3 bloxtown-engine/engine/build.py $D`
    `node bloxtown-engine/engine/render.mjs $D/work out/stills 0 --at shots`
+   This takes several minutes: run it in the background. `--at 7.5,9.3` (seconds) renders only those moments after a fix.
 3. **Open and look at every still** (tile them into contact sheets to view them). Fix: a figure or head cut off, a prop
    that does not read as what it is, the action hidden or behind the caption band, a `SIGN CUT` line, a person too small
    to read, a line whose person or object is not on screen, two shots in a row that look the same. Fix the shot (other spot,
    closer `cam`, other place), never the library.
-4. `python3 bloxtown-engine/precheck.py --scene $D` must end with `PASS scene`. Fix every reason it lists (it also checks the variety floor).
-5. At most 3 fix rounds. Still wrong = failed day.
+4. `python3 bloxtown-engine/precheck.py --scene $D` must end with `PASS scene`. Fix every reason it lists (it also checks
+   the variety floor). A pass does not prove the picture: a cut head can slip through, so step 3 stays mandatory.
+5. At most 5 fix rounds. Still wrong = failed day.
 Never run `make.sh`, a full render or `qwen_adam.py` yourself.
 
 ## 6. Push (this starts the render and the delivery)
@@ -231,7 +245,7 @@ Never run `make.sh`, a full render or `qwen_adam.py` yourself.
 draft out of the repo, reserve one other topic and start again from step 2 with it. The checks stay exactly as strict.
 Only when the second topic fails too (or the queue or setup is broken) is it a failed day.
 
-When you cannot finish (empty queue, cold read or stills still failing after 3 rounds, broken setup): do not push the
+When you cannot finish (empty queue, cold read or stills still failing after 5 rounds, broken setup): do not push the
 story and do not work around the rule. Put the topic back
 (`set roblox-in-this-town <id> unused "failed day: <why>"`; but when the topic's history already has a "failed day" note,
 use `rejected "failed twice: <why>"` so it cannot block the queue), then
