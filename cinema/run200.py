@@ -186,11 +186,11 @@ def cam_at(c, f):
 
 
 def s5(n):   # the air as a wall: streamlines part around him, the push equals his weight
-    sky(az=25); world.highway(-420, 200, 5, (-190, 40), (-190, 40)); P, k = runner(); y = go(P, k, n, u0=.1, lean=9); a = fx.airflow(64, 2, speed=16., width=.0055); c = Cam(38, 4.5)
-    ar = fx.arrow('push', RED, .45, .07); ar.rotation_euler = -math.pi / 2, 0, 0; tag = Tag(c, 'AIR', .20, WHT, 14, 40, world.FONT); t2 = Tag(c, '= BODY WEIGHT', .165, YEL, 44, font=world.FONT)
+    sky(az=25); world.highway(-420, 200, 5, (-190, 40), (-190, 40)); P, k = runner(); y = go(P, k, n, u0=.1, lean=9); a = fx.airflow(64, 2, speed=16., width=.0055); c = Cam(38, 8)   # words stand in front of the air lines, so more depth in focus
+    ar = fx.arrow('push', RED, .45, .07); ar.rotation_euler = -math.pi / 2, 0, 0; tag = Tag(c, 'AIR', .156, WHT, 14, 40, world.FONT); t2 = Tag(c, '= BODY WEIGHT', .129, YEL, 44, font=world.FONT)
     for f in range(0, n + 2):
         t = f / n; key(a, f, location=(0, y(f), 0)); b = .08 * math.sin(f * .55); L = max(.001, .95 * ease(f, 16, 26)); key(ar, f, location=(0, y(f) - .42 + b * .4, 1.24), scale=(min(1, L / .85) if L > .01 else 0, min(1, L / .85) if L > .01 else 0, L))
-        c.key(f, (5.1 - .7 * ease(t), y(f) - 1.25 + .5 * t, 1.25), (0, y(f) - .28, 1.06), focus=(0, y(f), 1.2), shake=.04); cam_at(c, f); tag.key(f, c.now @ V((-.42, .30, -3.0))); t2.key(f, c.now @ V((0, .98, -3.0)))
+        c.key(f, (5.1 - .7 * ease(t), y(f) - 1.25 + .5 * t, 1.25), (0, y(f) - .28, 1.06), focus=(0, y(f), 1.2), shake=.04); cam_at(c, f); tag.key(f, c.now @ V((-.328, .234, -2.34))); t2.key(f, c.now @ V((0, .764, -2.34)))
     done(P)
 
 

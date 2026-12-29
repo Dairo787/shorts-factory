@@ -24,7 +24,7 @@ jobs:
     needs: assets
     runs-on: ubuntu-latest
     timeout-minutes: 350
-    strategy: { fail-fast: false, max-parallel: 5, matrix: { part: '${{ fromJSON(needs.assets.outputs.matrix) }}' } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { part: '${{ fromJSON(needs.assets.outputs.matrix) }}' } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache/restore@v4
