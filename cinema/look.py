@@ -35,6 +35,7 @@ def hair(body, style, root, tip, seed=1, n=60000):
             if k.value and not k.mute: co += k.value * (get(k.data) - (b0 if k.relative_key == me.shape_keys.key_blocks[0] else get(k.relative_key.data)))
     uvl = me.uv_layers[0].data; rng = np.random.default_rng(seed)
     rig = body.find_armature(); eye = (rig.data.bones['eye.L'].head_local + rig.data.bones['eye.R'].head_local) / 2; eye = body.matrix_world.inverted() @ rig.matrix_world @ eye; top = co[:13380, 2].max(); sc = (.849 - EYE_Z) / (top - eye.z); raw = co; E0 = np.array(eye, np.float32); B0 = np.array((0, -.1245, EYE_Z), np.float32); co = (raw - E0) * sc + B0   # into the base head's space
+    body['eye'] = [float(x) for x in eye]; body['hs'] = float(sc)   # lets shots find cheeks, helmet fit and so on
     print('HEAD eye', [round(x, 3) for x in eye], 'top', round(float(top), 3), 'scale', round(float(sc), 3), flush=True); assert .7 < sc < 1.4 and eye.z > top - .2, 'head not found'
     at = me.attributes.get('haircover') or me.attributes.new('haircover', 'FLOAT', 'POINT'); cv = np.zeros(len(co), np.float32)
     for i in range(13380):

@@ -361,7 +361,7 @@ class Person:
     """A character from people/<name>.blend with retargeted motion, wind on clothes and face controls."""
     def __init__(s, name, hide='teeth|tongue'):
         with bpy.data.libraries.load(f'{PEOPLE}/{name}.blend') as (a, b): b.objects = [o for o in a.objects if o != 'floor']
-        s.obs = [link(o) for o in b.objects if o]; s.rig = next(o for o in s.obs if o.type == 'ARMATURE'); s.body = next(o for o in s.obs if o.type == 'MESH' and o.data.shape_keys and any('Subdivision' == m.name for m in o.modifiers) and len(o.data.vertices) > 15000)
+        s.obs = [link(o) for o in b.objects if o]; s.rig = next(o for o in s.obs if o.type == 'ARMATURE'); s.body = next((o for o in s.obs if o.type == 'MESH' and o.data.shape_keys and len(o.data.vertices) > 15000), None)
         s.parts = [o for o in s.obs if o.type in ('MESH', 'CURVES')]; B = s.rig.data.bones; s.rest = {b.name: b.matrix_local.to_3x3() for b in B}; s.order = [b for b in B]; bpy.context.view_layer.update()
         for o in s.obs:
             if o.type == 'MESH' and re.search(hide, o.name): o.hide_render = True
@@ -396,7 +396,7 @@ class Person:
                 q = (base.transposed() @ w).to_quaternion(); o = pb[n]; o.rotation_mode = 'QUATERNION'
                 if o.rotation_quaternion.dot(q) < 0: q.negate()
                 o.rotation_quaternion = q; o.keyframe_insert('rotation_quaternion', frame=f)
-        s.rig.location = x + sx * k, y - (fw * k if travel else 0), z + s.lift; hip = s.rig.data.bones['root'].head_local.z * s.rig.scale.z
+        s.rig.location = x + sx * k, y - ((fw + math.floor(u) * clip.stride) * k if travel else 0), z + s.lift; hip = s.rig.data.bones['root'].head_local.z * s.rig.scale.z
         s.rig.location.z += h * k - hip - s.h0(clip); s.rig.keyframe_insert('location', frame=f)
     def h0(s, clip): return 0
     def aim(s, f, dirs, twist={}, fist=12):
@@ -461,6 +461,17 @@ class Cam:
         o.data.dof.focus_distance = (V(focus) - loc).length if focus is not None else (look - loc).length; o.data.dof.keyframe_insert('focus_distance', frame=f)
 
 
+class Tag:
+    """Words standing in the scene that always face the camera; pops in at f0."""
+    def __init__(s, cam, words, size, color=(1, 1, 1), f0=1, f1=99999, font=None):
+        import fx; s.cam = cam; s.o = fx.label(words, size, color, font=font); s.f0, s.f1 = f0, f1
+    def key(s, f, p):
+        k = 0 if f < s.f0 or f > s.f1 + 3 else min(1.12 * ease((f - s.f0 + 1) / 4), 1.12) - .12 * ease((f - s.f0 - 3) / 3) if f <= s.f1 else 1 - (f - s.f1) / 3; q = s.cam.o.rotation_quaternion.copy()
+        if s.o.rotation_quaternion.dot(q) < 0: q.negate()
+        s.o.location = p; s.o.rotation_quaternion = q; s.o.scale = (max(k, 0),) * 3
+        for a in ('location', 'rotation_quaternion', 'scale'): s.o.keyframe_insert(a, frame=f)
+
+
 def key(o, f, **kw):
     for k, v in kw.items(): setattr(o, k, v); o.keyframe_insert(k, frame=f)
 
@@ -488,7 +499,7 @@ class CarFile:
     """A prepared vehicle from cars/<name>.blend (made by cars.py): body on springs plus four turning wheels."""
     key = Car.key
     def __init__(s, name):
-        with bpy.data.libraries.load(f'{PEOPLE}/../people/car_{name}.blend') as (a, b): b.objects = a.objects
+        with bpy.data.libraries.load(f'{PEOPLE}/car_{name}.blend') as (a, b): b.objects = a.objects
         obs = [link(o) for o in b.objects if o]; s.root = next(o for o in obs if o.get('role') == 'root'); s.sprung = next(o for o in obs if o.get('role') == 'sprung'); s.wheels = [(o, o['r']) for o in obs if o.get('role') == 'wheel']; s.body = next(o for o in obs if o.get('role') == 'body'); s.length = s.root['len']
 
 
