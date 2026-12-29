@@ -19,20 +19,169 @@
   "mid_pause_max_ms": 300
  },
  "tried": 16,
- "clean": 4,
+ "clean": 6,
  "takes": [
   {
-   "dur": 63.005,
-   "wps": 4.09,
-   "wer": 0.0,
-   "gap": 0.54,
+   "dur": 64.184,
+   "wps": 4.02,
+   "wer": 0.008,
+   "gap": 0.6,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.08,
+   "heard": "In this town, everyone remembers your most embarrassing moment. Walk past anyone. And boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher Mom. Then a new kid named Sam came to our school. People looked at Sam and remembered nothing, because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school, so after school Max and I followed Sam home to find out why he had never done anything embarrassing. embarrassing. Through his window, we saw a new bike, a new skateboard, and a new guitar. All still in their boxes, then Sam caught us at his window and he told us he never tried anything new because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond, the same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head. But Sam laughed harder than anyone. And now he tries everything. Last week he sang at the school show so badly that people remember his singing instead Instead of the duck, at the end of his song, the whole school was laughing and Sam took a big bow. So tell me, what would people remember when they see you?",
+   "seed": 2000,
+   "gen_s": 473.0,
+   "rtf": 7.37,
+   "tempo": 0.925,
+   "duration": 70.42,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 67.79,
+   "wps": 3.81,
+   "wer": 0.008,
+   "gap": 0.62,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [
+    "misheard"
+   ],
+   "score": 1.08,
+   "misheard": [
+    "script says \"-\", voice heard as \"school\""
+   ],
+   "heard": "In this town, everyone remembers your most embarrassing moment. Walk past anyone, and boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher Mom. Then a new kid named Sam came to our school. People looked at Sam and remembered nothing because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing. embarrassing. Through his window, we saw a new bike, a new skateboard, and a new guitar. All still in their boxes. Then Sam caught us at his window, and he told us he never tried anything new because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond, the same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head. But Sam laughed harder than anyone, and now he tries everything. Everything. Last week he sang at the school show so badly that people remember his singing instead of the duck. At the end of his song, the whole school was laughing. And Sam took a big bow, so tell me what would people remember when they see you?",
+   "seed": 2001,
+   "gen_s": 474.6,
+   "rtf": 7.0,
+   "tempo": 0.977,
+   "duration": 70.36,
+   "faults": [],
+   "clean": false
+  },
+  {
+   "dur": 64.023,
+   "wps": 4.03,
+   "wer": 0.004,
+   "gap": 0.66,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.04,
+   "heard": "In this town, everyone remembers your most embarrassing moment, walk past anyone, and boom, they remember it, and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher mom, then a new kid named Sam came to our school. People looked at Sam and remembered nothing because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. So after school Max and I followed Sam home to find out why he had never done anything embarrassing. embarrassing. Through his window, we saw a new bike, a new skateboard, and a new guitar, all still in their boxes. Then Sam caught us at his window and he told us he never tried anything new because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond, the same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head. But Sam laughed harder than anyone, and now he tries everything. Last week he sang at the school show so badly that people remember his singing instead of the duck. At the end of his song, the whole school was laughing and Sam took a big bow. So tell me, what would people remember when they see you?",
+   "seed": 2002,
+   "gen_s": 324.8,
+   "rtf": 5.07,
+   "tempo": 0.923,
+   "duration": 70.39,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 65.39,
+   "wps": 3.95,
+   "wer": 0.004,
+   "gap": 0.68,
    "runon": [
     "most embarrassing moment. Walk past",
-    "done anything embarrassing. Through his",
-    "laugh at him. So Max",
-    "his new bike. He rode",
-    "I fell into. Now when",
-    "on his head. But Sam",
+    "his new bike. He rode"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "misheard"
+   ],
+   "score": 1.6400000000000001,
+   "misheard": [
+    "script says \"-\", voice heard as \"school\""
+   ],
+   "heard": "In this town, everyone remembers your most embarrassing moment walk past anyone and boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher Mom, then a new kid named Sam came to our school. People looked at Sam and remembered nothing because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing. Through his window, we saw a new bike, a new skateboard and a new guitar, all still in their boxes. Then Sam caught us at his window and he told us he never tried anything new because he was scared that people would laugh at him. So Max and I taught him to ride his new bike, he rode it down the hill and straight into the school pond, the same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head. But Sam laughed harder than anyone and now he tries everything. Last week he sang at the school show so badly that people remember his singing instead of the duck. At the end of his song the whole school was laughing and Sam took a big bow, so tell me, what would people remember when they see you?",
+   "seed": 2003,
+   "gen_s": 346.2,
+   "rtf": 5.29,
+   "tempo": 0.943,
+   "duration": 70.35,
+   "faults": [
+    "sentences run together: 'moment. Walk' at 3.22 s, pause 0 ms (min 30)",
+    "sentences run together: 'bike. He' at 45.56 s, pause 20 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 63.254,
+   "wps": 4.08,
+   "wer": 0.004,
+   "gap": 0.58,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.04,
+   "heard": "In this town, everyone remembers your most embarrassing moment. Walk past anyone and boom. They remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher Mom, then a new kid named Sam came to our school. People looked at Sam and remembered nothing, because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school, so after school Max and I followed Sam home to find out why he had never done anything embarrassing. reversing, through his window, we saw a new bike, a new skateboard, and a new guitar, all still in their boxes. Then Sam caught us at his window, and he told us he never tried anything new because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond, the same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head. But Sam laughed harder than anyone, and now he tries everything. Last week he sang at the school show so badly that people remember his singing instead of the duck. At the end of his song, the whole school was laughing, and Sam took a big bow, so tell me, what would people remember when they see you?",
+   "seed": 2004,
+   "gen_s": 566.9,
+   "rtf": 8.96,
+   "tempo": 0.92,
+   "duration": 69.79,
+   "faults": [
+    "sentences run together: 'Mom. Then' at 15.11 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 64.018,
+   "wps": 4.03,
+   "wer": 0.004,
+   "gap": 0.74,
+   "runon": [
+    "he tries everything. Last week"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.33999999999999997,
+   "heard": "In this town, everyone remembers your most embarrassing moment, walk past anyone, and boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher Mom? Then a new kid named Sam came to our school. People looked at Sam and remembered nothing, because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing. Through his window, we saw a new bike, a new skateboard, and a new guitar, all still in their boxes. Then Sam caught us at his window, and he told us he never tried anything new because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond, the same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head. But Sam laughed harder than anyone, and now he tries everything last week, he sang at the school show so badly that people remember his singing instead of the duck. At the end of his song, the whole school was laughing, and Sam took a big bow. So tell me what would people remember when they see you?",
+   "seed": 2005,
+   "gen_s": 332.3,
+   "rtf": 5.19,
+   "tempo": 0.923,
+   "duration": 70.39,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 63.398,
+   "wps": 4.07,
+   "wer": 0.012,
+   "gap": 0.78,
+   "runon": [
+    "he tries everything. Last week"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "misheard"
+   ],
+   "score": 1.42,
+   "misheard": [
+    "script says \"-\", voice heard as \"school\""
+   ],
+   "heard": "In this town, everyone remembers your most embarrassing moment, walk past anyone, and boom they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher mom. Then a new kid named Sam came to our school. People looked at Sam and remembered nothing, because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school, so after school Max and I followed Sam home to find out why he had never done anything embarrassing. embarrassing. Through his window we saw a new bike, a new skateboard, and a new guitar, all still in their boxes. Then Sam caught us at his window, and he told us he never tried anything new because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond, the same pond I fell into. Now when people see Sam they remember him sitting in the pond with a duck on his head, but Sam laughed harder than anyone. And now he tries everything last week, he's saying at the school show so badly that people remember his singing instead of the duck. At the end of his song, the whole school was laughing, and Sam took a big bow, so tell me, what would people remember when they see you?",
+   "seed": 2006,
+   "gen_s": 538.4,
+   "rtf": 8.49,
+   "tempo": 0.92,
+   "duration": 69.94,
+   "faults": [
+    "sentences run together: 'everything. Last' at 56.74 s, pause 20 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.657,
+   "wps": 4.18,
+   "wer": 0.004,
+   "gap": 0.58,
+   "runon": [
     "he tries everything. Last week",
     "of the duck. At the",
     "a big bow. So tell"
@@ -41,62 +190,129 @@
    "flags": [
     "misheard"
    ],
-   "score": 3.6999999999999997,
+   "score": 1.94,
    "misheard": [
     "script says \"-\", voice heard as \"school\""
    ],
-   "heard": "In this town, everyone remembers your most embarrassing moment walk past anyone, and boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher mom. Then a new kid named Sam came to our school. People looked at Sam and remembered nothing, because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. So after school Max and I followed Sam home to find out why he had never done anything embarrassing through his window, We saw a new bike a new skateboard and a new guitar all still in their boxes Then Sam caught us at his window and he told us he never tried anything new because he was scared that people would laugh at him So Max and I taught him to ride his new bike He rode it down the hill and straight into the school pond the same pond I fell into now when people see Sam they remember him sitting in the pond with a duck on his head But Sam laughed harder than anyone and now he tries everything last week He sang at the school show so badly that people remember his singing instead of the duck at the end of his song the whole school was laughing and Sam took a big bow so tell me what would people remember when they see you",
-   "seed": 1000,
-   "gen_s": 517.9,
-   "rtf": 8.22,
+   "heard": "In this town, everyone remembers your most embarrassing moment, walk past anyone, and boom. They remember it, and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher mom, then a new kid named Sam came to our school. People looked at Sam and remembered nothing because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing. embarrassing, through his window we saw a new bike, a new skateboard and a new guitar, all still in their boxes. Then Sam caught us at his window, and he told us he never tried anything new, because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond, the same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head. But Sam laughed harder than anyone, and now he tries everything last week, he sang at the school show so badly that people remember his singing instead of the duck. At the end of his song the whole school was laughing and Sam took a big bow So tell me what would people remember when they see you?",
+   "seed": 2007,
+   "gen_s": 477.8,
+   "rtf": 7.75,
    "tempo": 0.92,
-   "duration": 69.52,
+   "duration": 68.05,
    "faults": [
-    "sentences run together: 'moment. Walk' at 2.89 s, pause 10 ms (min 30)",
-    "sentences run together: 'embarrassing. Through' at 30.22 s, pause 0 ms (min 30)",
-    "sentences run together: 'into. Now' at 48.22 s, pause 0 ms (min 30)",
-    "sentences run together: 'bow. So' at 65.37 s, pause 0 ms (min 30)",
-    "hard pause inside a sentence: 'But Sam' at 53.17 s, 330 ms",
-    "hard pause inside a sentence: 'At the' at 61.74 s, 350 ms",
-    "hard pause inside a sentence: 'So tell' at 66.2 s, 340 ms"
+    "sentences run together: 'everything. Last' at 56.0 s, pause 20 ms (min 30)",
+    "sentences run together: 'bow. So' at 64.52 s, pause 0 ms (min 30)"
    ],
    "clean": false
   },
   {
-   "dur": 63.745,
-   "wps": 4.05,
-   "wer": 0.004,
-   "gap": 0.48,
+   "dur": 64.464,
+   "wps": 4.0,
+   "wer": 0.008,
+   "gap": 0.82,
+   "runon": [
+    "I fell into. Now when",
+    "he tries everything. Last week"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "misheard"
+   ],
+   "score": 1.68,
+   "misheard": [
+    "script says \"-\", voice heard as \"school\""
+   ],
+   "heard": "In this town, everyone remembers your most embarrassing moment. Walk past anyone and boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher Mom, then a new kid named Sam came to our school. People looked at Sam and remembered nothing, because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing. Through his window, we saw a new bike, a new skateboard, and a new guitar, all still in their boxes. Then Sam caught us at his window, and he told us he never tried anything new because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond, the same pond I fell into now. When people see Sam, they remember him sitting in the pond with a duck on his head, but Sam laughed harder than anyone. And now he tries everything last Last week, he sang at the school show so badly that people remember his singing instead of the duck. At the end of his song, the whole school was laughing and Sam took a big bow. So tell me what would people remember when they see you?",
+   "seed": 2008,
+   "gen_s": 566.8,
+   "rtf": 8.79,
+   "tempo": 0.929,
+   "duration": 70.41,
+   "faults": [
+    "sentences run together: 'into. Now' at 50.12 s, pause 10 ms (min 30)",
+    "hard pause inside a sentence: 'Now when' at 50.38 s, 340 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.195,
+   "wps": 4.29,
+   "wer": 0.0,
+   "gap": 0.6,
+   "runon": [
+    "most embarrassing moment. Walk past",
+    "done anything embarrassing. By lunch,",
+    "done anything embarrassing. Through his",
+    "I fell into. Now when",
+    "of the duck. At the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.5,
+   "heard": "In this town, everyone remembers your most embarrassing moment, walk past anyone, and boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher Mom. Then a new kid named Sam came to our school. People looked at Sam and remembered nothing because he had never done anything embarrassing by lunch. Sam was the most popular kid in school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing. Through his window we saw a new bike, a new skateboard, and a new guitar, all still in their boxes. Then Sam caught us at his window, and he told us he never tried anything new because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond. The same pond I fell into now when people see Sam. They remember him sitting in the pond with a duck on his head. But Sam laughed harder than anyone, and now he tries everything. Last week he sang at the school show so badly that people remember his singing instead of the duck. At the end of his song, the whole school was laughing and Sam took a big bow, so tell me what would people remember when they see you?",
+   "seed": 2009,
+   "gen_s": 518.3,
+   "rtf": 8.61,
+   "tempo": 0.92,
+   "duration": 66.46,
+   "faults": [
+    "sentences run together: 'embarrassing. By' at 21.48 s, pause 0 ms (min 30)",
+    "sentences run together: 'embarrassing. Through' at 29.24 s, pause 0 ms (min 30)",
+    "sentences run together: 'into. Now' at 47.0 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'Through his' at 30.0 s, 360 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.55,
+   "wps": 4.26,
+   "wer": 0.0,
+   "gap": 0.64,
    "runon": [
     "most embarrassing moment. Walk past",
     "done anything embarrassing. Through his",
-    "he tries everything. Last week",
-    "of the duck. At the",
-    "a big bow. So tell"
+    "of the duck. At the"
    ],
-   "rushed_lines": [
-    10
-   ],
+   "rushed_lines": [],
    "flags": [],
-   "score": 1.84,
-   "heard": "In this town, everyone remembers your most embarrassing moment walk past anyone, and boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher Mom. Then a new kid named Sam came to our school. People looked at Sam and remembered nothing, because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school, so after school, Max and I followed followed Sam home to find out why he had never done anything embarrassing through his window. We saw a new bike, a new skateboard, and a new guitar, all still in their boxes. Then Sam caught us at his window, and he told us he never tried anything new because he was scared that people would laugh at him. So Max and I taught him to ride his new bike, he rode it down the hill and straight into the school pond, the same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head. But Sam laughed harder than anyone, and now he tries everything. last week he sang at the school show so badly that people remember his singing instead of the duck at the end of his song the whole school was laughing and Sam took a big bow so tell me what would people remember when they see you",
-   "seed": 1001,
-   "gen_s": 346.4,
-   "rtf": 5.43,
+   "score": 0.8999999999999999,
+   "heard": "In this town, everyone remembers your most embarrassing moment, walk past anyone, and boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher mom, then a new kid named Sam came to our school. People looked at Sam and remembered nothing because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing. Through his window, we saw a new bike, a new skateboard, and a new guitar, all still in their boxes. Then Sam caught us at his window and he told us he never tried anything new because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond. The same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head, but Sam laughed harder than anyone, and now he tries everything. Last week, he sang at the school show so badly that people remember his singing instead of the duck. At the end of his song the whole school was laughing and Sam took a big bow. So tell me what would people remember when they see you?",
+   "seed": 2010,
+   "gen_s": 442.7,
+   "rtf": 7.31,
    "tempo": 0.92,
-   "duration": 70.32,
+   "duration": 66.85,
    "faults": [
-    "sentences run together: 'moment. Walk' at 2.83 s, pause 10 ms (min 30)",
-    "sentences run together: 'embarrassing. Through' at 31.3 s, pause 0 ms (min 30)",
-    "sentences run together: 'bow. So' at 66.48 s, pause 0 ms (min 30)"
+    "sentences run together: 'embarrassing. Through' at 29.28 s, pause 0 ms (min 30)"
    ],
    "clean": false
   },
   {
-   "dur": 66.137,
-   "wps": 3.9,
-   "wer": 0.0,
-   "gap": 0.7,
+   "dur": 65.477,
+   "wps": 3.94,
+   "wer": 0.008,
+   "gap": 0.6,
+   "runon": [
+    "his new bike. He rode"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.38,
+   "heard": "In this town, everyone remembers your most embarrassing moment. Walk past anyone, and boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher mom, then a new kid named Sam came to our school. People looked at Sam and remembered nothing because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing. embarrassing. Through his window, we saw a new bike, a new skateboard, and a new guitar. All still in their boxes. Then Sam caught us at his window, and he told us he never tried anything new because he was scared that people would laugh at him. So Max and I taught him to ride his new bike, he rode it down the hill, and straight into the school pond, the same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head. But Sam laughed harder than anyone, and now he tries everything. Last week he sang at the school show so badly that people remember his singing instead Instead of the duck, at the end of his song, the whole school was laughing and Sam took a big bow. So tell me, what would people remember when they see you?",
+   "seed": 2011,
+   "gen_s": 462.8,
+   "rtf": 7.07,
+   "tempo": 0.944,
+   "duration": 70.37,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 64.844,
+   "wps": 3.98,
+   "wer": 0.004,
+   "gap": 0.76,
    "runon": [
     "done anything embarrassing. Through his"
    ],
@@ -104,325 +320,87 @@
    "flags": [
     "misheard"
    ],
-   "score": 1.3,
+   "score": 1.3399999999999999,
    "misheard": [
     "script says \"-\", voice heard as \"school\""
    ],
-   "heard": "In this town, everyone remembers your most embarrassing moment. Walk past anyone, and boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher Mom. Then a new kid named Sam came to our school. People looked at Sam and remembered nothing, because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing Through his window, we saw a new bike, a new skateboard, and a new guitar, all still in their boxes. Then Sam caught us at his window, and he told us he never tried anything new because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond. The same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head, but Sam laughed harder than anyone, and now he tries everything. Last week he sang at the school show so badly that people remember his singing instead of the duck. At the end of his song, the whole school was laughing and Sam took a big bow. So tell me, what would people remember when they see you?",
-   "seed": 1002,
-   "gen_s": 399.4,
-   "rtf": 6.04,
-   "tempo": 0.954,
-   "duration": 70.32,
-   "faults": [
-    "sentences run together: 'embarrassing. Through' at 30.86 s, pause 0 ms (min 30)"
-   ],
-   "clean": false
-  },
-  {
-   "dur": 61.38,
-   "wps": 4.2,
-   "wer": 0.0,
-   "gap": 0.68,
-   "runon": [
-    "done anything embarrassing. By lunch,",
-    "done anything embarrassing. Through his",
-    "of the duck. At the"
-   ],
-   "rushed_lines": [],
-   "flags": [],
-   "score": 0.8999999999999999,
-   "heard": "In this town, everyone remembers your most embarrassing moment. Walk past anyone, and boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher Mom. Then a new kid named Sam came to our school. People looked at Sam and remembered nothing, because he had never done anything embarrassing by lunch. Sam was the most popular kid in school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing through his window. We saw a new bike, a new skateboard, and a new guitar, all still in their boxes. Then Sam caught us at his window, and he told us he never tried anything new, because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond, the same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head. But Sam laughed harder than anyone, and now he tries everything. Last week, he sang at the school show so badly that people remember his singing instead of the duck. At the end of his song, the whole school was laughing and Sam took a big bow. So tell me, what would people remember when they see you?",
-   "seed": 1003,
-   "gen_s": 307.8,
-   "rtf": 5.02,
-   "tempo": 0.92,
-   "duration": 67.75,
-   "faults": [
-    "sentences run together: 'embarrassing. By' at 21.39 s, pause 0 ms (min 30)",
-    "sentences run together: 'embarrassing. Through' at 29.3 s, pause 0 ms (min 30)"
-   ],
-   "clean": false
-  },
-  {
-   "dur": 63.997,
-   "wps": 4.03,
-   "wer": 0.004,
-   "gap": 0.62,
-   "runon": [
-    "most embarrassing moment. Walk past",
-    "on his head. But Sam"
-   ],
-   "rushed_lines": [],
-   "flags": [],
-   "score": 0.64,
-   "heard": "In this town, everyone remembers your most embarrassing moment, walk past anyone and boom, they remember it and start laughing, when people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher Mom. Then a new kid named Sam came to our school. People looked at Sam and remembered nothing because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing. Through his window, we saw a new bike, a new skateboard, and a new guitar, all still in their boxes. Then Sam caught us at his window and he told us he never tried anything new because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond, the same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head. But Sam laughed harder than anyone. And now he tries everything. Last week He sang at the school show so badly that people remember his singing instead of the duck. At the end of his song The whole school was laughing and Sam took a big bow. So tell me what would people remember when they see you?",
-   "seed": 1004,
-   "gen_s": 551.4,
-   "rtf": 8.62,
-   "tempo": 0.923,
-   "duration": 70.36,
-   "faults": [
-    "sentences run together: 'moment. Walk' at 3.06 s, pause 20 ms (min 30)"
-   ],
-   "clean": false
-  },
-  {
-   "dur": 65.766,
-   "wps": 3.92,
-   "wer": 0.004,
-   "gap": 0.72,
-   "runon": [],
-   "rushed_lines": [],
-   "flags": [
-    "misheard"
-   ],
-   "score": 1.04,
-   "misheard": [
-    "script says \"-\", voice heard as \"school\""
-   ],
-   "heard": "In this town, everyone remembers your most embarrassing moment. Walk past anyone, and boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher mom. Then a new kid named Sam came to our school. People looked at Sam and remembered nothing, because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing. Through his window, we saw a new bike, a new skateboard, and a new guitar, all still in their boxes. Then Sam caught us at his window, and he told us he never tried anything new, because he was scared that people would laugh at him. So Max and I taught him to ride his new bike, he rode it down the hill and straight into the school pond. The same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head, but Sam laughed harder than anyone, and now he tries everything. Last week he sang at the school show so badly that people remember his singing instead of the duck. At the end of his song the whole school was laughing, and Sam took a big bow, so tell me what would people remember when they see you?",
-   "seed": 1005,
-   "gen_s": 490.0,
-   "rtf": 7.45,
-   "tempo": 0.948,
-   "duration": 70.38,
-   "faults": [
-    "sentences run together: 'bow. So' at 67.13 s, pause 0 ms (min 30)"
-   ],
-   "clean": false
-  },
-  {
-   "dur": 63.024,
-   "wps": 4.09,
-   "wer": 0.012,
-   "gap": 0.46,
-   "runon": [
-    "he tries everything. Last week",
-    "of the duck. At the"
-   ],
-   "rushed_lines": [],
-   "flags": [
-    "misheard"
-   ],
-   "score": 1.72,
-   "misheard": [
-    "script says \"-\", voice heard as \"school\""
-   ],
-   "heard": "In this town, everyone remembers your most embarrassing moment, walk past anyone, and boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher mom, then a new kid named Sam came to our school. People looked at Sam and remembered nothing because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing. embarrassing. Through his window, we saw a new bike, a new skateboard, and a new guitar, all still in their boxes. Then Sam caught us at his window, and he told us he never tried anything new. Because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond, the same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head, but Sam laughed harder than anyone. And now he tries everything last week, he's saying at the school show so badly that people remember his singing instead of the duck. at the end of his song, the whole school was laughing and Sam took a big bow. So tell me, what would people remember when they see you?",
-   "seed": 1006,
-   "gen_s": 550.4,
-   "rtf": 8.73,
-   "tempo": 0.92,
-   "duration": 69.54,
-   "faults": [
-    "sentences run together: 'everything. Last' at 56.85 s, pause 20 ms (min 30)"
-   ],
-   "clean": false
-  },
-  {
-   "dur": 63.551,
-   "wps": 4.06,
-   "wer": 0.008,
-   "gap": 0.74,
-   "runon": [
-    "of the duck. At the"
-   ],
-   "rushed_lines": [],
-   "flags": [
-    "misheard"
-   ],
-   "score": 1.38,
-   "misheard": [
-    "script says \"-\", voice heard as \"school\""
-   ],
-   "heard": "In this town, everyone remembers your most embarrassing moment. Walk past anyone, and boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher Mom, then a new kid named Sam came to our school. People looked at Sam and remembered nothing, because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing. embarrassing. Through his window we saw a new bike, a new skateboard, and a new guitar, all still in their boxes. Then Sam caught us at his window and he told us he never tried anything new because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond, the same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head. But Sam laughed harder than anyone, and now he tries everything. Last week he sang at the school show so badly that people remember his singing instead instead of the duck at the end of his song. The whole school was laughing, and Sam took a big bow, so tell me what would people remember when they see you.",
-   "seed": 1007,
-   "gen_s": 470.9,
-   "rtf": 7.41,
-   "tempo": 0.92,
-   "duration": 70.11,
-   "faults": [],
-   "clean": false
-  },
-  {
-   "dur": 64.256,
-   "wps": 4.02,
-   "wer": 0.004,
-   "gap": 0.66,
-   "runon": [
-    "he tries everything. Last week"
-   ],
-   "rushed_lines": [],
-   "flags": [],
-   "score": 0.33999999999999997,
-   "heard": "In this town, everyone remembers your most embarrassing moment, walk past anyone, and boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher Mom. Then a new kid named Sam came to our school. People looked at Sam and remembered nothing because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school, so after school Max and I followed Sam home to find out why he had never done anything embarrassing. embarrassing. Through his window we saw a new bike, a new skateboard and a new guitar, all still in their boxes. Then Sam caught us at his window and he told us he never tried anything new because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond. The same pond I fell into, now when people see Sam they remember him sitting in the pond with a duck on his head. But Sam laughed harder than anyone, and now he tries everything last week he sang at the school show so badly that people remember his singing instead of the duck. At the end of his song, the whole school was laughing, and Sam took a big bow. So tell me, what would people remember when they see you?",
-   "seed": 1008,
-   "gen_s": 553.9,
-   "rtf": 8.62,
-   "tempo": 0.926,
-   "duration": 70.42,
-   "faults": [],
-   "clean": true
-  },
-  {
-   "dur": 61.55,
-   "wps": 4.19,
-   "wer": 0.012,
-   "gap": 0.48,
-   "runon": [
-    "most embarrassing moment. Walk past",
-    "our teacher Mom. Then a",
-    "he tries everything. Last week"
-   ],
-   "rushed_lines": [],
-   "flags": [],
-   "score": 1.02,
-   "heard": "In this town, everyone remembers your most embarrassing moment walk past anyone, and boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher mom then a new kid named Sam came to our school. People looked at Sam and remembered nothing because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing. embarrassing. Through his window, we saw a new bike, a new skateboard, and a new guitar, all still in their boxes. Then Sam caught us at his window, and he told us he never tried anything new, because he was scared that people would laugh at him. So Max and I taught him to ride his new bike, he rode it down the hill and straight into the school pond. The same pond I fell into? Now when people see Sam, they remember him sitting in the pond with a duck on his head. But Sam laughed harder than anyone, and now he tries everything last week he's saying at the school show so badly that people remember his singing instead of the duck. At the end of his song, the whole school was laughing, and Sam took a big bow. So tell me, what would people remember when they see you?",
-   "seed": 1009,
-   "gen_s": 561.9,
-   "rtf": 9.13,
-   "tempo": 0.92,
-   "duration": 67.94,
-   "faults": [
-    "sentences run together: 'moment. Walk' at 2.74 s, pause 10 ms (min 30)",
-    "sentences run together: 'Mom. Then' at 14.65 s, pause 0 ms (min 30)"
-   ],
-   "clean": false
-  },
-  {
-   "dur": 66.013,
-   "wps": 3.91,
-   "wer": 0.0,
-   "gap": 0.7,
-   "runon": [],
-   "rushed_lines": [],
-   "flags": [],
-   "score": 0.0,
-   "heard": "In this town, everyone remembers your most embarrassing moment, walk past anyone, and boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher Mom. Then a new kid named Sam came to our school. People looked at Sam and remembered nothing, because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing. Through his window, we saw a new bike, a new skateboard, and a new guitar, all still in their boxes. Then Sam caught us at his window, and he told us he never tried anything new because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond, the same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head, but Sam laughed harder than anyone, and now he tries everything. Last week he sang at the school show so badly that people remember his singing instead of the duck. At the end of his song, the whole school was laughing and Sam took a big bow. So tell me what would people remember when they see you?",
-   "seed": 1010,
-   "gen_s": 591.5,
-   "rtf": 8.96,
-   "tempo": 0.952,
-   "duration": 70.34,
-   "faults": [],
-   "clean": true
-  },
-  {
-   "dur": 63.185,
-   "wps": 4.08,
-   "wer": 0.0,
-   "gap": 0.72,
-   "runon": [
-    "done anything embarrassing. Through his",
-    "his new bike. He rode"
-   ],
-   "rushed_lines": [],
-   "flags": [],
-   "score": 0.6,
-   "heard": "In this town, everyone remembers your most embarrassing moment. Walk past anyone and boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher Mom. Then a new kid named Sam came to our school. People looked at Sam and remembered nothing, because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing through his window. we saw a new bike, a new skateboard and a new guitar, all still in their boxes. Then Sam caught us at his window and he told us he never tried anything new because he was scared that people would laugh at him. So Max and I taught him to ride his new bike, he rode it down the hill and straight into the school pond, the same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head. But Sam laughed harder than anyone, and now he tries everything. Last week, he sang at the school show so badly that people remember his singing instead of the duck. At the end of his song, the whole school was laughing and Sam took a big bow. So tell me, what would people remember when they see you?",
-   "seed": 1011,
-   "gen_s": 582.4,
-   "rtf": 9.22,
-   "tempo": 0.92,
-   "duration": 69.71,
-   "faults": [
-    "sentences run together: 'embarrassing. Through' at 30.46 s, pause 0 ms (min 30)",
-    "sentences run together: 'bike. He' at 45.17 s, pause 20 ms (min 30)"
-   ],
-   "clean": false
-  },
-  {
-   "dur": 61.108,
-   "wps": 4.22,
-   "wer": 0.008,
-   "gap": 0.54,
-   "runon": [],
-   "rushed_lines": [],
-   "flags": [],
-   "score": 0.08,
-   "heard": "In this town, everyone remembers your most embarrassing moment, walk past anyone, and boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher Mom, then a new kid named Sam came to our school. People looked at Sam and remembered nothing, because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing. embarrassing. Through his window, we saw a new bike, a new skateboard, and a new guitar, all still in their boxes, then Sam caught us at his window, and he told us he never tried anything new, because he was scared that people would laugh at him. So Max and I taught him to ride his new bike, he rode it down the hill and straight into the school pond, the same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head. But Sam laughed harder than anyone, and now he tries everything. Last week he sang at the school show so badly that people remember his singing instead of the duck. At At the end of his song, the whole school was laughing, and Sam took a big bow. So tell me, what would people remember when they see you?",
-   "seed": 1012,
-   "gen_s": 548.3,
-   "rtf": 8.97,
-   "tempo": 0.92,
-   "duration": 67.45,
-   "faults": [],
-   "clean": true
-  },
-  {
-   "dur": 64.059,
-   "wps": 4.03,
-   "wer": 0.016,
-   "gap": 0.56,
-   "runon": [
-    "he tries everything. Last week"
-   ],
-   "rushed_lines": [],
-   "flags": [
-    "misheard"
-   ],
-   "score": 1.46,
-   "misheard": [
-    "script says \"-\", voice heard as \"school\""
-   ],
-   "heard": "In this town, everyone remembers your most embarrassing moment, walk past anyone, and boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher Mom. Then a new kid named Sam came to our school. People looked at Sam and remembered nothing, because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing embarrassing. Through his window, we saw a new bike, a new skateboard, and a new guitar, all still in their boxes. Then Sam caught us at his window, and he told us he never tried anything new, because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond. The same pond I fell into, now when people see Sam they remember him sitting in the pond with a duck on his head. But Sam laughed harder than anyone, and now he tries everything last week. He's saying at the school show so badly that people remember his singing instead of the duck. At At the end of his song, the whole school was laughing and Sam took a big bow. So tell me, what would people remember when they see you?",
-   "seed": 1013,
-   "gen_s": 683.1,
-   "rtf": 10.66,
-   "tempo": 0.924,
-   "duration": 70.36,
-   "faults": [],
-   "clean": false
-  },
-  {
-   "dur": 64.844,
-   "wps": 3.98,
-   "wer": 0.004,
-   "gap": 0.48,
-   "runon": [
-    "most embarrassing moment. Walk past",
-    "he tries everything. Last week"
-   ],
-   "rushed_lines": [],
-   "flags": [],
-   "score": 0.64,
-   "heard": "In this town, everyone remembers your most embarrassing moment walk past anyone, and boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher Mom. Then a new kid named Sam came to our school. People looked at Sam and remembered nothing because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school, so after school Max and I followed Sam home to find out why he had never done anything embarrassing. embarrassing. Through his window, we saw a new bike, a new skateboard, and a new guitar, all still in their boxes. Then Sam caught us at his window, and he told us he never tried anything new, because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond, the same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head, but Sam laughed harder than anyone. And now he tries everything last week. he sang at the school show so badly that people remember his singing instead of the duck. At the end of his song, the whole school was laughing, and Sam took a big bow, so tell me, what would people remember when they see you?",
-   "seed": 1014,
-   "gen_s": 534.9,
-   "rtf": 8.25,
+   "heard": "In this town, everyone remembers your most embarrassing moment. Walk past anyone. And boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher mom, then a new kid named Sam came to our school. People looked at Sam and remembered nothing, because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing through his window. We saw a new bike, a new skateboard, and a new guitar, all still in their boxes. Then Sam caught us at his window, and he told us he never tried anything new, because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond, the same pond I fell into. Now, when people see Sam, they remember him sitting in the pond with a duck on his head, but Sam laughed harder than anyone, and now he tries everything. Last week, he sang at the school show so badly sadly, that people remember his singing instead of the duck. At the end of his song, the whole school was laughing, and Sam took a big bow. So tell me, what would people remember when they see you?",
+   "seed": 2012,
+   "gen_s": 556.9,
+   "rtf": 8.59,
    "tempo": 0.935,
+   "duration": 70.37,
+   "faults": [
+    "sentences run together: 'embarrassing. Through' at 30.18 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 67.319,
+   "wps": 3.83,
+   "wer": 0.004,
+   "gap": 0.76,
+   "runon": [
+    "of the duck. At the",
+    "a big bow. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.64,
+   "heard": "In this town, everyone remembers your most embarrassing moment, walk past anyone, and boom they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher Mom. Then a new kid named Sam came to our school. People looked at Sam and remembered nothing, because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school, so after school, Max and I followed followed Sam home to find out why he had never done anything embarrassing. Through his window, we saw a new bike, a new skateboard, and a new guitar, all still in their boxes. Then Sam caught us at his window, and he told us he never tried anything new, because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond. The same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head. But Sam laughed harder than anyone, and now he tries everything. last week he sang at the school show so badly that people remember his singing instead of the duck at the end of his song the whole school was laughing and Sam took a big bow so tell me what would people remember when they see you",
+   "seed": 2013,
+   "gen_s": 603.8,
+   "rtf": 8.97,
+   "tempo": 0.971,
+   "duration": 70.31,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 66.68,
+   "wps": 3.87,
+   "wer": 0.004,
+   "gap": 0.76,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.04,
+   "heard": "In this town, everyone remembers your most embarrassing moment. Walk past anyone, and boom, they remember it and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher Mom. Then a new kid named Sam came to our school. People looked at Sam and remembered nothing, because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing. Through his window, we saw a new bike, a new skateboard and a new guitar, all still in their boxes. Then Sam caught us at his window, and he told us he never tried anything new, because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond, the same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head. But Sam laughed harder than anyone, and now he tries everything. Last week he sang at the school show so badly that people remember his singing instead of the duck. At the end of his song the whole school was laughing and Sam took a big bow. So tell me what would people remember when they see you?",
+   "seed": 2014,
+   "gen_s": 356.8,
+   "rtf": 5.35,
+   "tempo": 0.961,
    "duration": 70.37,
    "faults": [],
    "clean": true
   },
   {
-   "dur": 64.741,
-   "wps": 3.99,
+   "dur": 66.661,
+   "wps": 3.87,
    "wer": 0.004,
-   "gap": 0.62,
-   "runon": [],
+   "gap": 0.64,
+   "runon": [
+    "he tries everything. Last week",
+    "a big bow. So tell"
+   ],
    "rushed_lines": [],
-   "flags": [
-    "misheard"
+   "flags": [],
+   "score": 0.64,
+   "heard": "In this town, everyone remembers your most embarrassing moment. Walk past anyone, and boom, they remember it, and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher Mom, then a new kid named Sam came to our school. People looked at Sam and remembered nothing because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing embarrassing? Through his window, we saw a new bike, a new skateboard and a new guitar, all still in their boxes. Then Sam caught us at his window, and he told us he never tried anything new, because he was scared that people would laugh at him. So Max and I taught him to ride his new bike. He rode it down the hill and straight into the school pond, the same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head. But Sam laughed harder than anyone, and now he tries everything last week he sang at the school show so badly that people remember his singing instead of the duck. At the end of his song the whole school was laughing and Sam took a big bow so tell me what would people remember when they see you?",
+   "seed": 2015,
+   "gen_s": 403.0,
+   "rtf": 6.05,
+   "tempo": 0.961,
+   "duration": 70.36,
+   "faults": [
+    "sentences run together: 'Mom. Then' at 15.69 s, pause 0 ms (min 30)"
    ],
-   "score": 1.04,
-   "misheard": [
-    "script says \"-\", voice heard as \"school\""
-   ],
-   "heard": "In this town, everyone remembers your most embarrassing moment, walk past anyone, and boom, they remember it, and start laughing. When people see me, they remember the day I fell into the school pond in front of my whole class. When they see my best friend Max, they remember him calling our teacher Mom, then a new kid named Sam came to our school. People looked at Sam and remembered nothing because he had never done anything embarrassing. By lunch, Sam was the most popular kid in school. So after school, Max and I followed Sam home to find out why he had never done anything embarrassing. Through his window, we saw a new bike, a new skateboard, and a new guitar, all still in their boxes. Then Sam caught us at his window, and he told us he never tried anything new, because he was scared that people would laugh at him. So Max and I taught him to ride his new bike, he rode it down the hill and straight into the school pond, the same pond I fell into. Now when people see Sam, they remember him sitting in the pond with a duck on his head. But Sam laughed harder than anyone, and now he tries everything. Last week he sang at the school show so badly that people remember his singing instead instead of the duck. At the end of his song the whole school was laughing, and Sam took a big bow. So tell me, what would people remember when they see you?",
-   "seed": 1015,
-   "gen_s": 543.4,
-   "rtf": 8.39,
-   "tempo": 0.933,
-   "duration": 70.41,
-   "faults": [],
    "clean": false
   }
  ],
- "kept": 1010,
- "tempo": 0.952,
- "duration": 70.34,
+ "kept": 2002,
+ "tempo": 0.923,
+ "duration": 70.39,
  "wps_overall": 3.67,
  "flagged": []
 }
