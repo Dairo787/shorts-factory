@@ -105,7 +105,7 @@ jobs:
         with: { path: ~/.cache/huggingface, key: bloxtown-qwen3tts06-whisperbase-kokoro-1 }
       - run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-          pip install -q numpy==2.2.6 soundfile==0.13.1 faster-whisper==1.2.1 av==15.1.0
+          pip install -q numpy==2.2.6 scipy soundfile==0.13.1 faster-whisper==1.2.1 av==15.1.0
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund
       - uses: actions/download-artifact@v4
         with: { pattern: 'part-*', path: parts, merge-multiple: true }
