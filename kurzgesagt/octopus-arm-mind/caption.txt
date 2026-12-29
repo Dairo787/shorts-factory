@@ -1,0 +1,13 @@
+An octopus carries most of its nerve cells far from its head, so where does its thinking happen?
+
+Sources:
+Gutnick, T., Zullo, L., Hochner, B. and Kuba, M. J. (2020), "Use of Peripheral Sensory Information for Central Nervous Control of Arm Movement by Octopus vulgaris", Current Biology 30(21) (only one third of the neurons are in the central nervous system, the rest in the arms and other peripheral nerves; single-arm mazes; the arms are also under central control): https://europepmc.org/article/MED/32916119
+OIST, "Do octopuses' arms have a mind of their own?" (2020) (over 500 million neurons; opaque one-arm mazes with food behind a net on the wrong side; five of six octopuses learned each maze; they solved it with arms not used before; Tamar Gutnick: "one brain and eight very clever arms"): https://oist.jp/node/35601
+Harvard Gazette, "Octopus suction cups hold its taste and touch sensors" (2020) (about two-thirds of an octopus's neurons are in its arms; taste sensors in the suckers' lining): https://news.harvard.edu/gazette/story/2020/10/octopus-suction-cups-hold-its-taste-and-touch-sensors/
+van Giesen, L., Kilian, P. B., Allard, C. A. H. and Bellono, N. W. (2020), "Molecular basis of chemotactile sensation in octopus", Cell 183(3):594-604 (sucker receptors detect chemicals from prey and cephalopod ink; a ganglion at each sucker): https://pmc.ncbi.nlm.nih.gov/articles/PMC7605239
+Sumbre, G. et al. (2001), "Control of octopus arm extension by a peripheral motor program", Science 293 (arms whose connection with the brain was severed still extended, almost exactly like normal reaching): https://europepmc.org/article/MED/11546877
+Levy, G. and Hochner, B. (2017), "Embodied Organization of Octopus vulgaris Morphology, Vision, and Locomotion", Frontiers in Physiology 8:164 (500 million nerve cells): https://www.frontiersin.org/articles/10.3389/fphys.2017.00164/full
+Olson, C. S., Schulz, N. G. and Ragsdale, C. W. (2025), "Neuronal segmentation in cephalopod arms", Nature Communications 16:443 (a nerve cord down the middle of every arm; more neurons in the arms than in the brain): https://pmc.ncbi.nlm.nih.gov/articles/PMC11736069
+Olson, C. S., Moorjani, A. and Ragsdale, C. W. (2025), "Molecular and Morphological Circuitry of the Octopus Sucker Ganglion", Journal of Comparative Neurology 533(5):e70055 (a small ganglion for each sucker; over 1,000 across the eight arms of an adult California two-spot octopus): https://pmc.ncbi.nlm.nih.gov/articles/PMC12036646
+"1,000+ suckers": one sucker per sucker ganglion, from the estimate of over 1,000 ganglia in one species (Olson et al. 2025).
+"Brain about 1/3, arms about 2/3": rounded from Gutnick et al. 2020 and the Harvard Gazette.

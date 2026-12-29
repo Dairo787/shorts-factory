@@ -440,7 +440,7 @@
    "idea": "Show how much of an octopus’s nervous system sits in its arms, not just its head. The payoff is that the animal’s “mind” is partly distributed, which makes its behavior unlike ours.",
    "hook": "Does an octopus think with its arms?",
    "subarea": "Animals / how it works",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -453,6 +453,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2026-12-29T05:04:36+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T05:27:39+00:00",
+     "status": "in_production",
+     "note": "video octopus-arm-mind"
     }
    ]
   },
