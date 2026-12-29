@@ -356,7 +356,7 @@ function __done() {
     // two people on the same spot stand side by side
     for (const p of people) { const same = people.filter((x) => Math.hypot(x.a.x - p.a.x, x.a.z - p.a.z) < 1 && !x.v.move); if (same.length > 1 && !p.v.move) { const k = same.indexOf(p) - (same.length - 1) / 2; p.a.x += k * 3.4; p.b.x = p.a.x; } }
     const c = typeof o.cam === 'string' ? { move: o.cam } : o.cam || {};
-    const move = c.move ?? (people.some((p) => p.v.move && p.D > 5) ? 'follow' : ['push', 'still', 'pull', 'push'][SHOTS.indexOf(s) % 4]);
+    const move = c.move ?? (people.some((p) => p.v.move && p.D > 5) ? 'follow' : ['push', 'orbit', 'pull', 'push'][SHOTS.indexOf(s) % 4]);
     if (!CAMS.includes(move)) fail(`unknown camera "${move}" (have: ${CAMS.join(', ')})`);
     const things = [], on = [].concat(c.on ?? []);
     let subj = on.filter((x) => x.isPerson).map((h) => people.find((p) => p.h === h) || fail(`cam.on: ${h.id} is not in this shot`));
@@ -478,12 +478,14 @@ function __done() {
       const f = tracking ? frame(ptsAt([t]), signs, sz, yaw, pitch, fov) : still;
       const p = f.pos.clone(), l = f.look.clone(), d = p.clone().sub(l); const e = EASE.io(u), q_ = EASE.out(u);
       let fv = f.fov;
-      if (move === 'push' || move === 'over') d.multiplyScalar(1.13 - .13 * q_); else if (move === 'pull') d.multiplyScalar(1 + .15 * q_);
+      if (move === 'push' || move === 'over') d.multiplyScalar(1.16 - .1 * u - .06 * q_); else if (move === 'pull') d.multiplyScalar(1 + .12 * u + .05 * q_);
       else if (move === 'orbit') d.applyAxisAngle(V(0, 1, 0), (e - .5) * (c.amount ?? (pl.indoor ? 22 : 40)) * DEG);
       else if (move === 'crane') { d.multiplyScalar(1 + .12 * e); d.y += (e - .7) * 4; }
       else if (move === 'fly') { d.multiplyScalar(1.55 - .55 * q_); d.applyAxisAngle(V(0, 1, 0), (1 - e) * .3); }
       else if (move === 'low' || move === 'high') d.multiplyScalar(1.09 - .09 * q_);
       else d.multiplyScalar(1.04 - .04 * u);
+      // the camera never stops: a slow sideways drift, or a shot of people standing reads as a still picture
+      if (move !== 'orbit' && move !== 'fly') d.applyAxisAngle(V(0, 1, 0), (u - .5) * (pl.indoor ? 7 : 10) * DEG * (SHOTS.indexOf(s) % 2 ? 1 : -1));
       p.copy(l).add(d); p.y = Math.max(.7, p.y);
       return { p: [p.x, p.y, p.z], l: [l.x, l.y, l.z], fov: fv };
     };
