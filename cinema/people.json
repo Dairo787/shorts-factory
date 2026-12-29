@@ -1,0 +1,10 @@
+{
+ "ada":  {"seed": 11, "race": {"african": 0.9, "caucasian": 0.05, "asian": 0.05}, "mesh_hair": "short04", "hair_colour": "black", "clothes": ["toigo_basic_tucked_t-shirt", "elvs_male_trouser_short_1", "punkduck_running_shoes_01"]},
+ "ben":  {"seed": 23, "mesh_hair": "short01", "hair_colour": "dark_brown", "clothes": ["elvs_crude_t-shirt_male", "elvs_male_trouser_short_2", "punkduck_running_shoes_01"]},
+ "carl": {"seed": 35, "mesh_hair": "short02", "hair_colour": "brown", "eye_colour": "blue", "skin": "young_caucasian_male2", "clothes": ["elvs_male_athletic_tank1", "elvs_male_swim_shorts1", "punkduck_tennis_shoes"]},
+ "dan":  {"seed": 47, "race": {"asian": 0.85, "caucasian": 0.1, "african": 0.05}, "mesh_hair": "short03", "hair_colour": "black", "clothes": ["namuhekam_male_polo_shirt", "cortu_jeans_shorts", "punkduck_comfortable_sneakers"]},
+ "eli":  {"seed": 59, "race": {"caucasian": 0.6, "african": 0.3, "asian": 0.1}, "hair": "short_crop", "hair_colour": "dark_brown", "skin": "toigo_light_skin_male_bronze", "clothes": ["elvs_male_tankshirt1", "elvs_male_trouser_short_1", "culturalibre_sneakers"]},
+ "finn": {"seed": 61, "mesh_hair": "culturalibre_hair_02", "hair_colour": "blonde", "eye_colour": "bluegreen", "skin": "toigo_light_skin_male_freckles", "clothes": ["elvs_male_logo_tshirt1", "elvs_male_trouser_short_2", "punkduck_running_shoes_01"]},
+ "gus":  {"seed": 73, "race": {"african": 0.55, "caucasian": 0.4, "asian": 0.05}, "mesh_hair": "elvs_micky_afro", "hair_colour": "black", "clothes": ["punkduck_sleeveless_shirt", "elvs_male_swim_shorts1", "punkduck_running_shoes_01"]},
+ "hal":  {"seed": 85, "hair": "short_full", "hair_colour": "brown", "skin": "mindfront_aksel_skin", "clothes": ["drednicolson_short-tail_camo_tee", "elvs_male_trouser_short_1", "punkduck_running_shoes_01"]}
+}
