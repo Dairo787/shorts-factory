@@ -2008,6 +2008,50 @@
      "note": "owner Christmas batch, video xmas-guess"
     }
    ]
+  },
+  {
+   "id": "roblox-in-this-town-0072",
+   "title": "In This Town, Anyone Can Race the Mayor for His Job",
+   "idea": "It's annoying when the person in charge never listens to kids. My friend Jay challenges the mayor to a race and wins, but immediately uses his new job to ban bikes from our street. I challenge Jay to the next race and pedal past him while he's still looking for his running shoes.",
+   "hook": "In this town, anyone who beats the mayor in a race gets his job.",
+   "subarea": "town rules",
+   "status": "unused",
+   "created": "2026-12-29T09:57:59+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "response_id": "resp_0fa60f5eab3ac421006b3383a299ac87d1937f6a8178f27e57",
+    "batch": "b-20261229-095759"
+   },
+   "history": [
+    {
+     "at": "2026-12-29T09:57:59+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261229-095759"
+    }
+   ]
+  },
+  {
+   "id": "roblox-in-this-town-0073",
+   "title": "In This Town, Your Best Friend Can Spend Your Money",
+   "idea": "It stings when a friend spends your money without asking. Max uses my savings to buy a giant trampoline, so I spend his savings on a fence around it. He buys the gate key with his last coin, and I have to ask him to let me into my own yard.",
+   "hook": "In this town, your best friend is allowed to spend your money.",
+   "subarea": "friendship",
+   "status": "unused",
+   "created": "2026-12-29T09:57:59+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "response_id": "resp_0fa60f5eab3ac421006b3383a299ac87d1937f6a8178f27e57",
+    "batch": "b-20261229-095759"
+   },
+   "history": [
+    {
+     "at": "2026-12-29T09:57:59+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261229-095759"
+    }
+   ]
   }
  ]
 }
