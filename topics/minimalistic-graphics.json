@@ -338,7 +338,7 @@
    "idea": "Show a pawn juggling bills while reaching for a small treat on the side. The payoff is a relatable pattern: when money feels tight, people often choose fast relief over slow stability, and that tradeoff can keep the cycle going.",
    "hook": "Stress makes small spending feel smart.",
    "subarea": "debt psychology",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:26+00:00",
    "source": {
     "provider": "openai",
@@ -351,6 +351,16 @@
      "at": "2026-12-19T07:47:26+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074726"
+    },
+    {
+     "at": "2026-12-29T04:15:34+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T04:15:34+00:00",
+     "status": "rejected",
+     "note": "central claim (debt stress drives comfort spending) needs a published finding; no research host (pmc, nber, apa, sciencedirect, federalreserve) can be opened from the cloud session"
     }
    ]
   },
@@ -360,7 +370,7 @@
    "idea": "Show a pawn repeating the same simple routine every day while flashy objects fade in the background. The payoff is that consistency, not excitement, is what most often shows up in large survey findings on financially secure households.",
    "hook": "The boring move usually wins.",
    "subarea": "discipline and habits",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:26+00:00",
    "source": {
     "provider": "openai",
@@ -373,6 +383,16 @@
      "at": "2026-12-19T07:47:26+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074726"
+    },
+    {
+     "at": "2026-12-29T04:15:35+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T04:15:35+00:00",
+     "status": "rejected",
+     "note": "rests on 'large survey findings on financially secure households' that cannot be opened from the cloud session (network policy); would need a source we can verify"
     }
    ]
   },
@@ -382,7 +402,7 @@
    "idea": "Show a pawn moving money away from the paycheck before any other bills appear. The payoff is the simple behavioral trick of paying yourself first, which works because money kept visible tends to get spent.",
    "hook": "If you wait, the money disappears.",
    "subarea": "saving behavior",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:26+00:00",
    "source": {
     "provider": "openai",
@@ -395,6 +415,16 @@
      "at": "2026-12-19T07:47:26+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074726"
+    },
+    {
+     "at": "2026-12-29T04:15:35+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T04:15:35+00:00",
+     "status": "rejected",
+     "note": "repeat: moving money to savings first ('gets paid first') is the push of only-eight-dollars (pushed today) and close to fifty-a-month's before/after ordering"
     }
    ]
   },
@@ -404,7 +434,7 @@
    "idea": "Show a pawn stacking side-job money while time, gas, and fees quietly take pieces off the pile. The payoff is the hidden cost of extra income, so viewers can judge whether a hustle is actually worth the hours.",
    "hook": "Extra money is not always extra profit.",
    "subarea": "side hustles",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:47:26+00:00",
    "source": {
     "provider": "openai",
@@ -417,6 +447,16 @@
      "at": "2026-12-19T07:47:26+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074726"
+    },
+    {
+     "at": "2026-12-29T04:15:35+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T04:24:03+00:00",
+     "status": "in_production",
+     "note": "video sold-out-by-noon"
     }
    ]
   },
