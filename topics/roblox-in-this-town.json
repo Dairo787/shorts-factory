@@ -1615,7 +1615,7 @@
    "idea": "One teenager tries to hide his screen time from the town.",
    "hook": "In this town, You Lose One Hour of Free Time for Every Hour on Your Phone.",
    "subarea": "strange everyday rules",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1636,6 +1636,16 @@
      "at": "2026-12-28T12:17:57+00:00",
      "status": "unused",
      "note": "failed day: cold read still unclear after five rounds"
+    },
+    {
+     "at": "2026-12-29T00:08:36+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T00:24:40+00:00",
+     "status": "in_production",
+     "note": "video phone-hours"
     }
    ]
   },
