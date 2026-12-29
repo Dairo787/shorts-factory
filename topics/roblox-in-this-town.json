@@ -2015,7 +2015,7 @@
    "idea": "It's annoying when the person in charge never listens to kids. My friend Jay challenges the mayor to a race and wins, but immediately uses his new job to ban bikes from our street. I challenge Jay to the next race and pedal past him while he's still looking for his running shoes.",
    "hook": "In this town, anyone who beats the mayor in a race gets his job.",
    "subarea": "town rules",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-29T09:57:59+00:00",
    "source": {
     "provider": "openai",
@@ -2028,6 +2028,11 @@
      "at": "2026-12-29T09:57:59+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095759"
+    },
+    {
+     "at": "2026-12-29T12:16:51+00:00",
+     "status": "in_production",
+     "note": "video mayor-race (presentation test, not published)"
     }
    ]
   },
