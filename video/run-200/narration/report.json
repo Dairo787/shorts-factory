@@ -1,0 +1,214 @@
+{
+ "engine": "inworld",
+ "voice": "Carter",
+ "model": "inworld-tts-2",
+ "delivery_mode": "BALANCED",
+ "speed": 1.07,
+ "whole": true,
+ "lexicon": {},
+ "pauses": {
+  "sentence": 0.3,
+  "question": 0.3,
+  "paragraph": 0.3,
+  "lead": 0.15,
+  "tail": 0.6
+ },
+ "limits": {
+  "wps_max": 3.4,
+  "wps_min": 1.9,
+  "pitch_jump_st": 2.5,
+  "wer_max": 0.15,
+  "gap_max": 0.9,
+  "letter_err_max": 0.08
+ },
+ "chunks": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ ],
+ "duration": 32.65,
+ "wps_overall": 3.68,
+ "flagged": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "sentences": [
+  {
+   "text": "What if you could run at 200 km per hour?",
+   "chunk": 0,
+   "file": "00-f167052f2a35.wav",
+   "start": 0.15,
+   "end": 2.53,
+   "dur": 31.9,
+   "wps": 3.76,
+   "wer": 0.033,
+   "gap": 0.74,
+   "f0": 0,
+   "heard": "What if you could run at 200 km per hour? The fastest human ever recorded only reached about 45. At 200, you would race past cars on the highway, but a skydiver falls at about the same speed. So the air could push back as hard as your own body weight. It could even ripple the skin on your face. Each foot could touch the ground for only about 200s of a second. The best sprinters already land with up to 5 times their body weight, and you could need even more. And even a car breaking hard could need about 140 meters to stop. hit a wall and it would be like a skydiver landing with no parachute.",
+   "flags": [
+    "fast"
+   ]
+  },
+  {
+   "text": "The fastest human ever recorded only reached about 45.",
+   "chunk": 0,
+   "file": "00-f167052f2a35.wav",
+   "start": 2.77,
+   "end": 5.78,
+   "dur": 31.9,
+   "wps": 3.76,
+   "wer": 0.033,
+   "gap": 0.74,
+   "f0": 0,
+   "heard": "What if you could run at 200 km per hour? The fastest human ever recorded only reached about 45. At 200, you would race past cars on the highway, but a skydiver falls at about the same speed. So the air could push back as hard as your own body weight. It could even ripple the skin on your face. Each foot could touch the ground for only about 200s of a second. The best sprinters already land with up to 5 times their body weight, and you could need even more. And even a car breaking hard could need about 140 meters to stop. hit a wall and it would be like a skydiver landing with no parachute.",
+   "flags": [
+    "fast"
+   ]
+  },
+  {
+   "text": "At 200, you would race past cars on the highway.",
+   "chunk": 0,
+   "file": "00-f167052f2a35.wav",
+   "start": 6.0,
+   "end": 8.71,
+   "dur": 31.9,
+   "wps": 3.76,
+   "wer": 0.033,
+   "gap": 0.74,
+   "f0": 0,
+   "heard": "What if you could run at 200 km per hour? The fastest human ever recorded only reached about 45. At 200, you would race past cars on the highway, but a skydiver falls at about the same speed. So the air could push back as hard as your own body weight. It could even ripple the skin on your face. Each foot could touch the ground for only about 200s of a second. The best sprinters already land with up to 5 times their body weight, and you could need even more. And even a car breaking hard could need about 140 meters to stop. hit a wall and it would be like a skydiver landing with no parachute.",
+   "flags": [
+    "fast"
+   ]
+  },
+  {
+   "text": "But a skydiver falls at about the same speed.",
+   "chunk": 0,
+   "file": "00-f167052f2a35.wav",
+   "start": 8.87,
+   "end": 11.07,
+   "dur": 31.9,
+   "wps": 3.76,
+   "wer": 0.033,
+   "gap": 0.74,
+   "f0": 0,
+   "heard": "What if you could run at 200 km per hour? The fastest human ever recorded only reached about 45. At 200, you would race past cars on the highway, but a skydiver falls at about the same speed. So the air could push back as hard as your own body weight. It could even ripple the skin on your face. Each foot could touch the ground for only about 200s of a second. The best sprinters already land with up to 5 times their body weight, and you could need even more. And even a car breaking hard could need about 140 meters to stop. hit a wall and it would be like a skydiver landing with no parachute.",
+   "flags": [
+    "fast"
+   ]
+  },
+  {
+   "text": "So the air could push back as hard as your own body weight.",
+   "chunk": 0,
+   "file": "00-f167052f2a35.wav",
+   "start": 11.37,
+   "end": 13.86,
+   "dur": 31.9,
+   "wps": 3.76,
+   "wer": 0.033,
+   "gap": 0.74,
+   "f0": 0,
+   "heard": "What if you could run at 200 km per hour? The fastest human ever recorded only reached about 45. At 200, you would race past cars on the highway, but a skydiver falls at about the same speed. So the air could push back as hard as your own body weight. It could even ripple the skin on your face. Each foot could touch the ground for only about 200s of a second. The best sprinters already land with up to 5 times their body weight, and you could need even more. And even a car breaking hard could need about 140 meters to stop. hit a wall and it would be like a skydiver landing with no parachute.",
+   "flags": [
+    "fast"
+   ]
+  },
+  {
+   "text": "It could even ripple the skin on your face.",
+   "chunk": 0,
+   "file": "00-f167052f2a35.wav",
+   "start": 14.11,
+   "end": 15.94,
+   "dur": 31.9,
+   "wps": 3.76,
+   "wer": 0.033,
+   "gap": 0.74,
+   "f0": 0,
+   "heard": "What if you could run at 200 km per hour? The fastest human ever recorded only reached about 45. At 200, you would race past cars on the highway, but a skydiver falls at about the same speed. So the air could push back as hard as your own body weight. It could even ripple the skin on your face. Each foot could touch the ground for only about 200s of a second. The best sprinters already land with up to 5 times their body weight, and you could need even more. And even a car breaking hard could need about 140 meters to stop. hit a wall and it would be like a skydiver landing with no parachute.",
+   "flags": [
+    "fast"
+   ]
+  },
+  {
+   "text": "Each foot could touch the ground for only about two hundredths of a second.",
+   "chunk": 0,
+   "file": "00-f167052f2a35.wav",
+   "start": 16.15,
+   "end": 19.32,
+   "dur": 31.9,
+   "wps": 3.76,
+   "wer": 0.033,
+   "gap": 0.74,
+   "f0": 0,
+   "heard": "What if you could run at 200 km per hour? The fastest human ever recorded only reached about 45. At 200, you would race past cars on the highway, but a skydiver falls at about the same speed. So the air could push back as hard as your own body weight. It could even ripple the skin on your face. Each foot could touch the ground for only about 200s of a second. The best sprinters already land with up to 5 times their body weight, and you could need even more. And even a car breaking hard could need about 140 meters to stop. hit a wall and it would be like a skydiver landing with no parachute.",
+   "flags": [
+    "fast"
+   ]
+  },
+  {
+   "text": "The best sprinters already land with up to five times their body weight, and you could need even more.",
+   "chunk": 0,
+   "file": "00-f167052f2a35.wav",
+   "start": 19.51,
+   "end": 24.13,
+   "dur": 31.9,
+   "wps": 3.76,
+   "wer": 0.033,
+   "gap": 0.74,
+   "f0": 0,
+   "heard": "What if you could run at 200 km per hour? The fastest human ever recorded only reached about 45. At 200, you would race past cars on the highway, but a skydiver falls at about the same speed. So the air could push back as hard as your own body weight. It could even ripple the skin on your face. Each foot could touch the ground for only about 200s of a second. The best sprinters already land with up to 5 times their body weight, and you could need even more. And even a car breaking hard could need about 140 meters to stop. hit a wall and it would be like a skydiver landing with no parachute.",
+   "flags": [
+    "fast"
+   ]
+  },
+  {
+   "text": "And even a car braking hard could need about 140 meters to stop.",
+   "chunk": 0,
+   "file": "00-f167052f2a35.wav",
+   "start": 24.451,
+   "end": 28.031,
+   "dur": 31.9,
+   "wps": 3.76,
+   "wer": 0.033,
+   "gap": 0.74,
+   "f0": 0,
+   "heard": "What if you could run at 200 km per hour? The fastest human ever recorded only reached about 45. At 200, you would race past cars on the highway, but a skydiver falls at about the same speed. So the air could push back as hard as your own body weight. It could even ripple the skin on your face. Each foot could touch the ground for only about 200s of a second. The best sprinters already land with up to 5 times their body weight, and you could need even more. And even a car breaking hard could need about 140 meters to stop. hit a wall and it would be like a skydiver landing with no parachute.",
+   "flags": [
+    "fast"
+   ]
+  },
+  {
+   "text": "Hit a wall, and it would be like a skydiver landing with no parachute.",
+   "chunk": 0,
+   "file": "00-f167052f2a35.wav",
+   "start": 28.231,
+   "end": 31.731,
+   "dur": 31.9,
+   "wps": 3.76,
+   "wer": 0.033,
+   "gap": 0.74,
+   "f0": 0,
+   "heard": "What if you could run at 200 km per hour? The fastest human ever recorded only reached about 45. At 200, you would race past cars on the highway, but a skydiver falls at about the same speed. So the air could push back as hard as your own body weight. It could even ripple the skin on your face. Each foot could touch the ground for only about 200s of a second. The best sprinters already land with up to 5 times their body weight, and you could need even more. And even a car breaking hard could need about 140 meters to stop. hit a wall and it would be like a skydiver landing with no parachute.",
+   "flags": [
+    "fast"
+   ]
+  }
+ ]
+}

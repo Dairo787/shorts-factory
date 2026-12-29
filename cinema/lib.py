@@ -316,7 +316,12 @@ class Clip:
             e = np.linalg.norm(body[f0 + p:] - body[f0:F - p], axis=1); sp = np.array([-(s.X[j + p, 0, 1] - s.X[j, 0, 1]) / (p * s.dt) for j in range(f0, F - p)]); score = e * (1 + .15 * (sp.max() - sp)); j = int(np.argmin(score))
             if score[j] < best[0]: best = (score[j], f0 + j, p, e[j], sp[j])
         _, s.a, s.p, s.err, s.speed = best; s.period = s.p * s.dt; s.stride = s.speed * s.period
-    def at(s, u):
+        s.mean = []   # average pose, used to push a jog towards a full sprint (power > 1)
+        for n in range(len(s.J)):
+            q0 = Matrix(s.R[s.a, n]).to_quaternion(); acc = np.zeros(4)
+            for f in range(s.a, s.a + s.p, 4): q = Matrix(s.R[f, n]).to_quaternion(); acc += np.array(q if q.dot(q0) >= 0 else -q)
+            s.mean.append(Quaternion(acc / np.linalg.norm(acc)))
+    def at(s, u, power=None):
         """Loop phase u (any number) to world rotations per joint and pelvis offset (sway, height)."""
         u %= 1; b = .25; f = s.a + u * s.p; w = max(0, (u - 1 + b) / b); w = w * w * (3 - 2 * w)
         def get(f):
@@ -325,6 +330,8 @@ class Clip:
         for n in range(len(s.J)):
             q = Matrix(s.R[i, n]).to_quaternion().slerp(Matrix(s.R[i + 1, n]).to_quaternion(), t)
             if w > 0: q = q.slerp(Matrix(s.R[j, n]).to_quaternion().slerp(Matrix(s.R[j + 1, n]).to_quaternion(), t2), w)
+            k = (power or {}).get(re.sub('Left|Right', '', s.J[n]), 1)
+            if k != 1: d = s.mean[n].inverted() @ q; d = d if d.w >= 0 else -d; ax, an = d.to_axis_angle(); q = s.mean[n] @ Quaternion(ax, an * k)
             Q.append(q)
         pos = lambda i, t: s.X[i, 0] * (1 - t) + s.X[i + 1, 0] * t
         A_, B_ = pos(i, t), pos(j, t2); x = A_[0] * (1 - w) + B_[0] * w; z = A_[2] * (1 - w) + B_[2] * w; fw = -(A_[1] - s.X[s.a, 0, 1]) * (1 - w) - (B_[1] - s.X[s.a, 0, 1] - s.stride) * w
@@ -346,7 +353,7 @@ class Person:
         for o in s.obs:
             if o.type == 'MESH' and re.search(hide, o.name): o.hide_render = True
         s.src = {b.name: SRC.get(b.name) or (SRC.get('toe.' + b.name[-1]) if re.match(r'toe\d-1\.', b.name) else None) for b in B}; s.al = {}
-        s.legs = sum((B[f'{a}.L'].head_local - B[f'{b}.L'].head_local).length for a, b in (('upperleg01', 'lowerleg01'), ('lowerleg01', 'foot'))) * s.rig.scale.x; s.lift = 0; s.name = name
+        s.legs = sum((B[f'{a}.L'].head_local - B[f'{b}.L'].head_local).length for a, b in (('upperleg01', 'lowerleg01'), ('lowerleg01', 'foot'))) * s.rig.scale.x; s.lift = 0; s.name = name; s.power = None
     def part(s, pat): return next(o for o in s.parts if re.search(pat, o.name))
     def _align(s, clip):
         """Minimal turn that brings each limb from our rest pose to the capture's T-pose."""
@@ -360,10 +367,10 @@ class Person:
             elif k == 'wrist': q = s.al[f'lowerarm01.{sd}']
             s.al[b.name] = q
         s.inv = [Matrix(clip.T[n]).to_quaternion().inverted() for n in range(len(clip.J))]; s.clip = clip
-    def pose(s, f, clip, u, x=0, y=0, z=0, lean=0, yaw=0, fist=30, tweak=None, travel=False):
+    def pose(s, f, clip, u, x=0, y=0, z=0, lean=0, yaw=0, fist=30, tweak=None, travel=False, power=None):
         """Key the pose at loop phase u. travel=True adds the capture's own movement within the loop (planted feet)."""
         if getattr(s, 'clip', None) is not clip: s._align(clip)
-        Q, sx, h, fw = clip.at(u); k = s.legs / .9; pb = s.rig.pose.bones; W = {}; extra = Euler((0, 0, yaw)).to_quaternion() @ Euler((math.radians(lean), 0, 0)).to_quaternion(); s.up = extra
+        Q, sx, h, fw = clip.at(u, power or s.power); k = s.legs / .9; pb = s.rig.pose.bones; W = {}; extra = Euler((0, 0, yaw)).to_quaternion() @ Euler((math.radians(lean), 0, 0)).to_quaternion(); s.up = extra
         for b in s.order:
             n = b.name; R0 = s.rest[n]; p = b.parent; base = (W[p.name] @ (s.rest[p.name].transposed() @ R0)) if p else R0; j = s.src[n]
             if j: i = clip.ix[j]; w = (extra @ Q[i] @ s.inv[i] @ s.al[n]).to_matrix() @ R0
@@ -381,7 +388,7 @@ class Person:
     def h0(s, clip): return 0
     def ground(s, clip, shoes='shoe|sneaker', n=12):
         """Measure the lowest shoe point over the loop and lift the whole run so it just touches the ground."""
-        s.lift = 0; o = s.part(shoes); lo = []
+        s.lift = 0; o = s.part(shoes); o.hide_viewport = False; lo = []
         for i in range(n): s.pose(1, clip, i / n); bpy.context.scene.frame_set(1); d = o.evaluated_get(bpy.context.evaluated_depsgraph_get()); m = d.to_mesh(); a = np.empty(len(m.vertices) * 3, np.float32); m.vertices.foreach_get('co', a); lo.append((d.matrix_world @ V((0, 0, a.reshape(-1, 3)[:, 2].min()))).z); d.to_mesh_clear()
         s.lift = -float(np.percentile(lo, 10)); s.low = lo; s.rig.animation_data_clear()
         for b in s.rig.pose.bones: b.rotation_quaternion = 1, 0, 0, 0

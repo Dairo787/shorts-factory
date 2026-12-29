@@ -2,200 +2,250 @@
  "max": {
   "seed": 104,
   "face_detail": 0.4,
-  "hair": "short_full",
-  "hair_colour": "brown",
+  "style": "swept",
+  "hair_colour": "dark_brown",
   "eyebrows": "eyebrow008",
-  "skin": "toigo_light_skin_male_freckles",
-  "skin_tone": [
-   0.42,
-   0.24,
-   0.15,
-   0.25
-  ],
   "clothes": [
    "elvs_male_logo_tshirt1",
    "elvs_male_swim_shorts1",
    "punkduck_tennis_shoes"
   ],
-  "paint": {
-   "tshirt": [
-    0.5,
-    0.012,
-    0.016
-   ],
-   "shorts": [
-    0.012,
-    0.014,
-    0.02
+  "fabric": {
+   "tshirt": {
+    "color": [
+     0.42,
+     0.008,
+     0.01
+    ]
+   },
+   "shorts": {
+    "color": [
+     0.014,
+     0.016,
+     0.022
+    ],
+    "plain": true
+   }
+  },
+  "race": {
+   "caucasian": 0.85,
+   "african": 0.1,
+   "asian": 0.05
+  },
+  "skin2": {
+   "tex": "young_caucasian_male2",
+   "tint": [
+    0.88,
+    0.76,
+    0.66
    ]
   }
  },
  "rob": {
   "seed": 211,
   "face_detail": 0.4,
-  "hair": "side_part",
-  "hair_colour": "dark_brown",
+  "style": "part",
+  "hair_colour": "brown",
   "eyebrows": "eyebrow001",
-  "skin": "young_caucasian_male2",
-  "skin_tone": [
-   0.4,
-   0.22,
-   0.13,
-   0.3
-  ],
-  "race": {
-   "caucasian": 0.7,
-   "african": 0.1,
-   "asian": 0.2
-  },
   "clothes": [
    "elvs_male_logo_tshirt1",
    "elvs_male_swim_shorts1",
    "punkduck_tennis_shoes"
   ],
-  "paint": {
-   "tshirt": [
-    0.5,
-    0.012,
-    0.016
-   ],
-   "shorts": [
-    0.012,
-    0.014,
-    0.02
+  "fabric": {
+   "tshirt": {
+    "color": [
+     0.42,
+     0.008,
+     0.01
+    ]
+   },
+   "shorts": {
+    "color": [
+     0.014,
+     0.016,
+     0.022
+    ],
+    "plain": true
+   }
+  },
+  "race": {
+   "caucasian": 0.8,
+   "african": 0.1,
+   "asian": 0.1
+  },
+  "skin2": {
+   "tex": "toigo_light_skin_male_freckles",
+   "tint": [
+    0.92,
+    0.8,
+    0.7
    ]
   }
  },
- "ivo": {
-  "seed": 318,
-  "face_detail": 0.45,
-  "hair": "crown",
+ "ian": {
+  "seed": 777,
+  "face_detail": 0.4,
+  "style": "crop",
   "hair_colour": "dark_brown",
   "eyebrows": "mindfront_eyebrows_05",
-  "skin": "mindfront_aksel_skin",
-  "race": {
-   "caucasian": 1,
-   "african": 0,
-   "asian": 0
-  },
-  "skin_tone": [
-   0.42,
-   0.25,
-   0.16,
-   0.3
-  ],
   "clothes": [
    "elvs_male_logo_tshirt1",
    "elvs_male_swim_shorts1",
    "culturalibre_sneakers"
   ],
-  "paint": {
-   "tshirt": [
-    0.5,
-    0.012,
-    0.016
-   ],
-   "shorts": [
-    0.012,
-    0.014,
-    0.02
+  "fabric": {
+   "tshirt": {
+    "color": [
+     0.42,
+     0.008,
+     0.01
+    ]
+   },
+   "shorts": {
+    "color": [
+     0.014,
+     0.016,
+     0.022
+    ],
+    "plain": true
+   }
+  },
+  "race": {
+   "caucasian": 1,
+   "african": 0,
+   "asian": 0
+  },
+  "skin2": {
+   "tex": "young_caucasian_male2",
+   "tint": [
+    0.86,
+    0.73,
+    0.62
    ]
-  }
+  },
+  "muscle": 0.8
  },
  "leo": {
   "seed": 425,
   "face_detail": 0.4,
-  "hair": "short_crop",
+  "style": "buzz",
   "hair_colour": "black",
   "eyebrows": "eyebrow009",
+  "clothes": [
+   "elvs_male_athletic_tank1",
+   "elvs_male_swim_shorts1",
+   "punkduck_tennis_shoes"
+  ],
+  "fabric": {
+   "tank": {
+    "color": [
+     0.008,
+     0.075,
+     0.36
+    ]
+   },
+   "shorts": {
+    "color": [
+     0.008,
+     0.075,
+     0.36
+    ],
+    "plain": true
+   }
+  },
   "race": {
    "african": 0.75,
    "caucasian": 0.25,
    "asian": 0
   },
-  "muscle": 0.85,
-  "skin": "young_african_male",
-  "skin_tone": [
-   0.23,
-   0.115,
-   0.06,
-   0.55
-  ],
+  "skin2": {
+   "tex": "young_african_male",
+   "tint": [
+    1.0,
+    0.86,
+    0.74
+   ],
+   "gain": 1.35,
+   "sat": 0.85,
+   "sss": 0.05,
+   "rough": 0.42
+  },
+  "muscle": 0.85
+ },
+ "kai": {
+  "seed": 532,
+  "face_detail": 0.4,
+  "style": "crop",
+  "hair_colour": "black",
+  "eyebrows": "eyebrow002",
   "clothes": [
    "elvs_male_athletic_tank1",
    "elvs_male_swim_shorts1",
    "punkduck_tennis_shoes"
   ],
-  "paint": {
-   "tank": [
-    0.01,
-    0.09,
-    0.42
-   ],
-   "shorts": [
-    0.01,
-    0.09,
-    0.42
-   ]
-  }
- },
- "kai": {
-  "seed": 532,
-  "face_detail": 0.4,
-  "hair": "short_crop",
-  "hair_colour": "black",
-  "eyebrows": "eyebrow002",
+  "fabric": {
+   "tank": {
+    "color": [
+     0.55,
+     0.27,
+     0.008
+    ]
+   },
+   "shorts": {
+    "color": [
+     0.014,
+     0.016,
+     0.022
+    ],
+    "plain": true
+   }
+  },
   "race": {
    "asian": 0.8,
    "caucasian": 0.2,
    "african": 0
   },
-  "muscle": 0.8,
-  "skin": "young_asian_male",
-  "skin_tone": [
-   0.4,
-   0.24,
-   0.15,
-   0.3
-  ],
-  "clothes": [
-   "elvs_male_athletic_tank1",
-   "elvs_male_swim_shorts1",
-   "punkduck_tennis_shoes"
-  ],
-  "paint": {
-   "tank": [
-    0.62,
-    0.36,
-    0.01
-   ],
-   "shorts": [
-    0.02,
-    0.02,
-    0.02
+  "skin2": {
+   "tex": "young_asian_male",
+   "tint": [
+    0.9,
+    0.77,
+    0.64
    ]
-  }
+  },
+  "muscle": 0.8
  },
  "sky": {
   "seed": 639,
   "face_detail": 0.4,
-  "hair": "short_crop",
-  "hair_colour": "dark_brown",
-  "skin_tone": [
-   0.42,
-   0.25,
-   0.16,
-   0.3
-  ],
+  "style": "crop",
+  "hair_colour": "brown",
+  "eyebrows": "eyebrow010",
   "clothes": [
    "male_worksuit01",
    "shoes04"
   ],
-  "paint": {
-   "worksuit": [
-    0.55,
-    0.16,
-    0.01
+  "fabric": {
+   "worksuit": {
+    "color": [
+     0.45,
+     0.085,
+     0.008
+    ]
+   }
+  },
+  "race": {
+   "caucasian": 1,
+   "african": 0,
+   "asian": 0
+  },
+  "skin2": {
+   "tex": "young_caucasian_male2",
+   "tint": [
+    0.88,
+    0.76,
+    0.66
    ]
   }
  }
