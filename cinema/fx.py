@@ -31,16 +31,16 @@ def puff_mat(name, color=(.8, .8, .8), dens=1., scale=2.2, soft=1.):
 class Puffs:
     """Cards that always face the camera: add(birth frame, position, velocity, start and end size, life in frames, peak alpha)."""
     def __init__(s, m, cam): s.m, s.cam, s.P = m, cam, []; s.me = mesh('card', [(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [(0, 1, 2, 3)], m); s.me.hide_render = True
-    def add(s, f0, p, v=(0, 0, 0), r0=.1, r1=1., life=30, alpha=.6, drag=.9, rot=0, rise=0):
-        o = link(bpy.data.objects.new('puff', s.me.data)); o.color = 1, 1, 1, 0; o.visible_glossy = False; o.visible_shadow = False; o.visible_diffuse = False; o.rotation_mode = 'QUATERNION'; s.P.append((o, f0, V(p), V(v), r0, r1, life, alpha, drag, rot, rise))
+    def add(s, f0, p, v=(0, 0, 0), r0=.1, r1=1., life=30, alpha=.6, drag=.9, rot=0, rise=0, spin=.4):
+        o = link(bpy.data.objects.new('puff', s.me.data)); o.color = 1, 1, 1, 0; o.visible_glossy = False; o.visible_shadow = False; o.visible_diffuse = False; o.rotation_mode = 'QUATERNION'; s.P.append((o, f0, V(p), V(v), r0, r1, life, alpha, drag, rot, rise, spin))
     def key(s, f):
         q = s.cam.o.rotation_quaternion
-        for o, f0, p, v, r0, r1, life, al, drag, rot, rise in s.P:
+        for o, f0, p, v, r0, r1, life, al, drag, rot, rise, spin in s.P:
             t = (f - f0) / life
             if t < -.1 or t > 1.1:
                 if not o.get('off'): o.color = 1, 1, 1, 0; o.scale = 0, 0, 0; o['off'] = 1; o.keyframe_insert('color', frame=f); o.keyframe_insert('scale', frame=f)
                 continue
-            o['off'] = 0; T = max(t, 0) * life / FPS; k = (1 - math.exp(-drag * T * 3)) / (drag * 3); r = r0 + (r1 - r0) * (1 - (1 - min(max(t, 0), 1)) ** 2.2); o.location = p + v * k + V((0, 0, rise * T)); o.rotation_quaternion = q @ Quaternion((0, 0, 1), rot + .4 * T); o.scale = (r,) * 3 if t >= 0 else (0,) * 3; o.color = 1, 1, 1, al * min(max(t, 0) * 7, 1) * (1 - min(max(t, 0), 1)) ** 1.3
+            o['off'] = 0; T = max(t, 0) * life / FPS; k = (1 - math.exp(-drag * T * 3)) / (drag * 3); r = r0 + (r1 - r0) * (1 - (1 - min(max(t, 0), 1)) ** 2.2); o.location = p + v * k + V((0, 0, rise * T)); o.rotation_quaternion = q @ Quaternion((0, 0, 1), rot + spin * T); o.scale = (r,) * 3 if t >= 0 else (0,) * 3; o.color = 1, 1, 1, al * min(max(t, 0) * 7, 1) * (1 - min(max(t, 0), 1)) ** 1.3
             for k_ in ('location', 'rotation_quaternion', 'scale', 'color'): o.keyframe_insert(k_, frame=f)
 
 
@@ -49,7 +49,7 @@ def airflow(n=70, seed=0, R=.42, H=1.75, x=1.9, back=2.6, front=2.6, speed=9., c
     to parent to the runner. Streaks flow from front to back and squeeze together at the chest."""
     r = random.Random(seed); v, f, uv = [], [], []
     for i in range(n):
-        z0 = r.uniform(.05, H + .55); a = r.choice((-1, 1)); x0 = a * r.random() ** 1.3 * x + .001; ph = r.random(); w = width * r.uniform(.5, 1.5); pts = []
+        z0 = r.uniform(.25, H + .75); a = r.choice((-1, 1)); x0 = a * r.random() ** 1.3 * x + .001; ph = r.random(); w = width * r.uniform(.5, 1.5); pts = []
         for k in range(61):
             t = k / 60; y = -front + (front + back) * t; g_ = 1 / (1 + math.exp(-(y + .28) * 9)); wake = math.exp(-max(0, y - .5) / 1.7); rr = abs(x0); nx = a * math.sqrt(rr * rr + R * R * g_ * wake); over = max(0, z0 - H * .8) / (H * .4); nz = z0 + (.28 * g_ * wake) * min(over, 1); wob = .02 * max(0, y) * math.sin(y * 9 + ph * 20); pts.append((nx + wob, y, nz + wob * .6))
         for k, p in enumerate(pts):
@@ -64,14 +64,15 @@ def airflow(n=70, seed=0, R=.42, H=1.75, x=1.9, back=2.6, front=2.6, speed=9., c
 
 def arrow(name, color, glow=1.2, w=.10, L=1.):
     """Solid 3D arrow along +Z, tip at the origin, length L (scale z to grow). Rounded, glossy, slightly glowing."""
-    m = mat(name, color, .3, 0, .6, Emission_Color=(*color, 1), Emission_Strength=glow); n = 40; head = w * 2.6; prof = [(0, 0), (w * 1.95, -head), (w * 1.95, -head - .015), (w, -head - .015), (w, -L), (0, -L)]; v, f = [], []
+    m = mat(name, color, .32, 0, .5, Emission_Color=(*color, 1), Emission_Strength=glow); n = 40; head = w * 2.6; prof = [(0, 0), (w * 1.95, -head), (w * 1.95, -head - .015), (w, -head - .015), (w, -L), (0, -L)]; v, f = [], []
     for r_, z in prof: v += [(r_ * math.cos(k * 2 * math.pi / n), r_ * math.sin(k * 2 * math.pi / n), z) for k in range(n)]
     for i in range(len(prof) - 1): f += [(i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k) for k in range(n)]
     o = mesh(name, v, f, m); o.data.shade_smooth(); b = o.modifiers.new('b', 'BEVEL'); b.width = .012; b.segments = 3; b.limit_method = 'ANGLE'; o.visible_shadow = False; m['haze'] = 1; return o
 
 
 def label(txt, size, color=(1, 1, 1), glow=1.1, font=None):
-    m = mat('label', color, .5, Emission_Color=(*color, 1), Emission_Strength=glow); m['haze'] = 1; o = text(txt, size, m, (0, 0, 0), extrude=size * .06, font=font); o.data.bevel_depth = size * .012; o.visible_shadow = False; o.rotation_mode = 'QUATERNION'; return o
+    m = mat('label', color, .5, Emission_Color=(*color, 1), Emission_Strength=glow); m['haze'] = 1; o = text(txt, size, m, (0, 0, 0), extrude=size * .06, font=font); o.data.bevel_depth = size * .012; o.visible_shadow = False; o.rotation_mode = 'QUATERNION'
+    k = mat('outline', (.004, .004, .005), .9); k['haze'] = 1; b = text(txt, size, k, (0, 0, -size * .05), extrude=size * .02, font=font); b.data.offset = size * .055; b.parent = o; b.visible_shadow = False; return o   # dark edge: readable on sky, road and grass
 
 
 def show(o, f0, f1=99999, pop=5):

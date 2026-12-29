@@ -20,7 +20,7 @@ def leaf_light(obs):
 
 
 def hills(y0=-3200, y1=2400, x=(160, 2600), seed=0, m=None, height=95):
-    m = m or ground('hills', 'aerial_grass_rock', 60, (.50, .92, .34), .35, .5); r = random.Random(seed); off = V((r.random() * 50, r.random() * 50, 0))
+    m = m or ground('hills', 'aerial_grass_rock', 60, (.32, .58, .22), .35, .5); r = random.Random(seed); off = V((r.random() * 50, r.random() * 50, 0))
     def h(sx):
         def f(X, Y):
             d = (abs(X) - x[0]) / 500; k = min(max(d, 0), 1); n = noise.fractal(V((X / 620, Y / 620, 0)) + off, 1, 2, 5); return k * k * (3 - 2 * k) * height * (.55 + n * .75) - .3
@@ -39,8 +39,8 @@ def highway(y0=-1100, y1=260, seed=1, cam=(-60, 20), grass=(-240, 20), trees=Tru
     r = random.Random(seed); Y0, Y1 = y0, y1
     def tracks(g, pos, c, rough):   # darker, smoother wheel tracks and oil line in every lane, tar seams
         x = g.n('ShaderNodeSeparateXYZ'); g.put(x.inputs[0], pos); u = g.math('ABSOLUTE', g.math('SUBTRACT', g.math('FLOORED_MODULO', g.math('ADD', x.outputs[0], 1.8 + 36), 3.6), 1.8))
-        t = g.math('SUBTRACT', 1, g.smooth(g.math('ABSOLUTE', g.math('SUBTRACT', u, .85)), .12, .45)); f = g.math('MULTIPLY', t, g.noise(pos, .6, 3).outputs[0]); c = g.mix(g.math('MULTIPLY', f, .55), c, (.035, .035, .038, 1)); return c, g.math('SUBTRACT', rough, g.math('MULTIPLY', f, .22), clamp=True)
-    asph = ground('asphalt', tex, 2.6, (.62, .62, .65), .22, .012, .95, extra=tracks)
+        t = g.math('SUBTRACT', 1, g.smooth(g.math('ABSOLUTE', g.math('SUBTRACT', u, .85)), .12, .45)); f = g.math('MULTIPLY', t, g.noise(pos, .6, 3).outputs[0]); c = g.mix(g.math('MULTIPLY', f, .38), c, (.035, .035, .038, 1)); return c, g.math('SUBTRACT', rough, g.math('MULTIPLY', f, .22), clamp=True)
+    asph = ground('asphalt', tex, 2.6, (.54, .54, .57), .26, .022, .95, extra=tracks)
     for n, a, b in (('road', ROAD['right'] - .5, ROAD['left'] + .4), ('road2', 8.2, 22.4)): terrain(n, a, b, Y0, Y1, 2, 2, lambda x, y: 0, asph)
     white, dash = paint_mat('paint', (.82, .82, .8), .40), []
     solid = [(a - .09, a + .09, Y0, Y1) for a in (-5.45, 5.45, 9.15, 19.95)]
@@ -60,7 +60,7 @@ def highway(y0=-1100, y1=260, seed=1, cam=(-60, 20), grass=(-240, 20), trees=Tru
     conc = ground('barrier', 'concrete_wall_008', 2.2, (.95, .93, .9), .25, .01); pf = [(-.32, 0), (-.32, .08), (-.14, .33), (-.09, .92), (.09, .92), (.14, .33), (.32, .08), (.32, 0)]; v = [(7.8 + a, y, z) for y in (Y0, Y1) for a, z in pf]; mesh('median', v, [(j, j + 1, 9 + j, 8 + j) for j in range(7)], conc)
     refl = mat('reflector', (.9, .45, .02), .2, Emission_Color=(1, .4, 0, 1), Emission_Strength=.4); boxes('delin', [((7.8, y, .98), (.05, .1, .1)) for y in np.arange(max(Y0, -700), Y1, 12.)], refl)
     # verge and fields
-    gm = ground('verge', 'leafy_grass', 3.2, (.62, .92, .40), .40, .04); gv = ground('shoulder', 'gravel_road', 2.2, (.85, .8, .74), .3, .03)
+    gm = ground('verge', 'leafy_grass', 3.2, (.40, .60, .25), .45, .04); gv = ground('shoulder', 'gravel_road', 2.2, (.46, .56, .62), .3, .03)
     def bank(x, y): d = max(0, abs(x) - (10 if x < 0 else 24)); return .02 - .28 * ease(d, 0, 4) + noise.noise(V((x / 14, y / 14, 0))) * .5 * ease(d, 3, 20) + .9 * ease(d, 14, 60) * (1 + noise.noise(V((x / 60, y / 60, 5))))
     terrain('gravelR', -10.4, -9.0, Y0, Y1, 2, 2, lambda x, y: -.005, gv); terrain('gravelL', 22.3, 24.4, Y0, Y1, 2, 2, lambda x, y: -.005, gv)
     terrain('fieldR', -170, -10.2, Y0 - 300, Y1 + 300, 60, 260, bank, gm); terrain('fieldL', 24.2, 170, Y0 - 300, Y1 + 300, 56, 260, bank, gm); hills(seed=seed)
@@ -117,7 +117,7 @@ if not os.path.exists(FONT): FONT = None
 
 def track(seed=2, length=170):
     """Athletics track: lanes along Y, runners go towards -Y; grass infield at +x, stand and trees at -x."""
-    r = random.Random(seed); rt = ground('tartan', 'rubberized_track', 1.6, (1.0, .72, .62), .16, .004, .95); L0, L1 = -length, 60
+    r = random.Random(seed); rt = ground('tartan', 'rubberized_track', 1.3, (.80, .40, .32), .32, .010, .95); L0, L1 = -length, 60
     terrain('track', -6.2, 6.2, L0, L1, 2, 2, lambda x, y: 0, rt); quads('lanes', [(x - .028, x + .028, L0, L1) for x in np.arange(-4.88, 4.9, 1.22)], .003, paint_mat('lp', (.86, .86, .84), .36))
     curb = mat('curb', (.8, .8, .78), .5); boxes('curb', [((6.25, (L0 + L1) / 2, .03), (.1, L1 - L0, .07))], curb)
     gm = ground('infield', 'leafy_grass', 2.6, (.78, .95, .58), .2, .03); terrain('infield', 6.3, 90, L0 - 80, L1 + 80, 2, 2, lambda x, y: -.01, gm); terrain('out', -120, -6.2, L0 - 80, L1 + 80, 2, 2, lambda x, y: -.012, ground('apron', 'clean_asphalt', 2.6, (.8, .8, .82), .2, .01))

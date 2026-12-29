@@ -18,7 +18,7 @@ def reset(w=1080, h=1920, spp=64, shutter=.5):
     r.engine = 'CYCLES'; r.fps = FPS; r.resolution_x, r.resolution_y = w, h
     c.device = 'CPU'; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .02
     c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_prefilter = 'ACCURATE'
-    c.max_bounces = 5; c.diffuse_bounces = 2; c.glossy_bounces = 3; c.transmission_bounces = 5; c.transparent_max_bounces = 12; c.volume_bounces = 0
+    c.max_bounces = 5; c.diffuse_bounces = 2; c.glossy_bounces = 3; c.transmission_bounces = 5; c.transparent_max_bounces = 48   # many see-through cards in a row turn black below this; c.volume_bounces = 0
     c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 6; c.blur_glossy = .5
     r.use_motion_blur = True; r.motion_blur_shutter = shutter; r.use_persistent_data = True
     s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = .25
@@ -361,12 +361,39 @@ class Person:
     """A character from people/<name>.blend with retargeted motion, wind on clothes and face controls."""
     def __init__(s, name, hide='teeth|tongue'):
         with bpy.data.libraries.load(f'{PEOPLE}/{name}.blend') as (a, b): b.objects = [o for o in a.objects if o != 'floor']
-        s.obs = [link(o) for o in b.objects if o]; s.rig = next(o for o in s.obs if o.type == 'ARMATURE'); s.body = next((o for o in s.obs if o.type == 'MESH' and o.data.shape_keys and len(o.data.vertices) > 15000), None)
+        s.obs = [link(o) for o in b.objects if o]; s.rig = next(o for o in s.obs if o.type == 'ARMATURE'); s.body = next((o for o in s.obs if o.type == 'MESH' and (o.get('eye') or o.name == name)), None)
         s.parts = [o for o in s.obs if o.type in ('MESH', 'CURVES')]; B = s.rig.data.bones; s.rest = {b.name: b.matrix_local.to_3x3() for b in B}; s.order = [b for b in B]; bpy.context.view_layer.update()
         for o in s.obs:
             if o.type == 'MESH' and re.search(hide, o.name): o.hide_render = True
         s.src = {b.name: SRC.get(b.name) or (SRC.get('toe.' + b.name[-1]) if re.match(r'toe\d-1\.', b.name) else None) for b in B}; s.al = {}
+        s.tuck()
         s.legs = sum((B[f'{a}.L'].head_local - B[f'{b}.L'].head_local).length for a, b in (('upperleg01', 'lowerleg01'), ('lowerleg01', 'foot'))) * s.rig.scale.x; s.lift = 0; s.name = name; s.power = None
+    def tuck(s, pat='short|tshirt|tank|worksuit', edge=.07):
+        """Remove skin that lies under clothes (except near hems), so it can never poke through while moving."""
+        from mathutils.bvhtree import BVHTree; from mathutils.kdtree import KDTree
+        if not s.body: return
+        def rest(o):
+            c = coords(o); K = o.data.shape_keys
+            if K:
+                b = K.key_blocks[0]; get = lambda k: (lambda a: (k.data.foreach_get('co', a), a.reshape(-1, 3))[1])(np.empty(len(c) * 3, np.float32)); c = get(b)
+                for k in K.key_blocks[1:]:
+                    if abs(k.value) > 1e-4 and not k.mute: c = c + k.value * (get(k) - get(k.relative_key))
+            return c
+        c = rest(s.body); N = 13380; me = s.body.data; nr = np.zeros((len(c), 3)); hid = set()
+        for p in me.polygons:
+            v = p.vertices
+            if max(v) < N: q = c[list(v)]; nr[list(v)] += np.cross(q[2] - q[0], q[-1] - q[1])
+        for o in s.parts:
+            if o.type != 'MESH' or not re.search(pat, o.name): continue
+            g = rest(o); T = BVHTree.FromPolygons([V(p) for p in g], [tuple(p.vertices) for p in o.data.polygons]); n = {}
+            for p in o.data.polygons:
+                for e in p.edge_keys: n[e] = n.get(e, 0) + 1
+            rim = sorted({i for e, k in n.items() if k == 1 for i in e}); kd = KDTree(len(rim)); [kd.insert(V(g[i]), i) for i in rim]; kd.balance()
+            lo, hi = g.min(0) - .02, g.max(0) + .02
+            for i in np.nonzero(((c[:N] > lo) & (c[:N] < hi)).all(1))[0]:
+                d = V(nr[i]).normalized(); p = V(c[i])
+                if T.ray_cast(p - d * .03, d, .11)[0] and kd.find(p)[2] > edge: hid.add(int(i))
+        vg = s.body.vertex_groups.new(name='tucked'); vg.add(sorted(hid), 1, 'REPLACE'); m = s.body.modifiers.new('tucked', 'MASK'); m.vertex_group = 'tucked'; m.invert_vertex_group = True; print('TUCK', s.body.name, len(hid), flush=True)
     def part(s, pat): return next(o for o in s.parts if re.search(pat, o.name))
     def _align(s, clip):
         """Minimal turn that brings each limb from our rest pose to the capture's T-pose."""
@@ -380,10 +407,12 @@ class Person:
             elif k == 'wrist': q = s.al[f'lowerarm01.{sd}']
             s.al[b.name] = q
         s.inv = [Matrix(clip.T[n]).to_quaternion().inverted() for n in range(len(clip.J))]; s.clip = clip
-    def pose(s, f, clip, u, x=0, y=0, z=0, lean=0, yaw=0, fist=30, tweak=None, travel=False, power=None):
+    def pose(s, f, clip, u, x=0, y=0, z=0, lean=0, yaw=0, fist=30, tweak=None, travel=False, power=None, level=True):
         """Key the pose at loop phase u. travel=True adds the capture's own movement within the loop (planted feet)."""
         if getattr(s, 'clip', None) is not clip: s._align(clip)
-        Q, sx, h, fw = clip.at(u, power or s.power); k = s.legs / .9; pb = s.rig.pose.bones; W = {}; extra = Euler((0, 0, yaw)).to_quaternion() @ Euler((math.radians(lean), 0, 0)).to_quaternion(); s.up = extra
+        Q, sx, h, fw = clip.at(u, power or s.power); k = s.legs / .9; pb = s.rig.pose.bones; W = {}; extra = Euler((0, 0, yaw)).to_quaternion() @ Euler((math.radians(lean), 0, 0)).to_quaternion(); s.up = extra; hq = Quaternion()
+        if level and 'head' in s.rest and s.src['head']:   # sprint captures throw the chin up: bring the gaze back to the horizon, half of it in the neck
+            i = clip.ix[s.src['head']]; d = (extra @ Q[i] @ s.inv[i] @ s.al['head']) @ V((0, -1, 0)); pitch = math.atan2(d.z, math.hypot(d.x, d.y)); hq = Quaternion(V((d.x, d.y, 0)).cross(V((0, 0, 1))).normalized(), .15 * pitch - math.radians(4) - pitch)
         for b in s.order:
             n = b.name; R0 = s.rest[n]; p = b.parent; base = (W[p.name] @ (s.rest[p.name].transposed() @ R0)) if p else R0; j = s.src[n]
             if j: i = clip.ix[j]; w = (extra @ Q[i] @ s.inv[i] @ s.al[n]).to_matrix() @ R0
@@ -391,6 +420,7 @@ class Person:
             if fist and re.match(r'finger[2-5]-', n): w = w @ Matrix.Rotation(math.radians(fist * (1.35 if '-1.' not in n else 1)), 3, 'X')
             elif fist and re.match(r'finger1-[23]', n): w = w @ Matrix.Rotation(math.radians(fist * .6), 3, 'X')
             if tweak and n in tweak: w = (tweak[n].to_matrix() @ w)
+            if hq.angle and (n == 'head' or n.startswith('neck')) and j: w = (hq if n == 'head' else Quaternion().slerp(hq, .5)).to_matrix() @ w
             W[n] = w
             if j or n.startswith('finger') or (tweak and n in tweak):
                 q = (base.transposed() @ w).to_quaternion(); o = pb[n]; o.rotation_mode = 'QUATERNION'
@@ -449,7 +479,7 @@ def flutter(o, amp=.012, scale=9, freq=7, loose=.004, weight=None, stream=.6, sl
 
 # ---------------------------------------------------------------- camera
 class Cam:
-    def __init__(s, lens=35, f=4., clip=(.03, 6000)):
+    def __init__(s, lens=35, f=4., clip=(.03, 60000)):
         c = bpy.data.cameras.new('cam'); s.o = link(bpy.data.objects.new('cam', c)); bpy.context.scene.camera = s.o; c.lens = lens; c.sensor_fit = 'VERTICAL'; c.sensor_height = 36; c.clip_start, c.clip_end = clip; c.dof.use_dof = True; c.dof.aperture_fstop = f; s.o.rotation_mode = 'QUATERNION'
     def key(s, f, loc, look, roll=0, lens=None, focus=None, shake=0, rate=1.):
         loc, look = V(loc), V(look); t = f / FPS * rate * 6
