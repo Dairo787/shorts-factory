@@ -1138,3 +1138,4 @@
 {"at": "2026-12-29T11:04:21+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0061 \"What Happens When a Dam Is Built Too High?\" -> unused", "topic": "minecraft-0061"}
 {"at": "2026-12-29T11:04:21+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0064 \"Can This Boat Float 100 Cars?\" -> reserved", "topic": "minecraft-0064"}
 {"at": "2026-12-29T11:14:53+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0064 \"Can This Boat Float 100 Cars?\" -> in_production", "topic": "minecraft-0064"}
+{"at": "2026-12-29T11:22:19+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "low-poly", "message": "caption saved for ptolemy-took-alexanders-body.mp4: \"Ptolemy stole Alexander\u2019s body\u2014and Perdiccas marched to take it back.\"", "usd": 0.00119}
