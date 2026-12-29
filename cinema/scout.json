@@ -1,0 +1,10 @@
+{"car": {"re": "\\b(sedan|hatchback|suv|station wagon|estate car|city car|family car|generic car)\\b", "no": "low.?poly|lowpoly|cartoon|wreck|destroyed|abandon|toy|tank|damaged|crash|stylized|police", "faces": 20000, "n": 36},
+ "car2": {"re": "\\b(volkswagen|vw|toyota|honda|audi|bmw|volvo|ford|hyundai|mercedes|opel|renault|peugeot|skoda|mazda|nissan)\\b", "no": "low.?poly|lowpoly|cartoon|wreck|destroyed|abandon|toy|damaged|crash|engine|wheel|badge|logo", "faces": 40000, "n": 36},
+ "truck": {"re": "\\b(semi truck|lorry|delivery van|cargo van|box truck|minivan|trailer truck|van)\\b", "no": "low.?poly|lowpoly|cartoon|wreck|destroyed|abandon|toy|gogh|damaged", "faces": 15000, "n": 30},
+ "roadside": {"re": "guard.?rail|crash barrier|highway sign|road sign|street.?light|street.?lamp|traffic sign|gantry", "no": "cartoon|low.?poly|medieval", "faces": 500, "n": 36},
+ "stadium": {"re": "stadium|running track|athletics|grandstand|bleachers", "no": "low.?poly|cartoon", "faces": 5000, "n": 24},
+ "parachute": {"re": "parachut|skydiv", "no": "low.?poly|cartoon", "faces": 1000, "n": 24},
+ "shoe": {"re": "running shoe|sneaker|trainer shoe|sport shoe", "no": "low.?poly|cartoon", "faces": 5000, "n": 24},
+ "skeleton": {"re": "human skeleton|human skull|muscular system|muscle anatomy|human heart|human lung|anatomy", "no": "low.?poly|cartoon|stylized", "faces": 15000, "n": 36},
+ "dummy": {"re": "crash.?test|dummy|mannequin", "no": "low.?poly|cartoon", "faces": 3000, "n": 24},
+ "clothing": {"re": "t-shirt|tshirt|shorts|track ?suit|running outfit|sportswear", "no": "low.?poly|cartoon", "faces": 5000, "n": 24}}
