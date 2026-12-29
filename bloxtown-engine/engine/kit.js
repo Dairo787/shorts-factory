@@ -1,7 +1,7 @@
 // BloxTown writer library for cinema stories (story.js whose first line is "// cinema"). A story only says who is where
 // doing what; the places, camera, framing and sounds come from here. build.py imports it for the story and calls __done()
 // after it. Everything is worked out once, at build time, and every frame is a pure function of t (8 parts render in parallel).
-// Guide for writers: bloxtown-engine/DAILY-CINEMA.md.
+// Guide for writers: bloxtown-engine/DAILY.md.
 import { THREE, V, DEG, PI, TAU, DUR, at, lineStart, clamp, lerp, smooth, hash, plastic, canvasTex, box, cyl, sph, glow, pool, sets, house, tree, lamp, fence, car, sign,
   actors, shade, LOOKS, bt, EASE, POSE, add, mixPose, pup, newActor, S, snd, bed, fx, dyn, shake, whip, facet, basic, grp, mesh, inst, pines, rocks, ground, peaks,
   clouds, parts, burst, confetti, crowd, townHall, bunting, goldKey, rocketCar, bathtub, bicycle, fireTruck, PARTY } from './cinema.js';

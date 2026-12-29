@@ -1145,7 +1145,7 @@
    "idea": "One kid keeps avoiding dinner, until his parents discover why he's been sneaking out.",
    "hook": "In this town, Every Family Has to Eat Dinner Together at Exactly 6 PM.",
    "subarea": "school and parents",
-   "status": "reserved",
+   "status": "in_production",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1186,6 +1186,11 @@
      "at": "2026-12-29T17:17:10+00:00",
      "status": "reserved",
      "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T20:45:46+00:00",
+     "status": "in_production",
+     "note": "video dinner-six"
     }
    ]
   },
@@ -1275,7 +1280,7 @@
    "idea": "One kid tries to throw a secret party, but the invitation system has other plans.",
    "hook": "In this town, You Must Invite Everyone to Your Birthday Party.",
    "subarea": "friends and social life",
-   "status": "reserved",
+   "status": "in_production",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1316,6 +1321,11 @@
      "at": "2026-12-29T17:17:10+00:00",
      "status": "reserved",
      "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T20:45:46+00:00",
+     "status": "in_production",
+     "note": "video invite-everyone"
     }
    ]
   },
