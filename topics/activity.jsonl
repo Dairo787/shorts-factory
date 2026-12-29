@@ -1160,3 +1160,4 @@
 {"at": "2026-12-29T15:25:01+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0014 \"How Deep Is The Deepest Hole Humans Made?\" -> in_production", "topic": "kurzgesagt-0014"}
 {"at": "2026-12-29T15:07:51+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0020 \"The Prisoner Who Escaped Through A Tiny Window\" -> reserved", "topic": "stick-figure-0020"}
 {"at": "2026-12-29T15:27:06+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0020 \"The Prisoner Who Escaped Through A Tiny Window\" -> in_production", "topic": "stick-figure-0020"}
+{"at": "2026-12-29T15:34:50+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "kurzgesagt", "message": "caption saved for deepest-hole.mp4: \"The deepest hole humans drilled is shockingly small for Earth.\"", "usd": 0.00072}
