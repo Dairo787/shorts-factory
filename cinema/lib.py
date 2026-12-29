@@ -240,31 +240,38 @@ def join(obs, name):
 
 
 class Car:
-    """A vehicle: body + four separate wheels that spin with distance, brakes with nose dive, faces -Y."""
-    def __init__(s, name, length, turn=0, drop='^$', wheel='(?i)tire|tyre|rim|wheel|brake|caliper|pneu', keep=None, recolor={}):
+    """A vehicle: body on springs + four wheels that spin with distance, brakes with nose dive, faces -Y.
+    tyre = pattern (object or material name) of the rubber, used to find the hubs; wheel = everything that turns."""
+    def __init__(s, name, length, turn=0, drop='^$', tyre='(?i)tire|tyre', wheel='(?i)tire|tyre|rim|wheel', recolor={}, faces=450000):
         obs = glb(name, drop); R = Matrix.Rotation(math.radians(turn), 4, 'Z')
         for o in obs: o.data.transform(R)
         P = np.concatenate([coords(o) for o in obs]); lo, hi = P.min(0), P.max(0); k = length / (hi[1] - lo[1]); T = Matrix.Scale(k, 4) @ Matrix.Translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]))
-        for o in obs: o.data.transform(T)
+        for o in obs: o.data.transform(T); c = coords(o); print('  PART', name, o.name, c.min(0).round(2), c.max(0).round(2), len(o.data.polygons), [sl.material.name for sl in o.material_slots if sl.material], flush=True)
         for m in {sl.material for o in obs for sl in o.material_slots if sl.material}:
             for pat, fn in recolor.items():
                 if re.search(pat, m.name): fn(m)
-        W = [o for o in obs if re.search(wheel, o.name) or any(sl.material and re.search(wheel, sl.material.name) for sl in o.material_slots)]; q = {}; body = [o for o in obs if o not in W]
-        for o in W:   # a part can hold all four wheels: split it by corner
-            bpy.context.view_layer.objects.active = o
-            for x in bpy.context.selected_objects: x.select_set(False)
-            o.select_set(True); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.separate(type='LOOSE'); bpy.ops.object.mode_set(mode='OBJECT')
-            for x in list(bpy.context.selected_objects):
-                c = coords(x); mid = (c.min(0) + c.max(0)) / 2; size = c.max(0) - c.min(0)
-                if mid[2] < .55 and size[1] < 1. and abs(mid[1]) > length * .18: q.setdefault((mid[0] > 0, mid[1] > 0), []).append(x)
-                else: body.append(x)
-        if len(q) < 4:
-            for o in body: c = coords(o); print('  PART', name, o.name, [round(float(x), 2) for x in c.min(0)], [round(float(x), 2) for x in c.max(0)], [sl.material.name for sl in o.material_slots if sl.material])
-        s.root = link(bpy.data.objects.new(name, None)); s.sprung = link(bpy.data.objects.new(name + '_s', None)); s.sprung.parent = s.root; s.wheels = []
-        b = join(body, name + '_body'); b.parent = s.sprung; s.body = b
-        for k2, v in sorted(q.items()):
-            o = join(v, f'{name}_w{len(s.wheels)}'); c = coords(o); mid = (c.min(0) + c.max(0)) / 2; o.data.transform(Matrix.Translation(-V(mid))); o.location = mid; o.parent = s.root; s.wheels.append((o, max(.2, (c[:, 2].max() - c[:, 2].min()) / 2)))
-        s.length = length; print('CAR', name, 'wheels', len(s.wheels), [round(r, 2) for _, r in s.wheels], 'mats', [m.material.name for m in b.material_slots if m.material][:20], flush=True)
+        hit = lambda o, pat: re.search(pat, o.name) or any(sl.material and re.search(pat, sl.material.name) for sl in o.material_slots)
+        TY = np.concatenate([coords(o) for o in obs if hit(o, tyre)] or [np.zeros((0, 3))]); hubs = []
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                q = TY[(TY[:, 0] * sx > .3) & (TY[:, 1] * sy > .5)]
+                if len(q): a, b = q.min(0), q.max(0); hubs.append(((a + b) / 2, (b[2] - a[2]) / 2, a[0], b[0]))
+        s.root = link(bpy.data.objects.new(name, None)); s.sprung = link(bpy.data.objects.new(name + '_s', None)); s.sprung.parent = s.root; s.wheels = []; body, parts = [], [[] for _ in hubs]
+        for o in obs:
+            if not hit(o, wheel) or not hubs: body.append(o); continue
+            n = len(o.data.polygons); fc = np.empty(n * 3, np.float32); o.data.polygons.foreach_get('center', fc); fc = fc.reshape(-1, 3); which = np.full(n, -1)
+            for i, (h, r, xa, xb) in enumerate(hubs): which[(np.hypot(fc[:, 1] - h[1], fc[:, 2] - h[2]) < r * 1.03) & (fc[:, 0] > xa - .06) & (fc[:, 0] < xb + .06)] = i
+            for i in range(-1, len(hubs)):
+                if not (which == i).any(): continue
+                me = o.data.copy(); import bmesh; bm = bmesh.new(); bm.from_mesh(me); bm.faces.ensure_lookup_table(); bmesh.ops.delete(bm, geom=[bm.faces[j] for j in np.nonzero(which != i)[0]], context='FACES'); bm.to_mesh(me); bm.free()
+                x = link(bpy.data.objects.new(o.name + f'_{i}', me)); (body if i < 0 else parts[i]).append(x)
+            bpy.data.objects.remove(o)
+        b = join(body, name + '_body'); b.parent = s.sprung; s.body = b; nf = len(b.data.polygons)
+        if nf > faces: d = b.modifiers.new('d', 'DECIMATE'); d.ratio = faces / nf
+        for (h, r, _, _), v in zip(hubs, parts):
+            o = join(v, f'{name}_w{len(s.wheels)}'); o.data.transform(Matrix.Translation(-V(h))); o.location = h; o.parent = s.root; s.wheels.append((o, r)); nf = len(o.data.polygons)
+            if nf > faces / 8: d = o.modifiers.new('d', 'DECIMATE'); d.ratio = faces / 8 / nf
+        s.length = length; print('CAR', name, 'wheels', len(s.wheels), [round(float(r), 2) for _, r in s.wheels], flush=True)
     def key(s, f, x, y, dive=0, spun=None, turn=0, z=0):
         s.root.location = x, y, z; s.root.rotation_euler = 0, 0, turn; s.sprung.rotation_euler = math.radians(dive), 0, 0; s.sprung.location = 0, 0, -.012 * abs(dive)
         for o, k in ((s.root, 'location'), (s.root, 'rotation_euler'), (s.sprung, 'location'), (s.sprung, 'rotation_euler')): o.keyframe_insert(k, frame=f)
@@ -277,8 +284,12 @@ def carpaint(color, flake=.35):
     def fn(m):
         nt = m.node_tree; nt.nodes.clear(); o = nt.nodes.new('ShaderNodeOutputMaterial'); p = nt.nodes.new('ShaderNodeBsdfPrincipled'); g = G(nt); g.put(o.inputs[0], p.outputs[0])
         p.inputs['Base Color'].default_value = (*color, 1); p.inputs['Metallic'].default_value = flake; p.inputs['Roughness'].default_value = .38; p.inputs['Coat Weight'].default_value = 1; p.inputs['Coat Roughness'].default_value = .03
-        m.blend_method = 'OPAQUE' if hasattr(m, 'blend_method') else m.blend_method
     return fn
+
+
+def tinted(m):
+    """Dark window glass: reflects the sky, hides that nobody drives."""
+    carpaint((.006, .007, .008), 0)(m); principled(m).inputs['Roughness'].default_value = .06
 
 
 # ---------------------------------------------------------------- people and motion capture
@@ -388,6 +399,20 @@ class Person:
         s.rig.location = x + sx * k, y - (fw * k if travel else 0), z + s.lift; hip = s.rig.data.bones['root'].head_local.z * s.rig.scale.z
         s.rig.location.z += h * k - hip - s.h0(clip); s.rig.keyframe_insert('location', frame=f)
     def h0(s, clip): return 0
+    def aim(s, f, dirs, twist={}, fist=12):
+        """Key a posed body: dirs = {bone: direction in the rig's own standing space}; the rest follows its parent."""
+        B = s.rig.data.bones; pb = s.rig.pose.bones; W = {}; nxt = {**ALIGN, 'foot': None, 'clavicle': 'upperarm01'}
+        for b in s.order:
+            n = b.name; R0 = s.rest[n]; p = b.parent; base = (W[p.name] @ (s.rest[p.name].transposed() @ R0)) if p else R0; w = base
+            if n in dirs:
+                k, _, sd = n.partition('.'); d0 = (base @ R0.transposed()) @ ((B[f'{nxt[k]}.{sd}'].head_local - b.head_local) if nxt.get(k) else (b.tail_local - b.head_local)).normalized(); w = d0.rotation_difference(V(dirs[n]).normalized()).to_matrix() @ base
+            if n in twist: w = twist[n].to_matrix() @ w
+            if fist and re.match(r'finger[1-5]-', n): w = w @ Matrix.Rotation(math.radians(fist), 3, 'X')
+            W[n] = w; q = (base.transposed() @ w).to_quaternion(); o = pb[n]
+            if n in dirs or n in twist or n.startswith('finger'):
+                o.rotation_mode = 'QUATERNION'
+                if o.rotation_quaternion.dot(q) < 0: q.negate()
+                o.rotation_quaternion = q; o.keyframe_insert('rotation_quaternion', frame=f)
     def ground(s, clip, shoes='shoe|sneaker', n=12):
         """Measure the lowest shoe point over the loop and lift the whole run so it just touches the ground."""
         s.lift = 0; o = s.part(shoes); o.hide_viewport = False; lo = []
@@ -447,6 +472,7 @@ def linear():
             for st in l.strips:
                 for cb in st.channelbags:
                     for c in cb.fcurves:
+                        if 'hide' in c.data_path: continue
                         for k in c.keyframe_points: k.interpolation = 'LINEAR'
                         c.extrapolation = 'LINEAR'
 
@@ -456,3 +482,39 @@ def ease(t, a=0, b=1):
 
 
 def lerp(a, b, t): return V(a).lerp(V(b), t) if not isinstance(a, (int, float)) else a + (b - a) * t
+
+
+class CarFile:
+    """A prepared vehicle from cars/<name>.blend (made by cars.py): body on springs plus four turning wheels."""
+    key = Car.key
+    def __init__(s, name):
+        with bpy.data.libraries.load(f'{PEOPLE}/../people/car_{name}.blend') as (a, b): b.objects = a.objects
+        obs = [link(o) for o in b.objects if o]; s.root = next(o for o in obs if o.get('role') == 'root'); s.sprung = next(o for o in obs if o.get('role') == 'sprung'); s.wheels = [(o, o['r']) for o in obs if o.get('role') == 'wheel']; s.body = next(o for o in obs if o.get('role') == 'body'); s.length = s.root['len']
+
+
+def touchdown(clip, side='Left', n=96):
+    """Loop phases (start, end) of one foot's ground contact."""
+    j = clip.ix[side + 'ToeBase']; f = [min(int(clip.a + i / n * clip.p), clip.F - 1) for i in range(n)]; z = np.array([clip.X[k, j, 2] for k in f]); low = z < np.percentile(z, 5) + .035
+    i0 = next(i for i in range(n) if low[i] and not low[i - 1]); m = i0
+    while low[m % n] and m < i0 + n: m += 1
+    return i0 / n, m / n
+
+
+def cloth_weight(o, base=.3):
+    """Wind strength on a garment: free hems and the lee side move most, chest and shoulders least."""
+    c = coords(o); lo, hi = c.min(0), c.max(0)
+    def w(p): z = (p.z - lo[2]) / (hi[2] - lo[2]); b = ease((p.y - lo[1]) / (hi[1] - lo[1]), .25, .8); return (base + (1 - base) * b) * (1 - .75 * ease(z, .35, 1)) + .25 * ease(abs(p.x) / max(hi[0], .01), .7, 1)
+    return w
+
+
+def swap(objs, times):
+    """Show exactly one of objs at a time: times[i] = first frame of objs[i]."""
+    for i, o in enumerate(objs):
+        for k, f in enumerate(times): o.hide_render = k != i; o.keyframe_insert('hide_render', frame=f)
+        o.hide_render = i != 0; o.keyframe_insert('hide_render', frame=-5) if times[0] > -5 else None
+        for a in [o.animation_data.action]:
+            for l in a.layers:
+                for st in l.strips:
+                    for cb in st.channelbags:
+                        for c in cb.fcurves:
+                            for p in c.keyframe_points: p.interpolation = 'CONSTANT'
