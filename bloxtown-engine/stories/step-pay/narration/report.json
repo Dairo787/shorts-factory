@@ -19,37 +19,34 @@
   "mid_pause_max_ms": 300
  },
  "tried": 16,
- "clean": 4,
+ "clean": 2,
  "takes": [
   {
-   "dur": 63.116,
-   "wps": 4.26,
+   "dur": 63.898,
+   "wps": 4.21,
    "wer": 0.0,
-   "gap": 0.76,
+   "gap": 0.6,
    "runon": [
-    "step you take. Take one",
-    "into your pocket. Most kids",
-    "for a snack. But I",
-    "into a jar. By Sunday",
-    "of gold coins. Then at",
-    "really came from. Dad opened",
-    "coin was left. I took",
-    "into my pocket. That is"
+    "his money back. With every",
+    "into his pocket. So I",
+    "back to me. We ran",
+    "tired to stand. Mom saw",
+    "into her purse. By the"
    ],
    "rushed_lines": [],
    "flags": [],
-   "score": 2.4,
-   "heard": "In this town you get paid for every step you take take one step and boom a gold coin flies into your pocket Most kids walk to school and earn enough for a snack But I wanted to be rich so I walked around the block all weekend and dropped every coin into a jar by Sunday night My jar was full of gold coins then at dinner I found out where my coins really came from dad opened his wallet and only one coin was left I took one step and that last coin flew out of his wallet and into my pocket That is how this town really works, the coins for your steps come out of your own family's money. Mom keeps all her money in the bank where steps can't reach it, so every coin in my jar had come out of Dad's wallet. The next morning Dad went jogging around the block to get his money back, with every step he took a coin flew out of my jar and into his pocket. So I ran after him, and with every step I took, the coins flew right back to me. We ran around the block all day, until we were both too tired to stand. Mom saw her chance, so she went for a long walk, and with every step a coin from Dad or me flew into her purse. By the time she got home, she had all our money and Dad and I were too tired to chase her. So tell me, would you still walk for money in this town?",
+   "score": 1.5,
+   "heard": "In this town, you get paid for every step you take. Take one step and boom, a gold coin flies into your pocket. Most kids walk to school and earn enough for a snack, but I wanted to be rich, so I walked around the block all weekend and dropped every coin into a jar. By Sunday night, my jar was full of gold coins, then at dinner I found out where my coins really came from. Dad opened his wallet and only one coin was left. I took one step and that last coin flew out of his wallet and into my pocket. That is how this town really works. The coins for your steps come out of your own family's money. Mom keeps all her money in the bank where steps can't reach it So every coin in my jar had come out of dad's wallet. The next morning dad went jogging around the block to get his money back With every step he took a coin flew out of my jar and into his pocket So I ran after him and with every step I took the coins flew right back to me We ran around the block all day until we were both too tired to stand Mom saw her chance So she went for a long walk and with every step a coin from dad or me flew into her purse By the time she got home, she had all our money, and Dad and I were too tired to chase her. So tell me, would you still walk for money in this town?",
    "seed": 1000,
-   "gen_s": 511.8,
-   "rtf": 8.11,
+   "gen_s": 562.4,
+   "rtf": 8.8,
    "tempo": 0.92,
-   "duration": 69.64,
+   "duration": 70.49,
    "faults": [
-    "sentences run together: 'coins. Then' at 17.65 s, pause 20 ms (min 30)",
-    "hard pause inside a sentence: 'But I' at 9.96 s, 350 ms",
-    "hard pause inside a sentence: 'By Sunday' at 15.35 s, 320 ms",
-    "hard pause inside a sentence: 'I took' at 24.44 s, 360 ms"
+    "sentences run together: 'purse. By' at 62.11 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'Mom saw' at 56.22 s, 320 ms",
+    "hard pause inside a sentence: 'so she' at 57.74 s, 350 ms",
+    "hard pause inside a sentence: 'By the' at 62.78 s, 310 ms"
    ],
    "clean": false
   },
@@ -62,16 +59,21 @@
     "into my pocket. That is"
    ],
    "rushed_lines": [],
-   "flags": [],
-   "score": 0.3,
+   "flags": [
+    "misheard"
+   ],
+   "score": 1.3,
+   "misheard": [
+    "script says \"-\", voice heard as \"coin the\""
+   ],
    "heard": "In this town, you get paid for every step you take, take one step, and boom, a gold coin flies into your pocket. Most kids walk to school and earn enough for a snack, but I wanted to be rich, so I walked around the block all weekend and dropped every coin into a jar. By Sunday night, my jar was full of gold coins, then at dinner I found out where my coins really came from. Dad opened his wallet, and only one coin was left, I took one step, and that last coin flew out of his wallet and into my pocket. That is how this town really works. The coins for your steps come out of your own family's money. Mom keeps all her money in the bank, where steps can't reach it. So every coin in my jar had come out of Dad's wallet. The next morning Dad went jogging around the block to get his money back. With every step he took, a coin flew out of my jar and into his pocket. So I ran after him, and with every step I took, the coins flew right back to me. We ran around the block all day until we were both too tired to stand. Mom saw her chance, so she went for a long walk, and with every step, a coin from dad or me flew into her purse. By the time she got home, she had all our money, and dad and I were too tired to chase her. So tell me, would you still walk for money in this town?",
    "seed": 1001,
-   "gen_s": 381.4,
-   "rtf": 5.72,
+   "gen_s": 373.3,
+   "rtf": 5.6,
    "tempo": 0.921,
    "duration": 73.38,
    "faults": [],
-   "clean": true
+   "clean": false
   },
   {
    "dur": 62.235,
@@ -91,8 +93,8 @@
    "score": 1.7999999999999998,
    "heard": "In this town, you get paid for every step you take, take one step, and boom, a gold coin flies into your pocket. Most kids walk to school and earn enough for a snack, but I wanted to be rich, so I walked around the block all weekend and dropped every coin into a jar. By Sunday night, my jar was full of gold coins, then at dinner, I found out where my coins really came from. Dad opened his wallet, and only one coin was left. I took one step, and that last coin flew out of his wallet and into my pocket. That is how this town really works. The coins for your steps come out of your own family's money. Mom keeps all her money in the bank where steps can't reach it so every coin in my jar had come out of dad's wallet the next morning dad went jogging around the block to get his money back with every step he took a coin flew out of my jar and into his pocket so I ran after him and with every step I took the coins flew right back to me we ran around the block all day until we were both too tired to stand mom saw her chance so she went for a long walk and with every step a coin from dad or me flew into her purse by the time she got home she had all our money and Dad and I were too tired to chase her. So tell me, would you still walk for money in this town?",
    "seed": 1002,
-   "gen_s": 532.4,
-   "rtf": 8.55,
+   "gen_s": 513.8,
+   "rtf": 8.26,
    "tempo": 0.92,
    "duration": 68.68,
    "faults": [
@@ -116,8 +118,8 @@
    "score": 0.6,
    "heard": "In this town, you get paid for every step you take, take one step, and boom, a gold coin flies into your pocket. Most kids walk to school and earn enough for a snack, but I wanted to be rich, so I walked around the block all weekend and dropped every coin into a jar. By Sunday night, my jar was full of gold coins, then at dinner, I found out where my coins really came from, Dad opened his wallet, and only one coin was left. I took one step and that last coin flew out of his wallet and into my pocket. That is how this town really works. The coins for your steps come out of your own family's money. Mom keeps all her money in the bank where steps can't reach it, so every coin in my jar had come out of dad's wallet. The next morning dad went jogging around the block to get his money back, with every step he took, a coin flew out of my jar and into his pocket. So I ran after him, and with every step I took, the coins flew right back to me. We ran around the block all day until we were both too tired to stand. Mom saw her chance, so she went for a long walk, and with every step, a coin from dad or me flew into her purse. By the time she got home she had all our money and Dad and I were too tired to chase her So tell me would you still walk for money in this town?",
    "seed": 1003,
-   "gen_s": 546.7,
-   "rtf": 8.71,
+   "gen_s": 560.4,
+   "rtf": 8.93,
    "tempo": 0.92,
    "duration": 69.28,
    "faults": [
@@ -141,8 +143,8 @@
    "score": 0.8999999999999999,
    "heard": "In this town, you get paid for every step you take, take one step, and boom, a gold coin flies into your pocket. Most kids walk to school and earn enough for a snack. But I wanted to be rich, so I walked around the block all weekend and dropped every coin into a jar. By Sunday night, my jar was full of gold coins, then at dinner I found out where my coins really came from. Dad opened his wallet, and only one coin was left. I took one step, and that last coin flew out of his wallet and into my pocket. That is how this town really works. The coins for your steps come out of your own family's money. Mom keeps all her money in the bank where steps can't reach it So every coin in my jar had come out of dad's wallet. The next morning dad went jogging around the block to get his money back With every step he took a coin flew out of my jar and into his pocket So I ran after him and with every step I took the coins flew right back to me We ran around the block all day until we were both too tired to stand mom saw her chance So she went for a long walk and with every step a coin from dad or me flew into her purse By the time she got home, she had all our money, and Dad and I were too tired to chase her. So tell me, would you still walk for money in this town?",
    "seed": 1004,
-   "gen_s": 404.3,
-   "rtf": 6.3,
+   "gen_s": 580.7,
+   "rtf": 9.05,
    "tempo": 0.92,
    "duration": 70.74,
    "faults": [
@@ -151,86 +153,96 @@
    "clean": false
   },
   {
-   "dur": 66.853,
-   "wps": 4.02,
-   "wer": 0.007,
-   "gap": 0.76,
+   "dur": 64.115,
+   "wps": 4.2,
+   "wer": 0.0,
+   "gap": 0.68,
    "runon": [
+    "of Dad's wallet. The next",
     "his money back. With every",
     "into his pocket. So I",
-    "back to me. We ran"
+    "back to me. We ran",
+    "tired to stand. Mom saw",
+    "into her purse. By the"
    ],
    "rushed_lines": [],
    "flags": [],
-   "score": 0.97,
-   "heard": "In this town, you get paid for every step you take, take one step, and boom, a gold coin flies into your pocket. Most kids walk to school and earn enough for a snack, but I wanted to be rich, so I walked around the block all weekend and dropped every coin into a jar. By Sunday night, my jar was full of gold coins. Then at dinner, I found out where my coins really came from. Dad opened his wallet and only one coin was left. I took one step, and that last coin flew out of his wallet and into my pocket. That is how this town really works. The coins for your steps come out of your own family's money. Mom keeps all her money in the bank where steps can't reach it So every coin in my jar had come out of dad's wallet The next morning dad went jogging around the block to get his money back with every step He took a coin flew out of my jar and into his pocket So I ran after him and with every step I took the coins flew right back to me We ran around the block all day until we were both too tired to stand Mom saw her chance chance, so she went for a long walk and with every step, a coin from Dad or me flew into her purse. By the time she got home, she had all our money, and Dad and I were too tired to chase her. So tell me, would you still walk from money in this town?",
+   "score": 1.7999999999999998,
+   "heard": "In this town, you get paid for every step you take, take one step, and boom, a gold coin flies into your pocket. Most kids walk to school and earn enough for a snack, but I wanted to be rich, so I walked around the block all weekend and dropped every coin into a jar. By Sunday night, my jar was full of gold coins. Then at dinner, I found out where my coins really came from. Dad opened his wallet, and only one coin was left. I took one step, and that last coin flew out of his wallet and into my pocket. That is how this town really works. The coins for your steps come out of your own family's money. Mom keeps all her money in the bank where steps can't reach it So every coin in my jar had come out of dad's wallet The next morning dad went jogging around the block to get his money back with every step He took a coin flew out of my jar and into his pocket So I ran after him and with every step I took the coins flew right back to me We ran around the block all day until we were both too tired to stand mom saw her chance So she went for a long walk and with every step a coin from dad or me flew into her purse By the time she got home she had all our money, and Dad and I were too tired to chase her. So tell me, would you still walk for money in this town?",
    "seed": 1005,
-   "gen_s": 352.1,
-   "rtf": 5.27,
-   "tempo": 0.925,
-   "duration": 73.3,
+   "gen_s": 539.1,
+   "rtf": 8.41,
+   "tempo": 0.92,
+   "duration": 70.72,
    "faults": [
-    "hard pause inside a sentence: 'So I' at 48.67 s, 340 ms"
+    "sentences run together: 'stand. Mom' at 55.85 s, pause 0 ms (min 30)",
+    "sentences run together: 'purse. By' at 62.37 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'The next' at 40.52 s, 390 ms",
+    "hard pause inside a sentence: 'We ran' at 52.63 s, 320 ms"
    ],
    "clean": false
   },
   {
-   "dur": 66.164,
-   "wps": 4.07,
+   "dur": 65.549,
+   "wps": 4.1,
    "wer": 0.0,
-   "gap": 0.66,
+   "gap": 0.68,
+   "runon": [
+    "his money back. With every"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.3,
+   "heard": "In this town, you get paid for every step you take. Take one step, and boom, a gold coin flies into your pocket. Most kids walk to school and earn enough for a snack, but I wanted to be rich, so I walked around the block all weekend and dropped every coin into a jar. By Sunday night, my jar was full of gold coins, then at dinner, I found out where my coins really came from. Dad opened his wallet, and only one coin was left. I took one step, and that last coin flew out of his wallet and into my pocket. That is how this town really works. The coins for your steps come out of your own family's money. Mom keeps all her money in the bank where steps can't reach it so every coin in my jar had come out of dad's wallet. The next morning dad went jogging around the block to get his money back with every step he took a coin flew out of my jar and into his pocket. So I ran after him and with every step I took the coins flew right back to me. We ran around the block all day until we were both too tired to stand. Mom saw her chance so she went for a long walk and with every step a coin from dad or me flew into her purse. By the time she got home she had all our money and Dad and I were too tired to chase her. So tell me, would you still walk for money in this town?",
+   "seed": 1006,
+   "gen_s": 538.1,
+   "rtf": 8.21,
+   "tempo": 0.92,
+   "duration": 72.28,
+   "faults": [
+    "hard pause inside a sentence: 'the coins' at 32.3 s, 350 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 64.269,
+   "wps": 4.19,
+   "wer": 0.007,
+   "gap": 0.62,
+   "runon": [
+    "his money back. With every"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.37,
+   "heard": "In this town, you get paid for every step you take, take one step, and boom, a gold coin flies into your pocket. Most kids walk to school and earn enough for a snack, but I want it to be rich, so I walked around the block all weekend and dropped every coin into a jar. By Sunday night, my jar was full of gold coins, then at dinner, I found out where my coins really came from. Dad opened his wallet, and only one coin was left. I took one step, and that last coin flew out of his wallet and into my pocket. That is how this town really works. The coins for your steps come out of your own family's money. Mom keeps all her money in the bank where steps can't reach it. So every coin in my jar had come out of Dad's wallet. The next morning Dad went jogging around the block to get his money back with every step he took. A coin flew out of my jar and into his pocket. So I ran after him and with every step I took the coins flew right back to me. We ran around the block all day until we were both too tired to stand. Mom saw her chance so she went for a long walk and with every step a coin from Dad or me flew into her purse. By the time she got home she had all our money, and Dad and I were too tired to chase her. So tell me, would you still walk for money in this town?",
+   "seed": 1007,
+   "gen_s": 556.9,
+   "rtf": 8.67,
+   "tempo": 0.92,
+   "duration": 70.89,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 64.742,
+   "wps": 4.15,
+   "wer": 0.0,
+   "gap": 0.64,
    "runon": [],
    "rushed_lines": [],
    "flags": [],
    "score": 0.0,
-   "heard": "In this town you get paid for every step you take. Take one step and boom a gold coin flies into your pocket. Most kids walk to school and earn enough for a snack, but I wanted to be rich, so I walked around the block all weekend and dropped every coin into a jar. By Sunday night, my jar was full of gold coins. Then at dinner, I found out where my coins really came from. Dad opened his wallet, and only one coin was left, I took one step, and that last coin flew out of his wallet and into my pocket. That is how this town really works. The coins for your steps come out of your own family's money. Mom keeps all her money in the bank where steps can't reach it so every coin in my jar had come out of dad's wallet. The next morning dad went jogging around the block to get his money back. With every step he took a coin flew out of my jar and into his pocket. So I ran after him and with every step I took the coins flew right back to me. We ran around the block all day until we were both too tired to stand. Mom saw her chance so she went for a long walk and with every step a coin from dad or me flew into her purse. By the time she got home she had all our money, and Dad and I were too tired to chase her. So tell me, would you still walk for money in this town?",
-   "seed": 1006,
-   "gen_s": 378.0,
-   "rtf": 5.71,
+   "heard": "In this town, you get paid for every step you take, take one step, and boom, a gold coin flies into your pocket. Most kids walk to school and earn enough for a snack, but I wanted to be rich, so I walked around the block all weekend and dropped every coin into a jar. By Sunday night, my jar was full of gold coins, then at dinner I found out where my coins really came from. Dad opened his wallet, and only one coin was left. I took one step, and that last coin flew out of his wallet and into my pocket. That is how this town really works. The coins for your steps come out of your own family's money. Mom keeps all her money in the bank, where steps can't reach it. So every coin in my jar had come out of dad's wallet. The next morning dad went jogging around the block to get his money back. With every step he took, a coin flew out of my jar and into his pocket. So I ran after him and with every step I took, the coins flew right back to me. We ran around the block all day until we were both too tired to stand. Mom saw her chance, so she went for a long walk and with every step a coin from dad or me flew into her purse. By the time she got home, she had all our money, and Dad and I were too tired to chase her. So tell me, would you still walk for money in this town?",
+   "seed": 1008,
+   "gen_s": 536.4,
+   "rtf": 8.29,
    "tempo": 0.92,
-   "duration": 72.95,
-   "faults": [],
-   "clean": true
-  },
-  {
-   "dur": 67.134,
-   "wps": 4.01,
-   "wer": 0.011,
-   "gap": 0.64,
-   "runon": [
-    "of gold coins. Then at"
-   ],
-   "rushed_lines": [],
-   "flags": [],
-   "score": 0.41,
-   "heard": "In this town, you get paid for every step you take, take one step, and boom, a gold coin flies into your pocket. Most kids walk to school and earn enough for a snack, but I want it to be rich, so I walked around the block all weekend and dropped every coin into a jar. By Sunday night, my jar was full of gold coins, then at dinner, I found out where my coins really came from. Dad opened his wallet, and only one coin was left. I took one step, and that last coin flew out of his wallet and into my pocket. That is how this town really works. works. The coins for your steps come out of your own family's money. Mom keeps all her money in the bank, where steps can't reach it. So every coin in my jar had come out of Dad's wallet. The next morning, Dad went jogging around the block to get his money back. With every step he took, a coin flew out of my jar and into his pocket. So I ran after him, and with every step I took, the coins flew right back to me. We ran around the block all day until we were both too tired to stand. Mom saw her chance, so she went for a long walk and with every step a coin from dad or me flew into her purse. By the time she got home she had all our money and dad and I were too tired to chase her. So tell me would you still walk for money in this town?",
-   "seed": 1007,
-   "gen_s": 320.5,
-   "rtf": 4.77,
-   "tempo": 0.928,
-   "duration": 73.37,
+   "duration": 71.4,
    "faults": [
-    "sentences run together: 'coins. Then' at 18.47 s, pause 0 ms (min 30)"
+    "hard pause inside a sentence: 'the coins' at 30.7 s, 360 ms"
    ],
    "clean": false
-  },
-  {
-   "dur": 66.311,
-   "wps": 4.06,
-   "wer": 0.007,
-   "gap": 0.76,
-   "runon": [],
-   "rushed_lines": [],
-   "flags": [],
-   "score": 0.07,
-   "heard": "In this town, you get paid for every step you take, take one step, and boom, a gold coin flies into your pocket. Most kids walk to school and earn enough for a snack, but I wanted to be rich, so I walked around the block all weekend and dropped every coin into a jar. By Sunday night, my jar was full of gold coins. Then at dinner, I found out where my coins really came from. Dad opened his wallet, and only one coin was left. I took one step, and that last coin flew out of his wallet and into my pocket. That is how this town really works. works, the coins for your steps come out of your own family's money. Mom keeps all her money in the bank, where steps can't reach it, so every coin in my jar had come out of Dad's wallet. The next morning, Dad went jogging around the block to get his money back. With every step he took, a coin flew out of my jar and into his pocket. So I ran after him, and with every step I took, the coins flew right back to me. We ran around the block all day, until we were both too tired to stand. Mom saw her chance, so she went for a long walk, and with every step, a coin from Dad dad or me flew into her purse. By the time she got home, she had all our money, and dad and I were too tired to chase her. So tell me, would you still walk for money in this town?",
-   "seed": 1008,
-   "gen_s": 548.4,
-   "rtf": 8.27,
-   "tempo": 0.92,
-   "duration": 73.11,
-   "faults": [],
-   "clean": true
   },
   {
    "dur": 66.323,
@@ -243,8 +255,8 @@
    "score": 0.0,
    "heard": "In this town, you get paid for every step you take, take one step, and boom, a gold coin flies into your pocket. Most kids walk to school and earn enough for a snack, but I wanted to be rich, so I walked around the block all weekend and dropped every coin into a jar. By Sunday night, my jar was full of gold coins, then at dinner I found out where my coins really came from. Dad opened his wallet, and only one coin was left. I took one step, and that last coin flew out of his wallet and into my pocket. That is how this town really works. The coins for your steps come out of your own family's money? Mom keeps all her money in the bank where steps can't reach it, so every coin in my jar had come out of dad's wallet. The next morning dad went jogging around the block to get his money back. With every step he took a coin flew out of my jar and into his pocket. So I ran after him and with every step I took the coins flew right back to me. We ran around the block all day until we were both too tired to stand. Mom saw her chance so she went for a long walk and with every step a coin from dad or me flew into her purse. By the time she got home she had all our money, and Dad and I were too tired to chase her. So tell me, would you still walk for money in this town?",
    "seed": 1009,
-   "gen_s": 584.8,
-   "rtf": 8.82,
+   "gen_s": 563.9,
+   "rtf": 8.5,
    "tempo": 0.92,
    "duration": 73.12,
    "faults": [
@@ -253,31 +265,33 @@
    "clean": false
   },
   {
-   "dur": 65.07,
-   "wps": 4.13,
+   "dur": 65.317,
+   "wps": 4.12,
    "wer": 0.0,
-   "gap": 0.56,
+   "gap": 0.82,
    "runon": [
-    "his money back. With every",
-    "into his pocket. So I",
-    "back to me. We ran",
-    "tired to stand. Mom saw",
-    "into her purse. By the"
+    "step you take. Take one",
+    "into your pocket. Most kids",
+    "for a snack. But I",
+    "into a jar. By Sunday",
+    "of gold coins. Then at",
+    "really came from. Dad opened",
+    "coin was left. I took",
+    "into my pocket. That is"
    ],
    "rushed_lines": [],
    "flags": [],
-   "score": 1.5,
-   "heard": "In this town, you get paid for every step you take. Take one step and boom, a gold coin flies into your pocket. Most kids walk to school and earn enough for a snack, but I wanted to be rich, so I walked around the block all weekend and dropped every coin into a jar. By Sunday night, my jar was full of gold coins, then at dinner, I found out where my coins really came from. Dad opened his wallet, and only one coin was left. I took one step, and that last coin flew out of his wallet and into my pocket, that is how this town really works. The coins for your steps come out of your own family's money. Mom keeps all her money in the bank where steps can't reach it So every coin in my jar had come out of dad's wallet. The next morning dad went jogging around the block to get his money back with every step He took a coin flew out of my jar and into his pocket So I ran after him and with every step I took the coins flew right back to me We ran around the block all day until we were both too tired to stand Mom saw her chance So she went for a long walk and with every step a coin from dad or me flew into her purse By the time she got home, she had all our money, and Dad and I were too tired to chase her. So tell me, would you still walk for money in this town?",
+   "score": 2.4,
+   "heard": "In this town you get paid for every step you take take one step and boom a gold coin flies into your pocket Most kids walk to school and earn enough for a snack But I wanted to be rich so I walked around the block all weekend and dropped every coin into a jar By Sunday night my jar was full of gold coins then at dinner I found out where my coins really came from dad opened his wallet and only one coin was left I took one step and that last coin flew out of his wallet and into my pocket That is how this town really works. The coins for your steps come out of your own family's money. Mom keeps all her money in the bank where steps can't reach it. So every coin in my jar had come out of Dad's wallet. The next morning Dad went jogging around the block to get his money back. With every step he took, a coin flew out of my jar and into his pocket. So I ran after him and with every step I took, the coins flew right back to me. We ran around the block all day until we were both too tired to stand. Mom saw her chance, so she went for a long walk. and with every step a coin from dad or me flew into her purse. By the time she got home she had all our money and dad and I were too tired to chase her. So tell me would you still walk for money in this town?",
    "seed": 1010,
-   "gen_s": 555.5,
-   "rtf": 8.54,
+   "gen_s": 517.1,
+   "rtf": 7.92,
    "tempo": 0.92,
-   "duration": 71.76,
+   "duration": 72.03,
    "faults": [
-    "sentences run together: 'stand. Mom' at 56.67 s, pause 0 ms (min 30)",
-    "sentences run together: 'purse. By' at 62.98 s, pause 0 ms (min 30)",
-    "hard pause inside a sentence: 'So I' at 49.04 s, 350 ms",
-    "hard pause inside a sentence: 'By the' at 63.74 s, 370 ms"
+    "sentences run together: 'jar. By' at 15.59 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'By Sunday' at 16.46 s, 360 ms",
+    "hard pause inside a sentence: 'Dad opened' at 22.85 s, 340 ms"
    ],
    "clean": false
   },
@@ -287,31 +301,21 @@
    "wer": 0.0,
    "gap": 0.56,
    "runon": [
-    "step you take. Take one",
-    "into your pocket. Most kids",
-    "for a snack. But I",
-    "into a jar. By Sunday",
-    "of gold coins. Then at",
-    "really came from. Dad opened",
-    "coin was left. I took",
     "into my pocket. That is",
     "into her purse. By the",
     "to chase her. So tell"
    ],
    "rushed_lines": [],
    "flags": [],
-   "score": 3.0,
-   "heard": "In this town you get paid for every step you take take one step and boom a gold coin flies into your pocket Most kids walk to school and earn enough for a snack But I wanted to be rich so I walked around the block all weekend and dropped every coin into a jar by Sunday night My jar was full of gold coins then at dinner I found out where my coins really came from dad opened his wallet and only one coin was left I took one step and that last coin flew out of his wallet and into my pocket That is how this town really works. The coins for your steps come out of your own family's money. Mom keeps all her money in the bank, where steps can't reach it. So every coin in my jar had come out of Dad's wallet. The next morning Dad went jogging around the block to get his money back. With every step he took, a coin flew out of my jar and into his pocket. So I ran after him, and with every step I took, the coins flew right back to me. We ran around the block all day until we were both too tired to stand. Mom saw her chance, so she went for a long walk, And with every step a coin from dad or me flew into her purse by the time she got home She had all our money and dad and I were too tired to chase her So tell me would you still walk for money in this town?",
+   "score": 0.8999999999999999,
+   "heard": "In this town you get paid for every step you take, take one step, and boom, a gold coin flies into your pocket. Most kids walk to school and earn enough for a snack, but I wanted to be rich, so I walked around the block all weekend and dropped every coin into a jar. By Sunday night, my jar was full of gold coins, then at dinner I found out where my coins really came from. Dad opened his wallet, and only one coin was left, I took one step, and that last coin flew out of his wallet and into my pocket. That is how this town really works. The coins for your steps come out of your own family's money. Mom keeps all her money in the bank, where steps can't reach it. So every coin in my jar had come out of Dad's wallet. The next morning Dad went jogging around the block to get his money back. With every step he took, a coin flew out of my jar and into his pocket. So I ran after him, and with every step I took, the coins flew right back to me. We ran around the block all day until we were both too tired to stand. Mom saw her chance, so she went for a long walk. And with every step a coin from dad or me flew into her purse by the time she got home She had all our money and dad and I were too tired to chase her So tell me would you still walk for money in this town?",
    "seed": 1011,
-   "gen_s": 532.0,
-   "rtf": 7.96,
+   "gen_s": 370.8,
+   "rtf": 5.54,
    "tempo": 0.925,
    "duration": 73.32,
    "faults": [
-    "sentences run together: 'jar. By' at 15.0 s, pause 0 ms (min 30)",
     "sentences run together: 'purse. By' at 64.28 s, pause 0 ms (min 30)",
-    "hard pause inside a sentence: 'By Sunday' at 15.72 s, 340 ms",
-    "hard pause inside a sentence: 'Then at' at 19.11 s, 310 ms",
     "hard pause inside a sentence: 'By the' at 64.97 s, 320 ms"
    ],
    "clean": false
@@ -329,8 +333,8 @@
    "score": 0.3,
    "heard": "In this town, you get paid for every step you take, take one step, and boom, a gold coin flies into your pocket. Most kids walk to school and earn enough for a snack, but I wanted to be rich, so I walked around the block all weekend and dropped every coin into a jar. By Sunday night, my jar was full of gold coins, then at dinner, I found out where my coins really came from. Dad opened his wallet, and only one coin was left. I took one step, and that last coin flew out of his wallet and into my pocket. That is how this town really works. The coins for your steps come out of your own family's money. Mom keeps all her money in the bank, where steps can't reach it, so every coin in my jar had come out of Dad's wallet. The next morning, Dad went jogging around the block to get his money back, with every step he took, a coin flew out of my jar and into his pocket. So I ran after him, and with every step I took, the coins flew right back to me. We ran around the block all day until we were both too tired to stand. Mom saw her chance, so she went for a long walk, and with every step a coin from dad or me flew into her purse. By the time she got home she had all our money and dad and I were too tired to chase her. So tell me would you still walk for money in this town?",
    "seed": 1012,
-   "gen_s": 371.2,
-   "rtf": 5.75,
+   "gen_s": 372.4,
+   "rtf": 5.77,
    "tempo": 0.92,
    "duration": 71.16,
    "faults": [
@@ -344,49 +348,60 @@
    "wer": 0.0,
    "gap": 0.78,
    "runon": [
-    "for a snack. But I"
+    "step you take. Take one",
+    "into your pocket. Most kids",
+    "for a snack. But I",
+    "into a jar. By Sunday",
+    "of gold coins. Then at",
+    "really came from. Dad opened",
+    "coin was left. I took",
+    "into my pocket. That is"
    ],
    "rushed_lines": [],
    "flags": [],
-   "score": 0.3,
-   "heard": "In this town, you get paid for every step you take. Take one step, and boom, a gold coin flies into your pocket. Most kids walk to school and earn enough for a snack, but I wanted to be rich, so I walked around the block all weekend and dropped every coin into a jar. By Sunday night, my jar was full of gold coins. Then at dinner, I found out where my coins really came from. Dad opened his wallet, and only one coin was left. I took one step, and that last coin flew out of his wallet and into my pocket. That is how this town really works. The coins for your steps come out of your own family's money. Mom keeps all her money in the bank where steps can't reach it so every coin in my jar had come out of dad's wallet. The next morning dad went jogging around the block to get his money back. With every step he took a coin flew out of my jar and into his pocket. So I ran after him and with every step I took the coins flew right back to me. We ran around the block all day until we were both too tired to stand. Mom saw her chance so she went for a long walk and with every step a coin from dad or me flew into her purse. By the time she got home she had all our money and dad and I were too tired to chase her. So tell me, would you still walk for money in this town?",
+   "score": 2.4,
+   "heard": "In this town you get paid for every step you take take one step and boom a gold coin flies into your pocket Most kids walk to school and earn enough for a snack But I wanted to be rich so I walked around the block all weekend and dropped every coin into a jar by Sunday night My jar was full of gold coins then at dinner I found out where my coins really came from dad opened his wallet and only one coin was left I took one step and that last coin flew out of his wallet and into my pocket That is how this town really works. The coins for your steps come out of your own family's money. Mom keeps all her money in the bank where steps can't reach it, so every coin in my jar had come out of Dad's wallet. The next morning Dad went jogging around the block to get his money back. With every step he took, a coin flew out of my jar and into his pocket. So I ran after him, and with every step I took, the coins flew right back to me. We ran around the block all day until we were both too tired to stand. Mom saw her chance, so she went for a long walk, and with every step, a coin from Dad or me flew into her purse. By the time she got home she had all our money, and Dad and I were too tired to chase her. So tell me, would you still walk for money in this town?",
    "seed": 1013,
-   "gen_s": 564.7,
-   "rtf": 8.54,
+   "gen_s": 521.2,
+   "rtf": 7.89,
    "tempo": 0.92,
    "duration": 72.88,
    "faults": [
-    "hard pause inside a sentence: 'the coins' at 30.94 s, 350 ms"
+    "sentences run together: 'snack. But' at 9.52 s, pause 0 ms (min 30)",
+    "sentences run together: 'jar. By' at 14.46 s, pause 0 ms (min 30)",
+    "sentences run together: 'coins. Then' at 17.41 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'Take one' at 3.74 s, 380 ms",
+    "hard pause inside a sentence: 'Then at' at 18.28 s, 380 ms"
    ],
    "clean": false
   },
   {
-   "dur": 65.82,
-   "wps": 4.09,
-   "wer": 0.0,
-   "gap": 0.8,
+   "dur": 63.844,
+   "wps": 4.21,
+   "wer": 0.004,
+   "gap": 0.66,
    "runon": [
     "step you take. Take one",
     "into your pocket. Most kids",
     "for a snack. But I",
+    "into a jar. By Sunday",
     "of gold coins. Then at",
     "really came from. Dad opened",
-    "coin was left. I took"
+    "into my pocket. That is"
    ],
    "rushed_lines": [],
    "flags": [],
-   "score": 1.7999999999999998,
-   "heard": "In this town you get paid for every step you take take one step and boom a gold coin flies into your pocket Most kids walk to school and earn enough for a snack But I wanted to be rich so I walked around the block all weekend and dropped every coin into a jar By Sunday night my jar was full of gold coins then at dinner I found out where my coins really came from dad opened his wallet and only one coin was left I took one step and that last coin flew out of his wallet and into my pocket That is how this town really works. The coins for your steps come out of your own family's money. Mom keeps all her money in the bank, where steps can't reach it. So every coin in my jar had come out of Dad's wallet. The next morning Dad went jogging around the block to get his money back. With every step he took, a coin flew out of my jar and into his pocket. So I ran after him. And with every step I took, the coins flew right back to me. We ran around the block all day, until we were both too tired to stand. Mom saw her chance, so she went for a long walk and with every step, a coin from dad or me flew into her purse. By the time she got home she had all our money and dad and I were too tired to chase her. So tell me, would you still walk for money in this town?",
+   "score": 2.14,
+   "heard": "In this town you get paid for every step you take take one step and boom a gold coin flies into your pocket Most kids walk to school and earn enough for a snack But I wanted to be rich so I walked around the block all weekend and dropped every coin into a jar By Sunday night my jar was full of gold coins then at dinner I found out where my coins really came from dad opened his wallet and only one coin was left I took one step and that last coin flew out of his wallet and into my pocket That is how this town really works the coins for your steps come out of your own family's money Mom keeps all her money in the bank, where steps can't reach it, so every coin in my jar had come out of Dad's wallet. The next morning, Dad went jogging around the block to get his money back. With every step he took, a coin flew out of my jar and into his pocket. So I ran after him, and with every step I took, the coins flew right back to me. We ran around the block all day, until we were both too tired to stand. Mom saw her chant, so she went for a long walk, and with every step a coin from Dad or me flew into her purse. By the time she got home, she had all our money and Dad and I were too tired to chase her. So tell me, would you still walk for money in this town?",
    "seed": 1014,
-   "gen_s": 495.0,
-   "rtf": 7.52,
+   "gen_s": 617.8,
+   "rtf": 9.68,
    "tempo": 0.92,
-   "duration": 72.58,
+   "duration": 70.43,
    "faults": [
-    "sentences run together: 'coins. Then' at 18.04 s, pause 20 ms (min 30)",
-    "hard pause inside a sentence: 'Most kids' at 6.76 s, 320 ms",
-    "hard pause inside a sentence: 'so I' at 10.94 s, 310 ms",
-    "hard pause inside a sentence: 'Dad opened' at 22.17 s, 420 ms"
+    "sentences run together: 'jar. By' at 13.52 s, pause 0 ms (min 30)",
+    "sentences run together: 'coins. Then' at 16.5 s, pause 20 ms (min 30)",
+    "hard pause inside a sentence: 'By Sunday' at 14.33 s, 310 ms"
    ],
    "clean": false
   },
@@ -404,17 +419,17 @@
    "score": 0.6,
    "heard": "In this town, you get paid for every step you take, take one step, and boom, a gold coin flies into your pocket. Most kids walk to school and earn enough for a snack, but I wanted to be rich. So I walked around the block all weekend and dropped every coin into a jar. By Sunday night, my jar was full of gold coins, then at dinner I found out where my coins really came from. Dad opened his wallet, and only one coin was left. I took one step, and that last coin flew out of his wallet and into my pocket. That is how this town really works. The coins for your steps come out of your own family's money. Mom keeps all her money in the bank, where steps can't reach it. So every coin in my jar had come out of Dad's wallet. The next morning Dad went jogging around the block to get his money back. With every step he took, a coin flew out of my jar and into his pocket. So I ran after him, and with every step I took, the coins flew right back to me. We ran around the block all day, until we were both too tired to stand. Mom saw her chance, so she went for a long walk. And with every step, a coin from Dad or me flew into her purse. By the time she got home, she had all our money, and Dad and I were too tired to chase her. So tell me, would you still walk for money in this town?",
    "seed": 1015,
-   "gen_s": 305.9,
-   "rtf": 4.99,
+   "gen_s": 297.9,
+   "rtf": 4.86,
    "tempo": 0.92,
    "duration": 67.6,
    "faults": [],
    "clean": true
   }
  ],
- "kept": 1006,
+ "kept": 1007,
  "tempo": 0.92,
- "duration": 72.95,
- "wps_overall": 3.69,
+ "duration": 70.89,
+ "wps_overall": 3.79,
  "flagged": []
 }
