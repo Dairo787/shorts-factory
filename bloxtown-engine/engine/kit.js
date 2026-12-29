@@ -157,6 +157,8 @@ function room(g, id, wall, floor, o = {}) {
   const W = o.w ?? 30, H = 17, zb = o.zb ?? -8, wm = plastic(wall, { rough: .88 }), tr = plastic('#f2eee6');
   slab(g, floor); for (let x = -W / 2; x < W / 2; x += 2.6) strip(g, shade(floor, .9), x, 12, .09, 60, .012);
   box(g, wm, 0, H / 2, zb - .4, W, H, .8); for (const s of [-1, 1]) box(g, wm, s * (W / 2 + .4), H / 2, zb + 20, .8, H, 40); box(g, tr, 0, .45, zb + .15, W, .9, .3);
+  // the walls go on above the room without casting shadows, so a camera that looks high never sees the empty sky colour
+  box(g, wm, 0, H + 10, zb - .4, W, 20, .8, { cast: false }); for (const s of [-1, 1]) box(g, wm, s * (W / 2 + .4), H + 10, zb + 20, .8, 20, 40, { cast: false });
   if (o.window !== false) { const x = o.winX ?? 7.5, pane = plastic('#8fd0ff', { emissive: '#8fd0ff', ei: .5 }).clone(); box(g, tr, x, 8, zb + .1, 6.6, 5.6, .2); box(g, pane, x, 8, zb + .22, 6, 5, .1, { cast: false }); box(g, tr, x, 8, zb + .3, .25, 5, .1); box(g, tr, x, 8, zb + .3, 6, .25, .1); for (const s of [-1, 1]) box(g, plastic(o.curtain || '#b8574a'), x + s * 3.8, 7.6, zb + .5, 1.3, 7, .4);
     fx(id, (t, s) => { const night = ['bedtime', 'nightlit'].includes(s.look); pane.color.set(night ? '#1b2c5c' : '#9fd8ff'); pane.emissive.set(night ? '#14244a' : '#8fd0ff'); }); }
 }
@@ -231,7 +233,7 @@ const extra = { storm: { ...LOOKS.day, top: '#3a4660', mid: '#7f8ba0', bot: '#4a
   room: { ...LOOKS.interior, hemiSky: '#fff1dc', hemiGround: '#8a6a50', hemiI: 1.85, sun: [.4, .8, .6], sunI: 1.1, sunLight: '#fff0dc', fog: '#e8dcc8', fogD: [200, 700], stars: 0, exposure: 1.0, moon: false, exposure: 1.18 } };
 extra.room.hemiI = 1.95; extra.room.sunI = 1.4;
 Object.assign(extra, { evening: { ...extra.room, hemiSky: '#ffd9b0', hemiGround: '#7a5a48', hemiI: 1.75, sunI: 1.1, sunLight: '#ffc890', exposure: 1.12 }, bedtime: { ...LOOKS.interior, hemiSky: '#aebcf0', hemiGround: '#4a3a50', hemiI: 1.6, exposure: 1.35 },
-  nightlit: { ...LOOKS.night, hemiI: 2.4, sunI: 1.7, exposure: 1.55 }, cave: { ...LOOKS.tunnel, hemiI: 1.3, exposure: 1.4 }, woods: { ...LOOKS.forest, hemiI: 1.8, exposure: 1.2 } });
+  nightlit: { ...LOOKS.night, hemiI: 2.4, sunI: 1.7, exposure: 1.55 }, cave: { ...LOOKS.tunnel, hemiI: 2.6, sunI: 1.4, exposure: 1.55 }, woods: { ...LOOKS.forest, hemiI: 1.8, exposure: 1.2 } });
 Object.assign(LOOKS, extra);
 const LIGHT_OUT = ['day', 'morning', 'sunrise', 'golden', 'sunset', 'dusk', 'night', 'storm', 'fog', 'snow', 'forest', 'lake', 'tunnel'];
 const LIGHT_IN = { room: 'room', day: 'room', morning: 'room', evening: 'evening', golden: 'evening', sunset: 'evening', lamp: 'evening', night: 'bedtime', dark: 'bedtime', tunnel: 'cave' };
