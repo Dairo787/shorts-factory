@@ -1072,3 +1072,4 @@
 {"at": "2026-12-29T05:27:39+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0012 \"Why Are Octopus Arms So Smart?\" -> in_production", "topic": "kurzgesagt-0012"}
 {"at": "2026-12-29T05:07:21+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0018 \"Why Bread Gets Stale Before It Gets Moldy\" -> reserved", "topic": "stick-figure-0018"}
 {"at": "2026-12-29T05:29:11+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0018 \"Why Bread Gets Stale Before It Gets Moldy\" -> in_production", "topic": "stick-figure-0018"}
+{"at": "2026-12-29T05:34:51+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "stick-figure", "message": "caption saved for why-bread-goes-hard-before-moldy.mp4: \"Bread goes hard and stale before mold ever gets the chance.\"", "usd": 0.00074}
