@@ -1666,6 +1666,26 @@
      "at": "2026-12-24T15:26:47+00:00",
      "status": "unused",
      "note": "added from batch owner-2026-12-24"
+    },
+    {
+     "at": "2026-12-29T06:07:58+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T06:22:27+00:00",
+     "status": "unused",
+     "note": "failed day: stills still wrong after three fix rounds (principal missing from the reveal shot, signs cut)"
+    },
+    {
+     "at": "2026-12-29T06:22:27+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T06:22:36+00:00",
+     "status": "unused",
+     "note": "failed day: stills still wrong after three fix rounds; another topic taken this run"
     }
    ]
   },
@@ -1700,7 +1720,7 @@
    "idea": "One friendly kid becomes everyone's personal servant.",
    "hook": "In this town, You Cannot Say No to Anyone.",
    "subarea": "strange everyday rules",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1711,6 +1731,16 @@
      "at": "2026-12-24T15:26:47+00:00",
      "status": "unused",
      "note": "added from batch owner-2026-12-24"
+    },
+    {
+     "at": "2026-12-29T06:22:36+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T06:29:57+00:00",
+     "status": "in_production",
+     "note": "video cant-say-no"
     }
    ]
   },
