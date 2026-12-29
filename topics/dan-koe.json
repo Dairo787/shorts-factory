@@ -2504,7 +2504,7 @@
    "idea": "A household keeps savings in a simple locked box, and each family member adds to it in small amounts instead of raiding it for impulse buys. The ending reveals a goal finally reached because the money stayed protected long enough to matter.",
    "hook": "A small lock clicks shut on a cash box under warm light.",
    "subarea": "family saving",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2517,6 +2517,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-29T03:02:30+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T03:14:54+00:00",
+     "status": "in_production",
+     "note": "story the-locked-box"
     }
    ]
   },
@@ -2526,7 +2536,7 @@
    "idea": "One character packs lunch night after night while another buys every meal outside, and the difference accumulates visibly on the counter. The payoff is that one ordinary habit becomes a quiet stream of saved money over time.",
    "hook": "A lunch container closes beside a stack of takeout receipts.",
    "subarea": "daily routines",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2539,6 +2549,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-29T03:03:06+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T03:03:07+00:00",
+     "status": "rejected",
+     "note": "too close to money-in-the-fridge (takeout vs cooking at home) and a two-people shape, used last run"
     }
    ]
   },
@@ -2548,7 +2568,7 @@
    "idea": "A broken household item is placed beside a repair kit and a shopping cart icon on a phone, and the choice is made in silence. The ending shows the repaired item working again while the saved money glows in reserve.",
    "hook": "A damaged item sits between a toolbox and a glowing shopping cart screen.",
    "subarea": "consumer decisions",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2561,6 +2581,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-29T03:03:07+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T03:03:07+00:00",
+     "status": "rejected",
+     "note": "too close to fix-it-first (repair vs buy new)"
     }
    ]
   },
@@ -2570,7 +2600,7 @@
    "idea": "At the end of each day, one person counts cash, checks expenses, and writes down the numbers while another ignores the totals. The payoff is that the one who tracks gets control, and the one who avoids it stays in confusion.",
    "hook": "Coins are counted under a desk lamp, one by one, in perfect silence.",
    "subarea": "tracking money",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2583,6 +2613,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-29T03:03:07+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T03:03:07+00:00",
+     "status": "rejected",
+     "note": "too close to the-receipt-drawer (seeing where the money goes) and a two-people shape, used last run"
     }
    ]
   },
@@ -2592,7 +2632,7 @@
    "idea": "A bright storefront pulls one person in for a flashy buy, while another keeps walking and saves that same money for a better use. The ending makes the temptation clear as a beautiful thing that cost more than it looked.",
    "hook": "A glowing shop window reflects a hand reaching toward a tempting item.",
    "subarea": "temptation",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2605,6 +2645,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-29T03:03:07+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T03:03:07+00:00",
+     "status": "rejected",
+     "note": "too close to past-the-glass (shop windows, one buys, one walks past)"
     }
    ]
   },
@@ -2614,7 +2664,7 @@
    "idea": "A person doing useful work finally sends the first invoice, then waits under warm light while the payment arrives and changes the room. The payoff is the shift from “doing work” to “owning a real business process.”",
    "hook": "A freshly written invoice slides into an envelope for the first time.",
    "subarea": "pricing and payment",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2627,6 +2677,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-29T03:03:07+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T03:14:55+00:00",
+     "status": "in_production",
+     "note": "story the-first-invoice"
     }
    ]
   },
