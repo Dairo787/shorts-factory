@@ -1023,6 +1023,16 @@
      "at": "2026-12-28T13:28:46+00:00",
      "status": "unused",
      "note": "added from batch b-20261228-132846"
+    },
+    {
+     "at": "2026-12-29T14:33:51+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T14:34:14+00:00",
+     "status": "unused",
+     "note": "returned for variety: the last two videos were car topics; kept for a later run"
     }
    ]
   },
@@ -1045,6 +1055,16 @@
      "at": "2026-12-28T13:28:46+00:00",
      "status": "unused",
      "note": "added from batch b-20261228-132846"
+    },
+    {
+     "at": "2026-12-29T14:34:09+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T14:34:14+00:00",
+     "status": "unused",
+     "note": "returned for variety: the last two videos were car topics; kept for a later run"
     }
    ]
   },
@@ -1067,6 +1087,16 @@
      "at": "2026-12-28T13:28:46+00:00",
      "status": "unused",
      "note": "added from batch b-20261228-132846"
+    },
+    {
+     "at": "2026-12-29T14:34:09+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T14:34:14+00:00",
+     "status": "unused",
+     "note": "returned for variety: the last two videos were car topics; kept for a later run"
     }
    ]
   },
@@ -1089,6 +1119,16 @@
      "at": "2026-12-28T13:28:46+00:00",
      "status": "unused",
      "note": "added from batch b-20261228-132846"
+    },
+    {
+     "at": "2026-12-29T14:34:09+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T14:34:14+00:00",
+     "status": "unused",
+     "note": "returned: 0036 (unclog a sink) chosen as the more useful home topic; kept for a later run"
     }
    ]
   },
@@ -1098,7 +1138,7 @@
    "idea": "Show a safe beginner method using a stopper, a plunger, and a simple check of the trap or drain basket. The payoff is a practical fix for a slow drain without calling for help first, with a note that sink types differ.",
    "hook": "Water sitting in a sink basin and draining only a little at a time.",
    "subarea": "home and cleaning",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-28T13:28:46+00:00",
    "source": {
     "provider": "openai",
@@ -1111,6 +1151,16 @@
      "at": "2026-12-28T13:28:46+00:00",
      "status": "unused",
      "note": "added from batch b-20261228-132846"
+    },
+    {
+     "at": "2026-12-29T14:34:09+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T14:43:17+00:00",
+     "status": "in_production",
+     "note": "video unclog-a-slow-sink"
     }
    ]
   },
