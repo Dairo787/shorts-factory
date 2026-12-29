@@ -27,8 +27,15 @@ def cover(p):
 
 
 def hair(body, style, root, tip, seed=1, n=60000):
-    S = STYLES[style]; me = body.data; kb = me.shape_keys.key_blocks[0].data if me.shape_keys else me.vertices
-    co = np.empty(len(me.vertices) * 3, np.float32); kb.foreach_get('co', co); co = co.reshape(-1, 3); uvl = me.uv_layers[0].data; rng = np.random.default_rng(seed)
+    S = STYLES[style]; me = body.data; nv = len(me.vertices); get = lambda d: (lambda a: (d.foreach_get('co', a), a.reshape(-1, 3))[1])(np.empty(nv * 3, np.float32))
+    co = get(me.shape_keys.key_blocks[0].data) if me.shape_keys else get(me.vertices)
+    if me.shape_keys:   # the person's own shape = base + every active shape key (this is also what "rest_position" holds)
+        b0 = co.copy()
+        for k in me.shape_keys.key_blocks[1:]:
+            if k.value and not k.mute: co += k.value * (get(k.data) - (b0 if k.relative_key == me.shape_keys.key_blocks[0] else get(k.relative_key.data)))
+    uvl = me.uv_layers[0].data; rng = np.random.default_rng(seed)
+    rig = body.find_armature(); eye = (rig.data.bones['eye.L'].head_local + rig.data.bones['eye.R'].head_local) / 2; eye = body.matrix_world.inverted() @ rig.matrix_world @ eye; top = co[:13380, 2].max(); sc = (.849 - EYE_Z) / (top - eye.z); raw = co; E0 = np.array(eye, np.float32); B0 = np.array((0, -.1245, EYE_Z), np.float32); co = (raw - E0) * sc + B0   # into the base head's space
+    print('HEAD eye', [round(x, 3) for x in eye], 'top', round(float(top), 3), 'scale', round(float(sc), 3), flush=True); assert .7 < sc < 1.4 and eye.z > top - .2, 'head not found'
     at = me.attributes.get('haircover') or me.attributes.new('haircover', 'FLOAT', 'POINT'); cv = np.zeros(len(co), np.float32)
     for i in range(13380):
         if co[i, 2] > CZ - .1: cv[i] = cover(co[i])[0]
@@ -55,7 +62,7 @@ def hair(body, style, root, tip, seed=1, n=60000):
         for i, pts in enumerate(out):
             c = out[C2[kd.find(pts[0])[1]]]; off = pts[0] - c[0]
             for s in range(1, steps): t = (s / (steps - 1)) ** 1.4 * S['clump']; pts[s] = pts[s].lerp(c[s] + off * (1 - t), t)
-    hc = bpy.data.hair_curves.new(body.name + '_hair'); hc.add_curves([steps] * len(out)); hc.attributes['position'].data.foreach_set('vector', np.array([tuple(p) for s in out for p in s], np.float32).ravel())
+    out = [[V((np.array(p, np.float32) - B0) / sc + E0) for p in q] for q in out]; hc = bpy.data.hair_curves.new(body.name + '_hair'); hc.add_curves([steps] * len(out)); hc.attributes['position'].data.foreach_set('vector', np.array([tuple(p) for s in out for p in s], np.float32).ravel())
     rad = hc.attributes.get('radius') or hc.attributes.new('radius', 'FLOAT', 'POINT'); rad.data.foreach_set('value', np.tile(np.array([.00006, .00006, .000055, .00005, .00004, .00002], np.float32), len(out)))
     hc.attributes.new('surface_uv_coordinate', 'FLOAT2', 'CURVE').data.foreach_set('vector', np.array(roots, np.float32).ravel())
     o = bpy.data.objects.new(body.name + '_hair', hc); bpy.context.scene.collection.objects.link(o); hc.surface = body; hc.surface_uv_map = me.uv_layers[0].name; o.parent = body
@@ -92,6 +99,6 @@ def fabric(o, color, rough=.86, weave=1400, plain=False):
             n = nt.nodes.new; L = nt.links.new; tc = n('ShaderNodeTexCoord'); ns = n('ShaderNodeTexNoise'); ns.inputs['Scale'].default_value = 14; ns.inputs['Detail'].default_value = 6; mr = n('ShaderNodeMapRange'); mr.inputs[3].default_value = .78; mr.inputs[4].default_value = 1.18; vm = n('ShaderNodeVectorMath'); vm.operation = 'SCALE'; vm.inputs[0].default_value = color
             L(tc.outputs['Object'], ns.inputs[0]); L(ns.outputs[0], mr.inputs[0]); L(mr.outputs[0], vm.inputs['Scale']); L(vm.outputs[0], p.inputs['Base Color']); wv = []
             for d in ('X', 'Z'): w = n('ShaderNodeTexWave'); w.bands_direction = d; w.inputs['Scale'].default_value = weave / 6.28; w.inputs['Distortion'].default_value = .6; L(tc.outputs['Object'], w.inputs[0]); wv.append(w)
-            ad = n('ShaderNodeMath'); L(wv[0].outputs['Fac'], ad.inputs[0]); L(wv[1].outputs['Fac'], ad.inputs[1]); b = n('ShaderNodeBump'); b.inputs['Strength'].default_value = .35; b.inputs['Distance'].default_value = .0005; L(ad.outputs[0], b.inputs['Height'])
+            ad = n('ShaderNodeMath'); L(wv[0].outputs['Fac'], ad.inputs[0]); L(wv[1].outputs['Fac'], ad.inputs[1]); b = n('ShaderNodeBump'); b.inputs['Strength'].default_value = .14; b.inputs['Distance'].default_value = .0004; L(ad.outputs[0], b.inputs['Height'])
             if p.inputs['Normal'].links: L(p.inputs['Normal'].links[0].from_socket, b.inputs['Normal'])
             L(b.outputs[0], p.inputs['Normal']); p.inputs['Roughness'].default_value = rough; p.inputs['Metallic'].default_value = 0; p.inputs['Alpha'].default_value = 1; p.inputs['Specular IOR Level'].default_value = .25; p.inputs['Sheen Weight'].default_value = .06; p.inputs['Subsurface Weight'].default_value = 0
