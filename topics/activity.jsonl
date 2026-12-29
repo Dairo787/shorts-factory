@@ -1077,3 +1077,5 @@
 {"at": "2026-12-29T05:31:38+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0025 \"The Black Death Hit Venice First\" -> rejected", "topic": "low-poly-0025"}
 {"at": "2026-12-29T05:31:38+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0026 \"Pirates Took The Whydah Prize\" -> reserved", "topic": "low-poly-0026"}
 {"at": "2026-12-29T06:11:09+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0026 \"Pirates Took The Whydah Prize\" -> in_production", "topic": "low-poly-0026"}
+{"at": "2026-12-29T06:03:26+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0060 \"Can a Block Tower Survive an Earthquake?\" -> reserved", "topic": "minecraft-0060"}
+{"at": "2026-12-29T06:15:16+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0060 \"Can a Block Tower Survive an Earthquake?\" -> in_production", "topic": "minecraft-0060"}

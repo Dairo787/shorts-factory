@@ -1,0 +1,19 @@
+How hard can the ground shake before a forty block tower falls?
+Ten blocks tall, two blocks wide.
+This toy simulation has one rule.
+A tower tips when the shake is more than ten times its width, divided by its height.
+For this tower, the limit is level two.
+Level one.
+No problem at all.
+Level two, right on the limit.
+Still standing, but rocking hard.
+Level three.
+Over it goes.
+Same forty blocks, half as tall and twice as wide.
+Now the limit is level eight, four times higher.
+Level three again, the shake that beat the first tower.
+It barely rocks.
+Level eight, right at the new limit.
+It holds, and the ground goes still.
+Level nine.
+One level past the limit, and it is gone.

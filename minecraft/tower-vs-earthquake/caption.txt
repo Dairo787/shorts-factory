@@ -1,0 +1,3 @@
+Forty blocks, one tower, and the ground keeps shaking harder.
+
+Simplified block simulation with made-up shake levels, not real engineering.
