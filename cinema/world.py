@@ -34,7 +34,7 @@ def hills(y0=-3200, y1=2400, x=(160, 2600), seed=0, m=None, height=95):
 ROAD = dict(lanes=(-3.6, 0, 3.6), right=-8.6, left=7.4)
 
 
-def highway(y0=-1100, y1=260, seed=1, cam=(-60, 20), grass=(-240, 20), trees=True, tex='clean_asphalt'):
+def highway(y0=-1100, y1=260, seed=1, cam=(-60, 20), grass=(-240, 20), trees=True, tex='clean_asphalt', lamps=True):
     """Three-lane road (traffic drives towards -Y, slow lane at x = -3.6), far carriageway, barriers, verge, trees, hills."""
     r = random.Random(seed); Y0, Y1 = y0, y1
     def tracks(g, pos, c, rough):   # darker, smoother wheel tracks and oil line in every lane, tar seams
@@ -83,9 +83,9 @@ def highway(y0=-1100, y1=260, seed=1, cam=(-60, 20), grass=(-240, 20), trees=Tru
                     if r.random() < (.62, .55, .6)[row]: x = sx * (a + row * 17 + r.uniform(-5, 7)); yy = y + r.uniform(-4, 4); i = r.randrange(len(T1)); pts.append((x, yy, bank(x, yy) - .1, r.random() * 6.3, r.uniform(.8, 1.35) * T1[i][1], i))
         scatter('trees', [t for t, _ in T1], pts)
     steel = mat('mast', (.42, .44, .46), .45, .8); P = []
-    for y in np.arange(math.ceil(Y0 / 45) * 45, Y1, 45.):
+    for y in np.arange(math.ceil(Y0 / 45) * 45, Y1, 45.) if lamps else ():
         tube('mast', (-10.6, y, 0), (-10.6, y, 9.2), .075, steel, 10); tube('arm', (-10.6, y, 9.1), (-8.4, y, 9.6), .045, steel, 8); P.append(((-8.0, y, 9.62), (.9, .3, .11)))
-    boxes('lamps', P, mat('lamp', (.2, .21, .22), .4, .5), .02)
+    if P: boxes('lamps', P, mat('lamp', (.2, .21, .22), .4, .5), .02)
     return bank
 
 

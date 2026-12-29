@@ -533,6 +533,9 @@ class CarFile:
     def __init__(s, name):
         with bpy.data.libraries.load(f'{PEOPLE}/car_{name}.blend') as (a, b): b.objects = a.objects
         obs = [link(o) for o in b.objects if o]; s.root = next(o for o in obs if o.get('role') == 'root'); s.sprung = next(o for o in obs if o.get('role') == 'sprung'); s.wheels = [(o, o['r']) for o in obs if o.get('role') == 'wheel']; s.body = next(o for o in obs if o.get('role') == 'body'); s.length = s.root['len']
+        for w, r in s.wheels:   # some models stand with the front wheels steered: straighten them, or they wobble when they turn
+            c = coords(w); q = c[np.hypot(c[:, 1], c[:, 2]) > .8 * r]; A_ = np.radians(np.arange(-45, 45.5, .5)); a = float(A_[np.argmin([np.ptp(q[:, 0] * math.cos(t) - q[:, 1] * math.sin(t)) for t in A_])])
+            if abs(a) > .02: w.data.transform(Matrix.Rotation(a, 4, 'Z')); c = coords(w); w.data.transform(Matrix.Translation((-(c[:, 0].min() + c[:, 0].max()) / 2, 0, 0))); print('WHEEL', name, w.name, 'straightened', round(math.degrees(a), 1), flush=True)
 
 
 def touchdown(clip, side='Left', n=96):
