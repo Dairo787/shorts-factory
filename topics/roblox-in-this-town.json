@@ -1655,7 +1655,7 @@
    "idea": "A quiet kid suddenly becomes the most feared person in school.",
    "hook": "In this town, Everyone Must Tell the Truth for 24 Hours.",
    "subarea": "strange everyday rules",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1686,6 +1686,16 @@
      "at": "2026-12-29T06:22:36+00:00",
      "status": "unused",
      "note": "failed day: stills still wrong after three fix rounds; another topic taken this run"
+    },
+    {
+     "at": "2026-12-29T12:08:28+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T12:25:13+00:00",
+     "status": "in_production",
+     "note": "video truth-day"
     }
    ]
   },
