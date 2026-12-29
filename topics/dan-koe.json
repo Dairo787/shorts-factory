@@ -2696,7 +2696,7 @@
    "idea": "A comfortable chair becomes a trap as a person sinks into hours of passive spending, scrolling, and drifting while the room grows colder. The ending shows them standing up, switching on a work light, and reclaiming the night.",
    "hook": "A soft chair sits in warm light while a phone glow washes over it.",
    "subarea": "comfort traps",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2709,6 +2709,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-29T10:02:22+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T10:02:25+00:00",
+     "status": "rejected",
+     "note": "too close to one-good-hour (scrolling on the couch at night, then lamp on and work)"
     }
    ]
   },
@@ -2718,7 +2728,7 @@
    "idea": "One person keeps a spare key, a spare plan, and a spare bit of cash, while another lives with no backup and pays for every surprise. The payoff is resilience: small redundancy prevents expensive panic.",
    "hook": "A spare key hangs beside a small emergency cash note by the door.",
    "subarea": "redundancy and backup",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2731,6 +2741,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-29T10:02:25+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T10:03:24+00:00",
+     "status": "rejected",
+     "note": "too close to the-umbrella (emergency backup) and a-place-for-it (lost keys, new lock)"
     }
    ]
   },
@@ -2740,7 +2760,7 @@
    "idea": "After missing one expensive ride, a person chooses the long walk and notices how many unnecessary purchases they usually make in a week. The ending turns the walk into a quiet reset that saves money and clears the mind.",
    "hook": "A lone figure walks past parked cars and glowing storefronts at night.",
    "subarea": "frugality",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-27T09:17:25+00:00",
    "source": {
     "provider": "openai",
@@ -2753,6 +2773,16 @@
      "at": "2026-12-27T09:17:25+00:00",
      "status": "unused",
      "note": "added from batch b-20261227-091725"
+    },
+    {
+     "at": "2026-12-29T10:03:24+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T10:13:43+00:00",
+     "status": "in_production",
+     "note": "story the-walk-home"
     }
    ]
   },
@@ -2762,7 +2792,7 @@
    "idea": "A faceless figure sits in a warm-lit room as every phone tap sends a small coin of light out into the dark: food delivery, impulse buys, one-tap upgrades, one-tap everything. By the end, the screen stays black, the table is full of receipts, and the only glow left is the tiny balance they chose not to spend.",
    "hook": "A thumb hovers over a glowing phone button beside a half-empty wallet.",
    "subarea": "impulse spending",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -2775,6 +2805,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-29T10:03:24+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-29T10:13:43+00:00",
+     "status": "in_production",
+     "note": "story one-tap"
     }
    ]
   },
