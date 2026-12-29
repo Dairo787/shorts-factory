@@ -1145,7 +1145,7 @@
    "idea": "One kid keeps avoiding dinner, until his parents discover why he's been sneaking out.",
    "hook": "In this town, Every Family Has to Eat Dinner Together at Exactly 6 PM.",
    "subarea": "school and parents",
-   "status": "rejected",
+   "status": "unused",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1176,6 +1176,11 @@
      "at": "2026-12-26T18:11:21+00:00",
      "status": "rejected",
      "note": "failed twice: cold read still found unclear lines after 5 rounds"
+    },
+    {
+     "at": "2026-12-29T12:28:03+00:00",
+     "status": "unused",
+     "note": "restored 2026-12-29: rejected only by the old over-strict cold read"
     }
    ]
   },
@@ -1265,7 +1270,7 @@
    "idea": "One kid tries to throw a secret party, but the invitation system has other plans.",
    "hook": "In this town, You Must Invite Everyone to Your Birthday Party.",
    "subarea": "friends and social life",
-   "status": "rejected",
+   "status": "unused",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1296,6 +1301,11 @@
      "at": "2026-12-27T00:16:34+00:00",
      "status": "rejected",
      "note": "failed twice: cold read still found an unclear line after 5 rounds"
+    },
+    {
+     "at": "2026-12-29T12:28:03+00:00",
+     "status": "unused",
+     "note": "restored 2026-12-29: rejected only by the old over-strict cold read"
     }
    ]
   },
@@ -1450,7 +1460,7 @@
    "idea": "One selfish millionaire tries to cheat the system.",
    "hook": "In this town, Your House Gets Bigger Every Time You Help Someone.",
    "subarea": "money and competition",
-   "status": "rejected",
+   "status": "unused",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1491,6 +1501,11 @@
      "at": "2026-12-28T06:13:30+00:00",
      "status": "rejected",
      "note": "failed twice: cold read still had an UNCLEAR line after 5 rounds"
+    },
+    {
+     "at": "2026-12-29T12:28:04+00:00",
+     "status": "unused",
+     "note": "restored 2026-12-29: rejected only by the old over-strict cold read"
     }
    ]
   },
