@@ -57,7 +57,8 @@ def sha1(path): return hashlib.sha1(Path(path).read_bytes()).hexdigest()
 
 
 # ---------- words ----------
-SAME = {'mr': 'mister', 'mrs': 'missus', 'dr': 'doctor', 'buy': 'bye', 'by': 'bye'}   # one sound, two spellings
+SAME = {'mr': 'mister', 'mrs': 'missus', 'dr': 'doctor', 'buy': 'bye', 'by': 'bye',
+        'to': 'two', 'too': 'two', 'four': 'for'}   # one sound, two spellings
 
 
 def canon(text):
@@ -369,6 +370,7 @@ def selftest():
     assert misheard('only three inches tall', 'only thirty inches tall')[0][2:] == ('three', 'thirty')
     assert misheard('I have not lied', 'I have lied')[0][2:] == ('not', '')
     assert not misheard('Bye, Mister Lee', 'buy Mr. Lee')
+    assert not misheard('banned those too, four times', 'banned those two for times')
     assert not misheard('a year pays one hundred dollars, buying costs a thousand, I was fifteen', 'a year pays $100, buying costs 1,000, I was 15')
     assert misheard('it pays one hundred dollars', 'it pays $10') and misheard('I was fifteen', 'I was 50') and misheard('one hundred dollars', 'one hundred')
     assert confirmed('she hid it', ['she hit it', 'she hid it']) == [] and confirmed('she hid it', ['she hat it', 'she hot it'])
