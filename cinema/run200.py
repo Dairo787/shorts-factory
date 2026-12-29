@@ -190,13 +190,13 @@ def s8a(n):   # a real sprinter lands: five times body weight
 
 
 def s8b(n):   # the same run without skin: which muscles take it
-    sky(az=-52); world.highway(-420, 120, 9, (-120, 30), (-120, 30)); P, k = runner('muscle', wind=0, shoes='muscle'); sl = .30; y = go(P, k, n, slow=sl, u0=.52); c = Cam(42, 4); sc = bpy.context.scene; T = Tag(c, 'THIGH', .085, WHT, 6, font=world.FONT); C = Tag(c, 'CALF', .085, WHT, 20, font=world.FONT); st = mat('lead', (1, 1, 1), .5, Emission_Color=(1, 1, 1, 1), Emission_Strength=1.); st['haze'] = 1; ln = [tube('lead', (0, 0, 0), (0, 0, 1), .0035, st, 8) for _ in range(2)]
+    sky(az=-52); world.highway(-420, 120, 9, (-120, 30), (-120, 30)); P, k = runner('muscle', wind=0, shoes='muscle'); sl = .30; y = go(P, k, n, slow=sl, u0=.52); c = Cam(42, 4); sc = bpy.context.scene; T = Tag(c, 'THIGH', .072, WHT, 6, font=world.FONT); C = Tag(c, 'CALF', .072, WHT, 20, font=world.FONT); st = mat('lead', (1, 1, 1), .5, Emission_Color=(1, 1, 1, 1), Emission_Strength=1.); st['haze'] = 1; ln = [tube('lead', (0, 0, 0), (0, 0, 1), .0035, st, 8) for _ in range(2)]
     pt = []
     for f in range(0, n + 2): sc.frame_set(f); W = P.rig.matrix_world; b = P.rig.pose.bones; pt.append((W @ b['upperleg01.L'].head.lerp(b['upperleg01.L'].tail, .55), W @ b['lowerleg01.L'].head.lerp(b['lowerleg01.L'].tail, .3)))
     for f in range(0, n + 2):
-        t = f / n; c.key(f, (2.15, y(f) - 1.35 + .5 * t, .62), (.02, y(f) + .05, .72), focus=(.1, y(f), .7), shake=.02); cam_at(c, f)
-        for g, l, p, d, f0 in ((T, ln[0], pt[f][0], (.30, .42, .24), 6), (C, ln[1], pt[f][1], (.30, .46, -.02), 20)):
-            e = V((p.x, y(f), p.z)) + V(d); e = p.lerp(e, 1) if True else e; g.key(f, e + V((0, .16, 0))); v = e - (p + V((.07, .02, 0))); l.rotation_mode = 'QUATERNION'; key(l, f, location=p + V((.07, .02, 0)), rotation_quaternion=v.to_track_quat('Z', 'Y'), scale=(1, 1, v.length) if f >= f0 else (0, 0, 0))
+        t = f / n; c.key(f, (2.4, y(f) - 1.4 + .5 * t, .62), (.02, y(f) + .13, .74), focus=(.1, y(f), .7), shake=.02); cam_at(c, f)
+        for g, l, p, d, f0 in ((T, ln[0], pt[f][0], (.25, .27, .13), 6), (C, ln[1], pt[f][1], (.25, .25, .10), 20)):
+            e = p + V(d); g.key(f, e + V((0, .13, .01))); v = e - (p + V((.07, .02, 0))); l.rotation_mode = 'QUATERNION'; key(l, f, location=p + V((.07, .02, 0)), rotation_quaternion=v.to_track_quat('Z', 'Y'), scale=(1, 1, v.length) if f >= f0 else (0, 0, 0))
     done(P)
 
 
@@ -218,13 +218,13 @@ def brake(n, x, y0, v0, a, c, smoke_every=2, seed=3):
         tt = (f - 1) / FPS - stop; R.key(f, x, y(f), 1.7 * ease(f, -6, 5) if tt < 0 else 1.7 * math.exp(-tt * 5) * math.cos(tt * 11), spun=-y(f) * .35); key(sk, f, location=(x * 0, y0 + 40, 0), scale=(1, max(.01, y0 + 40 - (y(f) + yf)), 1))
         if f % smoke_every == 0 and tt < 0:
             for sx in (-1, 1):
-                for wy in (yf, yr): pf.add(f, (x + sx * tr + r.gauss(0, .05), y(f) + wy + .2, .10), (sx * .9 + r.gauss(0, .3), -v0 * .10, .5), .10, r.uniform(.6, 1.25), r.uniform(20, 38), r.uniform(.35, .7), .8, r.random() * 6, .8)
+                for wy in (yf, yr): pf.add(f, (x + sx * tr + r.gauss(0, .05), y(f) + wy + .2, .10), (sx * 1.5 + r.gauss(0, .4), -v0 * r.uniform(.62, .8), .5), .12, r.uniform(.7, 1.5), r.uniform(18, 34), r.uniform(.45, .85), .12, r.random() * 6, .9)
     return y, pf
 
 
 def s9a(n):
     sky(az=-52); world.highway(-420, 160, 10, (-130, 60), (-120, 40)); c = Cam(32, 4); y, pf = brake(n, 0, 0, VMAX, 8.6, c); drive(CarFile('white'), n, -3.6, 34, 26)
-    for f in range(0, n + 2): t = f / n; c.key(f, (2.55 - .35 * t, y(f) - 4.6 + .5 * t, .50), (.1, y(f) - .7, .62), roll=-3, focus=(.5, y(f) - 2, .6), shake=.07); pf.key(f)
+    for f in range(0, n + 2): t = f / n; c.key(f, (3.3 - .5 * t, y(f) - 6.9 + .5 * t, .95), (.25, y(f) + .2, .72), roll=-3, focus=(.5, y(f) - 2, .6), shake=.07); pf.key(f)
     done()
 
 

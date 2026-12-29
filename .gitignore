@@ -1,2 +1,3 @@
-people/
 __pycache__/
+people/
+*.wav
