@@ -822,7 +822,7 @@
    "idea": "A character steps out of water and instantly shivers while holding both a wet shirt and a dry one. The payoff is evaporation pulling heat away and making the same temperature feel completely different.",
    "hook": "One shirt drips, the other is dry, and only one makes the character freeze.",
    "subarea": "Everyday questions - heat and evaporation",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -835,6 +835,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-30T10:08:16+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T10:27:23+00:00",
+     "status": "in_production",
+     "note": "video why-wet-clothes-feel-cold"
     }
    ]
   },

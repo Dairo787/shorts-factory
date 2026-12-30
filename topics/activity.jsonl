@@ -1246,3 +1246,5 @@
 {"at": "2026-12-30T10:23:08+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0096 \"The Grocery List Light\" -> in_production", "topic": "dan-koe-0096"}
 {"at": "2026-12-30T10:23:08+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0102 \"The Promotion Trap\" -> in_production", "topic": "dan-koe-0102"}
 {"at": "2026-12-30T10:26:18+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "kurzgesagt", "message": "caption saved for reindeer-ultraviolet.mp4: \"Arctic snow may be hiding a world reindeer can see.\"", "usd": 0.00076}
+{"at": "2026-12-30T10:08:16+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0023 \"Why Wet Clothes Feel Colder Than Dry Ones\" -> reserved", "topic": "stick-figure-0023"}
+{"at": "2026-12-30T10:27:23+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0023 \"Why Wet Clothes Feel Colder Than Dry Ones\" -> in_production", "topic": "stick-figure-0023"}

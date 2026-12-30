@@ -1,0 +1,19 @@
+Why Wet Clothes Feel Colder Than Dry Ones: sources (opened 2026-12-30)
+
+1. A thermometer wrapped in a wet cloth (wick) reads lower than the air temperature because evaporation draws heat from it (equal only in saturated air):
+   Met Office, "What wet bulb temperatures are and what they are used for" (blog, 2025). https://www.metoffice.gov.uk/blog/2025/what-wet-bulb-temperatures-are-and-what-they-are-used-for
+   WeatherGuys, University of Wisconsin SSEC, "What is the wet-bulb temperature?", 20 July 2026. https://wxguys.ssec.wisc.edu/2026/07/20/wet-bulb-temperature/
+2. Human skin has no receptors for wetness; wetness is perceived through cold and touch; the same moisture felt wetter when cold:
+   Filingeri D., Fournet D., Hodder S., Havenith G., "Why wet feels wet? A neurophysiological model of human cutaneous wetness sensitivity", J. Neurophysiol. 112(6):1457-1469, 2014, doi:10.1152/jn.00120.2014. Abstract (PubMed 24944222): https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24944222&rettype=abstract&retmode=text
+   American Physiological Society release, ScienceDaily, 1 October 2014. https://www.sciencedaily.com/releases/2014/10/141001133416.htm
+3. In 1900 I. Madison Bentley (The American Journal of Psychology) dipped the sheath-covered fingers of blindfolded volunteers into warm, lukewarm or cold water; no water touched the skin, yet they felt wetness, most strongly in cold water:
+   Filingeri D., Havenith G., "Human skin wetness perception: psychophysical and neurophysiological bases", Temperature 2(1):86-104, 2015, doi:10.1080/23328940.2015.1008878. https://pmc.ncbi.nlm.nih.gov/articles/PMC4843859
+   Ada McVean, "Why Can't I Tell if Something is Wet or Cold?", McGill Office for Science and Society, 26 September 2025. https://www.mcgill.ca/oss/node/11575
+4. The brain combines cold and friction/touch signals to judge wetness; skin cools as water evaporates:
+   Kate Poole and Felix Aplin (UNSW), "Is the laundry still damp, or just cold? Why your skin can't tell the difference". https://www.unsw.edu.au/newsroom/news/2026/08/laundry-damp-cold-why-skin-cant-tell-difference
+5. Clothing insulates by trapping air, which conducts heat very poorly (air 0.023, water 0.6 W/m K); wet cotton becomes a poor insulator with a conductivity close to water's:
+   Lawrence Davis, Body Physics: Motion to Metabolism, "Cotton Kills" (open textbook). https://phys.libretexts.org/Bookshelves/Conceptual_Physics/Book:_Body_Physics_-_Motion_to_Metabolism_(Davis)/11:_Body_Heat_and_The_Fight_for_Life/11.07:_Cotton_Kills
+   University of Iowa EHS, "Cold stress" (cotton loses its insulation value when wet). https://ehs.research.uiowa.edu/occupational/cold-stress
+6. Water takes heat from a body more than 20 times faster than air (24 times: Sea Grant; about 25 times: DAN; 26 times from the conductivity table above):
+   Minnesota Sea Grant, "Hypothermia: Understanding and Prevention". https://seagrant.umn.edu/programs/recreation-and-water-safety-program/hypothermia
+   Brian Harper, "Field Management of Heat Illness and Hypothermia", Alert Diver (DAN), 1 August 2010. https://dan.org/?p=25007
