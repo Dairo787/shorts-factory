@@ -3016,7 +3016,7 @@
    "idea": "At the start, the fridge is nearly empty and the figure reaches for instant takeout by habit. The payoff comes when simple groceries, meal prep boxes, and a calmer budget slowly fill the kitchen with warm light instead of daily leaks.",
    "hook": "A nearly empty fridge opens in a dark kitchen, lit by one amber bulb.",
    "subarea": "daily spending habits",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -3029,6 +3029,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-30T10:02:57+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T10:03:00+00:00",
+     "status": "rejected",
+     "note": "too close to money-in-the-fridge (takeout vs groceries in a kitchen fridge)"
     }
    ]
   },
@@ -3038,7 +3048,7 @@
    "idea": "A character enters a store with no plan and leaves with a glowing cart of waste, then returns another day with a simple list and leaves with food and money intact. The payoff is the quiet satisfaction of buying what serves the week instead of the moment.",
    "hook": "A handwritten list glows white in one hand beside a dark shopping cart.",
    "subarea": "intentional spending",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -3051,6 +3061,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-30T10:03:00+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T10:23:08+00:00",
+     "status": "in_production",
+     "note": "story the-list"
     }
    ]
   },
@@ -3060,7 +3080,7 @@
    "idea": "A bare wall slowly becomes a system of labeled tools, hooks, and shelves as one habit of organization after another is added. By the end, the wall itself becomes a source of speed, confidence, and income because everything is ready when needed.",
    "hook": "Empty wall hooks glow faintly beside a single hanging hammer.",
    "subarea": "systems and organization",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -3073,6 +3093,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-30T10:03:24+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T10:03:24+00:00",
+     "status": "rejected",
+     "note": "too close to the-toolbox (tool outlines on a pegboard) and a-place-for-it (hooks and shelves system)"
     }
    ]
   },
@@ -3082,7 +3112,7 @@
    "idea": "A small creator or seller works alone at night, packing one order after another while the rest of the street sleeps. The story ends with the same quiet room now funding a larger future through repeated simple sales.",
    "hook": "A single order label prints in the dark beside a glowing desk lamp.",
    "subarea": "small business",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -3095,6 +3125,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-30T10:03:24+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T10:03:24+00:00",
+     "status": "rejected",
+     "note": "too close to ready-before-the-order and the-desk-that-pays (packing orders alone at night)"
     }
    ]
   },
@@ -3104,7 +3144,7 @@
    "idea": "The character chooses cashless convenience constantly, and each choice leaves no visible pain until the monthly totals appear in cold red. The ending shows that invisible spending is still real, and one tracking habit brings the money back into view.",
    "hook": "A phone tap flashes gold, then a stack of hidden charges appears behind it.",
    "subarea": "spending awareness",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -3117,6 +3157,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-30T10:03:24+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T10:03:24+00:00",
+     "status": "rejected",
+     "note": "too close to one-tap (invisible card spending, coins leaving silently)"
     }
    ]
   },
@@ -3126,7 +3176,7 @@
    "idea": "Instead of drifting into the week, the figure spends one quiet night resetting clothes, food, tasks, and money into clear order. The payoff is a calmer week where fewer emergencies steal light from the room.",
    "hook": "A dark apartment glows as containers, notes, and bills are laid out in rows.",
    "subarea": "weekly planning",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -3139,6 +3189,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-30T10:03:24+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T10:03:24+00:00",
+     "status": "rejected",
+     "note": "too close to a-place-for-it and the-gap (one night of setting things in order, calmer month)"
     }
    ]
   },
@@ -3148,7 +3208,7 @@
    "idea": "One shelf fills with convenience items that disappear fast, while the other holds essentials and long-term purchases that stay useful. The final frame shows the house glowing from the shelf that keeps giving back.",
    "hook": "Two shelves appear side by side: one cluttered, one clean and useful.",
    "subarea": "asset building",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -3161,6 +3221,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-30T10:03:24+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T10:03:24+00:00",
+     "status": "rejected",
+     "note": "too close to the-lighter-bag (habits bag vs tools bag) and the-toolbox"
     }
    ]
   },
@@ -3170,7 +3240,7 @@
    "idea": "A worker celebrates a higher paycheck, then immediately watches nicer expenses rise to meet it: bigger room, bigger car, bigger habits. The ending shows that income alone changes nothing unless spending choices change too.",
    "hook": "A raise letter glows gold while new expenses creep in from the shadows.",
    "subarea": "lifestyle inflation",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -3183,6 +3253,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-30T10:03:24+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T10:23:08+00:00",
+     "status": "in_production",
+     "note": "story the-raise-trap"
     }
    ]
   },

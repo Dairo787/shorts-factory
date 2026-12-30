@@ -1229,3 +1229,19 @@
 {"at": "2026-12-30T10:08:48+00:00", "agent": "topic-intelligence", "action": "check", "channel": "minimalistic-graphics", "message": "31 unused, 0 reserved, 14 in production, 1 published", "counts": {"unused": 31, "reserved": 0, "in_production": 14, "published": 1, "rejected": 12}}
 {"at": "2026-12-30T10:04:55+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0016 \"Why Do Some Animals See Ultraviolet?\" -> reserved", "topic": "kurzgesagt-0016"}
 {"at": "2026-12-30T10:19:24+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0016 \"Why Do Some Animals See Ultraviolet?\" -> in_production", "topic": "kurzgesagt-0016"}
+{"at": "2026-12-30T10:02:57+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0095 \"The Fridge Test\" -> reserved", "topic": "dan-koe-0095"}
+{"at": "2026-12-30T10:03:00+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0095 \"The Fridge Test\" -> rejected", "topic": "dan-koe-0095"}
+{"at": "2026-12-30T10:03:00+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0096 \"The Grocery List Light\" -> reserved", "topic": "dan-koe-0096"}
+{"at": "2026-12-30T10:03:24+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0097 \"The Tool Wall\" -> reserved", "topic": "dan-koe-0097"}
+{"at": "2026-12-30T10:03:24+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0097 \"The Tool Wall\" -> rejected", "topic": "dan-koe-0097"}
+{"at": "2026-12-30T10:03:24+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0098 \"The Silent Sale\" -> reserved", "topic": "dan-koe-0098"}
+{"at": "2026-12-30T10:03:24+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0098 \"The Silent Sale\" -> rejected", "topic": "dan-koe-0098"}
+{"at": "2026-12-30T10:03:24+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0099 \"The Coinless Habit\" -> reserved", "topic": "dan-koe-0099"}
+{"at": "2026-12-30T10:03:24+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0099 \"The Coinless Habit\" -> rejected", "topic": "dan-koe-0099"}
+{"at": "2026-12-30T10:03:24+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0100 \"The Sunday Reset\" -> reserved", "topic": "dan-koe-0100"}
+{"at": "2026-12-30T10:03:24+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0100 \"The Sunday Reset\" -> rejected", "topic": "dan-koe-0100"}
+{"at": "2026-12-30T10:03:24+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0101 \"The Two-Shelf House\" -> reserved", "topic": "dan-koe-0101"}
+{"at": "2026-12-30T10:03:24+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0101 \"The Two-Shelf House\" -> rejected", "topic": "dan-koe-0101"}
+{"at": "2026-12-30T10:03:24+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0102 \"The Promotion Trap\" -> reserved", "topic": "dan-koe-0102"}
+{"at": "2026-12-30T10:23:08+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0096 \"The Grocery List Light\" -> in_production", "topic": "dan-koe-0096"}
+{"at": "2026-12-30T10:23:08+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0102 \"The Promotion Trap\" -> in_production", "topic": "dan-koe-0102"}
