@@ -568,7 +568,7 @@
    "idea": "Show a bee, bird, or reindeer using a different slice of light than humans can see. The payoff is that color is not one fixed world, but a species-specific tool for survival.",
    "hook": "What colors do animals see that we can’t?",
    "subarea": "Animals / why it is like that",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -581,6 +581,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2026-12-30T10:04:55+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T10:19:24+00:00",
+     "status": "in_production",
+     "note": "video reindeer-ultraviolet"
     }
    ]
   },

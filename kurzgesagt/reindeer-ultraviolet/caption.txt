@@ -1,0 +1,9 @@
+Arctic snow hides something from your eyes that a reindeer can probably see.
+
+Sources:
+Hogg C. et al. (2011), "Arctic reindeer extend their visual range into the ultraviolet", Journal of Experimental Biology 214: 2014-2019 (reindeer cornea and lens pass ultraviolet; retina responds at 372 nm; snow and ice reflect as much as 80% of ultraviolet; lichens and wolf fur absorb ultraviolet; no retinal damage seen, reason unknown): https://openaccess.city.ac.uk/id/eprint/2033/1/2014.full.pdf
+Tyler N.J.C. et al. (2014), "Ultraviolet vision may enhance the ability of reindeer to discriminate plants in snow", Arctic 67(2): 159-166 (1,290 hours of twilight at 70°N vs 430 h at 40°N, 12-24 h a day; ultraviolet photos of plants in snow; dwarf birch twig contrast 41.5% in ultraviolet vs 11.4% without): https://pubs.aina.ucalgary.ca/Arctic/Arctic67-2-159.pdf
+Douglas R.H. & Jeffery G. (2014), "The spectral transmission of ocular media suggests ultraviolet sensitivity is widespread among mammals", Proceedings of the Royal Society B 281: 20132995 (humans see about 400-700 nm; the human lens absorbs ultraviolet): https://pmc.ncbi.nlm.nih.gov/articles/PMC4027392/
+L. David Mech (U.S. Geological Survey), "Arctic Wolves and Their Prey", NOAA Arctic Zone (High Arctic wolves are white; Peary caribou are among their main prey): https://pmel.noaa.gov/arctic-zone/essay_mech.html
+Scientific American, "A Skill Better than Rudolph's" (lichens and wolf fur absorb ultraviolet against the snow): https://www.scientificamerican.com/article/a-skill-better-than-rudolphs/
+"Nearly four times": 41.5% / 11.4% = 3.6 (Tyler et al. 2014, the dwarf birch twig, ultraviolet-only vs ultraviolet-blocked image).
