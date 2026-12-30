@@ -53,7 +53,7 @@ def cords(name, T, base=(.85, .55, .12), rest=.25, tail=.42, power=16):
             v += [p + (x * math.cos(6.283 * j / n) + y * math.sin(6.283 * j / n)) * w for j in range(n)]; at += [a + (b - a) * u] * n
         f += [(i0 + i * n + j, i0 + i * n + (j + 1) % n, i0 + (i + 1) * n + (j + 1) % n, i0 + (i + 1) * n + j) for i in range(len(line) - 1) for j in range(n)]
     m = mat(name, base, .4, 0, .4); o = mesh(name, v, f, m, True); o.data.attributes.new('way', 'FLOAT', 'POINT').data.foreach_set('value', at); g = G(m.node_tree); p = principled(m); a = g.n('ShaderNodeAttribute', attribute_name='way').outputs['Fac']; fr = g.n('ShaderNodeValue').outputs[0]; fr.default_value = -9; x = g.math('SUBTRACT', fr, a)
-    hot = g.math('MULTIPLY', g.smooth(x, -.015, .03), g.math('SUBTRACT', 1, g.smooth(x, .06, tail))); g.put(p.inputs['Emission Color'], g.mix(hot, (1, .52, .10, 1), (1, .90, .55, 1))); g.put(p.inputs['Emission Strength'], g.math('MULTIPLY_ADD', hot, power, rest))
+    hot = g.math('MULTIPLY', g.smooth(x, -.015, .03), g.math('SUBTRACT', 1, g.smooth(x, .06, tail))); g.put(p.inputs['Emission Color'], g.mix(hot, (1, .52, .10, 1), (1, .66, .16, 1))); g.put(p.inputs['Emission Strength'], g.math('MULTIPLY_ADD', hot, power, rest))
     def k(f_, front): fr.default_value = front; fr.keyframe_insert('default_value', frame=f_)
     return o, k
 
@@ -125,7 +125,7 @@ class Heart:
                 u = -1 + 2 * i / N2; w = W * (1 - u * u) ** .75 + .00012
                 for j in range(N1): a = 6.283 * j / N1; v.append(q + nr * .0003 + t * u * L + (b * math.cos(a) + nr * math.sin(a)) * w)
             f += [(i0 + i * N1 + j, i0 + i * N1 + (j + 1) % N1, i0 + (i + 1) * N1 + (j + 1) % N1, i0 + (i + 1) * N1 + j) for i in range(N2) for j in range(N1)]
-        s.cm = wet('pacemaker cells', (1, .50, .08), .3, .3, .6, .2, 300); p = principled(s.cm); p.inputs['Emission Color'].default_value = (1, .60, .14, 1); o = s.add(mesh('pacemaker cells', v, f, s.cm, True))
+        s.cm = wet('pacemaker cells', (.95, .42, .06), .3, .3, .6, .2, 300); p = principled(s.cm); p.inputs['Emission Color'].default_value = (1, .42, .04, 1); o = s.add(mesh('pacemaker cells', v, f, s.cm, True))
         def k(fr, e): q = principled(s.cm).inputs['Emission Strength']; q.default_value = e; q.keyframe_insert('default_value', frame=fr)
         return o, k
     def wiring(s):
@@ -141,7 +141,7 @@ class Heart:
             for j in range(9):
                 i = int(len(line) * (.38 + .62 * j / 8)) - 1; p = line[i]; t0 = .44 + .28 * i / len(line); up = rd.uniform(.012, .045) * (.5 + .5 * j / 8); q = p + V((side * (.018 + .012 * rd.random()), rd.uniform(-.012, .012), up)); h, nr, _, _ = s.tree.find_nearest(q); e = h - nr * .003 if nr else q; mid = (p + e) / 2 + V((side * .004, 0, -.008)); br = run([p, mid, e], t0, min(1, t0 + .30), .0008, .0003)
                 for _ in range(2): c = br[rd.randint(10, 18)]; e2 = c + V((rd.uniform(-.010, .012) * side, rd.uniform(-.006, .006), rd.uniform(.003, .016))); run([c, (c + e2) / 2 + V((0, 0, -.002)), e2], min(.95, t0 + .15), min(1, t0 + .34), .0004, .0002)
-        o, k = cords('wiring', T); s.add(o); s.way = T; return k
+        o, k = cords('wiring', T, power=5.5); s.add(o); s.way = T; return k
 
 
 # ---------------------------------------------------------------- the other organs, all in heart space
@@ -167,7 +167,7 @@ def wall(r=(.215, .15, .30), at=(0, .02, -.01)):
     for j in range(M + 1):
         for i in range(N + 1): a, b = math.pi * i / N, math.pi * (j / M - .5); q = V((-math.cos(a) * math.cos(b), math.sin(a) * math.cos(b), math.sin(b))); d = 1 + .03 * noise.noise(q * 5) + .015 * math.sin(q.z * 42 + 3 * abs(q.x)); v.append(V((q.x * r[0], q.y * r[1], q.z * r[2])) * d + V(at))
     f = [(j * (N + 1) + i, j * (N + 1) + i + 1, (j + 1) * (N + 1) + i + 1, (j + 1) * (N + 1) + i) for j in range(M) for i in range(N)]
-    m = wet('chest wall', (.30, .030, .024), .42, .2, .35, .6, 55, .5); g = G(m.node_tree); p = principled(m); c = g.vmath('MULTIPLY', g.n('ShaderNodeTexCoord').outputs['Object'], (1, 1, 7)); src = p.inputs['Base Color'].links[0].from_socket; g.put(p.inputs['Base Color'], g.mix(g.smooth(g.noise(c, 38, 5, .6).outputs[0], .48, .72), src, (.46, .11, .075, 1))); return mesh('chest wall', v, f, m, True)
+    m = wet('chest wall', (.15, .016, .014), .42, .2, .35, .6, 55, .5); g = G(m.node_tree); p = principled(m); c = g.vmath('MULTIPLY', g.n('ShaderNodeTexCoord').outputs['Object'], (1, 1, 7)); src = p.inputs['Base Color'].links[0].from_socket; g.put(p.inputs['Base Color'], g.mix(g.smooth(g.noise(c, 38, 5, .6).outputs[0], .48, .72), src, (.24, .055, .04, 1))); return mesh('chest wall', v, f, m, True)
 
 
 def ribs(w=.285, d=.205, h=.36, at=(0, .040, -.005), gap=(.078, .092), fade=.94):
@@ -181,7 +181,7 @@ def lungs(w=.255, d=.165, h=.255, at=(0, .040, .012)):
     obs = glb('lungs_a')
     for x in obs:   # the two big lobes are coarse, the airways inside are not: round only the lobes
         if len(x.data.polygons) < 9000: weld(x, .001); s_ = x.modifiers.new('s', 'SUBSURF'); s_.levels = 2; x.data = bpy.data.meshes.new_from_object(x.evaluated_get((bpy.context.view_layer.update(), bpy.context.evaluated_depsgraph_get())[1])); x.modifiers.clear()
-    o = join(obs, 'lungs_a'); o.data.materials.clear(); o.data.shade_smooth(); fit(o, w, d, h, at); print('LUNGS', len(o.data.polygons), flush=True); m = wet('lung', (.46, .115, .10), .46, .3, .25, .6, 90, .5); o.data.materials.append(m); g = G(m.node_tree); p = principled(m); c = g.n('ShaderNodeTexCoord').outputs['Object']; vo = g.n('ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE'); vo.inputs['Scale'].default_value = 210; g.put(vo.inputs[0], c); src = p.inputs['Base Color'].links[0].from_socket
+    o = join(obs, 'lungs_a'); o.data.materials.clear(); o.data.shade_smooth(); fit(o, w, d, h, at); print('LUNGS', len(o.data.polygons), flush=True); m = wet('lung', (.46, .115, .10), .58, .3, .10, .7, 90, .5); o.data.materials.append(m); g = G(m.node_tree); p = principled(m); c = g.n('ShaderNodeTexCoord').outputs['Object']; vo = g.n('ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE'); vo.inputs['Scale'].default_value = 210; g.put(vo.inputs[0], c); src = p.inputs['Base Color'].links[0].from_socket
     g.put(p.inputs['Base Color'], g.mix(g.math('MULTIPLY', g.math('SUBTRACT', 1, g.smooth(vo.outputs[0], 0, .13)), .30), src, (.20, .030, .030, 1))); return o   # fine net between the lung lobules
 
 
@@ -200,15 +200,16 @@ def nerve(name, pts, r=.0016, m=None, res=14):
 # ---------------------------------------------------------------- see-through skin
 class Window:
     """Makes skin and clothes of a person see-through in egg-shaped zones that travel with a bone. The far side of the body shows as
-    dark tissue. zones = [(bone, centre in standing body space, (rx, ry, rz))]. s.o is an empty at the first centre: parent organs to it."""
-    def __init__(s, P, zones, rim=(.55, .8, 1.), glow=.5):
+    dark tissue. zones = [(bone, centre in standing body space, (rx, ry, rz))]. s.o is an empty at the first centre: parent organs to it.
+    skip = the first zones only carry organs and cut nothing."""
+    def __init__(s, P, zones, rim=(.55, .8, 1.), glow=.5, skip=0):
         s.P, s.emp = P, []; sc = P.rig.scale.x
         for bone, c, r in zones:
             B = P.rig.data.bones[bone]
             e = link(bpy.data.objects.new('window', None)); e.parent = P.rig; e.parent_type = 'BONE'; e.parent_bone = bone
             M = (B.matrix_local @ Matrix.Translation((0, B.length, 0))).inverted() @ Matrix.Translation(V(c) / sc) @ Matrix.Scale(1 / sc, 4); e.matrix_basis = M;   # children of a bone sit at its tail
             s.emp.append((e, r))
-        s.o = s.emp[0][0]; done = set()
+        s.o = s.emp[0][0]; s.emp = s.emp[skip:]; done = set()
         for o in P.parts:
             if o.type != 'MESH' or not (o is P.body or re.search('tank|shirt|gown', o.name)): continue
             for sl in o.material_slots:

@@ -43,12 +43,16 @@ def chest(P):
     bpy.context.view_layer.update(); e = P.body.evaluated_get(bpy.context.evaluated_depsgraph_get()); q = e.to_mesh(); a = np.empty(len(q.vertices) * 3, np.float32); q.vertices.foreach_get('co', a); M = np.array(e.matrix_world); a = a.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]; e.to_mesh_clear()
     for m in off: m.show_viewport = True
     zh = P.rig.data.bones['upperarm01.L'].head_local.z * P.rig.scale.x - .135; q = a[(abs(a[:, 2] - zh) < .02) & (abs(a[:, 0]) < .05)]; f, b = float(q[:, 1].min()), float(q[:, 1].max()); w = float(a[(abs(a[:, 2] - zh + .07) < .015) & (abs(a[:, 0]) < .215)][:, 0].max())
+    for o in P.parts:   # the weave of the shorts is made for a full figure; up close it must be finer
+        if 'short' in o.name:
+            for n in [n for sl in o.material_slots if sl.material for n in sl.material.node_tree.nodes if n.type == 'BUMP']: n.inputs['Strength'].default_value *= .3
     P.heart = V((.012, f + .083, zh)); P.f, P.b, P.w = f, b, w; print('CHEST', P.name, 'heart', [round(x, 3) for x in P.heart], 'front', round(f, 3), 'back', round(b, 3), 'half width', round(w, 3), 'top', round(float(a[:, 2].max()), 3), flush=True); return P
 
 
-def see_through(P, extra=(), rim=(.55, .8, 1.), glow=.5, r=(.150, .20, .165)):
-    """Open the chest of a posed person: ribs, lungs and a beating heart that all travel with the body."""
-    W = body.Window(P, [('spine02', P.heart, r), *extra], rim, glow); H = body.Heart(); y = (P.f + P.b) / 2 - P.heart.y; R = body.ribs(2 * P.w * .84, (P.b - P.f) * .82, .355, (-P.heart.x, y, -.010)); L = body.lungs(2 * P.w * .74, (P.b - P.f) * .66, .25, (-P.heart.x, y + .010, .005)); W.hold(H.o, R, L); P.H = H; P.W = W; return H
+def see_through(P, extra=(), rim=(.55, .8, 1.), glow=.5, r=(.133, .20, .160), low=0., big=1.2, gap=(.092, .108)):
+    """Open the chest of a posed person: ribs, lungs and a beating heart that all travel with the body. low = how far the opening sits
+    below the heart (a camera at the feet looks in from below), big = the heart is drawn a little too large so it reads on a phone."""
+    W = body.Window(P, [('spine02', P.heart, (9, 9, 9)), ('spine02', P.heart - V((0, 0, low)), r), *extra], rim, glow, skip=1); H = body.Heart(); H.o.scale = (big,) * 3; y = (P.f + P.b) / 2 - P.heart.y; R = body.ribs(2 * P.w * .84, (P.b - P.f) * .82, .355, (-P.heart.x, y, -.010), gap); L = body.lungs(2 * P.w * .74, (P.b - P.f) * .66, .25, (-P.heart.x, y + .010, .005)); W.hold(H.o, R, L); P.warm = H.glow('warm', V((.004, -.03, -.02)), .055, (1, .10, .05)); q = bpy.data.lights.new('in the chest', 'POINT'); q.energy = .55; q.shadow_soft_size = .03; q.color = (1, .80, .66); q = link(bpy.data.objects.new('in the chest', q)); q.location = -.045, -.105, .075; W.hold(q); P.H = H; P.W = W; return H
 
 
 DOWN = {f'{b}.{sd}': (x * a, y, z) for sd, x in (('L', 1), ('R', -1)) for b, a, y, z in (('upperarm01', .17, .04, -1), ('lowerarm01', .09, -.12, -1), ('wrist', .02, -.12, -1), ('foot', .25, -.8, -.5))}
@@ -123,12 +127,12 @@ def bedroom(P, top):
     boxes('rug', [((-1.35, -.5, .012), (.9, 1.7, .024))], cloth('rug', (.75, .70, .62), 'rough_linen', .9, .006), .008)
 
 
-def thump(P, f, t, k=1.): return P.H.beat(f, t, BEATS, k)
+def thump(P, f, t, k=1.): P.warm(f, .22 + .75 * pulse(t, BEATS, .06, .08, .30)); return P.H.beat(f, t, BEATS, k)
 
 
 # ---------------------------------------------------------------- shots
 def h1(n):   # asleep in the morning sun, and the heart works on
-    P, top = sleeper(); sky('hotel_room', az=200, strength=.62, sun=0); window_light(205, 40, (0, .02, top + .15), 3.6); bedroom(P, top); see_through(P); c = Cam(35, 3.5, (.02, 200)); H = V((0, 0, P.hz))
+    P, top = sleeper(); sky('hotel_room', az=200, strength=.62, sun=0); window_light(205, 40, (0, .02, top + .15), 3.6); bedroom(P, top); see_through(P, low=.045); c = Cam(35, 3.5, (.02, 200)); H = V((0, 0, P.hz))
     lamp((-1.6, -.9, 2.6), (0, 0, .8), 1.4, 9, (1, .93, .84))
     for f in range(0, n + 2): t = (f - 1) / FPS; u = ease(f / n); thump(P, f, t, 1.15); breathe(P, f, t); c.key(f, H + V((.34 - .20 * u, -.66 + .16 * u, 1.06 - .26 * u)), H + V((0, .035 - .02 * u, -.04)), roll=4 - 6 * u, focus=H + V((0, 0, .04)), shake=.012)
     done(.25, .12)
@@ -136,7 +140,10 @@ def h1(n):   # asleep in the morning sun, and the heart works on
 
 def studio(H, key_=9., rim=7., fill=2.):
     """Soft light for a heart close-up, in watts for a set 40 cm wide."""
-    lamp((-.30, -.42, .34), (0, 0, 0), .22, key_, (1, .93, .86)); lamp((.36, .16, .16), (0, 0, 0), .16, rim, (1, .55, .42)); lamp((-.30, .22, .10), (0, 0, -.02), .14, rim * .7, (.62, .70, 1)); lamp((.20, -.50, -.20), (0, 0, 0), .30, fill, (1, .78, .68))
+    S = [lamp((-.30, -.42, .34), (0, 0, 0), .22, key_, (1, .93, .86)), lamp((.36, .16, .16), (0, 0, 0), .16, rim, (1, .55, .42)), lamp((-.30, .22, .10), (0, 0, -.02), .14, rim * .7, (.62, .70, 1)), lamp((.20, -.50, -.20), (0, 0, 0), .30, fill, (1, .78, .68))]; E = [o.data.energy for o in S]
+    def dim(f, k):
+        for o, e in zip(S, E): o.data.energy = e * k; o.data.keyframe_insert('energy', frame=f)
+    return dim
 
 
 def cavity(gap=(.17, .22), shift=0.):
@@ -145,17 +152,17 @@ def cavity(gap=(.17, .22), shift=0.):
 
 
 def h2(n):   # the heart between the lungs: a light starts inside it
-    H = body.Heart(); cavity(); studio(H, 5.5, 6, 1.2); k = H.glow(r=.030); c = Cam(60, 9, (.01, 50)); t0 = T0['h2']; g = bpy.data.lights.new('spark', 'POINT'); g.color = (1, .62, .2); g.shadow_soft_size = .01; go = link(bpy.data.objects.new('spark', g)); go.location = H.sa + V((-.012, -.028, .006))
+    H = body.Heart(); cavity(); dim = studio(H, 6, 6, 1.4); k = H.glow(r=.034, color=(1, .24, .015)); c = Cam(60, 9, (.01, 50)); t0 = T0['h2']; g = bpy.data.lights.new('spark', 'POINT'); g.color = (1, .62, .2); g.shadow_soft_size = .01; go = link(bpy.data.objects.new('spark', g)); go.location = H.sa + V((-.012, -.028, .006))
     for f in range(0, n + 2):
-        t = t0 + (f - 1) / FPS; u = ease(f / n); H.beat(f, t, BEATS); on = ease(t, 3.75, 4.35); p = pulse(t + .15, BEATS, .06, .05, .5); e = on * (.5 + 1.7 * p); k(f, 3.2 * e, .8 + .5 * p); g.energy = .25 * e; g.keyframe_insert('energy', frame=f)
+        t = t0 + (f - 1) / FPS; u = ease(f / n); H.beat(f, t, BEATS); on = ease(t, 3.75, 4.35); p = pulse(t + .15, BEATS, .06, .05, .5); e = on * (.5 + 1.7 * p); k(f, 5.5 * e, .7 + .7 * p); dim(f, 1 - .58 * on); g.energy = .12 * e; g.keyframe_insert('energy', frame=f)
         a = math.radians(-24 + 22 * u); d = .56 - .07 * u; c.key(f, (d * math.sin(a), -d * math.cos(a), .03 - .02 * u), (0, 0, -.030), roll=-3 + 4 * u, focus=(0, -.035, 0), shake=.004)
     done(.3, .2)
 
 
 def h3(n):   # closer: the pacemaker cells in the wall of the upper right chamber
-    H = body.Heart(); cavity(shift=-.022); studio(H, 5, 6, 1.2); o, kc = H.cells(); k = H.glow(r=.017); c = Cam(60, 16, (.005, 50)); t0 = T0['h3']; S = H.sa; tag = Tag(c, 'PACEMAKER\nCELLS', .058, YEL, int((6.40 - t0) * FPS), font=world.FONT)
+    H = body.Heart(); cavity(shift=-.022); dim = studio(H, 5, 6, 1.2); o, kc = H.cells(); k = H.glow(r=.017, color=(1, .24, .015)); c = Cam(60, 16, (.005, 50)); t0 = T0['h3']; S = H.sa; tag = Tag(c, 'PACEMAKER\nCELLS', .058, YEL, int((6.40 - t0) * FPS), font=world.FONT)
     for f in range(0, n + 2):
-        t = t0 + (f - 1) / FPS; u = ease(f / n, 0, .82); H.beat(f, t, BEATS, .8); p = pulse(t + .15, BEATS, .06, .05, .5); kc(f, .5 + 3.2 * p); k(f, .5 + 2.6 * p, 1.); d = .47 * (1 - u) + .155 * u; look = V((0, 0, -.02)).lerp(S + V((.004, 0, .004)), u); a = math.radians(-2 - 14 * u)
+        t = t0 + (f - 1) / FPS; u = ease(f / n, 0, .82); H.beat(f, t, BEATS, .8); p = pulse(t + .15, BEATS, .06, .05, .5); kc(f, .22 + .95 * p); k(f, .8 + 3.6 * p, 1.); dim(f, .42 + .25 * u); d = .47 * (1 - u) + .155 * u; look = V((0, 0, -.02)).lerp(S + V((.004, 0, .004)), u); a = math.radians(-2 - 14 * u)
         c.key(f, look + V((d * math.sin(a), -d * math.cos(a), .012 + .012 * u)), look, roll=1 - 4 * u, focus=V((0, -.035, 0)).lerp(S, u), shake=.003 * (1 - .6 * u)); at_cam(c, tag, f, .15, .80, (c.o.location - V((0, -.035, 0)).lerp(S, u)).length * .82)
     done(.3, .2)
 
@@ -213,8 +220,8 @@ def day_sky(n, day):
     s = bpy.context.scene; w = bpy.data.worlds.new('day'); s.world = w; w.use_nodes = True; g = G(w.node_tree); bg = w.node_tree.nodes['Background']; rot = g.n('ShaderNodeMapping'); g.put(rot.inputs['Vector'], g.n('ShaderNodeTexCoord').outputs['Generated']); im = lambda h: (lambda e: (g.put(e.inputs[0], rot.outputs[0]), e.outputs[0])[1])(g.n('ShaderNodeTexEnvironment', image=bpy.data.images.load(f'{A}/hdri/{h}.hdr')))
     noon, low, dark = im('kloofendal_48d_partly_cloudy_puresky'), im('qwantani_sunset_puresky'), im('qwantani_night_puresky')
     def mean(n_): i = n_.node.image; a = np.empty(i.size[0] * i.size[1] * 4, np.float32); i.pixels.foreach_get(a); return float(np.minimum(a.reshape(-1, 4)[:, :3], 4).mean())   # skies come at any brightness: measure them
-    kl, kd = .42 / mean(low), .045 / mean(dark); print('SKIES', round(mean(noon), 3), round(kl, 3), round(kd, 3), flush=True)
-    a, b = g.n('ShaderNodeValue').outputs[0], g.n('ShaderNodeValue').outputs[0]; g.put(bg.inputs[0], g.mix(b, g.mix(a, g.vmath('SCALE', noon, scale=.95), g.vmath('SCALE', low, scale=kl)), g.vmath('SCALE', dark, scale=kd)))
+    kl, kd = .42 / mean(low), .085 / mean(dark); print('SKIES', round(mean(noon), 3), round(kl, 3), round(kd, 3), flush=True)
+    a, b = g.n('ShaderNodeValue').outputs[0], g.n('ShaderNodeValue').outputs[0]; g.put(bg.inputs[0], g.mix(b, g.mix(a, g.vmath('SCALE', noon, scale=.95), g.vmath('SCALE', low, scale=kl)), g.vmath('MULTIPLY', dark, (.55 * kd, .85 * kd, 1.6 * kd))))
     L = bpy.data.lights.new('sun', 'SUN'); L.angle = math.radians(.8); o = link(bpy.data.objects.new('sun', L)); o.rotation_mode = 'QUATERNION'
     for f in range(0, n + 2):
         h = day(f); u = (h - 6) / 12; el = math.radians(52) * math.sin(math.pi * min(max(u, -.05), 1.05)); az = math.radians(20 - 220 * u); lo = 1 - ease(math.degrees(el), 4, 26); nt = 1 - ease(min(h - 4.6, 19.9 - h), 0, 1.7)
@@ -232,9 +239,9 @@ def h7(n):   # one whole day in four seconds: the sun crosses the sky, the heart
     h = s10_meadow(5, 40, (0, -2), 16, 60000); P = standing(h); z = P.heart.z + h(0, 0); c = Cam(38, 4.5); t0 = T0['h7']; day = lambda f: 4.9 + 15.0 * f / n; day_sky(n, day); w0 = int((19.02 - t0) * FPS) - 14; a = Tag(c, '70 BEATS\nA MINUTE', .062, YEL, 4, w0 - 4, world.FONT); b = Tag(c, 'A DAY', .062, YEL, w0, font=world.FONT); f1 = int((19.02 - t0) * FPS) + 22; N = []
     for i in range(25): v = round(100000 * i / 24, -2); L = fx.label(f'{int(v):,}', .078, WHT, font=world.FONT); N.append(L)
     bpy.context.view_layer.update(); wide = N[-1].dimensions.x
-    fill = lamp((0, -3.4, z + .6), (0, 0, z), 1.6, 26, (.80, .88, 1))
+    fill = lamp((0, -3.4, z + .6), (0, 0, z), 1.6, 40, (.72, .84, 1))
     for f in range(0, n + 2):
-        t = t0 + (f - 1) / FPS; u = f / n; thump(P, f, t, 1.15); breathe(P, f, t, .3, .010); c.key(f, (-.42 + .84 * ease(u), -1.72 + .22 * u, z + .03), (0, 0, z + .115), roll=1.5 - 3 * u, focus=(0, -.1, z), shake=.015); at_cam(c, a, f, .13, .66, 1.4); at_cam(c, b, f, .20, .38, 1.4); i = min(24, max(0, round(24 * ease(f, w0, f1)))); pop = min(1, max(0, (f - w0 + 1) / 4))
+        t = t0 + (f - 1) / FPS; u = f / n; thump(P, f, t, 1.15); breathe(P, f, t, .3, .010); c.key(f, (-.42 + .84 * ease(u), -1.72 + .22 * u, z + .03), (0, 0, z + .137), roll=1.5 - 3 * u, focus=(0, -.1, z), shake=.015); at_cam(c, a, f, .13, .66, 1.4); at_cam(c, b, f, .20, .38, 1.4); i = min(24, max(0, round(24 * ease(f, w0, f1)))); pop = min(1, max(0, (f - w0 + 1) / 4))
         for j, L in enumerate(N):
             for q in (L, *L.children): q.hide_render = j != i or f < w0; q.keyframe_insert('hide_render', frame=f)
             if abs(j - i) < 2: L.location = c.now @ V((0, .39 * 36 / 38 * 1.4, -1.4)); L.rotation_quaternion = c.o.rotation_quaternion.copy(); L.scale = (max(pop, .01) * .70 * 36 / 38 * 1.4 * 9 / 16 / wide,) * 3; [L.keyframe_insert(q, frame=f) for q in ('location', 'rotation_quaternion', 'scale')]
@@ -247,19 +254,19 @@ def s10_meadow(*a, **k):
 
 
 def h8a(n):   # head, neck and chest from the side: brain, nerves, heart
-    sky('qwantani_mid_morning_puresky', az=-120, strength=1., sun=4.2); h = s10_meadow(6, 40, (0, 0), 12, 30000); P = Person('dan'); e = V(P.body['eye']); k = 1 / P.body['hs']; M = P.body.matrix_world; at = lambda p: M @ (e + (V(p) - V((0, -.1245, .7284))) * k); bpy.context.view_layer.update(); hd, nk = at((0, -.040, .790)), at((0, -.020, .640))
-    P = standing(h, [('head', hd, (.105, .135, .088)), ('neck02', nk, (.062, .075, .12))], math.radians(38), P); [setattr(o, 'hide_render', True) for o in P.obs if o.type == 'CURVES']; hp = P.heart; loc = lambda p: V(p) - hp; Hh = P.H; B = body.brain(loc(at((0, -.042, .782)))); P.W.hold(B)
+    sky('qwantani_mid_morning_puresky', az=-120, strength=1., sun=4.2); h = s10_meadow(6, 40, (0, 0), 12, 30000); P = Person('dan'); e = V(P.body['eye']); k = 1 / P.body['hs']; M = P.body.matrix_world; at = lambda p: M @ (e + (V(p) - V((0, -.1245, .7284))) * k); bpy.context.view_layer.update(); hd, nk = at((0, -.030, .846)), at((0, -.030, .640))
+    chest(P); P = standing(h, [('head', hd, (.115, .150, .088)), ('neck02', nk, (.048, .075, .105)), ('spine01', V((0, P.f + .035, P.heart.z + .165)), (.044, .085, .115))], math.radians(38), P, gap=(.085, .24)); [setattr(o, 'hide_render', True) for o in P.obs if o.type == 'CURVES']; hp = P.heart; loc = lambda p: V(p) - hp; Hh = P.H; B = body.brain(loc(at((0, -.018, .797))), .124, .150, .108); P.W.hold(B)
     stem = body.nerve('stem', [loc(at(p)) for p in ((0, -.020, .745), (0, -.010, .710), (0, .002, .660))] + [loc((0, P.b - .055, hp.z + .16)), loc((0, P.b - .045, hp.z - .10))], [.012, .010, .0085, .0075, .007], body.wet('cord', (.85, .66, .50), .4, .2, .3)); P.W.hold(stem); T = []
     for sx in (-1, 1):
-        top = body.smooth_line([loc(at((sx * .010, -.012, .715))), loc(at((sx * .030, -.030, .655))), loc((sx * .030, P.f + .080, hp.z + .20)), V((sx * .022 - .01, .012, .095)), Hh.front(-.020 + sx * .014, .045) + V((0, .004, 0)), Hh.front(-.030 + sx * .012, .018)]); T.append((top, 0, 1, .0030, .0022))
-    o, kw = body.cords('nerves', T, (1, .70, .16), .55, .30, 14); P.W.hold(o); c = Cam(50, 5.6); t0 = T0['h8a']; z = hp.z + h(0, 0); tag = Tag(c, 'NERVES', .066, YEL, 9, font=world.FONT)
+        top = body.smooth_line([loc(at((sx * .010, -.012, .715))), loc(at((sx * .021, -.042, .655))), loc((sx * .021, P.f + .052, hp.z + .205)), loc((sx * .020, P.f + .044, hp.z + .13)), V((sx * .020 - .008, -.030, .075)), Hh.front(-.020 + sx * .014, .045) + V((0, .004, 0)), Hh.front(-.030 + sx * .012, .018)]); T.append((top, 0, 1, .0042, .0030))
+    o, kw = body.cords('nerves', T, (1, .62, .10), .5, .30, 6); P.W.hold(o); c = Cam(53, 6); t0 = T0['h8a']; z = hp.z + h(0, 0); tag = Tag(c, 'NERVES', .066, YEL, 9, font=world.FONT)
     for f in range(0, n + 2):
-        t = t0 + (f - 1) / FPS; u = f / n; thump(P, f, t); fr = ((t - t0) / .85 + .1) % 1.35 - .05; kw(f, fr); c.key(f, (.62 - .30 * ease(u), -1.72 + .12 * u, z + .20), (0, 0, z + .130), roll=-2 + 3 * u, focus=(0, -.05, z + .1), shake=.012); at_cam(c, tag, f, .47, .42, 1.55, -.26)
+        t = t0 + (f - 1) / FPS; u = f / n; thump(P, f, t); fr = ((t - t0) / .85 + .1) % 1.35 - .05; kw(f, fr); c.key(f, (.62 - .30 * ease(u), -1.72 + .12 * u, z + .20), (0, 0, z + .138), roll=-2 + 3 * u, focus=(0, -.05, z + .1), shake=.012); at_cam(c, tag, f, .085, .56, 1.45)
     haze(dist=2600); done(.3, .14)
 
 
 def h8b(n):   # resting in the grass: slow
-    sky('qwantani_mid_morning_puresky', az=-160, strength=1.05, sun=4.4, elev=48); h0 = s10_meadow(7, 40, (0, 0), 7, 42000, clear=(-.92, .92, -1.68, .84)); top = h0(0, 0) + .11; P = chest(Person('dan')); P.face(eyeBlinkLeft=1, eyeBlinkRight=1); d = dict(DOWN); d.update({'upperarm01.R': (-.42, .05, -1), 'lowerarm01.R': (-.25, -.02, -1), 'upperarm01.L': (.42, .05, -1), 'lowerarm01.L': (.25, -.02, -1)}); lie(P, top, d, 6, (0, 0, -14)); see_through(P)
+    sky('qwantani_mid_morning_puresky', az=-160, strength=1.05, sun=4.4, elev=48); h0 = s10_meadow(7, 40, (0, 0), 7, 42000, clear=(-.92, .92, -1.68, .84)); top = h0(0, 0) + .11; P = chest(Person('dan')); P.face(eyeBlinkLeft=1, eyeBlinkRight=1); d = dict(DOWN); d.update({'upperarm01.R': (-.42, .05, -1), 'lowerarm01.R': (-.25, -.02, -1), 'upperarm01.L': (.42, .05, -1), 'lowerarm01.L': (.25, -.02, -1)}); lie(P, top, d, 6, (0, 0, -14)); see_through(P, low=.035)
     X = lambda x, y: top - .012 + .010 * noise.fractal(V((x * 3.2, y * 2.6, 4)), 1, 2, 4) + .012 * noise.noise(V((x * 9, y * 1.7, 9))) * ease(abs(x), .2, .5) - .05 * ease(max(abs(x) - .78, abs(y + .42) - 1.12), 0, .09)
     m = cloth('plaid', (.92, .90, .84), 'rough_linen', .5, .002); g = G(m.node_tree); p = principled(m); pos = g.n('ShaderNodeNewGeometry').outputs['Position']; q = g.n('ShaderNodeSeparateXYZ'); g.put(q.inputs[0], pos); src = p.inputs['Base Color'].links[0].from_socket
     for ax in (0, 1): st = g.math('GREATER_THAN', g.math('FRACT', g.math('MULTIPLY', q.outputs[ax], 6.)), .5); src = g.mix(g.math('MULTIPLY', st, .72), src, (.60, .055, .045, 1), 'MULTIPLY')
@@ -270,8 +277,8 @@ def h8b(n):   # resting in the grass: slow
 
 def h8c(n):   # sprinting: fast
     from run200 import runner, go
-    sky(az=-48); world.highway(-420, 200, 4, (-120, 40), (-120, 40)); P, k = runner(wind=.8, power=None); P.fast(False); chest(P); see_through(P); P.fast(True); u0 = .15; y = go(P, k, n, k.speed, 1 / k.period, u0=u0, lean=9); low = lambda j, u: k.X[int(k.a + u % 1 * k.p), k.ix[j + 'ToeBase'], 2]; print('STEPS', round(k.speed, 2), 'm/s, feet land at frames', sorted(f for j in ('Left', 'Right') for fl in [min(low(j, i / 60) for i in range(60)) + .03] for f in range(1, n + 1) if low(j, u0 + f / FPS / k.period) < fl <= low(j, u0 + (f - 1) / FPS / k.period)), flush=True); c = Cam(35, 3.5); t0 = T0['h8c']; tag = Tag(c, 'FASTER', .070, YEL, 3, font=world.FONT)
-    for f in range(0, n + 2): t = t0 + (f - 1) / FPS; u = f / n; thump(P, f, t, 1.1); c.key(f, (.62 - .25 * u, y(f) - 1.95 + .15 * u, 1.30), (0, y(f), 1.30), roll=-3 + 3 * u, focus=(0, y(f) - .1, 1.35), shake=.05); at_cam(c, tag, f, .11, .64, 1.6)
+    sky(az=-48); world.highway(-420, 200, 4, (-120, 40), (-120, 40)); P, k = runner(wind=.8, power=None); P.fast(False); chest(P); see_through(P, glow=.12); P.fast(True); u0 = .15; q = 1.25; k.period /= q; y = go(P, k, n, k.speed * q, 1 / k.period, u0=u0, lean=9); low = lambda j, u: k.X[int(k.a + u % 1 * k.p), k.ix[j + 'ToeBase'], 2]; print('STEPS', round(k.speed * q, 2), 'm/s, feet land at frames', sorted(f for j in ('Left', 'Right') for fl in [min(low(j, i / 60) for i in range(60)) + .03] for f in range(1, n + 1) if low(j, u0 + f / FPS / k.period) < fl <= low(j, u0 + (f - 1) / FPS / k.period)), flush=True); c = Cam(35, 3.5); t0 = T0['h8c']; tag = Tag(c, 'FASTER', .070, YEL, 3, font=world.FONT)
+    for f in range(0, n + 2): t = t0 + (f - 1) / FPS; u = f / n; thump(P, f, t, 1.1); c.key(f, (.62 - .25 * u, y(f) - 1.95 + .15 * u, 1.30), (0, y(f), 1.33), roll=-3 + 3 * u, focus=(0, y(f) - .1, 1.35), shake=.05); at_cam(c, tag, f, .09, .58, 1.6)
     P.fast(False); haze(dist=2600); done(.25, .12)
 
 
@@ -282,10 +289,13 @@ def mound():
 
 
 def h9(n):   # operating light, clean cloth, scissors: the nerves to the heart are cut
-    sky('surgery', az=60, strength=.42, sun=0); t0 = T0['h9']; blue = cloth('surgical', (.10, .34, .52), 'cotton_jersey', .22, .0006); drape('theatre', blue, .004); z = .262; H = body.Heart(); H.o.rotation_euler = math.radians(-68), 0, 0; H.o.location = 0, .005, z + .010; C = V(H.o.location)
+    sky('surgery', az=60, strength=.42, sun=0); t0 = T0['h9']; blue = cloth('surgical', (.10, .34, .52), 'cotton_jersey', .22, .0006); drape('theatre', blue, .004, .007); z = .262; H = body.Heart(); H.o.rotation_euler = math.radians(-68), 0, 0; H.o.location = 0, .005, z + .010; C = V(H.o.location)
     N = 72; hem = [((.105 + .0045 * math.cos(q)) * math.cos(a), .010 + (.125 + .0045 * math.cos(q)) * math.sin(a), z + .014 + .0045 * math.sin(q) + .0012 * noise.noise(V((3 * math.cos(a), 3 * math.sin(a), 1)))) for a in [6.2832 * i / 120 for i in range(120)] for q in [6.2832 * j / 10 for j in range(10)]]; mesh('hem', hem, [(i * 10 + j, (i + 1) % 120 * 10 + j, (i + 1) % 120 * 10 + (j + 1) % 10, i * 10 + (j + 1) % 10) for i in range(120) for j in range(10)], blue, True)
-    v = [((.104 - .018 * j / 8) * math.cos(6.2832 * i / N), .010 + (.124 - .021 * j / 8) * math.sin(6.2832 * i / N), z + .008 - .010 * j) for j in range(9) for i in range(N)]; mesh('rim', v, [(j * N + i, j * N + (i + 1) % N, (j + 1) * N + (i + 1) % N, (j + 1) * N + i) for j in range(8) for i in range(N)], body.wet('inner', (.34, .035, .025), .3, .3, .6, .4, 60), True)
-    mesh('floor', [(-.3, -.3, z - .05), (.3, -.3, z - .05), (.3, .3, z - .05), (-.3, .3, z - .05)], [(0, 1, 2, 3)], body.wet('deep', (.16, .012, .010), .3, .3, .6, .5, 40)); steel = mat('steel', (.72, .74, .77), .20, 1.); g = G(steel.node_tree); g.put(principled(steel).inputs['Roughness'], g.math('MULTIPLY_ADD', g.noise(g.n('ShaderNodeTexCoord').outputs['Object'], 14, 5).outputs[0], .22, .12))
+    v = []   # one soft bowl of wet tissue with folds that run down into the depth
+    for j in range(41):
+        for i in range(N * 2): a = 6.2832 * i / N / 2; u = j / 40; r = (1 - u ** 3.2) ** .5; q = 1 + .05 * noise.noise(V((2.2 * math.cos(a), 2.2 * math.sin(a), u * 1.5))) * ease(u, .05, .4) + .022 * math.sin(a * 11 + 5 * noise.noise(V((math.cos(a), math.sin(a), 3)))) * ease(u, .05, .3); v.append((.106 * r * q * math.cos(a), .010 + .126 * r * q * math.sin(a), z + .010 - .075 * u + .006 * noise.noise(V((14 * r * math.cos(a), 14 * r * math.sin(a), 2))) * u))
+    flesh = body.wet('inner', (.40, .040, .030), .36, .3, .5, .6, 70, .5); g = G(flesh.node_tree); p = principled(flesh); src = p.inputs['Base Color'].links[0].from_socket; g.put(p.inputs['Base Color'], g.mix(g.smooth(g.noise(g.n('ShaderNodeTexCoord').outputs['Object'], 32, 5, .6).outputs[0], .52, .74), src, (.62, .30, .13, 1)))
+    mesh('rim', v, [(j * N * 2 + i, j * N * 2 + (i + 1) % (N * 2), (j + 1) * N * 2 + (i + 1) % (N * 2), (j + 1) * N * 2 + i) for j in range(40) for i in range(N * 2)], flesh, True); steel = mat('steel', (.72, .74, .77), .20, 1.); g = G(steel.node_tree); g.put(principled(steel).inputs['Roughness'], g.math('MULTIPLY_ADD', g.noise(g.n('ShaderNodeTexCoord').outputs['Object'], 14, 5).outputs[0], .22, .12))
     cut = V((.004, .108, z + .062)); m = body.wet('nerve', (.95, .50, .05), .34, .25, .5, .3, 200); principled(m).inputs['Emission Color'].default_value = (1, .45, .03, 1); principled(m).inputs['Emission Strength'].default_value = .18; hit = int((27.45 - t0) * FPS); halves = []
     bpy.context.view_layer.update()
     for i, dx in enumerate((-.020, -.006, .009)):
@@ -293,7 +303,7 @@ def h9(n):   # operating light, clean cloth, scissors: the nerves to the heart a
         for p0, sg in ((a, 1), (e, -1)):
             w_ = lambda k: V((.006 * math.sin(5 * k + i * 2 + sg), 0, .003 * math.cos(4 * k + i))); pts = [p0, p0.lerp(q, .22) + up * .55 + w_(1), p0.lerp(q, .45) + up * .9 + w_(2), p0.lerp(q, .72) + up * .7 + w_(3), q]; o = body.nerve('nerve', pts, [.0010, .0019, .0023, .0022, .0021], m); sp = o.data.splines[0]; o.data.use_fill_caps = True; d = (p0 - q).normalized(); halves.append((sp, [V(x) for x in pts], d, i))
     parts = [body.plain('scissors_b', d_) for d_ in ('^[23]_', '^[13]_', '^[12]_')]; piv = None; S = link(bpy.data.objects.new('scissors', None)); K = .19 / 5.06; P0 = V((.287, 0, .24)); blades = []
-    for o, sg in zip(parts, (-1, 1, 0)): o.data.materials.append(steel); o.data.transform(Matrix.Scale(K, 4) @ Matrix.Translation(-P0)); o.parent = S; blades.append((o, sg))
+    for o, sg in zip(parts, (-1, 1, 0)): o.rotation_mode = 'XYZ'; o.rotation_euler = 0, 0, 0; o.data.materials.append(steel); o.data.transform(Matrix.Scale(K, 4) @ Matrix.Translation(-P0)); o.parent = S; blades.append((o, sg))
     lamp((-.35, -.25, 1.25), (0, .03, z), .34, 23, (1, .97, .92)); lamp((.55, .45, 1.0), (0, .03, z), .28, 13, (.92, .96, 1)); lamp((.1, -.9, .6), (0, 0, z), .5, 6, (.85, .92, 1)); c = Cam(50, 11, (.01, 100)); tag = Tag(c, 'NERVES', .056, YEL, 14, font=world.FONT)
     for f in range(0, n + 2):
         t = t0 + (f - 1) / FPS; u = f / n; H.beat(f, t, BEATS); r = ease(f, hit, hit + 5); wob = math.exp(-max(f - hit, 0) / 6) * math.sin(max(f - hit, 0) * 1.5)
@@ -327,7 +337,7 @@ def monitor(at, turn, n, t0, bpm=92, size=(.40, .30)):
 def h10(n):   # weeks later: the new heart beats by itself, faster than before
     sky('hospital_room_2', az=60, strength=.80, sun=0); P, top = patient(); t0 = T0['h10']; bed = join(glb('icubed'), 'icubed'); c0 = coords(bed); lo, hi = c0.min(0), c0.max(0); k = 2.22 / (hi[1] - lo[1]); bed.data.transform(Matrix.Translation((0, -.42, 0)) @ Matrix.Rotation(BED_TURN, 4, 'Z') @ Matrix.Scale(k, 4) @ Matrix.Translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]))); bed.data.materials.clear(); bed.data.materials.append(mat('enamel', (.80, .82, .83), .35, 0, .3)); at = bed.data.attributes.get('custom_normal'); bed.data.attributes.remove(at) if at else None; bed.data.shade_smooth(); c1 = coords(bed); q = c1[(abs(c1[:, 0]) < .1) & (abs(c1[:, 1] + .5) < .3)]; print('BED', c1.min(0).round(3), c1.max(0).round(3), 'lying height', round(float(q[:, 2].max()), 3), flush=True)
     bedsheet(P, top, .88, tint=(.93, .94, .95), thick=.10); p = body.fit(body.plain('pillow'), .62, .42, .16, (0, .42, top + .055)); p.data.materials.append(cloth('pillow', (.95, .96, .97), 'cotton_jersey', .30, .0008)); dent(p, P, .003, 4)
-    drape('ward', cloth('blanket', (.22, .50, .60), 'rough_linen', .5, .0014), .010); see_through(P); mesh('floor', [(-6, -6, 0), (6, -6, 0), (6, 6, 0), (-6, 6, 0)], [(0, 1, 2, 3)], ground('lino', 'laminate_floor_02', 1.7, (.62, .80, .86), .10, .001, .7)); mesh('wall', [(-6, 1.9, 0), (6, 1.9, 0), (6, 1.9, 3.2), (-6, 1.9, 3.2)], [(0, 1, 2, 3)], ground('wall', 'painted_plaster_wall', 1.8, (.70, .84, .86), .06, .003)); boxes('rail', [((0, 1.87, .95), (12, .05, .16))], ground('rail', 'oak_veneer_01', 1.1, (.95, .82, .66), .12, .002, .8), .01); km, mon = monitor((.49, .50, top + .46), math.radians(-14), n, t0); steel = mat('pole', (.75, .77, .8), .3, .9); tube('pole', (.50, .58, .05), (.50, .58, top + .46), .018, steel); boxes('foot', [((.50, .58, .05), (.45, .06, .04)), ((.50, .58, .05), (.06, .45, .04))], steel, .01)
+    drape('ward', cloth('blanket', (.30, .50, .56), 'rough_linen', .5, .0014), .010); see_through(P, low=.065); mesh('floor', [(-6, -6, 0), (6, -6, 0), (6, 6, 0), (-6, 6, 0)], [(0, 1, 2, 3)], ground('lino', 'laminate_floor_02', 1.7, (.62, .80, .86), .10, .001, .7)); mesh('wall', [(-6, 1.9, 0), (6, 1.9, 0), (6, 1.9, 3.2), (-6, 1.9, 3.2)], [(0, 1, 2, 3)], ground('wall', 'painted_plaster_wall', 1.8, (1.25, 1.45, 1.45), .06, .003)); boxes('rail', [((0, 1.87, .95), (12, .05, .16))], ground('rail', 'oak_veneer_01', 1.1, (.95, .82, .66), .12, .002, .8), .01); km, mon = monitor((.49, .50, top + .46), math.radians(-14), n, t0); steel = mat('pole', (.75, .77, .8), .3, .9); tube('pole', (.50, .58, .05), (.50, .58, top + .46), .018, steel); boxes('foot', [((.50, .58, .05), (.45, .06, .04)), ((.50, .58, .05), (.06, .45, .04))], steel, .01)
     lamp((-1.5, -1.0, 2.7), (0, 0, top), 1.1, 36, (1, .96, .90)); lamp((1.6, -1.2, 2.3), (0, 0, top), 1.0, 14, (.86, .94, 1)); c = Cam(33, 4.5, (.02, 200)); H = V((0, 0, P.hz))
     for f in range(0, n + 2): t = t0 + (f - 1) / FPS; u = ease(f / n); thump(P, f, t, 1.15); breathe(P, f, t, .27); km(f); c.key(f, H + V((-.52 + .24 * u, -.98 + .12 * u, .98 - .06 * u)), H + V((.12 - .03 * u, .16 - .01 * u, .06)), roll=2 - 3 * u, focus=H + V((0, 0, .05)), shake=.012)
     done(.25, .12)
