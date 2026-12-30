@@ -385,7 +385,7 @@ def a7(n):   # one bite in the hand, a mountain of food behind him
     for i, (x, y, s_, a) in enumerate(((.2, 8.6, 1., .4), (9.3, 13.5, 1.1, 2.), (-9.8, 9.2, .95, 4.))): o = bl if i == 0 else link(bl.copy()); o.location = x, y, 2.05 * s_; o.scale = (s_,) * 3; o.rotation_euler = .25, .2, a
     ck = join(glb('berrycake'), 'tart')
     for sl in ck.material_slots:
-        for x in sl.material.node_tree.nodes:   # this scan is darker than fresh fruit
+        for x in list(sl.material.node_tree.nodes):   # this scan is darker than fresh fruit
             for b in [q for q in x.inputs if q.type == 'RGBA' and q.links and q.links[0].from_node.type == 'TEX_IMAGE' and q.name in ('Base Color', 'Color')]: g = G(sl.material.node_tree); g.put(b, g.vmath('MULTIPLY', b.links[0].from_socket, (2.6, 2.0, 2.4)))
     lo, hi = coords(ck).min(0), coords(ck).max(0); ck.data.transform(Matrix.Scale(K, 4) @ Matrix.Translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]))); ck.location = 3, 33, 0; big('croissant', (-34, 52, 0), .5); big('strawberry_chocolate_cake', (52, 74, 0), .3); lamp((-8, 14, 40), (3, 33, 14), 14, 8e4, (1, .97, .92)); c = up(Cam(33, .7), 0.08)
     for f in range(0, n + 2):
