@@ -227,7 +227,9 @@ Line 1: a title of 3 to 6 words, no full stop. Line 2: the rule and the closing 
    to read, a line whose person or object is not on screen, two shots in a row that look the same. Fix the shot (other spot,
    closer `cam`, other place), never the library.
 4. `python3 bloxtown-engine/precheck.py --scene $D` must end with `PASS scene`. Fix every reason it lists (it also checks
-   the variety floor). A pass does not prove the picture: a cut head can slip through, so step 3 stays mandatory.
+   the variety floor). A `placement: …` line (someone inside another or inside furniture, a thing floating or not in the
+   hand, a face covered) blocks publishing too: the library moves people and things apart by itself, so change that shot
+   (other spot, fewer people in it, a smaller prop). A pass does not prove the picture: a cut head can slip through, so step 3 stays mandatory.
 5. At most 5 fix rounds. Still wrong = failed day.
 Never run `make.sh`, a full render or `qwen_adam.py` yourself.
 

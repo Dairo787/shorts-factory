@@ -29,7 +29,7 @@ const POSE = {
   stand: { aRz: -.08, aLz: .08, eR: -.12, eL: -.12 }, proud: { aRz: -.55, aLz: .55, eR: -1.5, eL: -1.5, aRx: .25, aLx: .25, wx: -.12, nx: -.08 },
   crossed: { aRx: -.62, aLx: -.98, eR: -1.55, eL: -1.15, aRz: .5, aLz: -.5, wx: -.08 },
   drive: { lR: -1.5, lL: -1.5, kR: 1.2, kL: 1.2, aRx: -1.15, aLx: -1.15, eR: -.45, eL: -.45, aRz: .25, aLz: -.25 },
-  cheer: { aRz: -2.75, aLz: 2.75, eR: -.2, eL: -.2, wx: -.1, nx: -.2 }, gasp: { aRx: -1.1, aRz: -.3, eR: -1.45, aLx: -1.1, aLz: .3, eL: -1.45, wx: -.12, nx: .05 },
+  cheer: { aRz: -2.75, aLz: 2.75, eR: -.2, eL: -.2, wx: -.1, nx: -.2 }, gasp: { aRx: -.8, aRz: -.3, eR: -1.45, aLx: -.8, aLz: .3, eL: -1.45, wx: -.12, nx: .05 },
   slump: { nx: .5, wx: .25, aRx: .1, aLx: .1, aRz: -.04, aLz: .04 }, carry: { aRx: -1.15, aLx: -1.15, eR: -.45, eL: -.45, aRz: .2, aLz: -.2 },
   pushLow: { aRx: -1.5, aLx: -1.5, eR: -.15, eL: -.15, wx: .28, nx: -.1, lR: -.5, kR: .55, lL: .75, kL: .25 } };
 const gait = (dist, run = 1, lean = .26) => { const ph = dist / (run ? 5.2 : 3.6) * TAU, s = Math.sin(ph), c = Math.cos(ph), sw = run ? .95 : .62;
