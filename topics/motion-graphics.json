@@ -1075,6 +1075,26 @@
      "at": "2026-12-29T14:34:14+00:00",
      "status": "unused",
      "note": "returned for variety: the last two videos were car topics; kept for a later run"
+    },
+    {
+     "at": "2026-12-30T14:33:50+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T14:34:02+00:00",
+     "status": "unused",
+     "note": "returned for variety: the last video was a car topic; kept for a later run"
+    },
+    {
+     "at": "2026-12-30T14:34:03+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T14:34:11+00:00",
+     "status": "unused",
+     "note": "returned for variety: the last video was a car topic; kept for a later run"
     }
    ]
   },
@@ -1107,6 +1127,21 @@
      "at": "2026-12-29T14:34:14+00:00",
      "status": "unused",
      "note": "returned for variety: the last two videos were car topics; kept for a later run"
+    },
+    {
+     "at": "2026-12-30T14:34:03+00:00",
+     "status": "unused",
+     "note": "returned for variety: the last video was a car topic; kept for a later run"
+    },
+    {
+     "at": "2026-12-30T14:34:03+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T14:34:11+00:00",
+     "status": "unused",
+     "note": "returned for variety: the last video was a car topic; kept for a later run"
     }
    ]
   },
@@ -1116,7 +1151,7 @@
    "idea": "Show the short steps for clearing corners, using a dustpan correctly, and moving debris into one pile before collection. The payoff is a cleaner room with less mess pushed around.",
    "hook": "A messy kitchen floor with crumbs gathered into one neat line.",
    "subarea": "home and cleaning",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-28T13:28:46+00:00",
    "source": {
     "provider": "openai",
@@ -1139,6 +1174,16 @@
      "at": "2026-12-29T14:34:14+00:00",
      "status": "unused",
      "note": "returned: 0036 (unclog a sink) chosen as the more useful home topic; kept for a later run"
+    },
+    {
+     "at": "2026-12-30T14:34:11+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T14:43:16+00:00",
+     "status": "in_production",
+     "note": "video sweep-a-floor"
     }
    ]
   },
