@@ -1895,7 +1895,7 @@
    "idea": "One kid looks through his window and sees his own family walking outside.",
    "hook": "In this town, Nobody Is Allowed Outside After Midnight.",
    "subarea": "mystery and unexpected situations",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1906,6 +1906,16 @@
      "at": "2026-12-24T15:26:47+00:00",
      "status": "unused",
      "note": "added from batch owner-2026-12-24"
+    },
+    {
+     "at": "2026-12-30T18:14:18+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T18:28:43+00:00",
+     "status": "in_production",
+     "note": "video midnight-party"
     }
    ]
   },
