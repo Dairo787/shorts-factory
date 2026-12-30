@@ -1,0 +1,482 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 4,
+ "takes": [
+  {
+   "dur": 61.607,
+   "wps": 4.27,
+   "wer": 0.007,
+   "gap": 0.68,
+   "runon": [
+    "town hall board. My best",
+    "my dad's binoculars. They walked",
+    "eating ice cream. Through the",
+    "one tall grown-up. At midnight,",
+    "board stayed dark. We even",
+    "had no idea. Then Leo",
+    "on the board. In the",
+    "about the party. That night,",
+    "their ice cream. Now the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.7699999999999996,
+   "heard": "In this town, nobody is allowed outside after midnight. Step out one minute late and boom, your name lights up on the town hallboard. My best friend Leo went out once for his ball, and his name stayed up there for a week. Last night, I woke up at two and looked out my window. My mom, my dad and my grandma were walking down the street in their pajamas. From my window, I could see the board, but their names never lit up. So the next night, I watched them with my dad's binoculars. They walked into the park where every grown -up in town was dancing and eating ice cream. Through the binoculars I read the mayor's sign on the gate and it said grown -ups only the board cannot see tall people So Leo slept over sat on my shoulders under my dad's long coat and we looked like one tall grown -up at midnight We walked right out the door and the board stayed dark We even danced with my mom and she had no idea Then Leo sneezed and fell off my shoulders and right away our names lit up on the board in the morning Every kid at school asked why we were out So we told them about the party that night every kid in town came to the park and the grown -ups had to share their ice cream Now, the board shows so many names that Mayor Bell finally switched it off. So tell me, what would you do if you saw your family outside after midnight?",
+   "seed": 1000,
+   "gen_s": 352.3,
+   "rtf": 5.72,
+   "tempo": 0.92,
+   "duration": 68.0,
+   "faults": [
+    "sentences run together: 'idea. Then' at 47.0 s, pause 0 ms (min 30)",
+    "sentences run together: 'board. In' at 51.39 s, pause 0 ms (min 30)",
+    "sentences run together: 'party. That' at 55.26 s, pause 0 ms (min 30)",
+    "sentences run together: 'cream. Now' at 59.26 s, pause 20 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 64.291,
+   "wps": 4.09,
+   "wer": 0.004,
+   "gap": 0.72,
+   "runon": [
+    "eating ice cream. Through the",
+    "one tall grown-up. At midnight,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.64,
+   "heard": "In this town, nobody is allowed outside after midnight. Step out one minute late, and boom, your name lights up on the town hall board. My best friend Leo went out once for his ball, and his name stayed up there for a week. Last night I woke up at two, and looked out my window, my mom. My dad and my grandma were walking down the street in their pajamas. From my window I could see the board, but their names never lit up. So the next night, I watched them with my dad's binoculars. They walked into the park where every grown up in town was dancing and eating ice cream. Through the binoculars, I read the mayor's sign on the gate, and it said grown -ups only, the board cannot see tall people. So Leo slept over, sat on my shoulders under my dad's long coat, and we looked like one tall grown -up at midnight, we walked right out the door, and the board stayed dark. We even danced with my mom and she had no idea, then Leo sneezed and fell off my shoulders, and right away our names lit up on the board. In the morning, every kid at school asked why we were out, so we told them about the party. party. That night, every kid in town came to the park, and the grown -ups had to share their ice cream. Now the board shows so many names that Mayor Bell finally switched it off. So tell me, what would you do if you saw your family outside after midnight?",
+   "seed": 1001,
+   "gen_s": 594.0,
+   "rtf": 9.24,
+   "tempo": 0.92,
+   "duration": 70.91,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 68.399,
+   "wps": 3.85,
+   "wer": 0.007,
+   "gap": 0.84,
+   "runon": [
+    "town hall board. My best",
+    "my dad's binoculars. They walked",
+    "eating ice cream. Through the",
+    "see tall people. So Leo",
+    "one tall grown-up. At midnight,",
+    "board stayed dark. We even",
+    "had no idea. Then Leo",
+    "on the board. In the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.4699999999999998,
+   "heard": "In this town, nobody is allowed outside after midnight. Step out one minute late, and boom, your name lights up on the town hallboard. My best friend Leo went out once for his ball, and his name stayed up there for a week. Last night, I woke up at two and looked out my window. My mom, my dad, and my grandma were walking down the street in their pajamas. From my window, I could see the board, but their names never lit up. So the next night, I watched them with my dad's binoculars. They walked into the park where every grown -up in town was dancing and eating ice cream. Through the binoculars, I read the mayor's sign on the gate and it said grown -ups only the board cannot see tall people So Leo slept over sat on my shoulders under my dad's long coat and we looked like one tall grown -up at midnight We walked right out the door and the board stayed dark We even danced with my mom and she had no idea then Leo sneezed and fell off my shoulders and right away Our names lit up on the board in the morning every kid at school asked why we were out So we told them about the party. That night, every kid in town came to the park, and the grown -ups had to share their ice cream. Now, the board shows so many names that Mayor Bell finally switched it off, so tell me, what would you do if you saw your family outside after midnight?",
+   "seed": 1002,
+   "gen_s": 448.2,
+   "rtf": 6.55,
+   "tempo": 0.967,
+   "duration": 71.72,
+   "faults": [
+    "sentences run together: 'cream. Through' at 29.82 s, pause 20 ms (min 30)",
+    "sentences run together: 'idea. Then' at 48.67 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'So Leo' at 37.31 s, 310 ms",
+    "hard pause inside a sentence: 'In the' at 53.94 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.616,
+   "wps": 4.2,
+   "wer": 0.011,
+   "gap": 0.66,
+   "runon": [
+    "town hall board. My best",
+    "eating ice cream. Through the",
+    "see tall people. So Leo",
+    "one tall grown-up. At midnight,",
+    "board stayed dark. We even",
+    "on the board. In the",
+    "about the party. That night,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.21,
+   "heard": "In this town, nobody is allowed outside after midnight. Step out one minute late, and boom, your name lights up on the town hallboard. My best friend Leo went out once for his ball, and his name stayed up there for a week. Last night, I woke up at 2 and looked out my window. My mom, my dad, and my grandma were walking down the street in their pajamas. From my window, I could see the board, but their names never lit up. So the next night, I watched them with my dad's binoculars. They walked into the park where every grown up in town was dancing and eating ice cream. Through the binoculars I read the mayor's sign on the gate and it said grown -ups only the board cannot see tall people So Leo slept over sat on my shoulders under my dad's long coat and we looked like one tall grown -up at midnight We walked right out the door and the board stayed dark We even danced with my mom and she had no idea Then Leo sneezed and fell off my shoulders and right away our names lit up on the board in the morning every kid at school Asked why we were out so we told them about the party that night every kid in town came to the park and the grown -ups Had to share their ice cream dream. Now the board shows so many names that Mayor Bell finally switched it off, so tell me, what would you do if you saw your family outside after midnight?",
+   "seed": 1003,
+   "gen_s": 558.0,
+   "rtf": 8.91,
+   "tempo": 0.92,
+   "duration": 69.09,
+   "faults": [
+    "hard pause inside a sentence: 'That night,' at 56.67 s, 360 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.684,
+   "wps": 4.33,
+   "wer": 0.015,
+   "gap": 0.64,
+   "runon": [
+    "town hall board. My best",
+    "see tall people. So Leo",
+    "one tall grown-up. At midnight,",
+    "board stayed dark. We even",
+    "had no idea. Then Leo",
+    "on the board. In the",
+    "about the party. That night,",
+    "their ice cream. Now the"
+   ],
+   "rushed_lines": [
+    3
+   ],
+   "flags": [],
+   "score": 2.8499999999999996,
+   "heard": "In this town, nobody's allowed outside after midnight. Step out one minute late, and boom, your name lights up on the town hallboard. My best friend Leo went out once for his ball, and his name stayed up there for a week. Last night, I woke up at two and looked out my window. My mom, my dad, and my grandma were walking down the street in their pajamas. From my window, I could see the board, but their names never lit up. So the next night, I watched them with my dad's binoculars. They walked into the park where every grown -up in town was dancing and eating ice cream. Through the binoculars, I read the mayor's sign on the gate, And it said grown -ups only the board cannot see tall people so Leo slept over sat on my shoulders under my dad's long coat And we looked like one tall grown -up at midnight We walked right out the door and the board stayed dark We even danced with my mom and she had no idea Then Leo sneezed and fell off my shoulders and right away our names lit up on the board in the morning every kid at school Asked why we were out so we told them about the party that night every kid in town came to the park And the grown -ups had to share their ice cream now the board shows so many names that mayor Bell finally switched it off. So tell me what would you do if you saw your family outside after midnight?",
+   "seed": 1004,
+   "gen_s": 437.2,
+   "rtf": 7.2,
+   "tempo": 0.92,
+   "duration": 66.99,
+   "faults": [
+    "sentences run together: 'idea. Then' at 44.74 s, pause 0 ms (min 30)",
+    "sentences run together: 'board. In' at 49.56 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'Then Leo' at 45.56 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.343,
+   "wps": 4.22,
+   "wer": 0.007,
+   "gap": 0.56,
+   "runon": [
+    "town hall board. My best",
+    "eating ice cream. Through the",
+    "see tall people. So Leo",
+    "one tall grown-up. At midnight,",
+    "board stayed dark. We even",
+    "had no idea. Then Leo",
+    "on the board. In the",
+    "about the party. That night,",
+    "their ice cream. Now the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.7699999999999996,
+   "heard": "In this town, nobody is allowed outside after midnight. Step out one minute late, and boom, your name lights up on the town hallboard. My best friend Leo went out once for his ball, and his name stayed up there for a week. Last night I woke up at two and looked out my window. My mom, my dad, and my grandma were walking down the street in their pajamas. From my window, I could see the board, but their names never lit up, so the next night I watched them with my dad's binoculars. They walked into the park where every grown up in town was dancing and eating ice cream. Through the binoculars I read the mayor's sign on the gate and it said grown -ups only the board cannot see tall people So Leo slept over sat on my shoulders under my dad's long coat and we looked like one tall grown -up at midnight We walked right out the door and the board stayed dark We even danced with my mom and she had no idea then Leo sneezed and fell off my shoulders and right away our names lit up on the Board in the morning every kid at school asked why we were out So we told them about the party that night every kid in town came to the park and the grown -ups had to share their ice cream Now, the board shows so many names that Mayor Bell finally switched it off. So tell me, what would you do if you saw your family outside after midnight?",
+   "seed": 1005,
+   "gen_s": 319.3,
+   "rtf": 5.12,
+   "tempo": 0.92,
+   "duration": 68.8,
+   "faults": [
+    "sentences run together: 'idea. Then' at 47.17 s, pause 0 ms (min 30)",
+    "sentences run together: 'board. In' at 51.39 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'We even' at 44.91 s, 330 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 63.382,
+   "wps": 4.15,
+   "wer": 0.011,
+   "gap": 0.7,
+   "runon": [
+    "outside after midnight. Step out",
+    "town hall board. My best",
+    "eating ice cream. Through the",
+    "one tall grown-up. At midnight,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.31,
+   "heard": "In this town, nobody is allowed outside after midnight step out one minute late and boom your name lights up on the town hallboard. My best friend Leo went out once for his ball and his name stayed up there for a week. Last night I woke up at 2 and looked out my window. My mom, my dad and my grandma were walking down the street in their pajamas. From my window I could see the board but their names never lit up. So the next night I watched them with my dad's binoculars. They walked into the park where every grown up in town was dancing and eating ice cream. through the binoculars, I read the mayor's sign on the gate and it said, grown -ups only, the board cannot see tall people. So Leo slept over, sat on my shoulders under my dad's long coat, and we looked like one tall grown -up. At midnight we walked right out the door, and the board stayed dark. We even danced with my mom and she had no idea. Then Leo sneezed and fell off my shoulders and right away our names lit up on the board. In the morning every kid at school asked why we were out, so we told them about the party. party. That night, every kid in town came to the park, and the grown -ups had to share their ice cream. Now the board shows so many names that Mayor Bell finally switched it off. So tell me, what would you do if you saw your family outside after midnight?",
+   "seed": 1006,
+   "gen_s": 532.1,
+   "rtf": 8.39,
+   "tempo": 0.92,
+   "duration": 69.93,
+   "faults": [
+    "sentences run together: 'midnight. Step' at 2.63 s, pause 0 ms (min 30)",
+    "sentences run together: 'cream. Through' at 28.67 s, pause 10 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 67.755,
+   "wps": 3.88,
+   "wer": 0.0,
+   "gap": 0.72,
+   "runon": [
+    "eating ice cream. Through the",
+    "one tall grown-up. At midnight,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6,
+   "heard": "In this town, nobody is allowed outside after midnight. Step out one minute late, and boom, your name lights up on the town hall board. My best friend Leo went out once for his ball, and his name stayed up there for a week. Last night I woke up at two and looked out my window. My mom, my dad, and my grandma were walking down the street in their pajamas. From my window I could see the board, but their names never lit up. So the next night I watched them with my dad's binoculars. They walked into the park where every grown -up in town was dancing and eating ice cream. Through the binoculars, I read the mayor's sign on the gate, and it said, grown -ups only, the board cannot see tall people, so Leo slept over, sat on my shoulders under my dad's long coat, and we looked like one tall grown -up. At midnight, we walked right out the door, and the board stayed dark. We even danced with my mom, and she had no idea. Then Leo sneezed and fell off my shoulders, and right away our names lit up on the board. In the morning, every kid at school asked why we were out, so we told them about the party. That night, every kid in town came to the park, and the grown -ups had to share their ice cream. Now the board shows so many names that Mayor Bell finally switched it off. So tell me, what would you do if you saw your family outside after midnight?",
+   "seed": 1007,
+   "gen_s": 577.6,
+   "rtf": 8.53,
+   "tempo": 0.958,
+   "duration": 71.72,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 66.174,
+   "wps": 3.97,
+   "wer": 0.007,
+   "gap": 0.56,
+   "runon": [
+    "town hall board. My best",
+    "my dad's binoculars. They walked",
+    "eating ice cream. Through the",
+    "one tall grown-up. At midnight,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.27,
+   "heard": "In this town, nobody is allowed outside after midnight. Step out one minute late, and boom, your name lights up on the town hallboard. My best friend Leo went out once for his ball, and his name stayed up there for a week. Last night, I woke up at two and looked out my window. My mom, my dad, and my grandma were walking down the street in their pajamas. From my window, I could see the board, but their names never lit up. So the next night, I watched them with my dad's binoculars. They walked into the park where every grown -up in town was dancing and eating ice cream. Through the binoculars, I read the mayor's sign on the gate, and it said, grown -ups only. The board cannot see tall people. So Leo slept over, sat on my shoulders, under my dad's long coat, and we looked like one tall grown -up. At midnight, we walked right out the door, and the board stayed dark. We even danced with my mom, and she had no idea. Then Leo sneezed and fell off my shoulders, and right away our names lit up on the board. In the morning, every kid at school asked why we were out, so we told them about the party. That night, every kid in town came to the park and the grown -ups had to share their ice cream. Now the board shows so many names that Mayor Bell finally switched it off. So tell me what would you do if you saw your family outside after midnight?",
+   "seed": 1008,
+   "gen_s": 597.3,
+   "rtf": 9.03,
+   "tempo": 0.936,
+   "duration": 71.71,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 67.94,
+   "wps": 3.87,
+   "wer": 0.015,
+   "gap": 0.66,
+   "runon": [
+    "town hall board. My best",
+    "eating ice cream. Through the",
+    "one tall grown-up. At midnight,",
+    "had no idea. Then Leo",
+    "about the party. That night,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.65,
+   "heard": "In this town, nobody is allowed outside after midnight. Step out one minute late, and boom, your name lights up on the town hallboard. My best friend Leo went out once for his ball, and his name stayed up there for a week. Last night I woke up at two and looked out my window. My mom, my dad, and my grandma were walking down the street in their pajamas. From my window, I could see the board, but their names never lit up. So the next night I watched them with my dad's binoculars. They walked into the park where every grown up in town was dancing and eating ice cream. Through the binoculars, I read the mayor sign on the gate, and it said grown -ups only. The board cannot see tall people. So Leo slept over, sat on my shoulders under my dad's long coat, and we looked like one tall grown -up. At midnight, we walked right out the door, and the board stayed dark. We even danced with my mom, and she had no idea that Leo sneezed and fell off my shoulders, and right away our names lit up on the board. In the morning, every kid at school asked why we were out, so we told them about the party. That night every kid in town came to the park and the grown -ups had to share their ice cream. Now the board shows so many names that Mayor Bell finally switched it off. So tell me what would you do if you saw your family outside after midnight?",
+   "seed": 1009,
+   "gen_s": 549.2,
+   "rtf": 8.08,
+   "tempo": 0.961,
+   "duration": 71.69,
+   "faults": [
+    "sentences run together: 'cream. Through' at 29.82 s, pause 10 ms (min 30)",
+    "sentences run together: 'idea. Then' at 49.53 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'That night,' at 59.6 s, 320 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.646,
+   "wps": 4.34,
+   "wer": 0.007,
+   "gap": 0.68,
+   "runon": [
+    "outside after midnight. Step out",
+    "town hall board. My best",
+    "for a week. Last night",
+    "out my window. My mom,",
+    "in their pajamas. From my",
+    "never lit up. So the",
+    "my dad's binoculars. They walked",
+    "eating ice cream. Through the",
+    "one tall grown-up. At midnight,",
+    "board stayed dark. We even",
+    "had no idea. Then Leo",
+    "on the board. In the",
+    "about the party. That night,",
+    "their ice cream. Now the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 4.2700000000000005,
+   "heard": "In this town nobody is allowed outside after midnight step out one minute late and boom your name lights up on the town hallboard My best friend Leo went out once for his ball and his name stayed up there for a week last night I woke up at two and looked out my window my mom my dad and my grandma were walking down the street in their pajamas from my window I could see the board but their names never lit up So the next night I watched them with my dad's binoculars They walked into the park where every grown -up in town was dancing and eating ice cream through the binoculars I read the mayor's sign on the gate and it said grown -ups only the board cannot see tall people So Leo slept over sat on my shoulders under my dad's long coat and we looked like one tall grown -up at midnight We walked right out the door and the board stayed dark We even danced with my mom and she had no idea then Leo sneezed and fell off my shoulders and right away Our names lit up on the board in the morning every kid at school asked why we were out So we told them about the party that night every kid in town came to the park and the grown -ups had to share their ice cream Now, the board shows so many names that Mayor Bell finally switched it off. So tell me, what would you do if you saw your family outside after midnight?",
+   "seed": 1010,
+   "gen_s": 479.0,
+   "rtf": 7.9,
+   "tempo": 0.92,
+   "duration": 66.95,
+   "faults": [
+    "sentences run together: 'midnight. Step' at 2.67 s, pause 0 ms (min 30)",
+    "sentences run together: 'window. My' at 14.56 s, pause 0 ms (min 30)",
+    "sentences run together: 'pajamas. From' at 18.24 s, pause 0 ms (min 30)",
+    "sentences run together: 'cream. Through' at 28.76 s, pause 20 ms (min 30)",
+    "sentences run together: 'idea. Then' at 45.65 s, pause 0 ms (min 30)",
+    "sentences run together: 'board. In' at 50.0 s, pause 0 ms (min 30)",
+    "sentences run together: 'party. That' at 54.04 s, pause 0 ms (min 30)",
+    "sentences run together: 'cream. Now' at 58.85 s, pause 20 ms (min 30)",
+    "hard pause inside a sentence: 'My best' at 7.78 s, 350 ms",
+    "hard pause inside a sentence: 'Through the' at 29.44 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 63.421,
+   "wps": 4.15,
+   "wer": 0.007,
+   "gap": 0.88,
+   "runon": [
+    "town hall board. My best",
+    "eating ice cream. Through the",
+    "see tall people. So Leo",
+    "one tall grown-up. At midnight,",
+    "board stayed dark. We even",
+    "had no idea. Then Leo",
+    "on the board. In the",
+    "about the party. That night,",
+    "their ice cream. Now the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.7699999999999996,
+   "heard": "In this town, nobody is allowed outside after midnight. Step out one minute late, and boom, your name lights up on the town hallboard. My best friend Leo went out once for his ball, and his name stayed up there for a week. Last night I woke up at 2, and looked out my window. My mom, my dad, and my grandma were walking down the street in their pajamas. From my window I could see the board. But their names never lit up. So the next night I watched them with my dad's binoculars. They walked into the park, where every grown up in town was dancing and eating ice cream. Through the binoculars I read the mayor's sign on the gate and it said grown -ups only the board cannot see tall people So Leo slept over sat on my shoulders under my dad's long coat and we looked like one tall grown -up at midnight We walked right out the door and the board stayed dark We even danced with my mom and she had no idea Then Leo sneezed and fell off my shoulders and right away our names lit up on the board in the morning every kid at school asked Why we were out so we told them about the party that night every kid in town came to the park and the grown -ups had to share their ice cream Now the board shows so many names that Mayor Bell finally switched it off. So tell me, what would you do if you saw your family outside after midnight?",
+   "seed": 1011,
+   "gen_s": 544.4,
+   "rtf": 8.58,
+   "tempo": 0.92,
+   "duration": 69.97,
+   "faults": [
+    "sentences run together: 'idea. Then' at 48.02 s, pause 0 ms (min 30)",
+    "sentences run together: 'party. That' at 56.8 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'Now the' at 61.76 s, 550 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 65.036,
+   "wps": 4.04,
+   "wer": 0.007,
+   "gap": 0.7,
+   "runon": [
+    "town hall board. My best",
+    "eating ice cream. Through the",
+    "see tall people. So Leo",
+    "one tall grown-up. At midnight,",
+    "board stayed dark. We even",
+    "had no idea. Then Leo",
+    "on the board. In the",
+    "about the party. That night,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.4699999999999998,
+   "heard": "In this town, nobody is allowed outside after midnight. Step out one minute late, and boom, your name lights up on the town hallboard. My best friend, Leo, went out once for his ball, and his name stayed up there for a week. Last night, I woke up at 2 and looked out my window. My mom, my dad, and my grandma were walking down the street in their pajamas. From my window, I could see the board. But their names never lit up. So the next night, I watched them with my dad's binoculars. They walked into the park where every grown up in town was dancing and eating ice cream. Through the binoculars I read the mayor's sign on the gate and it said grown -ups only the board cannot see tall people So Leo slept over sat on my shoulders under my dad's long coat And we looked like one tall grown -up at midnight. We walked right out the door and the board stayed dark We even danced with my mom and she had no idea Then Leo sneezed and fell off my shoulders and right away our names lit up on the board in the morning every kid at school asked Why we were out so we told them about the party that night every kid in town came to the park and the grown -ups had to share their ice cream Now the board shows so many names that Mayor Bell finally switched it off. So tell me what would you do if you saw your family outside after midnight?",
+   "seed": 1012,
+   "gen_s": 570.0,
+   "rtf": 8.76,
+   "tempo": 0.92,
+   "duration": 71.72,
+   "faults": [
+    "sentences run together: 'idea. Then' at 49.26 s, pause 0 ms (min 30)",
+    "sentences run together: 'party. That' at 58.22 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'That night,' at 59.09 s, 350 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 64.717,
+   "wps": 4.06,
+   "wer": 0.004,
+   "gap": 0.82,
+   "runon": [
+    "one tall grown-up. At midnight,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.33999999999999997,
+   "heard": "In this town, nobody is allowed outside after midnight. Step out one minute late, and boom, your name lights up on the town hall board. My best friend Leo went out once for his ball, and his name stayed up there for a week. Last night, I woke up at 2 and looked out my window. My mom, my dad, and my grandma were walking down the street in their pajamas. From my window, I could see the board, but their names never lit up. So the next night, I watched them with my dad's binoculars. They walked into the park, where every grown -up in town was dancing and eating ice cream. Through the binoculars, I read the mayor's sign on the gate, and it said grown -ups only, the board cannot see tall people. So Leo slept over, sat on my shoulders under my dad's long coat, and we looked like one tall grown -up at midnight, we walked right out the door, and the board stayed dark. We even danced with my mom, and she had no idea. Then Leo sneezed and fell off my shoulders, and right away our names lit up on the board. In the morning, every kid at school asked why we were out, so we told them about the party. party. That night, every kid in town came to the park, and the grown -ups had to share their ice cream. Now the board shows so many names that Mayor Bell finally switched it off. So tell me what would you do if you saw your family outside after midnight?",
+   "seed": 1013,
+   "gen_s": 622.4,
+   "rtf": 9.62,
+   "tempo": 0.92,
+   "duration": 71.38,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 65.316,
+   "wps": 4.03,
+   "wer": 0.0,
+   "gap": 0.82,
+   "runon": [
+    "eating ice cream. Through the",
+    "one tall grown-up. At midnight,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6,
+   "heard": "In this town, nobody is allowed outside after midnight. Step out one minute late, and boom, your name lights up on the town hall board. My best friend Leo went out once for his ball, and his name stayed up there for a week. Last night I woke up at two and looked out my window. My mom, my dad, and my grandma were walking down the street in their pajamas. From my window, I could see the board, but their names never lit up. So the next night, I watched them with my dad's binoculars. They walked into the park, where every grown -up in town was dancing and eating ice cream through the binoculars. I read the mayor's sign on the gate, and it said grown -ups only, the board cannot see tall people. So Leo slept over, sat on my shoulders under my dad's long coat, and we looked like one tall grown -up. At midnight we walked right out the door, and the board stayed dark. We even danced with my mom and she had no idea. Then Leo sneezed and fell off my shoulders and right away our names lit up on the board. In the morning every kid at school asked why we were out, so we told them about the party. That night every kid in town came to the park. and the grown -ups had to share their ice cream. Now the board shows so many names that Mayor Bell finally switched it off. So tell me, what would you do if you saw your family outside after midnight?",
+   "seed": 1014,
+   "gen_s": 567.3,
+   "rtf": 8.69,
+   "tempo": 0.924,
+   "duration": 71.72,
+   "faults": [
+    "sentences run together: 'cream. Through' at 29.59 s, pause 20 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 66.198,
+   "wps": 3.97,
+   "wer": 0.007,
+   "gap": 0.84,
+   "runon": [
+    "town hall board. My best",
+    "eating ice cream. Through the",
+    "one tall grown-up. At midnight,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.97,
+   "heard": "In this town, nobody is allowed outside after midnight. Step out one minute late and boom, your name lights up on the town hallboard. My best friend Leo went out once for his ball and his name stayed up there for a week. Last night I woke up at 2 and looked out my window. My mom, my dad and my grandma were walking down the street in their pajamas. From my window, I could see the board but their names never lit up. So the next night I watched them with my dad's binoculars. They walked into the park where every grown up in town was dancing and eating ice cream. Through the binoculars, I read the mayor's sign on the gate, and it said grown -ups only. The board cannot see tall people. So Leo slept over, sat on my shoulders under my dad's long coat, and we looked like one tall grown -up at midnight. We walked right out the door, and the board stayed dark. We even danced with my mom, and she had no idea. Then Leo sneezed and fell off my shoulders, and right away our names lit up on the board. In the morning, every kid at school asked why we were out. So we told them about the party. That night, every kid in town came to the park, and the grown -ups had to share their ice cream. Now the board shows so many names that Mayor Bell finally switched it off. So tell me, what would you do if you saw your family outside after midnight?",
+   "seed": 1015,
+   "gen_s": 377.5,
+   "rtf": 5.7,
+   "tempo": 0.936,
+   "duration": 71.74,
+   "faults": [
+    "sentences run together: 'grown-up. At' at 41.99 s, pause 20 ms (min 30)",
+    "hard pause inside a sentence: 'Through the' at 30.86 s, 330 ms"
+   ],
+   "clean": false
+  }
+ ],
+ "kept": 1013,
+ "tempo": 0.92,
+ "duration": 71.38,
+ "wps_overall": 3.68,
+ "flagged": []
+}
