@@ -50,6 +50,12 @@ The owner judges consistency through the whole video, not the best frame.
 | Row of beads beside the heart | ringed airways of the lung model | `lungs` leaves the airways out |
 | Cut nerves hung in the air | their far ends stopped at the opening | cords end under cloth or behind an organ |
 | Clothes looked cheap | puffy sleeves, jagged pack | fitted sport clothes; stuffed, rounded packs with straps |
+- Captions sit at 0.77 of the height. Feet, drops and arrows must end above 0.73: check this on the first stills, and raise the picture with the lens (`up(c, v)` in `antsize.py`), which keeps the view.
+- A flat surface at eye height directly behind a falling or flying person reads as "lying on it" (the chair seat in the ant video). Keep that line empty.
+- A photo scan used far closer than its size shows square blocks in relief and shine: keep the scan for colour only (relief .012, cubic filter) and add fine noise.
+- A captured floor can slope: `plant` in `antsize.py` fits a line through the lowest shoe points instead of one lift.
+- Water over a person ends under the chin only when the clothes are cut at the same height as the body (`coat`). Bubbles start above the head, never in front of the face.
+- The room picture `lythwood_lounge` is very orange: take colour out (`light` in `antsize.py`) and show it darker than it lights.
 
 ## Look settings (one place: `cinema/lib.py`)
 Cycles, AgX with medium-high contrast, light bloom, a trace of lens fringe, soft vignette, fine grain and one mild colour lift for the whole video (`grade` in `edit.py`), never a different grade per shot. Captions: Montserrat bold white, 1 to 3 words, below the middle. Voice loudest (about -15 LUFS), recorded CC0 effects only, no music.
@@ -78,7 +84,8 @@ A shot that fails is fixed and rendered again. Quality is never lowered to save 
 | Roads, tracks, fields, sky | `world.highway`, `world.track`, `meadow`, `fields`; every set takes a seed so two videos never match |
 | Air, force, invisible things | `airflow`, `arrow`, `Tag` |
 | Animals | rigged animal models with their own captured or keyed gaits: **not built in this engine yet** |
-| Space, planets, water, fire | **not built in this engine yet** |
+| Tiny people, giant food and drops of water | `antsize.py`: world enlarged 350 times, `table`, `mug`, `bean`, scanned `ant` and `butterfly`, `sitting` drops, `Blobs` (water that stretches), `coat` (water skin on a person), whole kitchen from the ceiling |
+| Space, planets, fire, sea | **not built in this engine yet** |
 
 ## Production
 Everything heavy runs on free cloud machines, the final cut and its checks too (job `cut` in `cinema.yml`, since 30 December 2026);
