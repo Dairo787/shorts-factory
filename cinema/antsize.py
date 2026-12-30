@@ -119,8 +119,8 @@ def isles(o):
 
 
 def small(name='max2', **face):
-    P = Person(name); o = P.part('casualsuit'); I = isles(o); z = coords(o) @ np.array(o.matrix_world)[2, :3] + o.matrix_world[2][3]; top = np.full(len(z), -9.); np.maximum.at(top, I, z); up_ = np.nonzero((top[I] < .5) & (z > .135))[0]   # the socks came through the jeans: cut them off above the hem
-    o.vertex_groups.new(name='sock').add([int(i) for i in up_], 1, 'REPLACE'); m = o.modifiers.new('sock', 'MASK'); m.vertex_group = 'sock'; m.invert_vertex_group = True; print('SOCKS', len(up_), 'of', len(z), flush=True); P.fast(True); P.face(**{**dict(eyeWideLeft=.45, eyeWideRight=.45, browInnerUp=.5, browOuterUpLeft=.3, browOuterUpRight=.3), **face}); return P
+    P = Person(name); o = P.part('shoe'); z = coords(o) @ np.array(o.matrix_world)[2, :3] + o.matrix_world[2][3]; cut = np.nonzero(z > .135)[0]   # the socks of the shoe model came through the jeans: cut them off above the hem
+    o.vertex_groups.new(name='sock').add([int(i) for i in cut], 1, 'REPLACE'); m = o.modifiers.new('sock', 'MASK'); m.vertex_group = 'sock'; m.invert_vertex_group = True; P.sock = z > .135; print('SOCKS', len(cut), 'of', len(z), 'shoe top', round(float(z.max()), 2), flush=True); P.fast(True); P.face(**{**dict(eyeWideLeft=.45, eyeWideRight=.45, browInnerUp=.5, browOuterUpLeft=.3, browOuterUpRight=.3), **face}); return P
 
 
 def stage(P, at=(0, 0, 0), yaw=0., flip=False):
@@ -171,8 +171,8 @@ def feet(P, n):
             for t_ in toes:
                 if t_.endswith(sd): put(t_, f, tq[t_].slerp(Quaternion(), w))
     o.hide_viewport = False; inv = P.stage.matrix_world.inverted() if P.rig.parent else Matrix(); out = []
-    side = coords(o)[:, 0] > 0
-    for f in np.linspace(1, n, 7).astype(int): s.frame_set(int(f)); e = o.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = e.to_mesh(); q = coords(e) if len(me.vertices) != len(side) else np.array([v.co for v in me.vertices]); M = np.array(inv @ e.matrix_world); zz = q @ M[2, :3] + M[2, 3]; out.append((int(f), *(round(float(zz[side == g_].min()), 3) for g_ in (True, False)))); e.to_mesh_clear()
+    side = (coords(o)[:, 0] > 0)[~P.sock]
+    for f in np.linspace(1, n, 7).astype(int): s.frame_set(int(f)); e = o.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = e.to_mesh(); q = np.array([v.co for v in me.vertices]); M = np.array(inv @ e.matrix_world); zz = q @ M[2, :3] + M[2, 3]; out.append((int(f), *(round(float(zz[side == g_].min()), 3) for g_ in (True, False)))); e.to_mesh_clear()
     o.hide_viewport = True; print('FEET ankle', {a: round(b, 3) for a, b in ank.items()}, 'body down', drop.min().round(3), drop.max().round(3), 'soles left/right', out, flush=True)
 
 
@@ -384,7 +384,9 @@ def a7(n):   # one bite in the hand, a mountain of food behind him
     bl = body.fit(join(glb('blueberry'), 'blue'), 5.2, 5.2, 4.2, (0, 0, 0))
     for i, (x, y, s_, a) in enumerate(((.2, 8.6, 1., .4), (9.3, 13.5, 1.1, 2.), (-9.8, 9.2, .95, 4.))): o = bl if i == 0 else link(bl.copy()); o.location = x, y, 2.05 * s_; o.scale = (s_,) * 3; o.rotation_euler = .25, .2, a
     ck = join(glb('berrycake'), 'tart')
-    for sl in ck.material_slots: g = G(sl.material.node_tree); b = principled(sl.material).inputs['Base Color']; g.put(b, g.vmath('MULTIPLY', b.links[0].from_socket if b.links else tuple(b.default_value)[:3], (2.6, 2.0, 2.4)))
+    for sl in ck.material_slots:
+        for x in sl.material.node_tree.nodes:   # this scan is darker than fresh fruit
+            for b in [q for q in x.inputs if q.type == 'RGBA' and q.links and q.links[0].from_node.type == 'TEX_IMAGE' and q.name in ('Base Color', 'Color')]: g = G(sl.material.node_tree); g.put(b, g.vmath('MULTIPLY', b.links[0].from_socket, (2.6, 2.0, 2.4)))
     lo, hi = coords(ck).min(0), coords(ck).max(0); ck.data.transform(Matrix.Scale(K, 4) @ Matrix.Translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]))); ck.location = 3, 33, 0; big('croissant', (-34, 52, 0), .5); big('strawberry_chocolate_cake', (52, 74, 0), .3); lamp((-8, 14, 40), (3, 33, 14), 14, 8e4, (1, .97, .92)); c = up(Cam(33, .7), 0.08)
     for f in range(0, n + 2):
         l, q, h = H[f]; key(bit, f, location=(l + q) / 2 + V((0, -.03, .03)), rotation_euler=(.2, .1 * math.sin(f * .1), .4)); u = ease(f / n, .04, .96); d = 4.2 + 6.0 * u
