@@ -2824,7 +2824,7 @@
    "idea": "A character sorts pay into clearly labeled envelopes under amber lamp light: rent, food, save, tax, travel. The envelopes slowly build into a stable little wall of gold, showing how a simple system turns a messy income into calm control.",
    "hook": "Three envelopes slide into frame, each catching a warm gold rim light.",
    "subarea": "budgeting systems",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -2837,6 +2837,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-30T03:02:52+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T03:02:55+00:00",
+     "status": "rejected",
+     "note": "too close to the-gap (pay split into envelopes) and the-tax-envelope"
     }
    ]
   },
@@ -2846,7 +2856,7 @@
    "idea": "Two people start the same night at the same table, one using borrowed money to look successful and the other quietly buying tools, books, or stock. In the final scene, the borrowed glow fades while the quiet buyer’s room stays lit from the things they built and own.",
    "hook": "Two identical tables: one covered in flashy purchases, one covered in useful tools.",
    "subarea": "debt vs ownership",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -2859,6 +2869,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-30T03:02:55+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T03:02:59+00:00",
+     "status": "rejected",
+     "note": "too close to looking-rich (borrowing to look rich vs building) and the-toolbox"
     }
    ]
   },
@@ -2868,7 +2888,7 @@
    "idea": "A worker finishes a job and watches a payment envelope sit unopened on the desk while bills loom in cold shadow around the room. The payoff comes when they build a small buffer before the next delay, so waiting no longer feels like panic.",
    "hook": "An unpaid invoice glows faintly on a desk surrounded by dark bills.",
    "subarea": "cash flow",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -2881,6 +2901,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-30T03:02:59+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T03:03:02+00:00",
+     "status": "rejected",
+     "note": "too close to ask-for-it (unpaid invoice, bills in shadow) and the-gap (buffer)"
     }
    ]
   },
@@ -2890,7 +2920,7 @@
    "idea": "A normal bedroom gradually transforms into a tiny business space after hours: a folding table, neatly packed boxes, labels, and inventory. The story ends with the room paying for itself, proving a small system can quietly change a life.",
    "hook": "A bedroom lamp clicks on over a table covered in shipping supplies.",
    "subarea": "side hustles",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -2903,6 +2933,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-30T03:03:02+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T03:03:06+00:00",
+     "status": "rejected",
+     "note": "too close to the-second-light and ready-before-the-order (side shop built after hours)"
     }
    ]
   },
@@ -2912,7 +2952,7 @@
    "idea": "Every time the figure says yes to a tiny avoidable excuse—another snack, another ride, another convenience—the room loses a little gold light. By the end, the total loss is visible as a pile of missed savings where the gold once was.",
    "hook": "A stack of tiny receipts appears one by one beside a fading gold jar.",
    "subarea": "habit costs",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -2925,6 +2965,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-30T03:03:06+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T03:14:21+00:00",
+     "status": "in_production",
+     "note": "story wall-of-excuses"
     }
    ]
   },
@@ -2934,7 +2984,7 @@
    "idea": "One figure keeps the lights on late for distraction while another switches off the noise and uses the same hour to package orders, learn, or plan tomorrow. The ending shows that one small nightly switch changes which room glows by morning.",
    "hook": "Two rooms split by darkness: one lit by a phone, one by a desk lamp.",
    "subarea": "time discipline",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -2947,6 +2997,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-30T03:03:18+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T03:14:21+00:00",
+     "status": "in_production",
+     "note": "story the-night-switch"
     }
    ]
   },
