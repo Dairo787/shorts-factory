@@ -223,6 +223,62 @@
    "title": "Tailor's Scissors",
    "by": "shuvalov.di",
    "src": "https://sketchfab.com/3d-models/2318ed5e22a2420a9ddaa914333f8fbf"
+  },
+  "ant_a": {
+   "path": "glbs/000-063/d8d265db0cb74baa95cfb6f28252d5cb.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Ant Textured High poly",
+   "by": "Ret.ouchs",
+   "src": "https://sketchfab.com/3d-models/d8d265db0cb74baa95cfb6f28252d5cb"
+  },
+  "ant_b": {
+   "path": "glbs/000-037/5bd729db1baa4816870ec009b472fb7f.glb",
+   "lic": "CC-BY 4.0",
+   "title": "camponotus pennsylvanicus",
+   "by": "Epic_devolepment",
+   "src": "https://sketchfab.com/3d-models/5bd729db1baa4816870ec009b472fb7f"
+  },
+  "fly_a": {
+   "path": "glbs/000-061/078da6e1f86c4d2ca874e3f4381becb8.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Common Lime Butterfly (Smoothie-3D)",
+   "by": "Thomas Flynn",
+   "src": "https://sketchfab.com/3d-models/078da6e1f86c4d2ca874e3f4381becb8"
+  },
+  "fly_b": {
+   "path": "glbs/000-144/9e17d5737d564d2e92338c80c8324b78.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Butterfly",
+   "by": "Erina eka syaharani",
+   "src": "https://sketchfab.com/3d-models/9e17d5737d564d2e92338c80c8324b78"
+  },
+  "fly_c": {
+   "path": "glbs/000-145/d07757f46042429895b639742b59957c.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Butterfly 3D Model Scanned by KSCAN 3D Scanner",
+   "by": "3dscantech",
+   "src": "https://sketchfab.com/3d-models/d07757f46042429895b639742b59957c"
+  },
+  "raspberry": {
+   "path": "glbs/000-000/0033322379a24798a6875a5cb2de54f5.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Raspberry",
+   "by": "gelmi.com.br",
+   "src": "https://sketchfab.com/3d-models/0033322379a24798a6875a5cb2de54f5"
+  },
+  "blueberry": {
+   "path": "glbs/000-154/62f6c6368c484dd6a85a2a162133d2e0.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Gourmet Blueberry",
+   "by": "inciprocal",
+   "src": "https://sketchfab.com/3d-models/62f6c6368c484dd6a85a2a162133d2e0"
+  },
+  "berrycake": {
+   "path": "glbs/000-005/cfcd4baf21944296bb93fc3c02d51dfe.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Raspberry cake",
+   "by": "Emm (Scenario)",
+   "src": "https://sketchfab.com/3d-models/cfcd4baf21944296bb93fc3c02d51dfe"
   }
  },
  "polyhaven_models": {
