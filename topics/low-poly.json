@@ -1011,7 +1011,7 @@
    "idea": "Show Batu Khan’s cavalry sweeping into Hungary in 1241 and forcing Europe to confront a new kind of mobile warfare. The payoff is the shock of the invasion and the retreat that followed the death of the Great Khan.",
    "hook": "Riders appear on the horizon like a moving storm.",
    "subarea": "wars and battles",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:12+00:00",
    "source": {
     "provider": "openai",
@@ -1024,6 +1024,16 @@
      "at": "2026-12-19T07:46:12+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074612"
+    },
+    {
+     "at": "2026-12-30T05:31:45+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T06:06:00+00:00",
+     "status": "in_production",
+     "note": "video the-king-the-mongols-chased"
     }
    ]
   },
