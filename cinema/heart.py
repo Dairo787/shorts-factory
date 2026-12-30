@@ -164,9 +164,9 @@ def cavity(gap=(.17, .22), shift=0.):
 
 
 def h2(n):   # the heart between the lungs: a light starts inside it
-    H = body.Heart(); cavity(); dim = studio(H, 6, 6, 1.4); k = H.glow(r=.034, color=(1, .24, .015)); c = Cam(60, 9, (.01, 50)); t0 = T0['h2']; g = bpy.data.lights.new('spark', 'POINT'); g.color = (1, .30, .04); g.shadow_soft_size = .012; go = link(bpy.data.objects.new('spark', g)); go.location = H.sa + V((-.012, -.028, .006))
+    H = body.Heart(); cavity(); dim = studio(H, 6, 6, 1.4); k = H.glow(r=.034, color=(1, .24, .015), soak=1.3); c = Cam(60, 9, (.01, 50)); t0 = T0['h2']; g = bpy.data.lights.new('spark', 'POINT'); g.color = (1, .30, .04); g.shadow_soft_size = .012; go = link(bpy.data.objects.new('spark', g)); go.location = H.sa + V((-.012, -.028, .006))
     for f in range(0, n + 2):
-        t = t0 + (f - 1) / FPS; u = ease(f / n); H.beat(f, t, BEATS); on = ease(t, 3.75, 4.35); p = pulse(t + .15, BEATS, .06, .05, .5); e = on * (.5 + 1.7 * p); k(f, .85 * e, .8 + .7 * p); dim(f, 1 - .58 * on); g.energy = .009 * e; g.keyframe_insert('energy', frame=f)
+        t = t0 + (f - 1) / FPS; u = ease(f / n); H.beat(f, t, BEATS); on = ease(t, 3.75, 4.35); p = pulse(t + .15, BEATS, .06, .05, .5); e = on * (.5 + 1.7 * p); k(f, e, .8 + .7 * p); dim(f, 1 - .58 * on); g.energy = .009 * e; g.keyframe_insert('energy', frame=f)
         a = math.radians(-24 + 22 * u); d = .56 - .07 * u; c.key(f, (d * math.sin(a), -d * math.cos(a), .03 - .02 * u), (0, 0, -.030), roll=-3 + 4 * u, focus=(0, -.035, 0), shake=.004)
     done(.3, .2)
 

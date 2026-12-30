@@ -96,12 +96,16 @@ class Heart:
         p.inputs['Subsurface Radius'].default_value = (1, .25, .15)
         if clear:   # glassy: the middle lets you look inside, the edges stay
             lw = g.n('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .45; a = g.math('MULTIPLY_ADD', g.math('POWER', lw.outputs['Facing'], 1.6), .95 * clear, 1 - clear, clamp=True); g.put(p.inputs['Alpha'], a); p.inputs['Subsurface Weight'].default_value = 0
-    def glow(s, name='glow', at=None, r=.03, color=(1, .62, .18)):
-        """Light in the tissue around a point. Returns key(f, strength, radius factor)."""
+    def glow(s, name='glow', at=None, r=.03, color=(1, .62, .18), soak=0.):
+        """Light in the tissue around a point. Returns key(f, strength, radius factor).
+        soak darkens the tissue where it glows: on pale tissue the light turns white instead of coloured."""
         at = at or s.sa; V_ = []
         for m in s.mats:
             p = principled(m); g = G(m.node_tree); c = g.n('ShaderNodeTexCoord').outputs['Object']; st, rr = g.n('ShaderNodeValue').outputs[0], g.n('ShaderNodeValue').outputs[0]; rr.default_value = 1; d = g.math('DIVIDE', g.vmath('DISTANCE', c, tuple(at)), g.math('MULTIPLY', rr, r)); e = g.math('EXPONENT', g.math('MULTIPLY', g.math('MULTIPLY', d, d), -2.2))
             g.put(p.inputs['Emission Color'], (*color, 1)); g.put(p.inputs['Emission Strength'], g.math('MULTIPLY', e, st)); V_ += [(st, rr)]
+            if soak:
+                b = p.inputs['Base Color']; old = b.links[0].from_socket if b.links else tuple(b.default_value)
+                g.put(b, g.mix(g.math('MULTIPLY', g.math('MULTIPLY', e, st), soak, clamp=True), old, (.10, .012, .002, 1)))
         def k(f, strength, rad=1.):
             for a, b in V_:
                 for q, v in ((a, strength), (b, rad)): q.default_value = v; q.keyframe_insert('default_value', frame=f)
