@@ -1,0 +1,393 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 4,
+ "takes": [
+  {
+   "dur": 57.064,
+   "wps": 4.26,
+   "wer": 0.016,
+   "gap": 0.62,
+   "runon": [
+    "over the park. Tents or",
+    "was always him. After a"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.76,
+   "heard": "In this town, you can only fall asleep if everyone else under your roof is awake. Close your eyes while your dad is asleep and boom, your eyes pop right back open. So my family sleeps in turns and I always go last. My turn starts at four in the morning so I yawn through school. Then I found a trick, a tent has its own roof, that night I slept in a tent in the yard, for ten whole hours. Mom and dad got tents too, and we all slept at the same time. Soon the whole town was sleeping in tents in the park. Then it rained so Mayor Bell built one giant roof over the park. Tense or not, the whole town was now under one roof, so only one person could sleep at a time. Mayor Bell said he built the roof so that one person was always him after a week. The town voted while he snored, and my mom became mayor. Her first rule, every night the youngest person in the park gets to sleep. The youngest person in the park was me, so I slept every night while everyone else stayed awake. Then one morning, a family with a brand new baby moved into the park. Now the baby sleeps every night, and I'm right back to yawning through school. So tell me, who would you let sleep? The baby? Me? Or the old mayor? there.",
+   "seed": 1000,
+   "gen_s": 310.7,
+   "rtf": 5.44,
+   "tempo": 0.92,
+   "duration": 63.06,
+   "faults": [
+    "sentences run together: 'him. After' at 38.06 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.702,
+   "wps": 4.0,
+   "wer": 0.016,
+   "gap": 0.8,
+   "runon": [
+    "in the park. Then it",
+    "over the park. Tents or",
+    "into the park. Now the"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "misheard"
+   ],
+   "score": 2.0599999999999996,
+   "misheard": [
+    "script says \"in\", voice heard as \"and\""
+   ],
+   "heard": "In this town, you can only fall asleep if everyone else under your roof is awake. Close your eyes while your dad is asleep, and boom, your eyes pop right back open. So my family sleeps and turns, and I always go last. My turn starts at four in the morning, so I yawn through school. Then I found a trick. A tent has its own roof. That night, I slept in a tent in the yard for ten whole hours. Mom and Dad got tents, too, and we all slept at the same time. Soon, the whole town was sleeping in tents in the park. Then it rained, so Mayor Bell built one giant roof over the park. Tense or not, the whole town was now under one roof, so only one person could sleep at a time. Mayor Bell said he built the roof, so that one person was always him. After a week, the town voted while he snored, and my mom became mayor. Her first rule, every night the youngest person in the park gets to sleep. The youngest person in the park was me, so I slept every night while everyone else stayed awake. Then one morning a family with a brand new baby moved into the park. Now the baby sleeps every night, and I'm right back to yawning through school. So tell me, who would you let sleep? The baby, me, or the old mayor?",
+   "seed": 1001,
+   "gen_s": 445.8,
+   "rtf": 7.34,
+   "tempo": 0.929,
+   "duration": 66.36,
+   "faults": [],
+   "clean": false
+  },
+  {
+   "dur": 58.467,
+   "wps": 4.16,
+   "wer": 0.008,
+   "gap": 0.62,
+   "runon": [
+    "over the park. Tents or",
+    "yawning through school. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6799999999999999,
+   "heard": "In this town you can only fall asleep if everyone else under your roof is awake, close your eyes while your dad is asleep, and boom, your eyes pop right back open. So my family sleeps in turns and I always go last, my turn starts at four in the morning, so I yawn through school. Then I found a trick, a tent has its own roof. That night I slept in a tent in the yard for ten whole hours. Mom and Dad got tents too, and we all slept at the same time. Soon the whole town was sleeping in tents in the park. Then it rained, so Mayor Bell built one giant roof over the park, tents or not. The whole town was now under one roof, so only one person could sleep at a time. Mayor Bell said he built the roof, so that one person was always him. After a week, the town voted while he snored, and my mom became mayor. Her first rule every night, the youngest person in the park, gets to sleep. The youngest person in the park was me, so I slept every night while everyone else stayed awake. Then one morning, a family with a brand new baby moved into the park. Now the baby sleeps every night, and I'm right back to yawning through school. So tell me who would you let sleep the baby me or the old mayor",
+   "seed": 1002,
+   "gen_s": 492.3,
+   "rtf": 8.42,
+   "tempo": 0.92,
+   "duration": 64.58,
+   "faults": [
+    "hard pause inside a sentence: 'So tell' at 60.39 s, 320 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.873,
+   "wps": 3.99,
+   "wer": 0.012,
+   "gap": 0.78,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.12,
+   "heard": "In this town, you can only fall asleep if everyone else under your roof is awake. Close your eyes while your dad is asleep, and boom, your eyes pop right back open. So my family sleeps in turns, and I always go last. My turn starts at four in the morning, so I yawn through school. Then I found a trick. A tent has its own roof. That night, I slept in a tent in the yard for ten whole hours. Mom and Dad got tents, too, and we all slept at the same time. Soon, the whole town was sleeping in tents in the park, then it rained. So Mayor Bell built one giant roof over the park, tents or not. The whole town was now under one roof, so only one person could sleep at a time. Mayor Bell said he built the roof, so that one person was always him. After a week, the town voted while he snored, and my mom became mayor. Her first rule every night, the youngest person in the park, gets to sleep. The youngest person in the park was me, so I slept every night, while everyone else stayed awake. Then one morning, a family with a brand new baby moved into the park. Now the baby sleeps every night, and I'm right back to yawning through school. school. So tell me, who would you let sleep, the baby me or the old mayor?",
+   "seed": 1003,
+   "gen_s": 547.6,
+   "rtf": 9.0,
+   "tempo": 0.932,
+   "duration": 66.33,
+   "faults": [
+    "hard pause inside a sentence: 'the whole' at 32.21 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.562,
+   "wps": 4.01,
+   "wer": 0.016,
+   "gap": 0.78,
+   "runon": [
+    "yawn through school. Then I",
+    "over the park. Tents or"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.76,
+   "heard": "In this town, you can only fall asleep if everyone else under your roof is awake. Close your eyes while your dad is asleep, and boom, your eyes pop right back open. So my family sleeps in turns, and I always go last. My turn starts at four in the morning, so I yawn through school, then I found a trick. A tent has its own roof. That night I slept in a tent in the yard for ten whole hours. Mom and Dad got tents too, and we all slept at the same time. Soon the whole town was sleeping in tents in the park. Then it rained, so Mayor Bell built one giant roof over the park. Park, tense or not, the whole town was now under one roof, so only one person could sleep at a time. Mayor Bell said he built the roof so that one person was always him. After a week, the town voted while he snored, and my mom became mayor, her first rule every night the youngest person in the park gets to sleep. The youngest person in the park was me, so I slept every night while everyone else stayed awake, then one morning a family with a brand new baby moved into the park. Now the baby sleeps every night, and I'm right back to yawning through school, so tell me, Who would you let sleep the baby me or the old mayor?",
+   "seed": 1004,
+   "gen_s": 310.4,
+   "rtf": 5.13,
+   "tempo": 0.927,
+   "duration": 66.36,
+   "faults": [
+    "hard pause inside a sentence: 'the baby,' at 63.62 s, 340 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.395,
+   "wps": 3.96,
+   "wer": 0.016,
+   "gap": 0.78,
+   "runon": [
+    "the same time. Soon the",
+    "over the park. Tents or"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.76,
+   "heard": "In this town, you can only fall asleep if everyone else under your roof is awake. Close your eyes while your dad is asleep, and boom, your eyes pop right back open. So my family sleeps in turns and I always go last. My turn starts at four in the morning, so I yawn through school. Then I found a trick, a tent has its own roof. That night I slept in a tent in the yard for ten whole hours. Mom and dad got tense too, and we all slept at the same time soon. The whole town was sleeping in tents in the park. Then it rained. So Mayor Bell built one giant roof over the park tents or not. The whole town was now under one roof, so only one person could sleep at a time. Mayor Bell said he built the roof so that one person was always him. After a week, the town voted while he snored, and my mom became mayor. Her first rule, every night, the youngest person in the park gets to sleep. The youngest person in the park was me, so I slept every night, while everyone else stayed awake. Then one morning, a family with a brand new baby moved into the park. Now the baby sleeps every night, and I'm right back to yawning through school. school. So tell me, who would you let sleep, the baby me or the old mayor?",
+   "seed": 1005,
+   "gen_s": 530.5,
+   "rtf": 8.64,
+   "tempo": 0.94,
+   "duration": 66.32,
+   "faults": [
+    "sentences run together: 'time. Soon' at 24.06 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 54.485,
+   "wps": 4.46,
+   "wer": 0.021,
+   "gap": 0.58,
+   "runon": [
+    "its own roof. That night"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "fast"
+   ],
+   "score": 1.51,
+   "heard": "In this town, you can only fall asleep if everyone else under your roof is awake. Close your eyes while your dad is asleep and boom, your eyes pop right back open. So my family sleeps in turns and I always go last. My turn starts at four in the morning, so I yawn through school. Then I found a trick. A tent has its own roof that night. I slept in a tent in the yard for ten whole hours. Mom and Dad got tense too, and we all slept at the same time. Soon the whole town was sleeping in tents in the park. Then it rained, so Mayor Bell built one giant roof over the park. Park, tents or not, the whole town was now under one roof, so only one person could sleep at a time. Mayor Bell said he built the roof so that one person was always him. After a week, the town voted while he snored, and my mom became mayor. Her first rule every night, the youngest person in the park gets to sleep. The youngest person in the park was me, so I slept every night while everyone else stayed awake. Then one morning a family with a brand new baby moved into the park. Now the baby sleeps every night and I'm right back to yawning through school. So tell me who would you let sleep the baby me or the old mayor? There.",
+   "seed": 1006,
+   "gen_s": 472.9,
+   "rtf": 8.68,
+   "tempo": 0.92,
+   "duration": 60.26,
+   "faults": [
+    "sentences run together: 'roof. That' at 16.33 s, pause 10 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.007,
+   "wps": 4.05,
+   "wer": 0.012,
+   "gap": 0.62,
+   "runon": [
+    "over the park. Tents or",
+    "yawning through school. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.72,
+   "heard": "In this town, you can only fall asleep if everyone else under your roof is awake, close your eyes while your dad is asleep, and boom, your eyes pop right back open. So my family sleeps in turns, and I always go last. My turn starts at four in the morning, so I yawn through school. Then I found a trick, a tent has its own roof. That night I slept in a tent in the yard for ten whole hours. Mom and Dad got tents too, and we all slept at the same time. Soon, the whole town was sleeping in tents in the park, then it rained so Mayor Bell built one giant roof over the park, tense or not. The whole town was now under one roof, so only one person could sleep at a time. Mayor Bell said he built the roof, so that one person was always him. After a week, the town voted while he snored, and my mom became mayor. Her first rule, every night, the youngest person in the park gets to sleep. The youngest person in the park was me, so I slept every night while everyone else stayed awake. Then one morning, a family with a brand new baby moved into the park. Now the baby sleeps every night, and I'm right back to yawning through school. So tell me who would you let sleep the baby me or the old mayor",
+   "seed": 1007,
+   "gen_s": 306.6,
+   "rtf": 5.11,
+   "tempo": 0.92,
+   "duration": 66.26,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 57.225,
+   "wps": 4.25,
+   "wer": 0.025,
+   "gap": 0.5,
+   "runon": [
+    "over the park. Tents or"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.55,
+   "heard": "In this town you can only fall asleep if everyone else under your roof is awake. Close your eyes while your dad is asleep, and boom, your eyes pop right back open. So my family sleeps in turns, and I always go last. My turn starts at four in the morning, so I yawn through school. Then I found a trick, a tent has its own roof. That night I slept in a tent in the yard for ten whole hours. Mom and dad got tense too, and we all slept at the same time. Soon the whole town was sleeping in tents in the park. Then it rained, so Mayor Bell built one giant roof over the park. Park. Tense or not, the whole town was now under one roof, so only one person could sleep at a time. Mayor Bell said he built the roof so that one person was always him. After a week, the town voted while he snored, and my mom became mayor. Her first rule? Every night, the youngest person in the park gets to sleep. The youngest person in the park was me. So I slept every night, while everyone else stayed awake. Then one morning, a family with a brand new baby moved into the park. Now the baby sleeps every night, and I'm right back to yawning through school. So tell me, who would you let sleep? sleep, the baby, me, or the old mayor.",
+   "seed": 1008,
+   "gen_s": 436.8,
+   "rtf": 7.63,
+   "tempo": 0.92,
+   "duration": 63.23,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 60.213,
+   "wps": 4.04,
+   "wer": 0.016,
+   "gap": 0.48,
+   "runon": [
+    "over the park. Tents or"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.45999999999999996,
+   "heard": "In this town you can only fall asleep if everyone else under your roof is awake. Close your eyes while your dad is asleep and boom, your eyes pop right back open. So my family sleeps in turns and I always go last, my turn starts at 4 in the morning, so I yawn through school. Then I found a trick, a tent has its own roof, that night I slept in a tent in the yard for 10 whole hours. Mom and Dad got tents too, and we all slept at the same time. Soon the whole town was sleeping in tents in the park, then it rained. So Mayor Bell built one giant roof over the park. Tense or not, the whole town was now under one roof, so only one person could sleep at a time. Mayor Bell said he built the roof so that one person was always him. After a week, the town voted while he snored, and my mom became mayor. Her first rule, every night the youngest person in the park gets to sleep. The youngest person in the park was me, so I slept every night while everyone else stayed awake. Then one morning, a family with a brand new baby moved into the park. Now the baby sleeps every night, and I'm right back to yawning through school. school. So tell me, who would you let sleep, the baby, me, or the old mayor?",
+   "seed": 1009,
+   "gen_s": 505.0,
+   "rtf": 8.39,
+   "tempo": 0.922,
+   "duration": 66.34,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 56.985,
+   "wps": 4.26,
+   "wer": 0.016,
+   "gap": 0.52,
+   "runon": [
+    "over the park. Tents or",
+    "yawning through school. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.76,
+   "heard": "In this town, you can only fall asleep if everyone else under your roof is awake. Close your eyes while your dad is asleep, and boom, your eyes pop right back open, so my family sleeps in turns and I always go last. My turn starts at four in the morning, so I yawn through school. Then I found a trick. A tent has its own roof. That night I slept in a tent in the yard for ten whole hours. Mom and dad got tents too, and we all slept at the same time. Soon the whole town was sleeping in tents in the park. Then it rained, so Mayor Bell built one giant roof over the park. Mark, tense or not, the whole town was now under one roof, so only one person could sleep at a time. Mayor Bell said he built the roof, so that one person was always him. After a week the town voted while he snored, and my mom became mayor. Her first rule, every night the youngest person in the park gets to sleep. The youngest person in the park was me, so I slept every night while everyone else stayed awake. Then one morning a family with a brand new baby moved into the park, now the baby sleeps every night and I'm right back to yawning through school. So tell me, who would you let sleep, the baby, me, or the old mayor?",
+   "seed": 1010,
+   "gen_s": 296.3,
+   "rtf": 5.2,
+   "tempo": 0.92,
+   "duration": 62.97,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 56.226,
+   "wps": 4.32,
+   "wer": 0.021,
+   "gap": 0.78,
+   "runon": [
+    "over the park. Tents or"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.51,
+   "heard": "In this town, you can only fall asleep if everyone else under your roof is awake. Close your eyes while your dad is asleep, and boom, your eyes pop right back open. So my family sleeps in turns, and I always go last. My turn starts at four in the morning, so I yawn through school. Then I found a trick. A tent has its own roof. That night, I slept in a tent in the yard for ten whole hours. Mom and dad got tense too, and we all slept at the same time. Soon, the whole town was sleeping in tents in the park. Then it rained, so Mayor Bell built one giant roof over the park. Tense or not, the whole town was now under one roof, so only one person could sleep at a time. Mayor Bell said he built the roof so that one person was always him. After a week, the town voted while he snored, and my mom became mayor. Her first rule, every night the youngest person in the park gets to sleep. The youngest person in the park was me, so I slept every night while everyone else stayed awake. Then one morning, a family with a brand new baby moved into the park. Now the baby sleeps every night, and I'm right back to yawning through school. So tell me, who would you let sleep? sleep, the baby, me, or the old mayor.",
+   "seed": 1011,
+   "gen_s": 491.7,
+   "rtf": 8.75,
+   "tempo": 0.92,
+   "duration": 62.15,
+   "faults": [
+    "hard pause inside a sentence: 'Tents or' at 29.94 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.073,
+   "wps": 4.05,
+   "wer": 0.008,
+   "gap": 0.52,
+   "runon": [
+    "in the park. Then it",
+    "over the park. Tents or",
+    "into the park. Now the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.9799999999999999,
+   "heard": "In this town, you can only fall asleep if everyone else under your roof is awake. Close your eyes while your dad is asleep and boom, your eyes pop right back open. So my family sleeps in turns, and I always go last. My turn starts at four in the morning, so I yawn through school. Then I found a trick. A tent has its own roof. That night I slept in a tent in the yard for ten whole hours. Mom and Dad got tents too, and we all slept at the same time. Soon the whole town was sleeping in tents in the park. Then it rained, so Mayor Bell built one giant roof over the park tents, or not, the whole town was now under one roof, so only one person could sleep at a time. Mayor Bell said he built the roof, so that one person was always him. After a week, the town voted while he snored, and my mom became mayor. Her first rule, every night, the youngest person in the park gets to sleep. The youngest person in the park was me, so I slept every night while everyone else stayed awake. Then one morning, a family with a brand new baby moved into the park. Now the baby sleeps every night, and I'm right back to yawning through school. So tell me, who would you let sleep, the baby me or the old mayor?",
+   "seed": 1012,
+   "gen_s": 538.1,
+   "rtf": 8.96,
+   "tempo": 0.92,
+   "duration": 66.33,
+   "faults": [
+    "hard pause inside a sentence: 'Then it' at 28.33 s, 350 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 59.881,
+   "wps": 4.06,
+   "wer": 0.012,
+   "gap": 0.58,
+   "runon": [
+    "its own roof. That night",
+    "over the park. Tents or",
+    "yawning through school. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.02,
+   "heard": "In this town, you can only fall asleep if everyone else under your roof is awake. Close your eyes while your dad is asleep, and boom, your eyes pop right back open. So my family sleeps in turns and I always go last. My turn starts at four in the morning, so I yawn through school. Then I found a trick. A tent has its own roof that night I slept in a tent in the yard for ten whole hours. Mom and Dad got tents too, and we all slept at the same time. Soon the whole town was sleeping in tents in the park, then it rained, so Mayor Bell built one giant roof over the park. Tense or not, the whole town was now under one roof, so only one person could sleep at a time. Mayor Bell said he built the roof, so that one person was always him. After a week, the town voted while he snored, and my mom became mayor. Her first rule, every night, the youngest person in the park gets to sleep. The youngest person in the park was me, so I slept every night while everyone else stayed awake. Then one morning, a family with a brand new baby moved into the park. Now the baby sleeps every night, and I'm right back to yawning through school. So tell me, who would you let sleep, the baby, me, or the old mayor?",
+   "seed": 1013,
+   "gen_s": 503.7,
+   "rtf": 8.41,
+   "tempo": 0.92,
+   "duration": 66.12,
+   "faults": [
+    "sentences run together: 'roof. That' at 17.65 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.177,
+   "wps": 4.04,
+   "wer": 0.016,
+   "gap": 0.84,
+   "runon": [
+    "in the park. Then it",
+    "over the park. Tents or"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.76,
+   "heard": "In this town, you can only fall asleep if everyone else under your roof is awake. Close your eyes while your dad is asleep, and boom, your eyes pop right back open. So my family sleeps in turns, and I always go last. My turn starts at four in the morning, so I yawn through school. Then I found a trick. A tent has its own roof. That night I slept in a tent in the yard for ten whole hours. Mom and Dad got tents too, and we all slept at the same time. Soon the whole town was sleeping in tents in the park. Then it rained, so Mayor Bell built one giant roof over the park. Tense or not, the whole town was now under one roof, so only one person could sleep at a time. Mayor Bell said he built the roof, so that one person was always him. After a week, the town voted while he snored, and my mom became mayor. Her first rule every night, the youngest person in the park gets to sleep. The youngest person in the park was me, so I slept every night while everyone else stayed awake. Then one morning, a family with a brand new baby moved into the park. Now the baby sleeps every night, and I'm right back to yawning through school. school. So tell me, who would you let sleep, the baby me or the old mayor?",
+   "seed": 1014,
+   "gen_s": 523.9,
+   "rtf": 8.71,
+   "tempo": 0.921,
+   "duration": 66.37,
+   "faults": [
+    "hard pause inside a sentence: 'Then it' at 29.58 s, 350 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 59.831,
+   "wps": 4.06,
+   "wer": 0.021,
+   "gap": 0.82,
+   "runon": [
+    "its own roof. That night",
+    "over the park. Tents or",
+    "was always him. After a"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.1099999999999999,
+   "heard": "In this town, you can only fall asleep if everyone else under your roof is awake. Close your eyes while your dad is asleep and boom, your eyes pop right back open. So my family sleeps and turns and I always go last. My turn starts at four in the morning so I yawn through school. Then I found a trick, a tent has its own roof that night. I slept in a tent in the yard for ten whole hours. Mom and dad got tents too and we all slept at the same time. Soon the whole town was sleeping in tents in the park. Then it rained so Mayor Bell built one giant roof over the park. Tense or not, the whole town was now under one roof, so only one person could sleep at a time. Mayor Bell said he built the roof so that one person was always him after a week. The town voted while he snored, and my mom became mayor. Her first rule every night, the youngest person in the park gets to sleep. The youngest person in the park was me, so I slept every night while everyone else stayed awake. Then one morning a family with a brand new baby moved into the park. Now the baby sleeps every night, and I'm right back to yawning through school. school. So tell me, who would you let sleep, the baby me or the old mayor?",
+   "seed": 1015,
+   "gen_s": 551.4,
+   "rtf": 9.22,
+   "tempo": 0.92,
+   "duration": 66.07,
+   "faults": [
+    "sentences run together: 'roof. That' at 16.59 s, pause 0 ms (min 30)",
+    "sentences run together: 'him. After' at 39.04 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  }
+ ],
+ "kept": 1009,
+ "tempo": 0.922,
+ "duration": 66.34,
+ "wps_overall": 3.66,
+ "flagged": []
+}
