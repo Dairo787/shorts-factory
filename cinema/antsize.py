@@ -320,7 +320,7 @@ def a5(n):   # walks upside down over the ceiling, the kitchen hangs below him
 
 
 def a6(n):   # shivering on the table: warm air streams off him
-    light(150, 24, .9, .42, (.72, .84, 1)); P = small(browInnerUp=.9, eyeWideLeft=0, eyeWideRight=0, eyeSquintLeft=.3, eyeSquintRight=.3); k = Take('79_68'); stage(P, (0, 0, 0), math.radians(-14)); t = play(k, 2.0, 5.0, n); plant(P, k, t, b=n); act(P, k, t, n); table(tint=(1.2, 1.25, 1.35)); crumbs(6, 300, 15, free()); big('tea_set_01', (30, 95, 0), .5); lamp((-3.4, 2.6, 2.6), (0, 0, 1.1), 1.2, 210, (1, .55, .25)); lamp((2.6, -4.5, 3.2), (0, 0, 1.1), 2.2, 150, (.80, .89, 1))
+    light(-135, 24, .9, .42, (.72, .84, 1)); P = small(browInnerUp=.9, eyeWideLeft=0, eyeWideRight=0, eyeSquintLeft=.3, eyeSquintRight=.3); k = Take('79_68'); stage(P, (0, 0, 0), math.radians(-14)); t = play(k, 2.0, 5.0, n); plant(P, k, t, b=n); act(P, k, t, n); table(tint=(1.2, 1.25, 1.35)); crumbs(6, 300, 15, free()); big('tea_set_01', (30, 95, 0), .5); lamp((-3.4, 2.6, 2.6), (0, 0, 1.1), 1.2, 210, (1, .55, .25)); lamp((2.6, -4.5, 3.2), (0, 0, 1.1), 2.2, 150, (.80, .89, 1))
     m = fx.puff_mat('heat', (1, .36, .07), 1.0, 2.6); g = G(m.node_tree); o = next(x for x in m.node_tree.nodes if x.type == 'OUTPUT_MATERIAL'); src = o.inputs[0].links[0].from_node; em = g.n('ShaderNodeEmission'); em.inputs[0].default_value = 1, .20, .025, 1; em.inputs[1].default_value = 1.5; g.put(src.inputs[2], em.outputs[0]); m['haze'] = 1; c = Cam(40, 1.5); pf = fx.Puffs(m, c); r = random.Random(5); tag = Tag(c, 'HEAT', .16, YEL, 10, font=world.FONT)
     for i in range(260): a = r.uniform(0, 6.283); zz = r.uniform(.5, 1.72); pf.add(-34 + i * .41, (.20 * math.cos(a), .16 * math.sin(a) + .10, zz), (.50 * math.cos(a), .30 * math.sin(a) + .30, .55), .10, r.uniform(.26, .44), r.uniform(30, 50), .20, .7, r.random() * 6, .75)
     for f in range(0, n + 2): u = f / n; c.key(f, (.95 - .35 * u, -4.2 + .7 * u, 1.40), (.05, .05, 1.22), roll=-1 + 2 * u, focus=(0, -.05, 1.35), shake=.03); at_cam(c, tag, f, .12, .56, 3.1); pf.key(f)
@@ -384,20 +384,20 @@ def a11(n):   # inside the drop: it has closed around him
 
 
 def a12(n):   # payoff: a butterfly keeps away from the water and drinks through a long straw
-    light(-70, 36, 3.3); P = small(browInnerUp=.7, eyeWideLeft=.3, eyeWideRight=.3); k = Take('81_01'); stage(P, (-1.65, -.5, 0), math.radians(100)); t = play(k, 2.6, 5.4, n); plant(P, k, t, b=n); act(P, k, t, n); w = water(); table(); crumbs(12, 280, 16, lambda x, y: math.hypot(x - 1.5, y - 3) < 2.6 or free(-.5, .2, 2., 2.2)(x, y)); mug((-30, 84, 0), 2.4); big('lemon', (24, 90, 0), .3); fly, mouth = butterfly(n)
+    light(-70, 36, 3.3); P = small(browInnerUp=.7, eyeWideLeft=.3, eyeWideRight=.3); k = Take('81_01'); stage(P, (-1.55, .35, 0), math.radians(85)); t = play(k, 2.6, 5.4, n); plant(P, k, t, b=n); act(P, k, t, n); w = water(); table(); crumbs(12, 280, 16, lambda x, y: math.hypot(x - 1.5, y - 3) < 2.6 or free(-.5, .2, 2., 2.2)(x, y)); mug((-30, 84, 0), 2.4); big('lemon', (24, 90, 0), .3); fly, mouth = butterfly(n)
     turn = math.radians(56); fly.location = 1.35, 2.75, 0; fly.rotation_euler = 0, 0, turn; M = Matrix.Rotation(turn, 3, 'Z') @ mouth + fly.location; o = ball('drop', w); seq(o, lambda f, c: sitting(c, .98, .74 + .012 * math.sin(f * .23), .010, f / FPS * .6, .60), n)
     # the straw lives in the upright plane through the mouth and the drop: h = metres towards the drop, z = height
-    tip = V((.16, .26, 1.02)); way = V((tip.x - M.x, tip.y - M.y, 0)); far = way.length; way.normalize(); N = 46; full = [(far * i / (N - 1), lerp(M.z, tip.z, i / (N - 1)) + .95 * math.sin(math.pi * i / (N - 1)) ** .8) for i in range(N)]; seg = sum(math.dist(full[i], full[i + 1]) for i in range(N - 1)) / (N - 1); ang = np.unwrap([math.atan2(full[i + 1][1] - full[i][1], full[i + 1][0] - full[i][0]) for i in range(N - 1)]); rad = [.070 - .038 * i / (N - 1) for i in range(N)]
+    tip = V((.16, .26, 1.02)); way = V((tip.x - M.x, tip.y - M.y, 0)); far = way.length; way.normalize(); N = 46; full = [(far * i / (N - 1), lerp(M.z, tip.z, i / (N - 1)) + .95 * math.sin(math.pi * i / (N - 1)) ** .8) for i in range(N)]; seg = [math.dist(full[i], full[i + 1]) for i in range(N - 1)]; ang = np.unwrap([math.atan2(full[i + 1][1] - full[i][1], full[i + 1][0] - full[i][0]) for i in range(N - 1)]); rad = [.070 - .038 * i / (N - 1) for i in range(N)]
     ms = mat('straw', (.05, .032, .020), .35, 0, .3); g = G(ms.node_tree); g.put(principled(ms).inputs['Normal'], g.bump(g.noise(g.n('ShaderNodeTexCoord').outputs['Object'], 14, 4).outputs[0], .5, .015))
     def straw(f):
         """Rolled up under the head like a watch spring, then it opens from the head outwards."""
         go = ease(f, 10, 54); h, z, out = 0., M.z, []
         for i in range(N):
             out.append(M + way * h + V((0, 0, z - M.z)))
-            if i < N - 1: v = i / (N - 2); loose = ease(go * 1.55 - v * .55); curl = ang[0] - 1.4 - v * 2 * math.pi * 2.6 * (1 + .25 * v); a = curl + (ang[i] - curl) * loose; q = seg * (1 - .30 * v * (1 - loose)); h += math.cos(a) * q; z += math.sin(a) * q
+            if i < N - 1: v = i / (N - 2); loose = ease(go * 1.55 - v * .55); curl = ang[0] - 1.4 - v * 2 * math.pi * 2.6 * (1 + .25 * v); a = curl + (ang[i] - curl) * loose; q = seg[i] * (1 - .30 * v * (1 - loose)); h += math.cos(a) * q; z += math.sin(a) * q
         return out
     print('STRAW from', tuple(round(x, 2) for x in M), 'ends', tuple(round(x, 2) for x in straw(n)[-1]), 'wanted', tuple(round(x, 2) for x in tip), flush=True); tube_ = pipe('straw', straw(0), rad, ms, 14); S_ = []
     for f in range(0, n + 2): q = pipe('tmp', straw(f), rad, None, 14); S_.append(coords(q).copy()); me = q.data; bpy.data.objects.remove(q); bpy.data.meshes.remove(me)
     seq(tube_, lambda f, c: S_[f], n); lamp((-4.5, -3.5, 5.5), (1.2, 2.5, 2.5), 3., 260, (1, .98, .95)); c = Cam(33, 1.1)
-    for f in range(0, n + 2): u = ease(f / n); c.key(f, (-1.5 + 1.6 * u, -7.6 + .7 * u, 1.7 + .3 * u), (.35 + .2 * u, .8, 2.15), roll=1.5 - 2.5 * u, focus=(.3, .7, 1.4), shake=.035)
+    for f in range(0, n + 2): u = ease(f / n); c.key(f, (-1.3 + 1.1 * u, -8.7 + .8 * u, 1.7 + .3 * u), (.72 + .10 * u, .8, 2.35), roll=1.5 - 2.5 * u, focus=(.3, .7, 1.4), shake=.035)
     ready(P)
