@@ -14,7 +14,7 @@ SHOTS = [
 
 
 # ---------------------------------------------------------------- the giant kitchen
-def scan_wood(name='table', big=300., fine=15., tint=(1, 1, 1), tex='wood_table_001', rough=.75):
+def scan_wood(name='table', big=95., fine=15., tint=(1, 1, 1), tex='wood_table_001', rough=.75):
     """Table wood that holds up at 1 mm: the scan at its true size, plus grain, pores and scratches from a second scan laid very small."""
     keep = {}
     def extra(g, pos, c, r):
@@ -29,7 +29,7 @@ def lib_img(tex, k='diff'):
     f = f'{A}/tex/{tex}/{k}.jpg'; return lib._img(f) if os.path.exists(f) else None
 
 
-def table(edge=-75., deep=280., wide=490., legs=True, tint=(1.45, 1.42, 1.40)):
+def table(edge=-75., deep=280., wide=490., legs=True, tint=(1.35, 1.45, 1.42)):
     """A 1.4 x 0.8 m kitchen table, top at z = 0, front edge along X at y = edge."""
     m = scan_wood(tint=tint); o = boxes('table', [((0, edge + deep / 2, -5), (wide, deep, 10))], m, 1.6); o.modifiers['b'].segments = 6
     if legs: boxes('legs', [((sx * (wide / 2 - 16), edge + (16 if sy < 0 else deep - 16), -132), (19, 19, 244)) for sx in (-1, 1) for sy in (-1, 1)], m, 1.2)
@@ -104,7 +104,8 @@ def tiles(z=0., edge=1.35, width=1.05):
 
 def light(az=-50, elev=38, sun=3.2, strength=.85, warm=(1, .96, .90)):
     """Daylight kitchen: the room picture is warm lamp light, so most of its orange is taken out."""
-    o = sky('lythwood_lounge', az=az, strength=strength, sun=sun, warm=warm, elev=elev); nt = bpy.context.scene.world.node_tree; g = G(nt); b = nt.nodes['Background'].inputs[0]; h = g.n('ShaderNodeHueSaturation'); g.put(h.inputs['Color'], b.links[0].from_socket); h.inputs['Saturation'].default_value = .42; g.put(b, g.mix(1, h.outputs[0], (.93, .99, 1.09, 1), 'MULTIPLY')); return o
+    o = sky('lythwood_lounge', az=az, strength=strength, sun=sun, warm=warm, elev=elev); nt = bpy.context.scene.world.node_tree; g = G(nt); b = nt.nodes['Background'].inputs[0]; h = g.n('ShaderNodeHueSaturation'); g.put(h.inputs['Color'], b.links[0].from_socket); h.inputs['Saturation'].default_value = .62; lp = g.n('ShaderNodeLightPath'); seen = g.math('MAXIMUM', lp.outputs['Is Camera Ray'], lp.outputs['Is Transmission Ray'])
+    g.put(b, g.vmath('SCALE', g.mix(1, h.outputs[0], (.95, .99, 1.06, 1), 'MULTIPLY'), scale=g.math('SUBTRACT', 1, g.math('MULTIPLY', seen, .45)))); return o   # the room itself a little darker than its light, so walls are not burnt out
 
 
 # ---------------------------------------------------------------- the person
@@ -207,8 +208,11 @@ class Blobs:
 def coat(P, m, thick=.125, voxel=.034, neck=.0):
     """A thick skin of water over the body: the clothed body becomes a volume, grows by `thick`, melts into one surface and is smoothed."""
     vis = P.body; top = (vis.matrix_world.inverted() @ P.rig.matrix_world @ P.rig.data.bones['neck01'].head_local).z + neck; print('WET below', round(top, 3), flush=True); vg = vis.vertex_groups.new(name='wet'); c = coords(vis)
-    if vis.data.shape_keys:
-        a = np.empty(len(c) * 3, np.float32); vis.data.shape_keys.key_blocks[0].data.foreach_get('co', a); c = a.reshape(-1, 3)
+    if vis.data.shape_keys:   # the person's own shape = base + every active shape key
+        get = lambda k_: (lambda a: (k_.data.foreach_get('co', a), a.reshape(-1, 3))[1])(np.empty(len(c) * 3, np.float32)); kb = vis.data.shape_keys.key_blocks; c = get(kb[0])
+        for k_ in kb[1:]:
+            if abs(k_.value) > 1e-4 and not k_.mute: c = c + k_.value * (get(k_) - get(k_.relative_key))
+        print('BODY height', round(float(c[:13380, 2].max()), 3), flush=True)
     vg.add([int(i) for i in np.nonzero(c[:, 2] < top)[0]], 1, 'REPLACE'); ng = bpy.data.node_groups.new('coat', 'GeometryNodeTree'); ng.interface.new_socket('G', in_out='INPUT', socket_type='NodeSocketGeometry'); ng.interface.new_socket('G', in_out='OUTPUT', socket_type='NodeSocketGeometry'); g = G(ng); go = g.n('NodeGroupOutput'); J = g.n('GeometryNodeJoinGeometry')
     for o in [vis] + [q for q in P.parts if q.type == 'MESH' and re.search('casualsuit|shoe', q.name)]:
         x = g.n('GeometryNodeObjectInfo', transform_space='RELATIVE'); x.inputs[0].default_value = o; src = x.outputs['Geometry']
@@ -276,7 +280,7 @@ def a3(n):   # slowed by the air: streams part around him and push up
     table(-60, 280.); fl = ground('floor', 'interior_tiles', K * 1.5, (.95, .88, .80), .08, .4, .6); quads('floor', [(-1500, 1500, -1500, 1500)], -259, fl); big('painted_wooden_chair_01', (-300, 60, -259), 1.2); a = fx.airflow(80, 3, .40, 1.75, 1.6, 2.6, 2.4, 7., width=.0065); c = Cam(35, 1.5); ar = fx.arrow('push', RED, .5, .085); tag = Tag(c, 'AIR', .16, YEL, 12, font=world.FONT)
     for f in range(0, n + 2):
         u = f / n; e = Euler([math.radians(x) for x in rot(f)]); key(a, f, rotation_euler=e, location=V(at(f)) - e.to_matrix() @ V((0, 0, hip))); L = max(.001, .95 * ease(f, 10, 22) + .06 * math.sin(f * .5)); key(ar, f, location=(0, -.1, z(f) - .34 + .04 * math.sin(f * .5)), scale=(min(1, L * 1.2), min(1, L * 1.2), L))
-        g = math.radians(-22 + 26 * u); c.key(f, (4.25 * math.cos(g), 4.25 * math.sin(g), z(f) + .30), (0, -.12, z(f) + .20), roll=-3 + 5 * u, focus=(0, 0, z(f)), shake=.05); at_cam(c, tag, f, .16, .42, 3.4)
+        g = math.radians(-22 + 26 * u); c.key(f, (4.6 * math.cos(g), 4.6 * math.sin(g), z(f) + .30), (0, .10, z(f) + .20), roll=-3 + 5 * u, focus=(0, 0, z(f)), shake=.05); at_cam(c, tag, f, .16, .42, 3.7)
     ready(P)
 
 
@@ -292,7 +296,7 @@ def a4(n):   # lifts a coffee bean much bigger than himself over his head
     for i, (x, y, a) in enumerate(((-3.6, 5.2, .7), (3.9, 7.5, 2.2), (-8.5, 13, 1.4), (7.5, 3.6, .2))): b = bean(f'bean{i}'); b.location = x, y, .98; b.rotation_euler = (math.pi if i % 2 else 0) + .1, .1, a
     c = Cam(35, .9)
     for f in range(0, n + 2):
-        l, q, _ = H[f]; mid = (l + q) / 2; d = l - q; tilt = math.atan2(d.z, math.hypot(d.x, d.y)); key(o, f, location=(mid.x, mid.y + .05, mid.z + 1.33), rotation_quaternion=Euler((math.radians(78), -tilt, 0)).to_quaternion()); u = f / n
+        l, q, _ = H[f]; mid = (l + q) / 2; d = l - q; tilt = math.atan2(d.z, math.hypot(d.x, d.y)); key(o, f, location=(mid.x, mid.y + .05, mid.z + 1.20), rotation_quaternion=Euler((math.radians(78), -tilt, 0)).to_quaternion()); u = f / n
         c.key(f, (-2.4 + 1.5 * u, -6.7 + .6 * u, .55), (0, 0, 2.0), roll=1.5 - 3 * u, focus=(0, -.3, 1.4), shake=.035)
     ready(P)
 
@@ -301,7 +305,7 @@ def kitchen_below(H=875., X=-1150.):
     """The whole kitchen seen from its ceiling: floor, table with chairs, worktop with cupboards, window."""
     fl = ground('floor', 'interior_tiles', K * 1.5, (.95, .90, .84), .08, .4, .6); quads('floor', [(X, 900, -900, 900)], -H, fl); w = ground('wall', 'painted_plaster_wall', K * 1.6, (1.15, 1.10, 1.0), .05, .4); mesh('wall', [(X, -900, -H), (X, 900, -H), (X, 900, 0), (X, -900, 0)], [(0, 1, 2, 3)], w); mesh('wall2', [(X, 640, -H), (900, 640, -H), (900, 640, 0), (X, 640, 0)], [(0, 1, 2, 3)], w)
     z = -H; wood = ground('wood', 'wood_table_001', K, (1.5, 1.4, 1.3), .1, .2, .8); cx, cy = X + 395, -60; boxes('table', [((cx, cy, z + 254), (280, 440, 10))] + [((cx + sx * 124, cy + sy * 200, z + 124), (18, 18, 248)) for sx in (-1, 1) for sy in (-1, 1)], wood, 2)
-    for x, y, a in ((cx + 175, cy - 105, 1.45), (cx + 180, cy + 105, 1.7), (cx - 170, cy - 95, -1.5), (cx - 165, cy + 110, -1.65)): big('painted_wooden_chair_01', (x, y, z), a)
+    for x, y, a in ((cx + 205, cy - 105, 1.45 + math.pi), (cx + 210, cy + 105, 1.7 + math.pi), (cx - 205, cy - 95, -1.5 + math.pi), (cx - 200, cy + 110, -1.65 + math.pi)): big('painted_wooden_chair_01', (x, y, z), a)
     mug((cx + 60, cy + 110, z + 259), 1., (.70, .12, .05)); big('carved_wooden_plate', (cx + 30, cy - 30, z + 259)); big('food_apple_01', (cx + 20, cy - 25, z + 264), .4); big('croissant', (cx + 55, cy - 120, z + 260), .9)
     cab = mat('cupboard', (.10, .30, .30), .45, 0, .1); top = ground('worktop', 'fine_grained_wood', K * .9, (1.3, 1.2, 1.05), .06, .2, .6); boxes('cupboards', [((X + 100, -780 + 212 * i, z + 150), (190, 206, 270)) for i in range(7)], cab, 2.5); boxes('worktop', [((X + 104, -140, z + 296), (214, 1500, 14))], top, 2); boxes('grips', [((X + 200, -780 + 212 * i + 70, z + 235), (6, 5, 40)) for i in range(7)], mat('brass', (.75, .55, .25), .3, 1), 1)
     st = ground('splash', 'long_white_tiles', K * .8, (1, 1, 1), .04, .3, .6); mesh('splash', [(X + 3, -900, z + 303), (X + 3, 640, z + 303), (X + 3, 640, z + 470), (X + 3, -900, z + 470)], [(0, 1, 2, 3)], st); y0, y1, z0, z1 = -330, 30, z + 500, z + 790; mesh('window', [(X + 4, y0, z0), (X + 4, y1, z0), (X + 4, y1, z1), (X + 4, y0, z1)], [(0, 1, 2, 3)], mat('window', (.5, .6, .7), .5, Emission_Color=(.55, .78, 1, 1), Emission_Strength=1.7))
@@ -311,7 +315,7 @@ def kitchen_below(H=875., X=-1150.):
 def a5(n):   # walks upside down over the ceiling, the kitchen hangs below him
     light(-20, 30, 1.6, 1.0); P = small(browDownLeft=.1); k = Take('07_04'); e = stage(P, (0, 1.75, 0), 0, True); t = play(k, .12, 3.45, n); plant(P, k, t, b=n); H = act(P, k, t, n); kitchen_below(); ce = ground('ceiling', 'painted_plaster_wall', 60., (1.25, 1.22, 1.16), .05, .05, 1.); boxes('ceiling', [((-200, 0, 4), (2100, 1800, 8))], ce)
     lamp((-250, -260, -330), (-800, -60, -875), 300, 5.5e6, (1, .97, .92)); lamp((6, -4, -4.5), (0, 0, -.8), 2.5, 240, (1, .98, .95)); c = Cam(24, 1.5)
-    for f in range(0, n + 2): u = f / n; y = H[f][2].y; c.key(f, (3.75 - .25 * u, y - .75 + .9 * u, -1.05), (0, y - .02, -2.42), roll=1.5 - 3 * u, focus=(0, y, -.9), shake=.03)
+    for f in range(0, n + 2): u = f / n; y = H[f][2].y; c.key(f, (3.75 - .25 * u, y - .75 + .9 * u, -1.05), (0, y - .02, -2.27), roll=1.5 - 3 * u, focus=(0, y, -.9), shake=.03)
     ready(P)
 
 
@@ -330,7 +334,7 @@ def a7(n):   # one bite in the hand, a mountain of food behind him
     for i, (x, y, s_, ro) in enumerate(((-5.6, 7.5, 1., (2.7, .3, .4)), (4.6, 6.4, .92, (1.9, .2, 2.2)), (12.5, 10.5, 1.05, (.3, .4, 1.)), (-13.5, 14, 1.1, (1.5, 0, 4.)))): o = ra if i == 0 else link(ra.copy()); o.location = x, y, 3.0 * s_; o.scale = (s_,) * 3; o.rotation_euler = ro
     bl = body.fit(join(glb('blueberry'), 'blue'), 5.2, 5.2, 4.2, (0, 0, 0))
     for i, (x, y, s_, a) in enumerate(((.2, 8.6, 1., .4), (9.3, 13.5, 1.1, 2.), (-9.8, 9.2, .95, 4.))): o = bl if i == 0 else link(bl.copy()); o.location = x, y, 2.05 * s_; o.scale = (s_,) * 3; o.rotation_euler = .25, .2, a
-    ck = join(glb('berrycake'), 'tart'); lo, hi = coords(ck).min(0), coords(ck).max(0); ck.data.transform(Matrix.Scale(K, 4) @ Matrix.Translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]))); ck.location = 3, 33, 0; big('croissant', (-34, 52, 0), .5); big('strawberry_chocolate_cake', (52, 74, 0), .3); c = Cam(33, .7)
+    ck = join(glb('berrycake'), 'tart'); lo, hi = coords(ck).min(0), coords(ck).max(0); ck.data.transform(Matrix.Scale(K, 4) @ Matrix.Translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]))); ck.location = 3, 33, 0; big('croissant', (-34, 52, 0), .5); big('strawberry_chocolate_cake', (52, 74, 0), .3); lamp((-8, 14, 40), (3, 33, 14), 14, 3.2e4, (1, .97, .92)); c = Cam(33, .7)
     for f in range(0, n + 2):
         l, q, h = H[f]; key(bit, f, location=(l + q) / 2 + V((0, -.03, .03)), rotation_euler=(.2, .1 * math.sin(f * .1), .4)); u = ease(f / n, .04, .96); d = 3.6 + 6.6 * u
         c.key(f, (-.5 - 1.2 * u, -d, 1.35 + .5 * u), (.05, 2 * u, 1.35 + 2.0 * u), focus=(0, -.1 + 1.5 * u, 1.3), shake=.03)
@@ -344,19 +348,19 @@ def a8(n):   # a single falling drop is as big as he is
         if t_ < 0: s_ = 1 + .05 * math.sin(f * .55); q = c * np.array((s_ ** -.5, s_ ** -.5, s_)) * R; q[:, 2] += R * .92 + 6.4 * (-t_ / (hit / FPS)) ** 1.0; return q + np.array(D)
         b = .80 - .42 * math.exp(-t_ * 2.4) * math.sin(min(t_ * 15, 99)); return sitting(c, R, b, .035 * math.exp(-t_ * 1.6), t_, .72) + np.array(D)
     seq(o, shape, n); fx.debris('spray', 70, (D.x, D.y, .1), hit + 1, w, (1.6, 4.6), (1.8, 5.2), size=(.02, .11), g=6.5, spot=.5, seed=4); c = Cam(33, .85)
-    for f in range(0, n + 2): u = f / n; j = .09 * math.exp(-max(f - hit, 0) / 6) * math.sin(max(f - hit, 0) * 1.3) * (f >= hit); c.key(f, (.35 - .8 * u, -5.25 + .5 * u, .75 + .25 * u), (-.12, 0, 1.55 - .33 * ease(f, 12, hit + 6) + j), roll=2 - 3 * u, focus=(-.3, 0, 1.2), shake=.03)
+    for f in range(0, n + 2): u = f / n; j = .09 * math.exp(-max(f - hit, 0) / 6) * math.sin(max(f - hit, 0) * 1.3) * (f >= hit); c.key(f, (.35 - .8 * u, -5.25 + .5 * u, .75 + .25 * u), (.08, 0, 1.55 - .33 * ease(f, 12, hit + 6) + j), roll=2 - 3 * u, focus=(-.3, 0, 1.2), shake=.03)
     ready(P)
 
 
 def a9(n):   # his hands stick to a drop: he pulls, the water stretches and holds
     light(-20, 36, 3.2); P = small(browDownLeft=.5, browDownRight=.5, eyeWideLeft=.1, eyeWideRight=.1); k = Take('81_07'); stage(P, (-.35, .75, 0), math.radians(52)); t = play(k, 5.7, 7.9, n); plant(P, k, t, b=n, x=0, y=0); a = k.at(t(0)); off = -a[3] * P.legs / .9; H = act(P, k, t, n, y=-off, x=-a[1] * P.legs / .9); w = water(); table(); crumbs(9, 300, 15, free(.3, .3, 2.4, 1.9)); big('lemon', (-28, 60, 0), .4); big('wooden_spoon', (45, 90, 2), 1.9)
-    fw = P.stage.matrix_world.to_3x3() @ V((0, -1, 0)); m0 = (H[0][0] + H[0][1]) / 2; C0 = V((m0.x, m0.y, 0)) + fw * 1.02; B = Blobs(w, 2 + 2 * 6); print('PULL hands', [tuple(round(x, 2) for x in H[i][0]) for i in (0, n // 2, n)], 'drop', tuple(round(x, 2) for x in C0), flush=True); c = Cam(35, .9)
+    fw = P.stage.matrix_world.to_3x3() @ V((0, -1, 0)); m0 = (H[0][0] + H[0][1]) / 2; C0 = V((m0.x, m0.y, 0)) + fw * .86; B = Blobs(w, 2 + 2 * 6); print('PULL hands', [tuple(round(x, 2) for x in H[i][0]) for i in (0, n // 2, n)], 'drop', tuple(round(x, 2) for x in C0), flush=True); c = Cam(35, .9)
     for f in range(0, n + 2):
-        u = f / n; mid = (H[f][0] + H[f][1]) / 2; pull = (V((mid.x, mid.y, 0)) - C0).length - 1.02; C = C0 - fw * .30 * max(pull, 0) + V((0, 0, .72)); wob = .03 * math.sin(f * .8); B.key(f, 0, C, (1.10 + wob, 1.10 + wob, .92 - wob)); B.key(f, 1, C - V((0, 0, .42)), (1.18, 1.18, .55))
+        u = f / n; mid = (H[f][0] + H[f][1]) / 2; pull = (V((mid.x, mid.y, 0)) - C0).length - .86; C = C0 - fw * .30 * max(pull, 0) + V((0, 0, .62)); wob = .03 * math.sin(f * .8); B.key(f, 0, C, (.90 + wob, .90 + wob, .80 - wob)); B.key(f, 1, C - V((0, 0, .36)), (.96, .96, .50))
         for i, h in enumerate(H[f][:2]):
-            s0 = C - fw * .75 + (h - mid) * .6; s0.z = lerp(C.z, h.z, .45)
+            s0 = C - fw * .62 + (h - mid) * .6; s0.z = lerp(C.z, h.z, .45)
             for j in range(6): v = j / 5; thin = 1 - .45 * math.sin(math.pi * v) * min(max(pull, 0) / .7, 1); B.key(f, 2 + i * 6 + j, s0.lerp(h, v), (.27 - .09 * v) * thin)
-        c.key(f, (-2.2 + .6 * u, -5.2 + .3 * u, 1.05), (.30, .15, 1.02), roll=-2 + 3 * u, focus=(-.3, .2, .95), shake=.03)
+        c.key(f, (-2.0 + .1 * u, -4.7 + .2 * u, 1.05), (.42 - .42 * u, .15, 1.02), roll=-2 + 3 * u, focus=(-.3, .2, .95), shake=.03)
     ready(P)
 
 
@@ -375,7 +379,7 @@ def a11(n):   # inside the drop: it has closed around him
         b = ball(f'bubble{i}', bub, 3); f0 = r.uniform(-20, n - 8); s_ = r.uniform(.018, .05); a = r.uniform(-.1, .1); p0 = M[int(min(max(f0, 0), n))][0] + V((a, -.16, .02))
         for f in range(0, n + 2): v = f - f0; key(b, f, location=p0 + V((.05 * math.sin(v * .3 + i), -.004 * v, .016 * max(v, 0))), scale=(s_ * (0 < v < 40 and p0.z + .016 * v < 2.75),) * 3)
     c = Cam(35, 1.2)
-    for f in range(0, n + 2): u = ease(f / n); c.key(f, (-.9 + 1.2 * u, -7.1 + .9 * u, 1.35), (0, 0, 1.45), roll=1 - 2 * u, focus=(0, -.4, 1.25), shake=.03)
+    for f in range(0, n + 2): u = ease(f / n); c.key(f, (-.9 + 1.2 * u, -7.4 + .8 * u, 1.35), (0, 0, 1.45), roll=1 - 2 * u, focus=(0, -.4, 1.25), shake=.03)
     ready(P)
 
 
