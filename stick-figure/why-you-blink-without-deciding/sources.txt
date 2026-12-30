@@ -1,0 +1,11 @@
+Why You Blink Without Deciding To: sources (opened 2026-12-30)
+
+1. Spontaneous blinks come every few seconds, more often than keeping the eye wet requires; blinking spreads the tear film; spontaneous blinks are unconscious:
+   Nakano T., Kato M., Morito Y., Itoi S., Kitazawa S., "Blink-related momentary activation of the default mode network while viewing videos", PNAS 110(2):702-706, 2013, doi:10.1073/pnas.1214804110. Abstract (Europe PMC): https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:23267078&resultType=core&format=json
+   Kaminer J., Powers A. S., Horn K. G., Hui C., Evinger C., "Characterizing the spontaneous blink generator: an animal model", J. Neurosci. 31(31):11256-11267, 2011. https://pmc.ncbi.nlm.nih.gov/articles/PMC3156585
+   McMonnies C. W., "The clinical and experimental significance of blinking behavior", J. Optom. 13(2):74-80, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7182785
+2. In Japan, 14 volunteers (never told their blinking was measured) wore electrodes above and below one eye and watched silent comedy clips; their blinks were synchronized; most shared blinks came when no person was on screen (a car, empty streets), others at the end of a character's action; no synchronization with a film of landscapes and fish without a story; the authors propose blink timing that minimizes the chance of losing information:
+   Nakano T., Yamamoto Y., Kitajo K., Takahashi T., Kitazawa S., "Synchronization of spontaneous eyeblinks while viewing video stories", Proc. R. Soc. B 276(1673):3635-3644, 2009, doi:10.1098/rspb.2009.0828. https://pmc.ncbi.nlm.nih.gov/articles/PMC2817301
+3. Later the same lead scientist scanned viewers' brains (fMRI): activity in the dorsal attention network dropped right after blinks; the authors propose that blinks are involved in the release of attention:
+   Nakano et al. 2013 (as in 1).
+   Meghan Holohan, "Blinking gives your brain a break", NBC News, 8 January 2013. https://www.nbcnews.com/health/body-odd/blinking-gives-your-brain-break-flna1b7879435
