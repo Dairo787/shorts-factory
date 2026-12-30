@@ -1274,3 +1274,4 @@
 {"at": "2026-12-30T15:08:25+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0025 \"The Town That Ran Out Of Names For Streets\" -> rejected", "topic": "stick-figure-0025"}
 {"at": "2026-12-30T15:08:25+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0026 \"Why Your Eyes Blink Without You Deciding\" -> reserved", "topic": "stick-figure-0026"}
 {"at": "2026-12-30T15:25:33+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0026 \"Why Your Eyes Blink Without You Deciding\" -> in_production", "topic": "stick-figure-0026"}
+{"at": "2026-12-30T15:28:45+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "kurzgesagt", "message": "caption saved for seeds-that-wait.mp4: \"Some seeds can wait longer than you\u2019d expect.\"", "usd": 0.00076}
