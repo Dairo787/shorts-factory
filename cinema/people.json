@@ -318,5 +318,88 @@
    "african": 0.1,
    "asian": 0.1
   }
+ },
+ "teo": {
+  "seed": 1207,
+  "face_detail": 0.4,
+  "style": "curls",
+  "hair_colour": "dark_brown",
+  "eyebrows": "eyebrow009",
+  "clothes": [
+   "male_casualsuit05",
+   "shoes03"
+  ],
+  "fabric": {},
+  "race": {
+   "caucasian": 0.6,
+   "african": 0.2,
+   "asian": 0.2
+  },
+  "skin2": {
+   "tex": "young_caucasian_male2",
+   "tint": [
+    0.84,
+    0.7,
+    0.58
+   ]
+  }
+ },
+ "nia": {
+  "seed": 1311,
+  "gender": 0.0,
+  "muscle": 0.55,
+  "weight": 0.45,
+  "height": 0.5,
+  "face_detail": 0.3,
+  "style": "curls",
+  "hair_colour": "black",
+  "eyebrows": "eyebrow010",
+  "clothes": [
+   "male_casualsuit03",
+   "toigo_ankle_boots_female"
+  ],
+  "fabric": {},
+  "race": {
+   "caucasian": 0.3,
+   "african": 0.6,
+   "asian": 0.1
+  },
+  "skin2": {
+   "tex": "young_african_female",
+   "tint": [
+    1.0,
+    0.86,
+    0.74
+   ],
+   "gain": 1.35,
+   "sat": 0.85,
+   "sss": 0.05,
+   "rough": 0.42
+  }
+ },
+ "max2": {
+  "seed": 1420,
+  "face_detail": 0.4,
+  "style": "swept",
+  "hair_colour": "auburn",
+  "eyebrows": "eyebrow001",
+  "clothes": [
+   "male_casualsuit01",
+   "shoes04"
+  ],
+  "fabric": {},
+  "race": {
+   "caucasian": 0.95,
+   "african": 0.02,
+   "asian": 0.03
+  },
+  "skin2": {
+   "tex": "toigo_light_skin_male_freckles",
+   "tint": [
+    0.92,
+    0.8,
+    0.7
+   ]
+  }
  }
 }

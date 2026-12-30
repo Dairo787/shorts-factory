@@ -1,44 +1,44 @@
 {
- "heart": {
-  "re": "\\b(human heart|heart anatomy|anatomical heart|realistic heart|beating heart|cardiac|real heart|heart model|corazon|coeur)\\b",
-  "no": "low.?poly|lowpoly|cartoon|stylized|toy|steampunk|zombie|minecraft|voxel|game.?ready pickup|locket|necklace|valentine|love",
+ "ant": {
+  "re": "\\b(ants?|formica|formicidae|camponotus|bullet ant|fire ant|carpenter ant)\\b",
+  "no": "low.?poly|lowpoly|cartoon|stylized|toy|zombie|minecraft|voxel|robot|mech|steampunk|costume|ant.?man|antique|anteater|antman|elephant|giant ant hill|anthill",
   "faces": 4000,
-  "n": 36
+  "n": 36,
+  "name": true
  },
- "thorax": {
-  "re": "\\b(thorax|rib ?cage|human lungs?|lungs?|respiratory system|circulatory|cardiovascular|torso anatomy|internal organs|human organs)\\b",
-  "no": "low.?poly|lowpoly|cartoon|stylized|toy|steampunk|zombie|minecraft|voxel|game.?ready pickup|dinosaur|horse|dog|cat",
-  "faces": 5000,
-  "n": 36
+ "butterfly": {
+  "re": "\\b(butterfly|papilio|monarch|morpho|moth|hawk ?moth)\\b",
+  "no": "low.?poly|lowpoly|cartoon|stylized|toy|zombie|minecraft|voxel|robot|mech|steampunk|costume|knife|valve|chair|necklace|pendant|mammoth",
+  "faces": 1500,
+  "n": 36,
+  "name": true
  },
- "brain": {
-  "re": "\\b(human brain|brain|nervous system|spinal cord)\\b",
-  "no": "low.?poly|lowpoly|cartoon|stylized|toy|steampunk|zombie|minecraft|voxel|game.?ready pickup|coral|jar|alien",
-  "faces": 10000,
-  "n": 24
- },
- "cells": {
-  "re": "\\b(red blood cells?|erythrocytes?|neuron|nerve cell|blood vessel|artery|cardiomyocyte|muscle cell)\\b",
-  "no": "low.?poly|lowpoly|cartoon|stylized|toy|steampunk|zombie|minecraft|voxel|game.?ready pickup",
+ "bean": {
+  "re": "\\b(coffee ?beans?|blueberr(y|ies)|raspberr(y|ies)|rice grain|sugar cube|peanut|almond|popcorn)\\b",
+  "no": "low.?poly|lowpoly|cartoon|stylized|toy|zombie|minecraft|voxel|robot|mech|steampunk|costume|machine|shop|bag|jar",
   "faces": 500,
-  "n": 24
+  "n": 36,
+  "name": true
  },
- "hospital": {
-  "re": "\\b(hospital|operating (room|table|theatre|theater)|surgical (light|lamp)|surgery|patient monitor|ecg|ekg|heart monitor|vital signs|medical monitor|iv (stand|pole)|infusion)\\b",
-  "no": "low.?poly|lowpoly|cartoon|stylized|toy|steampunk|zombie|minecraft|voxel|game.?ready pickup|horror|abandoned|building|exterior|destroyed",
-  "faces": 800,
-  "n": 48
+ "cookie": {
+  "re": "\\b(cookies?|biscuit|bread|toast|croissant|crumbs?|cheese|sandwich)\\b",
+  "no": "low.?poly|lowpoly|cartoon|stylized|toy|zombie|minecraft|voxel|robot|mech|steampunk|costume",
+  "faces": 4000,
+  "n": 36,
+  "name": true
  },
- "bed": {
-  "re": "\\b(double bed|bed with|modern bed|bedroom|pillow|duvet|blanket)\\b",
-  "no": "low.?poly|lowpoly|cartoon|stylized|toy|steampunk|zombie|minecraft|voxel|game.?ready pickup|horror|medieval|abandoned|cot|bunk",
-  "faces": 5000,
-  "n": 36
+ "mug": {
+  "re": "\\b(mug|coffee cup|tea ?cup|tea ?spoon|spoon|glass of water)\\b",
+  "no": "low.?poly|lowpoly|cartoon|stylized|toy|zombie|minecraft|voxel|robot|mech|steampunk|costume",
+  "faces": 2000,
+  "n": 36,
+  "name": true
  },
- "tool": {
-  "re": "\\b(scissors|surgical scissors|scalpel|forceps|surgical instruments?|surgical glove|gloved hand)\\b",
-  "no": "low.?poly|lowpoly|cartoon|stylized|toy|steampunk|zombie|minecraft|voxel|game.?ready pickup",
-  "faces": 1000,
-  "n": 24
+ "kitchen": {
+  "re": "\\b(kitchen|dining room)\\b",
+  "no": "low.?poly|lowpoly|cartoon|stylized|toy|zombie|minecraft|voxel|robot|mech|steampunk|costume|knife|scale",
+  "faces": 20000,
+  "n": 36,
+  "name": true
  }
 }
