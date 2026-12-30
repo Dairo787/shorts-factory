@@ -54,7 +54,7 @@ export function personBoxes(p, half) {   // p: a plan; half = [x, z] half sizes 
   const points = p.v.move ? [0, .2, .4, .6, .8, 1] : [0];
   return (dx, dz) => points.map((k) => { const x = p.a.x + (p.b.x - p.a.x) * k + dx, z = p.a.z + (p.b.z - p.a.z) * k + dz;
     if (p.lie) return { x0: x - 3 * p.sc, x1: x + 2.6 * p.sc, y0: p.y + .2, y1: p.y + 1.6, z0: z - p.sc, z1: z + p.sc };
-    const hx = (p.sit ? 1.5 : half[0]) * p.sc, hz = (p.sit ? 1.2 : half[1]) * p.sc;
+    const hx = (p.sit ? 1.5 : p.wide ? half[0] * 1.55 : half[0]) * p.sc, hz = (p.sit ? 1.2 : half[1]) * p.sc;
     return { x0: x - hx, x1: x + hx, y0: p.y + .3, y1: p.y + (p.sit ? 4 : 5.2) * p.sc, z0: z - hz, z1: z + hz }; });
 }
 // a small stand under a thing the story put up in the air
@@ -105,7 +105,7 @@ export function check(meta) {
       const furn = furniture(M.pl).map((f) => f.m);
       people.forEach((p, i) => {
         const me = nameOf(p.id);
-        for (const o of people.slice(i + 1)) if (![p.verb, o.verb].some((v) => v === 'hug' || v === 'give') && share(p.pts, o.parts) > .05) flag(`${me} is inside ${nameOf(o.id)}`, t);
+        for (const o of people.slice(i + 1)) if (![p.verb, o.verb].some((v) => v === 'hug' || v === 'give') && share(p.pts, o.parts) > .05) flag(`${me} is inside ${nameOf(o.id)} (${p.verb}, ${o.verb})`, t);
         for (const th of things) if (!th.held && !th.platform && share(p.pts, th.parts) > .05) flag(`${me} is inside the ${th.name}`, t);
         if (!p.sit && !p.lie && !p.fall && share(p.pts, furn) > .06) flag(`${me} is inside furniture or a wall`, t);
         if (!p.sit && !p.lie && !p.fall && !p.air && !p.platform) {
@@ -117,8 +117,8 @@ export function check(meta) {
       for (const th of things) {
         const b = new THREE.Box3().setFromObject(th.g);
         if (th.held) { const p = people.find((x) => x.id === th.held); if (!p) continue;
-          const hands = [p.A.armR.k, p.A.armL.k].map((k) => k.localToWorld(V(0, -1.05, .25)));
-          if (Math.min(...hands.map((h) => b.distanceToPoint(h))) > 1) flag(`the ${th.name} is not in ${nameOf(p.id)}'s hand`, t);
+          const hands = [p.A.armR.k, p.A.armL.k].map((k) => k.localToWorld(V(0, -1.05, .25))); hands.push(hands[0].clone().add(hands[1]).multiplyScalar(.5));
+          if (Math.min(...hands.map((h) => b.distanceToPoint(h))) > 1) flag(`the ${th.name} is not in ${nameOf(p.id)}'s hand (${p.verb})`, t);
           if (share(points([p.A.head]), th.parts) > .05) flag(`the ${th.name} is inside ${nameOf(p.id)}'s head`, t);
         } else if (!th.flies && !th.stood && b.min.y - support(M.pl, (b.min.x + b.max.x) / 2 - ox, (b.min.z + b.max.z) / 2 - oz, b.min.y + .5) > .6) flag(`the ${th.name} floats in the air`, t);
       }

@@ -23,5 +23,6 @@ jobs:
       - run: |
           python3 bloxtown-engine/engine/build.py $D
           node bloxtown-engine/engine/render.mjs $D/work out/stills 0 --at shots
+          mkdir -p out/sheets && ffmpeg -v error -pattern_type glob -i 'out/stills/*.jpg' -vf 'scale=270:480,tile=6x3:padding=4' -fps_mode passthrough out/sheets/sheet-%d.jpg
       - uses: actions/upload-artifact@v4
-        with: { name: 'stills-${{ matrix.slug }}', path: out/stills, retention-days: 2 }
+        with: { name: 'stills-${{ matrix.slug }}', path: out/sheets, retention-days: 2 }
