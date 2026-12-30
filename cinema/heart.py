@@ -164,9 +164,9 @@ def cavity(gap=(.17, .22), shift=0.):
 
 
 def h2(n):   # the heart between the lungs: a light starts inside it
-    H = body.Heart(); cavity(); dim = studio(H, 6, 6, 1.4); k = H.glow(r=.034, color=(1, .24, .015)); c = Cam(60, 9, (.01, 50)); t0 = T0['h2']; g = bpy.data.lights.new('spark', 'POINT'); g.color = (1, .40, .08); g.shadow_soft_size = .012; go = link(bpy.data.objects.new('spark', g)); go.location = H.sa + V((-.012, -.028, .006))
+    H = body.Heart(); cavity(); dim = studio(H, 6, 6, 1.4); k = H.glow(r=.034, color=(1, .24, .015)); c = Cam(60, 9, (.01, 50)); t0 = T0['h2']; g = bpy.data.lights.new('spark', 'POINT'); g.color = (1, .30, .04); g.shadow_soft_size = .012; go = link(bpy.data.objects.new('spark', g)); go.location = H.sa + V((-.012, -.028, .006))
     for f in range(0, n + 2):
-        t = t0 + (f - 1) / FPS; u = ease(f / n); H.beat(f, t, BEATS); on = ease(t, 3.75, 4.35); p = pulse(t + .15, BEATS, .06, .05, .5); e = on * (.5 + 1.7 * p); k(f, 2.6 * e, .8 + .7 * p); dim(f, 1 - .58 * on); g.energy = .035 * e; g.keyframe_insert('energy', frame=f)
+        t = t0 + (f - 1) / FPS; u = ease(f / n); H.beat(f, t, BEATS); on = ease(t, 3.75, 4.35); p = pulse(t + .15, BEATS, .06, .05, .5); e = on * (.5 + 1.7 * p); k(f, .85 * e, .8 + .7 * p); dim(f, 1 - .58 * on); g.energy = .009 * e; g.keyframe_insert('energy', frame=f)
         a = math.radians(-24 + 22 * u); d = .56 - .07 * u; c.key(f, (d * math.sin(a), -d * math.cos(a), .03 - .02 * u), (0, 0, -.030), roll=-3 + 4 * u, focus=(0, -.035, 0), shake=.004)
     done(.3, .2)
 
@@ -333,7 +333,9 @@ def h9(n):   # operating light, clean cloth, scissors: the nerves to the heart a
             w_ = lambda k: V((.006 * math.sin(5 * k + i * 2 + sg), 0, .003 * math.cos(4 * k + i))); pts = [p0, p0.lerp(q, .22) + up * .55 * sg + w_(1), p0.lerp(q, .45) + up * .9 * sg + w_(2), p0.lerp(q, .72) + up * .7 * max(sg, -.3) + w_(3), q]; o = body.nerve('nerve', pts, [.0010, .0019, .0023, .0022, .0021], m); sp = o.data.splines[0]; o.data.use_fill_caps = True; d = (p0 - q).normalized(); halves.append((sp, [V(x) for x in pts], d, i))
     parts = [body.plain('scissors_b', d_) for d_ in ('^[23]_', '^[13]_', '^[12]_')]; piv = None; S = link(bpy.data.objects.new('scissors', None)); K = .19 / 5.06; P0 = V((.287, 0, .24)); blades = []
     for o, sg in zip(parts, (-1, 1, 0)): o.rotation_mode = 'XYZ'; o.rotation_euler = 0, 0, 0; o.data.materials.append(steel); o.data.transform(Matrix.Scale(K, 4) @ Matrix.Translation(-P0)); o.parent = S; blades.append((o, sg))
-    lamp((-.35, -.25, 1.25), (0, .03, z), .34, 23, (1, .97, .92)); lamp((.55, .45, 1.0), (0, .03, z), .28, 13, (.92, .96, 1)); lamp((.1, -.9, .6), (0, 0, z), .5, 6, (.85, .92, 1)); c = Cam(50, 11, (.01, 100)); tag = Tag(c, 'NERVES', .056, (.50, .22, .001), 14, font=world.FONT)
+    lamp((-.35, -.25, 1.25), (0, .03, z), .34, 23, (1, .97, .92)); lamp((.55, .45, 1.0), (0, .03, z), .28, 13, (.92, .96, 1)); lamp((.1, -.9, .6), (0, 0, z), .5, 6, (.85, .92, 1)); c = Cam(50, 11, (.01, 100)); tag = Tag(c, 'NERVES', .056, YEL, 14, font=world.FONT)
+    for q in (tag.o, *tag.o.children):   # the operating lamps would wash the gold out
+        w = principled(q.data.materials[0]); w.inputs['Specular IOR Level'].default_value = 0; w.inputs['Base Color'].default_value = [x * .15 for x in w.inputs['Base Color'].default_value[:3]] + [1]
     for f in range(0, n + 2):
         t = t0 + (f - 1) / FPS; u = f / n; H.beat(f, t, BEATS); r = ease(f, hit, hit + 5); wob = math.exp(-max(f - hit, 0) / 6) * math.sin(max(f - hit, 0) * 1.5)
         for sp, pts, d, i in halves:
