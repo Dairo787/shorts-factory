@@ -1265,3 +1265,4 @@
 {"at": "2026-12-30T14:34:11+00:00", "agent": "topic-intelligence", "action": "status", "channel": "motion-graphics", "message": "motion-graphics-0033 \"How To Parallel Park In A Normal Street Spot\" -> unused", "topic": "motion-graphics-0033"}
 {"at": "2026-12-30T14:34:11+00:00", "agent": "topic-intelligence", "action": "status", "channel": "motion-graphics", "message": "motion-graphics-0034 \"How To Check Engine Oil On A Car\" -> unused", "topic": "motion-graphics-0034"}
 {"at": "2026-12-30T14:43:16+00:00", "agent": "topic-intelligence", "action": "status", "channel": "motion-graphics", "message": "motion-graphics-0035 \"How To Sweep A Floor Without Spreading Dust\" -> in_production", "topic": "motion-graphics-0035"}
+{"at": "2026-12-30T14:46:35+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "motion-graphics", "message": "caption saved for sweep-a-floor.mp4: \"Sweep a hard floor without stirring up dust.\"", "usd": 0.00073}
