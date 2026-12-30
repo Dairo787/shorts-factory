@@ -1,0 +1,482 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 1,
+ "takes": [
+  {
+   "dur": 77.599,
+   "wps": 3.93,
+   "wer": 0.03,
+   "gap": 0.78,
+   "runon": [
+    "as the truth. I am",
+    "came out again. I said,",
+    "in this office.\" Mister Grant"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.2,
+   "heard": "In this town, once a year, everyone has to tell the truth for one whole day. The big bell rings at sunrise and boom, every lie you try to tell comes out as the truth. I'm the quietest kid at school, so nobody ever talks to me. But because I'm so quiet, I notice everything. On truth day, Max, the loudest kid in my class laughed at me in front of everyone. He asked, what secrets could a quiet kid like you know? I tried to say I knew none, but the truth came out instead. Instead, I said, on the school trip, I saw Max sleeping with a teddy bear named Mr. Buttons. The whole class laughed and Max turned bright red. After that, everybody was scared of what I knew. By lunch, kids hid when I walked by and they left candy on my desk so I would keep quiet. Then the principal Mr. Grant called me to his office. He wanted a kid to take the blame, so he asked me which kid broke the glass trophy case. He did not notice that his desk microphone was on, so the whole school could hear us. I tried to say, I did not know, but the truth came out again. I said you broke it yourself playing golf last Friday, and you hid the pieces in this office? Mr. Grant tried to say there were no pieces here, but the truth came out of him, too. He said they are in my desk drawer right under my teddy bear. The whole school heard that the principal has a teddy bear, too, so nobody laughed at Max anymore. Now Max and Mr. Grant eat lunch together and compare teddy bears. So tell me what secret would come out of you on truth day?",
+   "seed": 3000,
+   "gen_s": 378.3,
+   "rtf": 4.88,
+   "tempo": 0.946,
+   "duration": 83.03,
+   "faults": [
+    "sentences run together: 'truth. I' at 9.43 s, pause 0 ms (min 30)",
+    "sentences run together: 'red. After' at 34.59 s, pause 0 ms (min 30)",
+    "sentences run together: 'again. I' at 56.64 s, pause 0 ms (min 30)",
+    "sentences run together: 'office.\" Mister' at 61.48 s, pause 10 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 9.88 s, 460 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 76.115,
+   "wps": 4.01,
+   "wer": 0.033,
+   "gap": 1.14,
+   "runon": [
+    "as the truth. I am",
+    "I notice everything. On Truth",
+    "in this office.\" Mister Grant"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.23,
+   "heard": "In this town, once a year, everyone has to tell the truth for one whole day. The big bell rings at sunrise, and boom, every lie you try to tell comes out as the truth. I'm the quietest kid at school, so nobody ever talks to me. But because I'm so quiet, I notice everything on Truth Day, Max. The loudest kid in my class laughed at me in front of everyone. He asked, what secrets could a quiet kid like you know? I tried to say I knew none, but the truth came out instead. Instead, I said on the school trip I saw Max sleeping with a teddy bear named Mr. Buttons. The whole class laughed and Max turned bright red. After that everybody was scared of what I knew, by lunch kids hid when I walked by, and they left candy on my desk so I would keep quiet. Then the principal Mr. Grant called me to his office. He wanted a kid to take the blame so he asked me which kid broke the glass trophy case. He did not notice that his desk microphone was on, so the whole school could hear us. I tried to say I did not know, but the truth came out again. man. I said, you broke it yourself playing golf last Friday and you hid the pieces in this office. Mr. Grant tried to say there were no pieces here, but the truth came out of him too. He said they are in my desk drawer right under my teddy bear. The whole school heard that the principal has a teddy bear too, so nobody laughed at Max anymore. Now Max and Mr. Grant eat lunch together and compare teddy bears. So tell me, what secret would come out of you on truth day.",
+   "seed": 3001,
+   "gen_s": 582.4,
+   "rtf": 7.65,
+   "tempo": 0.928,
+   "duration": 83.04,
+   "faults": [
+    "sentences run together: 'truth. I' at 9.53 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 9.87 s, 350 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 73.886,
+   "wps": 4.13,
+   "wer": 0.013,
+   "gap": 0.62,
+   "runon": [
+    "I notice everything. On Truth",
+    "named Mister Buttons.\" The whole",
+    "what I knew. By lunch,",
+    "in this office.\" Mister Grant"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.33,
+   "heard": "In this town, once a year, everyone has to tell the truth for one whole day. The big bell rings at sunrise and boom, every lie you try to tell comes out as the truth. I am the quietest kid at school, so nobody ever talks to me. But because I am so quiet, I notice everything on truth day. Max, the loudest kid in my class, laughed at me in front of everyone. He asked, what secrets could a quiet kid like you know? I tried to say I knew none, but the truth came out instead. I said on the school trip, I saw Max sleeping with a teddy bear named Mr. Buttons. The whole class laughed and Max turned bright red. After that, everybody was scared of what I knew by lunch kids hid when I walked by, and they left candy on my desk so I would keep quiet. Then the principal Mr. Grant called me to his office. He wanted a kid to take the blame, so he asked me which kid broke the glass trophy case. He did not notice that his desk microphone was on, so the whole school could hear us. I tried to say I did not know, but the truth came out again. I said, you broke it yourself playing golf last Friday, and you hid the pieces in this office. Mr. Grant tried to say there were no pieces here, but the truth came out of him, too. He said, they are in my desk drawer, right under my teddy bear. The whole school heard that the principal has a teddy bear, too, so nobody laughed at Max anymore. Now Max and Mr. Grant eat lunch together and compare teddy bears. So tell me, what secret would come out of you on Truth Day?",
+   "seed": 3002,
+   "gen_s": 637.5,
+   "rtf": 8.63,
+   "tempo": 0.92,
+   "duration": 81.34,
+   "faults": [
+    "sentences run together: 'knew. By' at 35.89 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'The whole' at 30.67 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 76.847,
+   "wps": 3.97,
+   "wer": 0.03,
+   "gap": 0.62,
+   "runon": [
+    "as the truth. I am",
+    "named Mister Buttons.\" The whole",
+    "what I knew. By lunch,",
+    "in this office.\" Mister Grant"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.5,
+   "heard": "In this town once a year, everyone has to tell the truth for one whole day, the big bell rings at sunrise, and boom, every lie you try to tell comes out as the truth. I'm the quietest kid at school, so nobody ever talks to me. But because I'm so quiet, I notice everything. On truth day, Max, the loudest kid in my class laughed at me in front of everyone. He asked, what secrets could a quiet kid like you know? I tried to say I knew none, but the truth came out instead. I said on the school trip, I saw Max sleeping with a teddy bear named Mr. Buttons. The whole class laughed, and Max turned bright red. After that, everybody was scared of what I knew by lunch. Kids hid when I walked by, and they left candy on my desk, so I would keep quiet. Then the principal, Mr. Grant, called me to his office. He wanted a kid to take the blame, so he asked me which kid broke the glass trophy case. He did not notice that his desk microphone was on, so the whole school could hear us. I tried to say I did not know, but the truth came out again. I said, you broke it yourself playing golf last Friday, and you hid the pieces in this office. office. Mr. Grant tried to say there were no pieces here, but the truth came out of him too. He said, they are in my desk drawer right under my teddy bear. The whole school heard that the principal has a teddy bear too. So nobody laughed at Max anymore. Now Max and Mr. Grant eat lunch together and compare teddy bears. So tell me what secret would come out of you on truth day.",
+   "seed": 3003,
+   "gen_s": 396.7,
+   "rtf": 5.16,
+   "tempo": 0.937,
+   "duration": 83.03,
+   "faults": [
+    "sentences run together: 'knew. By' at 36.84 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 9.71 s, 470 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 76.852,
+   "wps": 3.97,
+   "wer": 0.033,
+   "gap": 0.82,
+   "runon": [
+    "as the truth. I am",
+    "front of everyone. He asked,",
+    "what I knew. By lunch,",
+    "could hear us. I tried",
+    "came out again. I said,",
+    "in this office.\" Mister Grant",
+    "compare teddy bears. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.43,
+   "heard": "In this town, once a year, everyone has to tell the truth for one whole day. The big bell rings at sunrise, and boom, every lie you try to tell comes out as the truth. I'm the quietest kid at school, so nobody ever talks to me. But because I'm so quiet, I notice everything. On truth day, Max, the loudest kid in my class, laughed at me in front of everyone he asked. What secrets could a quiet kid like you know? I tried to say I knew none, but the truth came out instead. Instead, I said, on the school trip, I saw Max sleeping with a teddy bear named Mr. Buttons. The whole class laughed, and Max turned bright red. After that, everybody was scared of what I knew by lunch kids hid when I walked by, and they left candy on my desk so I would keep quiet. Then the principal Mr. Grant called me to his office. He wanted a kid to take the blame, so he asked me which kid broke the glass trophy case. He did not notice that his desk microphone was on, so the whole school could hear us. I tried to say I did not know but the truth came out again I said you broke it yourself playing golf last Friday and you hid the pieces in this office. Mr. Grant tried to say there were no pieces here but the truth came out of him too. He said they are in my desk drawer right under my teddy bear. The whole school heard that the principal has a teddy bear too so nobody laughed at Max anymore. Now Max and Mr. Grant eat lunch together and compare teddy bears so tell me what secret secret would come out of you on truth day.",
+   "seed": 3004,
+   "gen_s": 421.8,
+   "rtf": 5.49,
+   "tempo": 0.937,
+   "duration": 83.03,
+   "faults": [
+    "sentences run together: 'truth. I' at 9.46 s, pause 0 ms (min 30)",
+    "sentences run together: 'everyone. He' at 20.36 s, pause 0 ms (min 30)",
+    "sentences run together: 'knew. By' at 37.42 s, pause 0 ms (min 30)",
+    "sentences run together: 'again. I' at 56.99 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 9.76 s, 310 ms",
+    "hard pause inside a sentence: 'I tried' at 54.13 s, 460 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 76.292,
+   "wps": 4.0,
+   "wer": 0.03,
+   "gap": 0.78,
+   "runon": [
+    "as the truth. I am",
+    "turned bright red. After that,",
+    "in this office.\" Mister Grant"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.2,
+   "heard": "In this town, once a year, everyone has to tell the truth for one whole day. The big bell rings at sunrise, and boom, every lie you try to tell comes out as the truth. I'm the quietest kid at school, so nobody ever talks to me. But because I am so quiet, I notice everything. On truth day, Max, the loudest kid in my class laughed at me in front of everyone. He asked, what secrets could a quiet kid like you know, I tried to say I knew none, but the truth came out instead. Instead, I said on the school trip I saw Max sleeping with a teddy bear named Mr. Buttons. The whole class laughed and Max turned bright red after that, everybody was scared of what I knew. By lunch kids hid when I walked by and they left candy on my desk so I would keep quiet. Then the principal Mr. Grant called me to his office, he wanted a kid to take the blame, so he asked me which kid broke the glass trophy case. He did not notice that his desk microphone was on, so the whole school could hear us. I tried to say I did not know, but the truth came out again. in. I said, you broke it yourself playing golf last Friday and you hid the pieces in this office. Mr. Grant tried to say there were no pieces here, but the truth came out of him too. He said, they are in my desk drawer right under my teddy bear. The whole school heard that the principal has a teddy bear too, so nobody laughed at Max anymore. Now Max and Mr. Grant eat lunch together and compare teddy bears, so tell me what secret would come out out of you on truth day. //",
+   "seed": 3005,
+   "gen_s": 637.9,
+   "rtf": 8.36,
+   "tempo": 0.931,
+   "duration": 82.97,
+   "faults": [
+    "sentences run together: 'truth. I' at 9.02 s, pause 0 ms (min 30)",
+    "sentences run together: 'office.\" Mister' at 62.3 s, pause 10 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 9.38 s, 360 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 72.575,
+   "wps": 4.2,
+   "wer": 0.03,
+   "gap": 0.72,
+   "runon": [
+    "as the truth. I am",
+    "what I knew. By lunch,",
+    "in this office.\" Mister Grant"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.2,
+   "heard": "In this town, once a year, everyone has to tell the truth for one whole day. The big bell rings at sunrise and boom, every lie you try to tell comes out as the truth. I'm the quietest kid at school, so nobody ever talks to me. But because I'm so quiet, I notice everything. On truth day, Max, the loudest kid in my class, laughed at me in front of everyone. He asked, what secrets could a quiet kid like you know? I tried to say I knew none, but the truth came out instead. I said on the school trip I saw Max, sleeping with a teddy bear named Mr. Buttons. The whole class laughed and Max turned bright red. After that, everybody was scared of what I knew by lunch. Kids hid when I walked by, and they left candy on my desk so I would keep quiet. Then the principal Mr. Grant called me to his office. He wanted a kid to take the blame, so he asked me which kid broke the glass trophy case. He did not notice that his desk microphone was on, so the whole school could hear us. I tried to say I did not know, but the truth came out again. I said, you broke it yourself playing golf last Friday, and you hid the pieces in this office. office. Mr. Grant tried to say there were no pieces here, but the truth came out of him too. He said, they are in my desk drawer, right under my teddy bear. The whole school heard that the principal has a teddy bear too, so nobody laughed at Max anymore. Now Max and Mr. Grant eat lunch together and compare teddy bears, so tell me what secret would come out of you on Truth Day.",
+   "seed": 3006,
+   "gen_s": 581.8,
+   "rtf": 8.02,
+   "tempo": 0.92,
+   "duration": 79.92,
+   "faults": [
+    "sentences run together: 'truth. I' at 8.85 s, pause 0 ms (min 30)",
+    "sentences run together: 'knew. By' at 35.37 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 9.24 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 74.491,
+   "wps": 4.09,
+   "wer": 0.026,
+   "gap": 0.82,
+   "runon": [
+    "as the truth. I am",
+    "named Mister Buttons.\" The whole",
+    "what I knew. By lunch,",
+    "in this office.\" Mister Grant"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.46,
+   "heard": "In this town once a year, everyone has to tell the truth for one whole day. The big bell rings at sunrise and boom, every lie you try to tell comes out as the truth. I'm the quietest kid at school so nobody ever talks to me. But because I'm so quiet, I notice everything. On truth day, Max, the loudest kid in my class laughed at me in front of everyone, he asked. What secrets could a quiet kid like you know? I tried to say I knew none, but the truth came out instead. I said, on the school trip I saw Max sleeping with a teddy bear named Mr. Buttons. The whole class laughed and Max turned bright red, after that everybody was scared of what I knew by lunch. Kids hid when I walked by, and they left candy on my desk, so I would keep quiet. Then, the principal, Mr. Grant, called me to his office. He wanted a kid to take the blame, so he asked me which kid broke the glass trophy case. He did not notice that his desk microphone was on, so the whole school could hear us. I tried to say I did not know, but the truth came out again. I said, You broke it yourself playing golf last Friday, and you hid the pieces in this office. Mr. Grant tried to say there were no pieces here, but the truth came out of him too. He said, they are in my desk drawer right under my teddy bear. The whole school heard that the principal has a teddy bear too. So nobody laughed at Max anymore. Now Max and Mr. Grant eat lunch together and compare teddy bears, so tell me what secret would come out of you on truth day.",
+   "seed": 3007,
+   "gen_s": 678.2,
+   "rtf": 9.1,
+   "tempo": 0.92,
+   "duration": 82.0,
+   "faults": [
+    "sentences run together: 'truth. I' at 8.94 s, pause 0 ms (min 30)",
+    "sentences run together: 'knew. By' at 34.7 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 9.4 s, 470 ms",
+    "hard pause inside a sentence: 'The whole' at 30.04 s, 320 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 76.403,
+   "wps": 3.99,
+   "wer": 0.026,
+   "gap": 0.68,
+   "runon": [
+    "as the truth. I am",
+    "named Mister Buttons.\" The whole",
+    "turned bright red. After that,",
+    "in this office.\" Mister Grant"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.46,
+   "heard": "In this town, once a year, everyone has to tell the truth for one whole day. The big bell rings at sunrise, and boom, every lie you try to tell comes out as the truth. I'm the quietest kid at school so nobody ever talks to me, but because I'm so quiet, I notice everything. On truth day, Max the loudest kid in my class laughed at me in front of everyone. He asked what secrets could a quiet kid like you know? I tried to say I knew none, but the truth came out instead. I said on the school trip, I saw Max sleeping with a teddy bear named Mr. Buttons. The whole class laughed and Max turned bright red after that. Everybody was scared of what I knew, by lunch, kids hid when I walked by and they left candy on my desk, so I would keep quiet. Then the principal, Mr. Grant, called me to his office. He wanted a kid to take the blame, so he asked me which kid broke the glass trophy case. He did not notice that his desk microphone was on, so the whole school could hear us. I tried to say I did not know, but the truth came out again. I said, you broke it yourself playing golf last Friday, and you hid the pieces in this office? Mr. Grant tried to say there were no pieces here, but the truth came out of him, too. He said, they are in my desk drawer right under my teddy bear. The whole school heard that the principal has a teddy bear, too, so nobody laughed at Max anymore. Now Max and Mr. Grant eat lunch together and compare teddy bears. So tell me what secret would come out of you on truth day?",
+   "seed": 3008,
+   "gen_s": 608.0,
+   "rtf": 7.96,
+   "tempo": 0.932,
+   "duration": 83.0,
+   "faults": [
+    "sentences run together: 'Buttons.\" The' at 31.07 s, pause 20 ms (min 30)",
+    "sentences run together: 'red. After' at 34.1 s, pause 0 ms (min 30)",
+    "sentences run together: 'office.\" Mister' at 61.87 s, pause 20 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 10.24 s, 500 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 75.067,
+   "wps": 4.06,
+   "wer": 0.013,
+   "gap": 0.58,
+   "runon": [
+    "named Mister Buttons.\" The whole",
+    "in this office.\" Mister Grant"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.73,
+   "heard": "In this town, once a year, everyone has to tell the truth for one whole day. The big bell rings at sunrise, and boom, every lie you try to tell comes out as the truth. I am the quietest kid at school, so nobody ever talks to me. But because I am so quiet, I notice everything. On truth day, Max. The loudest kid in my class laughed at me in front of everyone. He asked, what secrets could a quiet kid like you know? I tried to say I knew none, but the truth came out instead. I said on the school trip, I saw Max sleeping with a teddy bear named Mr. Buttons. The whole class laughed and Max turned bright red. After that, everybody was scared of what I knew. By lunch, kids hid when I walked by and they left candy on my desk, so I would keep quiet. Then the principal Mr. Grant called me to his office. He wanted a kid to take the blame, so he asked me which kid broke the glass trophy case. He did not notice that his desk microphone was on, so the whole school could hear us. I tried to say, I did not know, but the truth came out again. I said, you broke it yourself playing golf last Friday, and you hid the pieces in this office. Mr. Grant tried to say there were no pieces here, but the truth came out of him, too. He said, They are in my desk drawer. Right under my teddy bear. The whole school heard that the principal has a teddy bear, too. So nobody laughed at Max anymore. Now Max and Mr. Grant eat lunch together and compare teddy bears. So tell me what secret would come out of you on truth day?",
+   "seed": 3009,
+   "gen_s": 628.7,
+   "rtf": 8.37,
+   "tempo": 0.92,
+   "duration": 82.63,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 79.84,
+   "wps": 3.82,
+   "wer": 0.033,
+   "gap": 1.88,
+   "runon": [
+    "as the truth. I am",
+    "named Mister Buttons.\" The whole",
+    "in this office.\" Mister Grant"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.23,
+   "heard": "In this town, once a year, everyone has to tell the truth for one whole day. The big bell rings at sunrise, and boom, every lie you try to tell comes out as the truth. I'm the quietest kid at school, so nobody ever talks to me. But because I'm so quiet, I notice everything. On truth day, Max, the loudest kid in my class laughed at me in front of everyone. He asked, what secrets could a quiet kid like you know? I tried to say I knew none, but the truth came out instead. I said on the school trip I saw Max sleeping with a teddy bear named Mr. Buttons. The whole class laughed, and Max turned bright red. After that, everybody was scared of what I knew. By lunch, kids hid when I walked by, and they left candy on my desk so I would keep quiet. Then the principal Mr. Grant called me to his office. He wanted a kid to take the blame, so he asked me which kid broke the glass trophy case. He did not notice that his desk microphone was on, so the whole school could hear us. I tried to say I did not know, but the truth came out again. again, I said, you broke it yourself playing golf last Friday, and you hid the pieces in this office. Mr. Grant tried to say there were no pieces here, but the truth came out of him too. He said they are in my desk drawer, right under my teddy bear. The whole school heard that the principal has a teddy bear too, so nobody laughed at Max anymore. Now Max and Mr. Grant eat lunch together and compare teddy bears, so tell me what secret secret would come out of you on truth day.",
+   "seed": 3010,
+   "gen_s": 505.6,
+   "rtf": 6.33,
+   "tempo": 0.974,
+   "duration": 82.95,
+   "faults": [
+    "sentences run together: 'truth. I' at 8.54 s, pause 10 ms (min 30)",
+    "sentences run together: 'Buttons.\" The' at 30.33 s, pause 20 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 8.96 s, 420 ms",
+    "hard pause inside a sentence: 'The whole' at 30.96 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 74.654,
+   "wps": 4.09,
+   "wer": 0.026,
+   "gap": 0.7,
+   "runon": [
+    "as the truth. I am",
+    "named Mister Buttons.\" The whole",
+    "what I knew. By lunch,",
+    "in this office.\" Mister Grant",
+    "my teddy bear.\" The whole",
+    "compare teddy bears. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.0599999999999996,
+   "heard": "In this town, once a year, everyone has to tell the truth for one whole day. The big bell rings at sunrise, and boom, every lie you try to tell comes out as the truth. I'm the quietest kid at school, so nobody ever talks to me. But because I'm so quiet, I notice everything. On truth day, Max, the loudest kid in my class laughed at me in front of everyone. He asked, what secrets could a quiet kid like you know? I tried to say I knew none, but the truth came out instead. I said, on the school trip, I saw Max sleeping with a teddy bear named Mr. Buttons. The whole class laughed and Max turned bright red. After that, everybody was scared of what I knew by lunch. Kids hid when I walked by, and they left candy on my desk so I would keep quiet. Then the principal Mr. Grant called me to his office. He wanted a kid to take the blame, so he asked me which kid broke the glass trophy case? He did not notice that his desk microphone was on, so the whole school could hear us. I tried to say I did not know, but the truth came out again. I said, you broke it yourself playing golf last Friday, And you hid the pieces in this office. Mr. Grant tried to say there were no pieces here But the truth came out of him too. He said they are in my desk drawer right under my teddy bear The whole school heard that the principal has a teddy bear, too So nobody laughed at Max anymore. Now Max and Mr. Grant eat lunch together and compare teddy bears So tell me what secret would come out of you on truth day?",
+   "seed": 3011,
+   "gen_s": 635.0,
+   "rtf": 8.51,
+   "tempo": 0.92,
+   "duration": 82.18,
+   "faults": [
+    "sentences run together: 'truth. I' at 9.15 s, pause 10 ms (min 30)",
+    "sentences run together: 'Buttons.\" The' at 31.28 s, pause 0 ms (min 30)",
+    "sentences run together: 'knew. By' at 37.04 s, pause 0 ms (min 30)",
+    "sentences run together: 'bears. So' at 78.52 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'The whole' at 32.04 s, 550 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 77.656,
+   "wps": 3.93,
+   "wer": 0.036,
+   "gap": 0.82,
+   "runon": [
+    "as the truth. I am",
+    "what I knew. By lunch,",
+    "came out again. I said,",
+    "in this office.\" Mister Grant"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.56,
+   "heard": "In this town, once a year, everyone has to tell the truth for one whole day. The big bell rings at sunrise and boom, every lie you try to tell comes out as the truth. I'm the quietest kid at school, so nobody ever talks to me. But because I'm so quiet, I notice everything. On truth day, Max, the loudest kid in my class, laughed at me in front of everyone. He asked, what secrets could a quiet kid like you know? I tried to say I knew none, but the truth came out instead. Instead, I said, on the school trip, I saw Max sleeping with a teddy bear named Mr. Buttons. The whole class laughed, and Max turned bright red. After that, everybody was scared of what I knew by lunch kids hid when I walked by, and they left candy on my desk so I would keep quiet. Then the principal Mr. Grant called me to his office. He wanted a kid to take the blame, so he asked me which kid broke the glass trophy case. He did not notice that his desk microphone was on, so the whole school could hear us. I tried to say I did not know, but the truth came out again. I said, you broke it yourself playing golf last Friday, and you hid the pieces in this office. Mr. Grant tried to say there were no pieces here, but the truth came out of him, too. He said, they are in my desk drawer, right under my teddy bear. The whole school heard that the principal has a teddy bear, too. So nobody laughed at Max anymore. Now Max and Mr. Grant eat lunch together and compare teddy bears. So tell me, what secret would come out of you on truth day? Thank you.",
+   "seed": 3012,
+   "gen_s": 601.7,
+   "rtf": 7.75,
+   "tempo": 0.947,
+   "duration": 83.01,
+   "faults": [
+    "sentences run together: 'truth. I' at 9.86 s, pause 0 ms (min 30)",
+    "sentences run together: 'again. I' at 57.89 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 10.24 s, 370 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 72.448,
+   "wps": 4.21,
+   "wer": 0.023,
+   "gap": 0.58,
+   "runon": [
+    "as the truth. I am",
+    "talks to me. But because",
+    "named Mister Buttons.\" The whole",
+    "what I knew. By lunch,",
+    "in this office.\" Mister Grant"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "misheard"
+   ],
+   "score": 2.73,
+   "misheard": [
+    "script says \"but\", voice heard as \"-\""
+   ],
+   "heard": "In this town, once a year, everyone has to tell the truth for one whole day. The big bell rings at sunrise, and boom, every lie you try to tell comes out as the truth. I'm the quietest kid at school, so nobody ever talks to me. Because I am so quiet, I notice everything. On truth day, Max, the loudest kid in my class laughed at me in front of everyone. He asked, what secrets could a quiet kid like you know? I tried to say I knew none, but the truth came out instead. I said on the school trip, I saw Max sleeping with a teddy bear named Mr. Buttons. The whole class laughed and Max turned bright red, after that, everybody was scared of what I knew by lunch, kids hid when I walked by and they left candy on my desk so I would keep quiet. Then the principal Mr. Grant called me to his office. He wanted a kid to take the blame so he asked me which kid broke the glass trophy case. He did not notice that his desk microphone was on so the whole school could hear us. I tried to say, I did not know but the truth came out again. I said, you broke it yourself playing golf last Friday and you hid the pieces in this office. Mr. Grant tried to say there were no pieces here, but the truth came out of him, too. He said, they are in my desk drawer. Right under my teddy bear, the whole school heard that the principal has a teddy bear, too, so nobody laughed at Max anymore. Now Max and Mr. Grant eat lunch together and compare teddy bears, so tell me, what secret would come out of you on truth day?",
+   "seed": 3013,
+   "gen_s": 563.3,
+   "rtf": 7.77,
+   "tempo": 0.92,
+   "duration": 79.78,
+   "faults": [
+    "sentences run together: 'truth. I' at 9.3 s, pause 10 ms (min 30)",
+    "sentences run together: 'Buttons.\" The' at 30.2 s, pause 20 ms (min 30)",
+    "sentences run together: 'knew. By' at 35.5 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 9.63 s, 330 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 77.882,
+   "wps": 3.92,
+   "wer": 0.023,
+   "gap": 0.78,
+   "runon": [
+    "as the truth. I am",
+    "I notice everything. On Truth",
+    "what I knew. By lunch,",
+    "could hear us. I tried",
+    "in this office.\" Mister Grant",
+    "of him too. He said,",
+    "my teddy bear.\" The whole",
+    "at Max anymore. Now Max",
+    "compare teddy bears. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.9299999999999997,
+   "heard": "In this town, once a year, everyone has to tell the truth for one whole day. The big bell rings at sunrise. And boom, every lie you try to tell comes out as the truth. I'm the quietest kid at school, so nobody ever talks to me. But because I am so quiet, I notice everything on truth day. Max, the loudest kid in my class, laughed at me in front of everyone. He asked what secrets could a quiet kid like you know? I tried to say I knew none, but the truth came out instead. Instead, I said on the school trip I saw Max sleeping with a teddy bear named Mr. Buttons. The whole class laughed and Max turned bright red. After that, everybody was scared of what I knew by lunch. Kids hid when I walked by and they left candy on my desk so I would keep quiet. Then the principal Mr. Grant called me to his office. He wanted a kid to take the blame, so he asked me which kid broke the glass trophy case. He did not notice that his desk microphone was on, so the whole school could hear us. I tried to say I did not know but the truth came out again. I said you broke it yourself playing golf last Friday And you hid the pieces in this office Mr. Grant tried to say there were no pieces here, but the truth came out of him, too He said they are in my desk drawer right under my teddy bear the whole school heard that the principal has a teddy bear Too, so nobody laughed at Max anymore now Max and mr. Grant eat lunch together and compare teddy bears So tell me what secret would come out of you on truth day?",
+   "seed": 3014,
+   "gen_s": 669.3,
+   "rtf": 8.59,
+   "tempo": 0.95,
+   "duration": 82.98,
+   "faults": [
+    "sentences run together: 'truth. I' at 9.66 s, pause 0 ms (min 30)",
+    "sentences run together: 'knew. By' at 36.61 s, pause 0 ms (min 30)",
+    "sentences run together: 'us. I' at 53.77 s, pause 10 ms (min 30)",
+    "sentences run together: 'too. He' at 66.88 s, pause 0 ms (min 30)",
+    "sentences run together: 'anymore. Now' at 75.14 s, pause 0 ms (min 30)",
+    "sentences run together: 'bears. So' at 78.69 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I am' at 10.1 s, 440 ms",
+    "hard pause inside a sentence: 'I tried' at 54.19 s, 440 ms",
+    "hard pause inside a sentence: 'Now Max' at 75.92 s, 320 ms",
+    "hard pause inside a sentence: 'So tell' at 79.47 s, 330 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 77.736,
+   "wps": 3.92,
+   "wer": 0.023,
+   "gap": 0.74,
+   "runon": [
+    "what I knew. By lunch,",
+    "came out again. I said,",
+    "in this office.\" Mister Grant",
+    "of him too. He said,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.43,
+   "heard": "In this town, once a year, everyone has to tell the truth for one whole day. The big bell rings at sunrise, and boom, every lie you try to tell comes out as the truth. I am the quietest kid at school, so nobody ever talks to me. But because I'm so quiet, I notice everything, on truth day. Max, the loudest kid in my class, laughed at me in front of everyone, he asked. What secrets could a quiet kid like you know? I tried to say I knew none, but the truth came out instead. Instead, I said, on the school trip, I saw Max sleeping with a teddy bear, named Mr. Buttons. The whole class laughed and Max turned bright red. After that, everybody was scared of what I knew by lunch. Kids hid when I walked by, and they left candy on my desk so I would keep quiet. Then the principal Mr. Grant called me to his office. He wanted a kid to take the blame, so he asked me which kid broke the glass trophy case. He did not notice that his desk microphone was on, so the whole school could hear us. I tried to say, I did not know, but the truth came out again. I said, you broke it yourself playing golf last Friday and you hid the pieces in this office? Mr. Grant tried to say there were no pieces here, but the truth came out of him, too,\" he said. They are in my desk drawer right under my teddy bear. The whole school heard that the principal has a teddy bear, too, so nobody laughed at Max anymore. Now Max and Mr. Grant eat lunch together and compare teddy bears. So tell me, what secret would come out of you on truth day?",
+   "seed": 3015,
+   "gen_s": 662.5,
+   "rtf": 8.52,
+   "tempo": 0.948,
+   "duration": 83.0,
+   "faults": [
+    "sentences run together: 'knew. By' at 36.67 s, pause 0 ms (min 30)",
+    "sentences run together: 'again. I' at 57.38 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I said,' at 57.81 s, 560 ms"
+   ],
+   "clean": false
+  }
+ ],
+ "kept": 3009,
+ "tempo": 0.92,
+ "duration": 82.63,
+ "wps_overall": 3.69,
+ "flagged": []
+}
