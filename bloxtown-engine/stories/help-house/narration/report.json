@@ -1,0 +1,412 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 3,
+ "takes": [
+  {
+   "dur": 67.795,
+   "wps": 4.29,
+   "wer": 0.034,
+   "gap": 0.56,
+   "runon": [
+    "everyone's bike tires. Every morning,",
+    "than the clouds. One night,",
+    "had two rooms. Mister Gold"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "misheard"
+   ],
+   "score": 2.24,
+   "misheard": [
+    "script says \"-\", voice heard as \"more\""
+   ],
+   "heard": "In this town, your house gets bigger every time you help someone. Help an old lady cross the street and boom, your house grows a new room. My best friend Leo helps everyone, so he lives in a huge house with a slide. I mostly play video games, so I live in a tiny box with one room. Then a rich man named Mr. Gold moved on to our street all by himself. He wanted the biggest house in town, but he hated helping people. So every night, he let the air out of everyone's bike tires every morning. He pumped them back up and said, happy to help. help. Each tire he pumped gave him a new room and soon his house was taller than the clouds. One night Leo and I hid behind a bush and caught him letting the air out of my tire. We told the whole street so nobody let him pump their tires again, but his tower was already so tall that the elevator broke and he was too scared to walk down the stairs alone. He yelled for help all day, but even Leo did not want to help a cheater. Then Leo had an idea if each of us walked him down just one floor, everyone would get a new room. So the whole street lined up on his stairs, one person for each floor, every helper got a new room, and my tiny box finally had two rooms. Mr. Gold liked all the company so much that now he breaks his own elevator every Sunday, and every Sunday the whole street walks him down and all our houses grow. So tell me, would you help a cheater if it got you a new room? Go. Just one more time.",
+   "seed": 1000,
+   "gen_s": 576.7,
+   "rtf": 8.51,
+   "tempo": 0.92,
+   "duration": 74.72,
+   "faults": [
+    "sentences run together: 'clouds. One' at 33.41 s, pause 0 ms (min 30)",
+    "sentences run together: 'rooms. Mister' at 62.37 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 67.7,
+   "wps": 4.3,
+   "wer": 0.017,
+   "gap": 0.48,
+   "runon": [
+    "\"Happy to help!\" Each tire",
+    "had two rooms. Mister Gold"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "misheard"
+   ],
+   "score": 1.77,
+   "misheard": [
+    "script says \"-\", voice heard as \"room\""
+   ],
+   "heard": "In this town, your house gets bigger every time you help someone. Help an old lady cross the street and boom, your house grows a new room. My best friend Leo helps everyone, so he lives in a huge house with a slide. I mostly play video games, so I live in a tiny box with one room. Then a rich man named Mr. Gold moved onto our street all by himself. He wanted the biggest house in town, but he hated helping people. So every night, he let the air out of everyone's bike tires. Every morning, he pumped them back up and said happy to help. Each tire he pumped gave him a new room and soon his house was taller than the clouds. One night Leo and I hid behind a bush and caught him letting the air out of my tire. We told the whole street so nobody let him pump their tires again. But his tower was already so tall that the elevator broke and he was too scared to walk down the stairs alone. He yelled for help all day. But even Leo did not want to help a cheater. Then Leo had an idea, if each of us walked him down just one floor, everyone would get a new room. So the whole street lined up on his stairs, one person for each floor. 4. Every helper got a new room, and my tiny box finally had two rooms. Mr. Gold liked all the companies so much that now he breaks his own elevator every Sunday. And every Sunday the whole street walks him down, and all our houses grow. So tell me, would you help a a cheater if it got you a new room.",
+   "seed": 1001,
+   "gen_s": 567.1,
+   "rtf": 8.38,
+   "tempo": 0.92,
+   "duration": 74.62,
+   "faults": [
+    "sentences run together: 'rooms. Mister' at 62.41 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.501,
+   "wps": 4.25,
+   "wer": 0.027,
+   "gap": 0.58,
+   "runon": [
+    "\"Happy to help!\" Each tire",
+    "had two rooms. Mister Gold"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.87,
+   "heard": "In this town, your house gets bigger every time you help someone. Help an old lady cross the street and boom, your house grows a new room. My best friend Leo helps everyone, so he lives in a huge house with a slide. I mostly play video games, so I live in a tiny box with one room. Then a rich man named Mr. Gold moved on to our street all by himself. He wanted the biggest house in town, but he hated helping people. So every night he let the air out of everyone's bike tires. Every morning he pumped them back up and said, happy to help each tire he pumped gave him a new room room, and soon his house was taller than the clouds. One night Leo and I hid behind a bush and caught him letting the air out of my tire. We told the whole street so nobody let him pump their tires again. But his tower was already so tall that the elevator broke, and he was too scared to walk down the stairs alone. He yelled for help all day, but even Leo did not want to help a cheater. Then Leo had an idea. If each of us walked him down, just one floor, everyone would get a new room. So the whole street lined up on his stairs, one person for each floor. Before, every helper got a new room and my tiny box finally had two rooms, Mr. Gold like all the companies so much that now he breaks his own elevator every Sunday. And every Sunday, the whole street walks him down and all our houses grow. So tell me, would you help a cheater if it got you a new room?",
+   "seed": 1002,
+   "gen_s": 352.0,
+   "rtf": 5.14,
+   "tempo": 0.92,
+   "duration": 75.49,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 71.299,
+   "wps": 4.08,
+   "wer": 0.017,
+   "gap": 0.66,
+   "runon": [
+    "a new room. So the",
+    "had two rooms. Mister Gold",
+    "elevator every Sunday. And every"
+   ],
+   "rushed_lines": [
+    18
+   ],
+   "flags": [],
+   "score": 1.3699999999999999,
+   "heard": "In this town, your house gets bigger every time you help someone, help an old lady cross the street, and boom, your house grows a new room. My best friend Leo helps everyone, so he lives in a huge house with a slide. I mostly play video games, so I live in a tiny box with one room, then a rich man named Mr. Gold moved on to our street, all by himself. He wanted the biggest house in town, but he hated helping people. So every night, he let the air out of everyone's bike tires. Every morning, he pumped them back up and said, happy to help. help. Each tire he pumped gave him a new room and soon his house was taller than the clouds. One night Leo and I hid behind a bush and caught him letting the air out of my tire. We told the whole street so nobody let him pump their tires again. But his tower was already so tall that the elevator broke and he was too scared to walk down the stairs alone. He yelled for help all day but even Leo did not want to help a cheater. Then Leo had an idea. If each of us walked him down just one floor everyone would get a new room so the whole street lined up on his stairs one person for each floor. Every helper got a new room and my tiny box finally had two rooms. Mr. Gold liked all the company so much that now he breaks his own elevator every Sunday and every Sunday the whole street walks him down and all our houses grow. So tell me Would you help a cheater if it got you a new room?",
+   "seed": 1003,
+   "gen_s": 524.1,
+   "rtf": 7.35,
+   "tempo": 0.92,
+   "duration": 78.53,
+   "faults": [
+    "sentences run together: 'tires. Every' at 26.37 s, pause 20 ms (min 30)",
+    "sentences run together: 'room. So' at 57.52 s, pause 0 ms (min 30)",
+    "sentences run together: 'Sunday. And' at 70.28 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 69.881,
+   "wps": 4.16,
+   "wer": 0.01,
+   "gap": 0.6,
+   "runon": [
+    "had two rooms. Mister Gold"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.4,
+   "heard": "In this town, your house gets bigger every time you help someone. Help an old lady cross the street, and boom, your house grows a new room. My best friend Leo helps everyone, so he lives in a huge house with a slide. I mostly play video games, so I live in a tiny box with one room, then a rich man named Mr. Gold moved onto our street all by himself. He wanted the biggest house in town, but he hated helping people. So every night he let the air out of everyone's bike tires. Every morning he pumped them back up and said happy to help. Help. Each tire he pumped gave him a new room and soon his house was taller than the clouds. One night Leo and I hid behind a bush and caught him letting the air out of my tire. We told the whole street so nobody let him pump their tires again, but his tower was already so tall that the elevator broke and he was too scared to walk down the stairs alone. He yelled for help all day, but even Leo did not want to help a cheater. Then Leo had an idea. If each of us walked him down just one floor, everyone would get a new room. So the whole street lined up on his stairs, one person for each floor, every helper got a new room. And my tiny box finally had two rooms. Mr. Gold liked all the company so much that now he breaks his own elevator every Sunday. And every Sunday, the whole street walks him down. And all our houses grow. So tell me, would you help a cheater if it got you a new room?",
+   "seed": 1004,
+   "gen_s": 577.1,
+   "rtf": 8.26,
+   "tempo": 0.92,
+   "duration": 76.99,
+   "faults": [
+    "sentences run together: 'rooms. Mister' at 64.06 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 73.949,
+   "wps": 3.94,
+   "wer": 0.024,
+   "gap": 0.74,
+   "runon": [
+    "had two rooms. Mister Gold",
+    "elevator every Sunday. And every"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.84,
+   "heard": "In this town, your house gets bigger every time you help someone. Help an old lady cross the street, and boom, your house grows a new room. My best friend Leo helps everyone, so he lives in a huge house with a slide. I mostly play video games, so I live in a tiny box with one room, then a rich man named Mr. Gold moved on to our street all by himself. He wanted the biggest house in town, but he hated helping people. So every night, he let the air out of everyone's bike tires. Every morning, he pumped them back up and said, said, happy to help, each tire he pumped gave him a new room, and soon his house was taller than the clouds. One night, Leo and I hid behind a bush and caught him letting the air out of my tire. We told the whole street, so nobody let him pump their tires again, but his tower was already so tall that the elevator broke and he was too scared to walk down the stairs alone. He yelled for help all day, but even Leo did not want to help a cheater. Then Leo had an idea, if each of us walked him down just one floor, everyone would get a new room. So the whole street lined up on his stairs, one person for each floor. Every helper got a new room and my tiny box finally had two rooms. Mr. Gold liked all the company so much that now he breaks his own elevator every Sunday and every Sunday the whole street walks him down and all our houses grow. So tell me, would you help a cheater if it got You got you a new room?",
+   "seed": 1005,
+   "gen_s": 620.1,
+   "rtf": 8.39,
+   "tempo": 0.945,
+   "duration": 79.26,
+   "faults": [
+    "sentences run together: 'Sunday. And' at 70.46 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 69.736,
+   "wps": 4.17,
+   "wer": 0.007,
+   "gap": 0.8,
+   "runon": [
+    "had two rooms. Mister Gold"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.37,
+   "heard": "In this town, your house gets bigger every time you help someone. Help an old lady cross the street, and boom, your house grows a new room. My best friend Leo helps everyone, so he lives in a huge house with a slide. I mostly play video games, so I live in a tiny box with one room, then a rich man named Mr. Gold moved onto our street, all by himself. He wanted the biggest house in town, but he hated helping people. So every night, he let the air out of everyone's bike tires. Every morning, he pumped them back up and said, happy to help, each tire he pumped gave him a new room, and soon his house was taller than the clouds. One night, Leo and I hid behind a bush and caught him letting the air out of my tire. We told the whole street so nobody let him pump their tires again. But his tower was already so tall that the elevator broke, and he was too scared to walk down the stairs alone. He yelled for help all day, but even Leo did not want to help a cheater. Then Leo had an idea if each of us walked him down just one floor, everyone would get a new room. So the whole street lined up on his stairs, one person for each floor. Every helper got a new room, and my tiny box finally had two rooms. Mr. Gold liked all the company so much that now he breaks his own elevator every Sunday, and every Sunday, the whole street walks him down and all our houses grow. So tell me, would you help a cheater if it got you a new room?",
+   "seed": 1006,
+   "gen_s": 621.2,
+   "rtf": 8.91,
+   "tempo": 0.92,
+   "duration": 76.83,
+   "faults": [
+    "sentences run together: 'rooms. Mister' at 63.87 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.841,
+   "wps": 4.23,
+   "wer": 0.014,
+   "gap": 0.54,
+   "runon": [
+    "hated helping people. So every",
+    "had two rooms. Mister Gold"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.74,
+   "heard": "In this town, your house gets bigger every time you help someone. Help an old lady cross the street and boom, your house grows a new room. My best friend Leo helps everyone, so he lives in a huge house with a slide. I mostly play video games, so I live in a tiny box with one room. Then a rich man named Mr. Gold moved onto our street all by himself. He wanted the biggest house in town, but he hated helping people, so every night he let the air out of everyone's bike tires. Every morning, he pumped them back up and said, happy to help. Each tire he pumped gave him a new room. room, and soon his house was taller than the clouds. One night, Leo and I hid behind a bush and caught him letting the air out of my tire. We told the whole street so nobody let him pump their tires again. But his tower was already so tall that the elevator broke and he was too scared to walk down the stairs alone. He yelled for help all day, but even Leo did not want to help a cheater, then Leo had an idea if each of us walked him down just one floor, everyone would get a new room. So the whole street lined up on his stairs, one person for each floor. 4. Every helper got a new room and my tiny box finally had two rooms. Mr. Gold liked all the company so much that now he breaks his own elevator every Sunday. And every Sunday, the whole street walks him down and all our houses grow. So tell me, would you help a cheater if it got you a new room?",
+   "seed": 1007,
+   "gen_s": 654.9,
+   "rtf": 9.51,
+   "tempo": 0.92,
+   "duration": 75.86,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 69.98,
+   "wps": 4.16,
+   "wer": 0.017,
+   "gap": 0.56,
+   "runon": [
+    "with a slide. I mostly",
+    "had two rooms. Mister Gold"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "misheard"
+   ],
+   "score": 1.77,
+   "misheard": [
+    "script says \"then\", voice heard as \"and\""
+   ],
+   "heard": "In this town, your house gets bigger every time you help someone, help an old lady cross the street, and boom, your house grows a new room. My best friend Leo helps everyone, so he lives in a huge house with a slide I mostly play video games, so I live in a tiny box with one room, then a rich man named Mr. Gold moved on to our street all by himself. He wanted the biggest house in town, but he hated helping people, so every night he let the air out of everyone's bike tires. Every morning, he pumped them back up and said, happy to help, each tire he pumped gave him a new room. room. And soon his house was taller than the clouds. One night, Leo and I hid behind a bush and caught him letting the air out of my tire. We told the whole street, so nobody let him pump their tires again. But his tower was already so tall that the elevator broke. And he was too scared to walk down the stairs alone. He yelled for help all day. But even Leo did not want to help a cheater. Then Leo had an idea if each of us walked him down just one floor, everyone would get a new room. So the whole street lined up on his stairs. One person for each floor. Every helper got a new room. And my tiny box finally had two rooms. Mr. Gold liked all the company so much that now he breaks his own elevator every Sunday. And every Sunday, the whole street walks him down and all our houses grow. So tell me, would you help a cheater if it got you a new room?",
+   "seed": 1008,
+   "gen_s": 353.5,
+   "rtf": 5.05,
+   "tempo": 0.92,
+   "duration": 77.1,
+   "faults": [
+    "sentences run together: 'slide. I' at 11.04 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 70.258,
+   "wps": 4.14,
+   "wer": 0.01,
+   "gap": 0.68,
+   "runon": [
+    "had two rooms. Mister Gold"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.4,
+   "heard": "In this town your house gets bigger every time you help someone, help an old lady cross the street, and boom, your house grows a new room. My best friend Leo helps everyone, so he lives in a huge house with a slide. I mostly play video games, so I live in a tiny box with one room, then a rich man named Mr. Gold moved onto our street, all by himself. He wanted the biggest house in town, but he hated helping people, so every night he let the air out of everyone's bike tires. Every morning he pumped them back up and said, happy to help, each tire he pumped gave him a new room. room, and soon his house was taller than the clouds. One night Leo and I hid behind a bush and caught him letting the air out of my tire. We told the whole street so nobody let him pump their tires again, but his tower was already so tall that the elevator broke, and he was too scared to walk down the stairs alone. He yelled for help all day, but even Leo did not want to help a cheater. Then Leo had an idea, if each of us walked him down just one floor, everyone would get a new room. So the whole street lined up on his stairs, one person for each floor, every helper got a new room, and my tiny box finally had two rooms. Mr. Gold liked all the company so much that now he breaks his own elevator every Sunday, and every Sunday the whole street walks him down, and all our houses grow. So tell me, would you help a cheater if it got you a new room?",
+   "seed": 1009,
+   "gen_s": 570.0,
+   "rtf": 8.11,
+   "tempo": 0.92,
+   "duration": 77.4,
+   "faults": [
+    "sentences run together: 'rooms. Mister' at 64.13 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 71.685,
+   "wps": 4.06,
+   "wer": 0.01,
+   "gap": 0.56,
+   "runon": [
+    "had two rooms. Mister Gold"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.4,
+   "heard": "In this town, your house gets bigger every time you help someone. Help an old lady cross the street and boom, your house grows a new room. My best friend Leo helps everyone, so he lives in a huge house with a slide. I mostly play video games, so I live in a tiny box with one room, then a rich man named Mr. Gold moved onto our street, all by himself. He wanted the biggest house in town, but he hated helping people. So every night, he let the air out of everyone's bike tires. Every morning, he pumped them back up and said, happy to help. help. Each tire he pumped gave him a new room, and soon his house was taller than the clouds. One night Leo and I hid behind a bush and caught him letting the air out of my tire. We told the whole street, so nobody let him pump their tires again. But his tower was already so tall that the elevator broke, and he was too scared to walk down the stairs alone. He yelled for help all day, but even Leo did not want to help a cheater. Then Leo had an idea. If each of us walked him down just one floor, everyone would get a new room. So the whole street lined up on his stairs, one person for each floor. Every helper got a new room and my tiny box finally had two rooms. Mr. Gold liked all the company so much that now he breaks his own elevator every Sunday. And every Sunday, the whole street walks him down and all our houses grow. So tell me, would you help a cheater if it got you a new room?",
+   "seed": 1010,
+   "gen_s": 597.8,
+   "rtf": 8.34,
+   "tempo": 0.92,
+   "duration": 78.95,
+   "faults": [
+    "sentences run together: 'rooms. Mister' at 65.78 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 71.37,
+   "wps": 4.08,
+   "wer": 0.021,
+   "gap": 0.56,
+   "runon": [
+    "had two rooms. Mister Gold"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.51,
+   "heard": "In this town, your house gets bigger every time you help someone. Help an old lady cross the street, and boom, your house grows a new room. My best friend Leo helps everyone, so he lives in a huge house with a slide. I mostly play video games, so I live in a tiny box with one room. Then a rich man named Mr. Gold moved on to our street all by himself. He wanted the biggest house in town, but he hated helping people. So every night, he let the air out of everyone's bike tires. Every morning, he pumped them back up and said, happy to help. help, each tire he pumped gave him a new room, and soon, his house was taller than the clouds. One night, Leo and I hid behind a bush and caught him letting the air out of my tire. We told the whole street so nobody let him pump their tires again, but his tower was already so tall that the elevator broke and he was too scared to walk down the stairs alone. He yelled for help all day, but even Leo did not want to help a cheater. Then Leo had an idea. If each of us walked him down just one floor, everyone would get a new room, so the whole whole street lined up on his stairs, one person for each floor. Every helper got a new room and my tiny box finally had two rooms. Mr. Gold liked all the company so much that now he breaks his own elevator every Sunday, and every Sunday the whole street walks him down and all our houses grow. So tell me, would you help a cheater if it got you a new room?",
+   "seed": 1011,
+   "gen_s": 594.5,
+   "rtf": 8.33,
+   "tempo": 0.92,
+   "duration": 78.61,
+   "faults": [
+    "sentences run together: 'rooms. Mister' at 66.15 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.563,
+   "wps": 4.24,
+   "wer": 0.017,
+   "gap": 0.74,
+   "runon": [
+    "had two rooms. Mister Gold",
+    "elevator every Sunday. And every",
+    "our houses grow. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.0699999999999998,
+   "heard": "In this town, your house gets bigger every time you help someone. Help an old lady cross the street, and boom, your house grows a new room. My best friend Leo helps everyone, so he lives in a huge house with a slide. I mostly play video games, so I live in a tiny box with one room. Then a rich man named Mr. Gold moved on to our street all by himself. He wanted the biggest house in town, but he hated helping people. So every night he let the air out of everyone's bike tires. Every morning he pumped them back up and said happy to help. Each tire he pumped gave him a new room and soon his house was taller than the clouds. clouds. One night Leo and I hid behind a bush and caught him letting the air out of my tire. We told the whole street, so nobody let him pump their tires again. But his tower was already so tall that the elevator broke and he was too scared to walk down the stairs alone. He yelled for help all day, but even Leo did not want to help a cheater. Then Leo had an idea. If each of us walked him down just one floor, everyone would get a new room. So the whole street lined up on his stairs, one person for each floor. Every helper got a new room, and my tiny box finally had two rooms. Mr. Gold liked all the company so much that now he breaks his own elevator every Sunday and every Sunday the whole street walks him down And all our houses grow so tell me would you help a cheater if it got you a new room?",
+   "seed": 1012,
+   "gen_s": 418.0,
+   "rtf": 6.1,
+   "tempo": 0.92,
+   "duration": 75.56,
+   "faults": [
+    "sentences run together: 'rooms. Mister' at 62.76 s, pause 0 ms (min 30)",
+    "sentences run together: 'Sunday. And' at 67.17 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'So tell' at 71.89 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 72.121,
+   "wps": 4.03,
+   "wer": 0.017,
+   "gap": 0.76,
+   "runon": [
+    "had two rooms. Mister Gold"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.47,
+   "heard": "In this town, your house gets bigger every time you help someone. Help an old lady cross the street, and boom, your house grows a new room. My best friend Leo helps everyone, so he lives in a huge house with a slide. I mostly play video games, so I live in a tiny box with one room, then a rich man named Mr. Gold moved onto our street all by himself. He wanted the biggest house in town, but he hated helping people. So every night, he let the air out of everyone's bike tires. Every morning, he pumped them back up and said, happy to help. help. Each tire he pumped gave him a new room. And soon his house was taller than the clouds. One night Leo and I hid behind a bush and caught him letting the air out of my tire. We told the whole street so nobody let him pump their tires again. But his tower was already so tall that the elevator broke and he was too scared to walk down the stairs alone. He yelled for help all day, but even Leo did not want to help a cheater. Then Leo had an idea. If each of us walked him down just one floor, everyone would get a new room. So So the whole street lined up on his stairs, one person for each floor. Every helper got a new room, and my tiny box finally had two rooms. Mr. Gold liked all the companies so much that now he breaks his own elevator every Sunday. And every Sunday, the whole street walks him down, and all our houses grow. So tell me, would you help a cheater if it got you a new room?",
+   "seed": 1013,
+   "gen_s": 628.5,
+   "rtf": 8.71,
+   "tempo": 0.922,
+   "duration": 79.25,
+   "faults": [
+    "sentences run together: 'tires. Every' at 27.24 s, pause 20 ms (min 30)",
+    "sentences run together: 'rooms. Mister' at 66.16 s, pause 10 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 70.778,
+   "wps": 4.11,
+   "wer": 0.021,
+   "gap": 0.74,
+   "runon": [
+    "had two rooms. Mister Gold"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.51,
+   "heard": "In this town, your house gets bigger every time you help someone. Help an old lady cross the street and boom, your house grows a new room. My best friend Leo helps everyone, so he lives in a huge house with a slide. I mostly play video games, so I live in a tiny box with one room. Then a rich man named Mr. Gold moved on to our street all by himself. He wanted the biggest house in town, but he hated helping people. So every night, he let the air out of everyone's bike tires. Every morning, he pumped them back up and said, said, happy to help, each tire he pumped gave him a new room, and soon his house was taller than the clouds. One night, Leo and I hid behind a bush and caught him letting the air out of my tire. We told the whole street, so nobody let him pump their tires again, but his tower was already so tall that the elevator broke, and he was too scared to walk down the stairs alone. He yelled for help all day, but even Leo did not want to help a cheater. Then Leo had an idea. If each of us walked him down just one floor, everyone would get a new room. room. So the whole street lined up on his stairs, one person for each floor. Every helper got a new room, and my tiny box finally had two rooms, Mr. Gold liked all the company so much that now he breaks his own elevator every Sunday. And every Sunday the whole street walks him down, and all our houses grow, so tell me, would you help a cheater if it got you a new room?",
+   "seed": 1014,
+   "gen_s": 354.8,
+   "rtf": 5.01,
+   "tempo": 0.92,
+   "duration": 77.97,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 71.538,
+   "wps": 4.07,
+   "wer": 0.021,
+   "gap": 0.6,
+   "runon": [
+    "had two rooms. Mister Gold",
+    "elevator every Sunday. And every"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.81,
+   "heard": "In this town, your house gets bigger every time you help someone. Help an old lady cross the street and boom, your house grows a new room. My best friend Leo helps everyone, so he lives in a huge house with a slide. I mostly play video games, so I live in a tiny box with one room. Then a rich man named Mr. Gold moved on to our street all by himself. He wanted the biggest house in town, but he hated helping people. So every night, he let the air out of everyone's bike tires. Every morning, he pumped them back up and said happy to help. help, each tire he pumped gave him a new room and soon his house was taller than the clouds. One night Leo and I hid behind a bush and caught him letting the air out of my tire. We told the whole street so nobody let him pump their tires again, but his tower was already so tall that the elevator broke and he was too scared to walk down the stairs alone. He yelled for help all day. But even Leo did not want to help a cheater. Then Leo had an idea. If each of us walked him down just one floor, everyone would get a new room. room. So the whole street lined up on his stairs, one person for each floor, every helper got a new room and my tiny box finally had two rooms. Mr. Gold liked all the company so much that now he breaks his own elevator every Sunday and every Sunday, the whole street walks him down and all our houses grow. So tell me, would you help a cheater if it got you a new room?",
+   "seed": 1015,
+   "gen_s": 460.9,
+   "rtf": 6.44,
+   "tempo": 0.92,
+   "duration": 78.79,
+   "faults": [
+    "sentences run together: 'rooms. Mister' at 65.8 s, pause 0 ms (min 30)",
+    "sentences run together: 'Sunday. And' at 70.59 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  }
+ ],
+ "kept": 1014,
+ "tempo": 0.92,
+ "duration": 77.97,
+ "wps_overall": 3.73,
+ "flagged": []
+}
