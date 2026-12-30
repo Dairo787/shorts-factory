@@ -969,6 +969,666 @@
      "note": "added from batch b-20261219-074552"
     }
    ]
+  },
+  {
+   "id": "stick-figure-0030",
+   "title": "The Soldier Who Mistook A Dummy For The Enemy",
+   "idea": "A night patrol in a WWII-style cartoon spots a scary figure in the fog and rushes to report it. The payoff is that the 'enemy' is just a decoy, and the mistake changes the whole direction of the mission.",
+   "hook": "A helmeted stick figure freezes and points at a shadowy 'soldier' that suddenly doesn't move.",
+   "subarea": "WWII mishaps",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0031",
+   "title": "The Pirate Ship That Fired At A Sea Monster",
+   "idea": "A pirate crew panics when something huge rises beside their ship in a stormy harbor. The payoff is that the 'monster' is a harmless natural event, but the crew's wild reaction causes real damage.",
+   "hook": "A cannon flashes at a giant shape breaking the water beside the ship.",
+   "subarea": "pirates and seafaring",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0032",
+   "title": "The Viking Raid That Stopped For Breakfast",
+   "idea": "A Viking crew lands for a fast raid, but one tiny delay turns into a longer, stranger day than planned. The payoff is that the delay changes who arrives first, and the crew has to escape with the wrong prize.",
+   "hook": "A hornless Viking helmet pops up behind a bush while someone is already setting food down.",
+   "subarea": "Vikings and early medieval life",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0033",
+   "title": "The Emperor Who Hid Inside A Cart",
+   "idea": "A ruler tries to slip through a crowded street without being recognized. The payoff is that the disguise works too well until one ridiculous detail gives him away.",
+   "hook": "A crowned figure crouches inside a rolling cart with only one eye peeking out.",
+   "subarea": "empires and rulers",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0034",
+   "title": "Why Your Nose Catches Smells So Fast",
+   "idea": "The video shows air swirling through the nose and smell molecules sticking to the right spots. The payoff is the simple reason certain scents hit you before you even notice them.",
+   "hook": "A cartoon smell cloud darts toward a nose before the character can react.",
+   "subarea": "human body",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0035",
+   "title": "Why Your Eyes Sometimes See Motion That Is Not There",
+   "idea": "A bright, moving background and a still object create the illusion of a tiny false movement. The payoff is how the brain guesses motion from patterns and gets fooled.",
+   "hook": "A stick figure stares at a stationary object that seems to wobble on its own.",
+   "subarea": "perception and brain",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0036",
+   "title": "The Night A Bridge Was Too Loud",
+   "idea": "A crowded crossing starts shaking in a way nobody expects, and people react to the sound and movement. The payoff is the hidden link between footsteps, sway, and panic before anyone understands what's happening.",
+   "hook": "A bridge deck bounces while tiny stick figures grab the railings in shock.",
+   "subarea": "engineering accidents",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0037",
+   "title": "The Message Found In A Loaf Of Bread",
+   "idea": "Someone expects an ordinary meal and discovers a hidden note where nobody would look. The payoff is that the secret message changes who gets arrested, rescued, or warned in time.",
+   "hook": "A loaf is sliced open to reveal a folded scrap inside.",
+   "subarea": "historical intrigue",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0038",
+   "title": "Why A Room Feels Warmer With A Fan On",
+   "idea": "The video shows moving air, skin, and sweat working together in a bright everyday setup. The payoff is that the fan doesn't make air colder, it makes your body lose heat faster.",
+   "hook": "A character stands in front of a spinning fan and still looks confused about the 'warm' feeling.",
+   "subarea": "everyday science",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0039",
+   "title": "The Rope That Saved A Falling Crew",
+   "idea": "A shipboard accident turns into a desperate grab for anything that can hold weight. The payoff is how one simple line turns a disaster into a survival story.",
+   "hook": "A stick figure hangs over the side of a ship while a rope snakes toward them in time.",
+   "subarea": "survival and rescue",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0040",
+   "title": "The General Who Won By Being Very Late",
+   "idea": "A commander arrives after everyone expects the battle to be over, but the delay becomes the plan. The payoff is that waiting, not charging, changes the result.",
+   "hook": "An officer checks the sky while the battlefield is already kicking up dust without him.",
+   "subarea": "military history",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0041",
+   "title": "Why Wet Hands Stick To Cold Metal",
+   "idea": "The video shows moisture, temperature, and skin making a tiny frozen bridge to the surface. The payoff is the simple mechanism behind that awful 'stuck' feeling.",
+   "hook": "A hand touches a frozen railing and instantly freezes in place with a squeak.",
+   "subarea": "everyday science",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0042",
+   "title": "The Captain Who Was Caught By His Own Signal",
+   "idea": "A ship tries to send a coded signal in a tense chase, but the wrong person notices it first. The payoff is that the message meant for allies gives away the plan to everyone else.",
+   "hook": "A flare pops up from a deck while another ship immediately turns toward it.",
+   "subarea": "pirates and seafaring",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0043",
+   "title": "The Forgotten Tunnel Under The Street",
+   "idea": "A person searches above ground while a hidden route carries the real movement underneath. The payoff is that the escape or delivery succeeds because everyone looked in the obvious place.",
+   "hook": "A stick figure runs past the camera above while another slips through a tunnel below.",
+   "subarea": "historical intrigue",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0044",
+   "title": "Why Soap Makes Grease Break Apart",
+   "idea": "The video shows soap molecules grabbing oil on one side and water on the other. The payoff is the satisfying reason greasy messes finally rinse away.",
+   "hook": "A greasy blob shatters into tiny pieces the moment soap touches it.",
+   "subarea": "everyday science",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0045",
+   "title": "The Battlefield Trick That Used A Fake Army",
+   "idea": "An attacker fills the horizon with a fake force made from simple props and sound. The payoff is that the enemy commits to the wrong answer and loses the real fight.",
+   "hook": "Rows of cardboard soldiers suddenly light up on a hill that should be empty.",
+   "subarea": "military history",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0046",
+   "title": "Why Your Heart Races Before You Even Move",
+   "idea": "The video shows the body priming itself when it expects stress or effort. The payoff is that the speed-up can happen before action starts because the brain is already preparing the body.",
+   "hook": "A calm stick figure hears a surprise and their heartbeat icon jumps instantly.",
+   "subarea": "human body",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0047",
+   "title": "The Pirate Who Lost Everything To One Wave",
+   "idea": "A crew thinks the danger is over, then one wave takes the ship's advantage away. The payoff is the tiny decision that leaves the pirate stranded with nothing but bad luck.",
+   "hook": "A huge wave hits a pirate deck and sends one important object skidding away.",
+   "subarea": "pirates and seafaring",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0048",
+   "title": "The Viking Camp That Vanished Overnight",
+   "idea": "A group sets up, settles in, and then disappears before dawn because the situation changes fast. The payoff is the last clue left behind that explains why they had to go.",
+   "hook": "A smoky Viking camp is suddenly empty except for one dropped helmet.",
+   "subarea": "Vikings and early medieval life",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0049",
+   "title": "Why You Can Hear Better In The Dark",
+   "idea": "The video shows the brain giving more attention to sound when vision is removed. The payoff is why a quiet room can feel louder when you can't see what's coming.",
+   "hook": "A character turns off the light and instantly flinches at a tiny noise.",
+   "subarea": "perception and brain",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0050",
+   "title": "The Medic Who Carried The Wrong Bag",
+   "idea": "A doctor rushes into chaos with the wrong supplies, expecting one problem and facing another. The payoff is that a simple mix-up forces a clever improvisation that saves the day.",
+   "hook": "A doctor opens a bag and stares at the completely wrong tools inside.",
+   "subarea": "medical history",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0051",
+   "title": "Why Your Skin Turns Pale In Cold Water",
+   "idea": "The video shows blood vessels tightening as the body protects core heat. The payoff is why skin tone can shift fast even though nothing is 'wrong' with the skin itself.",
+   "hook": "A hand dips into icy water and the color drains from it in seconds.",
+   "subarea": "human body",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0052",
+   "title": "The Palace Door That Would Not Open",
+   "idea": "A ruler or messenger arrives ready to act, but one stuck entrance changes everything. The payoff is that the delay gives someone else just enough time to escape, hide, or seize control.",
+   "hook": "A grand door jams halfway while two stick figures pull from opposite sides.",
+   "subarea": "empires and rulers",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0053",
+   "title": "The Flood That Came From A Broken Tank",
+   "idea": "A city street becomes a rushing river when something small fails in the wrong place. The payoff is how the first crack becomes a runaway disaster in seconds.",
+   "hook": "A small leak suddenly bursts into a wall of water through a bright street scene.",
+   "subarea": "disasters and urban accidents",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0054",
+   "title": "Why A Paper Cut Hurts So Much",
+   "idea": "The video shows how shallow cuts land in a nerve-rich part of the skin. The payoff is the simple reason something tiny can feel absurdly painful.",
+   "hook": "A finger touches a tiny paper slice and reacts like it was hit by a sword.",
+   "subarea": "human body",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0055",
+   "title": "The Spy Who Hid A Map In Plain Sight",
+   "idea": "A messenger disguises a crucial map inside something ordinary enough to pass inspection. The payoff is that the plan succeeds only because the hiding place looks boring.",
+   "hook": "A stick figure shakes out a regular-looking cloth and a map falls out.",
+   "subarea": "historical intrigue",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0056",
+   "title": "Why You Can Not Hold Your Breath Forever",
+   "idea": "The video shows carbon dioxide building up and the urge to breathe taking over. The payoff is that the limit is not just 'lack of oxygen' but your body's alarm system forcing a restart.",
+   "hook": "A character tries to stay underwater while a countdown bubble gets louder and louder.",
+   "subarea": "human body",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0057",
+   "title": "The Cannon Shot That Started A Panic",
+   "idea": "One noisy shot is enough to make a whole scene misread what is happening. The payoff is that the panic causes more damage than the cannonball did.",
+   "hook": "A cannon fires and everyone on screen instantly runs in different directions.",
+   "subarea": "military history",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0058",
+   "title": "The Crowd That Followed The Wrong King",
+   "idea": "Two similar figures appear, and the crowd backs the one with the better entrance. The payoff is that a mistaken identity changes the outcome before anyone can fix it.",
+   "hook": "A crowned stick figure waves from a balcony while another identical one sneaks in below.",
+   "subarea": "empires and rulers",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
+  },
+  {
+   "id": "stick-figure-0059",
+   "title": "Why Your Foot Falls Asleep On A Chair",
+   "idea": "The video shows pressure pinching nerves and blocking normal signals. The payoff is the odd tingling return when the nerve wakes back up and your brain gets scrambled feedback.",
+   "hook": "A seated stick figure's foot goes numb, then sparks back to life with crazy zigzags.",
+   "subarea": "human body",
+   "status": "unused",
+   "created": "2026-12-30T10:06:38+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_08def14c03352bcf006b34d79f0b6887d0843d15faf9e072ce",
+    "batch": "b-20261230-100638"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:06:38+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100638"
+    }
+   ]
   }
  ]
 }

@@ -2132,6 +2132,28 @@
      "note": "added from batch b-20261229-095759"
     }
    ]
+  },
+  {
+   "id": "roblox-in-this-town-0074",
+   "title": "In This Town, One Person Can Leave for Every Arrival",
+   "idea": "It's awful being stuck somewhere when I just want to go home. My friend Mina enters town to let me leave, but the mayor rushes through the gate before I can reach it. Mina calls a busload of visitors, and we leave together while the mayor watches them all head for his supposedly quiet park.",
+   "hook": "In this town, one person can leave for every person who arrives, and the mayor stole my turn.",
+   "subarea": "unusual concept",
+   "status": "unused",
+   "created": "2026-12-30T10:08:48+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "response_id": "resp_027fa782c0a160ea006b34d7af2d9c87d0a011e001365179b8",
+    "batch": "b-20261230-100848"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T10:08:48+00:00",
+     "status": "unused",
+     "note": "added from batch b-20261230-100848"
+    }
+   ]
   }
  ]
 }
