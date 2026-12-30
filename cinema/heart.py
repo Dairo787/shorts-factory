@@ -258,7 +258,7 @@ def h8b(n):   # resting in the grass: slow
 
 def h8c(n):   # sprinting: fast
     from run200 import runner, go
-    sky(az=-48); world.highway(-420, 200, 4, (-120, 40), (-120, 40)); P, k = runner(wind=.8, slow=1.); P.fast(False); chest(P); see_through(P); P.fast(True); y = go(P, k, n, 7.5, 1.75, u0=.15, lean=9); c = Cam(35, 3.5); t0 = T0['h8c']; tag = Tag(c, 'FASTER', .070, YEL, 3, font=world.FONT)
+    sky(az=-48); world.highway(-420, 200, 4, (-120, 40), (-120, 40)); P, k = runner(wind=.8, power=None); P.fast(False); chest(P); see_through(P); P.fast(True); u0 = .15; y = go(P, k, n, k.speed, 1 / k.period, u0=u0, lean=9); low = lambda j, u: k.X[int(k.a + u % 1 * k.p), k.ix[j + 'ToeBase'], 2]; print('STEPS', round(k.speed, 2), 'm/s, feet land at frames', sorted(f for j in ('Left', 'Right') for fl in [min(low(j, i / 60) for i in range(60)) + .03] for f in range(1, n + 1) if low(j, u0 + f / FPS / k.period) < fl <= low(j, u0 + (f - 1) / FPS / k.period)), flush=True); c = Cam(35, 3.5); t0 = T0['h8c']; tag = Tag(c, 'FASTER', .070, YEL, 3, font=world.FONT)
     for f in range(0, n + 2): t = t0 + (f - 1) / FPS; u = f / n; thump(P, f, t, 1.1); c.key(f, (.62 - .25 * u, y(f) - 1.95 + .15 * u, 1.30), (0, y(f), 1.30), roll=-3 + 3 * u, focus=(0, y(f) - .1, 1.35), shake=.05); at_cam(c, tag, f, 0, .435, 1.7)
     P.fast(False); haze(dist=2600); done(.25, .12)
 
@@ -290,7 +290,7 @@ def h9(n):   # operating light, clean cloth, scissors: the nerves to the heart a
         come = ease(f, hit - 34, hit - 7); shut = ease(f, hit - 5, hit + 1); back = ease(f, hit + 10, hit + 30); ang = math.radians(15 * (1 - shut) + 5 * back); tip = cut + V((.045, .004, .003)) + V((.17, .02, .06)) * (1 - come) + V((.05, .01, .03)) * back
         key(S, f, location=tip, rotation_euler=(math.radians(90 - 62), math.radians(-6), math.radians(4)))
         for o, sg in blades: key(o, f, rotation_euler=(0, sg * ang, 0))
-        c.key(f, (-.10 + .10 * ease(u), -.40 + .06 * u, z + .50 - .03 * u), (.004, .036, z + .035), roll=-3 + 3 * u, focus=cut + V((0, -.02, -.01)), shake=.005); at_cam(c, tag, f, 0, .30, (c.o.location - cut).length * .97)
+        c.key(f, (-.10 + .10 * ease(u), -.40 + .06 * u, z + .50 - .03 * u), (.004, .004, z + .030), roll=-3 + 3 * u, focus=cut + V((0, -.02, -.01)), shake=.005); at_cam(c, tag, f, 0, .30, (c.o.location - cut).length * .97)
     done(.2, .14)
 
 
@@ -314,7 +314,7 @@ def monitor(at, turn, n, t0, bpm=92, size=(.40, .30)):
 def h10(n):   # weeks later: the new heart beats by itself, faster than before
     sky('hospital_room_2', az=60, strength=1.15, sun=0); P, top = patient(); t0 = T0['h10']; bed = join(glb('icubed'), 'icubed'); c0 = coords(bed); lo, hi = c0.min(0), c0.max(0); k = 2.22 / (hi[1] - lo[1]); bed.data.transform(Matrix.Translation((0, -.42, 0)) @ Matrix.Rotation(BED_TURN, 4, 'Z') @ Matrix.Scale(k, 4) @ Matrix.Translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]))); bed.data.materials.clear(); bed.data.materials.append(mat('enamel', (.80, .82, .83), .35, 0, .3)); at = bed.data.attributes.get('custom_normal'); bed.data.attributes.remove(at) if at else None; bed.data.shade_smooth(); c1 = coords(bed); q = c1[(abs(c1[:, 0]) < .1) & (abs(c1[:, 1] + .5) < .3)]; print('BED', c1.min(0).round(3), c1.max(0).round(3), 'lying height', round(float(q[:, 2].max()), 3), flush=True)
     m = body.fit(body.plain('mattress', '07'), 2.02, .88, .15, (0, 0, 0)); m.data.transform(Matrix.Translation((0, -.42, top - .075)) @ Matrix.Rotation(math.pi / 2, 4, 'Z')); m.data.materials.append(cloth('sheet', (.93, .94, .95), 'cotton_jersey', .30, .0008)); dent(m, P, .004, 2); p = body.fit(body.plain('pillow'), .62, .42, .16, (0, .42, top + .055)); p.data.materials.append(cloth('pillow', (.95, .96, .97), 'cotton_jersey', .30, .0008)); dent(p, P, .003, 4)
-    drape('ward', cloth('blanket', (.38, .66, .72), 'cotton_jersey', .35, .001), .010); see_through(P); mesh('floor', [(-6, -6, 0), (6, -6, 0), (6, 6, 0), (-6, 6, 0)], [(0, 1, 2, 3)], mat('lino', (.42, .60, .66), .28, 0, .2)); km, mon = monitor((.62, .62, top + .72), math.radians(-14), n, t0); steel = mat('pole', (.75, .77, .8), .3, .9); tube('pole', (.62, .70, .05), (.62, .70, top + .72), .018, steel); boxes('foot', [((.62, .70, .05), (.45, .06, .04)), ((.62, .70, .05), (.06, .45, .04))], steel, .01)
+    drape('ward', cloth('blanket', (.38, .66, .72), 'cotton_jersey', .35, .001), .010); see_through(P); mesh('floor', [(-6, -6, 0), (6, -6, 0), (6, 6, 0), (-6, 6, 0)], [(0, 1, 2, 3)], mat('lino', (.42, .60, .66), .28, 0, .2)); km, mon = monitor((.49, .50, top + .46), math.radians(-14), n, t0); steel = mat('pole', (.75, .77, .8), .3, .9); tube('pole', (.50, .58, .05), (.50, .58, top + .46), .018, steel); boxes('foot', [((.50, .58, .05), (.45, .06, .04)), ((.50, .58, .05), (.06, .45, .04))], steel, .01)
     lamp((-1.5, -1.0, 2.7), (0, 0, top), 1.3, 60, (1, .96, .90)); lamp((1.6, -1.2, 2.3), (0, 0, top), 1.0, 26, (.86, .94, 1)); c = Cam(33, 4.5, (.02, 200)); H = V((0, 0, P.hz))
     for f in range(0, n + 2): t = t0 + (f - 1) / FPS; u = ease(f / n); thump(P, f, t, 1.15); breathe(P, f, t, .27); km(f); c.key(f, H + V((-.52 + .24 * u, -.98 + .12 * u, .98 - .06 * u)), H + V((.12 - .03 * u, .16 - .01 * u, .06)), roll=2 - 3 * u, focus=H + V((0, 0, .05)), shake=.012)
     done(.25, .12)
