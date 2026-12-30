@@ -1,0 +1,477 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 1,
+ "takes": [
+  {
+   "dur": 66.045,
+   "wps": 4.07,
+   "wer": 0.015,
+   "gap": 0.68,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.15,
+   "heard": "In this town, everyone has to wear the same gray outfit, step outside in any other color, and boom, a siren goes off on top of your head. Mayor Price picks the outfit, and his shop is the only place that sells it. I hate gray, so on Monday I walk to school in my yellow hoodie. The siren screamed all the way there, and my whole class stared at me. My best friend Max took his lunch to another table. The candy shop would not sell me anything, and even my mom pretended not to know me. That night I went to the mayor's house to ask him to change the rule. pool. I peeked through his open door, and he was dancing inside in a pink shirt covered in ducks, indoors. The siren cannot go off, so at home he wears whatever he wants. So I rang his doorbell and hid behind his mailbox to get him outside. The mayor ran outside to see who it was, and a siren went off on top of his head. The whole street came out and saw their mayor in his pink duck shirt. He admitted he hates grey too, and only picked it so everyone had to buy his grey clothes. So the town voted to turn off the sirens, And now everyone wears any color they want. To pay everyone back, the mayor's shop now gives away free clothes in every color. And Max, who would not sit with me now, begs to borrow the yellow hoodie that started it all. So tell me what color would you wear?",
+   "seed": 1000,
+   "gen_s": 570.4,
+   "rtf": 8.64,
+   "tempo": 0.92,
+   "duration": 72.82,
+   "faults": [
+    "hard pause inside a sentence: 'now begs' at 66.98 s, 320 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.902,
+   "wps": 3.9,
+   "wer": 0.007,
+   "gap": 0.76,
+   "runon": [
+    "to know me. That night",
+    "covered in ducks. Indoors, the",
+    "his grey clothes. So the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.97,
+   "heard": "In this town, everyone has to wear the same gray outfit. Step outside in any other color, and boom, a siren goes off on top of your head. Mayor Price picks the outfit, and his shop is the only place that sells it. I hate gray, so on Monday, I walked to school in my yellow hoodie. The siren screamed all the way there, and my whole class stared at me. My best friend Max took his lunch to another table. The candy shop would not sell me anything, and even my mom pretended not to know me. That night, I went to the mayor's house to ask him to change the rule. I peeked through his open door, and he was dancing inside in a pink shirt covered in ducks indoors. The siren cannot go off, so at home he wears whatever he wants. So I rang his doorbell and hid behind his mailbox to get him outside. The mayor ran outside to see who it was, and a siren went off on top of his head. The whole street came out and saw their mayor in his pink duck shirt. He admitted he hates grey too, and only picked it so everyone had to buy his grey clothes, So the town voted to turn off the sirens, and now everyone wears any color they want. To pay everyone back, the mayor's shop now gives away free clothes in every color. And Max, who would not sit with me now begs to borrow the yellow hoodie that started it all. So tell me, what color would you wear?",
+   "seed": 1001,
+   "gen_s": 378.4,
+   "rtf": 5.49,
+   "tempo": 0.953,
+   "duration": 73.3,
+   "faults": [
+    "sentences run together: 'clothes. So' at 56.2 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'That night' at 28.33 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.737,
+   "wps": 3.91,
+   "wer": 0.022,
+   "gap": 0.82,
+   "runon": [
+    "covered in ducks. Indoors, the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.52,
+   "heard": "In this town, everyone has to wear the same gray outfit, step outside in any other color, and boom, a siren goes off on top of your head. Mayor Price picks the outfit, and his shop is the only place that sells it. I hate gray, so on Monday, I walk to school in my yellow hoodie. The siren screamed all the way there, and my whole class stared at me. My best friend Max took his lunch to another table. The candy shop would not sell me anything, and even my mom pretended not to know me. That night, I went to the mayor's house to ask him to change the rule. cool. I peeked through his open door, and he was dancing inside in a pink shirt covered in ducks. In doors, the siren cannot go off, so at home he wears whatever he wants, so I rang his doorbell and hid behind his mailbox to get him outside. The mayor ran outside to see who it was, and a siren went off on top of his head. The whole street came out and saw their mayor in his pink duck shirt. He admitted he hates grey too, and only picked it so everyone had to buy his grey clothes, so the town voted to turn off the sirens and now everyone wears any color they want. To pay everyone back. The mayor's shop now gives away free clothes in every color, and Max, who would not sit with me, now begs to borrow the yellow hoodie that started it all. So tell me what color would you wear?",
+   "seed": 1002,
+   "gen_s": 592.4,
+   "rtf": 8.62,
+   "tempo": 0.951,
+   "duration": 73.28,
+   "faults": [
+    "hard pause inside a sentence: 'night I' at 27.78 s, 320 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 66.746,
+   "wps": 4.03,
+   "wer": 0.022,
+   "gap": 0.58,
+   "runon": [
+    "covered in ducks. Indoors, the",
+    "whatever he wants. So I",
+    "of his head. The whole",
+    "pink duck shirt. He admitted",
+    "his grey clothes. So the",
+    "color they want. To pay",
+    "in every color. And Max,",
+    "started it all. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.62,
+   "heard": "In this town, everyone has to wear the same gray outfit, step outside in any other color, and boom, a siren goes off on top of your head. Mayor Price picks the outfit, and his shop is the only place that sells it. I hate gray, so on Monday I walk to school in my yellow hoodie. The siren screamed all the way there, and my whole class stared at me. My best friend Max took his lunch to another table. The candy shop would not sell me anything, and even my mom pretended not to know me. That night I went to the mayor's house to ask him to change the rule. I peeked through his open door and he was dancing inside in a pink shirt covered in ducks indoors The siren cannot go off. So at home. He wears whatever he wants So I rang his doorbell and hid behind his mailbox to get him outside The mayor ran outside to see who it was and a siren went off on top of his head The whole street came out and saw their mayor and his pink duck shirt He admitted he hates gray too and only picked it So everyone had to buy his gray clothes so the town voted to turn off the sirens And now everyone wears any color they want to pay everyone back the mayor's shop now gives away free clothes in every color and Max Who would not sit with me now begs to borrow the yellow hoodie that started it all So tell me what color would you wear?",
+   "seed": 1003,
+   "gen_s": 615.7,
+   "rtf": 9.22,
+   "tempo": 0.923,
+   "duration": 73.34,
+   "faults": [
+    "sentences run together: 'shirt. He' at 52.52 s, pause 0 ms (min 30)",
+    "sentences run together: 'clothes. So' at 56.94 s, pause 10 ms (min 30)",
+    "hard pause inside a sentence: 'and he' at 33.0 s, 360 ms",
+    "hard pause inside a sentence: 'So I' at 41.13 s, 330 ms",
+    "hard pause inside a sentence: 'The whole' at 49.69 s, 330 ms",
+    "hard pause inside a sentence: 'So the' at 57.66 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 64.126,
+   "wps": 4.19,
+   "wer": 0.015,
+   "gap": 0.7,
+   "runon": [
+    "change the rule. I peeked",
+    "covered in ducks. Indoors, the",
+    "get him outside. The mayor",
+    "of his head. The whole",
+    "pink duck shirt. He admitted",
+    "color they want. To pay"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.9499999999999997,
+   "heard": "In this town, everyone has to wear the same gray outfit, step outside in any other color, and boom, a siren goes off on top of your head. Mayor Price picks the outfit, and his shop is the only place that sells it. I hate gray, so on Monday I walked to school in my yellow hoodie, the siren screamed all the way there, and my whole class stared at me. My best friend Max took his lunch to another table. The candy shop would not sell me anything, and even my mom pretended not to know me. That night, I went to the mayor's house to ask him to change the rule. I peeked through his open door and he was dancing inside in a pink shirt covered in ducks indoors the siren cannot go off So at home he wears whatever he wants So I rang his doorbell and hid behind his mailbox to get him outside the mayor ran outside to see who it was and a siren went Off on top of his head the whole street came out and saw their mayor in his pink duck shirt He admitted he hates gray too, and only picked it so everyone had to buy his gray clothes So the town voted to turn off the sirens and now everyone wears any color they want to pay everyone back. The mayor's shop now gives away free clothes in every color. And Max, who would not sit with me, now begs to borrow the yellow hoodie that started it all. So tell me, what color would you wear?",
+   "seed": 1004,
+   "gen_s": 435.8,
+   "rtf": 6.8,
+   "tempo": 0.92,
+   "duration": 70.73,
+   "faults": [
+    "sentences run together: 'rule. I' at 29.02 s, pause 0 ms (min 30)",
+    "sentences run together: 'head. The' at 45.54 s, pause 0 ms (min 30)",
+    "sentences run together: 'want. To' at 58.52 s, pause 10 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 67.907,
+   "wps": 3.96,
+   "wer": 0.022,
+   "gap": 0.74,
+   "runon": [
+    "change the rule. I peeked",
+    "covered in ducks. Indoors, the",
+    "whatever he wants. So I",
+    "pink duck shirt. He admitted",
+    "color they want. To pay"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.72,
+   "heard": "In this town, everyone has to wear the same gray outfit, step outside in any other color. And boom, a siren goes off on top of your head. Mayor Price picks the outfit, and his shop is the only place that sells it. I hate gray, so on Monday I walk to school in my yellow hoodie. The siren screamed all the way there, and my whole class stared at me. My best friend Max took his lunch to another table. The candy shop would not sell me anything, and even my mom pretended not to know me. That night I went to the mayor's house to ask him to change the rule. I peeked through his open door and he was dancing inside in a pink shirt covered in ducts indoors The siren cannot go off so at home. He wears whatever he wants So I rang his doorbell and hid behind his mailbox to get him outside The mayor ran outside to see who it was and a siren went off on top of his head The whole street came out and saw their mayor in his pink duck shirt He admitted he hates gray too and only picked it so everyone had to buy his gray clothes So the town voted to turn off the sirens and now everyone wears any color they want to pay everyone back. The mayor's shop now gives away free clothes in every color. And Max, who would not sit with me, now begs to borrow the yellow hoodie that started it all. So tell me, what color would you wear?",
+   "seed": 1005,
+   "gen_s": 557.4,
+   "rtf": 8.21,
+   "tempo": 0.939,
+   "duration": 73.33,
+   "faults": [
+    "sentences run together: 'rule. I' at 29.14 s, pause 0 ms (min 30)",
+    "sentences run together: 'wants. So' at 38.1 s, pause 20 ms (min 30)",
+    "sentences run together: 'want. To' at 60.36 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 66.7,
+   "wps": 4.03,
+   "wer": 0.026,
+   "gap": 0.54,
+   "runon": [
+    "to know me. That night",
+    "change the rule. I peeked",
+    "covered in ducks. Indoors, the",
+    "whatever he wants. So I",
+    "get him outside. The mayor",
+    "of his head. The whole",
+    "pink duck shirt. He admitted",
+    "his grey clothes. So the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.66,
+   "heard": "In this town, everyone has to wear the same gray outfit. Step outside in any other color, and boom, a siren goes off on top of your head. Mayor Price picks the outfit, and his shop is the only place that sells it. I hate gray, so on Monday I walk to school in my yellow hoodie. The siren screamed all the way there, and my whole class stared at me. My best friend Max took his lunch to another table. The candy shop would not sell me anything, and even my mom pretended not to know me that night. I went to the mayor's house to ask him to change the rule. I peek through his open door and he was dancing inside and a pink shirt covered in ducks indoors The siren cannot go off. So at home. He wears whatever he wants So I rang his doorbell and hid behind his mailbox to get him outside the mayor ran outside to see who it was and a siren went off On top of his head the whole street came out and saw their mayor in his pink duck shirt He admitted he hates gray too and only picked it So everyone had to buy his gray clothes so the town voted to turn off the sirens and now everyone wears any color they want, to pay everyone back. The mayor's shop now gives away free clothes in every color. And Max, who would not sit with me, now begs to borrow the yellow hoodie that started it all, so tell me what color would you wear?",
+   "seed": 1006,
+   "gen_s": 334.7,
+   "rtf": 5.02,
+   "tempo": 0.922,
+   "duration": 73.37,
+   "faults": [
+    "sentences run together: 'me. That' at 27.2 s, pause 0 ms (min 30)",
+    "sentences run together: 'rule. I' at 30.59 s, pause 0 ms (min 30)",
+    "sentences run together: 'head. The' at 48.31 s, pause 0 ms (min 30)",
+    "sentences run together: 'clothes. So' at 56.38 s, pause 20 ms (min 30)",
+    "hard pause inside a sentence: 'night I' at 27.59 s, 360 ms",
+    "hard pause inside a sentence: 'and he' at 33.04 s, 340 ms",
+    "hard pause inside a sentence: 'The mayor' at 44.25 s, 430 ms",
+    "hard pause inside a sentence: 'So the' at 57.24 s, 400 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 65.495,
+   "wps": 4.11,
+   "wer": 0.019,
+   "gap": 0.7,
+   "runon": [
+    "covered in ducks. Indoors, the",
+    "whatever he wants. So I",
+    "get him outside. The mayor",
+    "of his head. The whole",
+    "pink duck shirt. He admitted",
+    "his grey clothes. So the",
+    "color they want. To pay"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.29,
+   "heard": "In this town, everyone has to wear the same gray outfit, step outside in any other color, and boom a siren goes off on top of your head. Mayor Price picks the outfit, and his shop is the only place that sells it. I hate gray, so on Monday I walked a school in my yellow hoodie. The siren screamed all the way there, and my whole class stared at me. My best friend Max took his lunch to another table. The candy shop would not sell me anything, and even my mom pretended not to know me. That night I went to the mayor's house to ask him to change the rule. I peeked through his open door and he was dancing inside in a pink shirt covered in ducks indoors the siren cannot go off so at home he wears whatever he wants so I rang his doorbell and hid behind his mailbox to get him outside the mayor ran outside to see who it was and a siren went off on top of his head the whole street came out and saw their mayor in his pink duck shirt he admitted he hates gray too and only picked it so everyone had to buy his gray clothes so the town voted to turn off the sirens and now everyone wears any color they want to pay everyone back, the mayor's shop now gives away free clothes in every color. And Max, who would not sit with me now, begs to borrow the yellow hoodie that started it all. So tell me, what color would you wear?",
+   "seed": 1007,
+   "gen_s": 425.4,
+   "rtf": 6.5,
+   "tempo": 0.92,
+   "duration": 72.22,
+   "faults": [
+    "sentences run together: 'outside. The' at 42.78 s, pause 10 ms (min 30)",
+    "sentences run together: 'clothes. So' at 55.63 s, pause 0 ms (min 30)",
+    "sentences run together: 'want. To' at 60.41 s, pause 10 ms (min 30)",
+    "hard pause inside a sentence: 'The mayor' at 43.67 s, 420 ms",
+    "hard pause inside a sentence: 'The whole' at 48.39 s, 430 ms",
+    "hard pause inside a sentence: 'So the' at 56.46 s, 370 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 65.604,
+   "wps": 4.1,
+   "wer": 0.015,
+   "gap": 0.46,
+   "runon": [
+    "change the rule. I peeked",
+    "covered in ducks. Indoors, the",
+    "whatever he wants. So I",
+    "get him outside. The mayor",
+    "of his head. The whole",
+    "pink duck shirt. He admitted",
+    "his grey clothes. So the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.25,
+   "heard": "In this town, everyone has to wear the same gray outfit. Step outside in any other color, and boom, a siren goes off on top of your head. Mayor Price picks the outfit, and his shop is the only place that sells it. I hate gray, so on Monday I walked to school in my yellow hoodie. The siren screamed all the way there, and my whole class stared at me. My best friend Max took his lunch to another table. The candy shop would not sell me anything, and even my mom pretended not to know me. That night, I went to the mayor's house to ask him to change the rule. I peeked through his open door and he was dancing inside in a pink shirt covered in ducks indoors The siren cannot go off so at home. He wears whatever he wants So I rang his doorbell and hid behind his mailbox to get him outside The mayor ran outside to see who it was and a siren went off on top of his head The whole street came out and saw their mayor in his pink duck shirt He admitted he hates gray too and only picked it So everyone had to buy his gray clothes so the town voted to turn off the sirens and now everyone wears any color they want. To pay everyone back, the mayor's shop now gives away free clothes in every color, and Max, who would not sit with me, now begs to borrow the yellow hoodie that started it all. So tell me, what color would you wear?",
+   "seed": 1008,
+   "gen_s": 573.8,
+   "rtf": 8.75,
+   "tempo": 0.92,
+   "duration": 72.34,
+   "faults": [
+    "sentences run together: 'rule. I' at 29.54 s, pause 0 ms (min 30)",
+    "sentences run together: 'outside. The' at 42.2 s, pause 0 ms (min 30)",
+    "sentences run together: 'head. The' at 46.76 s, pause 10 ms (min 30)",
+    "sentences run together: 'clothes. So' at 55.41 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'night I' at 26.8 s, 330 ms",
+    "hard pause inside a sentence: 'So I' at 39.35 s, 320 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 67.947,
+   "wps": 3.96,
+   "wer": 0.019,
+   "gap": 0.78,
+   "runon": [
+    "to know me. That night",
+    "change the rule. I peeked",
+    "covered in ducks. Indoors, the",
+    "color they want. To pay"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.39,
+   "heard": "In this town, everyone has to wear the same gray outfit, step outside in any other color, and boom, a siren goes off on top of your head. Mayor Price picks the outfit, and his shop is the only place that sells it. I hate gray, so on Monday I walked to school in my yellow hoodie. The siren screamed all the way there, and my whole class stared at me. My best friend, Max, took his lunch to another table. The candy shop would not sell me anything, and even my mom pretended not to know me that night. I went to the mayor's house to ask him to change the rule. I peeked through his open door, and he was dancing inside, and a pink shirt covered in ducks. In doors, the siren cannot go off, so at home he wears whatever he wants. So I rang his doorbell and hid behind his mailbox to get him outside. The mayor ran outside to see who it was, and a siren went off on top of his head. The whole street came out, and saw their mayor in his pink duck shirt. He admitted he hates grey too, and only picked it, so everyone had to buy his grey clothes. So the town voted to turn off the sirens, and now everyone wears any color they want. To pay everyone back, the mayor's shop now gives away free clothes in every color, and Max, who would not sit with me, now begs to borrow the yellow hoodie that started it all. So tell me, what color would you wear?",
+   "seed": 1009,
+   "gen_s": 538.8,
+   "rtf": 7.93,
+   "tempo": 0.94,
+   "duration": 73.3,
+   "faults": [
+    "sentences run together: 'me. That' at 27.34 s, pause 0 ms (min 30)",
+    "sentences run together: 'rule. I' at 30.38 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.408,
+   "wps": 3.93,
+   "wer": 0.03,
+   "gap": 0.84,
+   "runon": [
+    "to know me. That night",
+    "covered in ducks. Indoors, the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.8999999999999999,
+   "heard": "In this town, everyone has to wear the same gray outfit, step outside in any other color, and boom, a siren goes off on top of your head. Mayor Price picks the outfit, and his shop is the only place that sells it. I hate gray, so on Monday I walked to school in my yellow hoodie. The siren screamed all the way there, and my whole class stared at me. My best friend Max took his lunch to another table. The candy shop would not sell me anything, and even my mom pretended not to know me that night. I went to the mayor's house to ask him to change the rule. pool. I peeked through his open door, and he was dancing inside in a pink shirt covered in ducks. In doors the siren cannot go off. So at home he wears whatever he wants. So I rang his doorbell and hid behind his mailbox. To get him outside, the mayor ran outside to see who it was. And a siren went off on top of his head. The whole street came out and saw their mayor in his pink duck shirt. He admitted he hates gray too, and only picked it so everyone had to buy his gray clothes. So the town voted to turn off the sirens, and And now everyone wears any color they want, to pay everyone back. The mayor's shop now gives away free clothes in every color. And Max, who would not sit with me, now begs to borrow the yellow hoodie that started it all. So tell me, what color would you wear?",
+   "seed": 1010,
+   "gen_s": 517.3,
+   "rtf": 7.56,
+   "tempo": 0.946,
+   "duration": 73.32,
+   "faults": [
+    "sentences run together: 'me. That' at 26.93 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 64.753,
+   "wps": 4.15,
+   "wer": 0.015,
+   "gap": 0.78,
+   "runon": [
+    "change the rule. I peeked",
+    "whatever he wants. So I",
+    "color they want. To pay"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.0499999999999998,
+   "heard": "In this town, everyone has to wear the same gray outfit. Step outside in any other color, and boom, a siren goes off on top of your head. Mayor Price picks the outfit, and his shop is the only place that sells it. I hate gray. So on Monday, I walked to school in my yellow hoodie. The siren screamed all the way there, and my whole class stared at me. My best friend, Max, took his lunch to another table. The candy shop would not sell me anything, and even my mom pretended not to know me. That night, I went to the mayor's house to ask him to change the rule. I peeked through his open door, and he was dancing inside in a pink shirt covered in ducks, indoors the siren cannot go off, so at home he wears whatever he wants, so I rang his doorbell and hid behind his mailbox to get him outside. The mayor ran outside to see who it was, and a siren went off on top of his head. The whole street came out and saw their mayor in his pink duck shirt, he admitted he hates gray too, and only picked it so everyone had to buy his gray clothes. So the town voted to turn off the sirens, and now everyone wears any color they want to pay everyone back. The mayor's shop now gives away free clothes in every color. And Max, who would not sit with me now, begs to borrow the yellow hoodie that started it all. So tell me what color would you wear?",
+   "seed": 1011,
+   "gen_s": 541.0,
+   "rtf": 8.35,
+   "tempo": 0.92,
+   "duration": 71.42,
+   "faults": [
+    "sentences run together: 'rule. I' at 28.85 s, pause 0 ms (min 30)",
+    "sentences run together: 'want. To' at 59.35 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I peeked' at 29.67 s, 360 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.343,
+   "wps": 3.94,
+   "wer": 0.019,
+   "gap": 0.64,
+   "runon": [
+    "to know me. That night",
+    "change the rule. I peeked",
+    "covered in ducks. Indoors, the",
+    "whatever he wants. So I",
+    "get him outside. The mayor",
+    "of his head. The whole",
+    "pink duck shirt. He admitted",
+    "his grey clothes. So the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.59,
+   "heard": "In this town, everyone has to wear the same gray outfit. Step outside in any other color, and boom, a siren goes off on top of your head. Mayor Price picks the outfit, and his shop is the only place that sells it. I hate gray, so on Monday I walked to school in my yellow hoodie. The siren screamed all the way there, and my whole class stared at me. My best friend, Max, took his lunch to another table. The candy shop would not sell me anything, and even my mom pretended not to know me that night. I went to the mayor's house to ask him to change the rule. I peek through his open door and he was dancing inside in a pink shirt covered in ducks indoors the siren cannot go off So at home he wears whatever he wants So I rang his doorbell and hid behind his mailbox to get him outside the mayor ran outside to see who it was and a siren went Off on top of his head the whole street came out and saw their mayor in his pink duck shirt He admitted he hates gray too and only picked it So everyone had to buy his gray clothes so the town voted to turn off the sirens and now everyone wears any color they want, to pay everyone back. The mayor's shop now gives away free clothes in every color, and Max, who would not sit with me, now begs to borrow the yellow hoodie that started it all. So tell me, what color would you wear?",
+   "seed": 1012,
+   "gen_s": 343.6,
+   "rtf": 5.03,
+   "tempo": 0.945,
+   "duration": 73.33,
+   "faults": [
+    "sentences run together: 'me. That' at 26.52 s, pause 0 ms (min 30)",
+    "sentences run together: 'rule. I' at 29.76 s, pause 0 ms (min 30)",
+    "sentences run together: 'head. The' at 47.15 s, pause 10 ms (min 30)",
+    "hard pause inside a sentence: 'night I' at 26.94 s, 340 ms",
+    "hard pause inside a sentence: 'The mayor' at 43.24 s, 310 ms",
+    "hard pause inside a sentence: 'So the' at 56.02 s, 410 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 66.835,
+   "wps": 4.02,
+   "wer": 0.022,
+   "gap": 0.62,
+   "runon": [
+    "change the rule. I peeked",
+    "covered in ducks. Indoors, the",
+    "color they want. To pay"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.1199999999999999,
+   "heard": "In this town, everyone has to wear the same gray outfit. Step outside in any other color, and boom, a siren goes off on top of your head. Mayor Price picks the outfit, and his shop is the only place that sells it. I hate gray, so on Monday I walked to school in my yellow hoodie. The siren screamed all the way there, and my whole class stared at me. My best friend Max took his lunch to another table. The candy shop would not sell me anything, and even my mom pretended not to know me. That night, I went to the mayor's house to ask him to change the rule. I peeked through his open door, and he was dancing inside in a pink shirt covered in ducks. In doors, the siren cannot go off, so at home he wears whatever he wants, so I rang his doorbell and hid behind his mailbox to get him outside. The mayor ran outside to see who it was, and a siren went off on top of his head. The whole street came out and saw their mayor in his pink duck shirt. He admitted he hates gray too, and only picked it so everyone had to buy his gray clothes, so the town voted to turn off the sirens, and now everyone wears any color they want. To pay everyone back, the mayor's shop now gives away free clothes in every color, and Max, who would not sit with me, now begs to borrow the yellow hoodie that started it all. So tell me, what color would you wear?",
+   "seed": 1013,
+   "gen_s": 435.5,
+   "rtf": 6.52,
+   "tempo": 0.924,
+   "duration": 73.36,
+   "faults": [
+    "sentences run together: 'rule. I' at 29.65 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I peeked' at 30.37 s, 310 ms",
+    "hard pause inside a sentence: 'To pay' at 60.91 s, 410 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 64.413,
+   "wps": 4.18,
+   "wer": 0.019,
+   "gap": 0.58,
+   "runon": [
+    "to know me. That night",
+    "change the rule. I peeked",
+    "covered in ducks. Indoors, the",
+    "whatever he wants. So I",
+    "of his head. The whole",
+    "pink duck shirt. He admitted",
+    "his grey clothes. So the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.29,
+   "heard": "In this town, everyone has to wear the same gray outfit, step outside in any other color, and boom, a siren goes off on top of your head. Mayor Price picks the outfit, and his shop is the only place that sells it. I hate gray, so on Monday I walked to school in my yellow hoodie, the siren screamed all the way there, and my whole class stared at me. My best friend Max took his lunch to another table, the candy shop would not sell me anything, and even my mom pretended not to know me that night, I went to the mayor's house to ask him to change the rule. I peeked through his open door and he was dancing inside in a pink shirt covered in ducks indoors The siren cannot go off so at home. He wears whatever he wants So I rang his doorbell and hid behind his mailbox to get him outside The mayor ran outside to see who it was and a siren went off on top of his head The whole street came out and saw their mayor in his pink duck shirt He admitted he hates gray too and only picked it so everyone had to buy his gray clothes So the town voted to turn off the sirens and now everyone wears any color color they want. To pay everyone back, the mayor's shop now gives away free clothes in every color. And Max, who would not sit with me, now begs to borrow the yellow hoodie that started it all. So tell me what color would you wear?",
+   "seed": 1014,
+   "gen_s": 539.4,
+   "rtf": 8.37,
+   "tempo": 0.92,
+   "duration": 71.05,
+   "faults": [
+    "sentences run together: 'me. That' at 26.44 s, pause 0 ms (min 30)",
+    "sentences run together: 'rule. I' at 29.5 s, pause 0 ms (min 30)",
+    "sentences run together: 'shirt. He' at 49.98 s, pause 0 ms (min 30)",
+    "sentences run together: 'clothes. So' at 54.5 s, pause 20 ms (min 30)",
+    "hard pause inside a sentence: 'So I' at 38.83 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 63.243,
+   "wps": 4.25,
+   "wer": 0.022,
+   "gap": 0.54,
+   "runon": [
+    "covered in ducks. Indoors, the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.52,
+   "heard": "In this town, everyone has to wear the same gray outfit. Step outside in any other color, and boom, a siren goes off on top of your head. Mayor Price picks the outfit and his shop is the only place that sells it. I hate gray, so on Monday I walked to school in my yellow hoodie. The siren screamed all the way there, and my whole class stared at me. My best friend Max took his lunch to another table. The candy shop would not sell me anything, and even my mom pretended not to know me. That night I went to the mayor's house to ask him to change the rule. I peeked through his open door, and he was dancing inside in a pink shirt. covered in ducks. In doors, the siren cannot go off, so at home he wears whatever he wants. So I rang his doorbell and hid behind his mailbox to get him outside. The mayor ran outside to see who it was, and a siren went off on top of his head. The whole street came out and saw their mayor in his pink duck shirt. He admitted he hates gray, too, and only picked it so everyone had to buy his gray clothes. So the town voted to turn off the sirens, and now everyone wears any color they want. To pay everyone back, the mayor's shop now gives away free clothes in every color, and Max, who would not sit with me. Now begs to borrow the yellow hoodie that started it all. So tell me, what color would you wear?",
+   "seed": 1015,
+   "gen_s": 530.8,
+   "rtf": 8.39,
+   "tempo": 0.92,
+   "duration": 69.78,
+   "faults": [],
+   "clean": true
+  }
+ ],
+ "kept": 1015,
+ "tempo": 0.92,
+ "duration": 69.78,
+ "wps_overall": 3.85,
+ "flagged": []
+}
