@@ -217,6 +217,7 @@ def h6b(n):   # riding inside the big artery as the heart pushes: blood cells ru
         a = r.random() * 6.283; d = (.18 + .66 * math.sqrt(r.random())); e = link(bpy.data.objects.new('cell', cell.data)); q = Quaternion(V((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1))).normalized(), r.uniform(-1.6, 1.6)); P.append((e, r.random() * L, d * math.cos(a), d * math.sin(a), 1.15 - .55 * d * d, r.uniform(-1, 1), q, r.uniform(.9, 1.12)))
     for y, p, col in ((-1.5, 26, (1, .82, .72)), (-7, 70, (1, .60, .45)), (-14, 150, (1, .5, .36)), (-22, 330, (1, .58, .42))): l = bpy.data.lights.new('l', 'POINT'); l.energy = p; l.color = col; l.shadow_soft_size = .35; x = link(bpy.data.objects.new('l', l)); x.location = path(-y) + V((-.45, 0, .6))
     c = Cam(23, 2.2, (.01, 100)); adv = 0; dt = 1 / FPS; S = {}
+    q = bpy.data.lights.new('near', 'POINT'); q.energy = 16; q.color = (1, .80, .70); q.shadow_soft_size = .3; q.specular_factor = .3; near = link(bpy.data.objects.new('near', q)); near.parent = c.o; near.location = -.35, -.25, .5   # cells close to the lens are red, not black
     for f in range(-1, n + 3): t = T0['h6b'] + (f - 1) / FPS; S[f] = adv; adv += dt * (3.2 + 15 * pulse(t - .06, BEATS, .08, .10, .30))
     for f in range(0, n + 2):
         for e, s0, x, z, v, w, q, sc in P:
