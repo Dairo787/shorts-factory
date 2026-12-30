@@ -1,10 +1,44 @@
-{"car": {"re": "\\b(sedan|hatchback|suv|station wagon|estate car|city car|family car|generic car)\\b", "no": "low.?poly|lowpoly|cartoon|wreck|destroyed|abandon|toy|tank|damaged|crash|stylized|police", "faces": 20000, "n": 36},
- "car2": {"re": "\\b(volkswagen|vw|toyota|honda|audi|bmw|volvo|ford|hyundai|mercedes|opel|renault|peugeot|skoda|mazda|nissan)\\b", "no": "low.?poly|lowpoly|cartoon|wreck|destroyed|abandon|toy|damaged|crash|engine|wheel|badge|logo", "faces": 40000, "n": 36},
- "truck": {"re": "\\b(semi truck|lorry|delivery van|cargo van|box truck|minivan|trailer truck|van)\\b", "no": "low.?poly|lowpoly|cartoon|wreck|destroyed|abandon|toy|gogh|damaged", "faces": 15000, "n": 30},
- "roadside": {"re": "guard.?rail|crash barrier|highway sign|road sign|street.?light|street.?lamp|traffic sign|gantry", "no": "cartoon|low.?poly|medieval", "faces": 500, "n": 36},
- "stadium": {"re": "stadium|running track|athletics|grandstand|bleachers", "no": "low.?poly|cartoon", "faces": 5000, "n": 24},
- "parachute": {"re": "parachut|skydiv", "no": "low.?poly|cartoon", "faces": 1000, "n": 24},
- "shoe": {"re": "running shoe|sneaker|trainer shoe|sport shoe", "no": "low.?poly|cartoon", "faces": 5000, "n": 24},
- "skeleton": {"re": "human skeleton|human skull|muscular system|muscle anatomy|human heart|human lung|anatomy", "no": "low.?poly|cartoon|stylized", "faces": 15000, "n": 36},
- "dummy": {"re": "crash.?test|dummy|mannequin", "no": "low.?poly|cartoon", "faces": 3000, "n": 24},
- "clothing": {"re": "t-shirt|tshirt|shorts|track ?suit|running outfit|sportswear", "no": "low.?poly|cartoon", "faces": 5000, "n": 24}}
+{
+ "heart": {
+  "re": "\\b(human heart|heart anatomy|anatomical heart|realistic heart|beating heart|cardiac|real heart|heart model|corazon|coeur)\\b",
+  "no": "low.?poly|lowpoly|cartoon|stylized|toy|steampunk|zombie|minecraft|voxel|game.?ready pickup|locket|necklace|valentine|love",
+  "faces": 4000,
+  "n": 36
+ },
+ "thorax": {
+  "re": "\\b(thorax|rib ?cage|human lungs?|lungs?|respiratory system|circulatory|cardiovascular|torso anatomy|internal organs|human organs)\\b",
+  "no": "low.?poly|lowpoly|cartoon|stylized|toy|steampunk|zombie|minecraft|voxel|game.?ready pickup|dinosaur|horse|dog|cat",
+  "faces": 5000,
+  "n": 36
+ },
+ "brain": {
+  "re": "\\b(human brain|brain|nervous system|spinal cord)\\b",
+  "no": "low.?poly|lowpoly|cartoon|stylized|toy|steampunk|zombie|minecraft|voxel|game.?ready pickup|coral|jar|alien",
+  "faces": 10000,
+  "n": 24
+ },
+ "cells": {
+  "re": "\\b(red blood cells?|erythrocytes?|neuron|nerve cell|blood vessel|artery|cardiomyocyte|muscle cell)\\b",
+  "no": "low.?poly|lowpoly|cartoon|stylized|toy|steampunk|zombie|minecraft|voxel|game.?ready pickup",
+  "faces": 500,
+  "n": 24
+ },
+ "hospital": {
+  "re": "\\b(hospital|operating (room|table|theatre|theater)|surgical (light|lamp)|surgery|patient monitor|ecg|ekg|heart monitor|vital signs|medical monitor|iv (stand|pole)|infusion)\\b",
+  "no": "low.?poly|lowpoly|cartoon|stylized|toy|steampunk|zombie|minecraft|voxel|game.?ready pickup|horror|abandoned|building|exterior|destroyed",
+  "faces": 800,
+  "n": 48
+ },
+ "bed": {
+  "re": "\\b(double bed|bed with|modern bed|bedroom|pillow|duvet|blanket)\\b",
+  "no": "low.?poly|lowpoly|cartoon|stylized|toy|steampunk|zombie|minecraft|voxel|game.?ready pickup|horror|medieval|abandoned|cot|bunk",
+  "faces": 5000,
+  "n": 36
+ },
+ "tool": {
+  "re": "\\b(scissors|surgical scissors|scalpel|forceps|surgical instruments?|surgical glove|gloved hand)\\b",
+  "no": "low.?poly|lowpoly|cartoon|stylized|toy|steampunk|zombie|minecraft|voxel|game.?ready pickup",
+  "faces": 1000,
+  "n": 24
+ }
+}
