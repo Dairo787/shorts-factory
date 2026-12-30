@@ -1,18 +1,19 @@
 {
- "at": "2026-12-29T17:33:25+00:00",
+ "at": "2026-12-30T17:17:35+00:00",
  "mode": "daily",
- "run": "52575557479",
+ "run": "52800462220",
  "status": "problem",
  "title": "1 things need attention",
  "findings": [
   {
    "agent": "inspector",
    "level": "problem",
-   "title": "2 failed production runs still need attention",
-   "detail": "144 runs in the last 36 hours, 10 failed, 8 of those have a later good run of the same workflow",
+   "title": "3 failed production runs still need attention",
+   "detail": "131 runs in the last 36 hours, 17 failed, 14 of those have a later good run of the same workflow",
    "items": [
-    "render-motion-graphics: InfoMotion Daily: How to Unclog a Slow Sink Drain (motion-graphics-0036) (2026-12-29 14:43 UTC, run 52544234590)",
-    "bloxtown-daily: bloxtown-daily (2026-12-29 12:26 UTC, run 52520307304)"
+    "cinema: ant-size: model search and new faces: cinema: ant-size: model search and new faces (2026-12-30 16:56 UTC, run 52796797938)",
+    "cinema: Zany cinema: test of the start button, cut of run-200: cinema: Zany cinema: test of the start button, cut of run-200 (2026-12-30 15:43 UTC, run 52783640224)",
+    "render-minecraft: Cubic Curious: How Much Weight Can a 10-Block Tower Hold? (tower-weig… (2026-12-30 11:15 UTC, run 52738492021)"
    ],
    "more": 0
   },
@@ -35,9 +36,11 @@
   {
    "agent": "inspector",
    "level": "info",
-   "title": "11 finished videos on live channels are not on YouTube",
+   "title": "13 finished videos on live channels are not on YouTube",
    "detail": "Often on purpose (test or replaced versions). Nothing is posted or removed by maintenance.",
    "items": [
+    "InfoMotion Daily: InfoMotion Daily · How to Unclog a Slow Sink Drain",
+    "Explainer Atlas: Explainer Atlas · An octopus carries most of its nerve cells far from its head, so where does its thinking…",
     "InfoMotion Daily: InfoMotion Daily · How to Drive a Car",
     "InfoMotion Daily: InfoMotion Daily · How Does a Car Actually Work?",
     "InfoMotion Daily: InfoMotion Daily · Why a New York Tower's Midday Shadow Outgrows It Five Months a Year",
@@ -62,8 +65,8 @@
   },
   {
    "agent": "janitor",
-   "level": "ok",
-   "title": "Build caches use 7.4 of 10 GB",
+   "level": "warn",
+   "title": "Build caches use 12.7 of 10 GB",
    "detail": "Nothing old enough to remove.",
    "items": [],
    "more": 0
@@ -79,7 +82,7 @@
   {
    "agent": "janitor",
    "level": "ok",
-   "title": "249 temporary run files, 2537 MB",
+   "title": "620 temporary run files, 3213 MB",
    "detail": "Each has an expiry date and is removed by GitHub.",
    "items": [],
    "more": 0
@@ -87,8 +90,8 @@
   {
    "agent": "organizer",
    "level": "ok",
-   "title": "Storage: project 879 MB, 191 finished videos 3.68 GB",
-   "detail": "All free on GitHub. Since 2026-12-26: project +509 MB, videos +1.82 GB.",
+   "title": "Storage: project 998 MB, 217 finished videos 4.24 GB",
+   "detail": "All free on GitHub. Since 2026-12-26: project +628 MB, videos +2.38 GB.",
    "items": [],
    "more": 0
   },
@@ -121,7 +124,7 @@
   {
    "agent": "database",
    "level": "ok",
-   "title": "578 topics checked, no mistakes",
+   "title": "609 topics checked, no mistakes",
    "detail": "",
    "items": [],
    "more": 0
@@ -129,28 +132,28 @@
   {
    "agent": "database",
    "level": "info",
-   "title": "56 topics still say \"in production\" although their video is posted",
+   "title": "69 topics still say \"in production\" although their video is posted",
    "detail": "",
    "items": [
-    "Explainer Atlas: 7",
-    "Poly Jitter: 8",
-    "Cubic Curious: 8",
-    "WireFocus: 8",
-    "InfoMotion Daily: 8",
+    "Explainer Atlas: 9",
+    "Poly Jitter: 10",
+    "Cubic Curious: 10",
+    "WireFocus: 11",
+    "InfoMotion Daily: 9",
     "BloxTown: 8",
-    "StickFolkFacts: 9"
+    "StickFolkFacts: 12"
    ],
    "more": 0
   }
  ],
  "waiting": [
-  "f0574eb7",
-  "d975e8a8",
-  "4e90afaf",
-  "78200650",
-  "eee82677",
   "e09a40b9",
-  "bbab9fa4"
+  "ffbd2217",
+  "c007b0d7",
+  "ae12420e",
+  "2f715dfe",
+  "3da1e82e",
+  "42a6d070"
  ],
  "did_not_finish": []
 }

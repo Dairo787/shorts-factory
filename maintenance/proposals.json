@@ -548,8 +548,10 @@
    "why": "Their videos are on YouTube, but the queue still says \"in production\".",
    "risk": "Low: only the status changes, the history stays.",
    "undo": "Every change is a line in the topic history and in git.",
-   "status": "open",
-   "created": "2026-12-29T17:33:25+00:00"
+   "status": "replaced",
+   "created": "2026-12-29T17:33:25+00:00",
+   "decided": "2026-12-30T17:17:34+00:00",
+   "by": "ffbd2217"
   },
   {
    "id": "d975e8a8",
@@ -570,8 +572,10 @@
    "why": "Their videos are on YouTube, but the queue still says \"in production\".",
    "risk": "Low: only the status changes, the history stays.",
    "undo": "Every change is a line in the topic history and in git.",
-   "status": "open",
-   "created": "2026-12-29T17:33:25+00:00"
+   "status": "replaced",
+   "created": "2026-12-29T17:33:25+00:00",
+   "decided": "2026-12-30T17:17:34+00:00",
+   "by": "c007b0d7"
   },
   {
    "id": "4e90afaf",
@@ -592,8 +596,10 @@
    "why": "Their videos are on YouTube, but the queue still says \"in production\".",
    "risk": "Low: only the status changes, the history stays.",
    "undo": "Every change is a line in the topic history and in git.",
-   "status": "open",
-   "created": "2026-12-29T17:33:25+00:00"
+   "status": "replaced",
+   "created": "2026-12-29T17:33:25+00:00",
+   "decided": "2026-12-30T17:17:34+00:00",
+   "by": "ae12420e"
   },
   {
    "id": "78200650",
@@ -614,8 +620,10 @@
    "why": "Their videos are on YouTube, but the queue still says \"in production\".",
    "risk": "Low: only the status changes, the history stays.",
    "undo": "Every change is a line in the topic history and in git.",
-   "status": "open",
-   "created": "2026-12-29T17:33:25+00:00"
+   "status": "replaced",
+   "created": "2026-12-29T17:33:25+00:00",
+   "decided": "2026-12-30T17:17:34+00:00",
+   "by": "2f715dfe"
   },
   {
    "id": "eee82677",
@@ -636,8 +644,10 @@
    "why": "Their videos are on YouTube, but the queue still says \"in production\".",
    "risk": "Low: only the status changes, the history stays.",
    "undo": "Every change is a line in the topic history and in git.",
-   "status": "open",
-   "created": "2026-12-29T17:33:25+00:00"
+   "status": "replaced",
+   "created": "2026-12-29T17:33:25+00:00",
+   "decided": "2026-12-30T17:17:34+00:00",
+   "by": "3da1e82e"
   },
   {
    "id": "e09a40b9",
@@ -681,8 +691,155 @@
    "why": "Their videos are on YouTube, but the queue still says \"in production\".",
    "risk": "Low: only the status changes, the history stays.",
    "undo": "Every change is a line in the topic history and in git.",
+   "status": "replaced",
+   "created": "2026-12-29T17:33:25+00:00",
+   "decided": "2026-12-30T17:17:34+00:00",
+   "by": "42a6d070"
+  },
+  {
+   "id": "ffbd2217",
+   "agent": "database",
+   "action": "topics-published",
+   "targets": [
+    "kurzgesagt",
+    "kurzgesagt-0006",
+    "kurzgesagt-0007",
+    "kurzgesagt-0008",
+    "kurzgesagt-0009",
+    "kurzgesagt-0010",
+    "kurzgesagt-0013",
+    "kurzgesagt-0014",
+    "kurzgesagt-0015",
+    "kurzgesagt-0016"
+   ],
+   "title": "Mark 9 posted Explainer Atlas topics as published",
+   "why": "Their videos are on YouTube, but the queue still says \"in production\".",
+   "risk": "Low: only the status changes, the history stays.",
+   "undo": "Every change is a line in the topic history and in git.",
    "status": "open",
-   "created": "2026-12-29T17:33:25+00:00"
+   "created": "2026-12-30T17:17:34+00:00"
+  },
+  {
+   "id": "c007b0d7",
+   "agent": "database",
+   "action": "topics-published",
+   "targets": [
+    "low-poly",
+    "low-poly-0013",
+    "low-poly-0016",
+    "low-poly-0017",
+    "low-poly-0019",
+    "low-poly-0021",
+    "low-poly-0022",
+    "low-poly-0023",
+    "low-poly-0024",
+    "low-poly-0026",
+    "low-poly-0029"
+   ],
+   "title": "Mark 10 posted Poly Jitter topics as published",
+   "why": "Their videos are on YouTube, but the queue still says \"in production\".",
+   "risk": "Low: only the status changes, the history stays.",
+   "undo": "Every change is a line in the topic history and in git.",
+   "status": "open",
+   "created": "2026-12-30T17:17:34+00:00"
+  },
+  {
+   "id": "ae12420e",
+   "agent": "database",
+   "action": "topics-published",
+   "targets": [
+    "minecraft",
+    "minecraft-0019",
+    "minecraft-0030",
+    "minecraft-0031",
+    "minecraft-0035",
+    "minecraft-0036",
+    "minecraft-0038",
+    "minecraft-0046",
+    "minecraft-0060",
+    "minecraft-0061",
+    "minecraft-0064"
+   ],
+   "title": "Mark 10 posted Cubic Curious topics as published",
+   "why": "Their videos are on YouTube, but the queue still says \"in production\".",
+   "risk": "Low: only the status changes, the history stays.",
+   "undo": "Every change is a line in the topic history and in git.",
+   "status": "open",
+   "created": "2026-12-30T17:17:34+00:00"
+  },
+  {
+   "id": "2f715dfe",
+   "agent": "database",
+   "action": "topics-published",
+   "targets": [
+    "minimalistic-graphics",
+    "minimalistic-graphics-0006",
+    "minimalistic-graphics-0008",
+    "minimalistic-graphics-0010",
+    "minimalistic-graphics-0030",
+    "minimalistic-graphics-0031",
+    "minimalistic-graphics-0032",
+    "minimalistic-graphics-0033",
+    "minimalistic-graphics-0035",
+    "minimalistic-graphics-0036",
+    "minimalistic-graphics-0037",
+    "minimalistic-graphics-0039"
+   ],
+   "title": "Mark 11 posted WireFocus topics as published",
+   "why": "Their videos are on YouTube, but the queue still says \"in production\".",
+   "risk": "Low: only the status changes, the history stays.",
+   "undo": "Every change is a line in the topic history and in git.",
+   "status": "open",
+   "created": "2026-12-30T17:17:34+00:00"
+  },
+  {
+   "id": "3da1e82e",
+   "agent": "database",
+   "action": "topics-published",
+   "targets": [
+    "motion-graphics",
+    "motion-graphics-0010",
+    "motion-graphics-0011",
+    "motion-graphics-0012",
+    "motion-graphics-0013",
+    "motion-graphics-0014",
+    "motion-graphics-0015",
+    "motion-graphics-0030",
+    "motion-graphics-0031",
+    "motion-graphics-0032"
+   ],
+   "title": "Mark 9 posted InfoMotion Daily topics as published",
+   "why": "Their videos are on YouTube, but the queue still says \"in production\".",
+   "risk": "Low: only the status changes, the history stays.",
+   "undo": "Every change is a line in the topic history and in git.",
+   "status": "open",
+   "created": "2026-12-30T17:17:34+00:00"
+  },
+  {
+   "id": "42a6d070",
+   "agent": "database",
+   "action": "topics-published",
+   "targets": [
+    "stick-figure",
+    "stick-figure-0008",
+    "stick-figure-0011",
+    "stick-figure-0012",
+    "stick-figure-0013",
+    "stick-figure-0015",
+    "stick-figure-0016",
+    "stick-figure-0017",
+    "stick-figure-0018",
+    "stick-figure-0019",
+    "stick-figure-0020",
+    "stick-figure-0021",
+    "stick-figure-0023"
+   ],
+   "title": "Mark 12 posted StickFolkFacts topics as published",
+   "why": "Their videos are on YouTube, but the queue still says \"in production\".",
+   "risk": "Low: only the status changes, the history stays.",
+   "undo": "Every change is a line in the topic history and in git.",
+   "status": "open",
+   "created": "2026-12-30T17:17:34+00:00"
   }
  ]
 }
