@@ -36,5 +36,5 @@ for nm in os.environ['NAMES'].split(','):
     else:
         P, top = (heart.sleeper('dan') if nm == 'bed' else heart.patient()); s.frame_set(1); b = solid(P); w = .75 if nm == 'bed' else .43
         box = boxes('base', [((0, -.42, top - .15), (2 * w, 2.1, .3))], mat('m', (.7, .7, .7)), .04); print('LIE', nm, 'top', round(top, 3), 'body', coords(b).min(0).round(3), coords(b).max(0).round(3), flush=True)
-        cloth(nm, -w - (.30 if nm == 'bed' else .12), w + (.30 if nm == 'bed' else .12), -1.62, -.20, top + .42, [b, box]); look = (0, -.2, top)
+        cloth(nm, -w - (.30 if nm == 'bed' else .12), w + (.30 if nm == 'bed' else .12), -1.62, -.12, top + .42, [b, box]); look = (0, -.2, top)
     sky('hotel_room', az=-50, strength=1, sun=3, elev=45); c = Cam(32, 11); c.key(1, V(look) + V((.7, -1.6, 1.7)), look); s.render.filepath = f'{O}/drape_{nm}.jpg'; bpy.ops.render.render(write_still=True)

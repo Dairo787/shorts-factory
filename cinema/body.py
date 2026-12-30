@@ -155,20 +155,35 @@ def plain(name, drop='^$'):
     o = join(glb(name, drop), name); o.data.materials.clear(); at = o.data.attributes.get('custom_normal'); o.data.attributes.remove(at) if at else None; o.data.shade_smooth(); return o
 
 
+def weld(o, levels=2):
+    """Join split edges and round the coarse faces of a scanned organ."""
+    import bmesh
+    bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.00025); bm.to_mesh(o.data); bm.free(); o.data.shade_smooth(); s = o.modifiers.new('s', 'SUBSURF'); s.levels = 0; s.render_levels = levels; return o
+
+
+def wall(r=(.215, .15, .30), at=(0, .02, -.01)):
+    """The back wall of the chest behind the organs: wet muscle with bands that follow the ribs."""
+    v, f, N, M = [], [], 96, 64
+    for j in range(M + 1):
+        for i in range(N + 1): a, b = math.pi * i / N, math.pi * (j / M - .5); q = V((-math.cos(a) * math.cos(b), math.sin(a) * math.cos(b), math.sin(b))); d = 1 + .03 * noise.noise(q * 5) + .015 * math.sin(q.z * 42 + 3 * abs(q.x)); v.append(V((q.x * r[0], q.y * r[1], q.z * r[2])) * d + V(at))
+    f = [(j * (N + 1) + i, j * (N + 1) + i + 1, (j + 1) * (N + 1) + i + 1, (j + 1) * (N + 1) + i) for j in range(M) for i in range(N)]
+    m = wet('chest wall', (.30, .030, .024), .42, .2, .35, .6, 55, .5); g = G(m.node_tree); p = principled(m); c = g.vmath('MULTIPLY', g.n('ShaderNodeTexCoord').outputs['Object'], (1, 1, 7)); src = p.inputs['Base Color'].links[0].from_socket; g.put(p.inputs['Base Color'], g.mix(g.smooth(g.noise(c, 38, 5, .6).outputs[0], .48, .72), src, (.46, .11, .075, 1))); return mesh('chest wall', v, f, m, True)
+
+
 def ribs(w=.285, d=.205, h=.36, at=(0, .040, -.005), gap=(.078, .092), fade=.94):
     """Rib cage around the heart; the front turns to glass where it would hide the heart (gap = half width and height)."""
-    o = fit(plain('ribs_a'), w, d, h, at); m = wet('bone', (.78, .69, .54), .5, .15, .15, .4, 60, .22); o.data.materials.append(m); g = G(m.node_tree); p = principled(m); p.inputs['Subsurface Radius'].default_value = (1, .7, .45); c = g.n('ShaderNodeTexCoord').outputs['Object']; x = g.n('ShaderNodeSeparateXYZ'); g.put(x.inputs[0], c)
+    o = weld(fit(plain('ribs_a'), w, d, h, at), 1); m = wet('bone', (.52, .40, .26), .55, .12, .10, .6, 60, .35); o.data.materials.append(m); g = G(m.node_tree); p = principled(m); p.inputs['Subsurface Radius'].default_value = (1, .7, .45); c = g.n('ShaderNodeTexCoord').outputs['Object']; x = g.n('ShaderNodeSeparateXYZ'); g.put(x.inputs[0], c)
     if gap: r = g.vmath('LENGTH', g.vmath('DIVIDE', g.vmath('MULTIPLY', c, (1, 0, 1)), (gap[0], 1, gap[1]))); k = g.math('MULTIPLY', g.math('SUBTRACT', 1, g.smooth(r, .82, 1.06)), g.math('SUBTRACT', 1, g.smooth(x.outputs[1], .0, .03))); g.put(p.inputs['Alpha'], g.math('SUBTRACT', 1, g.math('MULTIPLY', k, fade)))
     return o
 
 
 def lungs(w=.255, d=.165, h=.255, at=(0, .040, .012)):
-    o = fit(plain('lungs_a'), w, d, h, at); m = wet('lung', (.66, .27, .24), .42, .3, .35, .5, 70, .3); o.data.materials.append(m); g = G(m.node_tree); p = principled(m); c = g.n('ShaderNodeTexCoord').outputs['Object']; vo = g.n('ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE'); vo.inputs['Scale'].default_value = 120; g.put(vo.inputs[0], c); src = p.inputs['Base Color'].links[0].from_socket
-    g.put(p.inputs['Base Color'], g.mix(g.math('MULTIPLY', g.math('SUBTRACT', 1, g.smooth(vo.outputs[0], 0, .10)), .35), src, (.38, .10, .09, 1))); return o   # fine net between the lung lobules
+    o = weld(fit(plain('lungs_a'), w, d, h, at)); m = wet('lung', (.46, .115, .10), .46, .3, .25, .6, 90, .5); o.data.materials.append(m); g = G(m.node_tree); p = principled(m); c = g.n('ShaderNodeTexCoord').outputs['Object']; vo = g.n('ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE'); vo.inputs['Scale'].default_value = 210; g.put(vo.inputs[0], c); src = p.inputs['Base Color'].links[0].from_socket
+    g.put(p.inputs['Base Color'], g.mix(g.math('MULTIPLY', g.math('SUBTRACT', 1, g.smooth(vo.outputs[0], 0, .13)), .30), src, (.20, .030, .030, 1))); return o   # fine net between the lung lobules
 
 
 def brain(at, w=.135, d=.165, h=.135):
-    o = fit(plain('brain_b'), w, d, h, at, 180); o.data.materials.append(wet('brain', (.80, .47, .42), .36, .3, .5, .3, 60, .18)); return o
+    o = weld(fit(plain('brain_b'), w, d, h, at, 180), 1); o.data.materials.append(wet('brain', (.80, .47, .42), .36, .3, .5, .3, 60, .18)); return o
 
 
 def nerve(name, pts, r=.0016, m=None, res=14):
@@ -202,8 +217,9 @@ class Window:
             c = g.n('ShaderNodeTexCoord', object=e).outputs['Object']; d = g.vmath('LENGTH', g.vmath('DIVIDE', c, tuple(r))); n = g.noise(c, 14, 3).outputs[0]; q = g.math('SUBTRACT', 1, g.smooth(g.math('ADD', d, g.math('MULTIPLY', g.math('SUBTRACT', n, .5), .10)), .90, 1.0)); k = q if k is None else g.math('MAXIMUM', k, q)
         s.k = k; ln = g.n('ShaderNodeLayerWeight'); ln.inputs[0].default_value = .35; film = g.n('ShaderNodeMixShader'); tr = g.n('ShaderNodeBsdfTransparent'); em = g.n('ShaderNodeEmission'); em.inputs[0].default_value = (*rim, 1); em.inputs[1].default_value = glow
         edge = g.math('MULTIPLY', g.math('MULTIPLY', k, g.math('SUBTRACT', 1, k)), 2.2); g.put(film.inputs[0], g.math('ADD', g.math('MULTIPLY', g.math('POWER', ln.outputs['Facing'], 3.), .5), edge, clamp=True)); g.put(film.inputs[1], tr.outputs[0]); g.put(film.inputs[2], em.outputs[0])
-        back = g.n('ShaderNodeBsdfPrincipled'); back.inputs['Base Color'].default_value = (.10, .012, .010, 1); back.inputs['Roughness'].default_value = .45; geo = g.n('ShaderNodeNewGeometry')
-        body = g.n('ShaderNodeMixShader'); g.put(body.inputs[0], geo.outputs['Backfacing']); g.put(body.inputs[1], film.outputs[0]); g.put(body.inputs[2], back.outputs[0])
+        back = g.n('ShaderNodeBsdfPrincipled'); back.inputs['Base Color'].default_value = (.22, .028, .022, 1); back.inputs['Roughness'].default_value = .45; geo = g.n('ShaderNodeNewGeometry')
+        body = g.n('ShaderNodeMixShader'); g.put(body.inputs[0], g.math('MULTIPLY', geo.outputs['Backfacing'], g.n('ShaderNodeLightPath').outputs['Is Camera Ray']))   # only the eye sees the far wall: light must be able to get in from everywhere
+        g.put(body.inputs[1], film.outputs[0]); g.put(body.inputs[2], back.outputs[0])
         mx = g.n('ShaderNodeMixShader'); g.put(mx.inputs[0], k); g.put(mx.inputs[1], src); g.put(mx.inputs[2], body.outputs[0]); g.put(out.inputs['Surface'], mx.outputs[0])
     def hold(s, *obs):
         """Fasten organs (built around the heart's own origin) to the window's centre."""
@@ -251,7 +267,7 @@ def cell_net(seed=4, n=26, spread=(1.5, .55, 1.9), size=.27, voxel=.028):
         near = sorted((q for q in C if q is not c), key=lambda q: (q - c).length)[:4]; d = (near[0] - c).normalized(); W = size * r.uniform(.46, .60); L = size * r.uniform(1.35, 1.7)
         hose([c + d * L * (2 * k / 20 - 1) + bend(c, i, k / 9) * .05 for k in range(21)], lambda u, W=W: W * max(1 - (2 * u - 1) ** 2, 0) ** .7 * (1 + .10 * math.sin(u * 9 + i)) + .022)   # the body of the cell
         for q in near:
-            if (q - c).length < size * 6: hose([c.lerp(q, k / 24) + bend(c, i, k / 12) * .30 * math.sin(k / 24 * math.pi) for k in range(25)], lambda u: size * (.085 + .26 * abs(2 * u - 1) ** 5))
+            if (q - c).length < size * 6: hose([c.lerp(q, k / 24) + bend(c, i, k / 12) * .30 * math.sin(k / 24 * math.pi) for k in range(25)], lambda u: size * (.135 + .24 * abs(2 * u - 1) ** 4))
     o = mesh('cells', v, f); m = o.modifiers.new('r', 'REMESH'); m.mode = 'VOXEL'; m.voxel_size = voxel; q = o.modifiers.new('s', 'SMOOTH'); q.iterations = 9; q.factor = .5; me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o); o = link(bpy.data.objects.new('cells', me)); me.materials.clear(); me.shade_smooth(); nu = []
     for i, c in enumerate(C): bpy.ops.mesh.primitive_uv_sphere_add(radius=size * .24, location=c, segments=24, ring_count=14); s = bpy.context.object; s.scale = 1, 1, 1.35; s.rotation_euler = i, i * 2, 0; s.data.shade_smooth(); s.data.materials.clear(); nu.append(s)
     return o, nu, C
@@ -259,7 +275,7 @@ def cell_net(seed=4, n=26, spread=(1.5, .55, 1.9), size=.27, voxel=.028):
 
 def firing(name, base=(.75, .23, .13), hot=(1, .72, .22), centre=(0, 0, 0)):
     """Cell skin that lets light through and lights up in a wave. Returns (material, key(f, front, strength)): front = how far the wave got."""
-    m = wet(name, base, .3, .55, .6, .4, 9, .25); p = principled(m); p.inputs['Subsurface Scale'].default_value = .12; g = G(m.node_tree); pos = g.n('ShaderNodeNewGeometry').outputs['Position']; d = g.vmath('DISTANCE', pos, tuple(centre)); fr = g.n('ShaderNodeValue').outputs[0]; st = g.n('ShaderNodeValue').outputs[0]
+    m = wet(name, base, .45, .6, .22, .5, 14, .35); p = principled(m); p.inputs['Subsurface Scale'].default_value = .12; g = G(m.node_tree); pos = g.n('ShaderNodeNewGeometry').outputs['Position']; d = g.vmath('DISTANCE', pos, tuple(centre)); fr = g.n('ShaderNodeValue').outputs[0]; st = g.n('ShaderNodeValue').outputs[0]
     x = g.math('SUBTRACT', fr, d); w = g.math('MULTIPLY', g.smooth(x, 0, .25), g.math('SUBTRACT', 1, g.smooth(x, .3, 1.7))); web = g.noise(pos, 7, 4).outputs[0]; g.put(p.inputs['Emission Color'], (*hot, 1)); g.put(p.inputs['Emission Strength'], g.math('MULTIPLY', st, g.math('MULTIPLY', w, g.math('MULTIPLY_ADD', web, 1.2, .3))))
     lw = g.n('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .4; g.put(p.inputs['Alpha'], g.math('MULTIPLY_ADD', lw.outputs['Facing'], .5, .55))
     def k(f, front, s=3.):
