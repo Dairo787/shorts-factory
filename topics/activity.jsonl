@@ -1266,3 +1266,5 @@
 {"at": "2026-12-30T14:34:11+00:00", "agent": "topic-intelligence", "action": "status", "channel": "motion-graphics", "message": "motion-graphics-0034 \"How To Check Engine Oil On A Car\" -> unused", "topic": "motion-graphics-0034"}
 {"at": "2026-12-30T14:43:16+00:00", "agent": "topic-intelligence", "action": "status", "channel": "motion-graphics", "message": "motion-graphics-0035 \"How To Sweep A Floor Without Spreading Dust\" -> in_production", "topic": "motion-graphics-0035"}
 {"at": "2026-12-30T14:46:35+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "motion-graphics", "message": "caption saved for sweep-a-floor.mp4: \"Sweep a hard floor without stirring up dust.\"", "usd": 0.00073}
+{"at": "2026-12-30T15:05:05+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0017 \"How Long Can Seeds Wait To Grow?\" -> reserved", "topic": "kurzgesagt-0017"}
+{"at": "2026-12-30T15:23:50+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0017 \"How Long Can Seeds Wait To Grow?\" -> in_production", "topic": "kurzgesagt-0017"}
