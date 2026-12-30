@@ -46,7 +46,7 @@ def chest(P):
     for o in P.parts:   # the weave of the shorts is made for a full figure; up close it must be finer
         if 'short' in o.name:
             for n in [n for sl in o.material_slots if sl.material for n in sl.material.node_tree.nodes if n.type == 'BUMP']: n.inputs['Strength'].default_value *= .3; n.inputs['Distance'].default_value = min(n.inputs['Distance'].default_value, .0015)   # the model came with a relief of one metre
-            for n in [n for sl in o.material_slots if sl.material for n in sl.material.node_tree.nodes if n.type == 'NORMAL_MAP']: n.inputs['Strength'].default_value = .15
+            for n in [n for sl in o.material_slots if sl.material for n in sl.material.node_tree.nodes if n.type in ('NORMAL_MAP', 'DISPLACEMENT')]: n.inputs['Strength' if n.type == 'NORMAL_MAP' else 'Scale'].default_value = .15 if n.type == 'NORMAL_MAP' else 0
     P.heart = V((.012, f + .083, zh)); P.f, P.b, P.w = f, b, w; print('CHEST', P.name, 'heart', [round(x, 3) for x in P.heart], 'front', round(f, 3), 'back', round(b, 3), 'half width', round(w, 3), 'top', round(float(a[:, 2].max()), 3), flush=True); return P
 
 
@@ -255,14 +255,17 @@ def s10_meadow(*a, **k):
 
 
 def no_mouth(P):
-    """Leave out the inside of the mouth: in a glass head it looks like a balloon. Inside = the skin looks at other skin close by."""
+    """Leave out the inside of the mouth: in a glass head it looks like a balloon. Inside = seen from there, nearly every way out ends on skin."""
     from mathutils.bvhtree import BVHTree
     o = P.body; k = o.shape_key_add(name='mix', from_mix=True); C = [v.co.copy() for v in k.data]; o.shape_key_remove(k); e = V(o['eye']); gi = o.vertex_groups['body'].index; own = [any(g.group == gi for g in v.groups) for v in o.data.vertices]
     F = [tuple(q.vertices) for q in o.data.polygons if all(own[i] for i in q.vertices)]; T = BVHTree.FromPolygons(C, F); N = {}
     for f in F:
         n = (C[f[2]] - C[f[0]]).cross(C[f[-1]] - C[f[1]])
         for i in f: N[i] = N.get(i, V((0, 0, 0))) + n
-    B = [i for i, n in N.items() if abs(C[i].x) < .040 and -.115 < C[i].z - e.z < -.028 and C[i].y > e.y - .012 and n.length > 0 and T.ray_cast(C[i] + n.normalized() * .0006, n.normalized(), .075)[0]]
+    r = random.Random(1); D = [V((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1))).normalized() for _ in range(80)]
+    def shut(i, n):   # nearly every way out ends on more skin
+        q = [d if d.dot(n) > 0 else -d for d in D]; q = [d for d in q if d.dot(n) > .15]; return sum(T.ray_cast(C[i] + n * .0008 + d * .0004, d, .4)[0] is not None for d in q) > .93 * len(q)
+    B = [i for i, n in N.items() if abs(C[i].x) < .060 and -.135 < C[i].z - e.z < -.012 and C[i].y > e.y - .012 and n.length > 0 and shut(i, n.normalized())]
     g = o.vertex_groups.new(name='mouth inside'); g.add(B, 1, 'REPLACE'); m = o.modifiers.new('no mouth', 'MASK'); m.vertex_group = g.name; m.invert_vertex_group = True; m.threshold = .5; print('MOUTH', len(B), 'points', [round(min(C[i][a] for i in B) - e[a], 3) for a in range(3)], [round(max(C[i][a] for i in B) - e[a], 3) for a in range(3)], flush=True)
 
 
@@ -311,12 +314,12 @@ def h9(n):   # operating light, clean cloth, scissors: the nerves to the heart a
     deep = link(bpy.data.objects.new('deep', None)); deep.rotation_euler = -math.pi / 2, 0, 0; deep.location = 0, .02, z - .035   # the same lungs and chest wall as in the close-ups, lying down
     for o in (body.lungs(.36, .20, .30, (0, .078, 0)), body.wall()): o.parent = deep
     steel = mat('steel', (.72, .74, .77), .20, 1.); g = G(steel.node_tree); g.put(principled(steel).inputs['Roughness'], g.math('MULTIPLY_ADD', g.noise(g.n('ShaderNodeTexCoord').outputs['Object'], 14, 5).outputs[0], .22, .12))
-    cut = V((.004, .100, z + .050)); m = body.wet('nerve', (.95, .50, .05), .34, .25, .5, .3, 200); principled(m).inputs['Emission Color'].default_value = (1, .45, .03, 1); principled(m).inputs['Emission Strength'].default_value = .18; hit = int((27.45 - t0) * FPS); halves = []
+    cut = V((.004, .100, z + .042)); m = body.wet('nerve', (.95, .50, .05), .34, .25, .5, .3, 200); principled(m).inputs['Emission Color'].default_value = (1, .45, .03, 1); principled(m).inputs['Emission Strength'].default_value = .18; hit = int((27.45 - t0) * FPS); halves = []
     bpy.context.view_layer.update()
     for i, dx in enumerate((-.020, -.006, .009)):
-        a = H.o.matrix_world @ H.front(-.024 + .016 * i, .030 - .004 * i); q = cut + V((dx, 0, .002 * (i - 1))); e = V((dx * 2.2, cy + ry - .004, z - .034)); up = V((0, 0, .012))
+        a = H.o.matrix_world @ H.front(-.024 + .016 * i, .030 - .004 * i); q = cut + V((dx, 0, .002 * (i - 1))); e = V((dx * 1.7, cy + ry + .085, z - .032)); up = V((0, 0, .012))   # the far ends run on under the cloth
         for p0, sg in ((a, 1), (e, -1)):
-            w_ = lambda k: V((.006 * math.sin(5 * k + i * 2 + sg), 0, .003 * math.cos(4 * k + i))); pts = [p0, p0.lerp(q, .22) + up * .55 + w_(1), p0.lerp(q, .45) + up * .9 + w_(2), p0.lerp(q, .72) + up * .7 + w_(3), q]; o = body.nerve('nerve', pts, [.0010, .0019, .0023, .0022, .0021], m); sp = o.data.splines[0]; o.data.use_fill_caps = True; d = (p0 - q).normalized(); halves.append((sp, [V(x) for x in pts], d, i))
+            w_ = lambda k: V((.006 * math.sin(5 * k + i * 2 + sg), 0, .003 * math.cos(4 * k + i))); pts = [p0, p0.lerp(q, .22) + up * .55 * sg + w_(1), p0.lerp(q, .45) + up * .9 * sg + w_(2), p0.lerp(q, .72) + up * .7 * max(sg, -.3) + w_(3), q]; o = body.nerve('nerve', pts, [.0010, .0019, .0023, .0022, .0021], m); sp = o.data.splines[0]; o.data.use_fill_caps = True; d = (p0 - q).normalized(); halves.append((sp, [V(x) for x in pts], d, i))
     parts = [body.plain('scissors_b', d_) for d_ in ('^[23]_', '^[13]_', '^[12]_')]; piv = None; S = link(bpy.data.objects.new('scissors', None)); K = .19 / 5.06; P0 = V((.287, 0, .24)); blades = []
     for o, sg in zip(parts, (-1, 1, 0)): o.rotation_mode = 'XYZ'; o.rotation_euler = 0, 0, 0; o.data.materials.append(steel); o.data.transform(Matrix.Scale(K, 4) @ Matrix.Translation(-P0)); o.parent = S; blades.append((o, sg))
     lamp((-.35, -.25, 1.25), (0, .03, z), .34, 23, (1, .97, .92)); lamp((.55, .45, 1.0), (0, .03, z), .28, 13, (.92, .96, 1)); lamp((.1, -.9, .6), (0, 0, z), .5, 6, (.85, .92, 1)); c = Cam(50, 11, (.01, 100)); tag = Tag(c, 'NERVES', .056, (.50, .22, .001), 14, font=world.FONT)
