@@ -379,7 +379,7 @@ class Person:
         s.src = {b.name: SRC.get(b.name) or (SRC.get('toe.' + b.name[-1]) if re.match(r'toe\d-1\.', b.name) else None) for b in B}; s.al = {}
         s.tuck()
         s.legs = sum((B[f'{a}.L'].head_local - B[f'{b}.L'].head_local).length for a, b in (('upperleg01', 'lowerleg01'), ('lowerleg01', 'foot'))) * s.rig.scale.x; s.lift = 0; s.name = name; s.power = None
-    def tuck(s, pat='short|tshirt|tank|worksuit', edge=.07):
+    def tuck(s, pat='short|tshirt|tank|worksuit|casualsuit', edge=.07):
         """Remove skin that lies under clothes (except near hems), so it can never poke through while moving."""
         from mathutils.bvhtree import BVHTree; from mathutils.kdtree import KDTree
         if not s.body: return
