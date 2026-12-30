@@ -6,3 +6,7 @@ __pycache__/
 bloxtown-engine/music/numbers-loop.m4a
 bloxtown-engine/music/numbers-temporex.m4a
 bloxtown-engine/voice/adam-reference.mp3
+# Zany Experiments cinema engine: private or rebuilt on the cloud machine
+/people/
+/video/assets/sfx
+/video/*/mix.wav

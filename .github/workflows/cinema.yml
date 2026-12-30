@@ -1,0 +1,68 @@
+# Zany Experiments: Blender engine (cinema/, video/). It renders and cuts; it never publishes.
+# Start it by hand with a job (see cinema/plan.py):  gh workflow run cinema.yml --ref <branch> -f job='{"video": "heart", "full": "864:32", "cut": true}'
+# On the zany-cinema branch a push that changes cinema/job.json starts it too.
+# A machine that GitHub stopped half way: gh run rerun <run id> --failed (does the lost parts again, then the cut).
+name: cinema
+run-name: "cinema: ${{ inputs.note || github.event.head_commit.message }}"
+on:
+  push: { branches: [zany-cinema], paths: ['cinema/job.json'] }
+  workflow_dispatch:
+    inputs:
+      job: { description: 'the job as JSON, see cinema/plan.py', required: true }
+      note: { description: 'what this run is for', required: false, default: 'manual job' }
+permissions: { contents: read, actions: read }
+env: { BL: blender-4.5.9-linux-x64 }
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs: { matrix: '${{ steps.m.outputs.matrix }}', what: '${{ steps.m.outputs.what }}', video: '${{ steps.m.outputs.video }}', mod: '${{ steps.m.outputs.mod }}', cut: '${{ steps.m.outputs.cut }}', runs: '${{ steps.m.outputs.runs }}', compare: '${{ steps.m.outputs.compare }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        env: { JOB: '${{ inputs.job }}' }
+        run: python3 cinema/plan.py | tee -a "$GITHUB_OUTPUT"
+      - id: c
+        if: steps.m.outputs.matrix != '[]'
+        uses: actions/cache@v4
+        with: { path: ~/cinema, key: "cinema-${{ hashFiles('cinema/assets.json', 'cinema/fetch.py') }}", restore-keys: cinema- }
+      - if: steps.m.outputs.matrix != '[]' && steps.c.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/cinema; [ -d ~/cinema/$BL ] || curl -sL https://download.blender.org/release/Blender4.5/$BL.tar.xz | tar xJ -C ~/cinema
+          python3 cinema/fetch.py ~/cinema/assets; du -sh ~/cinema/assets/* ~/cinema/assets/ph/*
+  run:
+    needs: assets
+    if: needs.assets.outputs.matrix != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { part: '${{ fromJSON(needs.assets.outputs.matrix) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: { path: ~/cinema, key: "cinema-${{ hashFiles('cinema/assets.json', 'cinema/fetch.py') }}", fail-on-cache-miss: true }
+      - uses: actions/checkout@v4   # characters live in the private assets repo, on their own branch
+        with: { repository: Dairo787/shorts-factory-assets, ref: zany-cinema, ssh-key: '${{ secrets.ASSETS_DEPLOY_KEY }}', path: .private, persist-credentials: false }
+      - run: mv .private/people people && rm -rf .private
+      - run: sudo apt-get update -q >/dev/null; sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 >/dev/null
+      - run: bash cinema/run.sh "$WHAT" "$PART"
+        env: { WHAT: '${{ needs.assets.outputs.what }}', PART: '${{ matrix.part }}', MOD: '${{ needs.assets.outputs.mod }}' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "out-${{ strategy.job-index }}", path: out, retention-days: 14, if-no-files-found: ignore, overwrite: true }
+  cut:   # all frames in one place: check every frame, finish, captions, sound mix, overview pictures
+    needs: [assets, run]
+    if: always() && needs.assets.outputs.cut == 'yes' && (needs.run.result == 'success' || needs.run.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { VIDEO: '${{ needs.assets.outputs.video }}', MOD: '${{ needs.assets.outputs.mod }}', RUNS: '${{ needs.assets.outputs.runs }}', COMPARE: '${{ needs.assets.outputs.compare }}', GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4   # only the sounds of the private repo
+        with: { repository: Dairo787/shorts-factory-assets, ref: zany-cinema, ssh-key: '${{ secrets.ASSETS_DEPLOY_KEY }}', path: .private, persist-credentials: false, sparse-checkout: sfx, filter: 'blob:none' }
+      - run: |
+          rm -rf video/assets/sfx; mv .private/sfx video/assets/sfx; rm -rf .private
+          sudo apt-get update -q >/dev/null; sudo apt-get install -y -q ffmpeg >/dev/null; python3 -m pip install -q --break-system-packages 'numpy>=2' 'pillow==11.3.0'
+      - run: bash video/cloud_cut.sh ${{ needs.run.result == 'success' && github.run_id || '' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: cut, path: cut, retention-days: 30, if-no-files-found: ignore, overwrite: true }

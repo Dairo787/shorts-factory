@@ -1,0 +1,306 @@
+{
+ "objaverse": {
+  "volvo_s90": {
+   "path": "glbs/000-124/9462b07c10244fd4a28d86846dc9e3a9.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Volvo S90 Recharge (Free)",
+   "by": "lazercar",
+   "src": "https://sketchfab.com/3d-models/9462b07c10244fd4a28d86846dc9e3a9"
+  },
+  "mb_a45": {
+   "path": "glbs/000-105/9482f251f9c34a6e91d7777db5934cfc.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Mercedes-Benz A45 AMG 2018",
+   "by": "Lexyc16",
+   "src": "https://sketchfab.com/3d-models/9482f251f9c34a6e91d7777db5934cfc"
+  },
+  "civic98": {
+   "path": "glbs/000-066/b9604dd71c6546ec842702682019492a.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Honda Civic Type R -98 (Free Asset)",
+   "by": "tiedtke",
+   "src": "https://sketchfab.com/3d-models/b9604dd71c6546ec842702682019492a"
+  },
+  "peugeot504": {
+   "path": "glbs/000-120/2bf330a3c92c4b89959fe1fbb1b197d9.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Peugeot 504",
+   "by": "3d_engineer",
+   "src": "https://sketchfab.com/3d-models/2bf330a3c92c4b89959fe1fbb1b197d9"
+  },
+  "bmw_m3": {
+   "path": "glbs/000-122/981462d1149b48628fc3d8d993a3f959.glb",
+   "lic": "CC-BY 4.0",
+   "title": "BMW M3 Sedan topaz blue car",
+   "by": "stefrolland",
+   "src": "https://sketchfab.com/3d-models/981462d1149b48628fc3d8d993a3f959"
+  },
+  "sedan240": {
+   "path": "glbs/000-014/66697669831b47cea7874fc8c4544e74.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Volvo 240 styled sedan car downloadable",
+   "by": "Libau Media",
+   "src": "https://sketchfab.com/3d-models/66697669831b47cea7874fc8c4544e74"
+  },
+  "bmw1": {
+   "path": "glbs/000-054/757bc6c49d894ece85a6950c0a7fbb67.glb",
+   "lic": "CC-BY 4.0",
+   "title": "BMW Serie 1 2010",
+   "by": "Max",
+   "src": "https://sketchfab.com/3d-models/757bc6c49d894ece85a6950c0a7fbb67"
+  },
+  "saloon": {
+   "path": "glbs/000-101/bf29aca039c447ab913608e3f6818875.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Gourami - Luxury Saloon",
+   "by": "Fishboe",
+   "src": "https://sketchfab.com/3d-models/bf29aca039c447ab913608e3f6818875"
+  },
+  "malibu": {
+   "path": "glbs/000-062/55aa80115ee04aa79c802f3baf454326.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Chevrolet Malibu Premier 2022",
+   "by": "Type_S",
+   "src": "https://sketchfab.com/3d-models/55aa80115ee04aa79c802f3baf454326"
+  },
+  "f150": {
+   "path": "glbs/000-146/79ebd5caaf414ab08debc36157dbc878.glb",
+   "lic": "CC-BY 4.0",
+   "title": "2015 Ford F150 King Ranch Edition",
+   "by": "David_Holiday",
+   "src": "https://sketchfab.com/3d-models/79ebd5caaf414ab08debc36157dbc878"
+  },
+  "sprinter": {
+   "path": "glbs/000-001/f69de1315bb049c8946d57f6006acd73.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Mercedes Benz Sprinter 2006",
+   "by": "Max",
+   "src": "https://sketchfab.com/3d-models/f69de1315bb049c8946d57f6006acd73"
+  },
+  "semi": {
+   "path": "glbs/000-134/6ca42681c69845caabe58ddda39ab348.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Auto mezzanine deck trailer",
+   "by": "3D",
+   "src": "https://sketchfab.com/3d-models/6ca42681c69845caabe58ddda39ab348"
+  },
+  "skeleton": {
+   "path": "glbs/000-149/4de7b96a351a4a35b1b6e5415277ff07.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Skeleton",
+   "by": "Diego Luj\u00e1n Garc\u00eda",
+   "src": "https://sketchfab.com/3d-models/4de7b96a351a4a35b1b6e5415277ff07"
+  },
+  "ecorche": {
+   "path": "glbs/000-122/ab11ebff89224f03bd75efede1164cf6.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Male Full Body Ecorche",
+   "by": "Diego Luj\u00e1n Garc\u00eda",
+   "src": "https://sketchfab.com/3d-models/ab11ebff89224f03bd75efede1164cf6"
+  },
+  "ecorche2": {
+   "path": "glbs/000-035/e402d3d541eb4b199c57d5410f5d3c57.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Ecorche - Anatomy study",
+   "by": "Beatriz Gomez Santamaria",
+   "src": "https://sketchfab.com/3d-models/e402d3d541eb4b199c57d5410f5d3c57"
+  },
+  "skeleton_f": {
+   "path": "glbs/000-111/5f28b52cab3e439490727e0aede55a6b.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Female Human Skeleton - ZBrush - Anatomy Study",
+   "by": "Ruslan Gadzhiev",
+   "src": "https://sketchfab.com/3d-models/5f28b52cab3e439490727e0aede55a6b"
+  },
+  "parachute": {
+   "path": "glbs/000-080/f5c4359a43a74095986199e10c973c2f.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Parachute",
+   "by": "Nik Ladoukakis",
+   "src": "https://sketchfab.com/3d-models/f5c4359a43a74095986199e10c973c2f"
+  },
+  "streetlight": {
+   "path": "glbs/000-025/2d44b333f56c4faaab1bd2007868cc37.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Street Light",
+   "by": "KloWorks",
+   "src": "https://sketchfab.com/3d-models/2d44b333f56c4faaab1bd2007868cc37"
+  },
+  "guardrail": {
+   "path": "glbs/000-018/a3998ee806264420b00c245df7c46f2f.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Guard Rail",
+   "by": "Evan Hiltz",
+   "src": "https://sketchfab.com/3d-models/a3998ee806264420b00c245df7c46f2f"
+  },
+  "streetlamp": {
+   "path": "glbs/000-142/9a09a3a47b03435f8d7d329d80e86516.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Street Lamp",
+   "by": "desvat",
+   "src": "https://sketchfab.com/3d-models/9a09a3a47b03435f8d7d329d80e86516"
+  },
+  "tribune": {
+   "path": "glbs/000-045/7bdb8300b07f4fe7a1ba5fb6a0b21021.glb",
+   "lic": "CC-BY 4.0",
+   "title": "5rows_tribune_roof",
+   "by": "iyaroslavm",
+   "src": "https://sketchfab.com/3d-models/7bdb8300b07f4fe7a1ba5fb6a0b21021"
+  },
+  "tribune2": {
+   "path": "glbs/000-134/323842978d164cc991e9890674ac4d44.glb",
+   "lic": "CC-BY 4.0",
+   "title": "2rows Tribune",
+   "by": "iyaroslavm",
+   "src": "https://sketchfab.com/3d-models/323842978d164cc991e9890674ac4d44"
+  },
+  "heart_e": {
+   "path": "glbs/000-124/bc51630b88b94f5fb6bdaef1488041c3.glb",
+   "lic": "CC-BY 4.0",
+   "title": "human heart",
+   "by": "sammite",
+   "src": "https://sketchfab.com/3d-models/bc51630b88b94f5fb6bdaef1488041c3"
+  },
+  "ribs_a": {
+   "path": "glbs/000-075/d587477df9e34473bd3149fa86b4bb9e.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Ribcage",
+   "by": "halimi13744",
+   "src": "https://sketchfab.com/3d-models/d587477df9e34473bd3149fa86b4bb9e"
+  },
+  "lungs_a": {
+   "path": "glbs/000-005/a7ac43a140644662a9b896b8a8a10f57.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Respiratory System",
+   "by": "Vikrama Raghuraman",
+   "src": "https://sketchfab.com/3d-models/a7ac43a140644662a9b896b8a8a10f57"
+  },
+  "brain_b": {
+   "path": "glbs/000-104/cadd2bde67404c43b2359a6a3281d84a.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Brain",
+   "by": "dgallichan",
+   "src": "https://sketchfab.com/3d-models/cadd2bde67404c43b2359a6a3281d84a"
+  },
+  "pillow": {
+   "path": "glbs/000-153/28cf19822d954753a9173ebc09f77cf3.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Pillow",
+   "by": "3DMish",
+   "src": "https://sketchfab.com/3d-models/28cf19822d954753a9173ebc09f77cf3"
+  },
+  "mattress": {
+   "path": "glbs/000-115/6a526b42e6a34a4ba12136a40d9a686b.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Mattress",
+   "by": "Miguel \u00c1ngel Jim\u00e9nez",
+   "src": "https://sketchfab.com/3d-models/6a526b42e6a34a4ba12136a40d9a686b"
+  },
+  "ortable": {
+   "path": "glbs/000-115/e3a4512227d34b098e2ef0d11c8a80fd.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Operating Table",
+   "by": "shashkinv1ad",
+   "src": "https://sketchfab.com/3d-models/e3a4512227d34b098e2ef0d11c8a80fd"
+  },
+  "curtain": {
+   "path": "glbs/000-068/295ed50eeaa249e8bbeed7b305d3da71.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Bed Curtain and Vital Signs Monitor",
+   "by": "Ethan Cragun",
+   "src": "https://sketchfab.com/3d-models/295ed50eeaa249e8bbeed7b305d3da71"
+  },
+  "icubed": {
+   "path": "glbs/000-136/60651eac7e96454c8cf5c43a91412336.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Simple Hospital Bed",
+   "by": "Yvo Pors",
+   "src": "https://sketchfab.com/3d-models/60651eac7e96454c8cf5c43a91412336"
+  },
+  "scissors_b": {
+   "path": "glbs/000-031/2318ed5e22a2420a9ddaa914333f8fbf.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Tailor's Scissors",
+   "by": "shuvalov.di",
+   "src": "https://sketchfab.com/3d-models/2318ed5e22a2420a9ddaa914333f8fbf"
+  }
+ },
+ "polyhaven_models": {
+  "jacaranda_tree": "2k",
+  "island_tree_01": "2k",
+  "island_tree_02": "2k",
+  "island_tree_03": "2k",
+  "tree_small_02": "2k",
+  "fir_tree_01": "2k",
+  "pine_tree_01": "2k",
+  "searsia_lucida": "2k",
+  "shrub_01": "2k",
+  "shrub_02": "2k",
+  "shrub_03": "2k",
+  "shrub_04": "2k",
+  "grass_medium_01": "2k",
+  "grass_medium_02": "2k",
+  "grass_bermuda_01": "2k",
+  "concrete_road_barrier_02": "2k",
+  "modular_chainlink_fence": "2k",
+  "street_lamp_01": "2k",
+  "painted_wooden_nightstand": "2k",
+  "alarm_clock_01": "2k",
+  "potted_plant_01": "2k"
+ },
+ "polyhaven_textures": {
+  "asphalt_02": "2k",
+  "asphalt_track": "2k",
+  "clean_asphalt": "2k",
+  "running_track": "2k",
+  "rubberized_track": "2k",
+  "leafy_grass": "2k",
+  "sparse_grass": "2k",
+  "grass_path_2": "2k",
+  "brick_wall_001": "2k",
+  "red_brick_03": "2k",
+  "concrete_wall_008": "2k",
+  "gravel_road": "2k",
+  "aerial_grass_rock": "2k",
+  "rough_linen": "2k",
+  "cotton_jersey": "2k",
+  "laminate_floor_02": "2k",
+  "oak_veneer_01": "2k",
+  "painted_plaster_wall": "2k"
+ },
+ "polyhaven_hdris": {
+  "kloofendal_48d_partly_cloudy_puresky": "4k",
+  "qwantani_mid_morning_puresky": "4k",
+  "kloppenheim_06_puresky": "4k",
+  "hospital_room_2": "4k",
+  "surgery": "4k",
+  "hotel_room": "4k",
+  "qwantani_sunset_puresky": "2k",
+  "qwantani_night_puresky": "2k"
+ },
+ "urls": {
+  "carconcept.glb": {
+   "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb",
+   "lic": "CC-BY 4.0",
+   "credit": "Car Concept by Eric Chadwick, Darmstadt Graphics Group GmbH"
+  }
+ },
+ "mocap": [
+  "09_01",
+  "09_02",
+  "09_03",
+  "09_06",
+  "09_11",
+  "16_35",
+  "16_36",
+  "16_55",
+  "16_57",
+  "35_22",
+  "127_03",
+  "127_05",
+  "127_06",
+  "141_01",
+  "143_01",
+  "104_05"
+ ]
+}
