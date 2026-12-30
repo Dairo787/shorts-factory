@@ -43,7 +43,10 @@ The owner judges consistency through the whole video, not the best frame.
 | Bed frame visible through the bed | the scanned mattress was an empty shell | own sheet with creases, pressed down by the body |
 | Sky burnt out at dawn and night | sky pictures come at any brightness | measure the sky and scale it to a known level |
 | Shorts looked like rock, then like paint | the model carried a relief of one metre; without it nothing was left | `jersey`: folds, knit, seam and waistband of our own |
-| Heart flashed white on every beat | glow and lamp too strong together | judge a glow at its peak frame, not at the average frame |
+| Heart flashed white on every beat, and dimming it made the glow vanish | the model linked its own photo to the emission colour, so the "orange" light had the colour of the tissue | `Heart.glow` removes that link; print the wiring of a bought model before tuning a light by eye; judge a glow at its peak frame |
+| Colour of a glow washed out on pale tissue | light adds to a surface that is already bright | `soak` darkens the surface where it glows |
+| Black shape close to the lens | near objects sit in front of all the lamps | a small light carried by the camera |
+| Gold label turned peach | strong lamps on the letters | letters give their own light, base colour nearly black |
 | Row of beads beside the heart | ringed airways of the lung model | `lungs` leaves the airways out |
 | Cut nerves hung in the air | their far ends stopped at the opening | cords end under cloth or behind an organ |
 | Clothes looked cheap | puffy sleeves, jagged pack | fitted sport clothes; stuffed, rounded packs with straps |
@@ -80,5 +83,5 @@ A shot that fails is fixed and rendered again. Quality is never lowered to save 
 Everything heavy runs on free cloud machines from the `zany-cinema` branch; the MacBook only edits code and cuts the
 final video. Any machine can render any frame, so a failed part is simply run again.
 Measured on the first video (980 frames, 864x1536, 32 samples, scaled up to 1080x1920): 154 seconds per frame on average, about 42 machine-hours,
-about 4.5 hours of waiting. Free machines are sometimes stopped by GitHub in the middle of a part; `gather.sh` lists what is missing. Models with a licence that needs a
+about 4.5 hours of waiting. Second video (955 frames, same size, inside the body): about 86 machine-hours including all tests and repairs, of which about 66 for the first full render. Free machines are sometimes stopped by GitHub in the middle of a part; `gather.sh` lists what is missing. Models with a licence that needs a
 name (CC BY) are credited in the video description: see `credits.py`.
