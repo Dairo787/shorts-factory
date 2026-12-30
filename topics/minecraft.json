@@ -1931,7 +1931,7 @@
    "idea": "Stack heavier loads on a block tower until it fails, then strengthen it and try again.",
    "hook": "A giant weight hangs over a small tower.",
    "subarea": "load tests",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-28T13:27:51+00:00",
    "source": {
     "provider": "owner",
@@ -1942,6 +1942,16 @@
      "at": "2026-12-28T13:27:51+00:00",
      "status": "unused",
      "note": "added from batch owner-20261228"
+    },
+    {
+     "at": "2026-12-30T11:03:52+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T11:15:18+00:00",
+     "status": "in_production",
+     "note": "video tower-weight-test"
     }
    ]
   },

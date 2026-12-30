@@ -1,0 +1,3 @@
+Ten blocks, one rule, and crates that keep getting heavier.
+
+Simplified block simulation with made-up tonnes, not real engineering.

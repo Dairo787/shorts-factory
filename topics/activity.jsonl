@@ -1251,3 +1251,5 @@
 {"at": "2026-12-30T10:44:50+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "stick-figure", "message": "caption saved for why-wet-clothes-feel-cold.mp4: \"Wet doesn\u2019t feel wet until your brain turns cold and touch into one sensation.\"", "usd": 0.00075}
 {"at": "2026-12-30T10:31:53+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0031 \"The Eunuch Who Seized Power\" -> reserved", "topic": "low-poly-0031"}
 {"at": "2026-12-30T11:05:46+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0031 \"The Eunuch Who Seized Power\" -> in_production", "topic": "low-poly-0031"}
+{"at": "2026-12-30T11:03:52+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0062 \"How Much Weight Can a Block Tower Hold?\" -> reserved", "topic": "minecraft-0062"}
+{"at": "2026-12-30T11:15:18+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0062 \"How Much Weight Can a Block Tower Hold?\" -> in_production", "topic": "minecraft-0062"}

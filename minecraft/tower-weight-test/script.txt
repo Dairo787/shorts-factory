@@ -1,0 +1,18 @@
+How much weight can a ten block tower hold?
+Ten blocks, stacked one on top of the other.
+This toy simulation has one rule.
+A block cracks when more than twenty tonnes press down on it.
+Each block weighs one tonne, so the bottom one already carries nine.
+Test one, a single five tonne crate.
+That puts fourteen on the bottom block, no problem.
+Test two, a second crate, ten tonnes.
+Nineteen on the bottom, one tonne under the limit.
+It holds.
+Test three, a third crate, fifteen tonnes.
+The bottom block takes twenty-four, cracks, and the tower falls.
+The fix sounds backwards.
+We take six blocks off the top.
+The bottom block now carries only three.
+The same three crates go back on, fifteen tonnes.
+Eighteen on the bottom, and it holds.
+Six fewer blocks, and it can carry six more tonnes.
