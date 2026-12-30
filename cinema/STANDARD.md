@@ -50,6 +50,8 @@ The owner judges consistency through the whole video, not the best frame.
 | Row of beads beside the heart | ringed airways of the lung model | `lungs` leaves the airways out |
 | Cut nerves hung in the air | their far ends stopped at the opening | cords end under cloth or behind an organ |
 | Clothes looked cheap | puffy sleeves, jagged pack | fitted sport clothes; stuffed, rounded packs with straps |
+
+From the ant video:
 - Captions sit at 0.77 of the height. Feet, drops and arrows must end above 0.73: check this on the first stills, and raise the picture with the lens (`up(c, v)` in `antsize.py`), which keeps the view.
 - A flat surface at eye height directly behind a falling or flying person reads as "lying on it" (the chair seat in the ant video). Keep that line empty.
 - A photo scan used far closer than its size shows square blocks in relief and shine: keep the scan for colour only (relief .012, cubic filter) and add fine noise.
