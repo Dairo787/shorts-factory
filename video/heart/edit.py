@@ -10,6 +10,6 @@ C = [cue('heart_thump', t - .03, -13 if shot(t) in INSIDE else -15) for t in BEA
 C += [cue('monitor_bip', t, -22 if shot(t) == 'h9' else -19) for t in BEATS if shot(t) in ('h9', 'h10') and t < end - .15]
 C += [cue('whoosh', t0['h2'] - .15, -19), cue('whoosh', SIGNAL[0] + .1, -19), cue('whoosh_quick', t0['h6b'] - .05, -17), cue('whoosh', t0['h7'] + .1, -20), cue('whoosh', t0['h7'] + 2.4, -20)]
 C += [cue('cloth', t0['h1'] + .35, -23), cue('metal_click', 27.45, -15), cue('knife', 27.12, -22), cue('cloth', t0['h10'] + .3, -23), cue('breath_run_m', t0['h8c'] + .1, -20, dur=1.5)]
-C += [cue('step_jog', t0['h8c'] + f / 30, -17) for f in map(int, os.environ.get('STEPS', '5,14,22,31,39,47').split(','))]
+C += [cue('step_jog', t0['h8c'] + f / 30, -17) for f in map(int, os.environ.get('STEPS', '7,15,25,34,44').split(','))]
 B = [bed('room_tone', 0, t0['h2'], -30, .05), bed('inside_flow', t0['h2'], t0['h7'], -24), bed('countryside', t0['h7'], t0['h8c'], -27), bed('wind', t0['h8c'], t0['h9'], -25, .05), bed('room_tone', t0['h9'], end, -27)]
 cut(H, SH, *sys.argv[1:3], C, B)

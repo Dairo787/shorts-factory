@@ -178,10 +178,15 @@ def ribs(w=.285, d=.205, h=.36, at=(0, .040, -.005), gap=(.078, .092), fade=.94)
 
 
 def lungs(w=.255, d=.165, h=.255, at=(0, .040, .012)):
-    obs = glb('lungs_a')
+    obs = glb('lungs_a'); kind = [mat('lobe', (1, 1, 1)), mat('airway', (1, 1, 1))]
+    for x in obs: x.data.materials.clear(); x.data.materials.append(kind[len(x.data.polygons) >= 9000])
     for x in obs:   # the two big lobes are coarse, the airways inside are not: round only the lobes
         if len(x.data.polygons) < 9000: weld(x, .001); s_ = x.modifiers.new('s', 'SUBSURF'); s_.levels = 2; x.data = bpy.data.meshes.new_from_object(x.evaluated_get((bpy.context.view_layer.update(), bpy.context.evaluated_depsgraph_get())[1])); x.modifiers.clear()
-    o = join(obs, 'lungs_a'); o.data.materials.clear(); o.data.shade_smooth(); fit(o, w, d, h, at); print('LUNGS', len(o.data.polygons), flush=True); m = wet('lung', (.46, .115, .10), .58, .3, .10, .7, 90, .5); o.data.materials.append(m); g = G(m.node_tree); p = principled(m); c = g.n('ShaderNodeTexCoord').outputs['Object']; vo = g.n('ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE'); vo.inputs['Scale'].default_value = 210; g.put(vo.inputs[0], c); src = p.inputs['Base Color'].links[0].from_socket
+    o = join(obs, 'lungs_a'); fit(o, w, d, h, at); air = [i for i, m in enumerate(o.data.materials) if m.name.startswith('airway')]
+    if air:   # the ringed airways look like a string of beads next to the heart: leave them out
+        import bmesh
+        bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm, geom=[q for q in bm.faces if q.material_index in air], context='FACES'); bm.to_mesh(o.data); bm.free()
+    o.data.materials.clear(); o.data.polygons.foreach_set('material_index', [0] * len(o.data.polygons)); o.data.shade_smooth(); print('LUNGS', len(o.data.polygons), flush=True); m = wet('lung', (.46, .115, .10), .58, .3, .10, .7, 90, .5); o.data.materials.append(m); g = G(m.node_tree); p = principled(m); c = g.n('ShaderNodeTexCoord').outputs['Object']; vo = g.n('ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE'); vo.inputs['Scale'].default_value = 210; g.put(vo.inputs[0], c); src = p.inputs['Base Color'].links[0].from_socket
     g.put(p.inputs['Base Color'], g.mix(g.math('MULTIPLY', g.math('SUBTRACT', 1, g.smooth(vo.outputs[0], 0, .13)), .30), src, (.20, .030, .030, 1))); return o   # fine net between the lung lobules
 
 
@@ -201,9 +206,9 @@ def nerve(name, pts, r=.0016, m=None, res=14):
 class Window:
     """Makes skin and clothes of a person see-through in egg-shaped zones that travel with a bone. The far side of the body shows as
     dark tissue. zones = [(bone, centre in standing body space, (rx, ry, rz))]. s.o is an empty at the first centre: parent organs to it.
-    skip = the first zones only carry organs and cut nothing."""
-    def __init__(s, P, zones, rim=(.55, .8, 1.), glow=.5, skip=0):
-        s.P, s.emp = P, []; sc = P.rig.scale.x
+    skip = the first zones only carry organs and cut nothing. ghost = 0..1: no opening, the whole skin turns to glass and keeps this much of itself."""
+    def __init__(s, P, zones, rim=(.55, .8, 1.), glow=.5, skip=0, ghost=0.):
+        s.P, s.emp, s.ghost = P, [], ghost; sc = P.rig.scale.x
         for bone, c, r in zones:
             B = P.rig.data.bones[bone]
             e = link(bpy.data.objects.new('window', None)); e.parent = P.rig; e.parent_type = 'BONE'; e.parent_bone = bone
@@ -217,6 +222,9 @@ class Window:
                 if m and m.name not in done and principled(m): done.add(m.name); s._cut(m, rim, glow)
     def _cut(s, m, rim, glow):
         g = G(m.node_tree); out = next(n for n in m.node_tree.nodes if n.type == 'OUTPUT_MATERIAL' and n.is_active_output); src = out.inputs['Surface'].links[0].from_socket; k = None
+        if s.ghost:
+            ln = g.n('ShaderNodeLayerWeight'); ln.inputs[0].default_value = .5; skin, mx = g.n('ShaderNodeMixShader'), g.n('ShaderNodeMixShader'); em = g.n('ShaderNodeEmission'); em.inputs[0].default_value = (*rim, 1); em.inputs[1].default_value = glow; skin.inputs[0].default_value = s.ghost
+            g.put(skin.inputs[1], g.n('ShaderNodeBsdfTransparent').outputs[0]); g.put(skin.inputs[2], src); g.put(mx.inputs[0], g.math('MULTIPLY', g.math('POWER', ln.outputs['Facing'], 2.4), .9)); g.put(mx.inputs[1], skin.outputs[0]); g.put(mx.inputs[2], em.outputs[0]); g.put(out.inputs['Surface'], mx.outputs[0]); return
         for e, r in s.emp:
             c = g.n('ShaderNodeTexCoord', object=e).outputs['Object']; d = g.vmath('LENGTH', g.vmath('DIVIDE', c, tuple(r))); n = g.noise(c, 14, 3).outputs[0]; q = g.math('SUBTRACT', 1, g.smooth(g.math('ADD', d, g.math('MULTIPLY', g.math('SUBTRACT', n, .5), .10)), .90, 1.0)); k = q if k is None else g.math('MAXIMUM', k, q)
         s.k = k; ln = g.n('ShaderNodeLayerWeight'); ln.inputs[0].default_value = .35; film = g.n('ShaderNodeMixShader'); tr = g.n('ShaderNodeBsdfTransparent'); em = g.n('ShaderNodeEmission'); em.inputs[0].default_value = (*rim, 1); em.inputs[1].default_value = glow
