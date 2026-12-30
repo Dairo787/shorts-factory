@@ -1,1 +1,1 @@
-{"what": "mix", "parts": ["scout:x"]}
+{"what": "mix", "parts": ["vet:heart_a,heart_b,heart_c,heart_d,heart_e", "vet:ribs_a,ribs_b,ribs_c,lungs_a,lungs_b,brain_a,brain_b", "vet:bed_a,bed_b,pillow,mattress,ortable,curtain", "vet:icubed,icu,gloves,scissors_a,scissors_b", "people:dan", "people:eli"]}

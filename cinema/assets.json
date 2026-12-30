@@ -153,6 +153,167 @@
    "title": "2rows Tribune",
    "by": "iyaroslavm",
    "src": "https://sketchfab.com/3d-models/323842978d164cc991e9890674ac4d44"
+  },
+  "heart_a": {
+   "path": "glbs/000-124/530222b7fcf348fb93d895aed319c5bf.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Anatomical Heart (2)",
+   "by": "AFcBigfoot",
+   "src": "https://sketchfab.com/3d-models/530222b7fcf348fb93d895aed319c5bf"
+  },
+  "heart_b": {
+   "path": "glbs/000-005/22e643e0df9947c4a879fe15c2bf62de.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Anatomical Heart (1)",
+   "by": "AFcBigfoot",
+   "src": "https://sketchfab.com/3d-models/22e643e0df9947c4a879fe15c2bf62de"
+  },
+  "heart_c": {
+   "path": "glbs/000-012/3928acc031924b49af53b9be02423d5b.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Human heart",
+   "by": "Freddan755",
+   "src": "https://sketchfab.com/3d-models/3928acc031924b49af53b9be02423d5b"
+  },
+  "heart_d": {
+   "path": "glbs/000-047/b5e197e4c8c0415396e683cb3b2a393f.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Human Heart Game Prop (High Resolution)",
+   "by": "robnewman76",
+   "src": "https://sketchfab.com/3d-models/b5e197e4c8c0415396e683cb3b2a393f"
+  },
+  "heart_e": {
+   "path": "glbs/000-124/bc51630b88b94f5fb6bdaef1488041c3.glb",
+   "lic": "CC-BY 4.0",
+   "title": "human heart",
+   "by": "sammite",
+   "src": "https://sketchfab.com/3d-models/bc51630b88b94f5fb6bdaef1488041c3"
+  },
+  "ribs_a": {
+   "path": "glbs/000-075/d587477df9e34473bd3149fa86b4bb9e.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Ribcage",
+   "by": "halimi13744",
+   "src": "https://sketchfab.com/3d-models/d587477df9e34473bd3149fa86b4bb9e"
+  },
+  "ribs_b": {
+   "path": "glbs/000-051/47101cc45c1743479ec5ce8c29d7e6c9.glb",
+   "lic": "CC-BY 4.0",
+   "title": "RibCage",
+   "by": "VladimKosobokov",
+   "src": "https://sketchfab.com/3d-models/47101cc45c1743479ec5ce8c29d7e6c9"
+  },
+  "ribs_c": {
+   "path": "glbs/000-146/464f90cfd70145d298af3f2da57c2a8c.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Lungs Inhale Front View",
+   "by": "syasya.affandi",
+   "src": "https://sketchfab.com/3d-models/464f90cfd70145d298af3f2da57c2a8c"
+  },
+  "lungs_a": {
+   "path": "glbs/000-005/a7ac43a140644662a9b896b8a8a10f57.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Respiratory System",
+   "by": "Vikrama Raghuraman",
+   "src": "https://sketchfab.com/3d-models/a7ac43a140644662a9b896b8a8a10f57"
+  },
+  "lungs_b": {
+   "path": "glbs/000-106/0f4e55bd130044bba0e6975632943c9b.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Lungs MRI scan converted to a model CD",
+   "by": "nickholmans07",
+   "src": "https://sketchfab.com/3d-models/0f4e55bd130044bba0e6975632943c9b"
+  },
+  "brain_a": {
+   "path": "glbs/000-087/d64608a3978b47d8a39c5a15795ca8c4.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Brain Areas",
+   "by": "Versal",
+   "src": "https://sketchfab.com/3d-models/d64608a3978b47d8a39c5a15795ca8c4"
+  },
+  "brain_b": {
+   "path": "glbs/000-104/cadd2bde67404c43b2359a6a3281d84a.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Brain",
+   "by": "dgallichan",
+   "src": "https://sketchfab.com/3d-models/cadd2bde67404c43b2359a6a3281d84a"
+  },
+  "bed_a": {
+   "path": "glbs/000-114/a2b2645701c94fa49e65661806219c6b.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Messy bed 2.0 (with wall mounted backboard)",
+   "by": "thethieme",
+   "src": "https://sketchfab.com/3d-models/a2b2645701c94fa49e65661806219c6b"
+  },
+  "bed_b": {
+   "path": "glbs/000-045/b9b6f7dce9df4d719acc37b5e05a3ea3.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Bed with lamp",
+   "by": "GreenG",
+   "src": "https://sketchfab.com/3d-models/b9b6f7dce9df4d719acc37b5e05a3ea3"
+  },
+  "pillow": {
+   "path": "glbs/000-153/28cf19822d954753a9173ebc09f77cf3.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Pillow",
+   "by": "3DMish",
+   "src": "https://sketchfab.com/3d-models/28cf19822d954753a9173ebc09f77cf3"
+  },
+  "mattress": {
+   "path": "glbs/000-115/6a526b42e6a34a4ba12136a40d9a686b.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Mattress",
+   "by": "Miguel Ángel Jiménez",
+   "src": "https://sketchfab.com/3d-models/6a526b42e6a34a4ba12136a40d9a686b"
+  },
+  "ortable": {
+   "path": "glbs/000-115/e3a4512227d34b098e2ef0d11c8a80fd.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Operating Table",
+   "by": "shashkinv1ad",
+   "src": "https://sketchfab.com/3d-models/e3a4512227d34b098e2ef0d11c8a80fd"
+  },
+  "curtain": {
+   "path": "glbs/000-068/295ed50eeaa249e8bbeed7b305d3da71.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Bed Curtain and Vital Signs Monitor",
+   "by": "Ethan Cragun",
+   "src": "https://sketchfab.com/3d-models/295ed50eeaa249e8bbeed7b305d3da71"
+  },
+  "icubed": {
+   "path": "glbs/000-136/60651eac7e96454c8cf5c43a91412336.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Simple Hospital Bed",
+   "by": "Yvo Pors",
+   "src": "https://sketchfab.com/3d-models/60651eac7e96454c8cf5c43a91412336"
+  },
+  "icu": {
+   "path": "glbs/000-109/2c7776b66e484eb2bec0d3495c025743.glb",
+   "lic": "CC-BY 4.0",
+   "title": "UTI",
+   "by": "andrelimberger.inf",
+   "src": "https://sketchfab.com/3d-models/2c7776b66e484eb2bec0d3495c025743"
+  },
+  "gloves": {
+   "path": "glbs/000-049/ef128b0efbb1461c8c0f37b83b5f17af.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Rubber Med Gloves (free to download)",
+   "by": "KOMODOZ",
+   "src": "https://sketchfab.com/3d-models/ef128b0efbb1461c8c0f37b83b5f17af"
+  },
+  "scissors_a": {
+   "path": "glbs/000-088/ea66c997677a49cfb4d880a64f6819b7.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Nail Scissors",
+   "by": "Martins Klevs",
+   "src": "https://sketchfab.com/3d-models/ea66c997677a49cfb4d880a64f6819b7"
+  },
+  "scissors_b": {
+   "path": "glbs/000-031/2318ed5e22a2420a9ddaa914333f8fbf.glb",
+   "lic": "CC-BY 4.0",
+   "title": "Tailor's Scissors",
+   "by": "shuvalov.di",
+   "src": "https://sketchfab.com/3d-models/2318ed5e22a2420a9ddaa914333f8fbf"
   }
  },
  "polyhaven_models": {

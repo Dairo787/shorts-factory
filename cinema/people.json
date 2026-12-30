@@ -248,5 +248,75 @@
     0.66
    ]
   }
+ },
+ "dan": {
+  "seed": 318,
+  "face_detail": 0.4,
+  "style": "part",
+  "hair_colour": "brown",
+  "eyebrows": "eyebrow001",
+  "clothes": [
+   "elvs_male_swim_shorts1"
+  ],
+  "fabric": {
+   "shorts": {
+    "color": [
+     0.05,
+     0.07,
+     0.12
+    ],
+    "plain": true
+   }
+  },
+  "skin2": {
+   "tex": "toigo_light_skin_male_freckles",
+   "tint": [
+    0.9,
+    0.78,
+    0.68
+   ]
+  },
+  "muscle": 0.68,
+  "race": {
+   "caucasian": 0.9,
+   "african": 0.05,
+   "asian": 0.05
+  }
+ },
+ "eli": {
+  "seed": 861,
+  "face_detail": 0.4,
+  "style": "swept",
+  "hair_colour": "grey",
+  "eyebrows": "eyebrow009",
+  "clothes": [
+   "elvs_male_swim_shorts1"
+  ],
+  "fabric": {
+   "shorts": {
+    "color": [
+     0.1,
+     0.22,
+     0.26
+    ],
+    "plain": true
+   }
+  },
+  "skin2": {
+   "tex": "middleage_caucasian_male",
+   "tint": [
+    0.92,
+    0.8,
+    0.7
+   ]
+  },
+  "age": 0.68,
+  "muscle": 0.55,
+  "weight": 0.55,
+  "race": {
+   "caucasian": 0.8,
+   "african": 0.1,
+   "asian": 0.1
+  }
  }
 }
