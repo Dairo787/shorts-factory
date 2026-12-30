@@ -263,6 +263,7 @@ def load_scene(story, tmp):
 def framing(scene, story):
     """The scene reasons that need no video: cut signs, painted boards, cut heads, a blocked view."""
     bad = [f"sign \"{c['sign']}\" is {c['why']} at {c['at']} s".replace('\n', ' ') for c in scene['signCut']]
+    bad += [f"placement: {c['what']} at {c['at']} s" for c in scene.get('placement', [])]
     return bad + own_boards((Path(story) / 'story.js').read_text()) + head_cuts(scene['samples']) + blocked(scene['samples'])
 
 
@@ -424,6 +425,8 @@ def selftest():
     short = lambda n: joins(np.concatenate([tone, tone[:n] * 0, tone]), sr, [two[0], dict(two[1], s=1.05, e=2.05)])[0]
     assert short(640)['ms'] >= short(640)['min_ms'] and short(320)['ms'] < short(320)['min_ms']   # 40 ms passes, 20 ms blocks
     assert own_boards('function sign(a) {\n  box(a);\n}\n') and not own_boards('function sign(a) {\n  b.userData.sign = 1;\n}\n')
+    plant = dict(signCut=[], samples=[], placement=[dict(shot=0, at=1.2, what='me is inside mum')])
+    assert framing(plant, HERE / 'placement-test') == ['placement: me is inside mum at 1.2 s']
     with tempfile.TemporaryDirectory() as d:
         r, v = precheck(Path(d) / 'nothing.mp4', d); assert v is None and r['input'], r
     print('selftest ok')

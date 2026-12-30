@@ -20,7 +20,8 @@ dur = -(-dur // bar) * bar   # whole bars
 words = json.loads((vd / 'narration' / 'words.json').read_text())['words']
 assert words and all(w['s'] <= w['e'] for w in words), 'words.json is empty or broken'
 data = {'words': [{'w': w['w'], 's': w['s'], 'e': w['e'], 'line': w['line']} for w in words], 'dur': round(dur, 3),
-        'houses': 2 if os.environ.get('BT_HOUSES') == '2' else 1}   # house look; 2 is not yet approved by the owner
+        'houses': 2 if os.environ.get('BT_HOUSES') == '2' else 1,
+        'nofix': bool(os.environ.get('BT_NOFIX'))}   # house look; 2 is not yet approved by the owner
 work = vd / 'work'
 shutil.rmtree(work, ignore_errors=True)
 shutil.copytree(HERE / 'fonts', work / 'fonts'); shutil.copytree(HERE / 'vendor', work / 'vendor')
@@ -29,7 +30,7 @@ story = (vd / 'story.js').read_text()
 if story.startswith('// cinema'):
     # a writers'-library story: line 1 becomes the import (so error line numbers stay the story's own); the block lets the
     # story use any name without a clash
-    for f in ('cinema.js', 'kit.js'):
+    for f in ('cinema.js', 'kit.js', 'placement.js'):
         shutil.copy(HERE / f, work / f)
     names = 'cast, place, shot, thing, fx, snd, w, L, END, box, cyl, sph, mesh, grp, plastic, THREE, __done'
     body = story.split('\n', 1)[1] if '\n' in story else ''

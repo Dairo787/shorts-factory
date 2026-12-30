@@ -27,7 +27,7 @@ const lerp3 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2],
 // ------------------------------------------------------------ poses (joint names as in bt.js poseFor)
 const POSE = {
   stand: { aRz: -.08, aLz: .08, eR: -.12, eL: -.12 }, proud: { aRz: -.55, aLz: .55, eR: -1.5, eL: -1.5, aRx: .25, aLx: .25, wx: -.12, nx: -.08 },
-  crossed: { aRx: -.75, aLx: -.75, eR: -1.55, eL: -1.55, aRz: .5, aLz: -.5, wx: -.08 },
+  crossed: { aRx: -.62, aLx: -1.02, eR: -1.55, eL: -1.55, aRz: .5, aLz: -.5, wx: -.08 },
   drive: { lR: -1.5, lL: -1.5, kR: 1.2, kL: 1.2, aRx: -1.15, aLx: -1.15, eR: -.45, eL: -.45, aRz: .25, aLz: -.25 },
   cheer: { aRz: -2.75, aLz: 2.75, eR: -.2, eL: -.2, wx: -.1, nx: -.2 }, gasp: { aRx: -1.1, aRz: -.55, eR: -1.9, aLx: -1.1, aLz: .55, eL: -1.9, wx: -.12, nx: .05 },
   slump: { nx: .5, wx: .25, aRx: .1, aLx: .1, aRz: -.04, aLz: .04 }, carry: { aRx: -1.15, aLx: -1.15, eR: -.45, eL: -.45, aRz: .2, aLz: -.2 },

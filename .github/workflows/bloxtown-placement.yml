@@ -1,0 +1,27 @@
+# Placement check of cinema stories, no video and nothing published: the self-test, then every given story's framing and
+# placement report plus one still per shot (artifact). Run by hand, or by pushing a branch named bt-placement.
+name: bloxtown-placement
+on:
+  push: { branches: [bt-placement] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund && sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q numpy
+      - run: CHROME_PATH=/usr/bin/google-chrome bash bloxtown-engine/placement-test.sh && python3 bloxtown-engine/precheck.py selftest
+  story:
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { slug: [same-outfit, one-roof, secret-room, midnight-party, dinner-six, invite-everyone] } }
+    env: { D: 'bloxtown-engine/stories/${{ matrix.slug }}', CHROME_PATH: /usr/bin/google-chrome }
+    steps:
+      - uses: actions/checkout@v4
+      - run: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund && sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q numpy
+      - run: python3 bloxtown-engine/precheck.py --scene $D || true
+      - run: |
+          python3 bloxtown-engine/engine/build.py $D
+          node bloxtown-engine/engine/render.mjs $D/work out/stills 0 --at shots
+      - uses: actions/upload-artifact@v4
+        with: { name: 'stills-${{ matrix.slug }}', path: out/stills, retention-days: 2 }

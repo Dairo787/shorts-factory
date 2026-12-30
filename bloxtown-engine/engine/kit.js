@@ -5,6 +5,7 @@
 import { THREE, V, DEG, PI, TAU, DUR, at, lineStart, clamp, lerp, smooth, hash, plastic, canvasTex, box, cyl, sph, glow, pool, sets, house, tree, lamp, fence, car, sign,
   actors, shade, LOOKS, bt, EASE, POSE, add, mixPose, pup, newActor, S, snd, bed, fx, dyn, shake, whip, facet, basic, grp, mesh, inst, pines, rocks, ground, peaks,
   clouds, parts, burst, confetti, crowd, townHall, bunting, goldKey, rocketCar, bathtub, bicycle, fireTruck, PARTY } from './cinema.js';
+import { furniture, support, shape, platform, settle, thingBoxes, personBoxes, stand, holdAt, check } from './placement.js';
 
 const W_PX = 1080, H_PX = 1920;
 const fail = (m) => { throw new Error('story: ' + m); };
@@ -117,7 +118,7 @@ const THINGS = {
 let PN = 0;
 function thing(kind, o = {}) {
   const build = typeof kind === 'function' ? kind : THINGS[kind] ? (g) => THINGS[kind](g, o.color) : fail(`unknown thing "${kind}" (have: ${names(THINGS)}; or pass a function that builds it)`);
-  const h = { isThing: true, id: ++PN, per: {}, scale: o.scale ?? 1 };
+  const h = { isThing: true, id: ++PN, per: {}, scale: o.scale ?? 1, name: typeof kind === 'string' ? kind : 'prop' };
   h.in = (set) => h.per[set] ??= (() => { const g = dyn(set, grp(sets[set])); g.visible = false; g.userData.prop = 1; const inner = grp(g); inner.scale.setScalar(h.scale); build(inner); return g; })();
   h.at = (spot, opt = {}) => ({ thing: h, at: spot, ...opt });
   h.fly = (from, to, opt = {}) => ({ thing: h, from, to, ...opt });
@@ -260,7 +261,7 @@ const flake = (set, kind) => { const rain = kind === 'rain', I = new THREE.Insta
   fx(set, (t, s) => { I.visible = s.weather === kind; if (!I.visible) return; for (let i = 0; i < 420; i++) { const y = 24 - ((hash(i, 51) * 24 + t * (rain ? 34 : 3.5)) % 24); I.setMatrixAt(i, M.makeTranslation((hash(i, 52) - .5) * 60 + (rain ? 0 : Math.sin(t * 1.3 + i) * .6), y, (hash(i, 53) - .6) * 40)); } I.instanceMatrix.needsUpdate = true; }); };
 
 // ------------------------------------------------------------ shots
-const SHOTS = [];
+const SHOTS = [], META = [];
 const CAMS = ['push', 'pull', 'still', 'follow', 'lead', 'orbit', 'crane', 'low', 'high', 'over', 'fly'];
 const SIZES = { close: { y0: 3.1, y1: 5.45, hw: 1.15, ny: .12, fov: 34, min: 7 }, medium: { y0: 1.6, y1: 5.45, hw: 1.6, ny: .2, fov: 38, min: 10 }, full: { y0: -.1, y1: 5.5, hw: 1.7, ny: .16, fov: 40, min: 16 }, wide: { y0: -.2, y1: 7.5, hw: 3, ny: .06, fov: 44, min: 30 } };
 function shot(t, pl, o = {}) {
@@ -331,6 +332,48 @@ function blockedBy(cam, pts, signs, solids, others) {
   for (const x of [-.8, 0, .8]) for (const y of [-.7, 0, .7]) { ray.setFromCamera(new THREE.Vector2(x, y), probe); ray.near = .3; ray.far = 3; if (ray.intersectObjects(solids, false).length) bad++; }
   return bad;
 }
+// ------------------------------------------------------------ exact placement (placement.js)
+const FIX = !window.DATA.nofix, AIR = ['jump', 'dance', 'cheer', 'walk', 'run', 'sneak'];
+const stands = [];
+// where each listed thing really goes: out of furniture, on a stand or the wall when up in the air, and everyone apart
+function arrange(s, people) {
+  const pl = s.pl, set = pl.id, o = s.o, spots = new Map(), items = [];
+  for (const it of o.with || []) {
+    if (!it.thing || it.from !== undefined) continue;
+    const a = where(pl, it.at), g = it.thing.in(set), sh = shape(g), k = it.grow ? it.grow[1] : 1, p = { x: a.x, y: it.y ?? a.y, z: a.z, sh, k };
+    spots.set(it, p);
+    if (!FIX || it.hidden || it.drop > 0 && it.y !== undefined) continue;
+    const bottom = p.y + sh.all.y0 * k;
+    if (bottom > .4 || p.y > .4) {                                   // up in the air or on furniture
+      const top = support(pl, p.x, p.z, p.y + 2.5);
+      if (bottom < top - .05) p.y = top - sh.all.y0 * k;             // sunk into a table: lift it onto it
+      else if (bottom > top + .4) {
+        if (pl.indoor && sh.d * k < .7 && sh.h * k > 1.5) p.z = -7.7;   // a flat tall thing hangs on the back wall
+        else p.stand = { w: Math.max(.6, Math.min(2.4, sh.w * k * .8)), d: Math.max(.6, Math.min(2, sh.d * k)), y0: top, y1: bottom };
+      }
+      if (p.stand) items.push({ p, body: thingBoxes({ parts: [{ x0: -p.stand.w / 2, x1: p.stand.w / 2, y0: p.stand.y0, y1: p.y + sh.all.y1 * k, z0: -p.stand.d / 2, z1: p.stand.d / 2 }] }, p.x, 0, p.z) });
+      continue;
+    }
+    const flat = platform(sh);
+    items.push({ p, ghost: flat, plat: flat, it, body: thingBoxes(sh, p.x, p.y, p.z, k), core: flat ? null : thingBoxes(sh, p.x, p.y, p.z, k) });
+  }
+  if (FIX) {
+    const rank = (p) => (p.sit || p.lie ? 0 : p.v.move ? 2 : 1);
+    for (const p of [...people].sort((a, b) => rank(a) - rank(b))) items.push({ who: p, body: personBoxes(p, [1.8, .8]), core: p.sit || p.lie ? null : personBoxes(p, [1.1, .6]) });
+    settle(pl, items);
+    for (const it of items) {
+      const [dx, dz] = it.off;
+      if (it.who) { const p = it.who; p.a.x += dx; p.b.x += dx; p.a.z += dz; p.b.z += dz;
+        if ((p.sit || p.lie) && (dx || dz) && p.y > 0) p.y = support(pl, p.a.x, p.a.z, p.y + .8); }
+      else { it.p.x += dx; it.p.z += dz; }
+    }
+    // jumping on a trampoline means on top of it
+    for (const p of people) for (const [it, t] of spots) if (platform(t.sh) && p.spec.verb === 'jump' && Math.abs(p.a.x - t.x) < t.sh.w / 2 && Math.abs(p.a.z - t.z) < t.sh.d / 2) { p.y = t.y + t.sh.all.y1 * t.k; p.platform = true; }
+  }
+  for (const [it, p] of spots) if (p.stand) { const g = dyn(set, stand(sets[set], plastic('#8a5a3a'), p.stand.w, p.stand.d, p.stand.y0, p.stand.y1)); g.userData.prop = 1; g.position.set(p.x, 0, p.z); g.visible = false; stands.push(g); p.standG = g; }
+  return spots;
+}
+
 const SOLIDS = {};
 const isProp = (o) => { for (; o; o = o.parent) if (o.userData.prop) return true; return false; };
 const solidsOf = (set) => SOLIDS[set] ??= (() => { const L = []; sets[set].traverse((o) => { if (o.isMesh && !o.userData.ground && !o.userData.sign && !isProp(o) && !(Array.isArray(o.material) ? o.material : [o.material]).some((m) => m.transparent)) L.push(o); }); return L; })();
@@ -353,8 +396,9 @@ function __done() {
   for (const s of SHOTS) {
     const o = s.o, pl = s.pl, set = pl.id, t0 = s.t, dur = s.dur, ox = sets[set].userData.ox, oz = sets[set].userData.oz, look = lookFor(pl, o.light);
     const people = (o.who || []).map((spec, i) => spec?.who ? plan(s, spec, i, dur) : fail(`shot at ${t0.toFixed(2)} s: "who" takes actions such as me.walk('left', 'right') or me.sit('sofa')`));
-    // two people on the same spot stand side by side
-    for (const p of people) { const same = people.filter((x) => Math.hypot(x.a.x - p.a.x, x.a.z - p.a.z) < 1 && !x.v.move); if (same.length > 1 && !p.v.move) { const k = same.indexOf(p) - (same.length - 1) / 2; p.a.x += k * 3.4; p.b.x = p.a.x; } }
+    // nobody and nothing inside anything else: the story's spots are moved apart where they collide
+    const spots = arrange(s, people);
+    const placeOf = (it) => spots.get(it) || (it.at ? where(pl, it.at) : it.to?.isPerson ? null : where(pl, it.to));
     const c = typeof o.cam === 'string' ? { move: o.cam } : o.cam || {};
     const move = c.move ?? (people.some((p) => p.v.move && p.D > 5) ? 'follow' : ['push', 'orbit', 'pull', 'push'][SHOTS.indexOf(s) % 4]);
     if (!CAMS.includes(move)) fail(`unknown camera "${move}" (have: ${CAMS.join(', ')})`);
@@ -365,10 +409,10 @@ function __done() {
       const r = k ?? Math.max(.6, o_.x - b.min.x, b.max.x - o_.x), lo = k ? 0 : b.min.y - o_.y, hi = k ? 2.6 : b.max.y - o_.y;
       things.push([V(x - r, y + lo, z), V(x + r, y + lo, z), V(x, y + hi, z)]); };
     for (const th of on.filter((x) => x.isThing)) { const it = (o.with || []).find((w_) => w_.thing === th), holder = people.find((p) => p.spec.hold === th || p.spec.wear === th);
-      const at_ = it ? (it.at ? where(pl, it.at) : it.to?.isPerson ? null : where(pl, it.to)) : holder ? { ...holder.a, y: holder.y + 2.4 * holder.sc, z: holder.a.z + 1.2 } : null; if (!at_) fail('cam.on: that thing is not in this shot');
-      addThing(th, at_.x, it?.y ?? at_.y, at_.z); }
+      const at_ = it ? placeOf(it) : holder ? { ...holder.a, y: holder.y + 2.4 * holder.sc, z: holder.a.z + 1.2 } : null; if (!at_) fail('cam.on: that thing is not in this shot');
+      addThing(th, at_.x, spots.get(it)?.y ?? it?.y ?? at_.y, at_.z); }
     // what a shot lists is on screen: its things are framed with its people (a flying thing where it lands)
-    if (!on.length) for (const it of o.with || []) { if (!it.thing || it.hidden || it.to?.isPerson) continue; const a_ = where(pl, it.at ?? it.to); addThing(it.thing, a_.x, it.y ?? a_.y, a_.z); }
+    if (!on.length) for (const it of o.with || []) { if (!it.thing || it.hidden || it.to?.isPerson) continue; const a_ = placeOf(it); addThing(it.thing, a_.x, spots.get(it)?.y ?? it.y ?? a_.y, a_.z); }
     if (!on.length || (!subj.length && !things.length)) subj = people;
     if (!subj.length && !things.length) things.push([V(-6, 0, -2), V(6, 0, -2), V(0, 8, -4)]);        // an empty place: show it
     const size = c.size ?? (things.length && !subj.length ? 'close' : !subj.length ? 'wide' : subj.length > 2 ? 'full' : subj.some((p) => p.v.move || p.v.fall || p.v.lie || p.spec.verb === 'jump') ? 'full' : 'medium');
@@ -379,6 +423,8 @@ function __done() {
     const whole = ptsAt(tracking ? [t0] : [t0, t0 + dur * .5, t0 + dur - .02]);
     const pitch = c.pitch ?? (subj.some((p) => p.lie) ? 24 : { crane: 24, high: 26, low: -11, fly: 14 }[move] ?? (size === 'wide' ? 12 : 6));
     const others = people.filter((p) => !subj.includes(p)).map((p) => ({ x: p.a.x, z: p.a.z, sc: p.sc, top: headY(p) + .7 })).concat(people.length > 1 ? subj.map((p) => ({ x: p.a.x, z: p.a.z, sc: p.sc, top: headY(p) + .7 })) : []);
+    const inWay = [];
+    for (const [it, p] of spots) { if (it.hidden || on.includes(it.thing) || platform(p.sh)) continue; const g = it.thing.in(set); g.position.set(p.x, p.y, p.z); g.updateMatrixWorld(true); g.traverse((m) => { if (m.isMesh) inWay.push(m); }); }
     // try directions until nothing is in the way
     const side = c.side ?? (move === 'over' ? 28 : [0, 14, -14, 8, -8][SHOTS.indexOf(s) % 5]), lim = pl.indoor ? 40 : 70;
     let best = null;
@@ -386,7 +432,7 @@ function __done() {
       const yaw = clamp(side + dy, -lim, lim), cam = frame(whole, signs, sz, yaw, pitch + extraP, fov);
       const w3 = { pos: V(cam.pos.x + ox, cam.pos.y, cam.pos.z + oz), look: V(cam.look.x + ox, cam.look.y, cam.look.z + oz), fov };
       const shiftP = { head: whole.head.map((p) => V(p.x + ox, p.y, p.z + oz)) }, shiftS = signs.map((p) => V(p.x + ox, p.y, p.z + oz));
-      const bad = blockedBy(w3, shiftP, shiftS, solidsOf(set), others.map((p) => ({ ...p, x: p.x + ox, z: p.z + oz })));
+      const bad = blockedBy(w3, shiftP, shiftS, FIX ? solidsOf(set).concat(inWay) : solidsOf(set), others.map((p) => ({ ...p, x: p.x + ox, z: p.z + oz })));
       if (!best || bad < best.bad) best = { bad, yaw, pitch: pitch + extraP, cam };
       if (!bad) break;
     } if (!best.bad) break; }
@@ -454,8 +500,8 @@ function __done() {
       for (const p of people) {
         const th = p.spec.hold || p.spec.auto;
         if (p.spec.stool) { const g = p.spec.stool.in(set); g.visible = true; g.position.set(p.a.x, 0, p.a.z); }
-        if (th) { const g = th.in(set), h = hand(p, p.v.both || p.spec.verb === 'carry' || (p.spec.hold && p.v.move)); g.visible = true; g.position.set(h.x, h.y - .35, h.z); g.rotation.set(0, p.face * DEG, 0);
-          if (p.spec.verb === 'give' && p.spec.to?.isPerson) { const other = people.find((y) => y.h === p.spec.to); const k = smooth(.3, .65, t - t0 - p.delay); if (other && k > 0) { const h2 = hand(other, false); g.position.lerp(V(h2.x, h2.y - .35, h2.z), k); } }
+        if (th) { const g = th.in(set), h = hand(p, p.v.both || p.spec.verb === 'carry' || (p.spec.hold && p.v.move)); g.visible = true; if (FIX) holdAt(g, p.h.actor, h, p.h.actor.root.rotation.y / DEG, ox, oz); else { g.position.set(h.x, h.y - .35, h.z); g.rotation.set(0, p.face * DEG, 0); }
+          if (p.spec.verb === 'give' && p.spec.to?.isPerson) { const other = people.find((y) => y.h === p.spec.to); const k = smooth(.3, .65, t - t0 - p.delay); if (other && k > 0) { const h2 = hand(other, false), from = g.position.clone(); if (FIX) holdAt(g, other.h.actor, h2, other.h.actor.root.rotation.y / DEG, ox, oz); else g.position.set(h2.x, h2.y - .35, h2.z); g.position.lerpVectors(from, g.position.clone(), k); } }
           if (p.spec.verb === 'throw' && t - t0 - p.delay > .3) { const to = p.spec.to?.isPerson ? people.find((y) => y.h === p.spec.to) : null, sp = to ? hand(to, false) : (() => { const x_ = where(pl, p.spec.to ?? 'right'); return V(x_.x, x_.y, x_.z); })(), k = clamp((t - t0 - p.delay - .3) / .55, 0, 1); g.position.lerp(sp, k); g.position.y += Math.sin(k * PI) * 3; g.rotation.x = k * 7; } }
         if (p.spec.wear) { const g = p.spec.wear.in(set), A = p.h.actor; A.root.updateMatrixWorld(true); const h = A.head.localToWorld(V(0, .55, 0)); g.visible = true; g.position.set(h.x - ox, h.y, h.z - oz); g.rotation.set(0, p.face * DEG, 0); g.scale.setScalar(A.root.scale.x); }
       }
@@ -465,12 +511,17 @@ function __done() {
         const g = it.thing.in(set); g.visible = true;
         const x = Math.max(0, t - t0 - (it.delay ?? 0));
         if (it.from !== undefined) { const pt = (v_) => v_?.isPerson ? hand(people.find((y) => y.h === v_) || fail('fly: that person is not in this shot'), false) : (() => { const a_ = where(pl, v_); return V(a_.x, it.y ?? a_.y, a_.z); })();
-          const k = clamp((t - t0 - (it.delay ?? .3)) / (it.secs ?? .55), 0, 1); g.position.copy(pt(it.from)).lerp(pt(it.to), k); g.position.y += Math.sin(k * PI) * (it.arc ?? 3); g.rotation.set(k * 6 * (k < 1), 0, 0); }
-        else { const a_ = where(pl, it.at); g.position.set(a_.x, it.y ?? a_.y, a_.z); if (it.drop) g.position.y += Math.max(0, it.drop - 30 * x * x); g.rotation.set(0, (it.spin ? x * it.spin : it.turn ?? 0) * (it.spin ? 1 : DEG), 0); }
+          const k = clamp((t - t0 - (it.delay ?? .3)) / (it.secs ?? .55), 0, 1); g.position.copy(pt(it.from)).lerp(pt(it.to), k); g.position.y += Math.sin(k * PI) * (it.arc ?? 3); g.rotation.set(FIX && ((it.arc ?? 3) <= .5 || shape(g).h > 3) ? 0 : k * 6 * (k < 1), 0, 0); }
+        else { const a_ = spots.get(it); g.position.set(a_.x, a_.y, a_.z); if (a_.standG) a_.standG.visible = !it.hidden; if (it.drop) g.position.y += Math.max(0, it.drop - 30 * x * x); g.rotation.set(0, (it.spin ? x * it.spin : it.turn ?? 0) * (it.spin ? 1 : DEG), 0); }
         g.scale.setScalar(it.grow ? lerp(it.grow[0], it.grow[1], smooth(0, 1, x / Math.max(.3, dur - (it.delay ?? 0) - .1))) : 1);
         if (it.hidden) g.visible = false;
       }
     };
+    META.push({ t: t0, pl,
+      people: people.map((p) => ({ id: p.h.actor.id, verb: p.spec.verb ?? 'stand', sit: p.sit, lie: p.lie, fall: !!p.v.fall, air: AIR.includes(p.spec.verb), platform: p.platform })),
+      things: [
+        ...people.filter((p) => p.spec.hold || p.spec.auto).map((p) => ({ g: (p.spec.hold || p.spec.auto).in(set), name: (p.spec.hold || p.spec.auto).name, held: p.h.actor.id, flies: p.spec.verb === 'throw' || p.spec.verb === 'give' })).filter((x) => !x.flies),
+        ...(o.with || []).filter((it) => it.thing).map((it) => ({ g: it.thing.in(set), name: it.thing.name, flies: it.from !== undefined || it.drop > 0, stood: !!spots.get(it)?.standG || spots.get(it)?.z === -7.7, platform: platform(shape(it.thing.in(set))) }))] });
     for (const it of o.with || []) if (it.drop) { const tt = t0 + (it.delay ?? 0) + Math.sqrt(it.drop / 30); if (tt < t0 + dur - .03) snd(tt, 'thud', { db: -11, on: 'thing drops' }); }
     // ---- the camera
     const still = best.cam;
@@ -497,6 +548,7 @@ function __done() {
   }
   for (const r of rows) S(r.t, r.set, r.look, { tag: r.tag, cam: r.cam, act: r.act, weather: r.weather });
   window.__kit = { shots: rows.map((r) => ({ t: r.t, set: r.set, look: r.look })) };
+  window.__placementCheck = () => check(META);
 }
 
 export { cast, place, shot, thing, FX as fx, snd, w, L, DUR as END, box, cyl, sph, mesh, grp, plastic, THREE, __done };
