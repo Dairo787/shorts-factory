@@ -246,7 +246,15 @@
   "street_lamp_01": "2k",
   "painted_wooden_nightstand": "2k",
   "alarm_clock_01": "2k",
-  "potted_plant_01": "2k"
+  "potted_plant_01": "2k",
+  "croissant": "2k",
+  "food_apple_01": "2k",
+  "strawberry_chocolate_cake": "2k",
+  "lemon": "2k",
+  "wooden_spoon": "2k",
+  "painted_wooden_chair_01": "2k",
+  "tea_set_01": "2k",
+  "carved_wooden_plate": "2k"
  },
  "polyhaven_textures": {
   "asphalt_02": "2k",
@@ -266,7 +274,12 @@
   "cotton_jersey": "2k",
   "laminate_floor_02": "2k",
   "oak_veneer_01": "2k",
-  "painted_plaster_wall": "2k"
+  "painted_plaster_wall": "2k",
+  "kitchen_wood": "2k",
+  "fine_grained_wood": "2k",
+  "wood_table_001": "2k",
+  "interior_tiles": "2k",
+  "long_white_tiles": "2k"
  },
  "polyhaven_hdris": {
   "kloofendal_48d_partly_cloudy_puresky": "4k",
@@ -276,7 +289,8 @@
   "surgery": "4k",
   "hotel_room": "4k",
   "qwantani_sunset_puresky": "2k",
-  "qwantani_night_puresky": "2k"
+  "qwantani_night_puresky": "2k",
+  "lythwood_lounge": "2k"
  },
  "urls": {
   "carconcept.glb": {
@@ -301,6 +315,28 @@
   "127_06",
   "141_01",
   "143_01",
-  "104_05"
+  "104_05",
+  "77_01",
+  "77_04",
+  "79_68",
+  "79_73",
+  "79_93",
+  "74_07",
+  "79_25",
+  "81_01",
+  "81_02",
+  "81_03",
+  "81_07",
+  "81_08",
+  "07_04",
+  "105_18",
+  "79_15",
+  "79_38",
+  "79_02",
+  "80_72",
+  "115_01",
+  "26_11",
+  "126_01",
+  "91_18"
  ]
 }

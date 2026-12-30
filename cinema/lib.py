@@ -353,6 +353,15 @@ class Clip:
         return Q, x - s.X[s.a:s.a + s.p, 0, 0].mean(), z, fw   # fw = metres travelled inside this loop
 
 
+class Take(Clip):
+    """A captured action played once: u is the time in seconds. The person faces -Y at time ref; use pose(..., travel=True) so feet stay planted."""
+    def __init__(s, name, ref=.5):
+        super().__init__(name); s.stride = 0.; i = min(int(ref / s.dt) + 1, s.F - 1); h = s.ix['Hips']; d = (s.R[i, h] @ s.T[h].T) @ np.array((0, -1., 0)); r = -math.pi / 2 - math.atan2(d[1], d[0]); Z = np.array([[math.cos(r), -math.sin(r), 0], [math.sin(r), math.cos(r), 0], [0, 0, 1]]); s.R = Z @ s.R; s.X = s.X @ Z.T; s.o = s.X[i, 0].copy(); s.dur = (s.F - 3) * s.dt
+    def at(s, u, power=None):
+        f = min(max(u / s.dt, 1), s.F - 2.001); i = int(f); t = f - i; p = s.X[i, 0] * (1 - t) + s.X[i + 1, 0] * t
+        return [Matrix(s.R[i, n]).to_quaternion().slerp(Matrix(s.R[i + 1, n]).to_quaternion(), t) for n in range(len(s.J))], p[0] - s.o[0], p[2], s.o[1] - p[1]
+
+
 ALIGN = {'upperarm01': 'lowerarm01', 'lowerarm01': 'wrist', 'upperleg01': 'lowerleg01', 'lowerleg01': 'foot'}
 SRC = {'root': 'Hips', 'spine05': 'LowerBack', 'spine03': 'Spine', 'spine01': 'Spine1', 'neck01': 'Neck', 'neck03': 'Neck1', 'head': 'Head'}
 for sd, S_ in (('L', 'Left'), ('R', 'Right')):
@@ -409,7 +418,7 @@ class Person:
             elif k == 'wrist': q = s.al[f'lowerarm01.{sd}']
             s.al[b.name] = q
         s.inv = [Matrix(clip.T[n]).to_quaternion().inverted() for n in range(len(clip.J))]; s.clip = clip
-    def pose(s, f, clip, u, x=0, y=0, z=0, lean=0, yaw=0, fist=30, tweak=None, travel=False, power=None, level=True):
+    def pose(s, f, clip, u, x=0, y=0, z=0, lean=0, yaw=0, fist=30, tweak=None, travel=False, power=None, level=True, aimed=None):
         """Key the pose at loop phase u. travel=True adds the capture's own movement within the loop (planted feet)."""
         if getattr(s, 'clip', None) is not clip: s._align(clip)
         Q, sx, h, fw = clip.at(u, power or s.power); k = s.legs / .9; pb = s.rig.pose.bones; W = {}; extra = Euler((0, 0, yaw)).to_quaternion() @ Euler((math.radians(lean), 0, 0)).to_quaternion(); s.up = extra; hq = Quaternion()
@@ -422,6 +431,7 @@ class Person:
             if fist and re.match(r'finger[2-5]-', n): w = w @ Matrix.Rotation(math.radians(fist * (1.35 if '-1.' not in n else 1)), 3, 'X')
             elif fist and re.match(r'finger1-[23]', n): w = w @ Matrix.Rotation(math.radians(fist * .6), 3, 'X')
             if tweak and n in tweak: w = (tweak[n].to_matrix() @ w)
+            if aimed and n in aimed: c = ALIGN.get(n[:-2]); d = (w @ R0.transposed()) @ ((s.rig.data.bones[f'{c}{n[-2:]}'].head_local - b.head_local) if c else (b.tail_local - b.head_local)); w = d.rotation_difference(V(aimed[n])).to_matrix() @ w   # hold a limb in a fixed direction
             if hq.angle and (n == 'head' or n.startswith('neck')) and j: w = (hq if n == 'head' else Quaternion().slerp(hq, .5)).to_matrix() @ w
             W[n] = w
             if j or n.startswith('finger') or (tweak and n in tweak):

@@ -12,6 +12,7 @@ case $1 in
   people) bash cinema/people_setup.sh $B; A=$A $B -b --python-exit-code 1 -P cinema/people.py -- cinema/people.json $2 out 2>&1 | grep -vE '^Fra:|^Saved' | tee out/$2.txt ;;
   licence) bash cinema/people_setup.sh $B >/dev/null; for c in ${2//,/ }; do f=$(find ~/.config/blender -ipath "*$c*" -name "*.mhclo" | sort | sed -n 1p); echo "## $c"; echo "$f"; [ -z "$f" ] || grep -iE 'author|licen|credit|copyright|^name|description' "$f" || true; done | tee out/licence.txt ;;
   vet) A=$A OUT=$PWD/out NAMES=$2 $B -b --python-exit-code 1 -P cinema/vet.py 2>&1 | grep -vE '^Fra:|^Saved' | tee out/vet.txt ;;
+  takes) A=$A PEOPLE=$PWD/people OUT=$PWD/out NAMES=$2 $B -b --python-exit-code 1 -P cinema/takes.py 2>&1 | grep -vE '^Fra:|^Saved' | tee out/takes.txt ;;
   scout) pip install -q pillow; python3 cinema/scout.py cinema/scout.json out ;;
   *) echo "unknown job $1"; exit 1 ;;
 esac
