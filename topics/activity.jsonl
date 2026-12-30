@@ -1253,3 +1253,4 @@
 {"at": "2026-12-30T11:05:46+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0031 \"The Eunuch Who Seized Power\" -> in_production", "topic": "low-poly-0031"}
 {"at": "2026-12-30T11:03:52+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0062 \"How Much Weight Can a Block Tower Hold?\" -> reserved", "topic": "minecraft-0062"}
 {"at": "2026-12-30T11:15:18+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0062 \"How Much Weight Can a Block Tower Hold?\" -> in_production", "topic": "minecraft-0062"}
+{"at": "2026-12-30T11:31:53+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "low-poly", "message": "caption saved for the-eunuch-who-could-not-read.mp4: \"One missing line may have changed the fate of Wei Zhongxian.\"", "usd": 0.00117}
