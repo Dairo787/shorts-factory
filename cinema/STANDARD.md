@@ -61,7 +61,8 @@ Cycles, AgX with medium-high contrast, light bloom, a trace of lens fringe, soft
 | Feet on the ground | `Person.ground` prints the lowest shoe point over a stride |
 | Movement | `every4` frames of a shot, looked at as a strip |
 | Missing pictures | `render.py` stops when a texture is not found |
-| Black, frozen or flashing frames, missing frames | `video/<name>/edit.py` on every frame; look at each reported frame, a sign or car passing the lens is reported too |
+| Facts, narration, credits | `video/gate.py pre <name>` before the full render |
+| Black, frozen or flashing frames, missing frames | `video/<name>/edit.py` on every frame, in the cloud job `cut`; look at each reported frame, a sign or car passing the lens is reported too |
 | Clipping, floating, cut-off labels, dull shots | looked at by eye on a contact sheet of the whole video, next to the last video |
 
 A shot that fails is fixed and rendered again. Quality is never lowered to save time.
@@ -80,8 +81,8 @@ A shot that fails is fixed and rendered again. Quality is never lowered to save 
 | Space, planets, water, fire | **not built in this engine yet** |
 
 ## Production
-Everything heavy runs on free cloud machines from the `zany-cinema` branch; the MacBook only edits code and cuts the
-final video. Any machine can render any frame, so a failed part is simply run again.
+Everything heavy runs on free cloud machines, the final cut and its checks too (job `cut` in `cinema.yml`, since 30 December 2026);
+the MacBook only edits code. How a video is made from topic to finished file: `cinema/ROUTINE.md`. Any machine can render any frame, so a failed part is simply run again.
 Measured on the first video (980 frames, 864x1536, 32 samples, scaled up to 1080x1920): 154 seconds per frame on average, about 42 machine-hours,
 about 4.5 hours of waiting. Second video (955 frames, same size, inside the body): about 86 machine-hours including all tests and repairs, of which about 66 for the first full render. Free machines are sometimes stopped by GitHub in the middle of a part; `gather.sh` lists what is missing. Models with a licence that needs a
 name (CC BY) are credited in the video description: see `credits.py`.

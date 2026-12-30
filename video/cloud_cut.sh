@@ -3,6 +3,7 @@
 set -eo pipefail; mkdir -p cut frames; O=cut/$VIDEO.mp4
 for r in $RUNS $1; do echo "== run $r"; bash cinema/gather.sh "$r" frames "$MOD" | cut -c1-600; done
 python3 "video/$VIDEO/edit.py" frames "$O" 2>&1 | tee cut/edit.log
+echo "SHA256 $(sha256sum "$O" | cut -d" " -f1)" | tee -a cut/edit.log
 ffmpeg -v error -i "$O" -f null -; ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration -of compact "$O" | tee -a cut/edit.log
 ffmpeg -v error -y -i "$O" -vf "fps=2,scale=300:-1,tile=6x3" -q:v 3 cut/sheet_%02d.jpg   # the finished picture with captions, two a second
 [ -z "$COMPARE" ] && exit 0
