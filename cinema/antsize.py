@@ -129,11 +129,41 @@ def plant(P, k, t, n=14, **kw):
     for q in P.rig.pose.bones: q.rotation_quaternion = 1, 0, 0, 0
 
 
-def act(P, k, t, n, **kw):
-    """Play a capture: t(f) = capture time in seconds. Returns where the hands and the head are in every frame (world)."""
+def act(P, k, t, n, stand=True, **kw):
+    """Play a capture: t(f) = capture time in seconds. stand: put each sole flat on the ground. Returns hands and head in every frame (world)."""
     kw.setdefault('travel', True); z = kw.pop('z', lambda f: 0)
     for f in range(0, n + 2): P.pose(f, k, t(f), z=z(f) + P.floor(f), **{a: (b(f) if callable(b) else b) for a, b in kw.items()})
+    if stand: feet(P, n)
     return follow(P, n)
+
+
+def feet(P, n):
+    """The captures leave one shoe in the air or bend its toe up. Every resting foot gets its sole flat at z = 0 of the stage: the leg is solved
+    again from hip and ankle, and where a leg is too short the whole body comes down a little. A foot that is really lifted keeps its movement."""
+    s = bpy.context.scene; B = P.rig.data.bones; pb = P.rig.pose.bones; sc = P.rig.scale.x; o = P.part('shoe|sneaker'); q = coords(o) @ np.array(o.matrix_local)[:3, :3].T + np.array(o.matrix_local)[:3, 3]; F = range(0, n + 2)
+    ank = {sd: (B[f'foot.{sd}'].head_local.z - float(q[(q[:, 0] > 0) == (B[f'foot.{sd}'].head_local.x > 0)][:, 2].min())) * sc for sd in 'LR'}; rec = []; toes = [b for b in B.keys() if re.match(r'toe', b)]
+    for f in F: s.frame_set(f); rec.append((P.rig.location.copy(), {b: pb[b].matrix.copy() for sd in 'LR' for b in (f'upperleg01.{sd}', f'upperleg02.{sd}', f'lowerleg01.{sd}', f'lowerleg02.{sd}', f'foot.{sd}')} | {f'hip.{sd}': pb[f'upperleg01.{sd}'].parent.matrix.copy() for sd in 'LR'}, {b: pb[b].rotation_quaternion.copy() for b in toes}))
+    bl = lambda a, w: np.convolve(np.pad(a, len(w) // 2, 'edge'), w / w.sum(), 'valid'); ga = np.exp(-np.linspace(-2, 2, 9) ** 2); W, Z, need = {}, {}, np.zeros(n + 2)
+    for sd in 'LR':
+        z = np.array([(l + m[f'foot.{sd}'].translation * sc).z for l, m, _ in rec]); base = np.percentile(z, 15); W[sd] = bl(np.array([1 - ease(x - base, .03, .10) for x in z]), ga); Z[sd] = W[sd] * ank[sd] + (1 - W[sd]) * np.maximum(z - base + ank[sd], ank[sd])
+        for f, (l, m, _) in enumerate(rec): h, k, a = (m[f'{b}.{sd}'].translation * sc for b in ('upperleg01', 'lowerleg01', 'foot')); reach = .992 * ((k - h).length + (a - k).length); d = math.hypot(a.x - h.x, a.y - h.y); need[f] = max(need[f], (l + h).z - Z[sd][f] - math.sqrt(max(reach * reach - d * d, 0)))
+    wide = np.pad(need, 4, 'edge'); drop = bl(np.array([wide[i:i + 9].max() for i in range(n + 2)]), ga); last = {}
+    def put(b, f, q):
+        if b in last and last[b].dot(q) < 0: q.negate()
+        last[b] = q.copy(); pb[b].rotation_mode = 'QUATERNION'; pb[b].rotation_quaternion = q; pb[b].keyframe_insert('rotation_quaternion', frame=f)
+    for f, (l, m, tq) in enumerate(rec):
+        l = l - V((0, 0, drop[f])); P.rig.location = l; P.rig.keyframe_insert('location', frame=f)
+        for sd in 'LR':
+            w = W[sd][f]; H, K, A_ = (m[f'{b}.{sd}'].translation for b in ('upperleg01', 'lowerleg01', 'foot')); T = V((A_.x, A_.y, (Z[sd][f] - l.z) / sc)); a, b = (K - H).length, (A_ - K).length; v = T - H; d = min(v.length, .9985 * (a + b)); u = v.normalized(); T = H + u * d
+            pole = (K - H) - u * (K - H).dot(u); pole = (pole if pole.length > 1e-3 else V((0, -1, 0)) - u * -u.y).normalized(); x = (a * a - b * b + d * d) / (2 * d); K2 = H + u * x + pole * math.sqrt(max(a * a - x * x, 0)); r3 = lambda b_: m[b_].to_3x3().normalized()
+            up_, lo_ = (K - H).rotation_difference(K2 - H).to_matrix(), (A_ - K).rotation_difference(T - K2).to_matrix(); foot = r3(f'foot.{sd}'); R0 = P.rest[f'foot.{sd}']; h = (foot @ R0.transposed()) @ V((0, -1, 0)); flat = Matrix.Rotation(math.atan2(h.x, -h.y), 3, 'Z') @ R0; foot = foot.to_quaternion().slerp(flat.to_quaternion(), w).to_matrix()
+            for b_, par, wp, wn in ((f'upperleg01.{sd}', None, r3(f'hip.{sd}'), up_ @ r3(f'upperleg01.{sd}')), (f'lowerleg01.{sd}', 1, up_ @ r3(f'upperleg02.{sd}'), lo_ @ r3(f'lowerleg01.{sd}')), (f'foot.{sd}', 1, lo_ @ r3(f'lowerleg02.{sd}'), foot)): put(b_, f, ((wp @ (P.rest[B[b_].parent.name].transposed() @ P.rest[b_])).transposed() @ wn).to_quaternion())
+            for t_ in toes:
+                if t_.endswith(sd): put(t_, f, tq[t_].slerp(Quaternion(), w))
+    o.hide_viewport = False; inv = P.stage.matrix_world.inverted() if P.rig.parent else Matrix(); out = []
+    side = coords(o)[:, 0] > 0
+    for f in np.linspace(1, n, 7).astype(int): s.frame_set(int(f)); e = o.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = e.to_mesh(); q = coords(e) if len(me.vertices) != len(side) else np.array([v.co for v in me.vertices]); M = np.array(inv @ e.matrix_world); zz = q @ M[2, :3] + M[2, 3]; out.append((int(f), *(round(float(zz[side == g_].min()), 3) for g_ in (True, False)))); e.to_mesh_clear()
+    o.hide_viewport = True; print('FEET ankle', {a: round(b, 3) for a, b in ank.items()}, 'body down', drop.min().round(3), drop.max().round(3), 'soles left/right', out, flush=True)
 
 
 def follow(P, n, bones=('finger3-1.L', 'finger3-1.R', 'head')):
@@ -201,7 +231,7 @@ class Blobs:
     def __init__(s, m, count, res=.045):
         s.O = []
         for i in range(count):
-            d = bpy.data.metaballs.new('melt'); d.resolution = .2; d.render_resolution = res; d.threshold = .6; e = d.elements.new(); e.radius = 1 / .575; e.stiffness = 2; d.materials.append(m); s.O.append(link(bpy.data.objects.new('melt' if i == 0 else f'melt.{i:03d}', d)))
+            d = bpy.data.metaballs.new('melt'); d.resolution = .2; d.render_resolution = res; d.threshold = .6; e = d.elements.new(); e.radius = 1 / .575; e.stiffness = 2; d.materials.append(m); s.O.append(link(bpy.data.objects.new('melt' if i == 0 else f'melt.{i:03d}', d))); s.O[-1].cycles.use_motion_blur = False   # its mesh is new in every frame: blur between two meshes gave dark flashes
     def key(s, f, i, p, r): key(s.O[i], f, location=p, scale=(r,) * 3 if isinstance(r, (int, float)) else r)
 
 
@@ -299,7 +329,7 @@ def a4(n):   # lifts a coffee bean much bigger than himself over his head
     light(-120, 36, 3.6); P = small(browInnerUp=.1, browDownLeft=.55, browDownRight=.55, eyeWideLeft=0, eyeWideRight=0, eyeSquintLeft=.45, eyeSquintRight=.45); k = Take('79_93'); rate = .45; dur = rate * n / FPS; hz = lambda t: min(k.X[min(int(t / k.dt), k.F - 1), k.ix[h], 2] for h in ('LeftHand', 'RightHand'))
     t0 = max(np.arange(.3, k.dur - dur, .05), key=lambda a: min(hz(a + dur * i / 20) for i in range(21))); print('LIFT WINDOW', round(float(t0), 2), [round(float(hz(t0 + dur * i / 10)), 2) for i in range(11)], flush=True); t = lambda f: t0 + rate * f / FPS
     plant(P, k, t, b=n); H = act(P, k, t, n, fist=8); o = bean(); o.rotation_mode = 'QUATERNION'; table(); crumbs(4, 300, 15, free()); mug((40, 85, 0), .4, (.50, .10, .06)); r = random.Random(8)
-    for i, (x, y, a) in enumerate(((-3.6, 5.2, .7), (3.9, 7.5, 2.2), (-8.5, 13, 1.4), (7.5, 3.6, .2))): b = bean(f'bean{i}'); b.location = x, y, .98; b.rotation_euler = (math.pi if i % 2 else 0) + .1, .1, a
+    for i, (x, y, a) in enumerate(((-3.6, 5.2, .7), (3.9, 7.5, 2.2), (-8.5, 13, 1.4), (7.5, 3.6, .2))): b = bean(f'bean{i}'); b.rotation_euler = (math.pi if i % 2 else 0) + .1, .1, a; b.location = x, y, -float((coords(b) @ np.array(b.rotation_euler.to_matrix())[2]).min()) - .01
     c = up(Cam(35, .9), 0.095)
     for f in range(0, n + 2):
         l, q, _ = H[f]; mid = (l + q) / 2; d = l - q; tilt = math.atan2(d.z, math.hypot(d.x, d.y)); key(o, f, location=(mid.x, mid.y + .05, mid.z + 1.20), rotation_quaternion=Euler((math.radians(78), -tilt, 0)).to_quaternion()); u = f / n
@@ -319,14 +349,14 @@ def kitchen_below(H=875., X=-1150.):
 
 
 def a5(n):   # walks upside down over the ceiling, the kitchen hangs below him
-    light(-20, 30, 1.6, 1.0); P = small(browDownLeft=.1); k = Take('07_04'); e = stage(P, (0, 1.75, 0), 0, True); t = play(k, .12, 3.45, n); plant(P, k, t, b=n); H = act(P, k, t, n); kitchen_below(); ce = ground('ceiling', 'painted_plaster_wall', 60., (1.25, 1.22, 1.16), .05, .05, 1.); boxes('ceiling', [((-200, 0, 4), (2100, 1800, 8))], ce)
+    light(-20, 30, 1.6, 1.0); P = small(browDownLeft=.1); k = Take('07_04'); e = stage(P, (0, 1.75, 0), 0, True); t = play(k, .12, 3.45, n); plant(P, k, t, b=n); H = act(P, k, t, n, stand=False); kitchen_below(); ce = ground('ceiling', 'painted_plaster_wall', 60., (1.25, 1.22, 1.16), .05, .05, 1.); boxes('ceiling', [((-200, 0, 4), (2100, 1800, 8))], ce)
     lamp((-250, -260, -330), (-800, -60, -875), 300, 5.5e6, (1, .97, .92)); lamp((6, -4, -4.5), (0, 0, -.8), 2.5, 240, (1, .98, .95)); c = Cam(24, 1.5)
     for f in range(0, n + 2): u = f / n; y = H[f][2].y; c.key(f, (3.75 - .25 * u, y - .75 + .9 * u, -1.05), (0, y - .02, -2.27), roll=1.5 - 3 * u, focus=(0, y, -.9), shake=.03)
     ready(P)
 
 
 def a6(n):   # shivering on the table: warm air streams off him
-    light(-135, 24, .9, .42, (.72, .84, 1)); P = small(browInnerUp=.9, eyeWideLeft=0, eyeWideRight=0, eyeSquintLeft=.3, eyeSquintRight=.3); k = Take('79_68'); stage(P, (0, 0, 0), math.radians(-14)); t = play(k, 2.0, 5.0, n); plant(P, k, t, b=n); act(P, k, t, n); table(tint=(1.2, 1.25, 1.35)); crumbs(6, 300, 15, free()); big('tea_set_01', (30, 95, 0), .5); lamp((-3.4, 2.6, 2.6), (0, 0, 1.1), 1.2, 210, (1, .55, .25)); lamp((2.6, -4.5, 3.2), (0, 0, 1.1), 2.2, 150, (.80, .89, 1))
+    light(-135, 24, .9, .42, (.72, .84, 1)); P = small(browInnerUp=.9, eyeWideLeft=0, eyeWideRight=0, eyeSquintLeft=.3, eyeSquintRight=.3); k = Take('79_68'); stage(P, (0, 0, 0), math.radians(-14)); t = play(k, 2.5, 5.0, n); plant(P, k, t, b=n); act(P, k, t, n); table(tint=(1.2, 1.25, 1.35)); crumbs(6, 300, 15, free()); big('tea_set_01', (30, 95, 0), .5); lamp((-3.4, 2.6, 2.6), (0, 0, 1.1), 1.2, 210, (1, .55, .25)); lamp((2.6, -4.5, 3.2), (0, 0, 1.1), 2.2, 150, (.80, .89, 1))
     m = fx.puff_mat('heat', (1, .36, .07), 1.0, 2.6); g = G(m.node_tree); o = next(x for x in m.node_tree.nodes if x.type == 'OUTPUT_MATERIAL'); src = o.inputs[0].links[0].from_node; em = g.n('ShaderNodeEmission'); em.inputs[0].default_value = 1, .20, .025, 1; em.inputs[1].default_value = 1.0; g.put(src.inputs[2], em.outputs[0]); m['haze'] = 1; c = up(Cam(40, 1.5), 0.11); pf = fx.Puffs(m, c); r = random.Random(5); tag = Tag(c, 'HEAT', .16, YEL, 10, font=world.FONT)
     for i in range(260): a = r.uniform(0, 6.283); zz = r.uniform(.5, 1.72); pf.add(-34 + i * .41, (.20 * math.cos(a), .16 * math.sin(a) + .10, zz), (.50 * math.cos(a), .30 * math.sin(a) + .30, .55), .10, r.uniform(.26, .44), r.uniform(30, 50), .16, .7, r.random() * 6, .75)
     for f in range(0, n + 2): u = f / n; c.key(f, (1.0 - .35 * u, -4.7 + .7 * u, 1.40), (.05, .05, 1.22), roll=-1 + 2 * u, focus=(0, -.05, 1.35), shake=.03); at_cam(c, tag, f, .23, .56, 3.1); pf.key(f)
@@ -340,7 +370,7 @@ def a7(n):   # one bite in the hand, a mountain of food behind him
     for i, (x, y, s_, ro) in enumerate(((-5.6, 7.5, 1., (2.7, .3, .4)), (4.6, 6.4, .92, (1.9, .2, 2.2)), (12.5, 10.5, 1.05, (.3, .4, 1.)), (-13.5, 14, 1.1, (1.5, 0, 4.)))): o = ra if i == 0 else link(ra.copy()); o.location = x, y, 3.0 * s_; o.scale = (s_,) * 3; o.rotation_euler = ro
     bl = body.fit(join(glb('blueberry'), 'blue'), 5.2, 5.2, 4.2, (0, 0, 0))
     for i, (x, y, s_, a) in enumerate(((.2, 8.6, 1., .4), (9.3, 13.5, 1.1, 2.), (-9.8, 9.2, .95, 4.))): o = bl if i == 0 else link(bl.copy()); o.location = x, y, 2.05 * s_; o.scale = (s_,) * 3; o.rotation_euler = .25, .2, a
-    ck = join(glb('berrycake'), 'tart'); lo, hi = coords(ck).min(0), coords(ck).max(0); ck.data.transform(Matrix.Scale(K, 4) @ Matrix.Translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]))); ck.location = 3, 33, 0; big('croissant', (-34, 52, 0), .5); big('strawberry_chocolate_cake', (52, 74, 0), .3); lamp((-8, 14, 40), (3, 33, 14), 14, 3.2e4, (1, .97, .92)); c = up(Cam(33, .7), 0.08)
+    ck = join(glb('berrycake'), 'tart'); lo, hi = coords(ck).min(0), coords(ck).max(0); ck.data.transform(Matrix.Scale(K, 4) @ Matrix.Translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2]))); ck.location = 3, 33, 0; big('croissant', (-34, 52, 0), .5); big('strawberry_chocolate_cake', (52, 74, 0), .3); lamp((-8, 14, 40), (3, 33, 14), 14, 8e4, (1, .97, .92)); c = up(Cam(33, .7), 0.08)
     for f in range(0, n + 2):
         l, q, h = H[f]; key(bit, f, location=(l + q) / 2 + V((0, -.03, .03)), rotation_euler=(.2, .1 * math.sin(f * .1), .4)); u = ease(f / n, .04, .96); d = 4.2 + 6.0 * u
         c.key(f, (-.5 - 1.2 * u, -d, 1.35 + .5 * u), (.05, 2 * u, 1.35 + 2.0 * u), focus=(0, -.1 + 1.5 * u, 1.3), shake=.03)
@@ -352,8 +382,8 @@ def a8(n):   # a single falling drop is as big as he is
     def shape(f, c):
         t_ = (f - hit) / FPS
         if t_ < 0: s_ = 1 + .05 * math.sin(f * .55); q = c * np.array((s_ ** -.5, s_ ** -.5, s_)) * R; q[:, 2] += R * .92 + 6.4 * (-t_ / (hit / FPS)) ** 1.0; return q + np.array(D)
-        b = .80 - .42 * math.exp(-t_ * 2.4) * math.sin(min(t_ * 15, 99)); return sitting(c, R, b, .035 * math.exp(-t_ * 1.6), t_, .72) + np.array(D)
-    seq(o, shape, n); fx.debris('spray', 70, (D.x, D.y, .1), hit + 1, w, (1.6, 4.6), (1.8, 5.2), size=(.02, .11), g=6.5, spot=.5, seed=4); c = up(Cam(33, .85), 0.025)
+        b = .80 - .30 * math.exp(-t_ * 2.4) * math.sin(min(t_ * 15, 99)); return sitting(c, R, b, .035 * math.exp(-t_ * 1.6), t_, .72) + np.array(D)
+    seq(o, shape, n); fx.debris('spray', 70, (D.x, D.y, .1), hit + 1, w, (3.6, 6.2), (1.8, 5.2), size=(.02, .11), g=6.5, spot=.5, seed=4); c = up(Cam(33, .85), 0.025)
     for f in range(0, n + 2): u = f / n; j = .09 * math.exp(-max(f - hit, 0) / 6) * math.sin(max(f - hit, 0) * 1.3) * (f >= hit); c.key(f, (.35 - .8 * u, -5.7 + .5 * u, .75 + .25 * u), (.06, 0, 1.55 - .33 * ease(f, 12, hit + 6) + j), roll=2 - 3 * u, focus=(-.3, 0, 1.2), shake=.03)
     ready(P)
 
@@ -371,7 +401,7 @@ def a9(n):   # his hands stick to a drop: he pulls, the water stretches and hold
 
 
 def a10(n):   # soaked: a thick coat of water, every step is heavy
-    light(-75, 34, 3.4); P = small(browInnerUp=.8, eyeWideLeft=0, eyeWideRight=0, eyeSquintLeft=.4, eyeSquintRight=.4); k = Take('07_04'); stage(P, (0, 1.05, 0), math.radians(-14)); t = play(k, .3, 2.15, n); kw = dict(lean=15); plant(P, k, t, b=n, **kw); H = act(P, k, t, n, **kw); w = water(); soak(P); coat(P, w); table(); crumbs(10, 300, 15, lambda x, y: abs(x) < 1.3 and y < 2.6); big('food_apple_01', (30, 70, 0), 2.); mug((-34, 95, 0), .4, (.55, .42, .16)); D = [ball(f'puddle{i}', w, 5) for i in range(7)]; r = random.Random(4)
+    light(-75, 34, 3.4); P = small(browInnerUp=.8, eyeWideLeft=0, eyeWideRight=0, eyeSquintLeft=.4, eyeSquintRight=.4); k = Take('07_04'); stage(P, (0, 1.05, 0), math.radians(-14)); t = play(k, .3, 2.15, n); kw = dict(lean=15); plant(P, k, t, b=n, **kw); H = act(P, k, t, n, stand=False, **kw); w = water(); soak(P); coat(P, w); table(); crumbs(10, 300, 15, lambda x, y: abs(x) < 1.3 and y < 2.6); big('food_apple_01', (30, 70, 0), 2.); mug((-34, 95, 0), .4, (.55, .42, .16)); D = [ball(f'puddle{i}', w, 5) for i in range(7)]; r = random.Random(4)
     for i, o in enumerate(D): s_ = r.uniform(.10, .30); o.scale = s_ * 1.3, s_ * 1.2, s_ * .55; o.location = r.uniform(-.5, .5), 1.6 + i * .42, s_ * .22
     c = up(Cam(35, .9), 0.05)
     for f in range(0, n + 2): u = f / n; h = H[f][2]; c.key(f, (1.45 - .4 * u, h.y - 3.55, .72), (h.x * .8, h.y + .15, 1.0), roll=-2 + 3 * u, focus=(h.x, h.y, 1.1), shake=.035)
@@ -379,7 +409,7 @@ def a10(n):   # soaked: a thick coat of water, every step is heavy
 
 
 def a11(n):   # inside the drop: it has closed around him
-    light(-60, 34, 3.4, 1.0); P = small(eyeWideLeft=.7, eyeWideRight=.7, browInnerUp=.9); k = Take('79_02'); stage(P, (0, 0, 0), math.radians(-12)); t = play(k, 1.5, 4.6, n); P.floor = lambda f: 0; act(P, k, t, n, z=lambda f: .30 + .06 * math.sin(f * .11), lean=lambda f: 10 + 4 * math.sin(f * .08), fist=5); w = water(); soak(P, .6); table(); crumbs(11, 300, 15, free(0, 0, 2.6, 1.8)); mug((-30, 80, 0), .4); big('lemon', (34, 70, 0), 1.); o = ball('drop', w); R = 1.98
+    light(-60, 34, 3.4, 1.0); P = small(eyeWideLeft=.7, eyeWideRight=.7, browInnerUp=.9); k = Take('79_02'); stage(P, (0, 0, 0), math.radians(-12)); t = play(k, 1.5, 4.6, n); P.floor = lambda f: 0; act(P, k, t, n, stand=False, z=lambda f: .30 + .06 * math.sin(f * .11), lean=lambda f: 10 + 4 * math.sin(f * .08), fist=5); w = water(); soak(P, .6); table(); crumbs(11, 300, 15, free(0, 0, 2.6, 1.8)); mug((-30, 80, 0), .4); big('lemon', (34, 70, 0), 1.); o = ball('drop', w); R = 1.98
     seq(o, lambda f, c: sitting(c, R, .93 + .02 * math.sin(f * .19), .012, f / FPS * .55, .66), n); bub = mat('bubble', (1, 1, 1), 0, 0, 0, Transmission_Weight=1., IOR=.76); r = random.Random(6); M = [H_ for H_ in follow(P, n, ('head',))]
     for i in range(16):
         b = ball(f'bubble{i}', bub, 3); f0 = r.uniform(-20, n - 8); s_ = r.uniform(.018, .05); a = r.uniform(-.16, .16); p0 = M[int(min(max(f0, 0), n))][0] + V((a, -.02, .22))

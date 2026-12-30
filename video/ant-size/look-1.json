@@ -1,0 +1,23 @@
+{
+ "sha": "54621780bdf0df86",
+ "ok": false,
+ "problems": [
+  "a4 (236-321, whole shot): the second coffee bean behind the man floats in the air; its shadow lies on the table well below it with a clear gap (see 260, 310).",
+  "a4, a1, a6, a8: the man's shoes hover above the table, light table visible between sole and shadow. Clearest: a4 259-276 (both shoes), a1 2-66 (his left shoe, right in the picture), a8 568-648 (same shoe), a6 424-487 (both). Breaks standard rule 5 (contact).",
+  "a9 (656, 658, 659, 689; weaker at 674): the inside of the big drop turns dark and smoky for single frames and jumps back, seen as flicker. Nothing passes the lens; it is a render fault in the water.",
+  "a6 (423 to about 428): the fingertips of one hand stick out through the front of the shirt as loose skin-coloured marks; the hand then comes out of the chest at about 430-431.",
+  "a12 (about 912-1002, the payoff): the straw starts beside the eye and wraps over the top of it instead of coming from the mouth under the head, and the model's own black curled mouthpart still hangs below, so the butterfly has two straws.",
+  "White patches on the lower left trouser leg (something pale shows through the jeans) in a1, a2b, a4, a5, a6, a7, a8; brightest in a1 and a8. Small, but there from the first frame."
+ ],
+ "minor": [
+  "a8 607-611: the drop flattens to a sharp-edged glass disc with odd pillars inside and is a ball again a few frames later; splash beads show inside the drop until about 618.",
+  "a10 about 756-775: the water round his hand magnifies the trousers into a dark round shape that reads as a hat or pan; the coat looks more like ice than water.",
+  "a12: the man slides out at the left edge, his back is cut off in the last second.",
+  "a3: small black spike sticks out of the right side of the R in the AIR label; the air lines cross his face, and until about 190 his near hand covers the side of his head.",
+  "a7: the berry pile at the back is very dark and the yellow block behind the blueberry cannot be recognised.",
+  "a6 and a8: the toe of one shoe is bent upwards unnaturally.",
+  "a2a: he falls in an almost fixed pose, so it reads as falling more than tumbling."
+ ],
+ "weakest": "a4: a large coffee bean hangs in the air behind the man for the whole shot and his own shoes hover above the table, in the shot that should show weight and strength.",
+ "jumps_ok": []
+}
