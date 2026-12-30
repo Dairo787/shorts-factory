@@ -42,10 +42,10 @@ for (let i = -25; i <= 25; i++) for (let j = -10; j <= 15; j++) OFF.push([i * .4
 const cost = ([x, z]) => Math.abs(x) + 1.6 * Math.abs(z) + Math.max(0, z);   // towards the lens last: it hides signs
 OFF.sort((a, b) => cost(a) - cost(b));
 // items in order of who stays put: { body(dx, dz) -> boxes against earlier items, core(dx, dz) -> boxes against furniture }
-export function settle(pl, items) {
+export function settle(pl, items, keepOut = []) {   // keepOut: nothing is MOVED in front of a sign
   const placed = [], furn = furniture(pl).map((f) => f.b);
   for (const it of items) {
-    const free = (dx, dz) => !it.body(dx, dz).some((b) => placed.some((q) => hits(b, q))) && !(it.core && it.core(dx, dz).some((b) => furn.some((q) => hits(b, q))));
+    const free = (dx, dz) => !it.body(dx, dz).some((b) => placed.some((q) => hits(b, q)) || ((dx || dz) && keepOut.some((q) => hits(b, q)))) && !(it.core && it.core(dx, dz).some((b) => furn.some((q) => hits(b, q))));
     it.off = OFF.find(([dx, dz]) => free(dx, dz)) || [0, 0];
     if (!it.ghost) placed.push(...it.body(...it.off));
   }
@@ -55,7 +55,7 @@ export function personBoxes(p, half) {   // p: a plan; half = [x, z] half sizes 
   const points = p.v.move ? [0, .2, .4, .6, .8, 1] : [0];
   return (dx, dz) => points.map((k) => { const x = p.a.x + (p.b.x - p.a.x) * k + dx, z = p.a.z + (p.b.z - p.a.z) * k + dz;
     if (p.lie) return { x0: x - 3 * p.sc, x1: x + 2.6 * p.sc, y0: p.y + .2, y1: p.y + 1.6, z0: z - 2 * p.sc, z1: z + 2 * p.sc };
-    let hx = (p.sit ? 1.5 : half[0] * p.wide) * p.sc, hz = (p.sit ? 1.2 : p.wide > 1 ? 1.3 : half[1]) * p.sc;
+    let hx = (p.sit ? 1.5 : half[0] * p.wide) * p.sc, hz = (p.sit ? 1.2 : p.wide > 1 ? 1.8 : half[1]) * p.sc;
     if (p.v.move && p.D > .1) {   // a walker faces where it goes: its width lies across the path, its stride along it
       const ux = Math.abs(p.b.x - p.a.x) / p.D, uz = Math.abs(p.b.z - p.a.z) / p.D;
       hx = (1.2 * ux + 2 * uz) * p.sc; hz = (1.2 * uz + 2 * ux) * p.sc; }

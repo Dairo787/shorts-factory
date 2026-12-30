@@ -281,7 +281,7 @@ function board(set, spec) {
 function plan(sh, spec, i, dur) {
   const v = VERB[spec.verb ?? 'stand'], h = spec.who, sc = h.actor.L.scale * (spec.size ?? 1), a = where(sh.pl, spec.at), b = v.move ? where(sh.pl, spec.to ?? spec.at) : a;
   const delay = spec.delay ?? 0, D = Math.hypot(b.x - a.x, b.z - a.z), span = v.move ? clamp(spec.secs ?? Math.min(D / v.move, dur - delay), .2, dur) : 0;
-  return { spec, v, h, sc, a: { ...a }, b: { ...b }, delay, D, span, i, wide: spec.verb === 'dance' ? 2 : ['cheer', 'wave', 'jump'].includes(spec.verb) ? 1.55 : 1, sit: !!v.sit, lie: !!v.lie, y: spec.y ?? (v.sit || v.lie ? a.y : 0) };
+  return { spec, v, h, sc, a: { ...a }, b: { ...b }, delay, D, span, i, wide: spec.verb === 'dance' ? 2.1 : ['cheer', 'wave', 'jump'].includes(spec.verb) ? 1.55 : 1, sit: !!v.sit, lie: !!v.lie, y: spec.y ?? (v.sit || v.lie ? a.y : 0) };
 }
 const posAt = (p, t, t0) => { const k = p.v.move ? clamp((t - t0 - p.delay) / p.span, 0, 1) : 0; return { x: lerp(p.a.x, p.b.x, k), z: lerp(p.a.z, p.b.z, k), y: p.y, k }; };
 const headY = (p) => p.y + p.sc * (p.sit ? 3.55 : p.v === VERB.hide ? 3.3 : 4.7);
@@ -360,7 +360,8 @@ function arrange(s, people) {
   if (FIX) {
     const rank = (p) => (p.sit || p.lie ? 0 : p.v.move ? 2 : 1);
     for (const p of [...people].sort((a, b) => rank(a) - rank(b))) items.push({ who: p, body: personBoxes(p, [1.8, .8]), core: p.sit || p.lie ? null : personBoxes(p, [1.1, .6]) });
-    settle(pl, items);
+    const b = s.board;
+    settle(pl, items, b ? [{ x0: b.x - b.W / 2 - .5, x1: b.x + b.W / 2 + .5, y0: b.y - b.H / 2 - .6, y1: b.y + b.H / 2, z0: b.z - 1, z1: b.z + 4 }] : []);
     for (const it of items) {
       const [dx, dz] = it.off;
       if (it.who) { const p = it.who; p.a.x += dx; p.b.x += dx; p.a.z += dz; p.b.z += dz;
