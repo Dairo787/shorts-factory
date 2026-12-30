@@ -1,0 +1,89 @@
+{
+ "sha": "44cc1d7314e78d88",
+ "lines": [
+  {
+   "line": "What if you were shrunk to the size of an ant?",
+   "ok": true,
+   "url": "https://fathom.lib.uchicago.edu/2/21701757/",
+   "quote": "were we the size of ants",
+   "why": "A question asserts nothing. The page (biologist Michael LaBarbera) treats this same thought experiment."
+  },
+  {
+   "line": "Tumbling off a table would probably barely hurt you.",
+   "ok": true,
+   "url": "https://magazine.uchicago.edu/9612/9612LaBarbera2.html",
+   "quote": "could have leapt off the tabletop",
+   "why": "Says mouse-size people could leap off a tabletop, too small to be hurt, and that sufficiently small animals cannot be hurt in a fall from any height. An ant-size person is smaller still. An uncontrolled tumble changes nothing, since the argument is about impact energy."
+  },
+  {
+   "line": "Air resistance would slow your tiny body far more.",
+   "ok": true,
+   "url": "https://magazine.uchicago.edu/9612/9612LaBarbera2.html",
+   "quote": "As objects get smaller, gravitational pull decreases more rapidly than drag, so terminal velocity decreases",
+   "why": "Drag relative to weight grows as the body shrinks. The absolute drag force is smaller, but the line is about slowing, which is right. Haldane says the same."
+  },
+  {
+   "line": "You would also become remarkably strong for your size.",
+   "ok": true,
+   "url": "https://fathom.lib.uchicago.edu/2/21701757/",
+   "quote": "were we the size of ants, we could lift 50 times our body weight, too",
+   "why": "Fifty times body weight justifies 'remarkably'. Muscle force goes with cross-section, weight with volume. Articles that dispute Ant-Man's strength assume he keeps his full human mass; the script's shrunken body does not (it falls gently), so they do not apply."
+  },
+  {
+   "line": "With slightly sticky feet, you could even walk across ceilings.",
+   "ok": true,
+   "url": "https://engines.egr.uh.edu/episode/1407",
+   "quote": "a fly with slightly sticky feet can walk on the ceiling",
+   "why": "The reason given is scaling of gravity with size, so it carries over to an ant-size person. The Cambridge study (human needs pads on 40% of the body) is about full size and does not dispute this."
+  },
+  {
+   "line": "But your tiny body would lose warmth quickly.",
+   "ok": true,
+   "url": "https://magazine.uchicago.edu/9612/9612LaBarbera2.html",
+   "quote": "He's clearly going to have a hard time maintaining his body temperature",
+   "why": "About a shrunken man: heat-losing surface falls about 5,000 times, heat-making mass about 350,000 times, so he loses heat quickly for his size."
+  },
+  {
+   "line": "Staying warm would require plenty of food.",
+   "ok": true,
+   "url": "https://magazine.uchicago.edu/9612/9612LaBarbera2.html",
+   "quote": "he's going to have to supply his body with much more fuel",
+   "why": "Said of a shrunken man, who would probably have to eat his own weight daily. Plenty is relative to body size. Haldane: a mouse's food is mainly used in keeping it warm."
+  },
+  {
+   "line": "And water would become far more dangerous than falling.",
+   "ok": true,
+   "url": "https://www.marxists.org/archive/haldane/works/1920s/right-size.htm",
+   "quote": "there is a force which is as formidable to an insect as gravitation to a mammal",
+   "why": "Same passage: an insect can fall without danger, but once wet it is in a very serious position and likely to drown. 'Become' fits, since the page contrasts this with large animals. Ants repel water and trap air, so they often survive it, but human skin has no such coat."
+  },
+  {
+   "line": "A single droplet could stick to you like glue.",
+   "ok": true,
+   "url": "https://askentomologists.com/2016/03/24/do-insects-get-trapped-in-water-drops-why-arent-they-constantly-drowning/",
+   "quote": "the surface tension of water is a lot like glue to smaller animals",
+   "why": "Same page: smaller insects do get trapped in water droplets and drown, so 'droplet' is the page's own word. 'Could' is needed, since water-repellent insects do not stick."
+  },
+  {
+   "line": "Once soaked, you might carry several times your own weight.",
+   "ok": true,
+   "url": "https://www.marxists.org/archive/haldane/works/1920s/right-size.htm",
+   "quote": "A wet fly has to lift many times its own weight",
+   "why": "A 2012 study (PMC3481573) says an ant emerging from a bath carries three times its mass, which matches 'soaked' and 'several'. Scaling a human's bath film to 3 to 5 mm gives about 2 to 7 times (own estimate), and less for a 9 mm ant, so 'might' is needed."
+  },
+  {
+   "line": "Getting a drink could actually kill you.",
+   "ok": true,
+   "url": "https://www.marxists.org/archive/haldane/works/1920s/right-size.htm",
+   "quote": "An insect going for a drink is in as great danger",
+   "why": "Page says once it gets wet it is likely to remain so until it drowns. Ask an Entomologist agrees: small insects can end up trapped in the droplet they drink from."
+  },
+  {
+   "line": "Many insects keep their distance, drinking through a long straw.",
+   "ok": true,
+   "url": "https://www.marxists.org/archive/haldane/works/1920s/right-size.htm",
+   "quote": "keep well away from their drink by means of a long proboscis",
+   "why": "Haldane says the majority; 'many' is safer. Butterflies, moths, mosquitoes and true bugs use a tube; ants, beetles and grasshoppers have chewing mouthparts."
+  }
+ ]
+}
