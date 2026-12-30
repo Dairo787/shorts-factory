@@ -6,6 +6,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 R = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, R); from captions import chunks
 W, HH = 1080, 1920
+# The colours of the two videos the owner approved: bt601 numbers with a bt709 label. Written out, because each ffmpeg version chooses differently.
+COLOUR = ['-vf', 'scale=out_color_matrix=bt601:out_range=tv', '-bsf:v', 'h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1']
 def shots(module): return [(n, int(a), int(b)) for n, a, b in re.findall(r"\('([a-z]\w+)', (\d+), (\d+)\)", open(f'{R}/../cinema/{module}.py').read())]
 
 
@@ -23,7 +25,7 @@ def cut(H, SH, SRC, OUT, cues, beds):
         x = a / 255; m = x - x * x; x = x + .20 * m * (2 * x - 1) + .09 * m; l = (x @ np.array([.2126, .7152, .0722], np.float32))[..., None]; return np.clip(l + (x - l) * 1.14, 0, 1) * 255
     if SRC != 'sound':   # 'sound' instead of a folder: only rebuild the mix
         L = [(s, layer(t)) for s, t in caps]; yy, xx = np.mgrid[0:HH, 0:W]; vig = (1 - .09 * np.clip(((xx / W - .5) ** 2 * 1.6 + (yy / HH - .5) ** 2 * 1.5) * 2.2, 0, 1))[..., None].astype(np.float32); rng = np.random.default_rng(1); grain = [rng.normal(0, 1.5, (HH, W, 1)).astype(np.float32) for _ in range(6)]
-        FF = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{HH}', '-r', '30', '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', OUT + '.v.mp4'], stdin=subprocess.PIPE)
+        FF = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{HH}', '-r', '30', '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', *COLOUR, OUT + '.v.mp4'], stdin=subprocess.PIPE)
         luma, small, cuts = [], [], {a for _, a, _ in SH}
         for i, f in enumerate(F):
             im = Image.open(f).convert('RGB'); im = im if im.size == (W, HH) else im.resize((W, HH), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 45, 2)); a = np.asarray(im, np.float32); s = np.asarray(im.resize((54, 96)).convert('L'), np.float32); luma.append(s.mean()); small.append(s)
