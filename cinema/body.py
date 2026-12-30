@@ -53,7 +53,7 @@ def cords(name, T, base=(.85, .55, .12), rest=.25, tail=.42, power=16):
             v += [p + (x * math.cos(6.283 * j / n) + y * math.sin(6.283 * j / n)) * w for j in range(n)]; at += [a + (b - a) * u] * n
         f += [(i0 + i * n + j, i0 + i * n + (j + 1) % n, i0 + (i + 1) * n + (j + 1) % n, i0 + (i + 1) * n + j) for i in range(len(line) - 1) for j in range(n)]
     m = mat(name, base, .4, 0, .4); o = mesh(name, v, f, m, True); o.data.attributes.new('way', 'FLOAT', 'POINT').data.foreach_set('value', at); g = G(m.node_tree); p = principled(m); a = g.n('ShaderNodeAttribute', attribute_name='way').outputs['Fac']; fr = g.n('ShaderNodeValue').outputs[0]; fr.default_value = -9; x = g.math('SUBTRACT', fr, a)
-    hot = g.math('MULTIPLY', g.smooth(x, -.015, .03), g.math('SUBTRACT', 1, g.smooth(x, .06, tail))); g.put(p.inputs['Emission Color'], g.mix(hot, (1, .52, .10, 1), (1, .66, .16, 1))); g.put(p.inputs['Emission Strength'], g.math('MULTIPLY_ADD', hot, power, rest))
+    hot = g.math('MULTIPLY', g.smooth(x, -.015, .03), g.math('SUBTRACT', 1, g.smooth(x, .06, tail))); g.put(p.inputs['Emission Color'], g.mix(hot, (1, .52, .10, 1), (1, .46, .05, 1))); g.put(p.inputs['Emission Strength'], g.math('MULTIPLY_ADD', hot, power, rest))
     def k(f_, front): fr.default_value = front; fr.keyframe_insert('default_value', frame=f_)
     return o, k
 
@@ -141,7 +141,7 @@ class Heart:
             for j in range(9):
                 i = int(len(line) * (.38 + .62 * j / 8)) - 1; p = line[i]; t0 = .44 + .28 * i / len(line); up = rd.uniform(.012, .045) * (.5 + .5 * j / 8); q = p + V((side * (.018 + .012 * rd.random()), rd.uniform(-.012, .012), up)); h, nr, _, _ = s.tree.find_nearest(q); e = h - nr * .003 if nr else q; mid = (p + e) / 2 + V((side * .004, 0, -.008)); br = run([p, mid, e], t0, min(1, t0 + .30), .0008, .0003)
                 for _ in range(2): c = br[rd.randint(10, 18)]; e2 = c + V((rd.uniform(-.010, .012) * side, rd.uniform(-.006, .006), rd.uniform(.003, .016))); run([c, (c + e2) / 2 + V((0, 0, -.002)), e2], min(.95, t0 + .15), min(1, t0 + .34), .0004, .0002)
-        o, k = cords('wiring', T, power=5.5); s.add(o); s.way = T; return k
+        o, k = cords('wiring', T, power=4.); s.add(o); s.way = T; return k
 
 
 # ---------------------------------------------------------------- the other organs, all in heart space
