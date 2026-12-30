@@ -763,7 +763,7 @@
    "idea": "A quiet sky suddenly flashes, and everyone below thinks something impossible just happened overhead. The payoff is the rare natural event that made a whole region react at once.",
    "hook": "A night sky bursts white like a giant camera flash.",
    "subarea": "Entertaining history - natural phenomena",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -776,6 +776,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-30T05:07:24+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T05:28:52+00:00",
+     "status": "in_production",
+     "note": "video the-fireball-that-hit-a-parked-car"
     }
    ]
   },
