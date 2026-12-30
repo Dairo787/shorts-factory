@@ -58,6 +58,11 @@ From the ant video:
 - A captured floor can slope: `plant` in `antsize.py` fits a line through the lowest shoe points instead of one lift.
 - Water over a person ends under the chin only when the clothes are cut at the same height as the body (`coat`). Bubbles start above the head, never in front of the face.
 - The room picture `lythwood_lounge` is very orange: take colour out (`light` in `antsize.py`) and show it darker than it lights.
+- Captured feet hover or sink a little: `feet` in `antsize.py` puts each resting sole flat at height 0. Lay loose props down by their lowest point, not their centre.
+- Water made of metaballs (`Blobs`) flashes dark with motion blur: switch blur off for the water.
+- Shoe models can carry hidden socks that poke through the trousers, and insect models can carry their own mouthpart: look for hidden pieces before adding clothes or a straw.
+- A thick outline on letters throws spikes at sharp corners: build it from shifted copies of the letter.
+- Still open: a thick water coat over a person looks like ice, and it bends dark trousers into a round shape at the hand. Keep the hand away from the hips, or the coat thinner.
 
 ## Look settings (one place: `cinema/lib.py`)
 Cycles, AgX with medium-high contrast, light bloom, a trace of lens fringe, soft vignette, fine grain and one mild colour lift for the whole video (`grade` in `edit.py`), never a different grade per shot. Captions: Montserrat bold white, 1 to 3 words, below the middle. Voice loudest (about -15 LUFS), recorded CC0 effects only, no music.
@@ -93,5 +98,5 @@ A shot that fails is fixed and rendered again. Quality is never lowered to save 
 Everything heavy runs on free cloud machines, the final cut and its checks too (job `cut` in `cinema.yml`, since 30 December 2026);
 the MacBook only edits code. How a video is made from topic to finished file: `cinema/ROUTINE.md`. Any machine can render any frame, so a failed part is simply run again.
 Measured on the first video (980 frames, 864x1536, 32 samples, scaled up to 1080x1920): 154 seconds per frame on average, about 42 machine-hours,
-about 4.5 hours of waiting. Second video (955 frames, same size, inside the body): about 86 machine-hours including all tests and repairs, of which about 66 for the first full render. Free machines are sometimes stopped by GitHub in the middle of a part; `gather.sh` lists what is missing. Models with a licence that needs a
+about 4.5 hours of waiting. Second video (955 frames, same size, inside the body): about 86 machine-hours including all tests and repairs, of which about 66 for the first full render. Third video (1003 frames, tiny man on a table): about 55 machine-hours for the full render, the repair render of ten shots and the checks between them (first small stills not counted). Free machines are sometimes stopped by GitHub in the middle of a part; `gather.sh` lists what is missing. Models with a licence that needs a
 name (CC BY) are credited in the video description: see `credits.py`.
