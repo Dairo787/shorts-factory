@@ -29,36 +29,170 @@ def wet(name, color, rough=.28, sss=.25, coat=.6, bump=.35, scale=90, vary=.35):
     p.inputs['Subsurface Radius'].default_value = (1, .2, .1); return m
 
 
-def squeeze(o, plane, apex, axis_xy=(0, 0)):
-    """Give a heart mesh two shape keys: 'v' (lower chambers wring and pull up) and 'a' (upper chambers draw in).
-    plane, apex = heights of the valve level and of the tip in the mesh's own space."""
-    c = coords(o).astype(np.float64); o.shape_key_add(name='rest'); L = plane - apex; ax = np.array([*axis_xy, 0.]); s01 = lambda v: (lambda t: t * t * (3 - 2 * t))(np.clip(v, 0, 1))
-    w = s01((plane + .18 * L - c[:, 2]) / (.45 * L)); h = np.clip((c[:, 2] - apex) / L, 0, 1); r = c - ax; ang = math.radians(13) * w * (1 - h); k = 1 - .17 * w
-    v = c.copy(); v[:, 0] = ax[0] + (r[:, 0] * np.cos(ang) - r[:, 1] * np.sin(ang)) * k; v[:, 1] = ax[1] + (r[:, 0] * np.sin(ang) + r[:, 1] * np.cos(ang)) * k; v[:, 2] = c[:, 2] + .07 * L * w * (1 - h) - .035 * L * s01((c[:, 2] - plane + .35 * L) / (.35 * L)) * s01((plane + .6 * L - c[:, 2]) / (.4 * L))
-    wa = s01((c[:, 2] - plane + .05 * L) / (.15 * L)) * s01((plane + .55 * L - c[:, 2]) / (.25 * L)); a = c.copy(); a[:, :2] = ax[:2] + r[:, :2] * (1 - .07 * wa)[:, None]
-    for n, q in (('v', v), ('a', a)): kb = o.shape_key_add(name=n); kb.slider_max = 1.5; kb.data.foreach_set('co', q.astype(np.float32).ravel())
+def squeeze(o, base, apex):
+    """Give a mesh in heart space two shape keys: 'v' (lower chambers wring and pull up) and 'a' (upper chambers draw in).
+    base = middle of the valve level, apex = tip. It depends only on the place in space, so vessels, nerves and cells built on
+    the heart move with it exactly."""
+    ax = (V(apex) - V(base)); L = ax.length; R = np.array(ax.normalized().rotation_difference(V((0, 0, -1))).to_matrix()); c0 = coords(o).astype(np.float64); c = (c0 - np.array(base)) @ R.T; s01 = lambda v: (lambda t: t * t * (3 - 2 * t))(np.clip(v, 0, 1))
+    if not o.data.shape_keys: o.shape_key_add(name='rest')
+    r = np.hypot(c[:, 0], c[:, 1]); near = 1 - s01((r - .75 * L) / (.5 * L)); w = s01((.18 * L - c[:, 2]) / (.45 * L)) * near; h = np.clip((c[:, 2] + L) / L, 0, 1); ang = math.radians(12) * w * (1 - h); k = 1 - .16 * w
+    v = c.copy(); v[:, 0] = (c[:, 0] * np.cos(ang) - c[:, 1] * np.sin(ang)) * k; v[:, 1] = (c[:, 0] * np.sin(ang) + c[:, 1] * np.cos(ang)) * k; v[:, 2] += .08 * L * w * (1 - h) - .035 * L * s01((c[:, 2] + .35 * L) / (.35 * L)) * s01((.6 * L - c[:, 2]) / (.4 * L)) * near
+    wa = s01((c[:, 2] + .05 * L) / (.15 * L)) * s01((.62 * L - c[:, 2]) / (.25 * L)) * near; u = c.copy(); u[:, :2] *= (1 - .075 * wa)[:, None]
+    for n, q in (('v', v), ('a', u)): kb = o.shape_key_add(name=n); kb.slider_max = 1.5; kb.data.foreach_set('co', (q @ R + np.array(base)).astype(np.float32).ravel())
     return o
 
 
-def beat(o, f, t, beats, k=1.):
-    """Key the squeeze of a heart for frame f = time t: upper chambers first, lower chambers 0.13 s later."""
-    for n, d in (('v', 0), ('a', -.13)):
-        kb = o.data.shape_keys.key_blocks[n]; kb.value = k * pulse(t - d, beats); kb.keyframe_insert('value', frame=f)
+def cords(name, T, base=(.85, .55, .12), rest=.25, tail=.42, power=16):
+    """Soft cords with a signal that runs along them. T = [(points, way at start, way at end, radius at start, radius at end)].
+    Returns (mesh, key(f, front)); front = way reached so far."""
+    v, f, at = [], [], []
+    for line, a, b, w0, w1 in T:
+        n = 8; i0 = len(v)
+        for i, p in enumerate(line):
+            d = (line[min(i + 1, len(line) - 1)] - line[max(i - 1, 0)]).normalized(); x = d.orthogonal().normalized() if i == 0 else (x - d * x.dot(d)).normalized(); y = d.cross(x); u = i / (len(line) - 1); w = w0 + (w1 - w0) * u
+            v += [p + (x * math.cos(6.283 * j / n) + y * math.sin(6.283 * j / n)) * w for j in range(n)]; at += [a + (b - a) * u] * n
+        f += [(i0 + i * n + j, i0 + i * n + (j + 1) % n, i0 + (i + 1) * n + (j + 1) % n, i0 + (i + 1) * n + j) for i in range(len(line) - 1) for j in range(n)]
+    m = mat(name, base, .4, 0, .4); o = mesh(name, v, f, m, True); o.data.attributes.new('way', 'FLOAT', 'POINT').data.foreach_set('value', at); g = G(m.node_tree); p = principled(m); a = g.n('ShaderNodeAttribute', attribute_name='way').outputs['Fac']; fr = g.n('ShaderNodeValue').outputs[0]; fr.default_value = -9; x = g.math('SUBTRACT', fr, a)
+    hot = g.math('MULTIPLY', g.smooth(x, -.015, .03), g.math('SUBTRACT', 1, g.smooth(x, .06, tail))); g.put(p.inputs['Emission Color'], g.mix(hot, (1, .52, .10, 1), (1, .90, .55, 1))); g.put(p.inputs['Emission Strength'], g.math('MULTIPLY_ADD', hot, power, rest))
+    def k(f_, front): fr.default_value = front; fr.keyframe_insert('default_value', frame=f_)
+    return o, k
+
+
+def smooth_line(pts, k=12):
+    pts = [V(p) for p in pts]; P = [pts[0]] + pts + [pts[-1]]; out = []
+    for i in range(1, len(P) - 2):
+        for q in range(k): t = q / k; out.append(.5 * (2 * P[i] + (P[i + 1] - P[i - 1]) * t + (2 * P[i - 1] - 5 * P[i] + 4 * P[i + 1] - P[i + 2]) * t * t + (-P[i - 1] + 3 * P[i] - 3 * P[i + 1] + P[i + 2]) * t ** 3))
+    return out + [pts[-1]]
+
+
+class Heart:
+    """The life-size heart: textured model, wet film, beating shape keys. s.o is its handle (origin = middle of the heart, front -Y).
+    All positions below are metres in heart space; +x is the left side of the body, the right side of the picture."""
+    K = .155 / 305.1   # model units to metres: 15.5 cm with the cut vessels
+    def __init__(s, clear=0., bright=1.):
+        s.o = link(bpy.data.objects.new('heart', None)); s.parts = []; obs = glb('heart_e'); P = np.concatenate([coords(o) for o in obs]); mid = V((P.min(0) + P.max(0)) / 2); k = .155 / float(np.ptp(P[:, 2])); import bmesh
+        main = max(obs, key=lambda o: np.ptp(coords(o)[:, 2]))
+        for o in obs:
+            o.data.transform(Matrix.Scale(k, 4) @ Matrix.Translation(-mid)); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.00004); bm.to_mesh(o.data); bm.free()
+            at = o.data.attributes.get('custom_normal'); o.data.attributes.remove(at) if at else None; o.data.shade_smooth()
+        c = coords(main); low = c[c[:, 2] < c[:, 2].min() + .006].mean(0); s.apex = V(low); s.base = V((-.008, .004, -.010)); s.main = main; from mathutils.bvhtree import BVHTree
+        s.tree = BVHTree.FromPolygons([V(p) for p in c], [tuple(p.vertices) for p in main.data.polygons]); s.sa = s.front(-.040, .022); print('HEART', len(c), 'points, apex', [round(x, 3) for x in s.apex], 'pacemaker', [round(x, 3) for x in s.sa], flush=True)
+        s.mats = []
+        for o in obs:
+            s.add(o); d = o.modifiers.new('s', 'SUBSURF'); d.levels = 0; d.render_levels = 2 if o is main else 1
+            for sl in o.material_slots:
+                if sl.material and sl.material not in s.mats: s.mats.append(sl.material); s._wet(sl.material, clear, bright)
+    def front(s, x, z):
+        """Point of the heart's front surface seen from straight ahead at (x, z)."""
+        h = s.tree.ray_cast(V((x, -1, z)), V((0, 1, 0)))[0]; return h if h else s.tree.find_nearest(V((x, -.05, z)))[0]
+    def add(s, o): squeeze(o, s.base, s.apex); o.parent = s.o; o.matrix_parent_inverse = Matrix(); s.parts.append(o); return o
+    def _wet(s, m, clear, bright):
+        p = principled(m); g = G(m.node_tree); c = g.n('ShaderNodeTexCoord').outputs['Object']; b = p.inputs['Base Color']; src = b.links[0].from_socket if b.links else tuple(b.default_value)[:3]
+        n = g.noise(c, 130, 6, .6).outputs[0]; f = g.vmath('SCALE', src, scale=g.math('MULTIPLY_ADD', g.noise(c, 45, 4).outputs[0], .5, .72 * bright)); f = g.mix(.22, f, (.50, .045, .03, 1)); g.put(b, f)
+        old = p.inputs['Normal'].links[0].from_socket if p.inputs['Normal'].links else None; g.put(p.inputs['Normal'], g.bump(n, .35, .0012, old))
+        for k in ('Roughness', 'Metallic', 'Specular IOR Level'):
+            for l in list(p.inputs[k].links): m.node_tree.links.remove(l)
+        for k, v in (('Roughness', .38), ('Metallic', 0), ('Specular IOR Level', .45), ('Coat Weight', .55), ('Coat Roughness', .14), ('Subsurface Weight', .18), ('Subsurface Scale', .003)): p.inputs[k].default_value = v
+        p.inputs['Subsurface Radius'].default_value = (1, .25, .15)
+        if clear:   # glassy: the middle lets you look inside, the edges stay
+            lw = g.n('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .45; a = g.math('MULTIPLY_ADD', g.math('POWER', lw.outputs['Facing'], 1.6), .95 * clear, 1 - clear, clamp=True); g.put(p.inputs['Alpha'], a); p.inputs['Subsurface Weight'].default_value = 0
+    def glow(s, name='glow', at=None, r=.03, color=(1, .62, .18)):
+        """Light in the tissue around a point. Returns key(f, strength, radius factor)."""
+        at = at or s.sa; V_ = []
+        for m in s.mats:
+            p = principled(m); g = G(m.node_tree); c = g.n('ShaderNodeTexCoord').outputs['Object']; st, rr = g.n('ShaderNodeValue').outputs[0], g.n('ShaderNodeValue').outputs[0]; rr.default_value = 1; d = g.math('DIVIDE', g.vmath('DISTANCE', c, tuple(at)), g.math('MULTIPLY', rr, r)); e = g.math('EXPONENT', g.math('MULTIPLY', g.math('MULTIPLY', d, d), -2.2))
+            g.put(p.inputs['Emission Color'], (*color, 1)); g.put(p.inputs['Emission Strength'], g.math('MULTIPLY', e, st)); V_ += [(st, rr)]
+        def k(f, strength, rad=1.):
+            for a, b in V_:
+                for q, v in ((a, strength), (b, rad)): q.default_value = v; q.keyframe_insert('default_value', frame=f)
+        return k
+    def beat(s, f, t, beats, k=1.):
+        """Key the squeeze for frame f = time t: upper chambers first, lower chambers 0.13 s later."""
+        v, a = k * pulse(t, beats), k * pulse(t + .13, beats)
+        for o in s.parts:
+            for n, x in (('v', v), ('a', a)): kb = o.data.shape_keys.key_blocks[n]; kb.value = x; kb.keyframe_insert('value', frame=f)
+        return v
+    def cells(s, n=80, r=(.0075, .0125), seed=2):
+        """The pacemaker cells: small spindles half sunk in the wall of the upper right chamber. Returns the mesh, with its own light."""
+        rd = random.Random(seed); v, f = [], []; ax = V((.35, 0, 1)).normalized(); N1, N2 = 10, 8; pts = []
+        for _ in range(4000):
+            a, d = rd.random() * 6.283, math.sqrt(rd.random()); q = s.sa + V((r[0] * d * math.cos(a), 0, r[1] * d * math.sin(a))); q = s.front(q.x, q.z)
+            if all((q - p).length > .00185 for p in pts): pts.append(q)
+            if len(pts) >= n: break
+        for q in pts:
+            nr = s.tree.find_nearest(q)[1]; nr = nr if nr.y < 0 else -nr; t = (ax + V((rd.gauss(0, .25), 0, rd.gauss(0, .2)))); t = (t - nr * t.dot(nr)).normalized(); b = nr.cross(t); L, W = rd.uniform(.0019, .0027), rd.uniform(.0007, .00095); i0 = len(v)
+            for i in range(N2 + 1):
+                u = -1 + 2 * i / N2; w = W * (1 - u * u) ** .75 + .00012
+                for j in range(N1): a = 6.283 * j / N1; v.append(q + nr * .0003 + t * u * L + (b * math.cos(a) + nr * math.sin(a)) * w)
+            f += [(i0 + i * N1 + j, i0 + i * N1 + (j + 1) % N1, i0 + (i + 1) * N1 + (j + 1) % N1, i0 + (i + 1) * N1 + j) for i in range(N2) for j in range(N1)]
+        s.cm = wet('pacemaker cells', (1, .50, .08), .3, .3, .6, .2, 300); p = principled(s.cm); p.inputs['Emission Color'].default_value = (1, .60, .14, 1); o = s.add(mesh('pacemaker cells', v, f, s.cm, True))
+        def k(fr, e): q = principled(s.cm).inputs['Emission Strength']; q.default_value = e; q.keyframe_insert('default_value', frame=fr)
+        return o, k
+    def wiring(s):
+        """The heart's own wires, inside the walls: from the pacemaker cells to the middle, down between the lower chambers, around the
+        tip and up the outer walls. Returns key(f, front): front = how far the signal got (0 start, 1 everywhere)."""
+        sa, ap = s.sa, s.apex; inn = lambda x, z, d: s.front(x, z) + V((0, d, 0)); av = V((-.006, -.006, -.012)); hi = V((.004, -.008, -.024)); T = []
+        def run(pts, a, b, w0, w1):   # smooth line through pts, reached between a and b
+            out = smooth_line(pts); T.append((out, a, b, w0, w1)); return out
+        for x, z in ((-.030, .010), (-.022, .020), (-.036, -.004)): run([sa + V((0, .003, 0)), inn(x, z, .006), av], 0, .30, .0011, .0009)
+        run([sa + V((0, .003, 0)), inn(-.020, .030, .008), inn(.012, .034, .012), inn(.030, .026, .010)], .02, .30, .0009, .0005); run([av, hi], .34, .44, .0016, .0016)
+        m = lambda t, x, d: hi.lerp(ap, t) + V((x, d, 0)); left = run([hi, m(.35, .006, -.004), m(.70, .006, -.002), m(.93, .000, .003)], .44, .72, .0014, .0010); right = run([hi, m(.30, -.008, -.010), m(.62, -.012, -.010), m(.88, -.008, -.004)], .44, .72, .0013, .0010); rd = random.Random(5)
+        for line, side in ((left, 1), (right, -1)):
+            for j in range(9):
+                i = int(len(line) * (.38 + .62 * j / 8)) - 1; p = line[i]; t0 = .44 + .28 * i / len(line); up = rd.uniform(.012, .045) * (.5 + .5 * j / 8); q = p + V((side * (.018 + .012 * rd.random()), rd.uniform(-.012, .012), up)); h, nr, _, _ = s.tree.find_nearest(q); e = h - nr * .003 if nr else q; mid = (p + e) / 2 + V((side * .004, 0, -.008)); br = run([p, mid, e], t0, min(1, t0 + .30), .0008, .0003)
+                for _ in range(2): c = br[rd.randint(10, 18)]; e2 = c + V((rd.uniform(-.010, .012) * side, rd.uniform(-.006, .006), rd.uniform(.003, .016))); run([c, (c + e2) / 2 + V((0, 0, -.002)), e2], min(.95, t0 + .15), min(1, t0 + .34), .0004, .0002)
+        o, k = cords('wiring', T); s.add(o); s.way = T; return k
+
+
+# ---------------------------------------------------------------- the other organs, all in heart space
+def fit(o, w, d, h, at, turn=0):
+    """Scale a mesh to width, depth, height (metres) and put its middle at a place."""
+    if turn: o.data.transform(Matrix.Rotation(math.radians(turn), 4, 'Z'))
+    c = coords(o); lo, hi = c.min(0), c.max(0); S = [a / max(b, 1e-6) for a, b in zip((w, d, h), hi - lo)]; o.data.transform(Matrix.Translation(at) @ Matrix.Diagonal((*S, 1)) @ Matrix.Translation(-V((lo + hi) / 2))); return o
+
+
+def plain(name, drop='^$'):
+    o = join(glb(name, drop), name); o.data.materials.clear(); at = o.data.attributes.get('custom_normal'); o.data.attributes.remove(at) if at else None; o.data.shade_smooth(); return o
+
+
+def ribs(w=.285, d=.205, h=.36, at=(0, .040, -.005), gap=(.078, .092), fade=.94):
+    """Rib cage around the heart; the front turns to glass where it would hide the heart (gap = half width and height)."""
+    o = fit(plain('ribs_a'), w, d, h, at); m = wet('bone', (.78, .69, .54), .5, .15, .15, .4, 60, .22); o.data.materials.append(m); g = G(m.node_tree); p = principled(m); p.inputs['Subsurface Radius'].default_value = (1, .7, .45); c = g.n('ShaderNodeTexCoord').outputs['Object']; x = g.n('ShaderNodeSeparateXYZ'); g.put(x.inputs[0], c)
+    if gap: r = g.vmath('LENGTH', g.vmath('DIVIDE', g.vmath('MULTIPLY', c, (1, 0, 1)), (gap[0], 1, gap[1]))); k = g.math('MULTIPLY', g.math('SUBTRACT', 1, g.smooth(r, .82, 1.06)), g.math('SUBTRACT', 1, g.smooth(x.outputs[1], .0, .03))); g.put(p.inputs['Alpha'], g.math('SUBTRACT', 1, g.math('MULTIPLY', k, fade)))
+    return o
+
+
+def lungs(w=.255, d=.165, h=.255, at=(0, .040, .012)):
+    o = fit(plain('lungs_a'), w, d, h, at); m = wet('lung', (.66, .27, .24), .42, .3, .35, .5, 70, .3); o.data.materials.append(m); g = G(m.node_tree); p = principled(m); c = g.n('ShaderNodeTexCoord').outputs['Object']; vo = g.n('ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE'); vo.inputs['Scale'].default_value = 120; g.put(vo.inputs[0], c); src = p.inputs['Base Color'].links[0].from_socket
+    g.put(p.inputs['Base Color'], g.mix(g.math('MULTIPLY', g.math('SUBTRACT', 1, g.smooth(vo.outputs[0], 0, .10)), .35), src, (.38, .10, .09, 1))); return o   # fine net between the lung lobules
+
+
+def brain(at, w=.135, d=.165, h=.135):
+    o = fit(plain('brain_b'), w, d, h, at, 180); o.data.materials.append(wet('brain', (.80, .47, .42), .36, .3, .5, .3, 60, .18)); return o
+
+
+def nerve(name, pts, r=.0016, m=None, res=14):
+    """A nerve or any soft cord through pts; r may be a list."""
+    c = bpy.data.curves.new(name, 'CURVE'); c.dimensions = '3D'; c.bevel_depth = 1; c.bevel_resolution = 4; c.resolution_u = res; sp = c.splines.new('NURBS'); sp.points.add(len(pts) - 1); sp.use_endpoint_u = True; sp.order_u = 4; R = r if isinstance(r, (list, tuple)) else [r] * len(pts)
+    for q, p, x in zip(sp.points, pts, R): q.co = (*V(p), 1); q.radius = x
+    if m: c.materials.append(m)
+    return link(bpy.data.objects.new(name, c))
 
 
 # ---------------------------------------------------------------- see-through skin
 class Window:
     """Makes skin and clothes of a person see-through in egg-shaped zones that travel with a bone. The far side of the body shows as
-    dark tissue. zones = [(centre in standing body space, (rx, ry, rz))]. s.o is an empty at the first centre: parent organs to it."""
-    def __init__(s, P, bone, zones, rim=(.55, .8, 1.), glow=.5):
-        s.P, s.emp = P, []; B = P.rig.data.bones[bone]; sc = P.rig.scale.x
-        for c, r in zones:
+    dark tissue. zones = [(bone, centre in standing body space, (rx, ry, rz))]. s.o is an empty at the first centre: parent organs to it."""
+    def __init__(s, P, zones, rim=(.55, .8, 1.), glow=.5):
+        s.P, s.emp = P, []; sc = P.rig.scale.x
+        for bone, c, r in zones:
+            B = P.rig.data.bones[bone]
             e = link(bpy.data.objects.new('window', None)); e.parent = P.rig; e.parent_type = 'BONE'; e.parent_bone = bone
             M = (B.matrix_local @ Matrix.Translation((0, B.length, 0))).inverted() @ Matrix.Translation(V(c) / sc) @ Matrix.Scale(1 / sc, 4); e.matrix_basis = M;   # children of a bone sit at its tail
             s.emp.append((e, r))
         s.o = s.emp[0][0]; done = set()
         for o in P.parts:
-            if o.type != 'MESH': continue
+            if o.type != 'MESH' or not (o is P.body or re.search('tank|shirt|gown', o.name)): continue
             for sl in o.material_slots:
                 m = sl.material
                 if m and m.name not in done and principled(m): done.add(m.name); s._cut(m, rim, glow)
@@ -79,10 +213,10 @@ class Window:
 # ---------------------------------------------------------------- blood
 def red_cell(name='rbc', r=1.):
     """One red blood cell: a round disc with a dent in both sides."""
-    R, S = 40, 14; v, f = [(0, 0, .16 * r)], []
-    prof = [(x, .5 * math.sqrt(max(1 - x * x, 0)) * (.207 + 2.003 * x * x - 1.123 * x ** 4) * 1.55) for x in [math.sin(math.pi / 2 * (i + 1) / S) for i in range(S)]]; ring = [(x, z) for x, z in prof] + [(x, -z) for x, z in prof[-2::-1]]
+    R, S = 40, 14; v, f = [(0, 0, .115 * r)], []
+    prof = [(x, .5 * math.sqrt(max(1 - x * x, 0)) * (.207 + 2.003 * x * x - 1.123 * x ** 4) * 1.12) for x in [math.sin(math.pi / 2 * (i + 1) / S) for i in range(S)]]; ring = [(x, z) for x, z in prof] + [(x, -z) for x, z in prof[-2::-1]]
     for x, z in ring: v += [(x * r * math.cos(2 * math.pi * j / R), x * r * math.sin(2 * math.pi * j / R), z * r) for j in range(R)]
-    v.append((0, 0, -.16 * r)); n = len(ring)
+    v.append((0, 0, -.115 * r)); n = len(ring)
     f += [(0, 1 + j, 1 + (j + 1) % R) for j in range(R)] + [(1 + i * R + j, 1 + (i + 1) * R + j, 1 + (i + 1) * R + (j + 1) % R, 1 + i * R + (j + 1) % R) for i in range(n - 1) for j in range(R)] + [(len(v) - 1, 1 + (n - 1) * R + (j + 1) % R, 1 + (n - 1) * R + j) for j in range(R)]
     m = mat('blood cell', (.42, .010, .008), .34); p = principled(m); p.inputs['Subsurface Weight'].default_value = .5; p.inputs['Subsurface Radius'].default_value = (1, .12, .06); p.inputs['Subsurface Scale'].default_value = .35 * r; p.inputs['Coat Weight'].default_value = .35
     return mesh(name, v, f, m, True)
@@ -100,24 +234,26 @@ def vessel(R=1., L=26., bend=.0, m=None):
 
 
 # ---------------------------------------------------------------- pacemaker cells
-def cell_net(seed=4, n=26, spread=(1.5, .55, 1.9), size=.27):
-    """A cluster of spindle-shaped cells joined by thin arms, as one soft skin. Returns (skin, nuclei, centres)."""
-    r = random.Random(seed); C = [V((0, 0, 0))]
+def cell_net(seed=4, n=26, spread=(1.5, .55, 1.9), size=.27, voxel=.028):
+    """A cluster of spindle-shaped cells joined by thin arms, fused into one soft skin. Returns (skin, nuclei, centres)."""
+    r = random.Random(seed); C = [V((0, 0, 0))]; v, f = [], []
     for _ in range(4000):
         p = V([r.uniform(-a, a) for a in spread])
-        if all((p - q).length > size * 2.05 for q in C): C.append(p)
+        if all(((p - q) * 1).length > size * 2.7 for q in C): C.append(p)
         if len(C) >= n: break
-    B = []; tubes = []; ball = lambda p, q: B.append((p, q))
+    def hose(line, rad, k=14):
+        i0 = len(v)
+        for i, p in enumerate(line):
+            d = (line[min(i + 1, len(line) - 1)] - line[max(i - 1, 0)]).normalized(); x = d.orthogonal().normalized(); y = d.cross(x); v.extend(p + (x * math.cos(6.283 * j / k) + y * math.sin(6.283 * j / k)) * rad(i / (len(line) - 1)) for j in range(k))
+        f.extend((i0 + i * k + j, i0 + i * k + (j + 1) % k, i0 + (i + 1) * k + (j + 1) % k, i0 + (i + 1) * k + j) for i in range(len(line) - 1) for j in range(k)); f.append(tuple(range(i0, i0 + k))[::-1]); f.append(tuple(range(i0 + (len(line) - 1) * k, i0 + len(line) * k)))
+    bend = lambda c, i, t: V((noise.noise(c * 3 + V((t * 1.7, 0, i))), noise.noise(c * 3 + V((0, t * 1.7, i))), noise.noise(c * 3 + V((i, 0, t * 1.7)))))
     for i, c in enumerate(C):
-        near = sorted((q for q in C if q is not c), key=lambda q: (q - c).length)[:3]; d = (near[0] - c).normalized()
-        for k in range(-7, 8): t = k / 7; ball(c + d * t * size * 1.15 + V((0, 0, .03 * math.sin(t * 4 + i))), size * (.60 * (1 - t * t) ** .75 + .13))
+        near = sorted((q for q in C if q is not c), key=lambda q: (q - c).length)[:4]; d = (near[0] - c).normalized(); W = size * r.uniform(.46, .60); L = size * r.uniform(1.35, 1.7)
+        hose([c + d * L * (2 * k / 20 - 1) + bend(c, i, k / 9) * .05 for k in range(21)], lambda u, W=W: W * max(1 - (2 * u - 1) ** 2, 0) ** .7 * (1 + .10 * math.sin(u * 9 + i)) + .022)   # the body of the cell
         for q in near:
-            for k in range(1, 18): t = k / 18; w = V((noise.noise(c * 3 + V((t * 2, 0, i))), noise.noise(c * 3 + V((0, t * 2, i))), noise.noise(c * 3 + V((i, 0, t * 2))))) * .16 * math.sin(t * math.pi); ball(c.lerp(q, t) + w, size * (.10 + .16 * (2 * t - 1) ** 4))
-    mb = bpy.data.metaballs.new('cells'); mb.resolution = .055; mb.render_resolution = .055; mb.threshold = .45
-    for p, q in B: e = mb.elements.new(); e.co = p; e.radius = q * 1.75
-    o = link(bpy.data.objects.new('cells', mb)); bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o); o = link(bpy.data.objects.new('cells', me)); me.shade_smooth()
-    nu = []
-    for i, c in enumerate(C): bpy.ops.mesh.primitive_uv_sphere_add(radius=size * .27, location=c, segments=24, ring_count=14); s = bpy.context.object; s.scale = 1, 1, 1.35; s.rotation_euler = i, i * 2, 0; s.data.shade_smooth(); nu.append(s)
+            if (q - c).length < size * 6: hose([c.lerp(q, k / 24) + bend(c, i, k / 12) * .30 * math.sin(k / 24 * math.pi) for k in range(25)], lambda u: size * (.085 + .26 * abs(2 * u - 1) ** 5))
+    o = mesh('cells', v, f); m = o.modifiers.new('r', 'REMESH'); m.mode = 'VOXEL'; m.voxel_size = voxel; q = o.modifiers.new('s', 'SMOOTH'); q.iterations = 9; q.factor = .5; me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o); o = link(bpy.data.objects.new('cells', me)); me.materials.clear(); me.shade_smooth(); nu = []
+    for i, c in enumerate(C): bpy.ops.mesh.primitive_uv_sphere_add(radius=size * .24, location=c, segments=24, ring_count=14); s = bpy.context.object; s.scale = 1, 1, 1.35; s.rotation_euler = i, i * 2, 0; s.data.shade_smooth(); s.data.materials.clear(); nu.append(s)
     return o, nu, C
 
 
