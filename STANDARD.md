@@ -27,6 +27,8 @@ The owner judges consistency through the whole video, not the best frame.
 8. **Labels are sized by picture width** (`at_cam`), 60 to 80 percent for one key term, in the top quarter, never on the organ it names.
 9. **An operation is clean:** cloth, opening, organ, instrument. No blood, no cut edges of the body.
 10. **Cloth over people is real cloth,** settled once by `drape.py` and loaded by the shot.
+11. **Two organs far apart (brain and heart): glass body, not several openings.** `see_through(ghost=.10, ...)` turns the whole skin to glass with a bright edge. It needs a dark scene behind it. Take out what looks strange through glass (`no_mouth`), and let long cords run on until something hides their end.
+12. **The same inside everywhere.** An operation shows the same lungs and chest wall as the close-ups, never a coloured bowl.
 
 ## Mistakes already made once
 | Seen | Cause | Rule |
@@ -40,6 +42,10 @@ The owner judges consistency through the whole video, not the best frame.
 | Organs behind the see-through chest were black | the back of the skin stopped the light | see inside-the-body rule 4 |
 | Bed frame visible through the bed | the scanned mattress was an empty shell | own sheet with creases, pressed down by the body |
 | Sky burnt out at dawn and night | sky pictures come at any brightness | measure the sky and scale it to a known level |
+| Shorts looked like rock, then like paint | the model carried a relief of one metre; without it nothing was left | `jersey`: folds, knit, seam and waistband of our own |
+| Heart flashed white on every beat | glow and lamp too strong together | judge a glow at its peak frame, not at the average frame |
+| Row of beads beside the heart | ringed airways of the lung model | `lungs` leaves the airways out |
+| Cut nerves hung in the air | their far ends stopped at the opening | cords end under cloth or behind an organ |
 | Clothes looked cheap | puffy sleeves, jagged pack | fitted sport clothes; stuffed, rounded packs with straps |
 
 ## Look settings (one place: `cinema/lib.py`)
@@ -62,7 +68,7 @@ A shot that fails is fixed and rendered again. Quality is never lowered to save 
 |---|---|
 | People, sport, daily life | `Person` + captured motion, `flutter` for wind, `aim` for held poses such as skydiving |
 | Human body | anatomical models skinned to our bones (`muscle.py`), same motion, same place as the living person |
-| Inside the body | `body.py`: beating `Heart`, ribs, lungs, brain, `cords` (nerve signal), `Window` (see-through chest on any posed person), blood cells, artery, cell net |
+| Inside the body | `body.py`: beating `Heart`, ribs, lungs, brain, `cords` (nerve signal), `Window` (see-through chest or whole glass body on any posed person), blood cells, artery, cell net |
 | Bedroom, hospital, operation | `heart.py`: `bedroom`, `h10` (bed, monitor), `h9` (surgical cloth, scissors); cloth from `drape.py` |
 | Vehicles, crashes, braking | `cars.py` prepares a car once; `brake`, `Puffs`, `skids`, `debris` |
 | Roads, tracks, fields, sky | `world.highway`, `world.track`, `meadow`, `fields`; every set takes a seed so two videos never match |
