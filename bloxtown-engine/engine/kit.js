@@ -52,7 +52,7 @@ const VERB = {
   slump: { pose: (x) => mixPose(POSE.stand, POSE.slump, smooth(0, .5, x)), face: 'sad', snd: [['cloth', .1, -19]] },
   proud: { pose: () => POSE.proud, face: 'smile' }, crossed: { pose: () => POSE.crossed, face: 'determined' },
   angry: { pose: (x) => ({ aRx: -.35, aLx: -.35, eR: -1.9, eL: -1.9, aRz: -.3, aLz: .3, wx: .14, nx: -.06 + sn(x, 13) * .04 }), face: 'determined', snd: [['thud', .12, -16]] },
-  think: { pose: (x) => ({ aRx: -.95, eR: -2.15, aRz: .28, aLx: -.3, eL: -1.4, aLz: -.3, nx: .08, ny: sn(x, 1.6) * .2 }), face: 'hopeful' },
+  think: { pose: (x) => ({ aRx: -.95, eR: -1.7, aRz: .28, aLx: -.3, eL: -1.4, aLz: -.3, nx: .08, ny: sn(x, 1.6) * .2 }), face: 'hopeful' },
   nod: { pose: (x) => ({ ...POSE.stand, nx: .12 + sn(x, 9) * .22 }), face: 'smile' }, no: { pose: (x) => ({ ...POSE.stand, ny: sn(x, 9) * .5 }), face: 'worried' },
   phone: { pose: () => ({ aRx: -.95, aRz: .22, eR: -1.55, aLz: .1, eL: -.15, nx: .34 }), hold: 'phone', snd: [['tap', .25, -18], ['tap', .5, -19]] },
   read: { pose: () => ({ aRx: -1.0, aLx: -1.0, eR: -1.1, eL: -1.1, aRz: .28, aLz: -.28, nx: .3 }), hold: 'book', both: 1, snd: [['paper', .15, -18]] },
@@ -281,7 +281,7 @@ function board(set, spec) {
 function plan(sh, spec, i, dur) {
   const v = VERB[spec.verb ?? 'stand'], h = spec.who, sc = h.actor.L.scale * (spec.size ?? 1), a = where(sh.pl, spec.at), b = v.move ? where(sh.pl, spec.to ?? spec.at) : a;
   const delay = spec.delay ?? 0, D = Math.hypot(b.x - a.x, b.z - a.z), span = v.move ? clamp(spec.secs ?? Math.min(D / v.move, dur - delay), .2, dur) : 0;
-  return { spec, v, h, sc, a: { ...a }, b: { ...b }, delay, D, span, i, wide: ['dance', 'cheer', 'wave', 'jump'].includes(spec.verb), sit: !!v.sit, lie: !!v.lie, y: spec.y ?? (v.sit || v.lie ? a.y : 0) };
+  return { spec, v, h, sc, a: { ...a }, b: { ...b }, delay, D, span, i, wide: spec.verb === 'dance' ? 2 : ['cheer', 'wave', 'jump'].includes(spec.verb) ? 1.55 : 1, sit: !!v.sit, lie: !!v.lie, y: spec.y ?? (v.sit || v.lie ? a.y : 0) };
 }
 const posAt = (p, t, t0) => { const k = p.v.move ? clamp((t - t0 - p.delay) / p.span, 0, 1) : 0; return { x: lerp(p.a.x, p.b.x, k), z: lerp(p.a.z, p.b.z, k), y: p.y, k }; };
 const headY = (p) => p.y + p.sc * (p.sit ? 3.55 : p.v === VERB.hide ? 3.3 : 4.7);

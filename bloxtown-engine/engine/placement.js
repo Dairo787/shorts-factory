@@ -39,7 +39,8 @@ export const platform = (s) => s.h <= 2.4 && s.w >= 4;
 // the free spot nearest to where the story put it, sideways before nearer or further
 const OFF = [];
 for (let i = -25; i <= 25; i++) for (let j = -10; j <= 15; j++) OFF.push([i * .4, j * .4]);
-OFF.sort((a, b) => Math.abs(a[0]) + 1.6 * Math.abs(a[1]) - Math.abs(b[0]) - 1.6 * Math.abs(b[1]));
+const cost = ([x, z]) => Math.abs(x) + 1.6 * Math.abs(z) + Math.max(0, z);   // towards the lens last: it hides signs
+OFF.sort((a, b) => cost(a) - cost(b));
 // items in order of who stays put: { body(dx, dz) -> boxes against earlier items, core(dx, dz) -> boxes against furniture }
 export function settle(pl, items) {
   const placed = [], furn = furniture(pl).map((f) => f.b);
@@ -53,8 +54,11 @@ export const thingBoxes = (s, x, y, z, k = 1) => (dx, dz) => s.parts.map((b) => 
 export function personBoxes(p, half) {   // p: a plan; half = [x, z] half sizes for a standing person (times scale)
   const points = p.v.move ? [0, .2, .4, .6, .8, 1] : [0];
   return (dx, dz) => points.map((k) => { const x = p.a.x + (p.b.x - p.a.x) * k + dx, z = p.a.z + (p.b.z - p.a.z) * k + dz;
-    if (p.lie) return { x0: x - 3 * p.sc, x1: x + 2.6 * p.sc, y0: p.y + .2, y1: p.y + 1.6, z0: z - p.sc, z1: z + p.sc };
-    const hx = (p.sit ? 1.5 : p.wide ? half[0] * 1.55 : half[0]) * p.sc, hz = (p.sit ? 1.2 : half[1]) * p.sc;
+    if (p.lie) return { x0: x - 3 * p.sc, x1: x + 2.6 * p.sc, y0: p.y + .2, y1: p.y + 1.6, z0: z - 2 * p.sc, z1: z + 2 * p.sc };
+    let hx = (p.sit ? 1.5 : half[0] * p.wide) * p.sc, hz = (p.sit ? 1.2 : p.wide > 1 ? 1.3 : half[1]) * p.sc;
+    if (p.v.move && p.D > .1) {   // a walker faces where it goes: its width lies across the path, its stride along it
+      const ux = Math.abs(p.b.x - p.a.x) / p.D, uz = Math.abs(p.b.z - p.a.z) / p.D;
+      hx = (1.2 * ux + 2 * uz) * p.sc; hz = (1.2 * uz + 2 * ux) * p.sc; }
     return { x0: x - hx, x1: x + hx, y0: p.y + .3, y1: p.y + (p.sit ? 4 : 5.2) * p.sc, z0: z - hz, z1: z + hz }; });
 }
 // a small stand under a thing the story put up in the air
