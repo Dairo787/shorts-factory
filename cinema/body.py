@@ -79,7 +79,7 @@ class Heart:
         s.tree = BVHTree.FromPolygons([V(p) for p in c], [tuple(p.vertices) for p in main.data.polygons]); s.sa = s.front(-.040, .022); print('HEART', len(c), 'points, apex', [round(x, 3) for x in s.apex], 'pacemaker', [round(x, 3) for x in s.sa], flush=True)
         s.mats = []
         for o in obs:
-            s.add(o); d = o.modifiers.new('s', 'SUBSURF'); d.levels = 0; d.render_levels = 2 if o is main else 1
+            s.add(o); n = len(o.data.polygons); d = o.modifiers.new('s', 'SUBSURF'); d.levels = 0; d.render_levels = max(0, min(2, int(math.log(max(400000 / n, 1), 4))))
             for sl in o.material_slots:
                 if sl.material and sl.material not in s.mats: s.mats.append(sl.material); s._wet(sl.material, clear, bright)
     def front(s, x, z):
@@ -155,10 +155,10 @@ def plain(name, drop='^$'):
     o = join(glb(name, drop), name); o.data.materials.clear(); at = o.data.attributes.get('custom_normal'); o.data.attributes.remove(at) if at else None; o.data.shade_smooth(); return o
 
 
-def weld(o, levels=2):
-    """Join split edges and round the coarse faces of a scanned organ."""
+def weld(o, dist=.00025):
+    """Join split edges, so that shading and rounding run over the whole organ."""
     import bmesh
-    bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.00025); bm.to_mesh(o.data); bm.free(); o.data.shade_smooth(); s = o.modifiers.new('s', 'SUBSURF'); s.levels = 0; s.render_levels = levels; return o
+    at = o.data.attributes.get('custom_normal'); o.data.attributes.remove(at) if at else None; bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=dist); bm.to_mesh(o.data); bm.free(); o.data.shade_smooth(); return o
 
 
 def wall(r=(.215, .15, .30), at=(0, .02, -.01)):
@@ -172,18 +172,21 @@ def wall(r=(.215, .15, .30), at=(0, .02, -.01)):
 
 def ribs(w=.285, d=.205, h=.36, at=(0, .040, -.005), gap=(.078, .092), fade=.94):
     """Rib cage around the heart; the front turns to glass where it would hide the heart (gap = half width and height)."""
-    o = weld(fit(plain('ribs_a'), w, d, h, at), 1); m = wet('bone', (.52, .40, .26), .55, .12, .10, .6, 60, .35); o.data.materials.append(m); g = G(m.node_tree); p = principled(m); p.inputs['Subsurface Radius'].default_value = (1, .7, .45); c = g.n('ShaderNodeTexCoord').outputs['Object']; x = g.n('ShaderNodeSeparateXYZ'); g.put(x.inputs[0], c)
+    o = weld(fit(plain('ribs_a'), w, d, h, at)); m = wet('bone', (.52, .40, .26), .55, .12, .10, .6, 60, .35); o.data.materials.append(m); g = G(m.node_tree); p = principled(m); p.inputs['Subsurface Radius'].default_value = (1, .7, .45); c = g.n('ShaderNodeTexCoord').outputs['Object']; x = g.n('ShaderNodeSeparateXYZ'); g.put(x.inputs[0], c)
     if gap: r = g.vmath('LENGTH', g.vmath('DIVIDE', g.vmath('MULTIPLY', c, (1, 0, 1)), (gap[0], 1, gap[1]))); k = g.math('MULTIPLY', g.math('SUBTRACT', 1, g.smooth(r, .82, 1.06)), g.math('SUBTRACT', 1, g.smooth(x.outputs[1], .0, .03))); g.put(p.inputs['Alpha'], g.math('SUBTRACT', 1, g.math('MULTIPLY', k, fade)))
     return o
 
 
 def lungs(w=.255, d=.165, h=.255, at=(0, .040, .012)):
-    o = weld(fit(plain('lungs_a'), w, d, h, at)); m = wet('lung', (.46, .115, .10), .46, .3, .25, .6, 90, .5); o.data.materials.append(m); g = G(m.node_tree); p = principled(m); c = g.n('ShaderNodeTexCoord').outputs['Object']; vo = g.n('ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE'); vo.inputs['Scale'].default_value = 210; g.put(vo.inputs[0], c); src = p.inputs['Base Color'].links[0].from_socket
+    obs = glb('lungs_a')
+    for x in obs:   # the two big lobes are coarse, the airways inside are not: round only the lobes
+        if len(x.data.polygons) < 9000: weld(x, .001); s_ = x.modifiers.new('s', 'SUBSURF'); s_.levels = 2; x.data = bpy.data.meshes.new_from_object(x.evaluated_get((bpy.context.view_layer.update(), bpy.context.evaluated_depsgraph_get())[1])); x.modifiers.clear()
+    o = join(obs, 'lungs_a'); o.data.materials.clear(); o.data.shade_smooth(); fit(o, w, d, h, at); print('LUNGS', len(o.data.polygons), flush=True); m = wet('lung', (.46, .115, .10), .46, .3, .25, .6, 90, .5); o.data.materials.append(m); g = G(m.node_tree); p = principled(m); c = g.n('ShaderNodeTexCoord').outputs['Object']; vo = g.n('ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE'); vo.inputs['Scale'].default_value = 210; g.put(vo.inputs[0], c); src = p.inputs['Base Color'].links[0].from_socket
     g.put(p.inputs['Base Color'], g.mix(g.math('MULTIPLY', g.math('SUBTRACT', 1, g.smooth(vo.outputs[0], 0, .13)), .30), src, (.20, .030, .030, 1))); return o   # fine net between the lung lobules
 
 
 def brain(at, w=.135, d=.165, h=.135):
-    o = weld(fit(plain('brain_b'), w, d, h, at, 180), 1); o.data.materials.append(wet('brain', (.80, .47, .42), .36, .3, .5, .3, 60, .18)); return o
+    o = weld(fit(plain('brain_b'), w, d, h, at, 180)); o.data.materials.append(wet('brain', (.80, .47, .42), .36, .3, .5, .3, 60, .18)); return o
 
 
 def nerve(name, pts, r=.0016, m=None, res=14):
