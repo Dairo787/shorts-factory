@@ -36,6 +36,19 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 # ---------------------------------------------------------------- people with a see-through chest
+def jersey(o):
+    """Shorts seen from close by: soft folds, a fine knit and an elastic waistband instead of the coarse relief of the model."""
+    for m in [sl.material for sl in o.material_slots if sl.material and not sl.material.get('jersey')]:
+        m['jersey'] = 1; p = principled(m); g = G(m.node_tree)
+        for n in list(m.node_tree.nodes):
+            if n.type == 'DISPLACEMENT': n.inputs['Scale'].default_value = 0   # this one made the cloth look like rock
+        c = g.n('ShaderNodeTexCoord').outputs['Generated']; z = g.n('ShaderNodeSeparateXYZ'); g.put(z.inputs[0], c); band = g.smooth(z.outputs[2], .922, .930); seam = g.math('SUBTRACT', 1, g.smooth(g.math('ABSOLUTE', g.math('SUBTRACT', z.outputs[2], .926)), .002, .008))
+        fold = g.noise(g.vmath('MULTIPLY', c, (7, 4, 3)), 1.6, 3, .55, .6).outputs[0]; knit = g.noise(g.vmath('MULTIPLY', c, (1.9, 1.1, 1)), 260, 3, .6).outputs[0]; rib = g.math('MULTIPLY', band, g.math('SINE', g.math('MULTIPLY', z.outputs[2], 900)))
+        nr = g.bump(fold, .75, .012); nr = g.bump(knit, .5, .0007, nr); nr = g.bump(g.math('SUBTRACT', g.math('MULTIPLY', rib, .3), seam), .8, .0012, nr); g.put(p.inputs['Normal'], nr)
+        i = p.inputs['Base Color']; src = i.links[0].from_socket if i.links else tuple(i.default_value)[:3]; k = g.math('MULTIPLY', g.math('MULTIPLY_ADD', knit, .7, .65), g.math('MULTIPLY_ADD', fold, .5, .75)); k = g.math('MULTIPLY', k, g.math('SUBTRACT', 1, g.math('MULTIPLY', seam, .5))); g.put(i, g.vmath('SCALE', src, scale=g.math('MULTIPLY', k, g.math('MULTIPLY_ADD', band, .45, 1))))
+        p.inputs['Roughness'].default_value = .85; p.inputs['Sheen Weight'].default_value = .2
+
+
 def chest(P):
     """Measure the rib cage of a person in the standing rest pose: heart centre, front and back skin, half width."""
     bpy.context.view_layer.update(); off = [m for m in P.body.modifiers if m.type == 'MASK' and m.name != 'Hide helpers' and m.show_viewport]
@@ -43,10 +56,8 @@ def chest(P):
     bpy.context.view_layer.update(); e = P.body.evaluated_get(bpy.context.evaluated_depsgraph_get()); q = e.to_mesh(); a = np.empty(len(q.vertices) * 3, np.float32); q.vertices.foreach_get('co', a); M = np.array(e.matrix_world); a = a.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]; e.to_mesh_clear()
     for m in off: m.show_viewport = True
     zh = P.rig.data.bones['upperarm01.L'].head_local.z * P.rig.scale.x - .135; q = a[(abs(a[:, 2] - zh) < .02) & (abs(a[:, 0]) < .05)]; f, b = float(q[:, 1].min()), float(q[:, 1].max()); w = float(a[(abs(a[:, 2] - zh + .07) < .015) & (abs(a[:, 0]) < .215)][:, 0].max())
-    for o in P.parts:   # the weave of the shorts is made for a full figure; up close it must be finer
-        if 'short' in o.name:
-            for n in [n for sl in o.material_slots if sl.material for n in sl.material.node_tree.nodes if n.type == 'BUMP']: n.inputs['Strength'].default_value *= .3; n.inputs['Distance'].default_value = min(n.inputs['Distance'].default_value, .0015)   # the model came with a relief of one metre
-            for n in [n for sl in o.material_slots if sl.material for n in sl.material.node_tree.nodes if n.type in ('NORMAL_MAP', 'DISPLACEMENT')]: n.inputs['Strength' if n.type == 'NORMAL_MAP' else 'Scale'].default_value = .15 if n.type == 'NORMAL_MAP' else 0
+    for o in P.parts:
+        if 'short' in o.name: jersey(o)
     P.heart = V((.012, f + .083, zh)); P.f, P.b, P.w = f, b, w; print('CHEST', P.name, 'heart', [round(x, 3) for x in P.heart], 'front', round(f, 3), 'back', round(b, 3), 'half width', round(w, 3), 'top', round(float(a[:, 2].max()), 3), flush=True); return P
 
 
