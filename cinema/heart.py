@@ -259,7 +259,7 @@ def h8a(n):   # head, neck and chest from the side: brain, nerves, heart
 
 
 def h8b(n):   # resting in the grass: slow
-    sky('qwantani_mid_morning_puresky', az=-160, strength=1.05, sun=4.4, elev=48); h0 = s10_meadow(7, 40, (0, 0), 7, 60000); top = h0(0, 0) + .11; P = chest(Person('dan')); P.face(eyeBlinkLeft=1, eyeBlinkRight=1); d = dict(DOWN); d.update({'upperarm01.R': (-.42, .05, -1), 'lowerarm01.R': (-.25, -.02, -1), 'upperarm01.L': (.42, .05, -1), 'lowerarm01.L': (.25, -.02, -1)}); lie(P, top, d, 6, (0, 0, -14)); see_through(P)
+    sky('qwantani_mid_morning_puresky', az=-160, strength=1.05, sun=4.4, elev=48); h0 = s10_meadow(7, 40, (0, 0), 7, 42000, clear=(-.92, .92, -1.68, .84)); top = h0(0, 0) + .11; P = chest(Person('dan')); P.face(eyeBlinkLeft=1, eyeBlinkRight=1); d = dict(DOWN); d.update({'upperarm01.R': (-.42, .05, -1), 'lowerarm01.R': (-.25, -.02, -1), 'upperarm01.L': (.42, .05, -1), 'lowerarm01.L': (.25, -.02, -1)}); lie(P, top, d, 6, (0, 0, -14)); see_through(P)
     X = lambda x, y: top - .012 + .010 * noise.fractal(V((x * 3.2, y * 2.6, 4)), 1, 2, 4) + .012 * noise.noise(V((x * 9, y * 1.7, 9))) * ease(abs(x), .2, .5) - .05 * ease(max(abs(x) - .78, abs(y + .42) - 1.12), 0, .09)
     m = cloth('plaid', (.92, .90, .84), 'rough_linen', .5, .002); g = G(m.node_tree); p = principled(m); pos = g.n('ShaderNodeNewGeometry').outputs['Position']; q = g.n('ShaderNodeSeparateXYZ'); g.put(q.inputs[0], pos); src = p.inputs['Base Color'].links[0].from_socket
     for ax in (0, 1): st = g.math('GREATER_THAN', g.math('FRACT', g.math('MULTIPLY', q.outputs[ax], 6.)), .5); src = g.mix(g.math('MULTIPLY', st, .72), src, (.60, .055, .045, 1), 'MULTIPLY')

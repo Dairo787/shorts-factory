@@ -298,13 +298,14 @@ def field_paint(g, pos, c, r):
     rut = g.math('MULTIPLY', g.math('SUBTRACT', 1, g.smooth(d, 1.15, 1.7)), g.smooth(d, .15, .55)); return g.mix(g.math('MULTIPLY', rut, .9), c, (.17, .118, .070, 1)), r
 
 
-def meadow(seed=1, R=46, cam=(0, 0), near=22, grass=52000):
-    """Open field ringed by trees; also looks right from a hundred metres up."""
+def meadow(seed=1, R=46, cam=(0, 0), near=22, grass=52000, clear=None):
+    """Open field ringed by trees; also looks right from a hundred metres up. clear = (x0, x1, y0, y1) without grass, under a blanket."""
     r = random.Random(seed); h = lambda x, y: .55 * noise.noise(V((x / 19, y / 19, seed))) + .12 * noise.noise(V((x / 5, y / 5, seed))) + 1.5 * ease(math.hypot(x, y), R, R * 3) * (1 + noise.noise(V((x / 60, y / 60, 3))))
     terrain('meadow', -420, 420, -420, 420, 340, 340, h, ground('meadow', 'leafy_grass', 3.4, (.155, .245, .085), .5, .05, extra=field_paint)); fields(-6, 1500); world.hills(-1900, 1900, (330, 2300), seed, height=120)
     G1 = world.plants('grass_medium_01', '_LOD1$', .05, .8) + world.plants('grass_medium_02', '_[a-z]$|LOD1', .1, .9); world.leaf_light(G1); pts = []
     for _ in range(grass): a, d = r.random() * 6.283, near * r.random() ** .75; x, y = cam[0] + d * math.cos(a), cam[1] + d * math.sin(a); pts.append((x, y, h(x, y) - .02, r.random() * 6.3, r.uniform(.6, 1.35), r.randrange(len(G1))))
     for _ in range(grass // 2): a, d = r.random() * 6.283, near + (R * 2.2 - near) * r.random() ** .8; x, y = cam[0] + d * math.cos(a), cam[1] + d * math.sin(a); pts.append((x, y, h(x, y) - .04, r.random() * 6.3, r.uniform(1.2, 2.3), r.randrange(len(G1))))   # bigger, sparser tufts further out: no visible edge
+    if clear: pts = [p for p in pts if not (clear[0] < p[0] < clear[1] and clear[2] < p[1] < clear[3])]
     scatter('grass', G1, pts); T = world.tree_set(); pts = []
     for _ in range(1500):
         a, d = r.random() * 6.283, r.uniform(R, 330); x, y = d * math.cos(a), d * math.sin(a)

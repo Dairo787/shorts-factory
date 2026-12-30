@@ -16,6 +16,18 @@ The owner judges consistency through the whole video, not the best frame.
 9. **Anatomy shows the real thing** (muscles, bones, organs) in the action itself, and names it with a label. Labels never cover the body, and the body never covers a label: check the label spot in every fourth frame, because limbs move through it.
 10. **No gore.** Cut before a hard hit, or show it from far away.
 
+## Extra rules inside the body
+1. **One clock.** All beats of a video sit in one list (`BEATS`). Picture, monitor trace and heart sounds read the same list, so they can never drift apart.
+2. **Everything on the heart moves with the heart.** Vessels, wires, cells and glow are built on the heart's own squeeze, never keyed on their own.
+3. **Correct left and right.** The person faces us: their right side is the left side of the picture. The pacemaker cells sit in the upper right chamber, so on the left of the picture.
+4. **A see-through opening lets light in as well as the eye.** Only camera rays may stop at the far wall of the body, otherwise the organs are black.
+5. **Organs are wet tissue, not plastic:** colour that varies, fine relief, a thin wet film, light that scatters. Coarse models are welded and rounded first.
+6. **No empty dark behind organs.** There is always a chest wall, ribs or lungs behind the subject.
+7. **Light effects stay coloured.** A glow or a signal keeps its shape and its orange; when it burns to white it is too strong.
+8. **Labels are sized by picture width** (`at_cam`), 60 to 80 percent for one key term, in the top quarter, never on the organ it names.
+9. **An operation is clean:** cloth, opening, organ, instrument. No blood, no cut edges of the body.
+10. **Cloth over people is real cloth,** settled once by `drape.py` and loaded by the shot.
+
 ## Mistakes already made once
 | Seen | Cause | Rule |
 |---|---|---|
@@ -25,6 +37,9 @@ The owner judges consistency through the whole video, not the best frame.
 | Arrow tip glowed white while growing | the arrow was squeezed flat | arrows scale evenly while they are small |
 | Wheels turned out sideways | some car models are built with the steering turned | `CarFile` straightens every wheel |
 | Close-up camera missed the head | position of a hidden object was out of date | print where the subject is in view in the code check |
+| Organs behind the see-through chest were black | the back of the skin stopped the light | see inside-the-body rule 4 |
+| Bed frame visible through the bed | the scanned mattress was an empty shell | own sheet with creases, pressed down by the body |
+| Sky burnt out at dawn and night | sky pictures come at any brightness | measure the sky and scale it to a known level |
 | Clothes looked cheap | puffy sleeves, jagged pack | fitted sport clothes; stuffed, rounded packs with straps |
 
 ## Look settings (one place: `cinema/lib.py`)
@@ -47,6 +62,8 @@ A shot that fails is fixed and rendered again. Quality is never lowered to save 
 |---|---|
 | People, sport, daily life | `Person` + captured motion, `flutter` for wind, `aim` for held poses such as skydiving |
 | Human body | anatomical models skinned to our bones (`muscle.py`), same motion, same place as the living person |
+| Inside the body | `body.py`: beating `Heart`, ribs, lungs, brain, `cords` (nerve signal), `Window` (see-through chest on any posed person), blood cells, artery, cell net |
+| Bedroom, hospital, operation | `heart.py`: `bedroom`, `h10` (bed, monitor), `h9` (surgical cloth, scissors); cloth from `drape.py` |
 | Vehicles, crashes, braking | `cars.py` prepares a car once; `brake`, `Puffs`, `skids`, `debris` |
 | Roads, tracks, fields, sky | `world.highway`, `world.track`, `meadow`, `fields`; every set takes a seed so two videos never match |
 | Air, force, invisible things | `airflow`, `arrow`, `Tag` |
