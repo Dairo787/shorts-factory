@@ -1,0 +1,18 @@
+A teaspoon of air weighs almost nothing. Squeeze it like a dead star and see what happens.
+
+Sources:
+NASA Science, "What's Inside a 'Dead' Star?" (a teaspoon of neutron star matter weighs as much as Mount Everest; more than the Sun's mass in a ball about as wide as Manhattan is long; NICER stars 1.4 and 2.1 Sun masses, about 16 miles across): https://science.nasa.gov/universe/whats-inside-a-dead-star/
+NASA Imagine the Universe, "Cool dwarf fact" (a teaspoon of white dwarf matter weighs 5.5 tons, as much as an elephant): https://imagine.gsfc.nasa.gov/science/toolbox/cool_dwarf_fact2.html
+NASA Imagine the Universe, "White Dwarf Stars" (what stars like the Sun become after their fuel runs out; density 1 x 10^9 kg/m3): https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html
+Astronomy magazine, "Astronomy 101: Neutron stars" (about 20 km across; a teaspoon weighs about a billion tons): https://www.astronomy.com/astronomy-for-beginners/astronomy-101-neutron-stars/
+Astronomy magazine, "What would happen if a tablespoonful of a neutron star was brought to Earth?" (it would expand violently; why the squeeze is pretend): https://astronomy.com/magazine/ask-astro/2018/08/neutron-star-brought-to-earth
+Simpson and Simpson, NASA Goddard, "Estimating Atmospheric Mass Using Air Density" (mass of the atmosphere 5.151 x 10^18 kg; Trenberth and Smith 2005: 5.148 x 10^18 kg): https://ntrs.nasa.gov/citations/20180006898
+NASA Glenn Research Center, "Properties of Air" (sea-level air density 1.229 kg/m3): https://www.grc.nasa.gov/www/k-12/airplane/airprop.html
+NIST, "Metric Kitchen: cooking measurement equivalencies" (1 teaspoon = 5 mL): https://www.nist.gov/pml/owm/metric-si/metric-kitchen/metric-kitchen-cooking-measurement-equivalencies
+Al Jazeera, "Mt Everest: Nepal, China announce revised height" (8,848.86 m, 2020): https://www.aljazeera.com/news/2020/12/8/mt-everest-nepal-china-announce-revised-height-at-8848-metres
+CDC FastStats, "Body Measurements" (average US adult height 1.61 to 1.75 m): https://www.cdc.gov/nchs/fastats/body-measurements.htm
+Teaspoon of air: 5 mL x 1.229 kg/m3 = about 6 mg (our calculation).
+Air to fill a white-dwarf teaspoon: about 5,000 kg / 1.229 kg/m3 = about 4,100 to 4,500 m3, a cube about 16 m wide (our calculation).
+Neutron star density: 1.4 to 2.1 Sun masses in a ball 16 miles (25.7 km) across = about 3 to 5 x 10^17 kg/m3 (our calculation from NASA's figures).
+Air to fill a neutron-star teaspoon: 1.6 to 2.3 x 10^12 kg / 1.229 kg/m3 = a cube 10.8 to 12.4 km wide, taller than Everest (our calculation).
+All the air on Earth at that density: 5.15 x 10^18 kg / (3 to 5 x 10^17 kg/m3) = about 11 to 17 m3, a cube 2.2 to 2.6 m wide (our calculation).

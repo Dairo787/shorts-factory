@@ -536,7 +536,7 @@
    "idea": "Start with an ordinary teaspoon and compress it into exotic matter densities step by step. The payoff is a clean comparison that shows how extreme star matter really is, without needing a full astronomy lesson.",
    "hook": "What if air got impossibly crushed?",
    "subarea": "Space / scale comparison",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -549,6 +549,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2026-12-30T05:04:59+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T05:18:25+00:00",
+     "status": "in_production",
+     "note": "video crushed-air-teaspoon"
     }
    ]
   },
