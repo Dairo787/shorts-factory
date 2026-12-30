@@ -102,13 +102,11 @@ class Heart:
         at = at or s.sa; V_ = []
         for m in s.mats:
             p = principled(m); g = G(m.node_tree); c = g.n('ShaderNodeTexCoord').outputs['Object']; st, rr = g.n('ShaderNodeValue').outputs[0], g.n('ShaderNodeValue').outputs[0]; rr.default_value = 1; d = g.math('DIVIDE', g.vmath('DISTANCE', c, tuple(at)), g.math('MULTIPLY', rr, r)); e = g.math('EXPONENT', g.math('MULTIPLY', g.math('MULTIPLY', d, d), -2.2))
+            for l in list(p.inputs['Emission Color'].links): m.node_tree.links.remove(l)   # the model brings its photo here: the light would have the colour of the tissue
             g.put(p.inputs['Emission Color'], (*color, 1)); g.put(p.inputs['Emission Strength'], g.math('MULTIPLY', e, st)); V_ += [(st, rr)]
             if soak:
                 b = p.inputs['Base Color']; old = b.links[0].from_socket if b.links else tuple(b.default_value)
                 g.put(b, g.mix(g.math('MULTIPLY', g.math('MULTIPLY', e, st), soak, clamp=True), old, (.10, .012, .002, 1)))
-        for o in s.parts:
-            c = coords(o); print('GLOW', o.name, [round(x, 3) for r in o.matrix_world for x in r], 'near', round(float(np.linalg.norm(c - np.array(at), axis=1).min()), 4), 'uv', len(o.data.uv_layers), 'attrs', [x.name for x in o.data.attributes], [x.material.name for x in o.material_slots], flush=True)
-        for m in s.mats: print('GLOWMAT', m.name, m.use_nodes, [(l.from_node.name, l.from_socket.name, l.to_node.name, l.to_socket.name) for l in m.node_tree.links if l.to_node.type in ('BSDF_PRINCIPLED', 'OUTPUT_MATERIAL', 'MIX_SHADER', 'GROUP')], flush=True)
         def k(f, strength, rad=1.):
             for a, b in V_:
                 for q, v in ((a, strength), (b, rad)): q.default_value = v; q.keyframe_insert('default_value', frame=f)
