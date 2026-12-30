@@ -1182,3 +1182,5 @@
 {"at": "2026-12-30T03:03:18+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0094 \"The Late Night Switch\" -> reserved", "topic": "dan-koe-0094"}
 {"at": "2026-12-30T03:14:21+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0093 \"The Cost of Small Excuses\" -> in_production", "topic": "dan-koe-0093"}
 {"at": "2026-12-30T03:14:21+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0094 \"The Late Night Switch\" -> in_production", "topic": "dan-koe-0094"}
+{"at": "2026-12-30T04:33:56+00:00", "agent": "topic-intelligence", "action": "status", "channel": "motion-graphics", "message": "motion-graphics-0032 \"How To Jump-Start A Car\" -> reserved", "topic": "motion-graphics-0032"}
+{"at": "2026-12-30T04:42:49+00:00", "agent": "topic-intelligence", "action": "status", "channel": "motion-graphics", "message": "motion-graphics-0032 \"How To Jump-Start A Car\" -> in_production", "topic": "motion-graphics-0032"}

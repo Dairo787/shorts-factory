@@ -1010,7 +1010,7 @@
    "idea": "Show the safe order for connecting jumper cables, starting the working car, then starting the dead car and removing the cables in reverse. The payoff is a beginner-friendly rescue for a dead battery, with a note that battery layouts can differ by car.",
    "hook": "Two cars parked nose-to-nose with red and black cables held up in frame.",
    "subarea": "car and transport",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-28T13:28:46+00:00",
    "source": {
     "provider": "openai",
@@ -1033,6 +1033,16 @@
      "at": "2026-12-29T14:34:14+00:00",
      "status": "unused",
      "note": "returned for variety: the last two videos were car topics; kept for a later run"
+    },
+    {
+     "at": "2026-12-30T04:33:56+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T04:42:49+00:00",
+     "status": "in_production",
+     "note": "video jump-start-a-car"
     }
    ]
   },
