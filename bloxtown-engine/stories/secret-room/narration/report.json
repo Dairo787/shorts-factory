@@ -1,0 +1,401 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 5,
+ "takes": [
+  {
+   "dur": 61.948,
+   "wps": 3.84,
+   "wer": 0.017,
+   "gap": 0.72,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.17,
+   "heard": "In this town, every house has a secret room, and only grown -ups can see its door. Turn 18, and boom, a door appears in a wall you walked past every day. My parents say their secret room is full of boring tax papers. But every night they walk in yawning, and come out laughing. My best friend, Max, says parents hide all the fun stuff in there. So I knocked on every wall in our house, but I found no door. Then I saw Dad carry the laundry basket into the hallway wall and vanish. The next night, I hid in the basket, and Dad carried me through the wall. wall, inside was a giant trampoline, a candy machine, and a ball pit. My parents were not doing taxes, they were playing while I did homework. I jumped out of the basket and said, boring tax papers, huh? Then another door opened and Max's parents walked in with a pizza. Max was right, and every secret room in town led to this one playroom. Dad begged me to keep the secret, so now he does my homework. I was bouncing on the trampoline when a tiny door opened in the corner. Grandma walked out and my parents stared, because they had never seen that door. or, she said, this room is for beginners the grandparents room has a roller coaster. So tell me, what is in your grandparents secret room?",
+   "seed": 1000,
+   "gen_s": 574.3,
+   "rtf": 9.27,
+   "tempo": 0.968,
+   "duration": 64.98,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 60.518,
+   "wps": 3.93,
+   "wer": 0.017,
+   "gap": 0.78,
+   "runon": [
+    "seen that door. She said,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.47,
+   "heard": "In this town, every house has a secret room and only grown -ups can see its door. Turn 18 and boom, a door appears in a wall you walk past every day. My parents say their secret room is full of boring tax papers, but every night they walk in yawning and come out laughing. My best friend Max says parents hide all the fun stuff in there, so I knocked on every wall in our house, but I found no door. Then I saw Dad carry the laundry basket into the hallway wall and vanish. The next night I hid in the basket and Dad carried me through the wall. All. Inside was a giant trampoline, a candy machine, and a ball pit. My parents were not doing taxes, they were playing while I did homework. I jumped out of the basket and said boring tax papers. Huh. Then another door opened and Max's parents walked in with a pizza. Max was right and every secret room in town led to this one playroom. Dad begged me to keep the secret. So now he does my homework. I was bouncing on the trampoline when a tiny door opened in the corner. Grandma walked out and my parents stared because they had never seen that door. She said, this room is for beginners, the grandparent's room has a roller coaster. So tell me, what is in your grandparent's secret room?",
+   "seed": 1001,
+   "gen_s": 440.9,
+   "rtf": 7.28,
+   "tempo": 0.946,
+   "duration": 64.98,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 63.62,
+   "wps": 3.74,
+   "wer": 0.021,
+   "gap": 0.82,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.21000000000000002,
+   "heard": "In this town, every house has a secret room, and only grown -ups can see its door. Turn 18 and boom, a door appears in a wall you walk past every day. My parents say their secret room is full of boring tax papers, but every night they walk in yawning and come out laughing. My best friend Max says parents hide all the fun stuff in there, so I knocked on every wall in our house, but I found no door. Then I saw Dad carry the laundry basket into the hallway wall and vanish. The next night, I hid in the basket, and Dad carried me through the wall. Ball. Inside was a giant trampoline, a candy machine, and a ball pit. My parents were not doing taxes, they were playing while I did homework. I jumped out of the basket and said boring tax papers, huh? Then another door opened, and Max's parents walked in with a pizza. Max was right, and every secret room in town led to this one playroom, Dad begged me to keep the secret, so now he does my homework. I was bouncing on the trampoline when a tiny door opened in the corner. Grandma walked out, and my parents stared because they had never seen that door. before. She said, This room is for beginners. The grandparents room has a roller coaster. So tell me, What is in your grandparents secret room?",
+   "seed": 1002,
+   "gen_s": 500.2,
+   "rtf": 7.86,
+   "tempo": 0.994,
+   "duration": 64.96,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 60.72,
+   "wps": 3.92,
+   "wer": 0.017,
+   "gap": 0.72,
+   "runon": [
+    "found no door. Then I",
+    "seen that door. She said,"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "misheard"
+   ],
+   "score": 1.77,
+   "misheard": [
+    "script says \"then\", voice heard as \"and\""
+   ],
+   "heard": "In this town, every house has a secret room, and only grown -ups can see its door. Turn 18, and boom, a door appears in a wall you walk past every day. My parents say their secret room is full of boring tax papers, but every night they walk in yawning and come out laughing. My best friend Max says parents hide all the fun stuff in there, so I knocked on every wall in our house, but I found no door, and I saw Dad carry the laundry basket into the hallway wall in vanish. The next night I hid in the basket, and Dad carried me through the wall. wall. Inside was a giant trampoline, a candy machine and a ball pit. My parents were not doing taxes, they were playing while I did homework. I jumped out of the basket and said boring tax papers, huh? Then another door opened and Max's parents walked in with a pizza. Max was right and every secret room in town led to this one playroom. Dad begged me to keep the secret, so now he does my homework. I was bouncing on the trampoline when a tiny door opened in the corner. Grandma walked out and my parents stared because they had never seen that door,\" she said. This room is for beginners. The grandparents' room has a roller coaster. So tell me, what is in your grandparents' secret room?",
+   "seed": 1003,
+   "gen_s": 428.1,
+   "rtf": 7.05,
+   "tempo": 0.949,
+   "duration": 64.98,
+   "faults": [],
+   "clean": false
+  },
+  {
+   "dur": 63.959,
+   "wps": 3.72,
+   "wer": 0.017,
+   "gap": 0.6,
+   "runon": [
+    "this one playroom. Dad begged",
+    "seen that door. She said,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.77,
+   "heard": "In this town, every house has a secret room, and only grown -ups can see its door. Turn 18 and boom, a door appears in a wall you walked past every day. My parents say their secret room is full of boring tax papers, but every night they walk in yawning and come out laughing. My best friend, Max, says parents hide all the fun stuff in there, so I knocked on every wall in our house, but I found no door. Then I saw Dad carry the laundry basket into the hallway wall and vanish. The next night, I hid in the basket, and Dad carried me through the wall. Inside was a giant trampoline, a candy machine, and a ball pit. My parents were not doing taxes, they were playing while I did homework. I jumped out of the basket and said, boring tax papers, huh? Then another door opened and Max's parents walked in with a pizza. Max was right, and every secret room in town led to this one play room dad begged me to keep the secret, so now he does my homework. I was bouncing on the trampoline when a tiny door opened in the corner. Grandma walked out and my parents stared, because they had never seen that door. She said this room is for beginners. The grandparents room has a roller coaster. So tell me what is in your grandparents secret room?",
+   "seed": 1004,
+   "gen_s": 495.3,
+   "rtf": 7.74,
+   "tempo": 1.0,
+   "duration": 64.91,
+   "faults": [
+    "sentences run together: 'playroom. Dad' at 46.9 s, pause 0 ms (min 30)",
+    "sentences run together: 'door. She' at 56.88 s, pause 10 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.584,
+   "wps": 3.86,
+   "wer": 0.013,
+   "gap": 0.8,
+   "runon": [
+    "through the wall. Inside was"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.43,
+   "heard": "In this town, every house has a secret room and only grown -ups can see its door. Turn 18 and boom, a door appears in a wall you walk past every day. My parents say their secret room is full of boring tax papers, but every night they walk in yawning and come out laughing. My best friend Max says parents hide all the fun stuff in there, so I knocked on every wall in our house but I found no door. Then I saw Dad carry the laundry basket into the hallway wall and vanish. The next night I hid in the basket and Dad carried me through the wall. All inside was a giant trampoline, a candy machine and a ball pit. My parents were not doing taxes, they were playing while I did homework. I jumped out of the basket and said, boring tax papers, huh? Then another door opened and Max's parents walked in with a pizza. Max was right and every secret room in town led to this one playroom. Dad begged me to keep the secret, so now he does my homework. I was bouncing on the trampoline when a tiny door opened in the corner. Grandma walked out and my parents stared, because they had never seen that door. She said, said. This room is for beginners, the grandparents' room has a roller coaster, so tell me, what is in your grandparents' secret room?",
+   "seed": 1005,
+   "gen_s": 518.9,
+   "rtf": 8.43,
+   "tempo": 0.963,
+   "duration": 64.94,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 59.431,
+   "wps": 4.0,
+   "wer": 0.021,
+   "gap": 0.6,
+   "runon": [
+    "through the wall. Inside was",
+    "seen that door. She said,",
+    "a roller coaster.\" So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.1099999999999999,
+   "heard": "In this town, every house has a secret room, and only grown -ups can see its door. Turn 18 and boom. A door appears in a wall you walk past every day. My parents say their secret room is full of boring tax papers, but every night they walk in yawning and come out laughing. My best friend, Max, says parents hide all the fun stuff in there, so I knocked on every wall in our house, but I found no door. Then I saw Dad carry the laundry basket into the hallway wall and vanish. The next night, I hid in the basket and Dad carried me through the wall. Inside was a giant trampoline, a candy machine and a ball pit. My parents were not doing taxes, they were playing while I did homework. I jumped out of the basket and said boring tax papers, huh? Then another door opened and Max's parents walked in with a pizza. Max was right and every secret room in town led to this one playroom. Dad begged me to keep the secret, so now he does my homework. I was bouncing on the trampoline when a tiny door opened in the corner. Grandma walked out and my parents stared because they had never seen that door, she said. This room is for beginners. The grandparent's room has a rollercoaster. So tell me, what is in your grandparent's secret room?",
+   "seed": 1006,
+   "gen_s": 512.1,
+   "rtf": 8.62,
+   "tempo": 0.929,
+   "duration": 65.0,
+   "faults": [
+    "sentences run together: 'door. She' at 57.24 s, pause 20 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.455,
+   "wps": 3.87,
+   "wer": 0.021,
+   "gap": 0.9,
+   "runon": [
+    "boring tax papers. But every",
+    "through the wall. Inside was"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.81,
+   "heard": "In this town, every house has a secret room, and only grown -ups can see its door. Turn 18 and boom, a door appears in a wall you walk past every day. My parents say their secret room is full of boring tax papers, but every night they walk in yawning and come out laughing. My best friend, Max, says parents hide all the fun stuff in there, so I knocked on every wall in our house, but I found no door, then I saw Dad carry the laundry basket into the hallway wall and vanish. The next night, I hid in the basket, and Dad carried me through the wall. All inside was a giant trampoline, a candy machine and a ball pit. My parents were not doing taxes, they were playing while I did homework. I jumped out of the basket and said boring tax papers huh? Then another door opened and Max's parents walked in with a pizza. Max was right and every secret room in town led to this one playroom. Dad begged me to keep the secret, so now he does my homework. I was bouncing on the trampoline when a tiny door opened in the corner. Grandma walked out and my parents stared because they had never seen that door. 4, she said, This room is for beginners, the grandparents room has a roller coaster. So tell me what is in your grandparents secret room?",
+   "seed": 1007,
+   "gen_s": 320.5,
+   "rtf": 5.21,
+   "tempo": 0.961,
+   "duration": 64.94,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 61.247,
+   "wps": 3.89,
+   "wer": 0.008,
+   "gap": 0.74,
+   "runon": [
+    "through the wall. Inside was",
+    "seen that door. She said,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6799999999999999,
+   "heard": "In this town, every house has a secret room, and only grown -ups can see its door. Turn 18, and boom, a door appears in a wall you walked past every day. My parents say their secret room is full of boring tax papers. But every night, they walk in yawning and come out laughing. My best friend, Max, says parents hide all the fun stuff in there, so I knocked on every wall in our house, but I found no door, then I saw Dad carry the laundry basket into the hallway wall and vanish. The next night, I hid in the basket, and Dad carried me through the wall. Inside was a giant trampoline, a candy machine, and a ball pit. My parents were not doing taxes, they were playing while I did homework. I jumped out of the basket and said boring tax papers, huh? Then another door opened and Max's parents walked in with a pizza. Max was right and every secret room in town led to this one playroom. Dad begged me to keep the secret, so now he does my homework. I was bouncing on the trampoline when a tiny door opened in the corner. Grandma walked out and my parents stared because they had never seen that door, she said. This room is for beginners. The grandparents room has a roller coaster, so tell me what is in your grandparents secret room.",
+   "seed": 1008,
+   "gen_s": 518.5,
+   "rtf": 8.47,
+   "tempo": 0.957,
+   "duration": 64.99,
+   "faults": [
+    "sentences run together: 'door. Then' at 21.61 s, pause 0 ms (min 30)",
+    "sentences run together: 'door. She' at 56.49 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'because they' at 55.11 s, 330 ms",
+    "hard pause inside a sentence: '\"This room' at 57.81 s, 340 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.212,
+   "wps": 3.83,
+   "wer": 0.025,
+   "gap": 0.48,
+   "runon": [
+    "through the wall. Inside was",
+    "a roller coaster.\" So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.85,
+   "heard": "In this town, every house has a secret room and only grown -ups can see its door. Turn 18 and boom, a door appears in a wall. You walk past every day. My parents say their secret room is full of boring tax papers, but every night they walk in yawning and come out laughing. My best friend, Max, says parents hide all the fun stuff in there. So I knocked on every wall in our house. But I found no door. Then I saw Dad carry the laundry basket into the hallway, wall and vanish. The next night, I hid in the basket and Dad carried me through the wall. All inside was a giant trampoline, a candy machine and a ball pit. My parents were not doing taxes, they were playing while I did homework. I jumped out of the basket and said, boring tax papers, huh? Then another door opened and Max's parents walked in with a pizza. Max was right, and every secret room in town led to this one playroom. Dad begged me to keep the secret, so now he does my homework. I was bouncing on the trampoline when a tiny door opened in the corner. Grandma walked out and my parents stared because they had never seen that door. She said, This room is for beginners. The grandparents room has a rollercoaster. So tell me what is in your grandparents secret room",
+   "seed": 1009,
+   "gen_s": 528.7,
+   "rtf": 8.5,
+   "tempo": 0.972,
+   "duration": 64.98,
+   "faults": [
+    "hard pause inside a sentence: 'hallway wall' at 24.05 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 59.434,
+   "wps": 4.0,
+   "wer": 0.013,
+   "gap": 0.52,
+   "runon": [
+    "a ball pit. My parents",
+    "seen that door. She said,",
+    "a roller coaster.\" So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.0299999999999998,
+   "heard": "In this town, every house has a secret room, and only grown -ups can see its door. Turn 18, and boom, a door appears in a wall. You walk past every day. My parents say their secret room is full of boring tax papers, but every night they walk in yawning and come out laughing. My best friend, Max, says parents hide all the fun stuff in there, so I knocked on every wall in our house but I found no door. Then I saw Dad carry the laundry basket into the hallway wall and vanish. The next night I hid in the basket and Dad carried me through the wall. Inside was a giant trampoline, a candy machine and a ball pit. My parents were not doing taxes. They were playing while I did homework. I jumped out of the basket and said, boring tax papers, huh? Then another door opened and Max's parents walked in with a pizza. Max was right and every secret room in town led to this one playroom. Dad begged me to keep the secret. So now he does my homework. I was bouncing on the trampoline when a tiny door opened in the corner. Grandma walked out and my parents stared because they had never seen that door, she said. This room is for beginners. The grandparents room has a roller coaster. So tell me, what is in your grandparent's secret room?",
+   "seed": 1010,
+   "gen_s": 290.3,
+   "rtf": 4.89,
+   "tempo": 0.929,
+   "duration": 65.0,
+   "faults": [
+    "sentences run together: 'door. She' at 56.73 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 63.925,
+   "wps": 3.72,
+   "wer": 0.0,
+   "gap": 0.72,
+   "runon": [
+    "through the wall. Inside was",
+    "a ball pit. My parents",
+    "this one playroom. Dad begged",
+    "does my homework. I was",
+    "in the corner. Grandma walked"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.5,
+   "heard": "In this town, every house has a secret room, and only grown -ups can see its door. Turn 18 and boom, a door appears in a wall you walked past every day. My parents say their secret room is full of boring tax papers. But every night, they walk in yawning and come out laughing. My best friend, Max, says parents hide all the fun stuff in there, so I knocked on every wall in our house, but I found no door. Then I saw Dad carry the laundry basket into the hallway wall and vanish. The next night, I hid in the basket, and Dad carried me through the wall. inside was a giant trampoline a candy machine and a ball pit my parents were not doing taxes They were playing while I did homework. I jumped out of the basket and said boring tax papers, huh? Then another door opened and Max's parents walked in with a pizza Max was right and every secret room in town led to this one playroom dad begged me to keep the secret So now he does my homework I was bouncing on the trampoline when a tiny door opened in the corner grandma walked out and my parents stared because they had never seen that door, she said. This room is for beginners, the grandparents' room has a roller coaster. So tell me, what is in your grandparents' secret room?",
+   "seed": 1011,
+   "gen_s": 379.9,
+   "rtf": 5.94,
+   "tempo": 0.999,
+   "duration": 64.94,
+   "faults": [
+    "sentences run together: 'homework. I' at 48.77 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.099,
+   "wps": 3.9,
+   "wer": 0.017,
+   "gap": 0.54,
+   "runon": [
+    "boring tax papers. But every",
+    "through the wall. Inside was"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.77,
+   "heard": "In this town, every house has a secret room, and only grown -ups can see its door. Turn 18 and boom, a door appears in a wall you walk past every day. My parents say their secret room is full of boring tax papers, but every night, they walk in yawning and come out laughing. My best friend, Max, says parents hide all the fun stuff in there, so I knocked on every wall in our house, but I found no door. Then I saw Dad carry the laundry basket into the hallway wall and vanish. The next night, I hid in the basket and Dad carried me through the wall. All inside was a giant trampoline, a candy machine, and a ball pit. My parents were not doing taxes. They were playing while I did homework. I jumped out of the basket and said, boring tax papers, huh? Then another door opened and Max's parents walked in with a pizza. Max was right and every secret room in town led to this one playroom. Dad begged me to keep the secret. So now he does my homework. I was bouncing on the trampoline when a tiny door opened in the corner. Grandma walked out and my parents stared because they had never seen that door. She said, this room is for beginners. The grandparent's room has a roller coaster, so tell me, what is in your grandparent's secret room?",
+   "seed": 1012,
+   "gen_s": 505.7,
+   "rtf": 8.28,
+   "tempo": 0.955,
+   "duration": 64.97,
+   "faults": [
+    "hard pause inside a sentence: 'the grandparents'' at 59.48 s, 330 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.031,
+   "wps": 3.84,
+   "wer": 0.013,
+   "gap": 0.72,
+   "runon": [
+    "see its door. Turn eighteen,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.43,
+   "heard": "In this town, every house has a secret room, and only grown -ups can see its door turn 18, and boom, a door appears in a wall you walk past every day. My parents say their secret room is full of boring tax papers, but every night they walk in yawning and come out laughing. My best friend Max says parents hide all the fun stuff in there, so I knocked on every wall in our house, but I found no door. Then I saw Dad carry the laundry basket into the hallway, wall and vanish. The next night I hid in the basket and Dad carried me through the wall. Inside was a giant trampoline, a candy machine, and a ball pit. My parents were not doing taxes. They were playing while I did homework. I jumped out of the basket and said boring tax papers, huh? Then another door opened and Max's parents walked in with a pizza. Max was right and every secret room in town led to this one playroom. Dad begged me to keep the secret, so now he does my homework. I was bouncing on the trampoline when a tiny door opened in the corner. Grandma walked out and my parents stared because they had never seen that door. She said this room is for beginners, the grandparents room has a roller coaster. So tell me, what is in your grandparents secret room?",
+   "seed": 1013,
+   "gen_s": 540.6,
+   "rtf": 8.72,
+   "tempo": 0.97,
+   "duration": 64.93,
+   "faults": [
+    "sentences run together: 'door. Turn' at 4.51 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.215,
+   "wps": 3.95,
+   "wer": 0.017,
+   "gap": 0.78,
+   "runon": [
+    "through the wall. Inside was"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.47,
+   "heard": "In this town, every house has a secret room, and only grown -ups can see its door. Turn 18 and boom, a door appears in a wall you walk past every day. My parents say their secret room is full of boring tax papers, but every night they walk in yawning and come out laughing. My best friend Max says parents hide all the fun stuff in there, so I knocked on every wall in our house, but I found no door. Then I saw Dad carry the laundry basket into the hallway wall and vanish. The next night, I hid in the basket, and Dad carried me through the wall. inside was a giant trampoline, a candy machine, and a ball pit. My parents were not doing taxes. They were playing while I did homework. I jumped out of the basket and said boring tax papers, huh? Then another door opened, and Max's parents walked in with a pizza. Max was right, and every secret room in town led to this one playroom. Dad begged me to keep the secret, so now he does my homework. I was bouncing on the trampoline when a tiny door opened in the corner. Grandma walked out, and my parents stared because they had never seen that door. before. She said, This room is for beginners. The grandparents room has a roller coaster. So tell me, what is in your grandparents secret room?",
+   "seed": 1014,
+   "gen_s": 313.0,
+   "rtf": 5.2,
+   "tempo": 0.941,
+   "duration": 65.0,
+   "faults": [
+    "sentences run together: 'wall. Inside' at 28.03 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.457,
+   "wps": 3.81,
+   "wer": 0.004,
+   "gap": 0.72,
+   "runon": [
+    "boring tax papers. But every",
+    "a ball pit. My parents",
+    "I did homework. I jumped",
+    "tax papers, huh?\" Then another",
+    "with a pizza. Max was",
+    "this one playroom. Dad begged",
+    "does my homework. I was",
+    "in the corner. Grandma walked",
+    "seen that door. She said,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.7399999999999998,
+   "heard": "In this town, every house has a secret room, and only grown -ups can see its door. Turn 18, and boom, a door appears in a wall, you walked past every day. My parents say their secret room is full of boring tax papers, but every night they walk in yawning and come out laughing. My best friend, Max, says parents hide all the fun stuff in there, so I knocked on every wall in our house, but I found no door. Then I saw Dad carry the laundry basket into the hallway wall and vanish. The next night, I hid in the basket, and Dad carried me through the wall. inside was a giant trampoline candy machine and a ball pit my parents were not doing taxes they were playing while I did homework I jumped out of the basket and said boring tax papers huh then another door opened and Max's parents walked in with a pizza Max was right and every secret room in town led to this one playroom dad begged me to keep the secret so now he does my homework I was bouncing on the trampoline when a tiny door opened in the corner grandma walked out and my parents stared because they had never seen that door she said this room is for beginners the grandparents' room has a roller coaster. So tell me, what is in your grandparents' secret room?",
+   "seed": 1015,
+   "gen_s": 505.0,
+   "rtf": 8.09,
+   "tempo": 0.976,
+   "duration": 64.97,
+   "faults": [
+    "sentences run together: 'homework. I' at 35.0 s, pause 0 ms (min 30)",
+    "sentences run together: 'homework. I' at 49.1 s, pause 0 ms (min 30)",
+    "sentences run together: 'door. She' at 56.7 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I jumped' at 35.68 s, 320 ms",
+    "hard pause inside a sentence: 'Max was' at 42.83 s, 410 ms"
+   ],
+   "clean": false
+  }
+ ],
+ "kept": 1000,
+ "tempo": 0.968,
+ "duration": 64.98,
+ "wps_overall": 3.66,
+ "flagged": []
+}
