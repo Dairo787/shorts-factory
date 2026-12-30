@@ -1,9 +1,10 @@
 """Cut the rendered frames of any cinema video into the finished short: checks, light finish, captions, sound mix.
-Used by video/<name>/edit.py, which only says which shots and which sounds (needs ffmpeg, Pillow, numpy; the mixer is Zany's zany-mix.js)."""
+Used by video/<name>/edit.py, which only says which shots and which sounds (needs ffmpeg, node, Pillow, numpy; zany-mix.js is a copy of Zany's
+mixer). Runs on a cloud machine (cinema.yml, job cut); the sounds come from the private assets repo into video/assets/sfx."""
 import json, os, re, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-R = os.path.dirname(os.path.abspath(__file__)); DM = os.path.abspath(f'{R}/../../zach3d-humans/demo-moves'); sys.path.insert(0, DM); from captions import chunks
+R = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, R); from captions import chunks
 W, HH = 1080, 1920
 def shots(module): return [(n, int(a), int(b)) for n, a, b in re.findall(r"\('([a-z]\w+)', (\d+), (\d+)\)", open(f'{R}/../cinema/{module}.py').read())]
 
@@ -12,7 +13,7 @@ def cut(H, SH, SRC, OUT, cues, beds):
     """H = folder of the video, SH = shots, SRC = folder with the frames or 'sound' (rebuild only the mix), cues and beds = recorded sounds."""
     F = [f'{SRC}/{n}_{i:03d}.jpg' for n, a, b in SH for i in range(1, b - a + 1)]; miss = [os.path.basename(f) for f in F if not os.path.exists(f)]; assert SRC == 'sound' or not miss, f'{len(miss)} frames missing: {miss[:12]}'
     words = json.load(open(f'{H}/narration/words.json')); words = [dict(w=(w.get('w') or w['word']).strip(), s=w.get('s', w.get('start')), e=w.get('e', w.get('end'))) for w in (words if isinstance(words, list) else words['words'])]
-    caps = [(g[0]['s'], re.sub(r'[.,;:]+$', '', ' '.join(x['w'] for x in g))) for g in chunks(words)]; font = ImageFont.truetype(f'{DM}/node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2', 70)
+    caps = [(g[0]['s'], re.sub(r'[.,;:]+$', '', ' '.join(x['w'] for x in g))) for g in chunks(words)]; font = ImageFont.truetype(f'{R}/assets/montserrat-latin-700-normal.woff2', 70)
     def layer(t):
         im = Image.new('RGBA', (W, 260)); d = ImageDraw.Draw(im); f = font; w = d.textlength(t, f)
         if w > W * .86: f = font.font_variant(size=int(70 * W * .86 / w))
@@ -34,7 +35,7 @@ def cut(H, SH, SRC, OUT, cues, beds):
         print('CHECK', len(F), 'frames;', bad or 'no black, frozen or flashing frames')
     end = SH[-1][2] / 30
     spec = dict(voice='narration/voice.wav', words='narration/words.json', master=-2, out='mix.wav', beds=beds, cues=sorted(cues, key=lambda c: c['at']), steps=[]); json.dump(spec, open(f'{H}/mix-spec.json', 'w'), indent=1)
-    r = subprocess.run(['node', f'{DM}/zany-mix.js', f'{H}/mix-spec.json'], cwd=DM, capture_output=True, text=True); print((r.stdout + r.stderr)[-1500:]); assert r.returncode == 0
+    r = subprocess.run(['node', f'{R}/zany-mix.js', f'{H}/mix-spec.json'], cwd=R, capture_output=True, text=True); print((r.stdout + r.stderr)[-1500:]); assert r.returncode == 0
     if SRC == 'sound': return
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', OUT + '.v.mp4', '-i', f'{H}/mix.wav', '-map', '0:v', '-map', '1:a', '-af', f'apad,atrim=0:{end}', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', OUT], check=True); os.remove(OUT + '.v.mp4'); print('DONE', OUT, round(os.path.getsize(OUT) / 1e6, 1), 'MB')
 

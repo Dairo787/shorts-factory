@@ -1,0 +1,352 @@
+{
+ "voice": "narration/voice.wav",
+ "words": "narration/words.json",
+ "master": -2,
+ "out": "mix.wav",
+ "beds": [
+  {
+   "sfx": "room_tone",
+   "from": 0,
+   "to": 2.733,
+   "lu": -30,
+   "fade": 0.05
+  },
+  {
+   "sfx": "inside_flow",
+   "from": 2.733,
+   "to": 16.967,
+   "lu": -24,
+   "fade": 0.08
+  },
+  {
+   "sfx": "countryside",
+   "from": 16.967,
+   "to": 23.8,
+   "lu": -27,
+   "fade": 0.08
+  },
+  {
+   "sfx": "wind",
+   "from": 23.8,
+   "to": 25.467,
+   "lu": -25,
+   "fade": 0.05
+  },
+  {
+   "sfx": "room_tone",
+   "from": 25.467,
+   "to": 31.833,
+   "lu": -27,
+   "fade": 0.08
+  }
+ ],
+ "cues": [
+  {
+   "sfx": "heart_thump",
+   "at": 0.143,
+   "lu": -15
+  },
+  {
+   "sfx": "cloth",
+   "at": 0.35,
+   "lu": -23
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 1.0,
+   "lu": -15
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 1.857,
+   "lu": -15
+  },
+  {
+   "sfx": "whoosh",
+   "at": 2.583,
+   "lu": -19
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 2.714,
+   "lu": -13
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 3.571,
+   "lu": -13
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 4.429,
+   "lu": -13
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 5.286,
+   "lu": -13
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 6.499,
+   "lu": -13
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 7.356,
+   "lu": -13
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 8.213,
+   "lu": -13
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 9.07,
+   "lu": -13
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 9.927,
+   "lu": -13
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 10.59,
+   "lu": -13
+  },
+  {
+   "sfx": "whoosh",
+   "at": 11.72,
+   "lu": -19
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 13.59,
+   "lu": -13
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 14.613,
+   "lu": -13
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 15.47,
+   "lu": -13
+  },
+  {
+   "sfx": "whoosh_quick",
+   "at": 15.75,
+   "lu": -17
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 16.327,
+   "lu": -13
+  },
+  {
+   "sfx": "whoosh",
+   "at": 17.067,
+   "lu": -20
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 17.184,
+   "lu": -15
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 18.041,
+   "lu": -15
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 18.899,
+   "lu": -15
+  },
+  {
+   "sfx": "whoosh",
+   "at": 19.367,
+   "lu": -20
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 19.756,
+   "lu": -15
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 20.613,
+   "lu": -15
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 21.12,
+   "lu": -15
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 21.977,
+   "lu": -15
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 22.59,
+   "lu": -15
+  },
+  {
+   "sfx": "breath_run_m",
+   "at": 23.9,
+   "lu": -20,
+   "dur": 1.5
+  },
+  {
+   "sfx": "step_jog",
+   "at": 24.033,
+   "lu": -17
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 24.05,
+   "lu": -15
+  },
+  {
+   "sfx": "step_jog",
+   "at": 24.3,
+   "lu": -17
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 24.512,
+   "lu": -15
+  },
+  {
+   "sfx": "step_jog",
+   "at": 24.633,
+   "lu": -17
+  },
+  {
+   "sfx": "step_jog",
+   "at": 24.933,
+   "lu": -17
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 24.973,
+   "lu": -15
+  },
+  {
+   "sfx": "step_jog",
+   "at": 25.267,
+   "lu": -17
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 25.97,
+   "lu": -15
+  },
+  {
+   "sfx": "monitor_bip",
+   "at": 26.0,
+   "lu": -22
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 26.72,
+   "lu": -15
+  },
+  {
+   "sfx": "monitor_bip",
+   "at": 26.75,
+   "lu": -22
+  },
+  {
+   "sfx": "knife",
+   "at": 27.12,
+   "lu": -22
+  },
+  {
+   "sfx": "metal_click",
+   "at": 27.45,
+   "lu": -15
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 27.47,
+   "lu": -15
+  },
+  {
+   "sfx": "monitor_bip",
+   "at": 27.5,
+   "lu": -22
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 28.018,
+   "lu": -15
+  },
+  {
+   "sfx": "monitor_bip",
+   "at": 28.048,
+   "lu": -22
+  },
+  {
+   "sfx": "cloth",
+   "at": 28.4,
+   "lu": -23
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 28.67,
+   "lu": -15
+  },
+  {
+   "sfx": "monitor_bip",
+   "at": 28.7,
+   "lu": -19
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 29.322,
+   "lu": -15
+  },
+  {
+   "sfx": "monitor_bip",
+   "at": 29.352,
+   "lu": -19
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 29.974,
+   "lu": -15
+  },
+  {
+   "sfx": "monitor_bip",
+   "at": 30.004,
+   "lu": -19
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 30.627,
+   "lu": -15
+  },
+  {
+   "sfx": "monitor_bip",
+   "at": 30.657,
+   "lu": -19
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 31.279,
+   "lu": -15
+  },
+  {
+   "sfx": "monitor_bip",
+   "at": 31.309,
+   "lu": -19
+  }
+ ],
+ "steps": []
+}

@@ -4,3 +4,5 @@ people/
 HANDOFF.md
 tools/
 renders/
+video/assets/sfx
+video/*/mix.wav
