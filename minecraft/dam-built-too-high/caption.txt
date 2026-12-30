@@ -1,0 +1,7 @@
+A block dam in a canyon gets one row taller every test, and the water behind it rises to the top each time.
+
+Simplified block simulation with a made-up rule, not real engineering.
+
+Sources:
+Water pressure grows with depth: Wikipedia, "Pressure" (liquid pressure), https://en.wikipedia.org/wiki/Pressure
+NOAA Ocean Service, "How does pressure change with ocean depth?", https://oceanservice.noaa.gov/facts/pressure.html

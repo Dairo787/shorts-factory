@@ -1,0 +1,19 @@
+How high can a block dam get before the water breaks it?
+It starts eight blocks wide and one block thick.
+This toy simulation has one rule.
+Water pushes harder the deeper it goes, so the bottom row takes the most.
+Each block of thickness holds back three rows of water.
+Test one, two rows high, and fill it.
+It holds.
+Test two, three rows, right on the limit.
+Still holding.
+Test three, one more row.
+The bottom gives way.
+The water passed three rows, and the base was one block thick.
+So we thicken only the bottom half.
+Six rows high, and fill it to the top.
+It holds, twice as deep as before.
+Now nine rows, and the base grows to three blocks.
+Nine holds, and the dam has become a wedge.
+One more row on top, ten rows high.
+The base bursts again: nine holds, ten does not.

@@ -1891,7 +1891,7 @@
    "idea": "Raise a block dam in steps while the water behind it rises. The payoff is the height where the base gives way.",
    "hook": "Water is already creeping up a thin wall.",
    "subarea": "height and depth limits",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-28T13:27:51+00:00",
    "source": {
     "provider": "owner",
@@ -1912,6 +1912,16 @@
      "at": "2026-12-29T11:04:21+00:00",
      "status": "unused",
      "note": "put back for variety: water pressure on a wall is a natural-forces test right after tower-vs-earthquake; taking minecraft-0064 out of order"
+    },
+    {
+     "at": "2026-12-30T06:04:56+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-30T06:17:37+00:00",
+     "status": "in_production",
+     "note": "video dam-built-too-high"
     }
    ]
   },
