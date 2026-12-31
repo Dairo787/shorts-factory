@@ -2,7 +2,7 @@
 import ast, json, os, re, sys
 D = os.path.dirname(os.path.abspath(__file__)); LEN = ast.literal_eval(re.search(r'^LEN = (\[.*\])', open(f'{D}/porchlight.py').read(), re.M)[1]); n = dict(LEN); SRC = sys.argv[2]
 DISSOLVE = {'s07b': 12, 's07c': 12}
-WANTED = ['rain']   # no rain recording in the library yet
+WANTED = []   # names of recordings still missing from the library
 FLASH = {'s01': [27], 's05': [14, 45], 's08': [46], 's10': [6, 8, 13, 16], 's13a': [37], 's14': [44]}
 SAY = lambda who, text, a, b, **k: dict(kind='say', who=who, text=text, at=(a, b), **k)
 TEXT = {
