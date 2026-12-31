@@ -155,7 +155,7 @@ def keys(s=1.0):
     g = link(bpy.data.objects.new('keys', None)); parts = [tube('kring', [(.030 * s * math.cos(a), 0, .030 * s * math.sin(a)) for a in (i * math.pi / 12 for i in range(25))], .006 * s, steel)]
     parts.append(box('khead', (.068 * s, .024 * s, .075 * s), (.018 * s, 0, -.060 * s), black, bevel=.022 * s)); parts.append(box('kblade', (.022 * s, .008 * s, .105 * s), (.018 * s, 0, -.145 * s), steel, bevel=.002))
     parts += [box('ktooth', (.016 * s, .008 * s, .012 * s), (.034 * s, 0, z * s), steel, bevel=.001) for z in (-.135, -.165, -.185)]
-    parts.append(tube('kchain', [(-.020 * s, 0, -.020 * s), (-.075 * s, 0, -.085 * s)], .004 * s, steel)); parts.append(loaf((-.095 * s, 0, -.125 * s), .50 * s, 0))
+    parts.append(tube('kchain', [(-.020 * s, 0, -.020 * s), (-.075 * s, 0, -.085 * s)], .004 * s, steel)); parts.append(loaf((-.085 * s, 0, -.110 * s), .34 * s, 0))
     for o in parts: o.parent = g
     return g
 

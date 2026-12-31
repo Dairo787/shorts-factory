@@ -127,8 +127,8 @@ def s04(n):   # the same square: the van will not go, and they laugh
     m = who('ben'); a, b = who('f1'), who('f2'); L = V((-.8, -3.2, 2.8))
     ym = math.radians(4); act(m, n, lambda f: stand(-1.36, .05, 0, ym, ahead=.30, lean=.46, hip=.12, round=.20, head=(.05, -.55, 0), hands={'L': (-.90, .26, 1.12, 1), 'R': (-.90, -.16, 1.12, 1)}, elbow={'L': .6, 'R': .6}), L, k=2.6)
     # two on the right: one points and leans back laughing, one is doubled over
-    ya = math.radians(196); act(a, n, lambda f: stand(1.22, -1.40, 0, ya, wide=.09, lean=-.20, round=-.12, head=(-.50, -.30, .12), hands={'R': toward(1.22, -1.40, ya, -1, (-1.5, .2, 1.25), 1.66), 'L': pt(1.22, -1.40, ya, .16, .02, .92)}, elbow={'L': .9}), L, k=2.5)
-    yb = math.radians(232); act(b, n, lambda f: stand(2.00, -.55, 0, yb, wide=.10, hip=.10, lean=.42, round=.36, head=(-.10, -.25, .20), hands={'R': toward(2.00, -.55, yb, -1, (-1.5, .2, 1.1), 1.80), 'L': pt(2.00, -.55, yb, .22, .16, .80)}, elbow={'L': .8}), L, k=2.5)
+    ya = math.radians(196); act(a, n, lambda f: stand(.98, -1.40, 0, ya, wide=.09, lean=-.20, round=-.12, head=(-.50, -.30, .12), hands={'R': toward(.98, -1.40, ya, -1, (-1.5, .2, 1.25), 1.66), 'L': pt(.98, -1.40, ya, .16, .02, .92)}, elbow={'L': .9}), L, k=2.5)
+    yb = math.radians(232); act(b, n, lambda f: stand(1.62, -.65, 0, yb, wide=.10, hip=.10, lean=.42, round=.36, head=(-.10, -.25, .20), hands={'R': toward(1.62, -.65, yb, -1, (-1.5, .2, 1.1), 1.80), 'L': pt(1.62, -.65, yb, .22, .16, .80)}, elbow={'L': .8}), L, k=2.5)
     key_light((-3.0, -4.0, 3.4), 260); fill_light((4.0, -3.0, 2.4), 110)
     square_cam(n); finish(.4, .35)
 
@@ -229,11 +229,11 @@ def s10(n):   # outside in the cold, looking in
 def s11(n):   # the keys
     street(sky=(.010, .018, .055), low=(.10, .09, .15), back=8.5, lamps=((-4.0, 1.4),), seed=29, lit=.12)
     bakery(-.6, 3.9); place('van', lambda: bread_van(sign=True), (.62, 1.75, 0), 0)
-    b = who('ben'); m = who('max'); E = V((.00, -.20, 1.24)); L = V((-.6, -2.4, 2.4))
+    b = who('ben'); m = who('max'); E = V((.00, -.20, 1.36)); L = V((-.6, -2.4, 2.4))
     yb = math.radians(-20); act(b, n, lambda f: stand(-.62, .02, 0, yb, lean=.08, head=(.04, -.1, 0), hands={'L': (*(E + V((-.07, -.02, .07))), 1)}, elbow={'L': .2}), L, k=2.5)
     ym = math.radians(200); act(m, n, lambda f: stand(.60, -.06, 0, ym, lean=.04, round=.30, head=(.34, .1, 0), hands={'R': (*(E + V((.11, -.02, -.11))), 1), 'L': pt(.60, -.06, ym, .06, .20, .80)}), L, k=2.5)
-    ky = keys(2.0); put(ky, tuple(E + V((0, -.03, .02))), n)
-    key_light((-2.4, -3.4, 2.6), 110); fill_light((3.4, -2.4, 2.2), 70); lamp('keyglint', (-.1, -.9, 1.7), 8, (1, .78, .45), .1)
+    ky = keys(2.3); put(ky, tuple(E + V((0, -.03, .02))), n)
+    key_light((-2.4, -3.4, 2.6), 110); fill_light((3.4, -2.4, 2.2), 70); lamp('keyglint', (-.1, -.9, 1.7), 22, (1, .78, .45), .1)
     camera([(0, (.05, -5.3, 1.50), (.02, -.1, 1.28), 62), (n, (.03, -4.6, 1.46), (.02, -.1, 1.28), 62)], n, 2.8); finish(.45, .35)
 
 
