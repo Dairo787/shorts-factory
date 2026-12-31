@@ -123,8 +123,8 @@ def house(season='summer', lamp_on=lambda f: 1, n=1, inside=1.0, door=lambda f: 
     ch = mat('chr', C('5c4632'), .6, .1, 5, .1); box('chs', (.52, .50, .05), (-1.60, -.52, DECK + .44), ch); box('chb', (.52, .05, .62), (-1.60, -.26, DECK + .76), ch); [box('chl', (.05, .05, .44), (-1.60 + sx * .22, -.52 + sy * .21, DECK + .22), ch) for sx in (-1, 1) for sy in (-1, 1)]
     # the porch lamp: arm, cap, bulb
     x, y, z = LAMP; box('plate', (.10, .03, .24), (x, -.05, z + .04), iron); box('arm', (.022, .26, .022), (x, -.17, z + .14), iron); lathe('shade', [(.022, .15), (.03, .13), (.05, .115), (.135, .055), (.142, .045), (.128, .05), (.045, .10), (.001, .11)], iron, (x, y, z)); lathe('socket', [(.024, .11), (.024, .045)], iron, (x, y, z))
-    bm = glow('bulb', (1, .62, .28), 1); bulb = lathe('bulb', [(.001 + .040 * math.sqrt(1 - (1 - u / .42) ** 2) if u < .42 else .018 + .023 * (.5 + .5 * math.cos(math.pi * (u - .42) / .42)) if u < .84 else .018, -.062 + .117 * u) for u in (.42 * (1 - math.cos(i / 14 * math.pi / 2)) if i < 14 else .42 + .58 * (i - 14) / 16 for i in range(31))], bm, (x, y, z)); bulb.visible_shadow = False
-    L = lamp('porch', (x, y, z - .01), 1, (1, .60, .26), .085)   # wide enough that the shade throws no hard oval on the ceiling
+    [setattr(bpy.data.objects[q], 'visible_shadow', False) for q in ('shade', 'socket', 'arm')]; bm = glow('bulb', (1, .62, .28), 1); bulb = lathe('bulb', [(.001 + .040 * math.sqrt(1 - (1 - u / .42) ** 2) if u < .42 else .018 + .023 * (.5 + .5 * math.cos(math.pi * (u - .42) / .42)) if u < .84 else .018, -.062 + .117 * u) for u in (.42 * (1 - math.cos(i / 14 * math.pi / 2)) if i < 14 else .42 + .58 * (i - 14) / 16 for i in range(31))], bm, (x, y, z)); bulb.visible_shadow = False
+    L = lamp('porch', (x, y, z - .01), 1, (1, .60, .26), .085)   # soft; the shade throws no oval on the ceiling
     for f in range(0, n + 2):
         k = lamp_on(f); L.data.energy = power * k; L.data.keyframe_insert('energy', frame=f); e = bm.node_tree.nodes['Emission'].inputs[1]; e.default_value = .02 + 26 * k; e.keyframe_insert('default_value', frame=f)
     # path, garden, street
@@ -155,7 +155,7 @@ def house(season='summer', lamp_on=lambda f: 1, n=1, inside=1.0, door=lambda f: 
         yy = -25.5; box('nb', (w_, 5, hh), (xx, yy, hh / 2), nb)
         for s in (-1, 1): box('nr', (w_ * .66, 5.4, .16), (xx + s * w_ * .25, yy, hh + w_ * .16), white if snow else nr, (0, s * .62, 0))
         gable(xx, yy, w_, hh, nb)
-        for k in range(3): box('nw', (.6, .03, .8), (xx + (k - 1) * 1.6, yy + 2.52, hh * .52), far if k == (i * 2 + 1) % 3 and i != 3 else nr, bevel=0)
+        for k in range(3): box('nw', (.6, .03, .8), (xx + (k - 1) * 1.6, yy + 2.52, hh * .52), far if k == 1 and i in (1, 2) else nr, bevel=0)
     for xx, sd in ((-8.6, 21), (9.2, 23), (.4, 27)): tree((xx, -19.8, 0), 6.0, bark, sd)
     return dict(lamp=L, bulb=bulb, hinge=hinge, pane=pane)
 
@@ -172,12 +172,12 @@ def moon(at=(29.3, 85, 32.5), r=2.3):
     ball('moon', r, at, glow('moonm', (.80, .87, 1), 1.5)); return at
 
 
-def puff(n, at, f0, m, count=26, seed=1):
+def puff(n, at, f0, m, count=16, seed=1):
     """A little snow falls from a sleeve at frame f0."""
     rnd = random.Random(seed)
     for _ in range(count):
-        o = ball('puff', rnd.uniform(.005, .013), (0, 0, 0), m); v = V((rnd.gauss(-.05, .25), rnd.gauss(-.15, .2), rnd.uniform(0, .5))); b = V(at) + V((rnd.gauss(0, .035), rnd.gauss(0, .03), 0)); s = f0 + rnd.uniform(0, 18)
-        for f in range(0, n + 2): q = (f - s) / FPS; o.location = b + v * q + V((0, 0, -3.4)) * q * q if q > 0 else (0, 0, -5); o.keyframe_insert('location', frame=f)
+        o = ball('puff', rnd.uniform(.003, .007), (0, 0, 0), m); v = V((rnd.gauss(-.05, .25), rnd.gauss(-.15, .2), rnd.uniform(-.1, .2))); b = V(at) + V((rnd.gauss(0, .035), rnd.gauss(0, .03), 0)); s = f0 + rnd.uniform(0, 18)
+        for f in range(0, n + 2): q = (f - s) / FPS; o.location = b + v * q + V((0, 0, -1.3)) * q * q if q > 0 else (0, 0, -5); o.keyframe_insert('location', frame=f)
 
 
 def night(moon=.9, sky=1.0, to=(0, -1, 1), frm=(-7, -9, 9)):

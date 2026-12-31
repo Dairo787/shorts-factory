@@ -51,7 +51,7 @@ def s03(n):   # he runs up the steps; a hand on his hair
     w = Walk([(.02, -3.6), (.12, -1.06)], [(-6, 0), (36, 2.54)], .40, porch_ground, .045, .07)
     act(kid, n, lambda f: {**w(f, .03, .16, .75), 'head': (track([(16, -.10), (36, -.42)], f) + .07 * math.sin((f - 46) * .55) * (46 < f < 70), 0, .06 * math.sin((f - 46) * .55) * (46 < f < 70)), 'yaw': UP}, LP, k=2.6)
     top = lambda f: H(kid, f) + V((-.02, .035 + .02 * math.sin((f - 46) * .55) * (46 < f < 70), kid.rh * .93))
-    over = lambda f: top(f) + V(track([(0, (-.06, .10, .24)), (36, (-.06, .10, .24)), (46, (0, 0, 0))], f))   # first above the head, then down on it
+    over = lambda f: top(f) + V(track([(0, (-.05, -.02, .13)), (36, (-.05, -.02, .13)), (46, (0, 0, 0))], f))   # first above the head, then down on it
     act(dad, n, lambda f: stand(.10, -.44, DECK, DOWN, wide=.07, lean=track([(16, .03), (40, .30), (72, .30), (84, .2)], f), round=.10, hip=track([(16, .012), (40, .10)], f), head=(track([(10, .15), (40, .42)], f), 0, 0), hands={'R': (*over(f), track([(16, 0), (34, 1)], f)), 'L': (.42, -.62, 1.16, track([(24, 0), (44, .8)], f))}, elbow={'R': .55, 'L': .6}), LP, k=2.4)
     c = camera([(0, (-2.15, -4.5, 1.22), (.05, -1.2, 1.55), 40), (n, (-1.75, -3.75, 1.32), (.10, -.85, 1.48), 44)], n, 3.2); halo('halo', LP, 2.0, (1, .55, .22), .20, c); finish(.35, .45)
 
@@ -73,7 +73,7 @@ def s05(n):   # off ... and on again
 
 
 def s06(n):   # he leaves; the father keeps his hand up
-    night(1.5); stars(); house('summer', lambda f: 1, n, .8, door=lambda f: math.radians(100), power=62); son = who('man'); dad = who('dad')
+    night(1.5); stars(); house('summer', lambda f: 1, n, .8, door=lambda f: math.radians(100), power=42); son = who('man'); dad = who('dad')
     w = Walk([(0, -3.2), (0, -14)], [(-20, 0), (n + 20, 5.6)], .70, porch_ground); act(son, n, lambda f: w(f, .02, .05, .25), LP, k=2.4, cool=.8, cooldir=(-1, .3, .4)); sc = suitcase(); follow(sc, hand(son, 'R'), n, lambda f: DOWN)
     act(dad, n, lambda f: stand(.34, -1.52, DECK, DOWN, wide=.07, lean=.03, round=.14, head=(.10, .12, 0), hands={'R': (-.12 + .07 * math.sin(f * .42) * (f < 50), -1.70, DECK + 1.72, track([(0, 1), (54, 1), (84, .72)], f))}, elbow={'R': .7}), LP, k=1.5, cool=.3)
     camera([(0, (1.00, -.10, 2.16), (-.80, -5.2, 1.16), 25), (n, (.90, -.18, 2.18), (-.80, -5.2, 1.20), 25)], n, 3.2); finish(.35, .55)
@@ -114,7 +114,7 @@ def s10(n):   # the bulb is dead
 def s11(n):   # a small light rises: he is standing there himself
     night(1.35); on = lambda f: ease((f - 10) / 22); house('snow', lambda f: 0, n, .0001, power=1); flakes(n, 700); d = who('old', snowy=1.0); P = V((.22, -1.42, DECK)); hx = lambda f: track([(0, (-.06, -1.66, DECK + .66)), (12, (-.06, -1.66, DECK + .66)), (46, (-.18, -1.66, DECK + 1.30)), (n, (-.18, -1.66, DECK + 1.27))], f)
     act(d, n, lambda f: stand(P.x, P.y, P.z, DOWN - .22, wide=.075, hip=.045, lean=track([(0, .20), (46, .12)], f), round=.42, head=(track([(0, .55), (20, .50), (50, .10)], f), -.12, 0), hands={'R': (*V(hx(f)), 1), 'L': (P.x + .24, P.y - .26, DECK + .86, 1)}, elbow={'R': .5, 'L': .5}), lambda f: V(hx(f)) - V((0, .02, .17)), on, k=1.7, cool=.7, amp=1.6)
-    lt = lantern(n, on, 27); follow(lt, hand(d, 'R'), n, tilt=lambda f: .05 * math.sin(f * .16)); cn = cane(); lh = hand(d, 'L'); follow(cn, lambda f: lh(1) + V((0, 0, .0)), n, lambda f: DOWN)
+    lt = lantern(n, on, 18); follow(lt, hand(d, 'R'), n, tilt=lambda f: .05 * math.sin(f * .16)); cn = cane(); lh = hand(d, 'L'); follow(cn, lambda f: lh(1) + V((0, 0, .0)), n, lambda f: DOWN)
     c = camera([(0, (-.95, -5.8, .92), (.14, -1.5, 1.62), 40), (n, (-.50, -4.50, 1.12), (.14, -1.5, 1.66), 43)], n, 2.8); hl = halo('halo', (0, 0, 0), 1.3, (1, .52, .20), .3, c); follow_h = [(setattr(hl, 'location', hand(d, 'R')(f) - V((0, 0, .17))), hl.keyframe_insert('location', frame=f)) for f in range(0, n + 2)]; key(hl.active_material.node_tree.nodes['pow'].outputs[0], 'default_value', lambda f: .15 * on(f), n); finish(.4, .75)
 
 
@@ -122,7 +122,7 @@ def s12(n):   # "Not long."
     night(1.35); house('snow', lambda f: 0, n, .0001, power=1); flakes(n, 700); d = who('old', snowy=1.0); m = who('man', snowy=.35); lp = lambda f: V((.02, -1.70, DECK + 1.02)) + V((0, 0, .012 * math.sin(f * .07)))
     act(d, n, lambda f: stand(.40, -1.30, DECK, math.radians(205), wide=.075, hip=.045, lean=.12, round=.42, head=(track([(0, .05), (56, .05), (70, .14), (110, .02)], f), .0, .05 * math.sin((f - 62) * .5) * (62 < f < 76)), hands={'R': (*lp(f), 1), 'L': (.50, -1.60, DECK + .86, 1)}, elbow={'R': .3, 'L': .5}), lambda f: lp(f) - V((0, 0, .17)), k=1.7, cool=.6, amp=1.4)
     sh = lambda f: V(d.log['head'][f]) + V((-.06, -.11, -.225)); act(m, n, lambda f: stand(-.44, -1.42, DECK, math.radians(12), wide=.07, lean=track([(0, .05), (80, .13)], f), head=(track([(0, .16), (30, .20), (84, .26)], f), 0, 0), hands={'L': (*(sh(f) + V((0, 0, .035 * abs(math.sin((f - 84) * .30)) * (84 < f < 106)))), track([(64, 0), (84, 1)], f))}, elbow={'L': .5}), lambda f: lp(f) - V((0, 0, .17)), k=1.7, cool=.7, seed=3); puff(n, sh(90), 86, d.mats[9])
-    lt = lantern(n, lambda f: 1, 34); follow(lt, hand(d, 'R'), n); cn = cane(); lh = hand(d, 'L'); follow(cn, lambda f: lh(1), n, lambda f: math.radians(205))
+    lt = lantern(n, lambda f: 1, 21); follow(lt, hand(d, 'R'), n); cn = cane(); lh = hand(d, 'L'); follow(cn, lambda f: lh(1), n, lambda f: math.radians(205))
     c = camera([(0, (-.22, -4.35, 1.74), (-.05, -1.35, 1.76), 44), (n, (-.05, -3.95, 1.76), (-.03, -1.35, 1.78), 46)], n, 2.8); halo('halo', lp(0) - V((0, 0, .17)), 1.1, (1, .52, .20), .22, c); finish(.4, .65)
 
 

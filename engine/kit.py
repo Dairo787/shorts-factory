@@ -205,7 +205,7 @@ class Person:
         s.name, s.h = name, h; H = h; s.rh = H * (.112 if child else .094)
         s.L = dict(hip=.465 * H, spine=.315 * H, neck=.022 * H, sw=.074 * H * wide, hw=.040 * H, ua=.155 * H, fa=.150 * H, th=.218 * H, sh=.212 * H, ank=.035 * H)
         s.rarm, s.rleg = .0225 * H, .0275 * H; L = s.L; s.vs, s.fs, s.mi, s.w, s.rw, s.ax, s.uv = [], [], [], [], [], [], []
-        s.mats = [skin(name + '_body', body), skin(name + '_top', top, False), skin(name + '_legs', legs, False) if legs else None, skin(name + '_hair', (.75, .74, .72) if white else body), skin(name + '_hat', hat[1], False) if hat else None, skin(name + '_scarf', scarf, False) if scarf else None, skin(name + '_trim', trim, False) if trim else None, skin(name + '_pack', pack, False) if pack else None, skin(name + '_phones', phones, False) if phones else None, mat(name + '_snow', (.82, .87, .96), .8, .02, 5, .3, bscale=60) if snowy else None]
+        s.mats = [skin(name + '_body', body), skin(name + '_top', top, False), skin(name + '_legs', legs, False) if legs else None, skin(name + '_hair', (.34, .335, .33) if white else body), skin(name + '_hat', hat[1], False) if hat else None, skin(name + '_scarf', scarf, False) if scarf else None, skin(name + '_trim', trim, False) if trim else None, skin(name + '_pack', pack, False) if pack else None, skin(name + '_phones', phones, False) if phones else None, mat(name + '_snow', (.82, .87, .96), .8, .02, 5, .3, bscale=60) if snowy else None]
         hz = L['hip']; ck = hz + L['spine']; s.rest = {}
         def bone(n, a, b, hint=(1, 0, 0)): m = frame(V(b) - V(a), V(hint)).to_4x4(); m.translation = a; s.rest[n] = m
         bone('sp1', (0, 0, hz), (0, 0, hz + L['spine'] / 2)); bone('sp2', (0, 0, hz + L['spine'] / 2), (0, 0, ck)); bone('head', (0, 0, ck + L['neck']), (0, 0, ck + 1))
@@ -220,7 +220,7 @@ class Person:
             s.foot('ft' + S, V((0, y * L['hw'], L['ank'])))
             if sleeve: k = sleeve * .93 * (L['ua'] + L['fa']); P = [V((0, y * L['sw'] * .96, sz + s.rarm * .25)), V((0, y * L['sw'], sz - L['ua'])), V((0, y * L['sw'], sz - k))]; s.limb(['ua' + S, 'fa' + S], P if k > L['ua'] * 1.05 else [P[0], V((0, y * L['sw'], sz - k))], s.rarm * 1.5, 1, flat=True)
             if legs: s.limb(['th' + S, 'sh' + S], [V((0, y * L['hw'], hz)), V((0, y * L['hw'], hz - L['th'])), V((0, y * L['hw'], hz - L['th'] - L['sh'] * .86))], s.rleg * 1.35, 2, flat=True)
-        w0 = L['sw'] + s.rarm * .35; low = hz - (.062 if legs else .040) * H - coat * H; bw = .084 if legs else .066; T = []   # torso: profile (height, half depth, half width)
+        w0 = L['sw'] + s.rarm * .35; low = hz - (.062 if legs else .040) * H - coat * H; bw = .084 if legs else .074; T = []   # torso: profile (height, half depth, half width)
         for t in range(0, 31):
             u = t / 30; z = low + (ck + .012 * H - low) * u; v = max(0, min(1, (z - hz) / L['spine'])); d = .050 * H + .006 * H * math.sin(v * math.pi); w = (bw + (.087 - bw) * v) * H * wide; d += .006 * H * (1 - v) * bool(legs)
             if z < hz: d += (hz - z) * .10; w += (hz - z) * .12
@@ -310,9 +310,9 @@ class Person:
         if hair == 'sides':   # short hair round the back of the head, below a cap
             R = []
             for i in range(121):
-                u = i / 120; b = math.radians(70 + 220 * u); e = min(1, (min(u, 1 - u) * 9 + .02)) ** .5; ring = []
+                u = i / 120; b = math.radians(70 + 220 * u); e = min(1, (min(u, 1 - u) * 9 + .02)) ** .5; ring = []; g = math.sin(math.pi * u)   # longer at the neck than at the ears
                 for j in range(20):
-                    p = 2 * math.pi * j / 20; z = -.10 + .40 * e * math.cos(p) - .05 * (1 - e); w = math.sqrt(1 - z * z); up = max(-.35, math.sin(p)); k = 1 + (.105 * up + .012 * max(0, up) * math.sin(b * 34 + 3 * z)) * e; ring.append(c + V((math.cos(b) * w, math.sin(b) * w, z)) * r * k)
+                    p = 2 * math.pi * j / 20; z = -.10 - .10 * g + (.40 + .10 * g) * e * math.cos(p) - .05 * (1 - e); w = math.sqrt(1 - z * z); up = max(-.35, math.sin(p)); k = 1 + (.105 * up + .026 * max(0, up) * math.sin(b * 34 + 3 * z)) * e; ring.append(c + V((math.cos(b) * w, math.sin(b) * w, z)) * r * k)
                 R.append(ring)
             s.rings(R, 3, [{'head': 1}] * 121, s.rim(r * .3, .5), seg=20)
         if hat and hat[0] == 'cap':   # flat cap: soft crown, short peak
