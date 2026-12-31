@@ -1,1 +1,1 @@
-{"note": "full video in final quality", "story": "porchlight", "full": "1080:24", "chunk": 14, "cut": "full"}
+{"note": "repair looks after the first full video", "story": "porchlight", "parts": ["s06:5,60:540:24", "s11:8,60:540:24", "s12:40,70,78,86:540:24", "s12:92,98,104,116:540:24", "s13:20,60:540:24"], "cut": ""}

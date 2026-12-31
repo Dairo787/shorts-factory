@@ -201,7 +201,7 @@ def frame(y, hint):
 
 class Person:
     """Faceless puppet. h = height in metres, child = bigger head. look = dict(top, legs, sleeve, coat, hair, hat, ...)."""
-    def __init__(s, name, h=1.75, child=False, top=(.3, .3, .3), legs=None, sleeve=1.0, coat=0, hair=None, hat=None, collar=False, scarf=None, wide=1.0, white=False, body=C('10131f'), trim=None, pack=None, phones=None, hood=False, snowy=0):
+    def __init__(s, name, h=1.75, child=False, top=(.3, .3, .3), legs=None, sleeve=1.0, coat=0, hair=None, hat=None, collar=False, scarf=None, wide=1.0, white=False, body=C('10131f'), trim=None, pack=None, phones=None, hood=False, snowy=0, caps=(-1, 1)):
         s.name, s.h = name, h; H = h; s.rh = H * (.112 if child else .094)
         s.L = dict(hip=.465 * H, spine=.315 * H, neck=.022 * H, sw=.074 * H * wide, hw=.040 * H, ua=.155 * H, fa=.150 * H, th=.218 * H, sh=.212 * H, ank=.035 * H)
         s.rarm, s.rleg = .0225 * H, .0275 * H; L = s.L; s.vs, s.fs, s.mi, s.w, s.rw, s.ax, s.uv = [], [], [], [], [], [], []
@@ -242,8 +242,9 @@ class Person:
                 a = a0 * (1 - i / 11); k = 1.03 + .13 * snowy * (1 - (a / a0) ** 3); q = r * k
                 R.append([c + (V((1.04 * 1.10 * q * math.sin(a) ** .8 * math.cos(2 * math.pi * j / 32) + r * .09, 1.10 * q * math.sin(a) ** .8 * math.sin(2 * math.pi * j / 32), r * .32 + r * .74 * (k + .02) * math.cos(a) ** .8)) if hat else V((q * math.sin(a) * math.cos(2 * math.pi * j / 32), q * math.sin(a) * math.sin(2 * math.pi * j / 32), q * math.cos(a)))) for j in range(32)])
             s.rings(R, 9, [{'head': 1}] * 12, 0, seg=32)
+            s.capz = ck - .022 * H
             if snowy > .5:
-                for y in (-1, 1): s.blob('sp2', V((-.004 * H, y * .066 * H, ck - .022 * H)), (.034 * H, .034 * H, .026 * H), 9, 0)
+                for y in caps: s.blob('sp2', V((-.004 * H, y * .066 * H, ck - .022 * H)), (.034 * H, .034 * H, .026 * H), 9, 0)
         s.hairdo(hair, hat); s.build()
 
     # geometry with weights
@@ -364,7 +365,7 @@ class Person:
         rot = lambda v, a: Quaternion(U, a) @ v; u1, u2 = up(ln), up(ln + rd); f1, f2 = rot(F, tw * .3), rot(F, tw); mid = hip + u1 * L['spine'] / 2; ck = mid + u2 * L['spine'] / 2
         def put(n, y, h, at): m = frame(y, h).to_4x4(); m.translation = at; M[n] = m
         put('sp1', u1, f1, hip); put('sp2', u2, f2, mid); hp, hy, hr = P.get('head', (0, 0, 0)); hf = rot(F, tw * .5 + hy); hs = V((-hf.y, hf.x, 0)); hu = (U * math.cos(hp) + hf * math.sin(hp) + hs * math.sin(hr)).normalized(); hb = ck + u2 * L['neck']; put('head', hu, hf, hb); s2 = u2.cross(f2).normalized(); f2p = s2.cross(u2)
-        out = {'head': hb + hu * s.rh * .93}
+        out = {'head': hb + hu * s.rh * .93}; s.log.setdefault('sp2', {})[f] = M['sp2'] @ s.rest['sp2'].inverted()
         for k, y in (('L', 1), ('R', -1)):
             a = mid + u2 * (s.sz - L['spine'] / 2) + s2 * y * L['sw']; tgt = P.get('hands', {}).get(k); sw = P.get('swing', {}).get(k, 0); el = P.get('elbow', {}).get(k, .25); l1, l2 = L['ua'], L['fa']
             idle = a + (-U * math.cos(sw) + f2p * math.sin(sw)) * (l1 + l2) * .975 + s2 * y * .035 * s.h

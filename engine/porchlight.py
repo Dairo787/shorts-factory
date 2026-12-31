@@ -3,17 +3,19 @@ from sets import *
 LEN = [('s01', 84), ('s02', 40), ('s03', 84), ('s04', 128), ('s05', 62), ('s06', 84), ('s07a', 44), ('s07b', 44), ('s07c', 44), ('s08', 84), ('s09', 96), ('s10', 34), ('s11', 116), ('s12', 122), ('s13', 74), ('s14', 170)]
 SHOTS, _a = [], 0
 for _n, _l in LEN: SHOTS.append((_n, _a, _a + _l)); _a += _l
-Y, G, BLUE = C('dba02a'), C('3f5440'), C('27364f'); LP = V(LAMP); UP = math.pi / 2; DOWN = -math.pi / 2; CAST = {}
+Y, G, BLUE = C('dba02a'), C('3f5440'), C('27364f'); WARM = dict(top=C('2a4a3a'), hat=('cap', C('4c4a4a'))); WBLUE = C('1f3a66')   # the same clothes close to a warm lamp: cooler paint, so they look the same
+LP = V(LAMP); UP = math.pi / 2; DOWN = -math.pi / 2; CAST = {}
 
 
 def who(k, **o):
     """The same two people through the years: yellow and a cowlick for the son, green and a flat cap for the father."""
-    P = dict(kid=lambda: Person('son', 1.12, child=True, top=Y, hair='cowlick', sleeve=.42, pack=C('8c3b2b'), **o),
-             teen=lambda: Person('son', 1.66, top=Y, hair='cowlick', hood=True, phones=C('2f3d57'), **o),
-             man=lambda: Person('son', 1.78, top=BLUE, hair='cowlick', scarf=Y, coat=.13, **o),
-             home=lambda: Person('son', 1.78, top=Y, hair='cowlick', collar=True, **o),
-             dad=lambda: Person('dad', 1.76, top=G, hair='sides', hat=('cap', C('6b5a45')), collar=True, legs=C('3a3530'), **o),
-             old=lambda: Person('dad', 1.70, top=G, hair='sides', white=True, hat=('cap', C('6b5a45')), collar=True, legs=C('3a3530'), **o))[k]()
+    mk = lambda *a, **b: Person(*a, **{**b, **o})
+    P = dict(kid=lambda: mk('son', 1.12, child=True, top=Y, hair='cowlick', sleeve=.42, pack=C('8c3b2b')),
+             teen=lambda: mk('son', 1.66, top=Y, hair='cowlick', hood=True, phones=C('2f3d57')),
+             man=lambda: mk('son', 1.78, top=BLUE, hair='cowlick', scarf=Y, coat=.13),
+             home=lambda: mk('son', 1.78, top=Y, hair='cowlick', collar=True),
+             dad=lambda: mk('dad', 1.76, top=G, hair='sides', hat=('cap', C('6b5a45')), collar=True, legs=C('3a3530')),
+             old=lambda: mk('dad', 1.70, top=G, hair='sides', white=True, hat=('cap', C('6b5a45')), collar=True, legs=C('3a3530')))[k]()
     CAST[k] = P; return P
 
 
@@ -73,7 +75,7 @@ def s05(n):   # off ... and on again
 
 
 def s06(n):   # he leaves; the father keeps his hand up
-    night(1.5); stars(); house('summer', lambda f: 1, n, .8, door=lambda f: math.radians(100), power=42); son = who('man'); dad = who('dad')
+    night(1.5); stars(); house('summer', lambda f: 1, n, .8, door=lambda f: math.radians(100), power=42); son = who('man'); dad = who('dad', **WARM)
     w = Walk([(0, -3.2), (0, -14)], [(-20, 0), (n + 20, 5.6)], .70, porch_ground); act(son, n, lambda f: w(f, .02, .05, .25), LP, k=2.4, cool=.8, cooldir=(-1, .3, .4)); sc = suitcase(); follow(sc, hand(son, 'R'), n, lambda f: DOWN)
     act(dad, n, lambda f: stand(.34, -1.52, DECK, DOWN, wide=.07, lean=.03, round=.14, head=(.10, .12, 0), hands={'R': (-.12 + .07 * math.sin(f * .42) * (f < 50), -1.70, DECK + 1.72, track([(0, 1), (54, 1), (84, .72)], f))}, elbow={'R': .7}), LP, k=1.5, cool=.3)
     camera([(0, (1.00, -.10, 2.16), (-.80, -5.2, 1.16), 25), (n, (.90, -.18, 2.18), (-.80, -5.2, 1.20), 25)], n, 3.2); finish(.35, .55)
@@ -112,22 +114,26 @@ def s10(n):   # the bulb is dead
 
 
 def s11(n):   # a small light rises: he is standing there himself
-    night(1.35); on = lambda f: ease((f - 10) / 22); house('snow', lambda f: 0, n, .0001, power=1); flakes(n, 700); d = who('old', snowy=1.0); P = V((.22, -1.42, DECK)); hx = lambda f: track([(0, (-.06, -1.66, DECK + .66)), (12, (-.06, -1.66, DECK + .66)), (46, (-.18, -1.66, DECK + 1.30)), (n, (-.18, -1.66, DECK + 1.27))], f)
+    night(1.35); on = lambda f: ease((f - 10) / 22); house('snow', lambda f: 0, n, .0001, power=1); flakes(n, 700); d = who('old', snowy=1.0, **WARM); P = V((.22, -1.42, DECK)); hx = lambda f: track([(0, (-.06, -1.66, DECK + .66)), (12, (-.06, -1.66, DECK + .66)), (46, (-.18, -1.66, DECK + 1.30)), (n, (-.18, -1.66, DECK + 1.27))], f)
     act(d, n, lambda f: stand(P.x, P.y, P.z, DOWN - .22, wide=.075, hip=.045, lean=track([(0, .20), (46, .12)], f), round=.42, head=(track([(0, .55), (20, .50), (50, .10)], f), -.12, 0), hands={'R': (*V(hx(f)), 1), 'L': (P.x + .24, P.y - .26, DECK + .86, 1)}, elbow={'R': .5, 'L': .5}), lambda f: V(hx(f)) - V((0, .02, .17)), on, k=1.7, cool=.7, amp=1.6)
     lt = lantern(n, on, 18); follow(lt, hand(d, 'R'), n, tilt=lambda f: .05 * math.sin(f * .16)); cn = cane(); lh = hand(d, 'L'); follow(cn, lambda f: lh(1) + V((0, 0, .0)), n, lambda f: DOWN)
     c = camera([(0, (-.95, -5.8, .92), (.14, -1.5, 1.62), 40), (n, (-.50, -4.50, 1.12), (.14, -1.5, 1.66), 43)], n, 2.8); hl = halo('halo', (0, 0, 0), 1.3, (1, .52, .20), .3, c); follow_h = [(setattr(hl, 'location', hand(d, 'R')(f) - V((0, 0, .17))), hl.keyframe_insert('location', frame=f)) for f in range(0, n + 2)]; key(hl.active_material.node_tree.nodes['pow'].outputs[0], 'default_value', lambda f: .15 * on(f), n); finish(.4, .75)
 
 
 def s12(n):   # "Not long."
-    night(1.35); house('snow', lambda f: 0, n, .0001, power=1); flakes(n, 700); d = who('old', snowy=1.0); m = who('man', snowy=.35); lp = lambda f: V((.02, -1.70, DECK + 1.02)) + V((0, 0, .012 * math.sin(f * .07)))
+    night(1.35); house('snow', lambda f: 0, n, .0001, power=1); flakes(n, 700); d = who('old', snowy=1.0, caps=(-1,), **WARM); m = who('man', snowy=.35, top=WBLUE); lp = lambda f: V((.02, -1.70, DECK + 1.02)) + V((0, 0, .012 * math.sin(f * .07)))
     act(d, n, lambda f: stand(.40, -1.30, DECK, math.radians(205), wide=.075, hip=.045, lean=.12, round=.42, head=(track([(0, .05), (56, .05), (70, .14), (110, .02)], f), .0, .05 * math.sin((f - 62) * .5) * (62 < f < 76)), hands={'R': (*lp(f), 1), 'L': (.50, -1.60, DECK + .86, 1)}, elbow={'R': .3, 'L': .5}), lambda f: lp(f) - V((0, 0, .17)), k=1.7, cool=.6, amp=1.4)
-    sh = lambda f: V(d.log['head'][f]) + V((-.06, -.11, -.225)); act(m, n, lambda f: stand(-.44, -1.42, DECK, math.radians(12), wide=.07, lean=track([(0, .05), (80, .13)], f), head=(track([(0, .16), (30, .20), (84, .26)], f), 0, 0), hands={'L': (*(sh(f) + V((0, 0, .035 * abs(math.sin((f - 84) * .30)) * (84 < f < 106)))), track([(64, 0), (84, 1)], f))}, elbow={'L': .5}), lambda f: lp(f) - V((0, 0, .17)), k=1.7, cool=.7, seed=3); puff(n, sh(90), 86, d.mats[9])
+    # his near hand sweeps the snow off his father's near shoulder, twice, from the top down the sleeve
+    top = V((-.004 * d.h, .066 * d.h, d.capz)); sh = lambda f: d.log['sp2'][f] @ top; q = lambda f: .5 - .5 * math.cos(max(0, min(1, (f - 86) / 24)) * 4 * math.pi)
+    act(m, n, lambda f: stand(-.33, -1.42, DECK, math.radians(8), wide=.07, lean=track([(56, .05), (82, .20)], f), head=(track([(0, .16), (30, .20), (84, .30)], f), 0, 0), hands={'R': (*(sh(f) + V((-.035, -.050, .030)) + V((.015, -.035, -.11)) * q(f)), track([(62, 0), (84, 1)], f))}, elbow={'R': .25}), lambda f: lp(f) - V((0, 0, .17)), k=1.7, cool=.7, seed=3); puff(n, sh(90), 88, d.mats[9])
+    cp = ball('cap', 1, (0, 0, 0), d.mats[9]); cp.rotation_mode = 'QUATERNION'
+    for f in range(0, n + 2): cp.location = sh(f); cp.rotation_quaternion = d.log['sp2'][f].to_quaternion(); cp.scale = V((.034, .034, .026)) * d.h * max(.001, 1 - .5 * ease((f - 88) / 6) - .5 * ease((f - 100) / 6)); [cp.keyframe_insert(k, frame=f) for k in ('location', 'rotation_quaternion', 'scale')]
     lt = lantern(n, lambda f: 1, 21); follow(lt, hand(d, 'R'), n); cn = cane(); lh = hand(d, 'L'); follow(cn, lambda f: lh(1), n, lambda f: math.radians(205))
     c = camera([(0, (-.22, -4.35, 1.74), (-.05, -1.35, 1.76), 44), (n, (-.05, -3.95, 1.76), (-.03, -1.35, 1.78), 46)], n, 2.8); halo('halo', lp(0) - V((0, 0, .17)), 1.1, (1, .52, .20), .22, c); finish(.4, .65)
 
 
 def s13(n):   # a new bulb: the son on a crate at the lamp, the father holds the lantern for him
-    on = snap(40); night(1.35); house('snow', on, n, .5, power=230); flakes(n, 700); d = who('old'); m = who('man'); cr = mat('crate', C('6b4b33'), .8, .15, 5, .3, (6, 1, 1)); X0, Y0 = 1.36, -.66; box('crate', (.50, .46, .30), (X0, Y0, DECK + .15), cr); B = V(LAMP); lp = V((.36, -1.06, DECK + 1.20))
+    on = snap(40); night(1.35); house('snow', on, n, .5, power=230); flakes(n, 700); d = who('old'); m = who('man', top=WBLUE); cr = mat('crate', C('6b4b33'), .8, .15, 5, .3, (6, 1, 1)); X0, Y0 = 1.36, -.66; box('crate', (.50, .46, .30), (X0, Y0, DECK + .15), cr); B = V(LAMP); lp = V((.36, -1.06, DECK + 1.20))
     [box('slat', (.52, .48, .012), (X0, Y0, DECK + z), cr) for z in (.095, .195)]; tw = lambda f: .016 * math.sin(f * .55) * (f < 34)
     act(m, n, lambda f: stand(X0, Y0, DECK + .30, math.radians(track([(44, 146), (66, 176)], f)), wide=.065, head=(track([(0, -.42), (44, -.40), (66, .02)], f), 0, 0), hands={'L': (*(V(track([(0, (B.x + .045, B.y - .035, B.z - .085)), (38, (B.x + .045, B.y - .035, B.z - .075)), (58, (X0 - .30, Y0 - .25, DECK + 1.20))], f)) + V((0, tw(f), 0))), track([(38, 1), (66, 0)], f)), 'R': (B.x + .16, B.y + .05, B.z + .10, track([(34, 1), (58, 0)], f))}, elbow={'R': .5, 'L': .6}, lean=.05), lambda f: LP if f > 40 else lp - V((0, 0, .17)), k=2.0, cool=.6)
     act(d, n, lambda f: stand(-.02, -1.02, DECK, math.radians(14), wide=.075, hip=.045, lean=.06, round=.34, head=(track([(0, -.42), (50, -.40), (70, -.22)], f), 0, 0), hands={'R': (.16, -1.36, DECK + .86, 1), 'L': (*V(track([(0, tuple(lp)), (44, tuple(lp)), (72, (.34, -1.04, DECK + .92))], f)), 1)}, elbow={'R': .4, 'L': .4}), lambda f: LP if f > 40 else lp - V((0, 0, .17)), k=2.0, cool=.6, seed=1)

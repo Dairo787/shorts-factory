@@ -41,7 +41,7 @@ def draw(im, shot, f):
     for t in E.TEXT.get(shot, []):
         a, b = t['at']; n = dict(LEN)[shot]
         if not a <= f <= b: continue
-        i, o = soft((f - a + 1) / 6), 1 if b >= n else soft((b - f + 1) / 6)
+        i, o = 1 if 'in' in t.get('join', ()) else soft((f - a + 1) / 6), 1 if b >= n or 'out' in t.get('join', ()) else soft((b - f + 1) / 6)
         if t['kind'] == 'count':
             v = t['from'] if 'to' not in t else int(round(t['from'] + (t['to'] - t['from']) * clamp((f - a) / max(1, t.get('until', b) - a)))); s = f'{v:,}'; paste(im, ('c', s), lambda: words([('NIGHT ', WHITE), (s, AMBER)], 92), W / 2, H * .125, 1, i * o)
         if t['kind'] == 'line':

@@ -8,7 +8,8 @@ SAY = lambda who, text, a, b, **k: dict(kind='say', who=who, text=text, at=(a, b
 TEXT = {
     's01': [dict(kind='count', **{'from': 1}, at=(6, 80))],
     's04': [dict(kind='count', **{'from': 1, 'to': 3285}, until=26, at=(1, 50)), SAY('teen', 'Stop waiting up.', 54, 86, dy=-46), SAY('dad', "I'm not.\nIt's just a light.", 90, 128)],
-    's07a': [dict(kind='count', **{'from': 4016, 'to': 4410}, at=(1, 44))], 's07b': [dict(kind='count', **{'from': 4410, 'to': 5320}, at=(1, 44))], 's07c': [dict(kind='count', **{'from': 5320, 'to': 6204}, at=(1, 44))],
+    # one count through three seasons: it stops where a dissolve starts and the next shot goes on, so two numbers never show at once
+    's07a': [dict(kind='count', **{'from': 4016, 'to': 4650}, at=(1, 32), join=('out',))], 's07b': [dict(kind='count', **{'from': 4670, 'to': 5304}, at=(1, 32), join=('in', 'out'))], 's07c': [dict(kind='count', **{'from': 5324, 'to': 6204}, at=(1, 44), join=('in',))],
     's09': [dict(kind='count', **{'from': 6205}, at=(8, 70))],
     's11': [SAY('old', 'The bulb died.', 66, 116)],
     's12': [SAY('man', 'How long have you\nbeen standing here?', 8, 58, dy=-64), SAY('old', 'Not long.', 64, 122)],
