@@ -11,7 +11,7 @@ TEXT = {'s01': TAGS + [TAG('dad', 'DAD'), TAG('dad2', 'DAD')], 's03': TAGS[:1], 
 BOARD = [(s, 100 if s == 's12' else 40) for s, _ in LEN]   # one still per shot
 
 
-WANTED = ['car_drive', 'van_engine', 'group_laugh']   # not in the libraries; the owner has to say yes to the download first
+WANTED = []   # names of recordings still missing from the library
 
 
 def sounds():
@@ -25,8 +25,8 @@ def sounds():
     # the envelope
     one('s01', 8, 'cloth1', -18); one('s01', 27, 'bookPlace2', -12); one('s01', 31, 'bookFlip1', -15); one('s01', 46, 'bookFlip2', -18); one('s01', 57, 'cloth3', -19)
     # both drive off
-    bed('s02', 0, n['s02'], 'car_drive', -20, pan=.25, fade=.15); bed('s02', 0, n['s02'], 'van_engine', -23, pan=-.25, fade=.15)
-    one('s02', 9, 'whoosh', -20, pan=.3); one('s02', 14, 'impactMetal_heavy_001', -13, rate=.7, pan=-.3); one('s02', 17, 'impactMetal_medium_002', -18, rate=.6, pan=-.3)
+    bed('s02', 0, n['s02'], 'car_drive', -20, pan=.25, fade=.15, skip=4.3); bed('s02', 0, n['s02'], 'van_engine', -23, pan=-.25, fade=.15)
+    one('s02', 14, 'impactMetal_heavy_001', -13, rate=.7, pan=-.3); one('s02', 17, 'impactMetal_medium_002', -18, rate=.6, pan=-.3)
     for f in (30, 46, 61): one('s02', f, 'impactMetal_light_002', -25, rate=.8, len=.25, pan=-.3)
     # the push, the laughing
     bed('s04', 0, n['s04'], 'crowd', -34); steps('s04', 'ben', -16)
