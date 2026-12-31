@@ -1925,7 +1925,7 @@
    "idea": "One day, a person appears with a name tag that says \"DO NOT TRUST.\"",
    "hook": "In this town, Every Stranger Gets a Name Tag.",
    "subarea": "mystery and unexpected situations",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1936,6 +1936,16 @@
      "at": "2026-12-24T15:26:47+00:00",
      "status": "unused",
      "note": "added from batch owner-2026-12-24"
+    },
+    {
+     "at": "2026-12-31T00:08:22+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T00:19:31+00:00",
+     "status": "in_production",
+     "note": "video name-tag"
     }
    ]
   },
