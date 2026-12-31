@@ -1,1 +1,1 @@
-{"note": "two brothers motion draft", "story": "brothers", "full": "360:8", "only": ["s01t","s01b","s02t","s02b","s04","s11"], "chunk": 45, "cut": "clip:s01,s02,s04,s11"}
+{"note": "two brothers motion stills", "story": "brothers", "parts": ["s02t:20,45:540:16 s02b:22,45,70:540:16", "s04:20,27,32,60:540:16", "s01t:20,30,66:720:16 s11:60,92,115:720:16"], "cut": ""}

@@ -122,14 +122,14 @@ def s02t(n):
         return seat(x, y, yaw, .72, 1.78, lean=track([(9, -.02), (24, -.16), (n, -.08)], f), head=(-.16, -1.05, 0), hands={'L': pt(x, y, yaw, .52, .02, 1.05), 'R': pt(x, y, yaw, -.34 + .10 * wave, -.40, 1.55)}, elbow={'R': .9})
     act(m, n, drive, V((-.5, -2.5, 2.4)), k=2.4)
     key_light((-2.0, -3.6, 2.8), 170); fill_light((3.4, -2.2, 2.0), 80); beam = lamp('beam', (3.0, -.2, .62), 45, (1, .84, .58), .1); follow(beam, lambda f: (3.0 + d(f), -.2 + s * d(f), .62), n)
-    puffs(lambda f: on(-2.1, -.45, .40, f), n, range(-30, n, 3), 7, (.16, .12, .09), .07, (-.45, -.05, .20))
+    puffs(lambda f: on(-2.1, -.45, .40, f), n, range(-30, n, 2), 7, (.10, .085, .075), .13, (-.45, -.05, .28))
     camera([(0, (.25, -7.2, 1.55), (.05, 0, .98), 62), (n, (.25, -7.0, 1.55), (.20, 0, .98), 62)], n, 5); finish(.35, .35)
 
 
 def s02b(n):
     half(); street(sky=(.030, .040, .11), low=(.30, .17, .12), lamps=((-3.6, 4.2), (4.0, 4.0)), seed=34)
     yaw = math.radians(-6); g = place('van', lambda: bread_van(sign=True), (.25, .2, 0), yaw); c, s = math.cos(yaw), math.sin(yaw)
-    d = lambda f: .40 * (max(0, f - 16) / FPS) ** 2; z = lambda f: .016 * math.sin(f * 2.1) + .02 * max(0, math.sin((f - 14) * .7)) * (14 < f < 23)
+    d = lambda f: .60 * (max(0, f - 14) / FPS) ** 2; z = lambda f: .016 * math.sin(f * 2.1) + .02 * max(0, math.sin((f - 14) * .7)) * (14 < f < 23)
     roll(g, d, n, z)
     m = who('ben')
     def drive(f):
@@ -137,7 +137,7 @@ def s02b(n):
         return seat(x, y, yaw, 1.00 + z(f), 1.74, lean=.08 + .05 * (14 < f < 26), head=(.06, -.85, 0), hands={'L': pt(x, y, yaw, .34, .16, 1.42 + z(f)), 'R': pt(x, y, yaw, .34, -.14, 1.42 + z(f))}, elbow={'R': .7})
     act(m, n, drive, V((1.0, -2.6, 2.4)), k=2.4)
     pipe = lambda f: (.25 + c * (d(f) - 2.0), .2 + s * (d(f) - 2.0) - .55, .48)
-    puffs(pipe, n, list(range(-30, n, 4)) + [14, 14, 15, 15, 16, 17], 2, (.028, .026, .025), .13, (-.60, -.05, .40))
+    puffs(pipe, n, list(range(-30, n, 4)) + [14, 14, 15, 15, 16, 17], 2, (.075, .070, .068), .18, (-.45, -.05, .65))
     key_light((-2.0, -3.6, 2.8), 170); fill_light((3.4, -2.2, 2.0), 90); cab = lamp('cab', (1.2, -.3, 2.05), 14, (1, .66, .34), .08); follow(cab, lambda f: (1.2 + c * d(f), -.3 + s * d(f), 2.05 + z(f)), n)
     camera([(0, (.0, -8.0, 1.75), (-.10, 0, 1.22), 62), (n, (.0, -7.8, 1.75), (.05, 0, 1.22), 62)], n, 5); finish(.3, .35)
 
@@ -166,9 +166,9 @@ def s03(n):   # everybody comes to look at the red car
 
 def s04(n):   # the same square: the van will not go, and they laugh
     square(); yaw = math.radians(4); g = place('van', lambda: bread_van(sign=True), (.70, .60, 0), yaw); c, s = math.cos(yaw), math.sin(yaw)
-    w = Walk([(-1.85, .04), (-1.85 + 3 * c, .04 + 3 * s)], [(-14, 0), (n + 14, 1.15)], .26, lift=.05, wide=.09)
+    w = Walk([(-1.85, .04), (-1.85 + 3 * c, .04 + 3 * s)], [(-14, 0), (n + 14, .72)], .26, lift=.05, wide=.09)
     go = lambda f: w.dist(f) - w.dist(0); roll(g, go, n)
-    puffs(lambda f: (1.70 + go(f), -.35, 2.30), n, range(-48, n, 3), 5, (.22, .22, .23), .10, (.0, -.1, .55))
+    puffs(lambda f: (1.70 + go(f), -.35, 2.30), n, range(-48, n, 3), 5, (.30, .30, .32), .14, (.0, -.1, .55))
     m = who('ben'); a, b = who('f1'), who('f2'); L = V((-.8, -3.2, 2.8))
     hl = lambda f: V((-1.25 + go(f) * c, .24 + go(f) * s, 1.12)); hr = lambda f: V((-1.25 + go(f) * c, -.18 + go(f) * s, 1.12))
     heave = lambda f: math.sin(f * .26)
