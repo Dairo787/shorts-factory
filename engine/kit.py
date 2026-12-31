@@ -143,6 +143,13 @@ def lathe(name, prof, m, loc=(0, 0, 0), seg=40, rot=(0, 0, 0)):
     o = mesh(name, vs, fs, m, True); o.location = loc; o.rotation_euler = rot; return o
 
 
+def tube(name, pts, r, m, seg=14):
+    """Round bar through the points."""
+    P = [V(p) for p in pts]; vs = []
+    for i, p in enumerate(P): q = frame((P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]).normalized(), V((0, 1, 0))); vs += [p + q @ V((r * math.cos(2 * math.pi * j / seg), 0, -r * math.sin(2 * math.pi * j / seg))) for j in range(seg)]
+    n = len(P); return mesh(name, vs, [(i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j) for i in range(n - 1) for j in range(seg)] + [tuple(range(seg)), tuple((n - 1) * seg + j for j in range(seg))], m, True)
+
+
 def ball(name, r, loc, m, scale=(1, 1, 1)):
     o = lathe(name, [(r * math.sin(math.pi * i / 24) + 1e-5, -r * math.cos(math.pi * i / 24)) for i in range(25)], m, loc); o.scale = scale; return o
 
@@ -221,10 +228,10 @@ class Person:
         s.torso(T, 1); s.limb(['sp2', 'head'], [V((0, 0, ck - .02 * H)), V((0, 0, ck + L['neck'])), V((0, 0, ck + L['neck'] + s.rh * .5))], .021 * H, 0)
         s.hc = V((0, 0, ck + L['neck'] + s.rh * .93)); s.blob('head', s.hc, (s.rh,) * 3, 0, seg=40)
         if collar: s.ring('sp2', V((0, 0, ck + .012 * H)), .034 * H, .016 * H, 1)
-        if scarf: s.ring('sp2', V((.004 * H, 0, ck + .006 * H)), .040 * H, .021 * H, 5); s.blob('sp2', V((.058 * H, -.02 * H, ck - .075 * H)), (.013 * H, .022 * H, .085 * H), 5)
+        if scarf: s.ring('sp2', V((.004 * H, 0, ck + .006 * H)), .040 * H, .021 * H, 5); s.slab(.060, -.022, -.165, .004, .008, .021, 5)
         if hood: s.blob('sp2', V((-.045 * H, 0, ck + .004 * H)), (.045 * H, .070 * H, .040 * H), 1)
         if pack:   # school bag on the back with two straps
-            s.blob('sp2', V((-.098 * H, 0, ck - .125 * H)), (.058 * H, .088 * H, .115 * H), 7); s.blob('sp2', V((-.150 * H, 0, ck - .160 * H)), (.022 * H, .062 * H, .055 * H), 7)
+            s.slab(-.092, 0, -.235, -.010, .046, .078, 7); s.slab(-.146, 0, -.220, -.125, .020, .058, 7)
             for y in (-1, 1): s.horn_ = [V((x * H, y * .050 * H, ck + z * H)) for x, z in ((-.05, -.03), (-.01, .012), (.045, -.01), (.058, -.08), (.052, -.15), (.0, -.20))]; [s.blob('sp2', a.lerp(b, i / 5), (.010 * H, .013 * H, .012 * H), 7, .5, 10) for a, b in zip(s.horn_, s.horn_[1:]) for i in range(5)]
         if phones:   # headphones over the hair
             for i in range(25): a = math.pi * i / 24; s.blob('head', s.hc + V((0, math.cos(a), math.sin(a))) * s.rh * 1.07, (s.rh * .11, s.rh * .09, s.rh * .09), 8, .6, 10)
@@ -237,7 +244,7 @@ class Person:
             s.rings(R, 9, [{'head': 1}] * 12, 0, seg=32)
             if hat: s.blob('head', c + V((1.10, 0, .455)) * r, (r * .36, r * .56, r * .055), 9, 0)
             if snowy > .5:
-                for y in (-1, 1): s.blob('sp2', V((0, y * .062 * H, ck + .000 * H)), (.036 * H, .040 * H, .016 * H), 9, 0)
+                for y in (-1, 1): s.blob('sp2', V((-.004 * H, y * .066 * H, ck - .022 * H)), (.034 * H, .034 * H, .026 * H), 9, 0)
         s.hairdo(hair, hat); s.build()
 
     # geometry with weights
@@ -248,7 +255,7 @@ class Person:
         n = len(R); vs = [v for r in R for v in r]; fs = [(i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j) for i in range(n - 1) for j in range(seg)]
         uv = [[(i / n, j / seg), (i / n, (j + 1) / seg), ((i + 1) / n, (j + 1) / seg), ((i + 1) / n, j / seg)] for i in range(n - 1) for j in range(seg)]
         if cap: fs += [tuple(range(seg))[::-1], tuple((n - 1) * seg + j for j in range(seg))]; uv += [[(math.cos(a / seg * 6.283), math.sin(a / seg * 6.283)) for a in range(seg)]] * 2
-        s.add(vs, fs, mi, [w for w in W for _ in range(seg)], rw, ax, uv)
+        s.add(vs, fs, mi, W if len(W) == len(vs) else [w for w in W for _ in range(seg)], rw, ax, uv)
     def limb(s, bones, P, r, mi, flat=False, seg=24):
         """Vertical tube through the points P; weights blend softly round each joint."""
         Z = [p.z for p in P]; top, bot = Z[0], Z[-1]; sg = 1 if bot < top else -1; Ln = abs(top - bot); zs = [r * (1 - math.cos(a * math.pi / 12)) - r for a in range(7)] + [Ln * i / 34 for i in range(1, 34)]
@@ -264,10 +271,19 @@ class Person:
         s.rings(R, mi, W, s.rim(r), ax=1)
     def torso(s, T, mi, seg=36):
         hz = s.L['hip']; mid = s.L['spine'] / 2; R, W = [], []
-        for z, d, w in T: R.append([V((d * math.cos(2 * math.pi * j / seg), w * math.sin(2 * math.pi * j / seg), z)) for j in range(seg)]); k = ease((z - hz - mid * .3) / (mid * 1.4)); W.append({'sp1': 1 - k, 'sp2': k})
+        for z, d, w in T:
+            R.append([V((d * math.cos(2 * math.pi * j / seg), w * math.sin(2 * math.pi * j / seg), z)) for j in range(seg)]); k = ease((z - hz - mid * .3) / (mid * 1.4)); g = .92 * ease((hz + .012 * s.h - z) / (.060 * s.h))   # the hem goes with the thighs, like cloth
+            for v in R[-1]: q = ease(.5 + v.y / (.075 * s.h)); W.append({'sp1': (1 - k) * (1 - g), 'sp2': k * (1 - g), 'thL': g * q, 'thR': g * (1 - q)})
         s.rings(R, mi, W, s.rim(.055 * s.h), seg=seg, ax=1)
     def blob(s, bone, c, r, mi, f=1.0, seg=24):
         R = [[c + V((r[0] * math.sin(math.pi * i / 20) * math.cos(2 * math.pi * j / seg), r[1] * math.sin(math.pi * i / 20) * math.sin(2 * math.pi * j / seg), -r[2] * math.cos(math.pi * i / 20))) for j in range(seg)] for i in range(21)]; s.rings(R, mi, [{bone: 1}] * 21, s.rim(max(r[0], r[1]), f), False, seg)
+    def slab(s, cx, cy, z0, z1, dx, dy, mi):
+        """Soft box on the upper body with rounded corners; sizes in body heights, z from the neck."""
+        H, R = s.h, []
+        for i in range(15):
+            v = -math.cos(math.pi * i / 14); k = max(.02, (1 - min(1, abs(v)) ** 5)) ** .4 * (1 - .10 * max(0, v))
+            R.append([V((cx * H + dx * H * k * math.copysign(abs(math.cos(a)) ** .5, math.cos(a)), cy * H + dy * H * k * math.copysign(abs(math.sin(a)) ** .5, math.sin(a)), s.L['hip'] + s.L['spine'] + ((z0 + z1) / 2 + v * (z1 - z0) / 2) * H)) for a in (2 * math.pi * j / 32 for j in range(32))])
+        s.rings(R, mi, [{'sp2': 1}] * 15, s.rim(min(dx, dy) * H), seg=32)
     def foot(s, bone, a):
         r = s.rleg * 1.12; n = 18; R = []; lx = s.h * .098
         for i in range(n + 1):
@@ -293,8 +309,13 @@ class Person:
             for i in range(70):
                 a = math.acos(1 - rnd.random() * .95); b = i * 2.39996; d = V((math.sin(a) * math.cos(b) - .15, math.sin(a) * math.sin(b), math.cos(a))); s.blob('head', c + d.normalized() * r * .96, (r * .2,) * 3, 3, .7, 12)
         if hair == 'sides':   # short hair round the back of the head, below a cap
-            for q, z, k in ((.90, .10, .24), (.91, -.12, .21), (.86, -.32, .15)):
-                for i in range(60): b = math.radians(72 + 216 * i / 59); u = i / 59; e = min(1, 6 * min(u, 1 - u) + .35); s.blob('head', c + V((math.cos(b) * q, math.sin(b) * q, z)) * r, (r * k * e, r * k * e, r * k * 1.1 * e), 3, .35, 12)
+            R = []
+            for i in range(121):
+                u = i / 120; b = math.radians(70 + 220 * u); e = min(1, (min(u, 1 - u) * 9 + .02)) ** .5; ring = []
+                for j in range(20):
+                    p = 2 * math.pi * j / 20; z = -.10 + .40 * e * math.cos(p) - .05 * (1 - e); w = math.sqrt(1 - z * z); up = max(-.35, math.sin(p)); k = 1 + (.105 * up + .012 * max(0, up) * math.sin(b * 34 + 3 * z)) * e; ring.append(c + V((math.cos(b) * w, math.sin(b) * w, z)) * r * k)
+                R.append(ring)
+            s.rings(R, 3, [{'head': 1}] * 121, s.rim(r * .3, .5), seg=20)
         if hat and hat[0] == 'cap':   # flat cap: soft crown, short peak
             R = []
             for i in range(15): u = i / 14; a = u * math.pi / 2; q = r * 1.10 * math.cos(a) ** .55 if i < 14 else .002; R.append([c + V((q * math.cos(2 * math.pi * j / 32) * 1.04 + r * .10 * u, q * math.sin(2 * math.pi * j / 32), r * .30 + r * .74 * math.sin(a) + .10 * r * math.cos(2 * math.pi * j / 32) * (1 - u))) for j in range(32)])

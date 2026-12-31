@@ -52,3 +52,23 @@ jobs:
           ls in/*.png | split -l 8 - list_; for l in list_*; do python3 engine/sheet.py sheet/sheet_${l##*_}.jpg $(cat $l); done
       - uses: actions/upload-artifact@v4
         with: { name: sheet, path: sheet, retention-days: 14, overwrite: true }
+  cut:   # joins frames of this run and of earlier runs ("runs"), draws the words, mixes the sounds. "cut": "full" or "clip:s01,s03,s11"
+    needs: [plan, render]
+    if: always() && needs.plan.outputs.cut != '' && (needs.render.result == 'success' || needs.render.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { CUT: '${{ needs.plan.outputs.cut }}', STORY: '${{ needs.plan.outputs.story }}', RUNS: '${{ needs.plan.outputs.runs }}', RENDERED: '${{ needs.render.result }}', GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4   # recorded sounds, private repo
+        with: { repository: Dairo787/shorts-factory-assets, ref: zany-cinema, ssh-key: '${{ secrets.ASSETS_DEPLOY_KEY }}', path: sfx/a, persist-credentials: false, sparse-checkout: sfx, filter: 'blob:none' }
+      - uses: actions/checkout@v4   # recorded sounds (all CC0) of BloxTown, read only
+        with: { ref: main, path: sfx/b, persist-credentials: false, sparse-checkout: bloxtown-engine/engine/cinema-sfx, filter: 'blob:none' }
+      - run: |
+          sudo apt-get update -q >/dev/null; sudo apt-get install -y -q ffmpeg >/dev/null; python3 -m pip install -q --break-system-packages 'numpy>=2' 'pillow==11.3.0' brotli
+          mkdir -p in cut; for r in $RUNS $([ "$RENDERED" = success ] && echo ${{ github.run_id }}); do rm -rf tmp; gh run download $r -R $GITHUB_REPOSITORY -p 'out-*' -D tmp; find tmp -type f -exec mv -f {} in/ \; ; done
+          set -o pipefail; python3 engine/cut.py "$STORY" in sfx "cut/$STORY-${CUT%%:*}.mp4" "$(case $CUT in *:*) echo ${CUT#*:};; esac)" 2>&1 | tee cut/log.txt
+          for t in $(seq 0 1 60); do ffmpeg -v error -y -ss $t -i cut/$STORY-${CUT%%:*}.mp4 -frames:v 1 -vf scale=360:-1 f_$(printf %02d $t).png || true; done; ls f_*.png | split -l 8 - list_; for l in list_*; do python3 engine/sheet.py cut/sheet_${l##*_}.jpg $(cat $l); done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: cut, path: cut, retention-days: 30, if-no-files-found: ignore, overwrite: true }

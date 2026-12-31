@@ -2,6 +2,7 @@
 import ast, json, os, re, sys
 D = os.path.dirname(os.path.abspath(__file__)); LEN = ast.literal_eval(re.search(r'^LEN = (\[.*\])', open(f'{D}/porchlight.py').read(), re.M)[1]); n = dict(LEN); SRC = sys.argv[2]
 DISSOLVE = {'s07b': 12, 's07c': 12}
+WANTED = ['rain']   # no rain recording in the library yet
 FLASH = {'s01': [27], 's05': [14, 45], 's08': [46], 's10': [6, 8, 13, 16], 's13': [40], 's14': [44]}
 SAY = lambda who, text, a, b, **k: dict(kind='say', who=who, text=text, at=(a, b), **k)
 TEXT = {
@@ -38,7 +39,7 @@ def sounds():
     # the dark house
     bed('s09', 0, n['s09'] + n['s10'], 'wind', -31); steps('s09', 'man', (SNOW, SNOW), -12, .95); one('s09', 80, 'impactSoft_medium_001', -13); one('s09', 81, 'footstep_snow_003', -15, rate=.8)
     for f in (6, 13): one('s10', f, 'impactGlass_light_001', -24, len=.12, rate=1.7)
-    bed('s11', 0, n['s11'] + n['s12'], 'wind', -36); one('s11', 14, 'impactMetal_light_001', -20); one('s11', 34, 'creak_1', -26) if os.path.exists(os.path.join(sys.argv[3], 'creak_1.flac')) else None; one('s11', 30, 'cloth3', -21)
+    bed('s11', 0, n['s11'] + n['s12'], 'wind', -36); one('s11', 14, 'impactMetal_light_001', -20); one('s11', 34, 'creak_1', -26); one('s11', 30, 'cloth3', -21)
     for f in (86, 96, 106): one('s12', f, 'cloth1', -19, rate=1.25, len=.3)
     one('s12', 74, 'cloth4', -23)
     # a new bulb

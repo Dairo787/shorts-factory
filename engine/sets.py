@@ -24,7 +24,7 @@ def glass(name, col, power):
 
 def window(x, z, w, h, frame_m, pane_m, y=0, sill=True):
     box('pane', (w, .02, h), (x, y - .02, z), pane_m, bevel=0); t = .085
-    for sx in (-1, 1): box('wf', (t, .09, h + 2 * t), (x + sx * (w / 2 + t / 2), y - .05, z), frame_m)
+    for sx in (-1, 1): box('wf', (t, .09, h), (x + sx * (w / 2 + t / 2), y - .05, z), frame_m)
     for sz in (-1, 1): box('wf', (w + 2 * t, .09, t), (x, y - .05, z + sz * (h / 2 + t / 2)), frame_m)
     box('wm', (.035, .05, h), (x, y - .045, z), frame_m); box('wm', (w, .05, .035), (x, y - .045, z + h * .06), frame_m)
     if sill: box('sill', (w + .34, .17, .05), (x, y - .10, z - h / 2 - t - .02), frame_m)
@@ -71,6 +71,11 @@ def snow_cap(size, loc, m, seed=0, thick=.06):
     o = mesh('snow', vs, [(i * (ny + 1) + j, (i + 1) * (ny + 1) + j, (i + 1) * (ny + 1) + j + 1, i * (ny + 1) + j + 1) for i in range(nx) for j in range(ny)], m, True); o.location = loc; return o
 
 
+def gable(x, y, w, h, m):
+    """Closed triangle under a simple roof."""
+    q = h + w * .5 * math.tan(.62); return mesh('gable', [(x + a, y + b, z) for b in (-2.45, 2.45) for a, z in ((-w / 2, h - .05), (w / 2, h - .05), (0, q))], [(0, 1, 2), (3, 5, 4)], m)
+
+
 def house(season='summer', lamp_on=lambda f: 1, n=1, inside=1.0, door=lambda f: 0, power=95):
     """Small wooden house with a porch, a garden path and a street. season: summer, rain or snow."""
     snow, rain = season == 'snow', season == 'rain'; rnd = random.Random(5)
@@ -85,8 +90,9 @@ def house(season='summer', lamp_on=lambda f: 1, n=1, inside=1.0, door=lambda f: 
     [box('core', (2.68, .1, 3.6), (s * 1.81, .12, 1.8), side[0]) for s in (-1, 1)]; box('core', (.96, .1, 1.0), (0, .12, 3.14), side[0]); box('base', (6.5, .16, .34), (0, -.02, .13), stone)
     for x in (-3.2, 3.2): box('corner', (.14, .12, 3.5), (x, -.02, 1.95), trim)
     for s in (-1, 1):   # gable roof edge
-        a = math.atan2(1.92, 3.3); box('eave', (4.15, .75, .10), (s * 1.72, -.22, 4.73), roof, (0, s * a, 0)); box('fascia', (4.15, .06, .20), (s * 1.72, -.60, 4.68), trim, (0, s * a, 0))
+        a = math.atan2(1.92, 3.3); box('eave', (4.15, .75, .10), (s * 1.72, -.22, 4.73), roof, (0, s * a, 0)); box('fascia', (4.02, .06, .20), (s * 1.725, -.60 - .004 * (s > 0), 4.68), trim, (0, s * a, 0))
         if snow: o = snow_cap((4.0, .78), (s * 1.74, -.24, 4.80), white, 3 + s, .12); o.rotation_euler = (0, s * a, 0)
+    box('king', (.17, .07, .40), (0, -.612, 5.56), trim)
     # porch: deck, steps, posts, rail, roof
     for i in range(44): box('plank', (.139, 1.86, .045), (-3.03 + i * .141, -.98, DECK - .022), deck[rnd.randrange(3)], bevel=.006)
     box('apron', (6.2, .05, DECK - .06), (0, -1.86, DECK / 2 - .03), trim)
@@ -117,7 +123,7 @@ def house(season='summer', lamp_on=lambda f: 1, n=1, inside=1.0, door=lambda f: 
     ch = mat('chr', C('5c4632'), .6, .1, 5, .1); box('chs', (.52, .50, .05), (-1.60, -.52, DECK + .44), ch); box('chb', (.52, .05, .62), (-1.60, -.26, DECK + .76), ch); [box('chl', (.05, .05, .44), (-1.60 + sx * .22, -.52 + sy * .21, DECK + .22), ch) for sx in (-1, 1) for sy in (-1, 1)]
     # the porch lamp: arm, cap, bulb
     x, y, z = LAMP; box('plate', (.10, .03, .24), (x, -.05, z + .04), iron); box('arm', (.022, .26, .022), (x, -.17, z + .14), iron); lathe('shade', [(.022, .15), (.03, .13), (.05, .115), (.135, .055), (.142, .045), (.128, .05), (.045, .10), (.001, .11)], iron, (x, y, z)); lathe('socket', [(.024, .11), (.024, .045)], iron, (x, y, z))
-    bm = glow('bulb', (1, .62, .28), 1); bulb = lathe('bulb', [(.002, -.062), (.022, -.056), (.036, -.036), (.040, -.014), (.034, .010), (.020, .034), (.018, .055)], bm, (x, y, z)); bulb.visible_shadow = False
+    bm = glow('bulb', (1, .62, .28), 1); bulb = lathe('bulb', [(.001 + .040 * math.sin(math.pi * .5 * min(1, u / .42)) if u < .42 else .018 + .023 * (.5 + .5 * math.cos(math.pi * (u - .42) / .42)) if u < .84 else .018, -.062 + .117 * u - .004 * (1 - min(1, u / .42)) ** 2) for u in (i / 30 for i in range(31))], bm, (x, y, z)); bulb.visible_shadow = False
     L = lamp('porch', (x, y, z - .01), 1, (1, .60, .26), .045)
     for f in range(0, n + 2):
         k = lamp_on(f); L.data.energy = power * k; L.data.keyframe_insert('energy', frame=f); e = bm.node_tree.nodes['Emission'].inputs[1]; e.default_value = .02 + 26 * k; e.keyframe_insert('default_value', frame=f)
@@ -143,10 +149,12 @@ def house(season='summer', lamp_on=lambda f: 1, n=1, inside=1.0, door=lambda f: 
         box('nb', (w_, 5, hh), (xx, yy, hh / 2), nb); a = .62
         for s in (-1, 1): box('nr', (w_ * .66, 5.4, .16), (xx + s * w_ * .25, yy, hh + w_ * .16), nr, (0, s * a, 0))
         if snow: [setattr(snow_cap((w_ * .66, 5.4), (xx + s * w_ * .25, yy, hh + w_ * .16 + .1), white, i, .12), 'rotation_euler', (0, s * a, 0)) for s in (-1, 1)]
+        gable(xx, yy, w_, hh, nb)
         for k in range(3): box('nw', (.55, .03, .75), (xx + (k - 1) * 1.5, yy - 2.52, hh * .62), far if (i + k) % 4 == 0 else nr, bevel=0)
     for i, (xx, w_, hh) in enumerate(((-13, 7, 4.8), (-4.2, 6.2, 4.2), (4.6, 6.6, 5.0), (13.5, 7, 4.6))):
         yy = -25.5; box('nb', (w_, 5, hh), (xx, yy, hh / 2), nb)
         for s in (-1, 1): box('nr', (w_ * .66, 5.4, .16), (xx + s * w_ * .25, yy, hh + w_ * .16), white if snow else nr, (0, s * .62, 0))
+        gable(xx, yy, w_, hh, nb)
         for k in range(3): box('nw', (.6, .03, .8), (xx + (k - 1) * 1.6, yy + 2.52, hh * .52), far if (i * 2 + k) % 5 == 0 else nr, bevel=0)
     for xx, sd in ((-8.6, 21), (9.2, 23), (.4, 27)): tree((xx, -19.8, 0), 6.0, bark, sd)
     return dict(lamp=L, bulb=bulb, hinge=hinge, pane=pane)
@@ -274,13 +282,13 @@ def suitcase(col='7a3b2c'):
 
 def lantern(n, on=lambda f: 1, power=60):
     """Old storm lantern; the ring is at the origin."""
-    m = mat('lm', C('6b2a1c'), .4, .1, 6, .05, metal=.4); g = glow('flame', (1, .58, .22), 1); fl = lathe('fl', [(.001, -.215), (.018, -.20), (.024, -.18), (.014, -.15), (.001, -.125)], g); fl.visible_shadow = False
+    m = mat('lm', C('6b2a1c'), .4, .1, 6, .05, metal=.4); g = glow('flame', (1, .58, .22), 1); fl = lathe('fl', [(.001 + .024 * math.sin(math.pi * u ** .62) ** .9, -.216 + .095 * u) for u in (i / 24 for i in range(25))], g); fl.visible_shadow = False
     ps = [lathe('lb', [(.001, -.285), (.062, -.285), (.066, -.27), (.066, -.245), (.040, -.225), (.001, -.225)], m), lathe('lt', [(.058, -.118), (.050, -.10), (.028, -.085), (.024, -.06), (.001, -.055)], m), fl] + [box('lr', (.007, .007, .14), (.055 * math.cos(a), .055 * math.sin(a), -.175), m, bevel=0) for a in (.785, 2.356, 3.927, 5.498)]
-    ps += [box('lh', (.006, .006, .10), (s * .042, 0, -.055), m, (0, -s * .75, 0), 0) for s in (-1, 1)]; L = lamp('lant', (0, 0, -.17), 1, (1, .56, .22), .03); h = group('lantern', ps + [L])
+    ps += [tube('lh', [(.057 * math.cos(a), 0, -.105 + .105 * math.sin(a)) for a in (math.pi * i / 24 for i in range(25))], .0036, m)]; L = lamp('lant', (0, 0, -.17), 1, (1, .56, .22), .03); h = group('lantern', ps + [L])
     for f in range(0, n + 2):
         k = on(f) * (1 + .06 * math.sin(f * .9) + .05 * math.sin(f * 2.3)); L.data.energy = power * k; L.data.keyframe_insert('energy', frame=f); e = g.node_tree.nodes['Emission'].inputs[1]; e.default_value = .02 + 22 * k; e.keyframe_insert('default_value', frame=f)
     return h
 
 
 def cane():
-    m = mat('cane', C('5a3a22'), .45, .1, 6, .05, (1, 1, .3)); return group('cane', [lathe('cs', [(.011, -.86), (.013, -.85), (.014, -.02), (.014, 0)], m)] + [ball('ch', .0165, (-.0 + .052 * (1 - math.cos(a)), 0, .052 * math.sin(a)), m) for a in (i * math.pi / 16 for i in range(17))])
+    m = mat('cane', C('5a3a22'), .45, .1, 6, .05, (1, 1, .3)); return group('cane', [lathe('cs', [(.011, -.86), (.013, -.85), (.014, -.02), (.014, 0)], m)] + [tube('ch', [(.052 * (1 - math.cos(a)), 0, .052 * math.sin(a)) for a in (i * math.pi / 28 for i in range(29))], .015, m)])

@@ -76,6 +76,7 @@ def mix():
     out = np.zeros((int((N / FPS + .1) * SR), 2), np.float32); log = []
     for c in E.sounds():
         if c['shot'] not in start: continue
+        if c['s'] in getattr(E, 'WANTED', ()): print('SOUND MISSING, left out:', c['s'], 'in', c['shot']); continue   # recording not in the library yet
         t = (start[c['shot']] + c['f']) / FPS; x = rate(snd(c['s']), c.get('rate', 1)); 
         if 'low' in c or 'high' in c: x = filt(x, c.get('low'), c.get('high'))
         if 'to' in c:   # bed: loop with cross fades, level from its loudness

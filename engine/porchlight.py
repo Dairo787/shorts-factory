@@ -57,7 +57,7 @@ def s03(n):   # he runs up the steps; a hand on his hair
 
 def s04(n):   # rain; a teenager walks past him
     night(.95, .8); house('rain', lambda f: 1, n, .8, door=lambda f: math.radians(100), power=230); flakes(n, 2600, size=.0022, speed=8, streak=.32); son = who('teen'); dad = who('dad')
-    w = Walk([(.02, -4.0), (-.05, -1.75), (-.10, -.55), (-.05, .9)], [(-8, 0), (50, 2.72), (88, 2.72), (n + 2, 4.75)], .60, porch_ground)
+    w = Walk([(-.30, -4.0), (-.48, -1.75), (-.30, -.60), (-.05, .9)], [(-8, 0), (50, 2.72), (88, 2.72), (n + 2, 4.75)], .60, porch_ground)
     act(son, n, lambda f: {**w(f, .02, .06, .28), 'round': .16, 'head': (track([(0, .42), (52, .40), (60, .18), (84, .22), (96, .40)], f), track([(50, 0), (60, -.42), (84, -.42), (96, 0)], f), 0)}, LP, k=2.5, amp=.6)
     act(dad, n, lambda f: stand(1.12, -.78, DECK, math.radians(track([(0, 226), (50, 206), (88, 190), (118, 160)], f)), wide=.07, lean=.05, round=.10, head=(track([(0, .10), (100, .12), (124, .34)], f), track([(0, 0), (90, 0)], f), 0), hands={'R': (*V((.78, -.62 + .03 * math.sin(f * .4) * (f < 44), DECK + 1.46)), track([(4, 0), (20, .95), (56, .95), (80, 0)], f))}, elbow={'R': .4}), LP, k=2.4, seed=2)
     c = camera([(0, (-2.2, -4.7, 1.42), (.42, -1.1, 1.72), 38), (n, (-1.85, -4.1, 1.50), (.48, -.85, 1.74), 40)], n, 3.2); halo('halo', LP, 2.2, (1, .55, .22), .24, c); finish(.35, .45)
@@ -107,7 +107,7 @@ def s09(n):   # snow; for the first time the house is dark
 
 
 def s10(n):   # the bulb is dead
-    night(2.0); house('snow', lambda f: .10 * (f in (6, 7, 13, 14, 15)), n, .0001, power=230); flakes(n, 500, ((-1, 2.4), (-2.6, -.6), (1.6, 3.4)), .006, .5); camera([(0, (.42, -1.72, 2.36), (.90, -.28, 2.60), 62), (n, (.46, -1.60, 2.37), (.90, -.28, 2.59), 62)], n, 2.8); snow_cap((.24, .24), (.92, -.30, LAMP[2] + .125), bpy.data.materials['snowm'], 2, .05); finish(.4, .9)
+    night(2.0); house('snow', lambda f: .10 * (f in (6, 7, 13, 14, 15)), n, .0001, power=230); flakes(n, 500, ((-1, 2.4), (-2.6, -.6), (1.6, 3.4)), .006, .5); camera([(0, (.42, -1.72, 2.36), (.90, -.28, 2.60), 62), (n, (.46, -1.60, 2.37), (.90, -.28, 2.59), 62)], n, 2.8); finish(.4, .9)
 
 
 def s11(n):   # a small light rises: he is standing there himself
