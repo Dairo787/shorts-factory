@@ -1052,7 +1052,7 @@
    "idea": "Show the basic mirror-and-turn method for lining up, backing in, straightening, and finishing within the space. The payoff is a clear beginner routine that works for many everyday curbside spots, with a note that local rules and car size can change the spacing.",
    "hook": "A car beside two parked vehicles, with a highlighted empty space behind it.",
    "subarea": "car and transport",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-28T13:28:46+00:00",
    "source": {
     "provider": "openai",
@@ -1095,6 +1095,16 @@
      "at": "2026-12-30T14:34:11+00:00",
      "status": "unused",
      "note": "returned for variety: the last video was a car topic; kept for a later run"
+    },
+    {
+     "at": "2026-12-31T04:34:02+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T04:45:27+00:00",
+     "status": "in_production",
+     "note": "video parallel-park"
     }
    ]
   },
