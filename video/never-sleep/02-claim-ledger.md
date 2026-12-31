@@ -1,0 +1,13 @@
+# Claim ledger: What if you never slept again? (old video 2026-12-25, extended 2027-01-01, every page opened on 2027-01-01)
+
+| Id | Claim | Sources | Evidence | Safe to narrate |
+|---|---|---|---|---|
+| C1 | One full day (24 hours) awake impairs like a blood alcohol level of 0.10%, above the US driving limit | https://archive.cdc.gov/www_cdc_gov/niosh/emres/longhourstraining/impaired.html | "Being awake for 24 hours is similar to having a BAC of 0.10%" | yes, as "could be as impaired" |
+| C2 | Perceptual distortions start within two days (24 to 48 hours) without sleep | https://www.frontiersin.org/articles/10.3389/fpsyt.2018.00303/full | "temporal disorientation started within 24–48 h of sleep loss" | yes, as "could" |
+| C3 | By the third day without sleep all the senses were affected, sight first, up to hallucinations: seeing things that are not there | https://www.frontiersin.org/articles/10.3389/fpsyt.2018.00303/full | "By the third day without sleep, all three sensory modalities were affected" | yes, as "could" |
+| C4 | Sleep-deficient people may have trouble fighting common infections | https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects | "you may have trouble fighting common infections" | yes, as "could" |
+| C5 | Lack of sleep may lead to microsleep: brief sleep that cannot be controlled and may go unnoticed | https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects | "You can't control microsleep, and you might not be aware of it" | yes, as "could" and "might" |
+| C6 | The amygdala, the alarm center of the brain, reacted over 60 percent more strongly to upsetting pictures after a night without sleep (one study, 26 people) | https://newsarchive.berkeley.edu/news/media/releases/2007/10/22_sleeploss.shtml | "The emotional centers of the brain were over 60 percent more reactive under conditions of sleep deprivation" | yes, as "could", no number |
+| C7 | Microsleeps last a few seconds | https://archive.cdc.gov/www_cdc_gov/niosh/work-hour-training-for-nurses/longhours/mod3/03.html | "involuntary episodes of sleep lasting a few seconds" | yes, as "might" |
+| C8 | The eyes can stay open during a microsleep, while the brain does not process what they see | https://archive.cdc.gov/www_cdc_gov/niosh/work-hour-training-for-nurses/longhours/mod3/03.html | "you may appear to be awake (eyes open), but your brain will not process information" | yes, as "could" |
+| C9 | In a microsleep of four or five seconds at 55 miles per hour a car covers more than 100 yards, the length of a football field between the goal lines | https://in.gov/cji/traffic-safety/drowsy-driving | "you’ve traveled more than 100 yards down the road while asleep" | yes, as "could" |
