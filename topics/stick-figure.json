@@ -963,6 +963,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-31T05:07:27+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T05:29:27+00:00",
+     "status": "unused",
+     "note": "pillar balance"
     }
    ]
   },
@@ -972,7 +982,7 @@
    "idea": "A rescue crew comes close to success, then one small misread or wrong assumption changes everything. The payoff is the chain reaction showing how a tiny detail can decide a dangerous mission.",
    "hook": "A rope is lowered to save someone, but one tiny error ruins it.",
    "subarea": "Entertaining history - survival and disasters",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -985,6 +995,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-31T05:07:29+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T05:07:37+00:00",
+     "status": "rejected",
+     "note": "names no event; documented failed rescues are deaths or military raids (serious, Poly Jitter), not an entertaining story"
     }
    ]
   },
@@ -1007,6 +1027,16 @@
      "at": "2026-12-19T07:45:52+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074552"
+    },
+    {
+     "at": "2026-12-31T05:07:37+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T05:29:27+00:00",
+     "status": "unused",
+     "note": "pillar balance"
     }
    ]
   },
@@ -1016,7 +1046,7 @@
    "idea": "A night patrol in a WWII-style cartoon spots a scary figure in the fog and rushes to report it. The payoff is that the 'enemy' is just a decoy, and the mistake changes the whole direction of the mission.",
    "hook": "A helmeted stick figure freezes and points at a shadowy 'soldier' that suddenly doesn't move.",
    "subarea": "WWII mishaps",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-30T10:06:38+00:00",
    "source": {
     "provider": "openai",
@@ -1029,6 +1059,16 @@
      "at": "2026-12-30T10:06:38+00:00",
      "status": "unused",
      "note": "added from batch b-20261230-100638"
+    },
+    {
+     "at": "2026-12-31T05:07:39+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T05:29:27+00:00",
+     "status": "in_production",
+     "note": "video the-paratroopers-made-of-sacking"
     }
    ]
   },
