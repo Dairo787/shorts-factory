@@ -50,6 +50,8 @@ jobs:
       - run: |
           python3 -m pip install -q --break-system-packages pillow; mkdir -p sheet; cat in/*.txt | grep -E 'BUILT|FRAME|Error|line [0-9]' | sort > sheet/log.txt || true
           ls in/*.png | split -l 8 - list_; for l in list_*; do python3 engine/sheet.py sheet/sheet_${l##*_}.jpg $(cat $l); done
+          if grep -q '^BOARD' "engine/${STORY}_edit.py" 2>/dev/null; then python3 -m pip install -q --break-system-packages 'numpy>=2' 'pillow==11.3.0' brotli; python3 engine/cut.py "$STORY" in board sheet; fi
+        env: { STORY: '${{ needs.plan.outputs.story }}' }
       - uses: actions/upload-artifact@v4
         with: { name: sheet, path: sheet, retention-days: 14, overwrite: true }
   cut:   # joins frames of this run and of earlier runs ("runs"), draws the words, mixes the sounds. "cut": "full" or "clip:s01,s03,s11"

@@ -43,18 +43,51 @@ def draw(im, shot, f):
         if not a <= f <= b: continue
         i, o = 1 if 'in' in t.get('join', ()) else soft((f - a + 1) / 6), 1 if b >= n or 'out' in t.get('join', ()) else soft((b - f + 1) / 6)
         if t['kind'] == 'count':
-            v = t['from'] if 'to' not in t else int(round(t['from'] + (t['to'] - t['from']) * clamp((f - a) / max(1, t.get('until', b) - a)))); s = f'{v:,}'; paste(im, ('c', s), lambda: words([('NIGHT ', WHITE), (s, AMBER)], 92), W / 2, H * .125, 1, i * o)
+            v = t['from'] if 'to' not in t else int(round(t['from'] + (t['to'] - t['from']) * clamp((f - a) / max(1, t.get('until', b) - a)))); s = f'{v:,}'; lab = t.get('label', 'NIGHT '); paste(im, ('c', lab, s), lambda: words([(lab, WHITE), (s, AMBER)], 92), W / 2, H * .125, 1, i * o)
         if t['kind'] == 'line':
             for j, parts in enumerate(t['lines']): k = soft((f - a - j * t.get('gap', 14) + 1) / 10); paste(im, ('l', shot, j), lambda: words([(p, AMBER if hot else WHITE) for p, hot in parts], t.get('px', 98)), W / 2, H * t.get('y', .115) + j * t.get('px', 98) * 1.12, 1, k * o)
+        if t['kind'] == 'tag':   # name over the head
+            m = META.setdefault(shot, meta(shot)); x, y, r = m['heads'][t['who']][min(f, m['n']) - 1]; paste(im, ('t', t['text']), lambda: words([(t['text'], WHITE)], 58), x * W, max(H * .03, (y - r) * H - 62), 1, i * o)
         if t['kind'] == 'say':
-            m = META.setdefault(shot, json.load(open(f'{SRC}/{shot}.json'))); x, y, r = m['heads'][t['who']][min(f, m['n']) - 1]; x0, y0, _ = m['heads'][t['who']][min(a + (b - a) // 2, m['n']) - 1]; x, y = x0 + (x - x0) * .35, y0 + (y - y0) * .35   # follows the head only a little
+            m = META.setdefault(shot, meta(shot)); x, y, r = m['heads'][t['who']][min(f, m['n']) - 1]; x0, y0, _ = m['heads'][t['who']][min(a + (b - a) // 2, m['n']) - 1]; x, y = x0 + (x - x0) * .35, y0 + (y - y0) * .35   # follows the head only a little
             key = ('b', t['text']); CACHE.get(key) or CACHE.__setitem__(key, bubble(t['text'], t.get('px', 50))); g = CACHE[key]; p = clamp((f - a + 1) / 7); pop = 1 + .10 * np.sin(p * np.pi) - (1 - p) ** 2 * .5
             paste(im, key, None, clamp(x * W + t.get('dx', 0), g.width / 2 + 24, W - g.width / 2 - 24), max(H * .10, (y - r) * H - g.height / 2 + 18 + t.get('dy', 0)), pop, min(1, p * 2) * o)
 
 
+SPLIT = getattr(E, 'SPLIT', {})   # shot: (upper half, lower half), each rendered 9 : 8
+def meta(shot):
+    if shot not in SPLIT: return json.load(open(f'{SRC}/{shot}.json'))
+    m = {'heads': {}}
+    for i, part in enumerate(SPLIT[shot]):
+        q = json.load(open(f'{SRC}/{part}.json')); m['n'] = q['n']
+        for k, v in q['heads'].items(): m['heads'].setdefault(k, [(x, (y + i) / 2, r / 2) for x, y, r in v])
+    return m
+
+
+def frame_file(shot, f, size): return Image.open(f'{SRC}/{shot}_{f:04d}.png').convert('RGB').resize(size, Image.LANCZOS)
 def picture(shot, f):
-    im = Image.open(f'{SRC}/{shot}_{f:04d}.png').convert('RGB'); im = im if im.size == (W, HH) else im.resize((W, HH), Image.LANCZOS); return im
-HH = H
+    if shot not in SPLIT: return frame_file(shot, f, (W, H))
+    im = Image.new('RGB', (W, H))
+    for i, part in enumerate(SPLIT[shot]): im.paste(frame_file(part, f, (W, H // 2)), (0, i * H // 2))
+    d = ImageDraw.Draw(im); d.rectangle([0, H // 2 - 7, W, H // 2 + 7], (6, 6, 9)); d.rectangle([0, H // 2 - 1, W, H // 2 + 1], AMBER); return im
+
+
+def vignette():
+    yy, xx = np.mgrid[0:H, 0:W]; d = ((xx / W - .5) ** 2 * 1.9 + (yy / H - .5) ** 2 * 1.7); return (1 - .42 * np.clip(d * 1.35, 0, 1) ** 1.25)[..., None].astype(np.float32)
+
+
+def board(out):
+    """Storyboard: one still per shot with its words, numbered, in a grid of four."""
+    os.makedirs(out, exist_ok=True); vig = vignette(); L = dict(LEN); cells, t = [], 0; at = {}
+    for s, n in LEN: at[s] = t / FPS; t += n
+    for i, (s, f) in enumerate(E.BOARD):
+        if not all(os.path.exists(f'{SRC}/{p}_{f:04d}.png') for p in SPLIT.get(s, (s,))): print('BOARD missing', s, f); continue
+        im = Image.fromarray(np.clip(np.asarray(picture(s, f), np.float32) * vig, 0, 255).astype(np.uint8)); words_ = E.TEXT.get(s, []); E.TEXT[s] = [dict(w, at=(min(w['at'][0], f - 6), max(w['at'][1], f + 6))) for w in words_]; draw(im, s, f); E.TEXT[s] = words_
+        im.resize((540, 960), Image.LANCZOS).save(f'{out}/panel_{i + 1:02d}.jpg', quality=88)
+        c = Image.new('RGB', (540, 1010), (245, 243, 238)); c.paste(im.resize((540, 960), Image.LANCZOS), (0, 50)); ImageDraw.Draw(c).text((270, 25), f'{i + 1}.   {at[s]:.0f} s', (20, 20, 24), F8(32), 'mm'); cells.append(c)
+    g = Image.new('RGB', (4 * 540 + 5 * 24, ((len(cells) + 3) // 4) * (1010 + 24) + 24), (245, 243, 238))
+    for i, c in enumerate(cells): g.paste(c, (24 + i % 4 * 564, 24 + i // 4 * 1034))
+    g.save(f'{out}/storyboard.jpg', quality=88); print('BOARD', len(cells), 'panels')
 
 
 # ------------------------------------------------------------------ sound: recorded files only
@@ -91,8 +124,9 @@ def mix():
 
 
 if __name__ == '__main__':
-    miss = [f'{s}_{f}' for s, n in LEN for f in range(1, n + 1) if not os.path.exists(f'{SRC}/{s}_{f:04d}.png')]; assert not miss, f'{len(miss)} frames missing: {miss[:10]}'
-    yy, xx = np.mgrid[0:H, 0:W]; d = ((xx / W - .5) ** 2 * 1.9 + (yy / H - .5) ** 2 * 1.7); vig = (1 - .42 * np.clip(d * 1.35, 0, 1) ** 1.25)[..., None].astype(np.float32); rng = np.random.default_rng(1)
+    if SFX == 'board': board(OUT); sys.exit()
+    miss = [f'{p}_{f}' for s, n in LEN for p in SPLIT.get(s, (s,)) for f in range(1, n + 1) if not os.path.exists(f'{SRC}/{p}_{f:04d}.png')]; assert not miss, f'{len(miss)} frames missing: {miss[:10]}'
+    vig = vignette(); rng = np.random.default_rng(1)
     grain = [np.asarray(Image.fromarray(rng.normal(0, 1, (H * 2 // 3, W * 2 // 3)).astype(np.float32)).resize((W, H), Image.BILINEAR))[..., None] * 3.4 for _ in range(7)]
     v = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-crf', '16', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', OUT + '.v.mp4'], stdin=subprocess.PIPE)
     small, cuts = [], set(start.values()); order = [s for s, _ in LEN]
