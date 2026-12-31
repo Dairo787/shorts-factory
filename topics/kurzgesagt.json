@@ -696,7 +696,7 @@
    "idea": "Show tectonic uplift pushing mountains up while wind, rain, and ice grind them down at the same time. The payoff is a simple rule: mountains are always in a tug-of-war with time.",
    "hook": "Why don’t mountains just keep getting taller?",
    "subarea": "Earth / how it works",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -709,6 +709,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2026-12-31T15:04:42+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T15:19:29+00:00",
+     "status": "in_production",
+     "note": "video everest-height-limit"
     }
    ]
   },

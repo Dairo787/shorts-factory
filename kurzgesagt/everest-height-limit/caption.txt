@@ -1,0 +1,12 @@
+Everest is still being pushed upward. So why isn't it far taller?
+
+Sources:
+Han, X. et al., "Recent uplift of Chomolungma enhanced by river drainage piracy", Nature Geoscience (2024): Everest 8,849 m; GPS rock uplift about 2 mm per year; river incision triggers isostatic rebound that lifts nearby peaks: https://www.nature.com/articles/s41561-024-01535-w
+USGS, This Dynamic Earth, "The Himalayas: Two continents collide" (India and Eurasia began colliding 40 to 50 million years ago; India still presses on Asia): https://pubs.usgs.gov/gip/dynamic/himalaya.html
+Egholm, D. L. et al., "Glacial effects limiting mountain height", Nature 460, 884–887 (2009) (the glacial buzzsaw; maximum mountain height tracks the snowline): https://www.nature.com/articles/nature08263
+Brozović, N., Burbank, D. & Meigs, A., "Climatic limits on landscape development in the northwestern Himalaya", Science 276, 571–574 (1997): https://resolver.caltech.edu/CaltechAUTHORS:20141126-092010738
+Montgomery, D. R., "Valley incision and the uplift of mountain peaks", Journal of Geophysical Research 99 (1994): https://earthref.org/ERR/40136
+Penn State, GEOSC 10, "Why the Great Smokies Are Still So High" (crust floats on the denser mantle like an iceberg; about 9/10 of an iceberg is below the water; erode the top and the rest bobs back up): https://e-education.psu.edu/geosc10/node/2032
+Hong Kong Observatory, "What is isostasy?" (where erosion occurs the crust may rebound): https://www.hko.gov.hk/en/education/earth-science/earthquake/00343-what-is-isostasy.html
+Derived: 2 mm per year × 1,000,000 years = 2,000,000 mm = 2 km (a "would", not a forecast). The yellow block in that scene is drawn to true scale against Everest's 8.8 km.
+Not used: the proposal that a river capture added 15 to 50 m to Everest (Han et al. 2024) is disputed (Leonard & Whipple, Nature Geoscience, 2026): https://www.nature.com/articles/s41561-026-02059-1
