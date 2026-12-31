@@ -1,0 +1,404 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 3,
+ "takes": [
+  {
+   "dur": 68.307,
+   "wps": 3.82,
+   "wer": 0.031,
+   "gap": 0.82,
+   "runon": [
+    "our door unlocked. In the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.61,
+   "heard": "In this town, every stranger gets a name tag that tells the truth about them. A new mailman came by, and boom, his tag said, Sam loves dogs. Once the whole street gets to know you, your tag falls off. Then Mr. Gray moved in next door, and his tag said, Mr. Gray, do not trust. Mom locked every door and told me to stay away from him. But Mr. Gray fixed my best friend Max's bike for free. He found my lost puppy and brought it home. So Max and I told everyone that his tag must be broken. Soon the whole street got to know Mr. Gray, and his tag fell off. off. That night, even Mom left our door unlocked in the morning every TV on our street was gone, and so was Mr. Gray. The tag was right, and he was only nice, so it would fall off. Max and I felt terrible, because we told everyone to trust him. Then we found a trail of TV remotes that had fallen out of his van. We followed the remotes all the way to the next town, where he was a stranger again. His new tag said Mr. Gray TV thief. A police officer read it and caught him, and every TV came home. That same afternoon, a new family moved in next door. All three of them had tags that said, Mr. Gray's cousins do not trust. This time, Mom locked the door before they could even wave. So tell me, would you open the door for them?",
+   "seed": 1000,
+   "gen_s": 398.8,
+   "rtf": 5.84,
+   "tempo": 0.974,
+   "duration": 71.11,
+   "faults": [
+    "sentences run together: 'unlocked. In' at 33.51 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.659,
+   "wps": 4.17,
+   "wer": 0.034,
+   "gap": 0.56,
+   "runon": [
+    "tag falls off. Then Mister",
+    "do not trust. Mom locked",
+    "tag fell off. That night,",
+    "our door unlocked. In the",
+    "was Mister Gray. The tag",
+    "in next door. All three"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.1399999999999997,
+   "heard": "In this town, every stranger gets a name tag that tells the truth about them. A new mailman came by, and boom, his tag said, Sam loves dogs. Once the whole street gets to know you, your tag falls off then, Mr. Gray moved in next door, and his tag said, Mr. Gray, do not trust Mom locked every door and told me to stay away from him, but Mr. Gray fixed my best friend Max's bike for free. He found my lost puppy and brought it home. So Max and I told everyone that his tag must be broken. Soon, the whole street got to know Mr. Gray, and his tag fell off. That night, even Mom left our door, unlocked in the morning, every TV on our street was gone, and so was Mr. Grey. The tag was right, and he was only nice, so it would fall off. Max and I felt terrible, because we told everyone to trust him. Then we found a trail of TV remotes that had fallen out of his van. We followed the remotes all the way to the next town, where he was a stranger again. His new tag said, Mr. Grey, TV thief. A police officer read it and caught him, and every TV came home. That same afternoon, a new family moved in next door. All three of them had tags that said, Mr. Gray's cousins do not trust. This time Mom locked the door before they could even wave. So tell me, would you open the door for them?",
+   "seed": 1001,
+   "gen_s": 527.1,
+   "rtf": 8.41,
+   "tempo": 0.92,
+   "duration": 69.14,
+   "faults": [
+    "sentences run together: 'trust. Mom' at 15.83 s, pause 0 ms (min 30)",
+    "sentences run together: 'unlocked. In' at 32.59 s, pause 20 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.219,
+   "wps": 3.83,
+   "wer": 0.027,
+   "gap": 0.78,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.27,
+   "heard": "In this town, every stranger gets a name tag that tells the truth about them. A new mailman came by, and boom, his tag said, Sam loves dogs. Once the whole street gets to know you, your tag falls off. Then Mr. Gray moved in next door. And his tag said, Mr. Gray, do not trust. Mom locked every door and told me to stay away from him. But Mr. Gray fixed my best friend Max's bike for free. He found my lost puppy and brought it home. So Max and I told everyone that his tag must be broken. Soon, the whole street got to know Mr. Gray, and his tag fell off. That night, even Mom left our door unlocked. In the morning, every TV on our street was gone, and so was Mr. Gray. The tag was right, and he was only nice so it would fall off. Max and I felt terrible, because we told everyone to trust him. Then we found a trail of TV remotes that had fallen out of his van. We followed the remotes all the way to the next town, where he was a stranger again. His new tag said Mr. Gray, TV thief, a police officer read it and caught him, and every TV came home. That same afternoon, a new family moved in next door. All three of them had tags that said Mr. Gray's cousins do not trust. This time mom locked the door before they could even wave. So tell me, would you open the door for them?",
+   "seed": 1002,
+   "gen_s": 365.7,
+   "rtf": 5.36,
+   "tempo": 0.972,
+   "duration": 71.16,
+   "faults": [
+    "sentences run together: 'dogs. Once' at 7.7 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.717,
+   "wps": 3.8,
+   "wer": 0.031,
+   "gap": 0.8,
+   "runon": [
+    "our door unlocked. In the",
+    "do not trust. This time,"
+   ],
+   "rushed_lines": [
+    20
+   ],
+   "flags": [],
+   "score": 1.21,
+   "heard": "In this town, every stranger gets a name tag that tells the truth about them. A new mailman came by, and boom, his tag said Sam, loves dogs. Once the whole street gets to know you, your tag falls off, then Mr. Gray moved in next door, and his tag said Mr. Gray, do not trust. Mom locked every door and told me to stay away from him. But Mr. Gray fixed my best friend Max's bike for free. He found my lost puppy and brought it home. So Max and I told everyone that his tag must be broken. broken. Soon the whole street got to know Mr. Gray and his tag fell off. That night even Mom left our door unlocked in the morning. Every TV on our street was gone. And so was Mr. Gray. The tag was right and he was only nice so it would fall off. Max and I felt terrible because we told everyone to trust him. Then we found a trail of TV remotes that had fallen out of his van. We followed the remotes all the way to the next town where he was a stranger again. His new tag said Mr. Gray, TV thief, a police officer read it and caught him and every TV came home. That same afternoon, a new family moved in next door. All three of them had tags that said Mr. Gray's cousins do not trust this time. Mom locked the door before they could even wave. So tell me, would you open the door for them?",
+   "seed": 1003,
+   "gen_s": 575.5,
+   "rtf": 8.37,
+   "tempo": 0.979,
+   "duration": 71.16,
+   "faults": [
+    "sentences run together: 'unlocked. In' at 34.24 s, pause 0 ms (min 30)",
+    "sentences run together: 'trust. This' at 65.46 s, pause 20 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 69.084,
+   "wps": 3.78,
+   "wer": 0.031,
+   "gap": 0.72,
+   "runon": [
+    "our door unlocked. In the",
+    "do not trust. This time,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.9099999999999999,
+   "heard": "In this town, every stranger gets a name tag that tells the truth about them. A new mailman came by, and, boom, his tag said, Sam loves dogs. Once the whole street gets to know you, your tag falls off, then Mr. Gray moved in next door, and his tag said Mr. Gray, do not trust. Mom locked every door and told me to stay away from him, but Mr. Gray fixed my best friend Max's bike for free. He found my lost puppy and brought it home. So Max and I told everyone that his tag must be broken. broken. Soon the whole street got to know. Mr. Gray and his tag fell off. That night even mom left our door unlocked in the morning. Every TV on our street was gone. And so was Mr. Gray. The tag was right and he was only nice, so it would fall off. Max and I felt terrible because we told everyone to trust him. Then we found a trail of TV remotes that had fallen out of his van. We followed the remotes all the way to the next town where he was a stranger again. His new tag said Mr. Gray, TV thief, a police officer read it and caught him, and every TV came home. That same afternoon, a new family moved in next door. All three of them had tags that said Mr. Gray's cousins do not trust this time Mom locked the door before they could even wave. So tell me, would you open the door for them?",
+   "seed": 1004,
+   "gen_s": 591.2,
+   "rtf": 8.56,
+   "tempo": 0.985,
+   "duration": 71.1,
+   "faults": [
+    "sentences run together: 'unlocked. In' at 34.27 s, pause 0 ms (min 30)",
+    "sentences run together: 'trust. This' at 65.04 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 65.297,
+   "wps": 4.0,
+   "wer": 0.031,
+   "gap": 0.58,
+   "runon": [
+    "our door unlocked. In the",
+    "TV came home. That same"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.9099999999999999,
+   "heard": "In this town, every stranger gets a name tag that tells the truth about them. A new mailman came by, and boom, his tag said, Sam loves dogs. Once the whole street gets to know you, your tag falls off. Then Mr. Gray moved in next door, and his tag said, Mr. Gray, do not trust. Mom locked every door and told me to stay away from him. But Mr. Gray fixed my best friend Max's bike for free. He found my lost puppy, and brought it home. So Max and I told everyone that his tag must be broken. Soon, the whole street got to know Mr. Gray, and his tag fell off. off. That night, even Mom left our door unlocked in the morning. Every TV on our street was gone. And so was Mr. Gray. The tag was right, and he was only nice, so it would fall off. Max and I felt terrible because we told everyone to trust him. Then we found a trail of TV remotes that had fallen out of his van. We followed the remotes all the way to the next town, where he was a stranger again. His new tag said Mr. Gray, TV thief, a police officer read it and caught him, and every TV came home that same afternoon. A new family moved in next door. All three of them had tags that said Mr. Gray's cousins do not trust. This time Mom locked the door before they could even wave. So tell me, would you open the door for them? //",
+   "seed": 1005,
+   "gen_s": 597.6,
+   "rtf": 9.15,
+   "tempo": 0.931,
+   "duration": 71.16,
+   "faults": [
+    "sentences run together: 'unlocked. In' at 33.98 s, pause 10 ms (min 30)",
+    "sentences run together: 'home. That' at 58.86 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 64.216,
+   "wps": 4.06,
+   "wer": 0.034,
+   "gap": 0.72,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.34,
+   "heard": "In this town, every stranger gets a name tag that tells the truth about them. A new mailman came by and boom, his tag said, Sam loves dogs. Once the whole street gets to know you, your tag falls off. Then Mr. Gray moved in next door and his tag said, Mr. Gray, do not trust. Mom locked every door and told me to stay away from him. But Mr. Gray fixed my best friend, Max's bike for free. He found my lost puppy and brought it home. So Max and I told everyone that his tag must be broken. Soon the whole street got to know Mr. Gray and his tag fell off. off. That night, even Mom left our door unlocked. In the morning, every TV on our street was gone, and so was Mr. Gray. The tag was right, and he was only nice so it would fall off. Max and I felt terrible because we told everyone to trust him. Then we found a trail of TV remotes that had fallen out of his van. We followed the remotes all the way to the next town, where he was a stranger again. His new tag said Mr. Gray, TV Thief, a police officer read it and caught him, and every TV came home. That same afternoon, a new family moved in next next door. All three of them had tags that said Mr. Gray's cousins do not trust. This time Mom locked the door before they could even wave. So tell me, would you open the door for them?",
+   "seed": 1006,
+   "gen_s": 555.3,
+   "rtf": 8.65,
+   "tempo": 0.92,
+   "duration": 70.83,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 66.465,
+   "wps": 3.93,
+   "wer": 0.034,
+   "gap": 0.66,
+   "runon": [
+    "do not trust. Mom locked"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.64,
+   "heard": "In this town, every stranger gets a name tag that tells the truth about them. A new mailman came by, and boom, his tag said, Sam loves dogs. Once the whole street gets to know you, your tag falls off. Then Mr. Gray moved in next door, and his tag said, Mr. Gray do not trust Mom locked every door and told me to stay away from him. But Mr. Gray fixed my best friend Max's bike for free. He found my lost puppy and brought it home. So Max and I told everyone that his tag must be broken. Soon, the whole street got to know Mr. Gray. and his tag fell off. That night, even Mom left our door unlocked. In the morning, every TV on our street was gone, and so was Mr. Gray. The tag was right, and he was only nice, so it would fall off. Max and I felt terrible, because we told everyone to trust him. Then we found a trail of TV remotes that had fallen out of his van. We followed the remotes all the way to the next town where he was a stranger again. His new tag said Mr. Gray, TV thief, a police officer read it and caught him, and every TV came home. That same afternoon, a moved in next door. All three of them had tags that said Mr. Gray's cousins do not trust. This time Mom locked the door before they could even wave. So tell me, would you open the door for them?",
+   "seed": 1007,
+   "gen_s": 597.0,
+   "rtf": 8.98,
+   "tempo": 0.947,
+   "duration": 71.19,
+   "faults": [
+    "sentences run together: 'trust. Mom' at 16.96 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 64.763,
+   "wps": 4.03,
+   "wer": 0.031,
+   "gap": 0.56,
+   "runon": [
+    "would fall off. Max and"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.61,
+   "heard": "In this town, every stranger gets a name tag that tells the truth about them. A new mailman came by and boom. His tag said, Sam loves dogs. Once the whole street gets to know you, your tag falls off, then Mr. Gray moved in next door. And his tag said, Mr. Gray, do not trust. Mom locked every door and told me to stay away from him. But Mr. Gray fixed my best friend Max's bike for free. He found my lost puppy and brought it home. So Max and I told everyone that his tag must be broken. Soon the whole street got to know Mr. Gray and his tag fell off. off. That night even Mom left our door unlocked. In the morning every TV on our street was gone and so was Mr. Gray. The tag was right, and he was only nice so it would fall off Max. And I felt terrible because we told everyone to trust him. Then we found a trail of TV remotes that had fallen out of his van. We followed the remotes all the way to the next town where he was a stranger again. His new tag said, Mr. Gray, TV thief. A police officer read it and caught him, and every TV came home. That same afternoon, a new family moved in next door. All three of them had tags that said Mr. Gray's cousins do not trust. This time Mom locked the door before they could even wave. So tell me, would you open the door for them?",
+   "seed": 1008,
+   "gen_s": 577.1,
+   "rtf": 8.91,
+   "tempo": 0.923,
+   "duration": 71.2,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 71.297,
+   "wps": 3.66,
+   "wer": 0.031,
+   "gap": 1.12,
+   "runon": [
+    "must be broken. Soon the",
+    "TV came home. That same",
+    "do not trust. This time,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.21,
+   "heard": "In this town, every stranger gets a name tag that tells the truth about them. A new mailman came by, and boom, his tag said, Sam loves dogs. Once the whole street gets to know you, your tag falls off, then Mr. Gray moved in next door, and his tag said Mr. Gray do not trust. Mom locked every door and told me to stay away from him, but Mr. Gray fixed my best friend Max's bike for free. He found my lost puppy and brought it home, so Max and I told everyone that his tag must be broken. Soon, the whole street got to know Mr. Gray and his tag fell off. That night, even Mom left our door unlocked. In the morning, every TV on our street was gone, and so was Mr. Gray. The tag was right. And he was only nice, so it would fall off. Max and I felt terrible, because we told everyone to trust him. Then we found a trail of TV remotes that had fallen out of his van. We followed the remotes all the way to the next town where he was a stranger again. His new tag said, Mr. Gray, TV thief. thief. A police officer read it and caught him, and every TV came home that same afternoon a new family moved in next door. All three of them had tags that said Mr. Gray's cousins do not trust this time, Mom locked the door before they could even wave, so tell me, would you open the door for them?",
+   "seed": 1009,
+   "gen_s": 617.5,
+   "rtf": 8.66,
+   "tempo": 1.016,
+   "duration": 71.11,
+   "faults": [
+    "sentences run together: 'home. That' at 59.11 s, pause 0 ms (min 30)",
+    "sentences run together: 'trust. This' at 65.69 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.703,
+   "wps": 3.8,
+   "wer": 0.034,
+   "gap": 0.76,
+   "runon": [
+    "tag falls off. Then Mister",
+    "must be broken. Soon the",
+    "tag fell off. That night,",
+    "TV came home. That same",
+    "do not trust. This time,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.84,
+   "heard": "In this town, every stranger gets a name tag that tells the truth about them. A new mailman came by and boom, his tag said, Sam loves dogs. Once the whole street gets to know you, your tag falls off then Mr. Gray moved in next door and his tag said, Mr. Gray, do not trust. Mom locked every door and told me to stay away from him, but Mr. Gray fixed my best friend Max's bike for free. He found my lost puppy and brought it home, so Max and I told everyone that his tag must be broken. Soon, the whole street got to know Mr. Gray, and his tag fell off that night, even Mom left our door unlocked. In the morning, every TV on our street was gone, and so was Mr. Gray. The tag was right, and he was only nice, so it would fall off. Max and I felt terrible, because we told everyone to trust him. Then we found a trail of TV, remotes that had fallen out of his van. We followed the remotes all the way to the next town, where he was a stranger again. His new tag said, Mr. Gray, TV thief? Chief, a police officer read it and caught him and every TV came home that same afternoon, a new family moved in next door. All three of them had tags that said, Mr. Gray's cousins, do not trust this time. Mom locked the door before they could even wave, so tell me, would you open the door for them? them.",
+   "seed": 1010,
+   "gen_s": 330.9,
+   "rtf": 4.82,
+   "tempo": 0.979,
+   "duration": 71.15,
+   "faults": [
+    "sentences run together: 'home. That' at 58.14 s, pause 0 ms (min 30)",
+    "sentences run together: 'trust. This' at 65.03 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 65.845,
+   "wps": 3.96,
+   "wer": 0.034,
+   "gap": 0.66,
+   "runon": [
+    "do not trust. Mom locked",
+    "our door unlocked. In the",
+    "TV came home. That same",
+    "in next door. All three",
+    "do not trust. This time,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.84,
+   "heard": "In this town, every stranger gets a name tag that tells the truth about them. A new mailman came by and boom, his tag said, Sam loves dogs. Once the whole street gets to know you, your tag falls off. Then Mr. Gray moved in next door, and his tag said, Mr. Gray do not trust Mom locked every door and told me to stay away from him. But Mr. Gray fixed my best friend Max's bike for free. He found my lost puppy and brought it home. So Max and I told everyone that his tag must be broken. Soon the whole street got to know Mr. Gray and his tag fell off. off. That night, even Mom left our door unlocked in the morning, every TV on our street was gone, and so was Mr. Gray. The tag was right, and he was only nice so it would fall off. Max and I felt terrible, because we told everyone to trust him. Then we found a trail of TV remotes that had fallen out of his van. We followed the remotes all the way to the next town where he was a stranger again. His new tag said Mr. Gray, TV Thief, a police officer read it, and caught him, and every TV came home that same afternoon a new family moved in next door. All three of them had tags that said, Mr. Grey's cousins do not trust this time. Mom locked the door before they could even wave. So tell me, would you open the door for them?",
+   "seed": 1011,
+   "gen_s": 564.2,
+   "rtf": 8.57,
+   "tempo": 0.938,
+   "duration": 71.21,
+   "faults": [
+    "sentences run together: 'trust. Mom' at 15.76 s, pause 20 ms (min 30)",
+    "sentences run together: 'unlocked. In' at 33.39 s, pause 0 ms (min 30)",
+    "sentences run together: 'trust. This' at 65.2 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'and brought' at 23.35 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.156,
+   "wps": 3.83,
+   "wer": 0.034,
+   "gap": 0.72,
+   "runon": [
+    "our door unlocked. In the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.64,
+   "heard": "In this town, every stranger gets a name tag that tells the truth about them. A new mailman came by, and boom, his tag said, Sam loves dogs. Once the whole street gets to know you, your tag falls off, then Mr. Gray moved in next door, and his tag said, Mr. Gray, do not trust. Mom locked every door and told me to stay away from him, but Mr. Gray fixed my best friend, Max's bike for free. He found my lost puppy and brought it home. So Max and I told everyone that his tag must be broken. broken, soon, the whole street got to know Mr. Gray and his tag fell off. That night even Mom left our door unlocked in the morning, every TV on our street was gone, and so was Mr. Gray, the tag was right and he was only nice so it would fall off. Max and I felt terrible because we told everyone to trust him. Then we found a trail of TV remotes that had fallen out of his van. We followed the remotes all the way to the next town where he was a stranger again. His new tag said, Mr. Gray TV thief, a police officer read it and caught him, and every TV came home. That same afternoon, a new family moved in next door. All three of them had tags that said, Mr. Grey's cousins do not trust. This time Mom locked the door before they could even wave, so tell me, would you open the door for them?",
+   "seed": 1012,
+   "gen_s": 632.3,
+   "rtf": 9.28,
+   "tempo": 0.971,
+   "duration": 71.17,
+   "faults": [
+    "sentences run together: 'unlocked. In' at 34.21 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 67.304,
+   "wps": 3.88,
+   "wer": 0.031,
+   "gap": 0.56,
+   "runon": [
+    "our door unlocked. In the",
+    "do not trust. This time,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.9099999999999999,
+   "heard": "In this town, every stranger gets a name tag that tells the truth about them. A new mailman came by, and boom, his tag said, Sam loves dogs. Once the whole street gets to know you, your tag falls off. Then Mr. Gray moved in next door, and his tag said Mr. Gray, do not trust. Mom locked every door and told me to stay away from him. But Mr. Gray fixed my best friend Max's bike for free. He found my lost puppy and brought it home. So Max and I told everyone that his tag must be broken. Soon, the whole street got to know Mr. Gray and his tag fell off. off. That night, even Mom left our door unlocked in the morning. Every TV on our street was gone, and so was Mr. Gray. The tag was right, and he was only nice, so it would fall off. Max and I felt terrible, because we told everyone to trust him. Then we found a trail of TV remotes that had fallen out of his van. We followed the remotes all the way to the next town, where he was a stranger again. His new tag said, Mr. Gray, TV thief? A police officer read it and caught him, and every TV came home, that same afternoon a new family moved in next door. All three of them had tags that said, Mr. Gray's cousins do not trust this time, Mom locked the door before they could even wave. So tell me, would you open the door for them?",
+   "seed": 1013,
+   "gen_s": 565.6,
+   "rtf": 8.4,
+   "tempo": 0.959,
+   "duration": 71.17,
+   "faults": [
+    "sentences run together: 'unlocked. In' at 32.66 s, pause 0 ms (min 30)",
+    "sentences run together: 'trust. This' at 65.07 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 70.771,
+   "wps": 3.69,
+   "wer": 0.031,
+   "gap": 0.8,
+   "runon": [
+    "TV came home. That same"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.61,
+   "heard": "In this town, every stranger gets a name tag that tells the truth about them. A new mailman came by and boom. His tag said, Sam, loves dogs. Once the whole street gets to know you, your tag falls off, then Mr. Gray moved in next door and his tag said, Mr. Gray, do not trust. Mom locked every door and told me to stay away from him. But Mr. Gray fixed my best friend Max's bike for free. He found my lost puppy and brought it home. So Max and I told everyone that his tag must be broken. broken. Soon, the whole street got to know Mr. Gray and his tag fell off. That night, even Mom left our door unlocked. In the morning, every TV on our street was gone, and so was Mr. Gray. The tag was right, and he was only nice, so it would fall off. Max and I felt terrible, because we told everyone to trust him. Then we found a trail of TV remotes that had fallen out of his van. We followed the remotes all the way to the next town, where he was a stranger again. His new tag said Mr. Gray, TV Thief. A police officer read it and caught him and every TV came home that same afternoon a new family moved in next door. All three of them had tags that said Mr. Gray's cousins do not trust. This time Mom locked the door before they could even wave. So tell me, would you open the door for them?",
+   "seed": 1014,
+   "gen_s": 492.7,
+   "rtf": 6.96,
+   "tempo": 1.009,
+   "duration": 71.08,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 69.156,
+   "wps": 3.77,
+   "wer": 0.054,
+   "gap": 0.74,
+   "runon": [
+    "tag falls off. Then Mister",
+    "do not trust. This time,"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.1400000000000001,
+   "heard": "In this town, every stranger gets a name tag that tells the truth about them. A new mailman came by and boom, his tag said, Sam loves dogs. Once the whole street gets to know you, your tag falls off then Mr. Gray moved in next door and his tag said, Mr. Gray, do not trust. Mom locked every door and told me to stay away from him, but Mr. Gray fixed my best friend Max's bike for free. He found my lost puppy and brought it home. So Max and I told everyone that his tag must be broken. broken. Soon, the whole street got to know Mr. Gray and his tag fell off. That night even Mom left our door unlocked. In the morning every TV on our street was gone, and so was Mr. Gray. The tag was right and he was only nice so it would fall off. Max and I felt terrible. Because we told everyone to trust him, then we found a trail of TV remotes that had fallen out of his van. We followed the remotes all the way to the next town, where he was a stranger again. His new tag said Mr. Gray TV thief. A police officer read it and caught bought him, and every TV came home. That same afternoon, a new family moved in next door. All three of them had tags that said, Mr. Grey's cousins, do not trust this time. Mom locked the door before they could even wave. So tell me, would you open the door for them? ... 5 4 5 6",
+   "seed": 1015,
+   "gen_s": 612.8,
+   "rtf": 8.86,
+   "tempo": 0.986,
+   "duration": 71.1,
+   "faults": [
+    "sentences run together: 'trust. This' at 65.36 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  }
+ ],
+ "kept": 1006,
+ "tempo": 0.92,
+ "duration": 70.83,
+ "wps_overall": 3.68,
+ "flagged": []
+}
