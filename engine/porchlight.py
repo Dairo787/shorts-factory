@@ -72,7 +72,7 @@ def s05(n):   # off ... and on again
 
 
 def s06(n):   # he leaves; the father keeps his hand up
-    night(1.5); stars(); house('summer', lambda f: 1, n, .8, door=lambda f: math.radians(100), power=105); son = who('man'); dad = who('dad')
+    night(1.5); stars(); house('summer', lambda f: 1, n, .8, door=lambda f: math.radians(100), power=62); son = who('man'); dad = who('dad')
     w = Walk([(0, -3.2), (0, -14)], [(-20, 0), (n + 20, 5.6)], .70, porch_ground); act(son, n, lambda f: w(f, .02, .05, .25), LP, k=2.4, cool=.8, cooldir=(-1, .3, .4)); sc = suitcase(); follow(sc, hand(son, 'R'), n, lambda f: DOWN)
     act(dad, n, lambda f: stand(.34, -1.52, DECK, DOWN, wide=.07, lean=.03, round=.14, head=(.10, .12, 0), hands={'R': (-.12 + .07 * math.sin(f * .42) * (f < 50), -1.70, DECK + 1.72, track([(0, 1), (54, 1), (84, .72)], f))}, elbow={'R': .7}), LP, k=1.5, cool=.3)
     camera([(0, (1.00, -.10, 2.16), (-.80, -5.2, 1.16), 25), (n, (.90, -.18, 2.18), (-.80, -5.2, 1.20), 25)], n, 3.2); finish(.35, .55)

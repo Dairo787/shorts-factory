@@ -155,7 +155,7 @@ def house(season='summer', lamp_on=lambda f: 1, n=1, inside=1.0, door=lambda f: 
         yy = -25.5; box('nb', (w_, 5, hh), (xx, yy, hh / 2), nb)
         for s in (-1, 1): box('nr', (w_ * .66, 5.4, .16), (xx + s * w_ * .25, yy, hh + w_ * .16), white if snow else nr, (0, s * .62, 0))
         gable(xx, yy, w_, hh, nb)
-        for k in range(3): box('nw', (.6, .03, .8), (xx + (k - 1) * 1.6, yy + 2.52, hh * .52), far if (i * 2 + k) % 5 == 0 else nr, bevel=0)
+        for k in range(3): box('nw', (.6, .03, .8), (xx + (k - 1) * 1.6, yy + 2.52, hh * .52), far if k == (i * 2 + 1) % 3 and i != 3 else nr, bevel=0)
     for xx, sd in ((-8.6, 21), (9.2, 23), (.4, 27)): tree((xx, -19.8, 0), 6.0, bark, sd)
     return dict(lamp=L, bulb=bulb, hinge=hinge, pane=pane)
 
