@@ -126,10 +126,10 @@ def house(season='summer', lamp_on=lambda f: 1, n=1, inside=1.0, door=lambda f: 
     cm = mat('hcoat', C('2f4152'), .95, .1, 6, .2); lathe('hcoat', [(.001, 0), (.05, -.01), (.10, -.10), (.125, -.35), (.15, -.72), (.155, -.80), (.13, -.80), (.001, -.78)], cm, (dx + .60, .56, DECK + 1.70)).scale = (.55, 1.15, 1)
     # the porch lamp: arm, cap, bulb
     x, y, z = LAMP; box('plate', (.10, .03, .24), (x, -.05, z + .04), iron); box('arm', (.022, .26, .022), (x, -.17, z + .14), iron); lathe('shade', [(.022, .15), (.03, .13), (.05, .115), (.135, .055), (.142, .045), (.128, .05), (.045, .10), (.001, .11)], iron, (x, y, z)); lathe('socket', [(.024, .11), (.024, .045)], iron, (x, y, z))
-    [setattr(bpy.data.objects[q], 'visible_shadow', False) for q in ('shade', 'socket', 'arm')]; bm = glow('bulb', (1, .62, .28), 1); bulb = lathe('bulb', [(.001 + .040 * math.sqrt(1 - (1 - u / .42) ** 2) if u < .42 else .018 + .023 * (.5 + .5 * math.cos(math.pi * (u - .42) / .42)) if u < .84 else .018, -.062 + .117 * u) for u in (.42 * (1 - math.cos(i / 14 * math.pi / 2)) if i < 14 else .42 + .58 * (i - 14) / 16 for i in range(31))], bm, (x, y, z)); bulb.visible_shadow = False
+    [setattr(bpy.data.objects[q], 'visible_shadow', False) for q in ('shade', 'socket', 'arm')]; bm = mat('bulb', (.72, .69, .62), .16, 0, 1, 0, spec=.5); bp = bm.node_tree.nodes['Principled BSDF']; bp.inputs['Emission Color'].default_value = (1, .62, .28, 1); bulb = lathe('bulb', [(.001 + .040 * math.sqrt(1 - (1 - u / .42) ** 2) if u < .42 else .018 + .023 * (.5 + .5 * math.cos(math.pi * (u - .42) / .42)) if u < .84 else .018, -.062 + .117 * u) for u in (.42 * (1 - math.cos(i / 14 * math.pi / 2)) if i < 14 else .42 + .58 * (i - 14) / 16 for i in range(31))], bm, (x, y, z)); bulb.visible_shadow = False
     L = lamp('porch', (x, y, z - .01), 1, (1, .60, .26), .085)   # soft; the shade throws no oval on the ceiling
     for f in range(0, n + 2):
-        k = lamp_on(f); L.data.energy = power * k; L.data.keyframe_insert('energy', frame=f); e = bm.node_tree.nodes['Emission'].inputs[1]; e.default_value = .02 + 26 * k; e.keyframe_insert('default_value', frame=f)
+        k = lamp_on(f); L.data.energy = power * k; L.data.keyframe_insert('energy', frame=f); e = bp.inputs['Emission Strength']; e.default_value = 26 * k; e.keyframe_insert('default_value', frame=f)
     # path, garden, street
     for i in range(9):
         r = random.Random(i); box('slab', (1.18 + r.uniform(-.05, .05), .66, .07), (r.uniform(-.03, .03), -2.98 - i * .72, .0), stone, (0, 0, r.uniform(-.03, .03)), .02)
