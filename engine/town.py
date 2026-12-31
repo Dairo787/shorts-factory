@@ -7,12 +7,12 @@ def paint(name, col, rough=.2, metal=.15):
     return mat(name, col, rough, .02, 3, 0, spec=.6, metal=metal)
 
 
-def rusty(name, col, amount=.5, rough=.55):
+def rusty(name, col, amount=.5, rough=.55, rust='6a2e10'):
     """Old paint with brown rust patches."""
     m = mat(name, col, rough, .08, 4, .25, spec=.4, dirt=.35); nt = m.node_tree; N = nt.nodes; L = nt.links; p = N['Principled BSDF']
     src = p.inputs['Base Color'].links[0].from_socket; t = N.new('ShaderNodeTexCoord'); x = N.new('ShaderNodeTexNoise'); x.inputs['Scale'].default_value = 2.6; x.inputs['Detail'].default_value = 9; x.inputs['Roughness'].default_value = .7; L.new(t.outputs['Object'], x.inputs[0])
     r = N.new('ShaderNodeMapRange'); a = .63 - .20 * amount; r.inputs[1].default_value = a; r.inputs[2].default_value = a + .04; L.new(x.outputs[0], r.inputs[0])
-    q = N.new('ShaderNodeMix'); q.data_type = 'RGBA'; L.new(r.outputs[0], q.inputs[0]); L.new(src, q.inputs[6]); q.inputs[7].default_value = (*C('6a2e10'), 1); L.new(q.outputs[2], p.inputs['Base Color'])
+    q = N.new('ShaderNodeMix'); q.data_type = 'RGBA'; L.new(r.outputs[0], q.inputs[0]); L.new(src, q.inputs[6]); q.inputs[7].default_value = (*C(rust), 1); L.new(q.outputs[2], p.inputs['Base Color'])
     return m
 
 
@@ -40,12 +40,12 @@ def place(name, build, loc, yaw=0):
 def wheel(x, y, z=.34, r=.34, flat=False):
     ty = mat('tyre', (.008, .008, .009), .7, .05, 8, .2); hub = mat('hub', C('b9bcc2'), .25, .03, 3, 0, metal=1)
     lathe('tyre', [(.001, -.11), (r * .70, -.11), (r * .96, -.08), (r, 0), (r * .96, .08), (r * .70, .11), (.001, .11)], ty, (x, y, z), 32, (math.pi / 2, 0, 0))
-    lathe('rim', [(.001, -.128), (r * .52, -.122), (r * .60, -.105), (.001, -.10)] if y < 0 else [(.001, .10), (r * .60, .105), (r * .52, .122), (.001, .128)], hub, (x, y, z), 32, (math.pi / 2, 0, 0))
+    lathe('rim', [(.001, .10), (r * .60, .105), (r * .52, .122), (.001, .128)] if y < 0 else [(.001, -.128), (r * .52, -.122), (r * .60, -.105), (.001, -.10)], hub, (x, y, z), 32, (math.pi / 2, 0, 0))
 
 
 def convertible(old=False, hood_open=False, wheels=True, lights=True):
     """Red open two-seater, about 3.9 m long. old = rusty and dull."""
-    red = rusty('oldred', C('8a3a30'), 1.0, .7) if old else paint('red', C('c21a12'), .12, .25)
+    red = rusty('oldred', C('a86a60'), 1.0, .75, '3a1a08') if old else paint('red', C('c21a12'), .12, .25)
     dark = mat('seat', C('231a18'), .6, .05, 5, .1); chrome = mat('chrome', C('c4c6cc'), .4 if old else .15, .05, 4, 0, metal=1)
     box('floor', (3.7, 1.56, .14), (0, 0, .35), dark, bevel=.05)
     for s in (-1, 1):
@@ -75,11 +75,21 @@ def convertible(old=False, hood_open=False, wheels=True, lights=True):
 
 
 def loaf(loc, s=1.0, rot=0):
-    """Round country loaf with three cuts."""
-    crust = mat('crust', C('c07a2c'), .65, .22, 14, .4, spec=.25); cut_ = mat('crumb', C('f0d49a'), .8, .08, 20, .2)
-    g = link(bpy.data.objects.new('loaf', None)); parts = [ball('loafb', 1, (0, 0, 0), crust, (.17 * s, .095 * s, .085 * s))] + [box('slash', (.026 * s, .13 * s, .016 * s), (q * s, 0, (.085 - .018 * abs(q) / .075) * s), cut_, (0, 0, .5), .006) for q in (-.075, 0, .075)]
+    """Country loaf, long side and three cuts towards -Y."""
+    crust = mat('crust', C('c07a2c'), .65, .22, 14, .4, spec=.25); cut_ = mat('crumb', C('f6dfae'), .8, .08, 20, .2)
+    g = link(bpy.data.objects.new('loaf', None)); parts = [ball('loafb', 1, (0, 0, 0), crust, (.17 * s, .095 * s, .078 * s))] + [box('slash', (.020 * s, .022 * s, .085 * s), (q * s, (-.088 + .016 * abs(q) / .07) * s, .030 * s), cut_, (0, .75, 0), .008 * s) for q in (-.070, 0, .070)]
     for o in parts: o.parent = g
     g.location = loc; g.rotation_euler[2] = rot; return g
+
+
+def baguettes(loc, s=1.0):
+    """Long loaves standing in a basket."""
+    crust = mat('bcrust', C('d08f38'), .65, .2, 14, .4, spec=.25); cut_ = mat('bcrumb', C('f6dfae'), .8, .08, 20, .2)
+    x, y, z = loc; lathe('basket', [(.001, 0), (.13 * s, 0), (.17 * s, .22 * s), (.15 * s, .23 * s)], mat('wicker', C('8a5a2a'), .8, .4, 40, .8), loc)
+    for i, q in enumerate((-.42, -.20, .02, .24, .44)):
+        d = V((math.sin(q), 0, math.cos(q))); c = V((x + (i - 2) * .045 * s, y, z + .16 * s)) + d * .22 * s
+        o = ball('bag', 1, tuple(c), crust, (.042 * s, .042 * s, .29 * s)); o.rotation_euler[1] = q
+        for k in (-.10, .02, .14): box('bslash', (.055 * s, .012 * s, .018 * s), tuple(c + d * k * s + V((0, -.042 * s, 0))), cut_, (0, q - .7, 0), .004 * s)
 
 
 def bread_van(hatch=False, inside=0.0, sign=True):
@@ -94,7 +104,7 @@ def bread_van(hatch=False, inside=0.0, sign=True):
     for z in (1.50, 1.88): box('shelf', (1.75, .62, .035), (-.62, .45, z), wood)
     if hatch:
         for i in range(5):
-            for z in (1.50, 1.88): loaf((-1.28 + i * .33, .30, z + .105), 1.0, 1.45 + .1 * (i % 3))
+            for z in (1.50, 1.88): loaf((-1.28 + i * .33, .30, z + .095), .95, .06 * (i % 3 - 1))
         box('counter', (1.80, .34, .06), (-.62, -1.04, 1.30), wood)
         a = [mat('aw1', C('b8352a'), .8, .08, 6, .1), mat('aw2', C('e4d8bd'), .8, .08, 6, .1)]
         for i in range(9): box('awn', (.196, .80, .03), (-1.41 + i * .198, -1.24, 2.30), a[i % 2], (math.radians(-16), 0, 0), .006)
@@ -112,7 +122,7 @@ def bread_van(hatch=False, inside=0.0, sign=True):
     box('dseam', (.018, .006, .78), (.66, -.922, .86), dark); box('dseam2', (.018, .006, .78), (1.62, -.922, .86), dark); box('dh', (.13, .03, .035), (.86, -.935, 1.08), chrome)
     if sign:   # a loaf and the word, painted on the side
         cream = mat('signc', C('efe2c0'), .7, .1, 7, .1); ink = mat('signi', C('5a2a14'), .7, .1, 7, 0)
-        box('signbg', (1.50, .012, .46), (-.62, -.924, .84), cream, bevel=.004); text('BREAD', .30, (-.42, -.935, .84), ink)
+        box('signbg', (1.50, .012, .46), (-.62, -.924, .84), cream, bevel=.004); text('BREAD', .30, (-.40, -.935, .84), ink)
         loaf((-1.16, -.945, .84), 1.25)
     for x in (-1.22, 1.30):
         for y in (-.86, .86): wheel(x, y, .36, .36)
@@ -126,6 +136,7 @@ def envelope(s=1.0):
         x, z = (i - 1.5) * .030 * s, (.095 + .014 * i) * s
         parts += [box('bill', (.23 * s, .004 * s, .12 * s), (x, (.004 - i * .002) * s, z - .02 * s), green, (0, (i - 1.5) * .09, 0), .002), ball('seal', .026 * s, (x, (.004 - i * .002 - .004) * s, z + .012 * s), pale, (1.3, .12, .8))]
     parts.append(box('envb', (.32 * s, .016 * s, .19 * s), (0, -.012 * s, -.015 * s), cream, bevel=.006 * s))
+    parts.append(text('$', .10 * s, (0, -.028 * s, -.055 * s), green))
     parts.append(mesh('flap', [(x * s, -.022 * s, z * s) for x, z in ((-.158, .078), (.158, .078), (0, -.02))], [(0, 1, 2)], edge))
     for o in parts: o.parent = g
     return g
@@ -192,9 +203,10 @@ def bakery(x=0.0, y=2.6, inside=1.0, sign="BEN'S BAKERY"):
         box('bback', (3.6, .08, 3.0), (-.3, 1.9, 1.5), room, bevel=0); box('bleft', (.08, 1.9, 3.0), (-2.1, .97, 1.5), room, bevel=0); box('bright', (.08, 1.9, 3.0), (2.15, .97, 1.5), room, bevel=0); box('bfloor', (4.3, 1.9, .05), (0, .97, .02), floor, bevel=0); box('bceil', (4.3, 1.9, .06), (0, .97, 2.95), trim, bevel=0)
         for j, z in enumerate((1.45, 1.95, 2.45)):
             box('bsh', (2.6, .30, .05), (-.55, 1.72, z), wood)
-            for i in range(7): loaf((-1.65 + i * .37 + .02 * (j % 2), 1.66, z + .11), 1.05, 1.4 + .2 * ((i + j) % 3))
+            for i in range(7): loaf((-1.65 + i * .37 + .02 * (j % 2), 1.66, z + .10), 1.0, .05 * ((i + j) % 3 - 1))
         box('table', (2.30, .50, .06), (-.70, .50, .90), wood); box('tablefront', (2.28, .05, .86), (-.70, .27, .45), wood)
-        for i in range(5): loaf((-1.55 + i * .44, .42, 1.02), 1.25, .3 * (i % 3) - .3)
+        for i in range(3): loaf((-1.45 + i * .42, .42, 1.02), 1.15, .15 * (i % 3) - .15)
+        baguettes((.10, .45, .93), 1.15)
         for q in (-1.25, .15):
             lathe('pend', [(.02, .16), (.05, .14), (.17, .0), (.16, -.005), (.03, .10)], mat('pn', C('2a2522'), .4, 0, 1, 0, metal=.6), (q, .75, 2.55)); box('pc', (.012, .012, .35), (q, .75, 2.88), wood, bevel=0)
             b = ball('pb', .055, (q, .75, 2.55), glow('pg', (1, .68, .32), 12 * inside)); b.visible_shadow = False; lamp('pl', (q, .75, 2.48), 70 * inside, (1, .66, .30), .10)

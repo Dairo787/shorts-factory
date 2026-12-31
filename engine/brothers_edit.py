@@ -7,8 +7,8 @@ TAGS = [dict(kind='tag', who='max', text='MAX', at=(1, 75)), dict(kind='tag', wh
 YEAR = lambda s, v: dict(kind='count', label='YEAR ', **{'from': v}, at=(1, n[s]))
 TEXT = {'s01': TAGS, 's03': TAGS[:1], 's04': TAGS[1:2],
         's05': [YEAR('s05', 1)], 's06': [YEAR('s06', 2)], 's07': [YEAR('s07', 4)], 's08': [YEAR('s08', 6)], 's09': [YEAR('s09', 8)],
-        's12': [YEAR('s12', 9), dict(kind='line', lines=[[('ONE BOUGHT SOMETHING', 0)], [('TO BE ', 0), ('SEEN', 1), (' IN.', 0)], [('ONE BOUGHT SOMETHING', 0)], [('THAT ', 0), ('WORKED', 1), ('.', 0)]], at=(20, 105), px=70, y=.085)]}
-BOARD = [(s, 40) for s, _ in LEN]   # one still per shot
+        's12': [dict(kind='line', lines=[[('ONE BOUGHT SOMETHING', 0)], [('TO BE ', 0), ('SEEN', 1), (' IN.', 0)], [('ONE BOUGHT SOMETHING', 0)], [('THAT ', 0), ('WORKED', 1), ('.', 0)]], at=(20, 105), px=70, y=.085)]}
+BOARD = [(s, 100 if s == 's12' else 40) for s, _ in LEN]   # one still per shot
 
 
 def sounds(): return []
