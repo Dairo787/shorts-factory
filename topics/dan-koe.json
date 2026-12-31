@@ -3272,7 +3272,7 @@
    "idea": "A freelancer builds a row of repeat clients through steady good work instead of flashy hustle. The ending reveals that the quiet line of gold from repeat work is stronger than one-off hype.",
    "hook": "A warm line of small gold tokens forms behind a desk labeled with client notes.",
    "subarea": "repeat income",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -3285,6 +3285,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-31T03:02:44+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T03:17:00+00:00",
+     "status": "in_production",
+     "note": "story the-regulars"
     }
    ]
   },
@@ -3294,7 +3304,7 @@
    "idea": "A character keeps driving on near-empty fuel, making life feel like constant emergency. The payoff is a simple habit of topping up early, turning fear into smooth motion and saving the cost of panic.",
    "hook": "A car dashboard glows red with the fuel light in a dark parking lot.",
    "subarea": "preparedness",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -3307,6 +3317,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-31T03:02:50+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T03:03:43+00:00",
+     "status": "rejected",
+     "note": "running on empty with recurring emergencies is a consequences-over-time story (last run's shape) and too close to the-gap (10 days on empty, buffer) and pay-it-small; a fuel habit has no clear hard decision or system to build"
     }
    ]
   },
@@ -3316,7 +3336,7 @@
    "idea": "While others sleep, the figure studies under a lamp, with each page turning into a small gold spark in the room. The ending shows the same study habit becoming a better job, a better offer, or a stronger business skill.",
    "hook": "A desk lamp lights a book, notebook, and tired hands at midnight.",
    "subarea": "skill building",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -3329,6 +3349,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-31T03:03:43+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T03:03:43+00:00",
+     "status": "rejected",
+     "note": "too close to the-night-switch (studies under a desk lamp at night, rises) and wall-of-excuses (studying at a desk); same lamp-study beat"
     }
    ]
   },
@@ -3338,7 +3368,7 @@
    "idea": "A drawer becomes the home for money meant to stay untouched, and the temptation to open it keeps returning in red-shadow moments. By the end, the locked drawer becomes a visible promise to the future, not a test of will every day.",
    "hook": "A small drawer with a simple lock catches the only warm light in the room.",
    "subarea": "savings discipline",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -3351,6 +3381,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-31T03:03:43+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T03:03:43+00:00",
+     "status": "rejected",
+     "note": "too close to the-locked-box (money locked away, temptation tugs at the lock, it holds)"
     }
    ]
   },
@@ -3360,7 +3400,7 @@
    "idea": "Instead of spending on a ride, snack, or mindless stop, the character chooses a free walk home and uses the quiet time to think and plan. The payoff is small daily savings and a clearer mind that compounds over time.",
    "hook": "A lone figure walks under street lamps with a full day still glowing behind them.",
    "subarea": "frugal living",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -3373,6 +3413,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-31T03:03:43+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T03:03:43+00:00",
+     "status": "rejected",
+     "note": "already made as the-walk-home (walks home instead of a paid ride, the saving goes in a jar)"
     }
    ]
   },
@@ -3382,7 +3432,7 @@
    "idea": "A single purchase becomes a trail of matching receipts across the table, each one revealing a pattern rather than a one-time mistake. The ending turns that trail into a decision to track, limit, and redirect the next spend.",
    "hook": "Receipts slide across a table like a trail leading out of frame.",
    "subarea": "money tracking",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -3395,6 +3445,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-31T03:03:44+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T03:03:44+00:00",
+     "status": "rejected",
+     "note": "too close to the-receipt-drawer (receipts sorted on a table reveal the spending pattern)"
     }
    ]
   },
@@ -3404,7 +3464,7 @@
    "idea": "Two friends at the same table choose differently: one spends for a flashy night, the other orders simply and quietly keeps the difference. The payoff shows that every dinner can be a small trade between tonight’s pleasure and tomorrow’s progress.",
    "hook": "A restaurant table splits into warm light on one side and cold spending shadows on the other.",
    "subarea": "trade-offs",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -3417,6 +3477,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-31T03:03:44+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T03:03:44+00:00",
+     "status": "rejected",
+     "note": "two friends, same start, different choices was last run's shape, and too close to looking-rich / past-the-glass (one spends on the show, the other keeps the difference)"
     }
    ]
   },
@@ -3426,7 +3496,7 @@
    "idea": "A small seller counts stock by hand in a dim room, discovering what moves fast, what sits, and what should never be reordered. The ending shows better ordering decisions turning clutter into cash and chaos into control.",
    "hook": "Boxes and labels line a floor as a hand counts items under one lamp.",
    "subarea": "inventory management",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -3439,6 +3509,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-31T03:03:44+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T03:17:00+00:00",
+     "status": "in_production",
+     "note": "story count-what-sells"
     }
    ]
   },
