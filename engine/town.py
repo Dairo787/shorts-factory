@@ -39,8 +39,11 @@ def place(name, build, loc, yaw=0):
 
 def wheel(x, y, z=.34, r=.34, flat=False):
     ty = mat('tyre', (.008, .008, .009), .7, .05, 8, .2); hub = mat('hub', C('b9bcc2'), .25, .03, 3, 0, metal=1)
-    lathe('tyre', [(.001, -.11), (r * .70, -.11), (r * .96, -.08), (r, 0), (r * .96, .08), (r * .70, .11), (.001, .11)], ty, (x, y, z), 32, (math.pi / 2, 0, 0))
-    lathe('rim', [(.001, .10), (r * .60, .105), (r * .52, .122), (.001, .128)] if y < 0 else [(.001, -.128), (r * .52, -.122), (r * .60, -.105), (.001, -.10)], hub, (x, y, z), 32, (math.pi / 2, 0, 0))
+    a = link(bpy.data.objects.new('axle', None)); a.location = (x, y, z); a['r'] = r
+    parts = [lathe('tyre', [(.001, -.11), (r * .70, -.11), (r * .96, -.08), (r, 0), (r * .96, .08), (r * .70, .11), (.001, .11)], ty, (0, 0, 0), 32, (math.pi / 2, 0, 0)),
+             lathe('rim', [(.001, .10), (r * .60, .105), (r * .52, .122), (.001, .128)] if y < 0 else [(.001, -.128), (r * .52, -.122), (r * .60, -.105), (.001, -.10)], hub, (0, 0, 0), 32, (math.pi / 2, 0, 0))]
+    parts += [ball('bolt', r * .085, (r * .34 * math.cos(i * 1.2566), -.124 if y < 0 else .124, r * .34 * math.sin(i * 1.2566)), ty, (1, .5, 1)) for i in range(5)]
+    for o in parts: o.parent = a
 
 
 def convertible(old=False, hood_open=False, wheels=True, lights=True):
