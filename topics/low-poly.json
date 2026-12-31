@@ -1107,7 +1107,7 @@
    "idea": "The video shows the mysterious Sea Peoples crisis as Egyptian records describe attacks and upheaval across the eastern Mediterranean. The payoff is the Bronze Age world coming apart through a chain of collapses, raids, and shortages.",
    "hook": "Ships crowd a dark shoreline while towers burn in the distance.",
    "subarea": "fallen empires",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-28T10:13:07+00:00",
    "source": {
     "provider": "openai",
@@ -1120,6 +1120,16 @@
      "at": "2026-12-28T10:13:07+00:00",
      "status": "unused",
      "note": "added from batch b-20261228-101307"
+    },
+    {
+     "at": "2026-12-31T10:31:15+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T10:59:56+00:00",
+     "status": "in_production",
+     "note": "video the-letter-from-ugarit"
     }
    ]
   },

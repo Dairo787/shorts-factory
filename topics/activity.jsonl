@@ -1367,3 +1367,5 @@
 {"at": "2026-12-31T10:07:37+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0027 \"Why Ice Floats Instead Of Sinking\" -> reserved", "topic": "stick-figure-0027"}
 {"at": "2026-12-31T10:25:11+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0027 \"Why Ice Floats Instead Of Sinking\" -> in_production", "topic": "stick-figure-0027"}
 {"at": "2026-12-31T10:29:36+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "stick-figure", "message": "caption saved for why-ice-floats.mp4: \"Ice floats because freezing leaves it less dense, not more.\"", "usd": 0.0008}
+{"at": "2026-12-31T10:31:15+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0033 \"The Sea People Arrive\" -> reserved", "topic": "low-poly-0033"}
+{"at": "2026-12-31T10:59:56+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0033 \"The Sea People Arrive\" -> in_production", "topic": "low-poly-0033"}
