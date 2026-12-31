@@ -104,7 +104,7 @@ def house(season='summer', lamp_on=lambda f: 1, n=1, inside=1.0, door=lambda f: 
         for z in (.16, .88): box('rail', (1.76, .07, .06), (s * 2.06, -1.80, DECK + z), trim)
         for i in range(11): box('bal', (.035, .035, .68), (s * (1.26 + i * .16), -1.80, DECK + .52), trim, bevel=.004)
         if snow: snow_cap((1.74, .11), (s * 2.06, -1.80, DECK + .905), white, 9 + s, .05)
-    box('beam', (6.35, .16, .22), (0, -1.80, DECK + 2.56), trim); box('proof', (6.7, 2.25, .08), (0, -.98, DECK + 2.86), roof, (math.radians(7), 0, 0)); box('ceil', (6.2, 1.8, .03), (0, -.92, DECK + 2.62), trim)
+    box('beam', (6.35, .16, .22), (0, -1.80, DECK + 2.56), trim); box('proof', (6.7, 2.25, .08), (0, -.98, DECK + 2.86), roof, (math.radians(7), 0, 0)); box('ceil', (6.2, 1.8, .03), (0, -.92, DECK + 2.62), mat('ceilp', C('877d6d'), .8, .10, 3, .1))
     if snow: o = snow_cap((6.6, 2.1), (0, -1.0, DECK + 2.90), white, 21, .13); o.rotation_euler = (math.radians(7), 0, 0)
     # windows
     pane = glass('pane', (1, .47, .15), 2.0 * inside); dark = mat('darkpane', (.012, .018, .035), .12, 0, 1, 0, spec=.6)
