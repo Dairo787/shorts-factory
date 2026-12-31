@@ -1,0 +1,18 @@
+How deep can a block tunnel go before the roof caves in?
+We dig one, with a flat roof of three blocks.
+This toy simulation has one rule.
+Every row of ground above adds three tonnes, shared by the roof blocks.
+A block cracks when it carries more than ten.
+Test one, four rows deep.
+Four tonnes a block, easy.
+Test two, eight rows.
+Eight tonnes, and it holds.
+Test three, twelve rows.
+Row eleven makes it eleven tonnes, and the roof caves in.
+Same tunnel, now lined with a ring of twelve blocks.
+The ring passes the weight around, so twelve blocks share it, not three.
+Twelve rows again, three tonnes each.
+We keep piling, all the way to forty.
+Ten tonnes each, right on the limit, and it holds.
+Then one more row.
+Four times deeper than the flat roof, and not one row more.

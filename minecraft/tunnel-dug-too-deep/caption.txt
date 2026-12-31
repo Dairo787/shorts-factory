@@ -1,0 +1,3 @@
+We dig a block tunnel and keep piling ground on top until the roof gives up.
+
+Simplified block simulation with made-up tonnes, not real engineering.
