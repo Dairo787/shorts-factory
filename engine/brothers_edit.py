@@ -21,19 +21,19 @@ def sounds():
         p = f'{SRC}/{shot}.json'
         if os.path.exists(p):
             for i, (f, _) in enumerate(json.load(open(p))['steps'].get(who, [])): one(shot, f, f'step_stone_{(i * 2) % 5}', db, rate=1 + .03 * ((i * 7) % 3 - 1), **o)
-    for q in ('s01', 's02', 's04', 's11'): bed(q, 0, n[q], 'wind', -41, fade=.25)
+    for q in ('s01', 's02', 's04', 's11'): bed(q, 0, n[q], 'wind', -37, fade=.25)
     # the envelope
-    one('s01', 8, 'cloth1', -18); one('s01', 27, 'bookPlace2', -12); one('s01', 31, 'bookFlip1', -15); one('s01', 46, 'bookFlip2', -18); one('s01', 57, 'cloth3', -19)
+    one('s01', 8, 'cloth1', -11); one('s01', 27, 'bookPlace2', -5); one('s01', 31, 'bookFlip1', -8); one('s01', 46, 'bookFlip2', -11); one('s01', 57, 'cloth3', -12)
     # both drive off
-    bed('s02', 0, n['s02'], 'car_drive', -20, pan=.25, fade=.15, skip=4.3); bed('s02', 0, n['s02'], 'van_engine', -23, pan=-.25, fade=.15)
+    bed('s02', 0, n['s02'], 'car_drive', -23, pan=.25, fade=.15, skip=4.3); bed('s02', 0, n['s02'], 'van_engine', -26, pan=-.25, fade=.15)
     one('s02', 14, 'impactMetal_heavy_001', -13, rate=.7, pan=-.3); one('s02', 17, 'impactMetal_medium_002', -18, rate=.6, pan=-.3)
     for f in (30, 46, 61): one('s02', f, 'impactMetal_light_002', -25, rate=.8, len=.25, pan=-.3)
     # the push, the laughing
-    bed('s04', 0, n['s04'], 'crowd', -34); steps('s04', 'ben', -16)
+    bed('s04', 0, n['s04'], 'crowd', -36); steps('s04', 'ben', -16)
     for f, k in ((4, 1), (37, 2), (66, 3)): one('s04', f, f'creak_{k}', -19, rate=.8)
-    bed('s04', 3, n['s04'], 'group_laugh', -21, pan=.2)
+    bed('s04', 3, n['s04'], 'group_laugh', -23, pan=.2)
     # the key
-    one('s11', 3, 'door_open_1', -18, pan=-.4); steps('s11', 'ben', -19); one('s11', 38, 'cloth2', -19)
-    for f, db in ((52, -17), (58, -22), (94, -13), (103, -20)): one('s11', f, 'metalClick', db, len=.25); one('s11', f + 2, 'impactMetal_light_000', db - 7, rate=1.7, len=.15)
-    one('s11', 72, 'cloth4', -21)
+    one('s11', 3, 'door_open_1', -11, pan=-.4); steps('s11', 'ben', -12); one('s11', 38, 'cloth2', -12)
+    for f, db in ((52, -10), (58, -15), (94, -6), (103, -13)): one('s11', f, 'metalClick', db, len=.25); one('s11', f + 2, 'impactMetal_light_000', db - 7, rate=1.7, len=.15)
+    one('s11', 72, 'cloth4', -14)
     return S
