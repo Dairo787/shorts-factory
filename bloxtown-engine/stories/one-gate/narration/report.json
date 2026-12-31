@@ -1,0 +1,429 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 1,
+ "takes": [
+  {
+   "dur": 65.18,
+   "wps": 4.1,
+   "wer": 0.004,
+   "gap": 0.68,
+   "runon": [
+    "finally go home. On Saturday,",
+    "at the mayor. So to"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.64,
+   "heard": "In this town, one person can leave only when someone walks in. Someone walks in through the town gate and boom, the gate lets one person out. I came to visit my grandma for one week. That was three months ago because nobody ever visits this town, so I begged my best friend Mina to visit so I could finally go home on Saturday. Mina walked in and it was my turn to leave, but Mayor Bell pushed past me and ran out through the gate first. He shouted that he needed a vacation from this boring town. Now Mina was stuck here with me and she was really mad at the mayor. So, to get back at him, she posted a picture of his quiet little park online. She wrote, the best picnic spot in the world, come visit. The next morning, a bus with 50 tourists drove in through the gate. That let 50 stuck townspeople out, and Mina, Grandma, and I were first in line. On the road home, we passed the mayor walking back from his vacation. He told us he missed his quiet little park. But now, his park was full of loud tourists, and they could not leave until more people came. When the mayor walked in, only one tourist got out and 49 stayed for the picnic. picnic. Grandma had not left town in 40 years so she went straight to the beach and sent the mayor a postcard. It said thanks for my vacation enjoy your picnic. So tell me who would you send out of your town first?",
+   "seed": 1000,
+   "gen_s": 533.6,
+   "rtf": 8.19,
+   "tempo": 0.92,
+   "duration": 71.88,
+   "faults": [
+    "sentences run together: 'home. On' at 16.46 s, pause 0 ms (min 30)",
+    "sentences run together: 'mayor. So' at 29.26 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.869,
+   "wps": 4.25,
+   "wer": 0.004,
+   "gap": 0.78,
+   "runon": [
+    "finally go home. On Saturday,",
+    "at the mayor. So to",
+    "through the gate. That let",
+    "more people came. When the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 1.24,
+   "heard": "In this town, one person can leave only when someone walks in. Someone walks in through the town gate, and boom, the gate lets one person out. I came to visit my grandma for one week. That was three months ago, because nobody ever visits this town. So I begged my best friend Mina to visit, so I could finally go home on Saturday. Mina walked in, and it was my turn to leave. But Mayor Bell pushed past me and ran out through the gate first. He shouted that he needed a vacation from this boring town. Now Mina was stuck here with me and she was really mad at the mayor. So, to get back at him, she posted a picture of his quiet little park online. She wrote, the best picnic spot in the world, come visit. The next morning, a bus with 50 tourists drove in through the gate that let 50 stuck townspeople out, and Mina, grandma, and I were first in line. On the road home, we passed the mayor walking back from his vacation. He told us he missed his quiet little park. But now, his park was full of loud tourists, and they could not leave until more people came when the mayor walked in. Only one tourist got out and 49 stayed for the picnic. picnic. Grandma had not left town in 40 years, so she went straight to the beach and sent the mayor a postcard. It said, thanks for my vacation, enjoy your picnic. So tell me, who would you send out of your town first?",
+   "seed": 1001,
+   "gen_s": 629.9,
+   "rtf": 10.02,
+   "tempo": 0.92,
+   "duration": 69.37,
+   "faults": [
+    "sentences run together: 'home. On' at 17.52 s, pause 0 ms (min 30)",
+    "sentences run together: 'came. When' at 54.11 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 67.231,
+   "wps": 3.97,
+   "wer": 0.004,
+   "gap": 0.72,
+   "runon": [
+    "at the mayor. So to",
+    "first in line. On the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.64,
+   "heard": "In this town, one person can leave only when someone walks in. Someone walks in through the town gate, and boom, the gate lets one person out. I came to visit my grandma for one week. That was three months ago, because nobody ever visits this town. So I begged my best friend Mina to visit, so I could finally go home. On Saturday, Mina walked in, and it was my turn to leave. But Mayor Bell pushed past me and ran out through the gate first. He shouted that he needed a vacation from this boring town. Now Mina was stuck here with me, and she was really mad at the mayor. So, to get back at him, she posted a picture of his quiet little park online. She wrote the best picnic spot in the world, come visit. The next morning, a bus with 50 tourists drove in through the gate. That let 50 stuck townspeople out, and Mina, Grandma and I were first in line on the road home. We passed the mayor walking back from his vacation. He told us he missed his quiet little park, but now his park was full of loud tourists, and they could not leave until more people came. When the mayor walked in, only one tourist got out, and 49 stayed for the picnic. picnic. Grandma had not left town in forty years, so she went straight to the beach and sent the mayor a postcard. It said, thanks for my vacation, enjoy your picnic, so tell me who would you send out of your town first?",
+   "seed": 1002,
+   "gen_s": 650.4,
+   "rtf": 9.67,
+   "tempo": 0.937,
+   "duration": 72.77,
+   "faults": [
+    "sentences run together: 'mayor. So' at 31.38 s, pause 0 ms (min 30)",
+    "sentences run together: 'line. On' at 47.09 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'So to' at 32.15 s, 320 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 67.522,
+   "wps": 3.95,
+   "wer": 0.004,
+   "gap": 0.62,
+   "runon": [
+    "finally go home. On Saturday,",
+    "at the mayor. So to"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "misheard"
+   ],
+   "score": 1.6400000000000001,
+   "misheard": [
+    "script says \"-\", voice heard as \"tourists\""
+   ],
+   "heard": "In this town, one person can leave only when someone walks in. Someone walks in through the town gate, and boom, the gate lets one person out. I came to visit my grandma for one week. That was three months ago because nobody ever visits this town, so I begged my best friend Mina to visit, so I could finally go home on Saturday. Mina walked in, and it was my turn to leave. But Mayor Bell pushed past me and ran out through the gate first. He shouted that he needed a vacation from this boring town. Now Mina was stuck here with me, and she was really mad at the mayor. So, to get back at him, she posted a picture of his quiet little park online. She wrote, The best picnic spot in the world come visit. The next morning, a bus with 50 tourists drove in through the gate. That let 50 stuck townspeople out. And Mina, grandma and I were first in line. On the road home, we passed the mayor walking back from his vacation. He told us he missed his quiet little park. But now his park was full of loud tourists, and they could not leave until more people came. When the mayor walked in, only one tourist got out, and 49 stayed for the picnic. picnic. Grandma had not left town in 40 years, so she went straight to the beach and sent the mayor a postcard. It said, thanks for my vacation, enjoy your picnic. So tell me, who would you send out of your town first?",
+   "seed": 1003,
+   "gen_s": 338.6,
+   "rtf": 5.02,
+   "tempo": 0.941,
+   "duration": 72.77,
+   "faults": [
+    "sentences run together: 'home. On' at 16.43 s, pause 0 ms (min 30)",
+    "sentences run together: 'mayor. So' at 29.97 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'So to' at 30.8 s, 350 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 68.489,
+   "wps": 3.9,
+   "wer": 0.007,
+   "gap": 0.74,
+   "runon": [],
+   "rushed_lines": [
+    19
+   ],
+   "flags": [],
+   "score": 0.37,
+   "heard": "In this town, one person can leave only when someone walks in. Someone walks in through the town gate, and boom, the gate lets one person out. I came to visit my grandma for one week. That was three months ago because nobody ever visits this town. So I begged my best friend Mina to visit, so I could finally go home. On Saturday, Mina walked in, and it was my turn to leave. But Mayor Bell pushed past me and ran out through the gate first. He shouted that he needed a vacation from this boring town. Now Mina was stuck here with me and she was really mad at the Mayor, Mayor, so to get back at him, she posted a picture of his quiet little park online. She wrote, the best picnic spot in the world, come visit? The next morning, a bus with 50 tourists drove in through the gate. That let 50 stuck townspeople out, and Mina, Grandma and I were first in line. On the road home, we passed the Mayor walking back from his vacation. He told us he missed his quiet little park, but now his park was full of loud tourists and they could not leave until more people came. name. When the mayor walked in, only one tourist got out and 49 stayed for the picnic. Grandma had not left town in 40 years, so she went straight to the beach and sent the mayor a postcard. It said, Thanks for my vacation, enjoy your picnic. So tell me who would you send out of your town first?",
+   "seed": 1004,
+   "gen_s": 550.4,
+   "rtf": 8.04,
+   "tempo": 0.954,
+   "duration": 72.79,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 67.22,
+   "wps": 3.97,
+   "wer": 0.007,
+   "gap": 0.52,
+   "runon": [
+    "at the mayor. So to",
+    "little park online. She wrote,",
+    "world, come visit!\" The next",
+    "through the gate. That let",
+    "first in line. On the",
+    "quiet little park. But now",
+    "more people came. When the"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "misheard"
+   ],
+   "score": 3.17,
+   "misheard": [
+    "script says \"-\", voice heard as \"name\""
+   ],
+   "heard": "In this town, one person can leave only when someone walks in. Someone walks in through the town gate, and boom, the gate lets one person out. I came to visit my grandma for one week, that was three months ago, because nobody ever visits this town. So I begged my best friend Mina to visit, so I could finally go home. On Saturday, Mina walked in, and it was my turn to leave. But Mayor Bell pushed past me and ran out through the gate first. He shouted that he needed a vacation from this boring town. Now Mina was stuck here with me, and she was really mad at the mayor. So to get back at him she posted a picture of his quiet little park online She wrote the best picnic spot in the world come visit the next morning a bus with 50 tourists drove in through the gate that let 50 stuck towns people out and Mina grandma and I were first in line on the road home We passed the mayor walking back from his vacation He told us he missed his quiet little park But now his park was full of loud tourists and they could not leave until more people came when the mayor walked in only one tourist got out, and 49 stayed for the picnic. Grandma had not left town in 40 years, so she went straight to the beach and sent the mayor a postcard. It said, thanks for my vacation, enjoy your picnic. So tell me, who would you send out of your town first?",
+   "seed": 1005,
+   "gen_s": 550.1,
+   "rtf": 8.18,
+   "tempo": 0.937,
+   "duration": 72.75,
+   "faults": [
+    "sentences run together: 'mayor. So' at 30.65 s, pause 0 ms (min 30)",
+    "sentences run together: 'online. She' at 34.26 s, pause 0 ms (min 30)",
+    "sentences run together: 'line. On' at 45.98 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'She wrote,' at 35.07 s, 340 ms",
+    "hard pause inside a sentence: 'When the' at 56.52 s, 320 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 66.955,
+   "wps": 3.99,
+   "wer": 0.0,
+   "gap": 0.68,
+   "runon": [
+    "at the mayor. So to"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.3,
+   "heard": "In this town, one person can leave only when someone walks in. Someone walks in through the town gate and boom, the gate lets one person out. I came to visit my grandma for one week, that was three months ago, because nobody ever visits this town. So I begged my best friend Mina to visit, so I could finally go home. On Saturday, Mina walked in and it was my turn to leave. But Mayor Bell pushed past me and ran out through the gate first. He shouted that he needed a vacation from this boring town. Now Mina was stuck here with me and she was really mad at the mayor. So, to get back at him, she posted a picture of his quiet little park online. She wrote, The best picnic spot in the world? Come visit. The next morning, a bus with 50 tourists drove in through the gate. That let 50 stuck townspeople out, and Mina, grandma, and I were first in line. On the road home, we passed the mayor walking back from his vacation. He told us he missed his quiet little park. But now his park was full of loud tourists, and they could not leave until more people came. When the mayor walked in, only one tourist got out, and 49 stayed for the picnic. Grandma had not left town in 40 years, so she went straight to the beach and sent the mayor a postcard. It said, thanks for my vacation, enjoy your picnic, so tell me, who would you send out of your town first?",
+   "seed": 1006,
+   "gen_s": 566.8,
+   "rtf": 8.47,
+   "tempo": 0.933,
+   "duration": 72.78,
+   "faults": [
+    "sentences run together: 'mayor. So' at 31.53 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 64.178,
+   "wps": 4.16,
+   "wer": 0.0,
+   "gap": 0.52,
+   "runon": [
+    "finally go home. On Saturday,",
+    "at the mayor. So to"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6,
+   "heard": "In this town, one person can leave only when someone walks in. Someone walks in through the town gate, and boom, the gate lets one person out. I came to visit my grandma for one week. That was three months ago, because nobody ever visits this town. So I begged my best friend Mina to visit, so I could finally go home on Saturday. Mina walked in, and it was my turn to leave. But Mayor Bell pushed past me and ran out through the gate first. He shouted that he needed a vacation from this boring town. Now Mina was stuck here with me and she was really mad at the mayor. So, to get back at him, she posted a picture of his quiet little park online. She wrote, The best picnic spot in the world, come visit. The next morning, a bus with 50 tourists drove in through the gate. That let 50 stuck townspeople out, and Mina, grandma, and I were first in line. On the road home, we passed the mayor walking back from his vacation. He told us he missed his quiet little park, but now his park was full of loud tourists, and they could not leave until more people came. When the mayor walked in, only one tourist got out, and 49 stayed for the picnic. Grandma had not left town in 40 years so she went straight to the beach and sent the mayor a postcard. It said thanks for my vacation, enjoy your picnic. So tell me who would you send out of your town first?",
+   "seed": 1007,
+   "gen_s": 383.4,
+   "rtf": 5.97,
+   "tempo": 0.92,
+   "duration": 70.79,
+   "faults": [
+    "sentences run together: 'home. On' at 16.96 s, pause 0 ms (min 30)",
+    "sentences run together: 'mayor. So' at 29.5 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'So to' at 30.28 s, 320 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 71.082,
+   "wps": 3.76,
+   "wer": 0.004,
+   "gap": 0.64,
+   "runon": [
+    "quiet little park. But now"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.33999999999999997,
+   "heard": "In this town, one person can leave only when someone walks in. Someone walks in through the town gate, and boom, the gate lets one person out. I came to visit my grandma for one week, that was three months ago because nobody ever visits this town. So I begged my best friend Mina to visit, so I could finally go home. On Saturday, Mina walked in, and it was my turn to leave. But Mayor Bell pushed past me and ran out through the gate first. He shouted that he needed a vacation from this boring town. town. Now Mina was stuck here with me, and she was really mad at the mayor. So to get back at him, she posted a picture of his quiet little park online. She wrote, The best picnic spot in the world, come visit. The next morning a bus with 50 tourists drove in through the gate. That let 50 stuck townspeople out, and Mina, grandma and I were first in line. On the road home we passed the mayor walking back from his vacation. He told us he missed his quiet little park. But now his park was full of loud tourists, and they could not leave until more people came. When the mayor walked in, only one tourist got out and 49 stayed for the picnic. Grandma had not left town in 40 years, so she went straight to the beach and sent the mayor a postcard. It said, thanks for my vacation, enjoy your picnic. So tell me, who would you send out of your town first?",
+   "seed": 1008,
+   "gen_s": 579.5,
+   "rtf": 8.15,
+   "tempo": 0.99,
+   "duration": 72.76,
+   "faults": [
+    "hard pause inside a sentence: 'But now' at 52.34 s, 320 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 65.994,
+   "wps": 4.05,
+   "wer": 0.0,
+   "gap": 0.56,
+   "runon": [
+    "finally go home. On Saturday,",
+    "at the mayor. So to",
+    "first in line. On the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.8999999999999999,
+   "heard": "In this town, one person can leave only when someone walks in. Someone walks in through the town gate and boom, the gate lets one person out. I came to visit my grandma for one week. That was three months ago because nobody ever visits this town. So I begged my best friend Mina to visit. So I could finally go home on Saturday. Mina walked in and it was my turn to leave. But Mayor Bell pushed past me and ran out through the gate first. He shouted that he needed a vacation from this boring town. Now Mina was stuck here with me and she was really mad at the mayor. So to get back at him, she posted a picture of his quiet little park online. She wrote, The best picnic spot in the world come visit. The next morning, a bus with 50 tourists drove in through the gate. That let 50 stuck townspeople out, and Mina, Grandma and I were first in line on the road home. We passed the mayor walking back from his vacation. He told us he missed his quiet little park. But now, his park was full of loud tourists, and they could not leave until more people came. When the mayor walked in, only one tourist got out, and 49 stayed for the picnic. Grandma had not left town in 40 years, so she went straight to the beach and sent the mayor a postcard. It said, thanks for my vacation, enjoy your picnic, so tell me who would you send out of your town first?",
+   "seed": 1009,
+   "gen_s": 521.3,
+   "rtf": 7.9,
+   "tempo": 0.92,
+   "duration": 72.77,
+   "faults": [
+    "sentences run together: 'home. On' at 16.93 s, pause 0 ms (min 30)",
+    "sentences run together: 'line. On' at 45.85 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 64.473,
+   "wps": 4.14,
+   "wer": 0.007,
+   "gap": 0.58,
+   "runon": [
+    "finally go home. On Saturday,",
+    "through the gate. That let",
+    "more people came. When the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.97,
+   "heard": "In this town, one person can leave only when someone walks in, someone walks in through the town gate, and boom, the gate lets one person out. I came to visit my grandma for one week. That was three months ago because nobody ever visits this town. So I begged my best friend Mina to visit, so I could finally go home on Saturday. Mina walked in, and it was my turn to leave, but Mayor Bell pushed past me and ran out through the gate first. He shouted that he needed a vacation from this boring town. Now Mina was stuck here with me, and she was really mad at the mayor. So, to get back at him, she posted a picture of his quiet little park online. She wrote, the best picnic spot in the world? Come visit. The next morning, a bus with 50 tourists drove in through the gate that let 50 stuck town's people out. And Mina, grandma and I were first in line. On the road home, we passed the mayor walking back from his vacation. He told us he missed his quiet little park. But now his park was full of loud tourists, and they could not leave until more people came when the mayor walked in. Only one tourist got out, and 49 stayed for the picnic. Grandma had not left town in 40 years, so she went straight to the beach and sent the mayor a postcard. It said, thanks for my vacation, enjoy your picnic. So tell me, who would you send out of your town first?",
+   "seed": 1010,
+   "gen_s": 420.8,
+   "rtf": 6.53,
+   "tempo": 0.92,
+   "duration": 71.11,
+   "faults": [
+    "sentences run together: 'home. On' at 16.48 s, pause 0 ms (min 30)",
+    "sentences run together: 'came. When' at 55.0 s, pause 20 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 63.699,
+   "wps": 4.19,
+   "wer": 0.011,
+   "gap": 0.5,
+   "runon": [
+    "finally go home. On Saturday,",
+    "at the mayor. So to",
+    "through the gate. That let",
+    "more people came. When the"
+   ],
+   "rushed_lines": [
+    19
+   ],
+   "flags": [],
+   "score": 1.61,
+   "heard": "In this town, one person can leave only when someone walks in. Someone walks in through the town gate and boom, the gate lets one person out. I came to visit my grandma for one week. That was three months ago because nobody ever visits this town. So I begged my best friend Mena to visit so I could finally go home on Saturday. Mena walked in and it was my turn to leave. But Mayor Bell pushed past me and ran out through the gate first. He shouted that he needed a vacation from this boring town. Now Mina was stuck here with me and she was really mad at the mayor. So, to get back at him, she posted a picture of his quiet little park online. She wrote, the best picnic spot in the world. Come visit. The next morning, a bus with 50 tourists drove in through the gate that let 50 stuck townspeople out and Mina, Grandma, and I were first in line. On the road home, we passed the mayor walking back from his vacation. He told us he missed his quiet little park, but now his park was full of loud tourists and they could not leave until more people came when the mayor walked in, only one tourist got out and 49 stayed for the picnic. picnic. Grandma had not left town in 40 years, so she went straight to the beach and sent the mayor a postcard. It said, thanks for my vacation, enjoy your picnic. So tell me who would you send out of your town first?",
+   "seed": 1011,
+   "gen_s": 549.9,
+   "rtf": 8.63,
+   "tempo": 0.92,
+   "duration": 70.27,
+   "faults": [
+    "sentences run together: 'home. On' at 15.96 s, pause 0 ms (min 30)",
+    "sentences run together: 'mayor. So' at 28.61 s, pause 0 ms (min 30)",
+    "sentences run together: 'came. When' at 54.28 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 69.051,
+   "wps": 3.87,
+   "wer": 0.0,
+   "gap": 0.82,
+   "runon": [
+    "at the mayor. So to",
+    "through the gate. That let"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6,
+   "heard": "In this town, one person can leave only when someone walks in. Someone walks in through the town gate and boom, the gate lets one person out. I came to visit my grandma for one week. That was three months ago, because nobody ever visits this town. So I begged my best friend Mina to visit, so I could finally go home. On Saturday, Mina walked in and it was my turn to leave. But Mayor Bell pushed past me and ran out through the gate first. He shouted that he needed a vacation from this boring town. Now Mina was stuck here with me and she was really mad at the mayor. So, to get back at him, she posted a picture of his quiet little park online. She wrote, The best picnic spot in the world, come visit. The next morning, a bus with 50 tourists drove in through the gate that let 50 stuck townspeople out and Mina, Grandma and I were first in line. On the road home, we passed the mayor walking back from his vacation. He told us he missed his quiet little park, but now his park was full of loud tourists and they could not leave until more people came. When the mayor walked in, only one tourist got out and 49 stayed for the picnic. Grandma had not left town in 40 years, so she went straight to the beach and sent the mayor a postcard. It said, thanks for my vacation, enjoy your picnic. So tell me, who would you send out of your town first?",
+   "seed": 1012,
+   "gen_s": 359.8,
+   "rtf": 5.21,
+   "tempo": 0.962,
+   "duration": 72.77,
+   "faults": [
+    "sentences run together: 'mayor. So' at 30.46 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 69.626,
+   "wps": 3.83,
+   "wer": 0.004,
+   "gap": 0.82,
+   "runon": [
+    "more people came. When the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.33999999999999997,
+   "heard": "In this town, one person can leave only when someone walks in. Someone walks in through the town gate, and boom, the gate lets one person out. I came to visit my grandma for one week. That was three months ago, because nobody ever visits this town. So I begged my best friend Mina to visit, so I could finally go home. On Saturday, Mina walked in, and it was my turn to leave, but Mayor Bell pushed past me, and ran out through the gate first. He shouted that he needed a vacation from this boring town. town. Now Mina was stuck here with me and she was really mad at the mayor. So to get back at him, she posted a picture of his quiet little park online. She wrote, The best picnic spot in the world, come visit, the next morning, a bus with 50 tourists drove in through the gate. That let 50 stuck townspeople out and Mina, grandma and I, were first in line. On the road home we passed the mayor walking back from his vacation. He told us he missed his quiet little park, but now his park was full of loud tourists and they could not leave until more people came. When the mayor walked in, only one tourist got out, and 49 stayed for the picnic. Grandma had not left town in 40 years, so she went straight to the beach and sent the mayor a postcard. It said, thanks for my vacation, enjoy your picnic. So tell me, who would you send out of your town first?",
+   "seed": 1013,
+   "gen_s": 339.3,
+   "rtf": 4.87,
+   "tempo": 0.97,
+   "duration": 72.76,
+   "faults": [
+    "sentences run together: 'came. When' at 55.94 s, pause 10 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 65.646,
+   "wps": 4.07,
+   "wer": 0.0,
+   "gap": 0.68,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.0,
+   "heard": "In this town, one person can leave only when someone walks in. Someone walks in through the town gate, and boom, the gate lets one person out. I came to visit my grandma for one week. That was three months ago because nobody ever visits this town. So I begged my best friend Mina to visit, so I could finally go home. On Saturday, Mina walked in and it was my turn to leave. But Mayor Bell pushed past me and ran out through the gate first. He shouted that he needed a vacation from this boring town. Now Mina was stuck here with me, and she was really mad at the mayor. So to get back at him, she posted a picture of his quiet little park online. She wrote, the best picnic spot in the world, come visit. The next morning, a bus with 50 tourists drove in through the gate. That let 50 stuck townspeople out and Mina, grandma and I were first in line. On the road home, we passed the mayor walking back from his vacation. He told us he missed his quiet little park, but now his park was full of loud tourists and they could not leave until more people came. When the mayor walked in, only one tourist got out and 49 stayed for the picnic. Grandma had not left town in 40 years, so she went straight to the beach and sent the mayor a postcard. It said, Thanks for my vacation, enjoy your picnic, so tell me who would you send out of your town first?",
+   "seed": 1014,
+   "gen_s": 382.0,
+   "rtf": 5.82,
+   "tempo": 0.92,
+   "duration": 72.39,
+   "faults": [
+    "sentences run together: 'online. She' at 34.56 s, pause 0 ms (min 30)",
+    "sentences run together: 'park. But' at 51.41 s, pause 20 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 66.239,
+   "wps": 4.03,
+   "wer": 0.007,
+   "gap": 0.78,
+   "runon": [
+    "at the mayor. So to"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.37,
+   "heard": "In this town, one person can leave only when someone walks in. Someone walks in through the town gate, and boom, the gate lets one person out. I came to visit my grandma for one week. That was three months ago, because nobody ever visits this town. So I begged my best friend Mina to visit, so I could finally go home. On Saturday, Mina walked in and it was my turn to leave, but Mayor Bell pushed past me, and ran out through the gate first. He shouted that he needed a vacation from this boring town. Now Mina was stuck here with me, and she was really mad at the Mayor. So to get back at him, she posted a picture of his quiet little park online. She wrote, The best picnic spot in the world, come visit. The next morning, a bus with 50 tourists drove in through the gate. That let 50 stuck towns people out, and Mina, Grandma and I were first in line. On the road home, we passed the mayor walking back from his vacation. He told us he missed his quiet little park, but now his park was full of loud tourists, and they could not leave until more people came. When the mayor walked in, only one tourist got out, and 49 stayed for the picnic. Grandma had not left town in 40 years, so she went straight to the beach and sent the mayor a postcard. It said, thanks for my vacation, enjoy your picnic. So tell me, who would you send out of your town first?",
+   "seed": 1015,
+   "gen_s": 310.2,
+   "rtf": 4.68,
+   "tempo": 0.923,
+   "duration": 72.79,
+   "faults": [
+    "sentences run together: 'mayor. So' at 29.97 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'So to' at 30.77 s, 360 ms"
+   ],
+   "clean": false
+  }
+ ],
+ "kept": 1004,
+ "tempo": 0.954,
+ "duration": 72.79,
+ "wps_overall": 3.67,
+ "flagged": []
+}
