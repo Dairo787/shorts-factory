@@ -1,0 +1,4 @@
+Credits for "What if you never slept again?" (goes in the video description)
+3D models (CC BY 4.0, changed): "Common Lime Butterfly (Smoothie-3D)" by Thomas Flynn, https://sketchfab.com/3d-models/078da6e1f86c4d2ca874e3f4381becb8; "Brain" by dgallichan, https://sketchfab.com/3d-models/cadd2bde67404c43b2359a6a3281d84a; "Pillow" by 3DMish, https://sketchfab.com/3d-models/28cf19822d954753a9173ebc09f77cf3; Car Concept by Eric Chadwick, Darmstadt Graphics Group GmbH
+Clothes: T-shirt (CC BY 4.0) and shorts (CC BY) by Elvaerwyn, tennis shoes by punkduck (CC BY 3.0), all changed, from the MakeHuman community.
+No credit required: Blender and MPFB (software), Poly Haven (CC0), MakeHuman base body and skin (CC0), recorded sounds (CC0). Motion: CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu (free to use, named as thanks).
