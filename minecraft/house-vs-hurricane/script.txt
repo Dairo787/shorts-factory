@@ -1,0 +1,15 @@
+Can a block house survive a hurricane?
+Forty-eight blocks of wall, and a roof of twenty-five.
+This toy simulation has one rule.
+The wind lifts each roof block by its speed times itself.
+A roof block flies off once that lift passes ten.
+Test one, wind speed two lifts four, easy.
+Test two, wind speed three lifts nine, one under the limit.
+It holds.
+Test three, wind speed four lifts sixteen, and the roof is gone.
+We rebuild it and strap every roof block to the walls.
+Each one now holds thirty, three times as much.
+So can it take three times the wind?
+Wind speed five lifts twenty-five, and the roof stays on.
+At six, the lift hits thirty-six, and the whole roof tears away.
+Three times the strength bought only two more steps of wind.

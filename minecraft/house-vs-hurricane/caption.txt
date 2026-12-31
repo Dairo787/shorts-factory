@@ -1,0 +1,3 @@
+We built a block house, then turned the wind up one step at a time.
+
+Simplified block simulation with made-up wind units, not real engineering.

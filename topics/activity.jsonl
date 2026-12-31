@@ -1324,3 +1324,5 @@
 {"at": "2026-12-31T05:31:15+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0032 \"Sparta At Its Hardest Point\" -> reserved", "topic": "low-poly-0032"}
 {"at": "2026-12-31T05:54:44+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0032 \"Sparta At Its Hardest Point\" -> in_production", "topic": "low-poly-0032"}
 {"at": "2026-12-31T06:14:30+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "low-poly", "message": "caption saved for the-news-reached-sparta.mp4: \"Sparta heard the news at a festival\u2014and kept the chorus singing.\"", "usd": 0.00119}
+{"at": "2026-12-31T06:03:21+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0063 \"Can a House Survive a Hurricane?\" -> reserved", "topic": "minecraft-0063"}
+{"at": "2026-12-31T06:18:41+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0063 \"Can a House Survive a Hurricane?\" -> in_production", "topic": "minecraft-0063"}
