@@ -4,7 +4,7 @@ World: the camera looks towards +Y, so yaw DOWN = facing the camera. Vehicles po
 from porchlight import act, H, hand, UP, DOWN
 from town import *
 
-LEN = [('s01t', 75), ('s01b', 75), ('s02t', 75), ('s02b', 75), ('s03', 105), ('s04', 105), ('s05', 105), ('s06', 90), ('s07t', 105), ('s07b', 105), ('s08', 105), ('s09', 90), ('s10', 105), ('s11', 120), ('s12', 105)]
+LEN = [('s01t', 75), ('s01b', 75), ('s02t', 75), ('s02b', 75), ('s03', 90), ('s04', 90), ('s05', 90), ('s06', 75), ('s07t', 90), ('s07b', 90), ('s08', 90), ('s09', 75), ('s10', 90), ('s11', 120), ('s12', 105)]
 SHOTS, _a = [], 0
 for _n, _l in LEN: SHOTS.append((_n, _a, _a + _l)); _a += _l
 CAST = {}
@@ -65,10 +65,10 @@ def gift(n, k, vehicle, rl):
     if vehicle == 'car': place('car', convertible, (.95, 2.3, 0), math.radians(198))
     else: place('van', lambda: bread_van(sign=True), (1.05, 2.6, 0), math.radians(196))
     price_card((.92, .55, .92))
-    dad = who('dad'); b = who(k); E = V((-.62, -.10, 1.16))
+    dad = who('dad', 'dad' if k == 'max' else 'dad2'); b = who(k); E = V((-.62, -.10, 1.16))
     dx, dy, dyaw = -1.22, -.05, math.radians(-8); bx, by, byaw = -.06, -.05, math.radians(212)
     act(dad, n, lambda f: stand(dx, dy, 0, dyaw, lean=.05, head=(.10, .15, 0), hands={'L': (*(E + V((-.21, .02, -.05))), 1)}, elbow={'L': .2}), V((-.4, -2.2, 2.2)), k=2.2)
-    act(b, n, lambda f: stand(bx, by, 0, byaw, lean=.04, head=(.14, .10, 0), hands={'R': (*(E + V((.21, .02, -.06))), 1), 'L': pt(bx, by, byaw, .10, .30, .86)}, elbow={'R': .2}), V((.6, -2.4, 2.2)), k=2.2)
+    act(b, n, lambda f: stand(bx, by, 0, byaw, lean=.04, head=(.26, .10, 0), hands={'R': (*(E + V((.21, .02, -.06))), 1), 'L': (*(E + V((.10, -.07, -.15))), 1)}, elbow={'R': .2, 'L': .5}), V((.6, -2.4, 2.2)), k=2.2)
     env = envelope(1.3); put(env, tuple(E), n)
     key_light((-2.2, -3.2, 2.6), 120); fill_light((3.0, -2.0, 2.0), 90); lamp('rim', (1.0, 1.0, 2.6), 90, (1, .60, .28), .3)
     camera([(0, (-.05, -5.6, 1.38), (-.12, 0, 1.12), rl), (n, (-.05, -5.4, 1.38), (-.12, 0, 1.12), rl)], n, 4.5); finish(.3, .35)
@@ -104,7 +104,7 @@ def square():
     street(sky=(.040, .050, .14), low=(.34, .18, .11), back=5.6, lamps=((-2.6, 3.2), (2.8, 3.4)), seed=5, lit=.45)
 
 
-def square_cam(n): camera([(0, (-.15, -10.6, 2.05), (.0, .2, 1.50), 48), (n, (-.05, -10.0, 2.0), (.05, .2, 1.50), 48)], n, 4)
+def square_cam(n): camera([(0, (-.15, -10.6, 2.05), (.0, .2, 1.50), 46), (n, (-.05, -10.0, 2.0), (.05, .2, 1.50), 46)], n, 4)
 
 
 def s03(n):   # everybody comes to look at the red car
@@ -123,12 +123,12 @@ def s03(n):   # everybody comes to look at the red car
 
 def s04(n):   # the same square: the van will not go, and they laugh
     square(); yaw = math.radians(4); place('van', lambda: bread_van(sign=True), (1.05, .60, 0), yaw)
-    smoke((2.05, -.45, .45), 26, 5, (.20, .20, .21), .08, (.05, -.15, .45))
+    smoke((2.05, -.35, 2.30), 30, 5, (.22, .22, .23), .09, (.0, -.1, .55))
     m = who('ben'); a, b = who('f1'), who('f2'); L = V((-.8, -3.2, 2.8))
     ym = math.radians(4); act(m, n, lambda f: stand(-1.36, .05, 0, ym, ahead=.30, lean=.46, hip=.12, round=.20, head=(.05, -.55, 0), hands={'L': (-.90, .26, 1.12, 1), 'R': (-.90, -.16, 1.12, 1)}, elbow={'L': .6, 'R': .6}), L, k=2.6)
     # two on the right: one points and leans back laughing, one is doubled over
-    ya = math.radians(196); act(a, n, lambda f: stand(.55, -1.35, 0, ya, wide=.09, lean=-.20, round=-.12, head=(-.50, -.30, .12), hands={'R': toward(.55, -1.35, ya, -1, (-1.5, .2, 1.25), 1.66), 'L': pt(.55, -1.35, ya, .16, .02, .92)}, elbow={'L': .9}), L, k=2.5)
-    yb = math.radians(232); act(b, n, lambda f: stand(1.45, -.95, 0, yb, wide=.10, hip=.10, lean=.42, round=.36, head=(-.10, -.25, .20), hands={'R': toward(1.45, -.95, yb, -1, (-1.5, .2, 1.1), 1.80), 'L': pt(1.45, -.95, yb, .22, .16, .80)}, elbow={'L': .8}), L, k=2.5)
+    ya = math.radians(196); act(a, n, lambda f: stand(1.22, -1.40, 0, ya, wide=.09, lean=-.20, round=-.12, head=(-.50, -.30, .12), hands={'R': toward(1.22, -1.40, ya, -1, (-1.5, .2, 1.25), 1.66), 'L': pt(1.22, -1.40, ya, .16, .02, .92)}, elbow={'L': .9}), L, k=2.5)
+    yb = math.radians(232); act(b, n, lambda f: stand(2.00, -.55, 0, yb, wide=.10, hip=.10, lean=.42, round=.36, head=(-.10, -.25, .20), hands={'R': toward(2.00, -.55, yb, -1, (-1.5, .2, 1.1), 1.80), 'L': pt(2.00, -.55, yb, .22, .16, .80)}, elbow={'L': .8}), L, k=2.5)
     key_light((-3.0, -4.0, 3.4), 260); fill_light((4.0, -3.0, 2.4), 110)
     square_cam(n); finish(.4, .35)
 
@@ -220,15 +220,15 @@ def s10(n):   # outside in the cold, looking in
     act(b, n, lambda f: stand(-.95, 2.55, 0, math.radians(-20), lean=.12, hands={'L': (-.42, 2.10, 1.22, 1)}, head=(.06, 0, 0)), V((.0, 2.2, 2.5)), k=2.0)
     act(c, n, lambda f: stand(.25, 1.86, 0, math.radians(178), lean=.06, hands={'R': (-.28, 2.08, 1.18, 1)}, head=(.05, 0, 0)), V((.0, 2.2, 2.5)), k=2.0)
     lf = loaf((0, 0, 0), 1.4); put(lf, (-.34, 2.08, 1.24), n)
-    m = who('max'); x, y, ym = -1.10, -.30, math.radians(66)
-    act(m, n, lambda f: stand(x, y, 0, ym, lean=.08, round=.44, head=(.20, -.05, 0), hands={'L': pt(x, y, ym, .16, -.07, 1.14), 'R': pt(x, y, ym, .18, .07, 1.08)}, elbow={'L': .2, 'R': .2}), V((.2, 1.4, 1.9)), k=2.8, cool=1.1)
+    m = who('max'); x, y, ym = -.95, -.20, math.radians(24)
+    act(m, n, lambda f: stand(x, y, 0, ym, lean=.16, round=.50, head=(.30, .15, 0), hands={'L': pt(x, y, ym, .16, -.07, 1.14), 'R': pt(x, y, ym, .18, .07, 1.08)}, elbow={'L': .2, 'R': .2}), V((.2, 1.4, 1.9)), k=2.8, cool=1.1)
     fill_light((3.4, -2.4, 2.2), 28); lamp('wspill', (-.4, 1.0, 1.9), 60, (1, .64, .28), .8)
-    camera([(0, (-2.35, -4.7, 1.75), (-.35, 1.2, 1.45), 46), (n, (-2.05, -4.0, 1.70), (-.30, 1.3, 1.45), 46)], n, 2.4); finish(.45, .35)
+    camera([(0, (-.85, -5.2, 1.75), (-.30, 1.2, 1.45), 46), (n, (-.75, -4.5, 1.70), (-.30, 1.3, 1.45), 46)], n, 2.4); finish(.45, .35)
 
 
 def s11(n):   # the keys
     street(sky=(.010, .018, .055), low=(.10, .09, .15), back=8.5, lamps=((-4.0, 1.4),), seed=29, lit=.12)
-    bakery(-.6, 2.4); place('van', lambda: bread_van(sign=True), (2.45, .9, 0), math.radians(128))
+    bakery(-.6, 3.9); place('van', lambda: bread_van(sign=True), (.62, 1.75, 0), 0)
     b = who('ben'); m = who('max'); E = V((.00, -.20, 1.24)); L = V((-.6, -2.4, 2.4))
     yb = math.radians(-20); act(b, n, lambda f: stand(-.62, .02, 0, yb, lean=.08, head=(.04, -.1, 0), hands={'L': (*(E + V((-.07, -.02, .07))), 1)}, elbow={'L': .2}), L, k=2.5)
     ym = math.radians(200); act(m, n, lambda f: stand(.60, -.06, 0, ym, lean=.04, round=.30, head=(.34, .1, 0), hands={'R': (*(E + V((.11, -.02, -.11))), 1), 'L': pt(.60, -.06, ym, .06, .20, .80)}), L, k=2.5)
@@ -246,7 +246,7 @@ def s12(n):
     act(m, n, lambda f: stand(-.38, -.08, .45, math.radians(-35), lean=.22, head=(-.02, .0, 0), hands={'L': (*(E + V((-.14, .03, -.05))), 1), 'R': pt(-.38, -.08, math.radians(-35), .22, -.20, 1.42)}), V((-.3, -.9, 2.4)), k=2.4)
     yo = math.radians(152); act(o, n, lambda f: stand(.58, -.90, 0, yo, lean=.08, round=.30, head=(-.16, -.2, 0), hands={'R': (*(E + V((.15, -.02, -.06))), 1), 'L': pt(.58, -.90, yo, .26, .18, .82)}), V((-.3, -.9, 2.4)), k=2.4)
     cn = cane(); lh = hand(o, 'L'); follow(cn, lambda f: lh(f), n, lambda f: yo)
-    act(b, n, lambda f: stand(-1.75, 1.55, 0, math.radians(-55), lean=-.03, head=(-.05, .1, 0), hands={'L': pt(-1.75, 1.55, math.radians(-55), .15, -.06, 1.18), 'R': pt(-1.75, 1.55, math.radians(-55), .18, .06, 1.12)}, elbow={'L': .8, 'R': .8}), V((-1.0, .0, 2.6)), k=2.4)
+    act(b, n, lambda f: stand(-1.42, -1.15, 0, math.radians(28), lean=-.03, head=(-.08, .1, 0), hands={'L': pt(-1.42, -1.15, math.radians(28), .15, -.06, 1.18), 'R': pt(-1.42, -1.15, math.radians(28), .18, .06, 1.12)}, elbow={'L': .8, 'R': .8}), V((-.6, -2.0, 2.6)), k=2.4)
     lf = loaf((0, 0, 0), 1.5); put(lf, tuple(E), n, .15)
     key_light((-2.8, -3.6, 2.8), 130, (1, .76, .50)); fill_light((3.6, -2.4, 2.2), 70); lamp('sun', (4.0, 2.0, 3.0), 250, (1, .60, .30), .6)
-    camera([(0, (-.40, -7.0, 1.85), (-.30, -.2, 1.55), 52), (n, (-.45, -7.8, 1.90), (-.35, -.2, 1.62), 52)], n, 3.5); finish(.45, .35)
+    camera([(0, (-.40, -7.2, 1.85), (-.30, -.2, 1.55), 46), (n, (-.45, -7.8, 1.90), (-.35, -.2, 1.62), 46)], n, 3.5); finish(.45, .35)

@@ -134,7 +134,7 @@ def envelope(s=1.0):
     g = link(bpy.data.objects.new('envelope', None)); parts = []
     for i in range(4):
         x, z = (i - 1.5) * .030 * s, (.095 + .014 * i) * s
-        parts += [box('bill', (.23 * s, .004 * s, .12 * s), (x, (.004 - i * .002) * s, z - .02 * s), green, (0, (i - 1.5) * .09, 0), .002), ball('seal', .026 * s, (x, (.004 - i * .002 - .004) * s, z + .012 * s), pale, (1.3, .12, .8))]
+        parts += [box('bill', (.23 * s, .004 * s, .12 * s), (x, (.004 - i * .002) * s, z - .02 * s), green, (0, (i - 1.5) * .09, 0), .002), box('inset', (.19 * s, .001 * s, .075 * s), (x, (.004 - i * .002 - .003) * s, z - .012 * s), pale, (0, (i - 1.5) * .09, 0), 0)]
     parts.append(box('envb', (.32 * s, .016 * s, .19 * s), (0, -.012 * s, -.015 * s), cream, bevel=.006 * s))
     parts.append(text('$', .10 * s, (0, -.028 * s, -.055 * s), green))
     parts.append(mesh('flap', [(x * s, -.022 * s, z * s) for x, z in ((-.158, .078), (.158, .078), (0, -.02))], [(0, 1, 2)], edge))
@@ -150,12 +150,12 @@ def price_card(loc, s='$5,000', w=.94):
 
 
 def keys(s=1.0):
-    """A ring with two big brass keys and a red tag; origin at the ring."""
-    brass = mat('kbrass', C('e0a93c'), .25, .05, 4, 0, metal=1); tag = mat('ktag', C('c23a2a'), .5, .05, 4, 0)
-    g = link(bpy.data.objects.new('keys', None)); parts = [tube('kring', [(.045 * s * math.cos(a), 0, .045 * s * math.sin(a)) for a in (i * math.pi / 12 for i in range(25))], .008 * s, brass)]
-    for q in (-.35, .30):
-        d = V((math.sin(q), 0, -math.cos(q))); parts.append(tube('kshaft', [d * .045 * s, d * .17 * s], .010 * s, brass)); parts.append(box('kbit', (.032 * s, .012 * s, .022 * s), tuple(d * .15 * s + V((.018 * s, 0, 0))), brass, (0, -q, 0), .003))
-    parts.append(box('ktagb', (.055 * s, .014 * s, .09 * s), (-.075 * s, 0, -.075 * s), tag, (0, .7, 0), .012 * s))
+    """The van key: black head, flat blade, a little loaf on a chain; origin at the ring."""
+    steel = mat('ksteel', C('d5d8de'), .22, .03, 4, 0, metal=1); black = mat('kblack', C('17181c'), .35, .03, 4, 0, spec=.6)
+    g = link(bpy.data.objects.new('keys', None)); parts = [tube('kring', [(.030 * s * math.cos(a), 0, .030 * s * math.sin(a)) for a in (i * math.pi / 12 for i in range(25))], .006 * s, steel)]
+    parts.append(box('khead', (.068 * s, .024 * s, .075 * s), (.018 * s, 0, -.060 * s), black, bevel=.022 * s)); parts.append(box('kblade', (.022 * s, .008 * s, .105 * s), (.018 * s, 0, -.145 * s), steel, bevel=.002))
+    parts += [box('ktooth', (.016 * s, .008 * s, .012 * s), (.034 * s, 0, z * s), steel, bevel=.001) for z in (-.135, -.165, -.185)]
+    parts.append(tube('kchain', [(-.020 * s, 0, -.020 * s), (-.075 * s, 0, -.085 * s)], .004 * s, steel)); parts.append(loaf((-.095 * s, 0, -.125 * s), .50 * s, 0))
     for o in parts: o.parent = g
     return g
 
