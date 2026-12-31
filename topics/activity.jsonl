@@ -1364,3 +1364,5 @@
 {"at": "2026-12-31T10:04:16+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0019 \"How Many Bacteria Live On Your Skin?\" -> reserved", "topic": "kurzgesagt-0019"}
 {"at": "2026-12-31T10:19:43+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0019 \"How Many Bacteria Live On Your Skin?\" -> in_production", "topic": "kurzgesagt-0019"}
 {"at": "2026-12-31T10:23:17+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "kurzgesagt", "message": "caption saved for skin-bacteria-count.mp4: \"Your skin is home to far more life than it looks like.\"", "usd": 0.00074}
+{"at": "2026-12-31T10:07:37+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0027 \"Why Ice Floats Instead Of Sinking\" -> reserved", "topic": "stick-figure-0027"}
+{"at": "2026-12-31T10:25:11+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0027 \"Why Ice Floats Instead Of Sinking\" -> in_production", "topic": "stick-figure-0027"}

@@ -950,7 +950,7 @@
    "idea": "A glass of water gets a block of ice dropped in, and the camera lingers on the weird result. The payoff is the unusual way frozen water expands and becomes less dense than liquid water.",
    "hook": "An ice cube lands and refuses to sink.",
    "subarea": "Everyday questions - states of matter",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:45:52+00:00",
    "source": {
     "provider": "openai",
@@ -973,6 +973,16 @@
      "at": "2026-12-31T05:29:27+00:00",
      "status": "unused",
      "note": "pillar balance"
+    },
+    {
+     "at": "2026-12-31T10:07:37+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T10:25:11+00:00",
+     "status": "in_production",
+     "note": "video why-ice-floats"
     }
    ]
   },

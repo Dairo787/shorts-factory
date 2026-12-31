@@ -1,0 +1,18 @@
+Sources for "Why Ice Floats When Most Frozen Solids Sink" (StickFolkFacts), all opened 2026-12-31.
+
+1. Most solids are denser than their liquid and sink in it; water is one of the few exceptions:
+   - LibreTexts Chemistry (CK-12), "15.2 Structure of Ice". https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(CK-12)/15:_Water/15.02:_Structure_of_Ice
+   - Penn State, MATSE 81, "Water (Its Volume Expansion Upon Freezing)" (solid argon sinks in liquid argon, "and the same goes for most other substances"). https://courses.ems.psu.edu/matse81/node/2119
+   - Damond Benningfield, "Floating Ice", Science and the Sea, University of Texas Marine Science Institute, 2012. https://utmsi.utexas.edu/science-and-the-sea/radio-program/floating-ice/
+2. Galileo's 1611 argument about floating ice (cold condenses, ice as the example; his reply that ice is rarefied water and lighter; their answer that its broad flat shape keeps it up; any shape floats; a broad piece thrust to the bottom returns to the top):
+   - Galileo Galilei, Discourse on Bodies that Stay atop Water (Florence, 1612), English translation by Thomas Salusbury (1663), Project Gutenberg #37729, opening pages. https://gutenberg.org/files/37729/37729-h/37729-h.htm
+   - Museo Galileo (IMSS), biography of Lodovico delle Colombe (1611 discussion "concerning the buoyancy of ice in water"). https://brunelleschi.imss.fi.it/itineraries/biography/LodovicoColombe.html
+   - Museo Galileo, "Discorso intorno alle cose che stanno in sull'acqua (1612)". https://www2.museogalileo.it/en/library-and-research-institute/projects/meet-galileo/38-works/465-discorso-intorno-alle-cose-che-stanno-in-sull-acqua-1612.html
+   - Linda Hall Library, Scientist of the Day: Lodovico delle Colombe. https://www.lindahall.org/about/news/scientist-of-the-day/lodovico-delle-colombe/
+3. Ice is about 9 percent less dense than liquid water:
+   - USGS Water Science School, "Water Density". https://www.usgs.gov/water-science-school/science/water-density
+   - UT Marine Science Institute, "Floating Ice" (about 92 percent as dense), as above.
+4. Liquid molecules move randomly and close; freezing locks them into a hexagonal framework (rings of six) with open spaces in the middle:
+   - LibreTexts, "15.2 Structure of Ice", as above.
+   - Penn State MATSE 81, as above.
+   - USGS, "Water Density", as above (regular lattice, molecules more spread out than in the liquid).
