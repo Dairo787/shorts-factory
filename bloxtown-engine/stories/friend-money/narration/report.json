@@ -1,0 +1,407 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 2,
+ "takes": [
+  {
+   "dur": 55.631,
+   "wps": 4.6,
+   "wer": 0.008,
+   "gap": 0.6,
+   "runon": [
+    "five hundred dollars. On Saturday,",
+    "but Max remembered. He bought"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "fast"
+   ],
+   "score": 1.6800000000000002,
+   "heard": "In this town, your best friend is allowed to spend your money, call someone your best friend, and boom they can buy anything with your money. My best friend Max and I had each saved $500 on Saturday. Max spent all of my money on a giant trampoline in my yard. He jumped on it all day and he never asked me. So I spent all of Max's money on a tall fence around my whole yard to keep him out. But I dropped the only key to the gate and Max picked it up. He went into the yard, locked the gate, and kept on jumping. Now I had to beg Max to let me into my own yard. So I told him he was not my best friend anymore. anymore. Max looked sad and pulled a card out of his pocket. The card said happy birthday from your best friend Max. I was so mad that I did not even notice it was my birthday, but Max remembered he bought my present with my money and he jumped on it all day to make sure it was safe. I said sorry and made him my best friend again and we jumped until dinner. Then Max said his birthday was next week and I had already spent all his money on that fence. So on his birthday I tied a giant bow on the fence and told him it was his present. So So tell me, what would your best friend buy with your money?",
+   "seed": 1000,
+   "gen_s": 486.0,
+   "rtf": 8.74,
+   "tempo": 0.92,
+   "duration": 61.5,
+   "faults": [
+    "sentences run together: 'dollars. On' at 9.91 s, pause 0 ms (min 30)",
+    "sentences run together: 'remembered. He' at 41.48 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 57.521,
+   "wps": 4.45,
+   "wer": 0.004,
+   "gap": 0.48,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [
+    "fast"
+   ],
+   "score": 1.04,
+   "heard": "In this town, your best friend is allowed to spend your money. Call someone your best friend and boom, they can buy anything with your money. My best friend Max and I had each saved $500. On Saturday, Max spent all of my money on a giant trampoline in my yard. He jumped on it all day and he never asked me. So I spent all of Max's money on a tall fence around my whole yard to keep him out. But I dropped the only key to the gate and Max picked it up. He went into the yard, locked the gate and kept on jumping. Now I had to beg Max to let me into my own yard, so I told him he was not my best friend anymore. Max looked sad and pulled a card out of his pocket. The card said happy birthday from your best friend Max. I was so mad that I did not even notice it was my birthday but Max remembered. He bought my present with my money and he jumped on it all day to make sure it was safe. I said sorry and made him my best friend again and we jumped until dinner. Then Max said his birthday was next week and I had already spent all his money on that fence. So on his birthday I tied a giant bow on the fence and told him it was his present. So tell me what would your best friend bye with your money.",
+   "seed": 1001,
+   "gen_s": 299.5,
+   "rtf": 5.21,
+   "tempo": 0.92,
+   "duration": 63.56,
+   "faults": [
+    "sentences run together: 'yard. So' at 30.04 s, pause 10 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 58.3,
+   "wps": 4.39,
+   "wer": 0.0,
+   "gap": 0.6,
+   "runon": [
+    "five hundred dollars. On Saturday,",
+    "my own yard. So I",
+    "was his present. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.8999999999999999,
+   "heard": "In this town, your best friend is allowed to spend your money. Call someone your best friend, and boom, they can buy anything with your money. My best friend Max and I had each saved $500 on Saturday. Max spent all of my money on a giant trampoline in my yard. He jumped on it all day, and he never asked me. So I spent all of Max's money on a tall fence around my whole yard to keep him out. But I dropped the only key to the gate, and Max picked it up. He went into the yard, locked the gate, and kept on jumping. Now I had to beg Max to let me into my own yard. So I told him he was not my best friend anymore. Max looked sad and pulled a card out of his pocket. The card said, happy birthday from your best friend Max. I was so mad that I did not even notice it was my birthday, but Max remembered. He bought my present with my money, and he jumped on it all day to make sure it was safe. I said sorry and made him my best friend again, and we jumped until dinner. Then Max said his birthday was next week, and I had already spent all his money on that fence. So on his birthday, I tied a giant bow on the fence and told him it was his present. So tell me, what would your best friend buy with your money?",
+   "seed": 1002,
+   "gen_s": 343.7,
+   "rtf": 5.89,
+   "tempo": 0.92,
+   "duration": 64.4,
+   "faults": [
+    "sentences run together: 'dollars. On' at 9.59 s, pause 0 ms (min 30)",
+    "sentences run together: 'yard. So' at 30.72 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'So I' at 31.48 s, 330 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.165,
+   "wps": 4.25,
+   "wer": 0.004,
+   "gap": 0.7,
+   "runon": [
+    "but Max remembered. He bought"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.33999999999999997,
+   "heard": "In this town, your best friend is allowed to spend your money. Call someone your best friend, and boom, they can buy anything with your money. My best friend Max and I had each saved $500. On Saturday, Max spent all of my money on a giant trampoline in my yard. He jumped on it all day, and he never asked me. So I spent all of Max's money on a tall fence around my whole yard to keep him out. But I dropped the only key to the gate, and Max picked it up. He went into the yard, locked the gate, and kept on jumping. jumping. Now I had to beg Max to let me into my own yard, so I told him he was not my best friend anymore. Max looked sad and pulled a card out of his pocket. The card said, Happy Birthday from your best friend Max. I was so mad that I did not even notice it was my birthday, but Max remembered he bought my present with my money, and he jumped on it all day to make sure it was safe. I said sorry and made him my best friend again, and we jumped until dinner. Then Max said his birthday was next week, and I had already spent all his money on that fence. So on his birthday, I tied a giant bow on the fence and told him it was his present. So tell me, what would your best friend buy with your money?",
+   "seed": 1003,
+   "gen_s": 518.8,
+   "rtf": 8.62,
+   "tempo": 0.92,
+   "duration": 66.43,
+   "faults": [
+    "sentences run together: 'remembered. He' at 44.41 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 58.364,
+   "wps": 4.39,
+   "wer": 0.004,
+   "gap": 0.68,
+   "runon": [
+    "five hundred dollars. On Saturday,",
+    "but Max remembered. He bought"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.64,
+   "heard": "In this town, your best friend is allowed to spend your money, call someone your best friend, and boom, they can buy anything with your money. My best friend Max and I had each saved $500 on Saturday. Max spent all of my money on a giant trampoline in my yard. He jumped on it all day, and he never asked me, so I spent all of Max's money on a tall fence around my whole yard to keep him out. But I dropped the only key to the gate, and Max picked it up. He went into the yard, locked the gate, and kept on jumping. jumping. Now I had to beg Max to let me into my own yard, so I told him he was not my best friend anymore. Max looked sad and pulled a card out of his pocket. The card said, Happy Birthday from your best friend Max. I was so mad that I did not even notice it was my birthday, but Max remembered he bought my present with my money, and he jumped on it all day to make sure it was safe. I said sorry and made him my best friend again, and we jumped until dinner, then Max said his birthday was next week, and I had already spent all his money on that fence. So, on his birthday, I tied a giant bow on the fence and told him it was his present. So tell me, what would your best friend buy with your money?",
+   "seed": 1004,
+   "gen_s": 515.1,
+   "rtf": 8.82,
+   "tempo": 0.92,
+   "duration": 64.47,
+   "faults": [
+    "sentences run together: 'dollars. On' at 10.06 s, pause 0 ms (min 30)",
+    "sentences run together: 'remembered. He' at 42.85 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'On Saturday,' at 11.09 s, 390 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 58.832,
+   "wps": 4.35,
+   "wer": 0.008,
+   "gap": 0.7,
+   "runon": [
+    "five hundred dollars. On Saturday,",
+    "my own yard. So I",
+    "but Max remembered. He bought"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.9799999999999999,
+   "heard": "In this town, your best friend is allowed to spend your money, call someone your best friend, and boom, they can buy anything with your money. My best friend Max and I had each saved $500 on Saturday. Max spent all of my money on a giant trampoline in my yard. He jumped on it all day and he never asked me. So I spent all of Max's money on a tall fence around my whole yard to keep him out, but I dropped the only key to the gate, and Max picked it up. He went into the yard, locked the gate, and kept on jumping. Now I had to beg Max to let me into my own yard, so I told him he was not my best friend anymore. Max looked sad and pulled a card out of his pocket. The card said happy birthday from your best friend Max. I was so mad that I did not even notice it was my birthday but Max remembered he bought my present with my money and he jumped on it all day to make sure it was safe. I said sorry and made him my best friend again and we jumped until dinner. Then Max said his birthday was next week and I had already spent all his money on that fence. So on his birthday I tied a giant bow on the fence and told him it was his present. So tell me what would your best friend and bye with your money.",
+   "seed": 1005,
+   "gen_s": 356.9,
+   "rtf": 6.07,
+   "tempo": 0.92,
+   "duration": 64.98,
+   "faults": [
+    "sentences run together: 'dollars. On' at 9.94 s, pause 0 ms (min 30)",
+    "sentences run together: 'yard. So' at 30.63 s, pause 0 ms (min 30)",
+    "sentences run together: 'remembered. He' at 43.44 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 59.74,
+   "wps": 4.29,
+   "wer": 0.0,
+   "gap": 0.52,
+   "runon": [
+    "my own yard. So I",
+    "but Max remembered. He bought",
+    "was his present. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.8999999999999999,
+   "heard": "In this town, your best friend is allowed to spend your money. Call someone your best friend, and boom, they can buy anything with your money. My best friend Max and I had each saved $500. On Saturday, Max spent all of my money on a giant trampoline in my yard. He jumped on it all day and he never asked me. So I spent all of Max's money on a tall fence around my whole yard to keep him out. But I dropped the only key to the gate, and Max picked it up. He went into the yard, locked the gate, and kept on jumping. Now I had to beg Max to let me into my own yard. So I told him he was not my best friend anymore. Max looked sad and pulled a card out of his pocket. The card said, happy birthday from your best friend Max. I was so mad that I did not even notice it was my birthday, but Max remembered he bought my present with my money and he jumped on it all day to make sure it was safe. I said sorry and made him my best friend again. And we jumped until dinner, then Max said his birthday was next week and I had already spent all his money on that fence. So on his birthday, I tied a giant bow on the fence and told him it was his present. So tell me, what would your best friend buy with your money?",
+   "seed": 1006,
+   "gen_s": 523.4,
+   "rtf": 8.76,
+   "tempo": 0.92,
+   "duration": 65.97,
+   "faults": [
+    "sentences run together: 'remembered. He' at 42.76 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 58.246,
+   "wps": 4.4,
+   "wer": 0.004,
+   "gap": 0.7,
+   "runon": [
+    "but Max remembered. He bought"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.33999999999999997,
+   "heard": "In this town, your best friend is allowed to spend your money. Call someone, your best friend, and boom, they can buy anything with your money. My best friend Max and I had each saved $500. On Saturday, Max spent all of my money on a giant trampoline in my yard. He jumped on it all day, and he never asked me. So I spent all of Max's money on a tall fence around my whole yard to keep him out. But I dropped the only key to the gate, and Max picked it up. He went into the yard, locked the gate, and kept on jumping. Now I had to beg Max to let me into my own yard. card. So I told him he was not my best friend anymore. Max looked sad and pulled a card out of his pocket. The card said, happy birthday from your best friend Max. I was so mad that I did not even notice it was my birthday. But Max remembered he bought my present with my money and he jumped on it all day to make sure it was safe. I said sorry and made him my best friend again. And we jumped until dinner. Then Max said his birthday was next week. And I had already spent all his money on that fence. So on his birthday, I tied a giant bow on the fence and told him it was his present. So tell me, what would your best friend buy with your money?",
+   "seed": 1007,
+   "gen_s": 289.7,
+   "rtf": 4.97,
+   "tempo": 0.92,
+   "duration": 64.34,
+   "faults": [
+    "sentences run together: 'remembered. He' at 43.13 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 56.938,
+   "wps": 4.5,
+   "wer": 0.008,
+   "gap": 0.8,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [
+    "fast"
+   ],
+   "score": 1.08,
+   "heard": "In this town, your best friend is allowed to spend your money. Call someone your best friend, and boom, they can buy anything with your money? My best friend Max and I had each saved $500. On Saturday, Max spent all of my money on a giant trampoline in my yard. He jumped on it all day, and he never asked me. So I spent all of Max's money on a tall fence around my whole yard to keep him out. But I dropped the only key to the gate, and Max picked it up. He went into the yard, locked the gate, and kept on jumping. Now I had to beg Max to let me into my own yard. card. So I told him he was not my best friend anymore. Max looked sad and pulled a card out of his pocket. The card said, happy birthday from your best friend Max. I was so mad that I did not even notice it was my birthday. But Max remembered, he bought my present with my money and he jumped on it all day to make sure it was safe. I said sorry and made him my best friend again. And we jumped until dinner. Then Max said his birthday was next week and I had already spent all his money on that fence. So on his birthday I tied a giant bow on the fence and told him it was his present. So tell me, what would your best friend bye with your money.",
+   "seed": 1008,
+   "gen_s": 421.1,
+   "rtf": 7.4,
+   "tempo": 0.92,
+   "duration": 62.92,
+   "faults": [],
+   "clean": false
+  },
+  {
+   "dur": 58.671,
+   "wps": 4.36,
+   "wer": 0.004,
+   "gap": 0.64,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.04,
+   "heard": "In this town, your best friend is allowed to spend your money. Call someone your best friend, and boom, they can buy anything with your money. My best friend Max and I had each saved $500. On Saturday, Max spent all of my money on a giant trampoline in my yard. He jumped on it all day, and he never asked me. So I spent all of Max's money on a tall fence around my whole yard to keep him out, but I dropped the only key to the gate, and Max picked it up. He went into the yard, locked the gate, and kept on jumping. Now I had to beg Max to let me into my own yard. card. So I told him he was not my best friend anymore. Max looked sad and pulled a card out of his pocket. The card said, happy birthday from your best friend Max. I was so mad that I did not even notice it was my birthday. But Max remembered, he bought my present with my money and he jumped on it all day to make sure it was safe. I said sorry and made him my best friend again and we jumped until dinner. Then Max said his birthday was next week and I had already spent all his money on that fence. So on his birthday, I tied a giant bow on the fence and told him it was his present. So tell me, what would your best friend buy with your money?",
+   "seed": 1009,
+   "gen_s": 594.7,
+   "rtf": 10.14,
+   "tempo": 0.92,
+   "duration": 64.81,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 57.34,
+   "wps": 4.46,
+   "wer": 0.004,
+   "gap": 0.52,
+   "runon": [
+    "spend your money. Call someone",
+    "with your money. My best",
+    "five hundred dollars. On Saturday,",
+    "in my yard. He jumped",
+    "never asked me. So I",
+    "keep him out. But I",
+    "picked it up. He went",
+    "kept on jumping. Now I",
+    "but Max remembered. He bought"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "fast"
+   ],
+   "score": 3.7399999999999998,
+   "heard": "In this town your best friend is allowed to spend your money call someone your best friend and boom they can buy anything with your money My best friend max and I had each saved $500 on Saturday max spent all of my money on a giant trampoline in my yard He jumped on it all day, and he never asked me So I spent all of max's money on a tall fence around my whole yard to keep him out But I dropped the only key to the gate and max picked it up He went into the yard locked the gate and kept on jumping now I had to beg max to let me into my own yard card, so I told him he was not my best friend anymore. Max looked sad and pulled a card out of his pocket. The card said, happy birthday from your best friend Max. I was so mad that I did not even notice it was my birthday, but Max remembered he bought my present with my money and he jumped on it all day to make sure it was safe. I said sorry and made him my best friend again. And we jumped until dinner. Then Max said his birthday was next week and I had already spent all his money on that fence. So on his birthday I tied a giant bow on the fence and told him it was his present. So tell me what would your best friend buy with your money?",
+   "seed": 1010,
+   "gen_s": 460.6,
+   "rtf": 8.03,
+   "tempo": 0.92,
+   "duration": 63.36,
+   "faults": [
+    "sentences run together: 'dollars. On' at 9.26 s, pause 0 ms (min 30)",
+    "sentences run together: 'yard. He' at 13.2 s, pause 0 ms (min 30)",
+    "sentences run together: 'jumping. Now' at 26.0 s, pause 20 ms (min 30)",
+    "sentences run together: 'remembered. He' at 41.96 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 62.419,
+   "wps": 4.1,
+   "wer": 0.004,
+   "gap": 0.82,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.04,
+   "heard": "In this town, your best friend is allowed to spend your money. Call someone your best friend, and boom, they can buy anything with your money. My best friend Max and I had each saved $500. On Saturday, Max spent all of my money on a giant trampoline in my yard. He jumped on it all day, and he never asked me. So I spent all of Max's money on a tall fence around my whole yard to keep him out. But I dropped the only key to the gate, and Max picked it up. He went into the yard, locked the gate, and kept on jumping. jumping. Now I had to beg Max to let me into my own yard, so I told him he was not my best friend anymore. Max looked sad and pulled a card out of his pocket. The card said, Happy Birthday from your best friend Max. I was so mad that I did not even notice it was my birthday, but Max remembered. He bought my present with my money, and he jumped on it all day to make sure it was safe. I said sorry and made him my best friend again. And we jumped until dinner. Then Max said his birthday was next week. And I had already spent all his money on that fence. So on his birthday, I tied a giant bow on the fence and told him it was his present. So tell me, what would your best friend buy with your money?",
+   "seed": 1011,
+   "gen_s": 509.8,
+   "rtf": 8.17,
+   "tempo": 0.92,
+   "duration": 68.88,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 57.072,
+   "wps": 4.49,
+   "wer": 0.02,
+   "gap": 0.8,
+   "runon": [
+    "five hundred dollars. On Saturday,"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "fast"
+   ],
+   "score": 1.5,
+   "heard": "In this town, your best friend is allowed to spend your money. Call someone your best friend, and boom, they can buy anything with your money. My best friend Max and I had each saved $500 on Saturday. Max spent all of my money on a giant trampoline in my yard. He jumped on it all day, and he never asked me. So I spent all of Max's money on a tall fence around my whole yard to keep him out, but I dropped the only key to the gate and Max picked it up. He went into the yard, locked the gate, and kept on jumping. Now I had to beg Max to let me into my own yard, card, so I told him he was not my best friend anymore. Max looked sad and pulled a card out of his pocket. The card said happy birthday from your best friend Max. I was so mad that I did not even notice it was my birthday, but Max remembered. He bought my present with my money and he jumped on it all day to make sure it was safe. I said sorry and made him my best friend again, and we jumped until dinner. Then Max said his birthday was next week and I had already spent all his money on that fence. So on his birthday, I tied a giant bow on the fence and told him it was his present. So tell me what would your best friend buy with your money? Thank you very much.",
+   "seed": 1012,
+   "gen_s": 484.6,
+   "rtf": 8.49,
+   "tempo": 0.92,
+   "duration": 63.07,
+   "faults": [
+    "sentences run together: 'dollars. On' at 9.83 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 59.537,
+   "wps": 4.3,
+   "wer": 0.012,
+   "gap": 0.9,
+   "runon": [
+    "never asked me. So I",
+    "but Max remembered. He bought"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.72,
+   "heard": "In this town, your best friend is allowed to spend your money, call someone your best friend, and boom, they can buy anything with your money. My best friend Max and I had each save $500. On Saturday, Max spent all of my money on a giant trampoline in my yard. He jumped on it all day, and he never asked me, so I spent all of Max's money on a tall fence around my whole yard to keep him out. But I dropped the only key to the gate, and Max picked it up. He went into the yard, locked the gate, and kept on jumping. jumping. Now I had to beg Max to let me into my own yard, so I told him he was not my best friend anymore. Max looked sad and pulled a card out of his pocket. The card said, Happy Birthday from your best friend Max. I was so mad that I did not even notice it was my birthday, but Max remembered he bought my present with my money, and he jumped on it all day to make sure it was safe. I said sorry and made him my best friend again, and we jumped until dinner. Then Max said his birthday was next week, and I had already spent all his money on that fence. fence, so on his birthday, I tied a giant bow on the fence and told him it was his present. So tell me, what would your best friend buy with your money?",
+   "seed": 1013,
+   "gen_s": 350.7,
+   "rtf": 5.89,
+   "tempo": 0.92,
+   "duration": 65.75,
+   "faults": [
+    "sentences run together: 'remembered. He' at 43.85 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 60.127,
+   "wps": 4.26,
+   "wer": 0.004,
+   "gap": 0.78,
+   "runon": [
+    "five hundred dollars. On Saturday,",
+    "but Max remembered. He bought"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.64,
+   "heard": "In this town, your best friend is allowed to spend your money. Call someone your best friend and boom, they can buy anything with your money. My best friend Max and I had each saved $500 on Saturday. Max spent all of my money on a giant trampoline in my yard. He jumped on it all day and he never asked me. So I spent all of Max's money on a tall fence around my whole yard to keep him out. But I dropped the only key to the gate and Max picked it up. He went into the yard, locked the gate and kept on jumping. Now I had to beg Max to let me into my own yard. card. So I told him he was not my best friend anymore. Max looked sad and pulled a card out of his pocket. The card said, happy birthday from your best friend Max. I was so mad that I did not even notice it was my birthday, but Max remembered he bought my present with my money and he jumped on it all day to make sure it was safe. I said sorry and made him my best friend again, and we jumped until dinner. Then Max said his birthday was next week and I had already spent all his money on that fence. So on his birthday I tied a giant bow on the fence and told him it was his present. So tell me, what would your best friend buy with your money?",
+   "seed": 1014,
+   "gen_s": 483.0,
+   "rtf": 8.03,
+   "tempo": 0.92,
+   "duration": 66.39,
+   "faults": [
+    "sentences run together: 'dollars. On' at 9.76 s, pause 0 ms (min 30)",
+    "sentences run together: 'remembered. He' at 44.52 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 61.95,
+   "wps": 4.13,
+   "wer": 0.004,
+   "gap": 0.76,
+   "runon": [
+    "on that fence. So on"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.33999999999999997,
+   "heard": "In this town, your best friend is allowed to spend your money. Call someone your best friend, and boom, they can buy anything with your money. My best friend Max and I had each saved $500. On Saturday, Max spent all of my money on a giant trampoline in my yard. He jumped on it all day, and he never asked me. So I spent all of Max's money on a tall fence around my whole yard to keep him out. But I dropped the only key to the gate, and Max picked it up. He went into the yard, locked the gate, and kept on jumping. jumping. Now I had to beg Max to let me into my own yard, so I told him he was not my best friend anymore. Max looked sad and pulled a card out of his pocket. The card said, Happy Birthday from your best friend Max. I was so mad that I did not even notice it was my birthday, but Max remembered. He bought my present with my money, and he jumped on it all day to make sure it was safe. I said sorry, and made him my best friend again, and we jumped until dinner. Then Max said his birthday was next week, and I had already spent all his money on that fence. So, on his birthday, I tied a giant bow on the fence and told him it was his present. So, tell me, what would your best friend buy with your money?",
+   "seed": 1015,
+   "gen_s": 520.8,
+   "rtf": 8.41,
+   "tempo": 0.92,
+   "duration": 68.37,
+   "faults": [
+    "hard pause inside a sentence: 'So on' at 60.2 s, 320 ms"
+   ],
+   "clean": false
+  }
+ ],
+ "kept": 1009,
+ "tempo": 0.92,
+ "duration": 64.81,
+ "wps_overall": 3.95,
+ "flagged": []
+}
