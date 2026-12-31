@@ -466,7 +466,7 @@
    "idea": "Show a weekday budget line holding steady, then the weekend line exploding into food, drinks, rides, and plans. The payoff is that many budgets fail because one or two social days absorb the savings built all week.",
    "hook": "Most budgets don’t die on Monday.",
    "subarea": "budgeting and spending",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:47:26+00:00",
    "source": {
     "provider": "openai",
@@ -479,6 +479,16 @@
      "at": "2026-12-19T07:47:26+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074726"
+    },
+    {
+     "at": "2026-12-31T04:12:36+00:00",
+     "status": "reserved",
+     "note": "taken for production (kind fallback: none unused)"
+    },
+    {
+     "at": "2026-12-31T04:20:28+00:00",
+     "status": "in_production",
+     "note": "video thursday-night"
     }
    ]
   },
@@ -1555,7 +1565,7 @@
    "idea": "A pawn figure climbs a long staircase that looks identical step after step, with no finish line in sight. The payoff is that most goals fail not at the start, but in the long middle when nothing feels dramatic and the only move is to keep going.",
    "hook": "This part is where people quit.",
    "subarea": "Motivation: consistency",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-20T04:37:21+00:00",
    "source": {
     "provider": "openai",
@@ -1568,6 +1578,16 @@
      "at": "2026-12-20T04:37:21+00:00",
      "status": "unused",
      "note": "added from batch b-20261220-043721"
+    },
+    {
+     "at": "2026-12-31T04:12:03+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T04:12:03+00:00",
+     "status": "rejected",
+     "note": "repeats twenty-three-marks (quitting in the long boring middle, 'week four feels like failing', 'let it be boring' push)"
     }
    ]
   },
