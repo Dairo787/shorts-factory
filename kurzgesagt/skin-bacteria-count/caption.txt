@@ -1,0 +1,12 @@
+Your skin is crowded with bacteria, unevenly, and partly out of sight. How many, and is that a lot?
+
+Sources:
+Sender R, Fuchs S, Milo R. "Revised Estimates for the Number of Human and Bacteria Cells in the Body." PLoS Biology 14(8): e1002533 (2016): skin area 1.8 m², skin surface density under 10^11 bacteria per m², skin total about 10^11 as an upper bound; about 3.8 × 10^13 bacteria in the colon. https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002533
+Grice EA, Segre JA. "The skin microbiome." Nature Reviews Microbiology 9: 244-253 (2011): 1.8 m² of skin; oily, moist and dry sites; dry sites the most diverse. https://pmc.ncbi.nlm.nih.gov/articles/PMC3535073/
+Reichel M, Heisig P, Kampf G. "Identification of variables for aerobic bacterial density at clinically relevant skin sites." Journal of Hospital Infection 78(1): 5-10 (2011): density higher on oily and wet sites; forehead mean 3.69 vs lumbar 2.35 log10 colonies per cm² (180 people). https://pubmed.ncbi.nlm.nih.gov/21439679/
+Grice EA et al. "Topographical and temporal diversity of the human skin microbiome." Science 324: 1190-1192 (2009): 20 skin sites; the forearm the most varied, 44 kinds (median OTUs). https://pmc.ncbi.nlm.nih.gov/articles/PMC2805064/
+NHGRI news release, "Study Finds Unexpected Bacterial Diversity on Human Skin" (28 May 2009). https://www.genome.gov/27532034/2009-release-study-finds-unexpected-bacterial-diversity-on-human-skin
+Gallo RL. "Human Skin Is the Largest Epithelial Surface for Interaction with Microbes." Journal of Investigative Dermatology 137(6): 1213-1214 (2017): about 5 million hair follicles; many skin microbes live in them; counting follicle and gland walls, at least 30 m². https://pmc.ncbi.nlm.nih.gov/articles/PMC5814118/
+Under 10 million per cm²: 10^11 per m² divided by 10,000 cm² per m².
+About twenty times: 10^3.69 / 10^2.35 = about 4,900 / 220 = 21.9 (typical swab culture counts, not all bacteria).
+Under one percent: 10^11 / 3.8 × 10^13 = 0.26% (0.47% with the strict 1.8 × 10^11). This is the surface count; an older estimate of about 10^12 for the skin would give about 2.6%.

@@ -664,7 +664,7 @@
    "idea": "Map the skin as a landscape filled with microscopic life and show where those microbes cluster. The payoff is that your skin is not sterile armor but a crowded ecosystem with real numbers.",
    "hook": "What is living on your skin right now?",
    "subarea": "Human body / how it works",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -677,6 +677,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2026-12-31T10:04:16+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T10:19:43+00:00",
+     "status": "in_production",
+     "note": "video skin-bacteria-count"
     }
    ]
   },

@@ -1361,3 +1361,5 @@
 {"at": "2026-12-31T10:03:04+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0117 \"The Second Handshake\" -> reserved", "topic": "dan-koe-0117"}
 {"at": "2026-12-31T10:14:55+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0116 \"Two Lunch Boxes\" -> in_production", "topic": "dan-koe-0116"}
 {"at": "2026-12-31T10:14:55+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0117 \"The Second Handshake\" -> in_production", "topic": "dan-koe-0117"}
+{"at": "2026-12-31T10:04:16+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0019 \"How Many Bacteria Live On Your Skin?\" -> reserved", "topic": "kurzgesagt-0019"}
+{"at": "2026-12-31T10:19:43+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0019 \"How Many Bacteria Live On Your Skin?\" -> in_production", "topic": "kurzgesagt-0019"}
