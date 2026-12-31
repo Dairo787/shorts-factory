@@ -2010,7 +2010,7 @@
    "idea": "The alarm starts ringing while the school is completely empty, and the principal insists nobody has entered.",
    "hook": "In this town, The School Alarm Rings Whenever Someone Unknown Enters.",
    "subarea": "mystery and unexpected situations",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -2021,6 +2021,16 @@
      "at": "2026-12-24T15:26:47+00:00",
      "status": "unused",
      "note": "added from batch owner-2026-12-24"
+    },
+    {
+     "at": "2026-12-31T12:08:11+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T12:08:16+00:00",
+     "status": "rejected",
+     "note": "repeats stranger-alarm (school alarm rings for strangers/unknown people)"
     }
    ]
   },
@@ -2157,7 +2167,7 @@
    "idea": "It stings when a friend spends your money without asking. Max uses my savings to buy a giant trampoline, so I spend his savings on a fence around it. He buys the gate key with his last coin, and I have to ask him to let me into my own yard.",
    "hook": "In this town, your best friend is allowed to spend your money.",
    "subarea": "friendship",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-29T09:57:59+00:00",
    "source": {
     "provider": "openai",
@@ -2170,6 +2180,16 @@
      "at": "2026-12-29T09:57:59+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095759"
+    },
+    {
+     "at": "2026-12-31T12:08:16+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T12:23:17+00:00",
+     "status": "in_production",
+     "note": "video friend-money"
     }
    ]
   },
