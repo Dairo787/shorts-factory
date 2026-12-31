@@ -1,0 +1,82 @@
+{
+ "sha": "ebdd94ae080353a7",
+ "lines": [
+  {
+   "line": "What if you never slept again?",
+   "ok": true,
+   "url": "https://www.frontiersin.org/articles/10.3389/fpsyt.2018.00303/full",
+   "quote": "Symptoms rapidly developed after one night without sleep, progressing in an almost fixed time-dependent way",
+   "why": "Question, no factual claim; the page covers what happens as time awake grows."
+  },
+  {
+   "line": "After one full day awake, you could be as impaired as a drunk driver.",
+   "ok": true,
+   "url": "https://archive.cdc.gov/www_cdc_gov/niosh/emres/longhourstraining/impaired.html",
+   "quote": "Being awake for 24 hours is similar to having a BAC of 0.10%",
+   "why": "NIOSH puts 24 h awake above the US drunk driving level of 0.08. Caveat: Williamson and Feyer found not every performance test was affected, so 'could' is needed."
+  },
+  {
+   "line": "The alarm center of your brain could start to overreact.",
+   "ok": true,
+   "url": "https://www.sciencedaily.com/releases/2007/10/071022124729.htm",
+   "quote": "goes into overdrive on no sleep",
+   "why": "The page names the amygdala as the region that alerts the body to danger; hyperactive to negative images after 35 h awake (26 people). Null amygdala results found were for partial or natural short sleep, not a full night without sleep."
+  },
+  {
+   "line": "Within two days, what you see could start to warp.",
+   "ok": true,
+   "url": "https://www.frontiersin.org/articles/10.3389/fpsyt.2018.00303/full",
+   "quote": "Perceptual distortions, anxiety, irritability, depersonalization, and temporal disorientation started within 24–48 h of sleep loss",
+   "why": "Review of 21 studies; visual distortions of size, shape and movement were the most consistent change."
+  },
+  {
+   "line": "By the third day, you could see things that are not there.",
+   "ok": true,
+   "url": "https://www.frontiersin.org/articles/10.3389/fpsyt.2018.00303/full",
+   "quote": "By the third day without sleep, hallucinations in all three sensory modalities were reported",
+   "why": "The review includes visual hallucinations; complex ones after 48-90 h. Not everyone gets them, so 'could' is needed."
+  },
+  {
+   "line": "Your body could also struggle to fight off common infections.",
+   "ok": true,
+   "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects",
+   "quote": "if you're sleep deficient, you may have trouble fighting common infections",
+   "why": "Matches the sentence. The page speaks of ongoing sleep deficiency; direct infection evidence is mostly from habitual short sleep, not days of total sleep loss."
+  },
+  {
+   "line": "But your brain could sneak in tiny sleeps you cannot control.",
+   "ok": true,
+   "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects",
+   "quote": "You can't control microsleep, and you might not be aware of it",
+   "why": "The page defines microsleep as brief moments of sleep when you are normally awake and says lack of sleep may lead to it."
+  },
+  {
+   "line": "Each one might last only a few seconds.",
+   "ok": true,
+   "url": "https://www.sleepfoundation.org/how-sleep-works/microsleep",
+   "quote": "Microsleep can last a few seconds",
+   "why": "Same page gives an upper limit of 15 seconds, so 'might last only a few seconds' is fair."
+  },
+  {
+   "line": "Your eyes could even stay open.",
+   "ok": true,
+   "url": "https://www.sleepfoundation.org/how-sleep-works/microsleep",
+   "quote": "microsleep can also happen with eyes open",
+   "why": "Closing the eyes is more common, but the page says open eyes are possible."
+  },
+  {
+   "line": "On a highway, your car could cover a football field in that time.",
+   "ok": true,
+   "url": "https://www.in.gov/cji/traffic-safety/drowsy-driving/",
+   "quote": "at 55 miles per hour, you’ve traveled more than 100 yards down the road while asleep",
+   "why": "The page says this for a microsleep of four or five seconds. Own arithmetic: 100 yards takes 3.7 s at 55 mph and 3.1 s at 65 mph, so it fits a few seconds at highway speed."
+  },
+  {
+   "line": "And you might not even notice you were asleep.",
+   "ok": true,
+   "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects",
+   "quote": "You may have slept through part of the lecture and not realized it",
+   "why": "The page also says you might not be aware of microsleep, with a driving example."
+  }
+ ]
+}

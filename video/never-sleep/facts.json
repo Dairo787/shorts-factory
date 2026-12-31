@@ -1,0 +1,82 @@
+{
+ "sha": "16b218961b2d8489",
+ "lines": [
+  {
+   "line": "What if you never slept again?",
+   "ok": true,
+   "url": "https://www.frontiersin.org/articles/10.3389/fpsyt.2018.00303/full",
+   "quote": "Symptoms rapidly developed after one night without sleep, progressing in an almost fixed time-dependent way",
+   "why": "Question, no factual claim; the page covers what happens as time awake grows."
+  },
+  {
+   "line": "After one full day awake, your reactions could be as impaired as a drunk driver's.",
+   "ok": true,
+   "url": "https://www.sleepfoundation.org/drowsy-driving",
+   "quote": "24 hours of sleep deprivation roughly equating to a blood alcohol content (BAC) of 0.10%",
+   "why": "The page adds that this impairment slows reaction time; 0.10% is above the US limit of 0.08 (NIOSH says the same). A search summary of Williamson and Feyer reports simple reaction time among the tests hit by sleep loss. Rough equivalence, so 'could' is needed."
+  },
+  {
+   "line": "The alarm center of your brain could begin overreacting.",
+   "ok": true,
+   "url": "https://www.sciencedaily.com/releases/2007/10/071022124729.htm",
+   "quote": "goes into overdrive on no sleep",
+   "why": "The page names the amygdala as the region that alerts the body to danger; hyperactive to negative images after 35 h awake (26 people). A null amygdala result found was for partial sleep loss, seen only in a search summary."
+  },
+  {
+   "line": "Within two days, the room around you could appear warped.",
+   "ok": true,
+   "url": "https://www.frontiersin.org/articles/10.3389/fpsyt.2018.00303/full",
+   "quote": "After one night without sleep, the progression starts with visual distortions (depth, size, and shape)",
+   "why": "Same review gives the room appearing larger as an example and dates perceptual distortions to 24-48 h. Distortions were intermittent, so 'could appear' is needed."
+  },
+  {
+   "line": "By the third day, you could see things that do not actually exist.",
+   "ok": true,
+   "url": "https://www.frontiersin.org/articles/10.3389/fpsyt.2018.00303/full",
+   "quote": "By the third day without sleep, hallucinations in all three sensory modalities were reported",
+   "why": "Vision is one of the three. The review also describes the sudden appearance of animals, people or objects 'which were not really there', the same meaning as 'do not actually exist'. Not everyone gets them, so 'could' is needed."
+  },
+  {
+   "line": "Your body could also struggle against common infections.",
+   "ok": true,
+   "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects",
+   "quote": "if you're sleep deficient, you may have trouble fighting common infections",
+   "why": "Same meaning as the sentence. The page speaks of ongoing sleep deficiency; direct infection evidence is mostly from habitual short sleep, not days of total sleep loss."
+  },
+  {
+   "line": "But your brain could sneak in tiny, uncontrollable sleeps.",
+   "ok": true,
+   "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects",
+   "quote": "You can't control microsleep, and you might not be aware of it",
+   "why": "The page defines microsleep as brief moments of sleep when you are normally awake and says lack of sleep may lead to it. 'Uncontrollable' says the same as the page."
+  },
+  {
+   "line": "Each one might last only a few seconds.",
+   "ok": true,
+   "url": "https://www.sleepfoundation.org/how-sleep-works/microsleep",
+   "quote": "Microsleep can last a few seconds",
+   "why": "Same page gives an upper limit of 15 seconds, so 'might last only a few seconds' is fair."
+  },
+  {
+   "line": "Your eyes could even remain open.",
+   "ok": true,
+   "url": "https://www.sleepfoundation.org/how-sleep-works/microsleep",
+   "quote": "keep their eyes open and continue to look awake",
+   "why": "The page says this of a person during microsleep. Closing the eyes is more common, so 'could even' is needed."
+  },
+  {
+   "line": "On a highway, your car could cover an entire football field in that time.",
+   "ok": true,
+   "url": "https://www.in.gov/cji/traffic-safety/drowsy-driving/",
+   "quote": "at 55 miles per hour, you’ve traveled more than 100 yards down the road while asleep",
+   "why": "The page says this for a microsleep of four or five seconds. Own arithmetic: the 100 yard field takes 3.7 s at 55 mph and 3.1 s at 65 mph; with both end zones (120 yards) 4.5 s and 3.8 s. 'Entire' holds either way for a few seconds."
+  },
+  {
+   "line": "And you might never realize you were asleep.",
+   "ok": true,
+   "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects",
+   "quote": "You may have slept through part of the lecture and not realized it",
+   "why": "Describes someone who still does not know afterwards, which is what 'might never realize' claims. Wikipedia's Microsleep page agrees: people often remain unaware and believe they were awake the whole time. Some do notice, so 'might' is needed."
+  }
+ ]
+}
