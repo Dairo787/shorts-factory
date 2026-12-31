@@ -122,13 +122,13 @@ def s03(n):   # everybody comes to look at the red car
 
 
 def s04(n):   # the same square: the van will not go, and they laugh
-    square(); yaw = math.radians(4); place('van', lambda: bread_van(sign=True), (1.05, .60, 0), yaw)
-    smoke((2.05, -.35, 2.30), 30, 5, (.22, .22, .23), .09, (.0, -.1, .55))
+    square(); yaw = math.radians(4); place('van', lambda: bread_van(sign=True), (.70, .60, 0), yaw)
+    smoke((1.70, -.35, 2.30), 30, 5, (.22, .22, .23), .09, (.0, -.1, .55))
     m = who('ben'); a, b = who('f1'), who('f2'); L = V((-.8, -3.2, 2.8))
-    ym = math.radians(4); act(m, n, lambda f: stand(-1.36, .05, 0, ym, ahead=.30, lean=.46, hip=.12, round=.20, head=(.05, -.55, 0), hands={'L': (-.90, .26, 1.12, 1), 'R': (-.90, -.16, 1.12, 1)}, elbow={'L': .6, 'R': .6}), L, k=2.6)
+    ym = math.radians(4); act(m, n, lambda f: stand(-1.71, .05, 0, ym, ahead=.30, lean=.46, hip=.12, round=.20, head=(.05, -.55, 0), hands={'L': (-1.25, .24, 1.12, 1), 'R': (-1.25, -.18, 1.12, 1)}, elbow={'L': .6, 'R': .6}), L, k=2.6)
     # two on the right: one points and leans back laughing, one is doubled over
-    ya = math.radians(196); act(a, n, lambda f: stand(.98, -1.40, 0, ya, wide=.09, lean=-.20, round=-.12, head=(-.50, -.30, .12), hands={'R': toward(.98, -1.40, ya, -1, (-1.5, .2, 1.25), 1.66), 'L': pt(.98, -1.40, ya, .16, .02, .92)}, elbow={'L': .9}), L, k=2.5)
-    yb = math.radians(232); act(b, n, lambda f: stand(1.62, -.65, 0, yb, wide=.10, hip=.10, lean=.42, round=.36, head=(-.10, -.25, .20), hands={'R': toward(1.62, -.65, yb, -1, (-1.5, .2, 1.1), 1.80), 'L': pt(1.62, -.65, yb, .22, .16, .80)}, elbow={'L': .8}), L, k=2.5)
+    ya = math.radians(196); act(a, n, lambda f: stand(1.30, -1.40, 0, ya, wide=.09, lean=-.20, round=-.12, head=(-.50, -.30, .12), hands={'R': toward(1.30, -1.40, ya, -1, (-1.8, .2, 1.25), 1.66), 'L': pt(1.30, -1.40, ya, .16, .02, .92)}, elbow={'L': .9}), L, k=2.5)
+    yb = math.radians(232); act(b, n, lambda f: stand(1.92, -.55, 0, yb, wide=.10, hip=.10, lean=.42, round=.36, head=(-.10, -.25, .20), hands={'R': toward(1.92, -.55, yb, -1, (-1.8, .2, 1.1), 1.80), 'L': pt(1.92, -.55, yb, .22, .16, .80)}, elbow={'L': .8}), L, k=2.5)
     key_light((-3.0, -4.0, 3.4), 260); fill_light((4.0, -3.0, 2.4), 110)
     square_cam(n); finish(.4, .35)
 
