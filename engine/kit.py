@@ -242,7 +242,6 @@ class Person:
                 a = a0 * (1 - i / 11); k = 1.03 + .13 * snowy * (1 - (a / a0) ** 3); q = r * k
                 R.append([c + (V((1.04 * 1.10 * q * math.sin(a) ** .8 * math.cos(2 * math.pi * j / 32) + r * .09, 1.10 * q * math.sin(a) ** .8 * math.sin(2 * math.pi * j / 32), r * .32 + r * .74 * (k + .02) * math.cos(a) ** .8)) if hat else V((q * math.sin(a) * math.cos(2 * math.pi * j / 32), q * math.sin(a) * math.sin(2 * math.pi * j / 32), q * math.cos(a)))) for j in range(32)])
             s.rings(R, 9, [{'head': 1}] * 12, 0, seg=32)
-            if hat: s.blob('head', c + V((1.10, 0, .455)) * r, (r * .36, r * .56, r * .055), 9, 0)
             if snowy > .5:
                 for y in (-1, 1): s.blob('sp2', V((-.004 * H, y * .066 * H, ck - .022 * H)), (.034 * H, .034 * H, .026 * H), 9, 0)
         s.hairdo(hair, hat); s.build()

@@ -112,7 +112,7 @@ def house(season='summer', lamp_on=lambda f: 1, n=1, inside=1.0, door=lambda f: 
     # door with a hinge on its left side
     dx = DOOR_X; w, h = .94, 2.08
     for x in (-1, 1): box('jamb', (.11, .14, h + .1), (dx + x * (w / 2 + .055), -.05, DECK + h / 2 + .03), trim)
-    box('lintel', (w + .34, .15, .13), (dx, -.05, DECK + h + .10), trim); hw = mat('hallw', C('8f7f5e'), .9, .07, 3, .08); [box('hallside', (.06, 2.2, 2.6), (dx + s * .72, 1.27, DECK + 1.3), hw, bevel=0) for s in (-1, 1)]; box('hallback', (1.5, .06, 2.6), (dx, 2.3, DECK + 1.3), hw, bevel=0); box('halltop', (1.5, 2.3, .06), (dx, 1.25, DECK + 2.5), hw, bevel=0); box('hallfloor', (1.5, 2.35, .05), (dx, 1.14, DECK - .02), deck[0], bevel=0); box('hallpic', (.42, .03, .52), (dx - .1, 2.25, DECK + 1.55), trim); box('hallpic2', (.34, .03, .44), (dx - .1, 2.23, DECK + 1.55), wood); lamp('halll', (dx + .2, 1.5, DECK + 2.2), 34 * inside, (1, .60, .28), .12)
+    box('lintel', (w + .34, .15, .13), (dx, -.05, DECK + h + .10), trim).visible_shadow = False; hw = mat('hallw', C('8f7f5e'), .9, .07, 3, .08); [box('hallside', (.06, 2.2, 2.6), (dx + s * .72, 1.27, DECK + 1.3), hw, bevel=0) for s in (-1, 1)]; box('hallback', (1.5, .06, 2.6), (dx, 2.3, DECK + 1.3), hw, bevel=0); box('halltop', (1.5, 2.3, .06), (dx, 1.25, DECK + 2.5), hw, bevel=0); box('hallfloor', (1.5, 2.35, .05), (dx, 1.14, DECK - .02), deck[0], bevel=0); box('hallpic', (.42, .03, .52), (dx - .1, 2.25, DECK + 1.55), trim); box('hallpic2', (.34, .03, .44), (dx - .1, 2.23, DECK + 1.55), wood); lamp('halll', (dx + .2, 1.5, DECK + 2.2), 34 * inside, (1, .60, .28), .12)
     hinge = link(bpy.data.objects.new('hinge', None)); hinge.location = (dx - w / 2, -.055, DECK + .01); parts = [box('door', (w - .01, .05, h - .01), (w / 2, 0, h / 2), wood)]
     for zz, hh in ((.42, .58), (1.10, .56)):
         for xx in (.25, .69): parts.append(box('panel', (.34, .03, hh), (xx, -.022, zz), wood, bevel=.014))
@@ -124,7 +124,7 @@ def house(season='summer', lamp_on=lambda f: 1, n=1, inside=1.0, door=lambda f: 
     # the porch lamp: arm, cap, bulb
     x, y, z = LAMP; box('plate', (.10, .03, .24), (x, -.05, z + .04), iron); box('arm', (.022, .26, .022), (x, -.17, z + .14), iron); lathe('shade', [(.022, .15), (.03, .13), (.05, .115), (.135, .055), (.142, .045), (.128, .05), (.045, .10), (.001, .11)], iron, (x, y, z)); lathe('socket', [(.024, .11), (.024, .045)], iron, (x, y, z))
     bm = glow('bulb', (1, .62, .28), 1); bulb = lathe('bulb', [(.001 + .040 * math.sqrt(1 - (1 - u / .42) ** 2) if u < .42 else .018 + .023 * (.5 + .5 * math.cos(math.pi * (u - .42) / .42)) if u < .84 else .018, -.062 + .117 * u) for u in (.42 * (1 - math.cos(i / 14 * math.pi / 2)) if i < 14 else .42 + .58 * (i - 14) / 16 for i in range(31))], bm, (x, y, z)); bulb.visible_shadow = False
-    L = lamp('porch', (x, y, z - .01), 1, (1, .60, .26), .045)
+    L = lamp('porch', (x, y, z - .01), 1, (1, .60, .26), .085)   # wide enough that the shade throws no hard oval on the ceiling
     for f in range(0, n + 2):
         k = lamp_on(f); L.data.energy = power * k; L.data.keyframe_insert('energy', frame=f); e = bm.node_tree.nodes['Emission'].inputs[1]; e.default_value = .02 + 26 * k; e.keyframe_insert('default_value', frame=f)
     # path, garden, street
