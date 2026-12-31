@@ -1,1 +1,1 @@
-{"note": "fourth look before the clip", "story": "porchlight", "parts": ["s01:20,60:360:16", "s14:60,165:360:16", "s06:10,60:360:16 s10:13:360:16", "s11:50,100:360:16", "s12:30,90:360:16", "s03:50:360:16 s05:14:360:16"]}
+{"note": "approval clip in final quality", "story": "porchlight", "full": "1080:24", "only": ["s01", "s02", "s03", "s11"], "chunk": 14, "cut": "clip:s01,s02,s03,s11"}

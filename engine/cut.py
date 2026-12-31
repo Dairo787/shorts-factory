@@ -87,7 +87,7 @@ def mix():
             x = x[:int(c.get('len', 3) * SR)].copy(); x *= 10 ** (c['db'] / 20) / (np.abs(x).max() + 1e-9); k = min(len(x) // 3, int(.03 * SR)); x[-k:] *= np.linspace(1, 0, k)
         i = int(t * SR); n = min(len(x), len(out) - i); p = c.get('pan', 0); log.append((round(t, 2), c['s']))
         if n > 0: out[i:i + n, 0] += x[:n] * np.sqrt((1 - p) / 2) * 1.2; out[i:i + n, 1] += x[:n] * np.sqrt((1 + p) / 2) * 1.2
-    k = int(.25 * SR); out[-k:] *= np.linspace(1, 0, k, dtype=np.float32)[:, None]; pk = np.abs(out).max(); out = np.tanh(out / .9) * .9 if pk > .9 else out; print('SOUND', len(log), 'events, peak', round(float(pk), 2)); return out
+    k = int(.25 * SR); out[-k:] *= np.linspace(1, 0, k, dtype=np.float32)[:, None]; pk = np.abs(out).max(); print('SOUND', len(log), 'events, peak before', round(float(pk), 2)); return out * (.6 / max(pk, 1e-6))   # loudest click at -4.4 dB, room for music
 
 
 if __name__ == '__main__':
