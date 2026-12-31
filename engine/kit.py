@@ -75,7 +75,7 @@ def mat(name, col, rough=.8, var=.12, scale=6, bump=.15, stretch=(1, 1, 1), spec
     s = N.new('ShaderNodeMath'); s.operation = 'MULTIPLY_ADD'; s.inputs[1].default_value = var * 3; L.new(a.outputs[0], s.inputs[0]); L.new(r.outputs[0], s.inputs[2])
     h = N.new('ShaderNodeHueSaturation'); h.inputs['Color'].default_value = (*col, 1); L.new(s.outputs[0], h.inputs['Value']); out = h.outputs[0]
     if dirt:   # big soft stains
-        d = N.new('ShaderNodeTexNoise'); d.inputs['Scale'].default_value = .9; d.inputs['Detail'].default_value = 3; L.new(t.outputs['Object'], d.inputs[0])
+        d = N.new('ShaderNodeTexNoise'); d.inputs['Scale'].default_value = 1.3; d.inputs['Detail'].default_value = 8; d.inputs['Roughness'].default_value = .68; L.new(t.outputs['Object'], d.inputs[0])
         q = N.new('ShaderNodeMapRange'); q.inputs[1].default_value = .35; q.inputs[2].default_value = .7; q.inputs[3].default_value = 1 - dirt; q.inputs[4].default_value = 1; L.new(d.outputs[0], q.inputs[0])
         x = N.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.blend_type = 'MULTIPLY'; x.inputs[0].default_value = 1; L.new(out, x.inputs[6]); L.new(q.outputs[0], x.inputs[7]); out = x.outputs[2]
     L.new(out, p.inputs['Base Color'])
@@ -96,7 +96,7 @@ def skin(name, col, body=True):
     """Puppet surface. The signature is a thin bright line on the edge that faces the lamp: it is drawn by the shader
     from the view angle and the lamp direction, with the same width in centimetres on a head and on an arm (attribute rimw)."""
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N = nt.nodes; L = nt.links; p = N['Principled BSDF']
-    p.inputs['Base Color'].default_value = (*col, 1); p.inputs['Roughness'].default_value = .62 if body else .95; p.inputs['Specular IOR Level'].default_value = .18 if body else .1
+    p.inputs['Base Color'].default_value = (*(c * (.30 if body and max(col) < .1 else 1) for c in col), 1); p.inputs['Roughness'].default_value = .62 if body else .95; p.inputs['Specular IOR Level'].default_value = .08 if body else .1
     g = N.new('ShaderNodeNewGeometry'); at = N.new('ShaderNodeAttribute'); at.attribute_name = 'rimw'
     dv = N.new('ShaderNodeVectorMath'); dv.operation = 'DOT_PRODUCT'; L.new(g.outputs['Normal'], dv.inputs[0]); L.new(g.outputs['Incoming'], dv.inputs[1])
     ab = N.new('ShaderNodeMath'); ab.operation = 'ABSOLUTE'; L.new(dv.outputs['Value'], ab.inputs[0])

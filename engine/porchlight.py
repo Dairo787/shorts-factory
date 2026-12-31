@@ -75,7 +75,7 @@ def s06(n):   # he leaves; the father keeps his hand up
     night(1.5); stars(); house('summer', lambda f: 1, n, .8, door=lambda f: math.radians(100), power=105); son = who('man'); dad = who('dad')
     w = Walk([(0, -3.2), (0, -14)], [(-20, 0), (n + 20, 5.6)], .70, porch_ground); act(son, n, lambda f: w(f, .02, .05, .25), LP, k=2.4, cool=.8, cooldir=(-1, .3, .4)); sc = suitcase(); follow(sc, hand(son, 'R'), n, lambda f: DOWN)
     act(dad, n, lambda f: stand(.34, -1.52, DECK, DOWN, wide=.07, lean=.03, round=.14, head=(.10, .12, 0), hands={'R': (-.12 + .07 * math.sin(f * .42) * (f < 50), -1.70, DECK + 1.72, track([(0, 1), (54, 1), (84, .72)], f))}, elbow={'R': .7}), LP, k=1.5, cool=.3)
-    camera([(0, (1.02, -.16, 2.16), (-.12, -5.2, 1.12), 25), (n, (.92, -.24, 2.18), (-.12, -5.2, 1.16), 25)], n, 3.2); finish(.35, .55)
+    camera([(0, (1.00, -.10, 2.16), (-.80, -5.2, 1.16), 25), (n, (.90, -.18, 2.18), (-.80, -5.2, 1.20), 25)], n, 3.2); finish(.35, .55)
 
 
 def empty(n, season, a, b):   # nobody comes; the light stays on
@@ -114,7 +114,7 @@ def s11(n):   # a small light rises: he is standing there himself
     night(1.35); on = lambda f: ease((f - 10) / 22); house('snow', lambda f: 0, n, .0001, power=1); flakes(n, 700); d = who('old', snowy=1.0); P = V((.34, -1.42, DECK)); hx = lambda f: track([(0, (.06, -1.66, DECK + .66)), (12, (.06, -1.66, DECK + .66)), (46, (-.06, -1.66, DECK + 1.30)), (n, (-.06, -1.66, DECK + 1.27))], f)
     act(d, n, lambda f: stand(P.x, P.y, P.z, DOWN - .22, wide=.075, hip=.045, lean=track([(0, .20), (46, .12)], f), round=.42, head=(track([(0, .55), (20, .50), (50, .10)], f), -.12, 0), hands={'R': (*V(hx(f)), 1), 'L': (P.x + .24, P.y - .26, DECK + .86, 1)}, elbow={'R': .5, 'L': .5}), lambda f: V(hx(f)) - V((0, .02, .17)), on, k=1.7, cool=.7, amp=1.6)
     lt = lantern(n, on, 27); follow(lt, hand(d, 'R'), n, tilt=lambda f: .05 * math.sin(f * .16)); cn = cane(); lh = hand(d, 'L'); follow(cn, lambda f: lh(1) + V((0, 0, .0)), n, lambda f: DOWN)
-    c = camera([(0, (-1.35, -5.7, .92), (.20, -1.5, 1.62), 40), (n, (-.85, -4.45, 1.12), (.18, -1.5, 1.66), 43)], n, 2.8); hl = halo('halo', (0, 0, 0), 1.3, (1, .52, .20), .3, c); follow_h = [(setattr(hl, 'location', hand(d, 'R')(f) - V((0, 0, .17))), hl.keyframe_insert('location', frame=f)) for f in range(0, n + 2)]; key(hl.active_material.node_tree.nodes['pow'].outputs[0], 'default_value', lambda f: .34 * on(f), n); finish(.4, .75)
+    c = camera([(0, (-1.35, -5.7, .92), (.20, -1.5, 1.62), 40), (n, (-.85, -4.45, 1.12), (.18, -1.5, 1.66), 43)], n, 2.8); hl = halo('halo', (0, 0, 0), 1.3, (1, .52, .20), .3, c); follow_h = [(setattr(hl, 'location', hand(d, 'R')(f) - V((0, 0, .17))), hl.keyframe_insert('location', frame=f)) for f in range(0, n + 2)]; key(hl.active_material.node_tree.nodes['pow'].outputs[0], 'default_value', lambda f: .15 * on(f), n); finish(.4, .75)
 
 
 def s12(n):   # "Not long."

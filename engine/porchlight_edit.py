@@ -7,11 +7,11 @@ FLASH = {'s01': [27], 's05': [14, 45], 's08': [46], 's10': [6, 8, 13, 16], 's13'
 SAY = lambda who, text, a, b, **k: dict(kind='say', who=who, text=text, at=(a, b), **k)
 TEXT = {
     's01': [dict(kind='count', **{'from': 1}, at=(6, 80))],
-    's04': [dict(kind='count', **{'from': 1, 'to': 3285}, until=26, at=(1, 50)), SAY('teen', 'Stop waiting up.', 54, 86), SAY('dad', "I'm not.\nIt's just a light.", 90, 128)],
+    's04': [dict(kind='count', **{'from': 1, 'to': 3285}, until=26, at=(1, 50)), SAY('teen', 'Stop waiting up.', 54, 86, dy=-46), SAY('dad', "I'm not.\nIt's just a light.", 90, 128)],
     's07a': [dict(kind='count', **{'from': 4016, 'to': 4410}, at=(1, 44))], 's07b': [dict(kind='count', **{'from': 4410, 'to': 5320}, at=(1, 44))], 's07c': [dict(kind='count', **{'from': 5320, 'to': 6204}, at=(1, 44))],
     's09': [dict(kind='count', **{'from': 6205}, at=(8, 70))],
     's11': [SAY('old', 'The bulb died.', 66, 116)],
-    's12': [SAY('man', 'How long have you\nbeen standing here?', 8, 58), SAY('old', 'Not long.', 64, 122)],
+    's12': [SAY('man', 'How long have you\nbeen standing here?', 8, 58, dy=-64), SAY('old', 'Not long.', 64, 122)],
     's14': [dict(kind='count', **{'from': 1}, at=(6, 62)), dict(kind='line', lines=[[('SOMEONE LEFT', 0)], [('A ', 0), ('LIGHT', 1), (' ON FOR YOU.', 0)]], at=(84, 170), px=92)],
 }
 

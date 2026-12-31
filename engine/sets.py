@@ -79,10 +79,10 @@ def gable(x, y, w, h, m):
 def house(season='summer', lamp_on=lambda f: 1, n=1, inside=1.0, door=lambda f: 0, power=95):
     """Small wooden house with a porch, a garden path and a street. season: summer, rain or snow."""
     snow, rain = season == 'snow', season == 'rain'; rnd = random.Random(5)
-    side = [mat(f'siding{i}', C(c), .78, .10, 3.5, .25, (.35, 1, 5), dirt=.35) for i, c in enumerate(('7f8b8a', '788583', '869290'))]
-    trim = mat('trim', C('d8ccb4'), .7, .08, 5, .12, dirt=.25); deck = [mat(f'deck{i}', C(c), .38 if rain else .72, .16, 5, .3, (8, .6, 1)) for i, c in enumerate(('6b4b33', '604430', '755339'))]
+    side = [mat(f'siding{i}', C(c), .78, .10, 3.5, .25, (.35, 1, 5), dirt=.58) for i, c in enumerate(('7f8b8a', '788583', '869290'))]
+    trim = mat('trim', C('d8ccb4'), .7, .08, 5, .12, dirt=.42); deck = [mat(f'deck{i}', C(c), .38 if rain else .72, .16, 5, .3, (8, .6, 1)) for i, c in enumerate(('6b4b33', '604430', '755339'))]
     roof = mat('roof', C('3d3a40'), .85, .2, 9, .4); stone = mat('stone', C('77736c'), .30 if rain else .85, .16, 7, .5, bscale=14); soil = mat('soil', C('2c3322'), .9, .2, 5, .5)
-    iron = mat('iron', C('1c1b1d'), .45, .05, 8, .05, metal=.6); wood = mat('doorwood', C('8a3f2a'), .5, .10, 4, .2, (6, 6, .7)); white = mat('snowm', (.80, .85, .95), .75, .03, 3, .35, bscale=30) if snow else None
+    iron = mat('iron', C('1c1b1d'), .45, .05, 8, .05, metal=.6); wood = mat('doorwood', C('8a3f2a'), .5, .10, 4, .2, (6, 6, .7), dirt=.40); white = mat('snowm', (.80, .85, .95), .75, .03, 3, .35, bscale=30) if snow else None
     # wall of overlapping boards, with a gable
     for i in range(34):
         z = .30 + i * .165; lim = lambda q: max(0, min(3.2, (5.62 - q) / .5818 * 1.0)); a, b = lim(z - .092), lim(z + .092)
@@ -123,7 +123,7 @@ def house(season='summer', lamp_on=lambda f: 1, n=1, inside=1.0, door=lambda f: 
     ch = mat('chr', C('5c4632'), .6, .1, 5, .1); box('chs', (.52, .50, .05), (-1.60, -.52, DECK + .44), ch); box('chb', (.52, .05, .62), (-1.60, -.26, DECK + .76), ch); [box('chl', (.05, .05, .44), (-1.60 + sx * .22, -.52 + sy * .21, DECK + .22), ch) for sx in (-1, 1) for sy in (-1, 1)]
     # the porch lamp: arm, cap, bulb
     x, y, z = LAMP; box('plate', (.10, .03, .24), (x, -.05, z + .04), iron); box('arm', (.022, .26, .022), (x, -.17, z + .14), iron); lathe('shade', [(.022, .15), (.03, .13), (.05, .115), (.135, .055), (.142, .045), (.128, .05), (.045, .10), (.001, .11)], iron, (x, y, z)); lathe('socket', [(.024, .11), (.024, .045)], iron, (x, y, z))
-    bm = glow('bulb', (1, .62, .28), 1); bulb = lathe('bulb', [(.001 + .040 * math.sin(math.pi * .5 * min(1, u / .42)) if u < .42 else .018 + .023 * (.5 + .5 * math.cos(math.pi * (u - .42) / .42)) if u < .84 else .018, -.062 + .117 * u - .004 * (1 - min(1, u / .42)) ** 2) for u in (i / 30 for i in range(31))], bm, (x, y, z)); bulb.visible_shadow = False
+    bm = glow('bulb', (1, .62, .28), 1); bulb = lathe('bulb', [(.001 + .040 * math.sqrt(1 - (1 - u / .42) ** 2) if u < .42 else .018 + .023 * (.5 + .5 * math.cos(math.pi * (u - .42) / .42)) if u < .84 else .018, -.062 + .117 * u) for u in (.42 * (1 - math.cos(i / 14 * math.pi / 2)) if i < 14 else .42 + .58 * (i - 14) / 16 for i in range(31))], bm, (x, y, z)); bulb.visible_shadow = False
     L = lamp('porch', (x, y, z - .01), 1, (1, .60, .26), .045)
     for f in range(0, n + 2):
         k = lamp_on(f); L.data.energy = power * k; L.data.keyframe_insert('energy', frame=f); e = bm.node_tree.nodes['Emission'].inputs[1]; e.default_value = .02 + 26 * k; e.keyframe_insert('default_value', frame=f)
@@ -167,7 +167,7 @@ def stars(n=260, seed=4):
     mesh('stars', vs, fs, glow('star', (.8, .88, 1), 1.6))
 
 
-def moon(at=(14.5, 85, 39), r=2.3):
+def moon(at=(29.3, 85, 32.5), r=2.3):
     """A quiet full moon behind the roof."""
     ball('moon', r, at, glow('moonm', (.80, .87, 1), 1.5)); return at
 
