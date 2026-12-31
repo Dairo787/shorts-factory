@@ -3,7 +3,7 @@ import ast, json, os, re, sys
 D = os.path.dirname(os.path.abspath(__file__)); LEN = ast.literal_eval(re.search(r'^LEN = (\[.*\])', open(f'{D}/porchlight.py').read(), re.M)[1]); n = dict(LEN); SRC = sys.argv[2]
 DISSOLVE = {'s07b': 12, 's07c': 12}
 WANTED = ['rain']   # no rain recording in the library yet
-FLASH = {'s01': [27], 's05': [14, 45], 's08': [46], 's10': [6, 8, 13, 16], 's13': [40], 's14': [44]}
+FLASH = {'s01': [27], 's05': [14, 45], 's08': [46], 's10': [6, 8, 13, 16], 's13a': [37], 's14': [44]}
 SAY = lambda who, text, a, b, **k: dict(kind='say', who=who, text=text, at=(a, b), **k)
 TEXT = {
     's01': [dict(kind='count', **{'from': 1}, at=(6, 80))],
@@ -30,6 +30,7 @@ def sounds():
     bed('s01', 0, n['s01'] + n['s02'] + n['s03'], 'countryside', -36, fade=.6); click('s01', 27); steps('s01', 'kid', (CON, WOOD), -17, 1.18)
     bed('s02', 0, n['s02'], 'room_tone', -44); one('s02', 9, 'cloth2', -22); one('s03', 2, 'doorOpen_1', -16); steps('s03', 'kid', (CON, WOOD), -14, 1.15); one('s03', 40, 'cloth1', -17); one('s03', 52, 'cloth3', -20); one('s03', 62, 'cloth4', -21)
     # rain
+    for q in ('s04', 's07b'): bed(q, 0, n[q], 'wind', -40, low=700)   # wet wind under the rain, so it is never dead silent
     bed('s04', 0, n['s04'], 'rain', -29, fade=.25); steps('s04', 'teen', (CON, WOOD), -15, .96); one('s04', 20, 'cloth2', -24); one('s04', 104, 'cloth3', -22)
     bed('s05', 0, n['s05'], 'rain', -40, low=900); bed('s05', 0, n['s05'], 'room_tone', -44); click('s05', 14, -6); click('s05', 45, -6); one('s05', 28, 'cloth4', -24)
     # he leaves, the years pass
@@ -44,7 +45,7 @@ def sounds():
     for f in (86, 96, 106): one('s12', f, 'cloth1', -19, rate=1.25, len=.3)
     one('s12', 74, 'cloth4', -23)
     # a new bulb
-    bed('s13', 0, n['s13'], 'wind', -39); [one('s13', f, 'impactGlass_light_003', -27, len=.10, rate=1.3) for f in (4, 14, 24, 33)]; click('s13', 40, -10); one('s13', 56, 'cloth2', -22)
+    bed('s13a', 0, n['s13a'] + n['s13'], 'wind', -39); [one('s13a', f, 'impactGlass_light_003', -23, len=.10, rate=1.3) for f in (11, 16, 25, 34)]; [one('s13a', f, 'cloth3', -26, len=.3) for f in (13, 22, 31)]; click('s13a', 37, -10); one('s13', 14, 'cloth2', -22); one('s13', 28, 'impactMetal_light_001', -27)
     # the first night again
     bed('s14', 0, n['s14'], 'countryside', -35, fade=.8); steps('s14', 'old', (CON, WOOD), -17, .88); click('s14', 44, -8); one('s14', 58, 'doorOpen_2', -18); steps('s14', 'home', (CON, WOOD), -19)
     return S

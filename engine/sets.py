@@ -76,7 +76,7 @@ def gable(x, y, w, h, m):
     q = h + w * .5 * math.tan(.62); return mesh('gable', [(x + a, y + b, z) for b in (-2.45, 2.45) for a, z in ((-w / 2, h - .05), (w / 2, h - .05), (0, q))], [(0, 1, 2), (3, 5, 4)], m)
 
 
-def house(season='summer', lamp_on=lambda f: 1, n=1, inside=1.0, door=lambda f: 0, power=95):
+def house(season='summer', lamp_on=lambda f: 1, n=1, inside=1.0, door=lambda f: 0, power=95, chair=0):
     """Small wooden house with a porch, a garden path and a street. season: summer, rain or snow."""
     snow, rain = season == 'snow', season == 'rain'; rnd = random.Random(5)
     side = [mat(f'siding{i}', C(c), .78, .10, 3.5, .25, (.35, 1, 5), dirt=.58) for i, c in enumerate(('7f8b8a', '788583', '869290'))]
@@ -120,7 +120,10 @@ def house(season='summer', lamp_on=lambda f: 1, n=1, inside=1.0, door=lambda f: 
     for o in parts: o.parent = hinge
     key(hinge, 'rotation_euler', door, n, 2)
     box('mat', (.80, .46, .02), (dx, -.46, DECK + .012), mat('doormat', C('4a3826'), .98, .25, 30, .8))
-    ch = mat('chr', C('5c4632'), .6, .1, 5, .1); box('chs', (.52, .50, .05), (-1.60, -.52, DECK + .44), ch); box('chb', (.52, .05, .62), (-1.60, -.26, DECK + .76), ch); [box('chl', (.05, .05, .44), (-1.60 + sx * .22, -.52 + sy * .21, DECK + .22), ch) for sx in (-1, 1) for sy in (-1, 1)]
+    ch = mat('chr', C('5c4632'), .6, .1, 5, .1); cg = group('porchchair', [box('chs', (.52, .50, .05), (0, 0, .44), ch), box('chb', (.52, .05, .62), (0, .26, .76), ch)] + [box('chl', (.05, .05, .44), (sx * .22, sy * .21, .22), ch) for sx in (-1, 1) for sy in (-1, 1)]); cg.location = (-1.60, -.52, DECK); cg.rotation_euler[2] = chair
+    # on the hall wall you see through the open door: a framed picture, hooks, a hanging coat
+    ip = mat('hpic', C('c9b98f'), .8, .1, 5, 0); box('hframe', (.03, .46, .36), (dx + .675, 1.62, DECK + 1.62), wood); box('hsheet', (.01, .38, .28), (dx + .656, 1.62, DECK + 1.62), ip, bevel=0); box('hrail', (.03, .62, .07), (dx + .675, .78, DECK + 1.72), trim); [box('hhook', (.07, .018, .018), (dx + .64, .56 + i * .22, DECK + 1.71), iron) for i in range(3)]
+    cm = mat('hcoat', C('2f4152'), .95, .1, 6, .2); lathe('hcoat', [(.001, 0), (.05, -.01), (.10, -.10), (.125, -.35), (.15, -.72), (.155, -.80), (.13, -.80), (.001, -.78)], cm, (dx + .60, .56, DECK + 1.70)).scale = (.55, 1.15, 1)
     # the porch lamp: arm, cap, bulb
     x, y, z = LAMP; box('plate', (.10, .03, .24), (x, -.05, z + .04), iron); box('arm', (.022, .26, .022), (x, -.17, z + .14), iron); lathe('shade', [(.022, .15), (.03, .13), (.05, .115), (.135, .055), (.142, .045), (.128, .05), (.045, .10), (.001, .11)], iron, (x, y, z)); lathe('socket', [(.024, .11), (.024, .045)], iron, (x, y, z))
     [setattr(bpy.data.objects[q], 'visible_shadow', False) for q in ('shade', 'socket', 'arm')]; bm = glow('bulb', (1, .62, .28), 1); bulb = lathe('bulb', [(.001 + .040 * math.sqrt(1 - (1 - u / .42) ** 2) if u < .42 else .018 + .023 * (.5 + .5 * math.cos(math.pi * (u - .42) / .42)) if u < .84 else .018, -.062 + .117 * u) for u in (.42 * (1 - math.cos(i / 14 * math.pi / 2)) if i < 14 else .42 + .58 * (i - 14) / 16 for i in range(31))], bm, (x, y, z)); bulb.visible_shadow = False
@@ -151,10 +154,11 @@ def house(season='summer', lamp_on=lambda f: 1, n=1, inside=1.0, door=lambda f: 
         if snow: [setattr(snow_cap((w_ * .66, 5.4), (xx + s * w_ * .25, yy, hh + w_ * .16 + .1), white, i, .12), 'rotation_euler', (0, s * a, 0)) for s in (-1, 1)]
         gable(xx, yy, w_, hh, nb)
         for k in range(3): box('nw', (.55, .03, .75), (xx + (k - 1) * 1.5, yy - 2.52, hh * .62), far if (i + k) % 4 == 0 else nr, bevel=0)
-    for i, (xx, w_, hh) in enumerate(((-13, 7, 4.8), (-4.2, 6.2, 4.2), (4.6, 6.6, 5.0), (13.5, 7, 4.6))):
-        yy = -25.5; box('nb', (w_, 5, hh), (xx, yy, hh / 2), nb)
-        for s in (-1, 1): box('nr', (w_ * .66, 5.4, .16), (xx + s * w_ * .25, yy, hh + w_ * .16), white if snow else nr, (0, s * .62, 0))
-        gable(xx, yy, w_, hh, nb)
+    hz = glow('haze', (.020, .028, .058), 1)   # across the street everything sinks into blue night air, so dark hands and heads stand out in front of it
+    for i, (xx, w_, hh) in enumerate(((-13, 7, 4.8), (-4.2, 5.6, 2.7), (4.6, 5.8, 3.0), (13.5, 7, 4.6))):
+        yy = -25.5; box('nb', (w_, 5, hh), (xx, yy, hh / 2), hz)
+        for s in (-1, 1): box('nr', (w_ * .66, 5.4, .16), (xx + s * w_ * .25, yy, hh + w_ * .16), white if snow else hz, (0, s * .62, 0))
+        gable(xx, yy, w_, hh, hz)
         for k in range(3): box('nw', (.6, .03, .8), (xx + (k - 1) * 1.6, yy + 2.52, hh * .52), far if k == 1 and i in (1, 2) else nr, bevel=0)
     for xx, sd in ((-8.6, 21), (9.2, 23), (.4, 27)): tree((xx, -19.8, 0), 6.0, bark, sd)
     return dict(lamp=L, bulb=bulb, hinge=hinge, pane=pane)

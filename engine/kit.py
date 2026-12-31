@@ -205,7 +205,7 @@ class Person:
         s.name, s.h = name, h; H = h; s.rh = H * (.112 if child else .094)
         s.L = dict(hip=.465 * H, spine=.315 * H, neck=.022 * H, sw=.074 * H * wide, hw=.040 * H, ua=.155 * H, fa=.150 * H, th=.218 * H, sh=.212 * H, ank=.035 * H)
         s.rarm, s.rleg = .0225 * H, .0275 * H; L = s.L; s.vs, s.fs, s.mi, s.w, s.rw, s.ax, s.uv = [], [], [], [], [], [], []
-        s.mats = [skin(name + '_body', body), skin(name + '_top', top, False), skin(name + '_legs', legs, False) if legs else None, skin(name + '_hair', (.34, .335, .33) if white else body), skin(name + '_hat', hat[1], False) if hat else None, skin(name + '_scarf', scarf, False) if scarf else None, skin(name + '_trim', trim, False) if trim else None, skin(name + '_pack', pack, False) if pack else None, skin(name + '_phones', phones, False) if phones else None, mat(name + '_snow', (.82, .87, .96), .8, .02, 5, .3, bscale=60) if snowy else None]
+        s.mats = [skin(name + '_body', body), skin(name + '_top', top, False), skin(name + '_legs', legs, False) if legs else None, skin(name + '_hair', tuple(c * white for c in (.34, .335, .33)) if white else body), skin(name + '_hat', hat[1], False) if hat else None, skin(name + '_scarf', scarf, False) if scarf else None, skin(name + '_trim', trim, False) if trim else None, skin(name + '_pack', pack, False) if pack else None, skin(name + '_phones', phones, False) if phones else None, mat(name + '_snow', (.82, .87, .96), .8, .02, 5, .3, bscale=60) if snowy else None]
         hz = L['hip']; ck = hz + L['spine']; s.rest = {}
         def bone(n, a, b, hint=(1, 0, 0)): m = frame(V(b) - V(a), V(hint)).to_4x4(); m.translation = a; s.rest[n] = m
         bone('sp1', (0, 0, hz), (0, 0, hz + L['spine'] / 2)); bone('sp2', (0, 0, hz + L['spine'] / 2), (0, 0, ck)); bone('head', (0, 0, ck + L['neck']), (0, 0, ck + 1))
@@ -389,6 +389,8 @@ class Walk:
     def __init__(s, pts, keys, step, ground=lambda x, y: 0, wide=.05, lift=.07):
         s.p = [V((*p, 0)) for p in pts]; s.d = [0]; [s.d.append(s.d[-1] + (b - a).length) for a, b in zip(s.p, s.p[1:])]; s.keys, s.st, s.g, s.w, s.lift = keys, step, ground, wide, lift
         s.a, s.b = keys[0][1], keys[-1][1]
+        # where he stops (the first pause, else the end) the free foot is just passing the other one, so he can put it down beside it
+        s.rest = next(((a, b, x) for (a, x), (b, y) in zip(keys, keys[1:]) if x == y), (keys[-1][0], 1e9, keys[-1][1])); s.o = s.rest[2]; s.hi = s.b + step * (s.b == s.o)
     def dist(s, f):   # constant pace with soft start and stop
         K = s.keys
         for (a, x), (b, y) in zip(K, K[1:]):
@@ -396,15 +398,15 @@ class Walk:
                 if x == y: return x
                 t = min(1, max(0, (f - a) / (b - a))); r = min(.45, 9 / (b - a)); q = t * t / (2 * r) if t < r else t - r / 2 if t < 1 - r else 1 - r - (1 - t) ** 2 / (2 * r); return x + (y - x) * q / (1 - r)
     def at(s, d):
-        d = max(0, min(s.d[-1], d)); i = max(0, min(len(s.p) - 2, sum(x <= d for x in s.d) - 1)); a, b = s.p[i], s.p[i + 1]; t = (d - s.d[i]) / max(1e-6, s.d[i + 1] - s.d[i]); return a.lerp(b, t)
+        d = max(0, d); i = max(0, min(len(s.p) - 2, sum(x <= d for x in s.d) - 1)); a, b = s.p[i], s.p[i + 1]; t = (d - s.d[i]) / max(1e-6, s.d[i + 1] - s.d[i]); return a + (b - a) * t   # a step may land a little beyond the end
     def yaw(s, d): q = s.at(min(s.d[-1], d + .22)) - s.at(max(0, d - .22)); return math.atan2(q.y, q.x)
     def __call__(s, f, bounce=.018, lean=.05, arm=.42):
         d = s.dist(f); L = s.st; feet = {}; v = (s.dist(f + 1) - s.dist(f - 1)) / 2 * FPS; m = min(1, abs(v) / .5)
         for k, o in (('L', 0), ('R', 1)):
-            n = math.floor((d - (s.a + o * L) + .6 * L) / (2 * L)); P = s.a + o * L + n * 2 * L; u = (d - P - .6 * L) / (.8 * L); P0, P1 = (min(s.b, max(s.a, x)) for x in (P, P + 2 * L)); y0, y1 = s.yaw(P0), s.yaw(P1); sg = 1 if k == 'L' else -1
+            n = math.floor((d - (s.o + o * L) + .6 * L) / (2 * L)); P = s.o + o * L + n * 2 * L; u = (d - P - .6 * L) / (.8 * L); P0, P1 = (min(s.hi, max(s.a, x)) for x in (P, P + 2 * L)); y0, y1 = s.yaw(P0), s.yaw(P1); sg = 1 if k == 'L' else -1
             A, B = s.at(P0) + V((-math.sin(y0), math.cos(y0), 0)) * s.w * sg, s.at(P1) + V((-math.sin(y1), math.cos(y1), 0)) * s.w * sg; za, zb = s.g(A.x, A.y), s.g(B.x, B.y)
             if u <= 0 or P0 == P1: x = A; z = za; y = y0; roll = .55 * max(0, (d - P0 - .25 * L) / (.35 * L)) if P1 > P0 else 0; pt = min(.6, roll) * (P1 > P0)
-            else: e = ease(u) * .6 + u * .4; x = A.lerp(B, e); z = za + (zb - za) * ease(min(1, u * 1.5)) + (s.lift + abs(zb - za) * .35) * math.sin(math.pi * u) ** .8; y = y0 + (y1 - y0) * e; pt = .6 * (1 - u) ** 2 - .32 * math.sin(math.pi * u) * u
+            else: e = ease(u) * .6 + u * .4; x = A.lerp(B, e); z = za + (zb - za) * ease(min(1, u * 1.5)) + (s.lift + abs(zb - za) * .35) * math.sin(math.pi * u) ** .8; y = y0 + (y1 - y0) * e; pt = .6 * (1 - u) ** 2 - .32 * math.sin(math.pi * u) * u; r = ease((f - s.rest[0] + 3) / 9) * (1 - ease((f - s.rest[1]) / 6)); pt *= 1 - r; q = s.g(x.x, x.y); z = q + (z - q) * (1 - r)
             feet[k] = (x.x, x.y, z, y, pt)
         c = s.at(d); zf = sum(s.g(*s.at(d + q * L)[:2]) for q in (-.5, -.25, 0, .25, .5)) / 5; ph = math.pi * (d - s.a) / L
         zf = min(zf, min(feet['L'][2], feet['R'][2]) + .16)
