@@ -1,0 +1,410 @@
+{
+ "engine": "qwen3-tts",
+ "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+ "device": "cpu float32",
+ "mode": "one take, best clean of parallel seeds",
+ "voice": "adam (owner ElevenLabs reference clone)",
+ "pauses": {
+  "lead": 0.25,
+  "tail": 0.7
+ },
+ "limits": {
+  "wer_take": 0.08,
+  "wps_min": 2.0,
+  "wps_max": 4.4,
+  "runaway": 2.2
+ },
+ "gate": {
+  "run_together_min_ms": 30,
+  "mid_pause_max_ms": 300
+ },
+ "tried": 16,
+ "clean": 9,
+ "takes": [
+  {
+   "dur": 74.978,
+   "wps": 4.2,
+   "wer": 0.006,
+   "gap": 0.76,
+   "runon": [
+    "was her clone. And her",
+    "a single dish. So tell"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6599999999999999,
+   "heard": "In this town, everyone gets a clone for one day, and at midnight it disappears. On my birthday I woke up and boom, a second me was standing next to my bed. I sent my clone to school and played video games all day. My clone ace the math test and washed every dish after school. At midnight, my clone should have disappeared, but it climbed into my bed instead. In the morning, Mom gave my clone the big pancake because it had washed every dish. Even my best friend Max picked my clone for his team because it never missed a ball. hall. So I went to town hall to ask Mayor Bell why my clone would not leave. He said he was too busy and shut the door. But on my way home I saw a second Mayor Bell snoring on a park bench. The snoring one was the real mayor and the busy one in town hall was his clone. I shook him awake and he told me a clone never leaves while it still has your work to do. His clone had done his job for 20 years while he napped. So I did my own homework and my own dishes and my clone faded away. Then I told the whole town and they marched the real mayor back to work. His clone had nothing left to do so it faded away in the middle of a speech. The real mayor had to finish the speech and he did not even know the name of the town. That night the real mom walked in with a suitcase home from a week at the beach. The mom who had been cooking and cleaning all week was her clone and her clone is still here because mom still has not washed a single dish so tell me what work would you give your clone?",
+   "seed": 1000,
+   "gen_s": 514.5,
+   "rtf": 6.86,
+   "tempo": 0.92,
+   "duration": 82.53,
+   "faults": [
+    "sentences run together: 'clone. And' at 75.13 s, pause 0 ms (min 30)",
+    "sentences run together: 'dish. So' at 79.06 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 76.742,
+   "wps": 4.1,
+   "wer": 0.0,
+   "gap": 0.54,
+   "runon": [
+    "my bed instead. In the",
+    "missed a ball. So I"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.6,
+   "heard": "In this town, everyone gets a clone for one day, and at midnight it disappears. On my birthday I woke up and boom, a second me was standing next to my bed. I sent my clone to school and played video games all day. My clone aced the math test and washed every dish after school. At midnight, my clone should have disappeared, but it climbed into my bed instead in the morning. Mom gave my clone the big pancake because it had washed every dish. Even my best friend Max picked my clone for his team because it never missed a ball. So, I went to Town Hall to ask Mayor Bell why my clone would not leave. He said he was too busy and shut the door. But on my way home I saw a second mayor, Bell snoring on a park bench. The snoring one was the real mayor and the busy one in Town Hall was his clone. I shook him awake and he told me a clone never leaves while it still has your work to do. His clone had done his job for 20 years while he napped. So, I did my own homework and my own dishes and my clone faded away. Then I told the whole town and they marched the real mayor back to work. His clone had nothing left to do, so it faded away in the middle of a speech. The real mayor had to finish the speech, and he did not even know the name of the town. That night the real mom walked in with a suitcase, home from a week at the beach. The mom who had been cooking and cleaning all week was her clone. And her clone is still here, because mom still has not washed a single dish. So tell me what work would you give your clone?",
+   "seed": 1001,
+   "gen_s": 689.9,
+   "rtf": 8.99,
+   "tempo": 0.92,
+   "duration": 84.45,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 73.937,
+   "wps": 4.26,
+   "wer": 0.006,
+   "gap": 0.5,
+   "runon": [
+    "dish after school. At midnight,",
+    "missed a ball. So I",
+    "shut the door. But on",
+    "was his clone. I shook",
+    "work to do. His clone",
+    "while he napped. So I",
+    "clone faded away. Then I"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.16,
+   "heard": "In this town, everyone gets a clone for one day, and at midnight it disappears. On my birthday I woke up and boom, a second me was standing next to my bed. I sent my clone to school and played video games all day. My clone ace the math test and washed every dish after school at midnight. My clone should have disappeared, but it climbed into my bed instead. In the morning, Mom gave my clone the big pancake because it had washed every dish. Even my best friend Max picked my clone for his team because it never missed a ball. So I went to Town Hall to ask Mayor Bell why my clone would not leave. He said he was too busy and shut the door But on my way home I saw a second Mayor Bell snoring on a park bench. The snoring one was the real mayor and the busy one in Town Hall was his clone I shook him awake and he told me a clone never leaves while it still has your work to do His clone had done his job for 20 years while he napped So I did my own homework and my own dishes and my clone faded away Then I told the whole town and they marched the real mayor back to work work, his clone had nothing left to do so it faded away in the middle of a speech. The real mayor had to finish the speech, and he did not even know the name of the town. That night, the real mom walked in with a suitcase, home from a week at the beach. The mom who had been cooking and cleaning all week was her clone, and her clone is still here, because mom still has not washed a single dish. So tell me, what work would you give your clone?",
+   "seed": 1002,
+   "gen_s": 497.4,
+   "rtf": 6.73,
+   "tempo": 0.92,
+   "duration": 81.4,
+   "faults": [
+    "sentences run together: 'ball. So' at 28.26 s, pause 10 ms (min 30)",
+    "sentences run together: 'door. But' at 34.22 s, pause 0 ms (min 30)",
+    "sentences run together: 'clone. I' at 42.11 s, pause 0 ms (min 30)",
+    "sentences run together: 'away. Then' at 53.91 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'I shook' at 42.85 s, 340 ms",
+    "hard pause inside a sentence: 'His clone' at 47.74 s, 320 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 77.324,
+   "wps": 4.07,
+   "wer": 0.006,
+   "gap": 0.7,
+   "runon": [
+    "missed a ball. So I"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.36,
+   "heard": "In this town, everyone gets a clone for one day, and at midnight it disappears. On my birthday, I woke up and boom, a second me was standing next to my bed. I sent my clone to school and played video games all day. My clone ached the math test and washed every dish after school. At midnight, my clone should have disappeared, but it climbed into my bed instead. In the morning, Mom gave my clone the big pancake because it had washed every dish. Even my best friend Max picked my clone for his team because it never missed a ball. So, I went to town hall to ask Mayor Bell why my clone would not leave. He said he was too busy and shut the door, but on my way home I saw a second Mayor Bell snoring on a park bench. The snoring one was the real mayor and the busy one in town hall was his clone. I shook him awake and he told me a clone never leaves while it still has your work to do. His clone had done his job for 20 years while he napped. So, I did my own homework and my own dishes and my clone faded away. Then I told the whole town and they marched the real mayor back to work. work. His clone had nothing left to do so it faded away in the middle of a speech. The real mayor had to finish the speech and he did not even know the name of the town. That night, the real mom walked in with a suitcase home from a week at the beach, the mom who had been cooking and cleaning all week was her clone, and her clone is still here, because mom still has not washed a single dish. So tell me, what work would you give your clone?",
+   "seed": 1003,
+   "gen_s": 708.7,
+   "rtf": 9.17,
+   "tempo": 0.92,
+   "duration": 85.08,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 73.598,
+   "wps": 4.28,
+   "wer": 0.006,
+   "gap": 0.8,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.06,
+   "heard": "In this town, everyone gets a clone for one day, and at midnight it disappears. On my birthday I woke up, and boom, a second me was standing next to my bed. I sent my clone to school and played video games all day. My clone ace the math test and washed every dish after school. At midnight, my clone should have disappeared, but it climbed into my bed instead. In the morning, Mom gave my clone the big pancake, because it had washed every dish. Even my best friend Max picked my clone for his team, because it never missed a ball. Hall. So I went to Town Hall to ask Mayor Bell why my clone would not leave. He said he was too busy and shut the door. But on my way home I saw a second Mayor Bell snoring on a park bench. The snoring one was the real mayor and the busy one in Town Hall was his clone. I shook him awake and he told me a clone never leaves while it still has your work to do. His clone had done his job for 20 years while he napped. So I did my own homework and my own dishes and my clone faded away. Then I told the whole town and they marched the real mayor back to work. His clone had nothing left to do so it faded away in the middle of a speech. The real mayor had to finish the speech and he did not even know the name of the town. That night, the real mom walked in with a suitcase, home from a week at the beach. The mom who had been cooking and cleaning all week was her clone, and her clone is still here because mom still has not washed a single dish. So tell me, what work would you give your clone?",
+   "seed": 1004,
+   "gen_s": 606.6,
+   "rtf": 8.24,
+   "tempo": 0.92,
+   "duration": 81.03,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 75.845,
+   "wps": 4.15,
+   "wer": 0.003,
+   "gap": 0.7,
+   "runon": [
+    "shut the door. But on",
+    "back to work. His clone"
+   ],
+   "rushed_lines": [
+    20
+   ],
+   "flags": [],
+   "score": 0.9299999999999999,
+   "heard": "In this town, everyone gets a clone for one day, and at midnight it disappears. On my birthday I woke up and boom, a second me was standing next to my bed. I sent my clone to school and played video games all day. My clone aced the math test and washed every dish after school. At midnight, my clone should have disappeared, but it climbed into my bed instead. In the morning, Mom gave my clone the big pancake, because it had washed every dish. Even my best friend Max picked my clone for his team, because it never missed a ball, so So I went to town hall to ask Mayor Bell why my clone would not leave. He said he was too busy and shut the door but on my way home I saw a second Mayor Bell snoring on a park bench. The snoring one was the real mayor and the busy one in town hall was his clone. I shook him awake and he told me a clone never leaves while it still has your work to do. His clone had done his job for 20 years while he napped. So I did my own homework and my own dishes and my clone faded away. Then I told the whole town and they marched the real mayor back to work. His clone had nothing left to do, so it faded away in the middle of a speech. The real mayor had to finish the speech, and he did not even know the name of the town. That night the real mom walked in with a suitcase home from a week at the beach. The mom who had been cooking and cleaning all week was her clone, and her clone is still here because mom still has not washed a single dish. So tell me what work would you give your clone?",
+   "seed": 1005,
+   "gen_s": 385.5,
+   "rtf": 5.08,
+   "tempo": 0.92,
+   "duration": 83.47,
+   "faults": [
+    "sentences run together: 'door. But' at 36.94 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'home from' at 71.87 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 76.299,
+   "wps": 4.13,
+   "wer": 0.006,
+   "gap": 0.76,
+   "runon": [
+    "my bed instead. In the"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.36,
+   "heard": "In this town, everyone gets a clone for one day, and at midnight it disappears. On my birthday, I woke up, and boom, a second me was standing next to my bed. I sent my clone to school and played video games all day. My clone aced the math test and washed every dish after school. At midnight, my clone should have disappeared, but it climbed into my bed instead in the morning. Mom gave my clone the big pancake, because it had washed every dish. Even my best friend Max picked my clone for his team, because it never missed a ball. Hall. So I went to Town Hall to ask Mayor Bell why my clone would not leave. He said he was too busy and shut the door, but on my way home I saw a second Mayor Bell snoring on a park bench. The snoring one was the real mayor and the busy one in Town Hall was his clone. I shook him awake and he told me a clone never leaves while it still has your work to do. His clone had done his job for twenty years while he napped. So I did my own homework and my own dishes and my clone faded away, then I told the whole town and they marched the The real mayor back to work. His clone had nothing left to do, so it faded away in the middle of a speech. The real mayor had to finish the speech, and he did not even know the name of the town. That night the real mom walked in with a suitcase home from a week at the beach. The mom who had been cooking and cleaning all week was her clone. And her clone is still here, because mom still has not washed a single dish. So tell me, what work would you give your clone?",
+   "seed": 1006,
+   "gen_s": 663.9,
+   "rtf": 8.7,
+   "tempo": 0.92,
+   "duration": 83.97,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 77.035,
+   "wps": 4.09,
+   "wer": 0.003,
+   "gap": 0.72,
+   "runon": [
+    "missed a ball. So I"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.32999999999999996,
+   "heard": "In this town, everyone gets a clone for one day, and at midnight it disappears. On my birthday I woke up and boom, a second me was standing next to my bed. I sent my clone to school and played video games all day. My clone aced the math test and washed every dish after school. At midnight, my clone should have disappeared, but it climbed into my bed instead. In the morning Mom gave my clone the big pancake because it had washed every dish. Even my best friend Max picked my clone for his team because it never missed a ball. So I went to Town Hall to ask Mayor Bell why my clone would not leave. He said he was too busy and shut the door, but on my way home I saw a second mayor Bell snoring on a park bench. The snoring one was the real mayor and the busy one in Town Hall was his clone. I shook him awake and he told me a clone never leaves while it still has your work to do. His clone had done his job for 20 years while he napped. So I did my own homework and my own dishes and my clone faded away. Then I told the whole town and they marched the real mayor back to work. work. His clone had nothing left to do, so it faded away in the middle of a speech. The real mayor had to finish the speech, and he did not even know the name of the town. That night, the real mom walked in with a suitcase. Home from a week at the beach, the mom who had been cooking and cleaning all week was her clone, and her clone is still here because mom still has not washed a single dish. So tell me, what work would you give your clone?",
+   "seed": 1007,
+   "gen_s": 564.6,
+   "rtf": 7.33,
+   "tempo": 0.92,
+   "duration": 84.77,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 78.296,
+   "wps": 4.02,
+   "wer": 0.003,
+   "gap": 0.7,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.03,
+   "heard": "In this town, everyone gets a clone for one day, and at midnight, it disappears. On my birthday, I woke up and boom a second me was standing next to my bed. I sent my clone to school and played video games all day. My clone aced the math test and washed every dish after school. At midnight, my clone should have disappeared, but it climbed into my bed instead. In the morning, Mom gave my clone the big pancake because it had washed every dish. Even my best friend Max picked my clone for his team, because it never missed a ball. hall. So I went to town hall to ask Mayor Bell why my clone would not leave. He said he was too busy and shut the door, but on my way home I saw a second Mayor Bell snoring on a park bench. The snoring one was the real mayor and the busy one in town hall was his clone. I shook him awake and he told me a clone never leaves while it still has your work to do. His clone had done his job for 20 years while he napped. So I did my own homework and my own dishes and my clone faded away. Then I told the whole town and they marched the real mayor back to work, his clone had nothing left to do so it faded away in the middle of a speech. The real mayor had to finish the speech and he did not even know the name of the town. That night, the real mom walked in with a suitcase home from a week at the beach. The mom who had been cooking and cleaning all week was her clone, and her clone is still here because mom still has not washed a single dish. So tell me, what work would you give your clone?",
+   "seed": 1008,
+   "gen_s": 383.1,
+   "rtf": 4.89,
+   "tempo": 0.925,
+   "duration": 85.67,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 75.567,
+   "wps": 4.17,
+   "wer": 0.003,
+   "gap": 0.64,
+   "runon": [
+    "missed a ball. So I",
+    "shut the door. But on",
+    "was his clone. I shook",
+    "work to do. His clone",
+    "while he napped. So I",
+    "clone faded away. Then I",
+    "back to work. His clone"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 2.13,
+   "heard": "In this town, everyone gets a clone for one day, and at midnight it disappears. On my birthday I woke up, and boom, a second me was standing next to my bed. I sent my clone to school and played video games all day. My clone ace the math test and washed every dish after school. At midnight, my clone should have disappeared, but it climbed into my bed instead. In the morning mom gave my clone the big pancake because it had washed every dish. Even my best friend Max picked my clone for his team because it never missed a ball. So I went to Town Hall to ask Mayor Bell why my clone would not leave. He said he was too busy and shut the door But on my way home I saw a second mayor Bell snoring on a park bench. The snoring one was the real mayor and the busy one in Town Hall was his clone I shook him awake and he told me a clone never leaves while it still has your work to do His clone had done his job for 20 years while he napped So I did my own homework and my own dishes and my clone faded away Then I told the whole town and they marched the real mayor back to work his clone had nothing left to do. So it faded away in the middle of a speech. The real mayor had to finish the speech, and he did not even know the name of the town. That night, the real mom walked in with a suitcase home from a week at the beach. The mom who had been cooking and cleaning all week was her clone, and her clone is still here because mom still has not washed a single dish. So tell me, what work would you give your clone?",
+   "seed": 1009,
+   "gen_s": 550.0,
+   "rtf": 7.28,
+   "tempo": 0.92,
+   "duration": 83.17,
+   "faults": [
+    "sentences run together: 'door. But' at 35.44 s, pause 0 ms (min 30)",
+    "sentences run together: 'clone. I' at 43.61 s, pause 0 ms (min 30)",
+    "sentences run together: 'away. Then' at 55.89 s, pause 0 ms (min 30)",
+    "hard pause inside a sentence: 'His clone' at 49.02 s, 330 ms",
+    "hard pause inside a sentence: 'and my' at 54.89 s, 310 ms"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 77.842,
+   "wps": 4.05,
+   "wer": 0.01,
+   "gap": 0.5,
+   "runon": [
+    "of a speech. The real",
+    "of the town. That night,",
+    "at the beach. The Mom",
+    "was her clone. And her",
+    "a single dish. So tell"
+   ],
+   "rushed_lines": [
+    8
+   ],
+   "flags": [],
+   "score": 1.9000000000000001,
+   "heard": "In this town, everyone gets a clone for one day, and at midnight it disappears. On my birthday, I woke up, and boom, a second me was standing next to my bed. I sent my clone to school and played video games all day. My clone aced the math test and washed every dish after school. At midnight, my clone should have disappeared, but it climbed into my bed instead. In the morning, Mom gave my clone the big pancake because it had washed every dish. Even my best friend Max picked my clone for his team because it never missed a ball. Hall. So I went to Town Hall to ask Mayor Bell why my clone would not leave. He said he was too busy and shut the door. But on my way home I saw a second mayor Bell snoring on a park bench. The snoring one was the real mayor and the busy one in Town Hall was his clone. I shook him awake and he told me a clone never leaves while it still has your work to do. His clone had done his job for 20 years while he napped. So I did my own homework and my own dishes and my clone faded away. Then I told the whole town and they marched the real mayor back to work. His clone had nothing left to do so it faded away in the middle of a speech the real mayor had to finish the speech and he did not even know the name of the town that night the real mom walked in with a suitcase home from a week at the beach the mom who had been cooking and cleaning all week was her clone and her clone is still here because mom still has not washed a single dish so tell me what work What work would you give your clone?",
+   "seed": 1010,
+   "gen_s": 643.0,
+   "rtf": 8.26,
+   "tempo": 0.92,
+   "duration": 85.64,
+   "faults": [
+    "sentences run together: 'town. That' at 68.74 s, pause 0 ms (min 30)",
+    "sentences run together: 'clone. And' at 77.06 s, pause 0 ms (min 30)",
+    "sentences run together: 'dish. So' at 81.63 s, pause 10 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 77.408,
+   "wps": 4.07,
+   "wer": 0.006,
+   "gap": 0.78,
+   "runon": [
+    "my bed instead. In the"
+   ],
+   "rushed_lines": [
+    20
+   ],
+   "flags": [],
+   "score": 0.6599999999999999,
+   "heard": "In this town, everyone gets a clone for one day, and at midnight it disappears. On my birthday I woke up and boom, a second me was standing next to my bed. I sent my clone to school and played video games all day. My clone ace the math test and washed every dish after school. At midnight my clone should have disappeared, but it climbed into my bed instead in the morning. Mom gave my clone the big pancake because it had washed every dish. Even my best friend Max picked my clone for his team because it never missed a ball. hall. So I went to town hall to ask Mayor Bell why my clone would not leave. He said he was too busy and shut the door, but on my way home I saw a second Mayor Bell snoring on a park bench. The snoring one was the real mayor and the busy one in town hall was his clone. I shook him awake and he told me a clone never leaves while it still has your work to do. His clone had done his job for twenty years while he napped. So I did my own homework and my own dishes and my clone faded away. Then I told the whole town and they marched the real mayor back to work. His clone had nothing left to do so it faded away in the middle of a speech. The real mayor had to finish the speech and he did not even know the name of the town. That night the real mom walked in with a suitcase, home from a week at the beach. The mom who had been cooking and cleaning all week was her clone. And her clone is still here because mom still has not washed a single dish. So tell me what work would you give your clone?",
+   "seed": 1011,
+   "gen_s": 655.9,
+   "rtf": 8.47,
+   "tempo": 0.92,
+   "duration": 85.17,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 74.755,
+   "wps": 4.21,
+   "wer": 0.01,
+   "gap": 0.54,
+   "runon": [
+    "missed a ball. So I"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.4,
+   "heard": "In this town, everyone gets a clone for one day, and at midnight it disappears. On my birthday I woke up and boom, a second me was standing next to my bed. I sent my clone to school and played video games all day. My clone ace the math test and washed every dish after school. At midnight, my clone should have disappeared, but it climbed into my bed instead. In the morning, Mom gave my clone the big pancake, because it had washed every dish. Even my best friend Max picked my clone for his team, because it never missed a ball. So I went to Town Hall to ask Mayor Bell why my clone would not leave. He said he was too busy and shut the door, but on my way home I saw a second Mayor Bell snoring on a park bench. The snoring one was the real mayor and the busy one in Town Hall was his clone. I shook him awake and he told me a clone never leaves while it still has your work to do. His clone had done his job for 20 years while he napped. So I did my own homework and my own dishes and my clone faded away. Then I told the whole town and they marched the real mayor back to work. work. His clone had nothing left to do, so it faded away in the middle of a speech. The real mayor had to finish the speech, and he did not even know the name of the town. That night, the real mom walked in with a suitcase, home from a week at the beach. The mom who had been cooking and cleaning all week was her clone, and her clone is still here because mom still has not washed a single dish. So tell me, what work would you give Give your clone.",
+   "seed": 1012,
+   "gen_s": 726.7,
+   "rtf": 9.72,
+   "tempo": 0.92,
+   "duration": 82.29,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 74.168,
+   "wps": 4.25,
+   "wer": 0.006,
+   "gap": 0.8,
+   "runon": [
+    "my bed instead. In the",
+    "missed a ball. So I",
+    "was his clone. I shook",
+    "work to do. His clone",
+    "while he napped. So I",
+    "clone faded away. Then I",
+    "back to work. His clone"
+   ],
+   "rushed_lines": [],
+   "flags": [
+    "misheard"
+   ],
+   "score": 3.16,
+   "misheard": [
+    "script says \"-\", voice heard as \"hall\""
+   ],
+   "heard": "In this town, everyone gets a clone for one day, and at midnight it disappears. On my birthday I woke up and boom, a second me was standing next to my bed. I sent my clone to school and played video games all day. My clone ace the math test and washed every dish after school. At midnight my clone should have disappeared, but it climbed into my bed instead in the morning. Mom gave my clone the big pancake because it had washed every dish. Even my best friend Max picked my clone for his team because it never missed a ball. So I went to Town Hall to ask Mayor Bell why my clone would not leave. He said he was too busy and shut the door But on my way home I saw a second mayor Bell snoring on a park bench The snoring one was the real mayor and the busy one in Town Hall was his clone I shook him awake and he told me a clone never leaves while it still has your work to do His clone had done his job for 20 years while he napped So I did my own homework and my own dishes and my clone faded away Then I told the whole town and they marched the real mayor back to work his clone had nothing left to do do, so it faded away in the middle of a speech. The real mayor had to finish the speech, and he did not even know the name of the town. That night, the real mom walked in with a suitcase, home from a week at the beach. The mom who had been cooking and cleaning all week was her clone. And her clone is still here, because mom still has not washed a single dish. So tell me what work would you give your clone.",
+   "seed": 1013,
+   "gen_s": 370.8,
+   "rtf": 5.0,
+   "tempo": 0.92,
+   "duration": 81.65,
+   "faults": [
+    "sentences run together: 'ball. So' at 28.72 s, pause 0 ms (min 30)",
+    "sentences run together: 'clone. I' at 43.11 s, pause 0 ms (min 30)",
+    "sentences run together: 'away. Then' at 54.61 s, pause 0 ms (min 30)"
+   ],
+   "clean": false
+  },
+  {
+   "dur": 74.387,
+   "wps": 4.23,
+   "wer": 0.006,
+   "gap": 0.8,
+   "runon": [],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.06,
+   "heard": "In this town, everyone gets a clone for one day, and at midnight it disappears. On my birthday I woke up and boom, a second me was standing next to my bed. I sent my clone to school and played video games all day. My clone ace the math test and washed every dish after school. At midnight, my clone should have disappeared, but it climbed into my bed instead. In the morning, Mom gave my clone the big pancake because it had washed every dish, even my best friend Max picked my clone for his team because it never missed a ball. hall. So I went to Town Hall to ask Mayor Bell why my clone would not leave. He said he was too busy and shut the door. But on my way home I saw a second Mayor Bell snoring on a park bench. The snoring one was the real mayor and the busy one in Town Hall was his clone. I shook him awake and he told me a clone never leaves while it still has your work to do. His clone had done his job for 20 years while he napped. So I did my own homework and my own dishes and my clone faded away. Then I told the whole town and they marched the real mayor back to work. His clone had nothing left to do, so it faded away in the middle of a speech. The real mayor had to finish the speech, and he did not even know the name of the town. That night the real mom walked in with a suitcase, home from a week at the beach. The mom who had been cooking and cleaning all week was her clone, and her clone is still here because mom still has not washed a single dish. So tell me, what work would you give your clone?",
+   "seed": 1014,
+   "gen_s": 612.7,
+   "rtf": 8.24,
+   "tempo": 0.92,
+   "duration": 81.89,
+   "faults": [],
+   "clean": true
+  },
+  {
+   "dur": 74.813,
+   "wps": 4.21,
+   "wer": 0.01,
+   "gap": 0.56,
+   "runon": [
+    "my bed instead. In the",
+    "missed a ball. So I"
+   ],
+   "rushed_lines": [],
+   "flags": [],
+   "score": 0.7,
+   "heard": "In this town, everyone gets a clone for one day, and at midnight it disappears. On my birthday, I woke up and boom, a second me was standing next to my bed. I sent my clone to school and played video games all day. My clone aced the math test and washed every dish after school. At midnight, my clone should have disappeared, but it climbed into my bed instead in the morning. Mom gave my clone the big pancake because it had washed every dish. Even my best friend Max picked my clone for his team because it never missed a ball. So, I went to Town Hall to ask Mayor Bell why my clone would not leave. He said he was too busy and shut the door, but on my way home, I saw a second Mayor Bell snoring on a park bench. The snoring one was the real mayor, and the busy one in Town Hall was his clone. I shook him awake and he told me a clone never leaves while it still has your work to do. His clone had done his job for 20 years while he napped, so I did my own homework and my own dishes and my clone faded away. Then I told the whole town and they marched the real mayor back to work. work, his clone had nothing left to do, so it faded away in the middle of a speech. The real mayor had to finish the speech, and he did not even know the name of the town. That night, the real mom walked in with a suitcase, home from a week at the beach. The mom who had been cooking and cleaning all week was her clone, and her clone is still here, because mom still has not washed a single dish, so tell me what work would you give Give your clones.",
+   "seed": 1015,
+   "gen_s": 608.7,
+   "rtf": 8.14,
+   "tempo": 0.92,
+   "duration": 82.35,
+   "faults": [
+    "hard pause inside a sentence: 'So I' at 29.72 s, 350 ms"
+   ],
+   "clean": false
+  }
+ ],
+ "kept": 1008,
+ "tempo": 0.925,
+ "duration": 85.67,
+ "wps_overall": 3.68,
+ "flagged": []
+}
