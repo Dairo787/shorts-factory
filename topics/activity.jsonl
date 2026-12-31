@@ -1347,3 +1347,17 @@
 {"at": "2026-12-31T09:49:17+00:00", "agent": "topic-intelligence", "action": "review", "channel": "dan-koe", "message": "kept 28, rejected 1 as duplicates or unusable", "rejected": [{"title": "The Silent Client Line", "why": "too similar to \"The Quiet Client Line\""}]}
 {"at": "2026-12-31T09:49:17+00:00", "agent": "topic-intelligence", "action": "save", "channel": "dan-koe", "message": "saved 28 topics; 32 unused now", "batch": "b-20261231-094917"}
 {"at": "2026-12-31T09:49:17+00:00", "agent": "topic-intelligence", "action": "check", "channel": "minimalistic-graphics", "message": "26 unused, 0 reserved, 16 in production, 1 published", "counts": {"unused": 26, "reserved": 0, "in_production": 16, "published": 1, "rejected": 15}}
+{"at": "2026-12-31T10:02:17+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0111 \"The Buffer Month\" -> reserved", "topic": "dan-koe-0111"}
+{"at": "2026-12-31T10:02:19+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0111 \"The Buffer Month\" -> rejected", "topic": "dan-koe-0111"}
+{"at": "2026-12-31T10:02:19+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0112 \"The Small Raise Rule\" -> reserved", "topic": "dan-koe-0112"}
+{"at": "2026-12-31T10:02:22+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0112 \"The Small Raise Rule\" -> rejected", "topic": "dan-koe-0112"}
+{"at": "2026-12-31T10:03:02+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0113 \"The Weekend Fix\" -> reserved", "topic": "dan-koe-0113"}
+{"at": "2026-12-31T10:03:02+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0113 \"The Weekend Fix\" -> rejected", "topic": "dan-koe-0113"}
+{"at": "2026-12-31T10:03:03+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0114 \"The Quiet Receipt of Time\" -> reserved", "topic": "dan-koe-0114"}
+{"at": "2026-12-31T10:03:03+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0114 \"The Quiet Receipt of Time\" -> rejected", "topic": "dan-koe-0114"}
+{"at": "2026-12-31T10:03:03+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0115 \"The Worn-Out Shoes\" -> reserved", "topic": "dan-koe-0115"}
+{"at": "2026-12-31T10:03:03+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0115 \"The Worn-Out Shoes\" -> rejected", "topic": "dan-koe-0115"}
+{"at": "2026-12-31T10:03:03+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0116 \"Two Lunch Boxes\" -> reserved", "topic": "dan-koe-0116"}
+{"at": "2026-12-31T10:03:04+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0117 \"The Second Handshake\" -> reserved", "topic": "dan-koe-0117"}
+{"at": "2026-12-31T10:14:55+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0116 \"Two Lunch Boxes\" -> in_production", "topic": "dan-koe-0116"}
+{"at": "2026-12-31T10:14:55+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0117 \"The Second Handshake\" -> in_production", "topic": "dan-koe-0117"}

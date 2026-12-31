@@ -3528,7 +3528,7 @@
    "idea": "The story follows someone who lives as if every bill is due at once, until they build one extra month of breathing room. The payoff is the emotional shift from crisis to calm, with a visible cushion of gold that changes every decision.",
    "hook": "A calendar flips while bills stack up beside a small growing pile of savings.",
    "subarea": "financial safety",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -3541,6 +3541,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-31T10:02:17+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T10:02:19+00:00",
+     "status": "rejected",
+     "note": "too close to the-gap (buffer jar, one month ahead) and the-umbrella"
     }
    ]
   },
@@ -3550,7 +3560,7 @@
    "idea": "Whenever income rises, the character quietly locks most of the increase away before lifestyle can absorb it. The ending shows that one rule turns each raise into acceleration instead of a larger bill.",
    "hook": "A pay stub glows beside a jar that refuses to stay empty.",
    "subarea": "income growth",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -3563,6 +3573,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-31T10:02:19+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T10:02:22+00:00",
+     "status": "rejected",
+     "note": "too close to the-raise-trap (raise goes into the jar first)"
     }
    ]
   },
@@ -3572,7 +3592,7 @@
    "idea": "A broken chair, loose shelf, or leaky item would normally trigger a replacement, but the character spends one weekend fixing what can be fixed. The payoff is not just money saved, but a home that starts to glow with ownership and capability.",
    "hook": "A workbench, a repair kit, and a broken household item sit under one warm lamp.",
    "subarea": "practical frugality",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -3585,6 +3605,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-31T10:03:02+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T10:03:02+00:00",
+     "status": "rejected",
+     "note": "too close to fix-it-first (repair instead of replace)"
     }
    ]
   },
@@ -3594,7 +3624,7 @@
    "idea": "A figure treats time like a real bill, declining one distraction after another to protect a focused block for work. The ending shows that guarding time creates the same glow as saving money, because both become future freedom.",
    "hook": "A phone, game controller, and invitation cards sit beside a glowing clock on the desk.",
    "subarea": "time management",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-29T09:58:14+00:00",
    "source": {
     "provider": "openai",
@@ -3607,6 +3637,16 @@
      "at": "2026-12-29T09:58:14+00:00",
      "status": "unused",
      "note": "added from batch b-20261229-095814"
+    },
+    {
+     "at": "2026-12-31T10:03:03+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T10:03:03+00:00",
+     "status": "rejected",
+     "note": "too close to one-good-hour / priced-in-hours / wall-of-excuses (time as a price, declining distractions)"
     }
    ]
   },
@@ -3616,7 +3656,7 @@
    "idea": "A faceless worker keeps wearing a pair of shoes until the soles split, while another figure quietly sets out a repaired pair, a polish cloth, and a small savings tin in warm light. The payoff is a simple visual parable that replacing habits costs less than repeatedly enduring their damage.",
    "hook": "Close-up: one shoe sole peels open under a glowing streetlamp.",
    "subarea": "habit cost and maintenance",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -3629,6 +3669,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2026-12-31T10:03:03+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T10:03:03+00:00",
+     "status": "rejected",
+     "note": "repair/maintenance idea too close to fix-it-first, and two figures with shoes do not read in one second"
     }
    ]
   },
@@ -3638,7 +3688,7 @@
    "idea": "Two workers leave the same dim apartment each morning, one grabbing a glowing homemade lunch box and the other taking cold red takeout bags that pile up day after day. By the end, the first has a full coin jar while the second still stares at an empty wallet, showing how small daily choices shape wealth over time.",
    "hook": "Split screen: one lunch box glows gold, the other glows cold red.",
    "subarea": "daily spending habits",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -3651,6 +3701,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2026-12-31T10:03:03+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T10:14:55+00:00",
+     "status": "in_production",
+     "note": "story the-lunch-box"
     }
    ]
   },
@@ -3660,7 +3720,7 @@
    "idea": "Two faceless figures meet for the same offer: one rushes in with red, impulsive choices, the other returns with a notebook, a folder, and a calm posture. The first handshake breaks, while the second opens into a glowing long-term deal, showing that discipline earns trust and better terms.",
    "hook": "Two hands reach for the same deal in amber light.",
    "subarea": "business trust and discipline",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -3673,6 +3733,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2026-12-31T10:03:04+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T10:14:55+00:00",
+     "status": "in_production",
+     "note": "story the-second-handshake"
     }
    ]
   },
