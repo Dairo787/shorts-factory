@@ -632,7 +632,7 @@
    "idea": "Place a ring system around Earth and show how it would look from the ground and from orbit. The payoff is a scale-and-behavior comparison that reveals why rings are not just pretty, but dynamically fragile.",
    "hook": "What if Earth had rings?",
    "subarea": "Space / what-if at scale",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -645,6 +645,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2026-12-31T05:05:24+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T05:26:05+00:00",
+     "status": "in_production",
+     "note": "video earth-had-rings"
     }
    ]
   },

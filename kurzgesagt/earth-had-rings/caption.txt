@@ -1,0 +1,13 @@
+What would Earth look like with rings like Saturn's, and could it ever really happen?
+
+Sources:
+NASA Science, "Saturn: Facts" (rings extend up to 282,000 km from the planet; main rings typically about 10 m thick; chunks of ice and rock from dust grains to the size of a house; thought to be pieces of comets, asteroids or shattered moons): https://science.nasa.gov/saturn/facts/
+NASA/JPL Photojournal, "Translucent Arcs" (PIA14943) (rings extend up to 282,000 km; about 10 m thick in most places): https://www.jpl.nasa.gov/images/pia14943-translucent-arcs/
+NASA Science, Cassini "Rings" (generally about 10 m thick): https://science.nasa.gov/mission/cassini/science/rings/
+NASA Science, "Moon Facts" (average distance 384,400 km): https://science.nasa.gov/moon/facts/
+A. Tomkins, "Hidden craters reveal Earth may once have had a ring – like Saturn", Monash Lens, 26 September 2024 (21 craters, all on land near the equator at the time; about 30% of the suitable land was there; Roche limit break-up; ring around 466 million years ago lasting tens of millions of years; cooling and the ice age; the ring's shade might have caused cooling, still to be modelled): https://lens.monash.edu/@science/2024/09/26/1387020/hidden-craters-reveal-earth-may-once-have-had-a-ring-like-saturn
+Tomkins, Martin & Cawood, "Evidence suggesting that earth had a ring in the Ordovician", Earth and Planetary Science Letters (2024): https://doi.org/10.1016/j.epsl.2024.118991
+Eos (AGU), "A Close Asteroid Encounter May Have Once Given Earth a Ring" (all craters within 30 degrees of the equator; ring dissipating over at least 40 million years; outside scientists' doubts about crater ages): https://eos.org/articles/a-close-asteroid-encounter-may-have-once-given-earth-a-ring
+Ghienne et al., "A Cenozoic-style scenario for the end-Ordovician glaciation", Nature Communications 5:4485 (2014): https://doi.org/10.1038/ncomms5485
+NASA Goddard, "NASA Research Reveals Saturn is Losing Its Rings at 'Worst-Case-Scenario' Rate" (2018) (ring rain could fill an Olympic swimming pool in half an hour; less than 100 million years left): https://www.nasa.gov/press-release/goddard/2018/ring-rain
+"More than halfway to the Moon": 282,000 km / 384,400 km = 0.73 (our calculation).
