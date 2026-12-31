@@ -100,7 +100,10 @@ def skin(name, col, body=True):
     g = N.new('ShaderNodeNewGeometry'); at = N.new('ShaderNodeAttribute'); at.attribute_name = 'rimw'
     dv = N.new('ShaderNodeVectorMath'); dv.operation = 'DOT_PRODUCT'; L.new(g.outputs['Normal'], dv.inputs[0]); L.new(g.outputs['Incoming'], dv.inputs[1])
     ab = N.new('ShaderNodeMath'); ab.operation = 'ABSOLUTE'; L.new(dv.outputs['Value'], ab.inputs[0])
-    sub = N.new('ShaderNodeMath'); sub.operation = 'SUBTRACT'; L.new(at.outputs['Fac'], sub.inputs[0]); L.new(ab.outputs[0], sub.inputs[1])
+    sub = N.new('ShaderNodeMath'); sub.operation = 'SUBTRACT'; L.new(at.outputs['Fac'], sub.inputs[0]); tg = N.new('ShaderNodeTangent'); tg.direction_type = 'UV_MAP'; tg.uv_map = 'axis'; ax = N.new('ShaderNodeAttribute'); ax.attribute_name = 'axial'
+    td = N.new('ShaderNodeVectorMath'); td.operation = 'DOT_PRODUCT'; L.new(tg.outputs[0], td.inputs[0]); L.new(g.outputs['Incoming'], td.inputs[1]); sq = N.new('ShaderNodeMath'); sq.operation = 'MULTIPLY'; L.new(td.outputs['Value'], sq.inputs[0]); L.new(td.outputs['Value'], sq.inputs[1])
+    sa = N.new('ShaderNodeMath'); sa.operation = 'MULTIPLY_ADD'; L.new(sq.outputs[0], sa.inputs[0]); mn = N.new('ShaderNodeMath'); mn.operation = 'MULTIPLY'; mn.inputs[1].default_value = -1; L.new(ax.outputs['Fac'], mn.inputs[0]); L.new(mn.outputs[0], sa.inputs[1]); sa.inputs[2].default_value = 1
+    rt = N.new('ShaderNodeMath'); rt.operation = 'SQRT'; L.new(sa.outputs[0], rt.inputs[0]); mx = N.new('ShaderNodeMath'); mx.operation = 'MAXIMUM'; mx.inputs[1].default_value = .22; L.new(rt.outputs[0], mx.inputs[0]); dvd = N.new('ShaderNodeMath'); dvd.operation = 'DIVIDE'; L.new(ab.outputs[0], dvd.inputs[0]); L.new(mx.outputs[0], dvd.inputs[1]); L.new(dvd.outputs[0], sub.inputs[1])
     ed = N.new('ShaderNodeMapRange'); ed.interpolation_type = 'SMOOTHSTEP'; ed.inputs[1].default_value = 0; ed.inputs[2].default_value = .10; L.new(sub.outputs[0], ed.inputs[0])
     tot = None
     for k in ('key', 'cool'):
@@ -194,7 +197,7 @@ class Person:
     def __init__(s, name, h=1.75, child=False, top=(.3, .3, .3), legs=None, sleeve=1.0, coat=0, hair=None, hat=None, collar=False, scarf=None, wide=1.0, white=False, body=C('10131f'), trim=None, pack=None, phones=None, hood=False, snowy=0):
         s.name, s.h = name, h; H = h; s.rh = H * (.112 if child else .094)
         s.L = dict(hip=.465 * H, spine=.315 * H, neck=.022 * H, sw=.074 * H * wide, hw=.040 * H, ua=.155 * H, fa=.150 * H, th=.218 * H, sh=.212 * H, ank=.035 * H)
-        s.rarm, s.rleg = .0225 * H, .0275 * H; L = s.L; s.vs, s.fs, s.mi, s.w, s.rw = [], [], [], [], []
+        s.rarm, s.rleg = .0225 * H, .0275 * H; L = s.L; s.vs, s.fs, s.mi, s.w, s.rw, s.ax, s.uv = [], [], [], [], [], [], []
         s.mats = [skin(name + '_body', body), skin(name + '_top', top, False), skin(name + '_legs', legs, False) if legs else None, skin(name + '_hair', (.75, .74, .72) if white else body), skin(name + '_hat', hat[1], False) if hat else None, skin(name + '_scarf', scarf, False) if scarf else None, skin(name + '_trim', trim, False) if trim else None, skin(name + '_pack', pack, False) if pack else None, skin(name + '_phones', phones, False) if phones else None, mat(name + '_snow', (.82, .87, .96), .8, .02, 5, .3, bscale=60) if snowy else None]
         hz = L['hip']; ck = hz + L['spine']; s.rest = {}
         def bone(n, a, b, hint=(1, 0, 0)): m = frame(V(b) - V(a), V(hint)).to_4x4(); m.translation = a; s.rest[n] = m
@@ -210,9 +213,9 @@ class Person:
             s.foot('ft' + S, V((0, y * L['hw'], L['ank'])))
             if sleeve: k = sleeve * .93 * (L['ua'] + L['fa']); P = [V((0, y * L['sw'] * .96, sz + s.rarm * .25)), V((0, y * L['sw'], sz - L['ua'])), V((0, y * L['sw'], sz - k))]; s.limb(['ua' + S, 'fa' + S], P if k > L['ua'] * 1.05 else [P[0], V((0, y * L['sw'], sz - k))], s.rarm * 1.5, 1, flat=True)
             if legs: s.limb(['th' + S, 'sh' + S], [V((0, y * L['hw'], hz)), V((0, y * L['hw'], hz - L['th'])), V((0, y * L['hw'], hz - L['th'] - L['sh'] * .86))], s.rleg * 1.35, 2, flat=True)
-        w0 = L['sw'] + s.rarm * .35; low = hz - .035 * H - coat * H; T = []   # torso: profile (height, half depth, half width)
+        w0 = L['sw'] + s.rarm * .35; low = hz - (.062 if legs else .040) * H - coat * H; bw = .084 if legs else .066; T = []   # torso: profile (height, half depth, half width)
         for t in range(0, 31):
-            u = t / 30; z = low + (ck + .012 * H - low) * u; v = max(0, min(1, (z - hz) / L['spine'])); d = .050 * H + .006 * H * math.sin(v * math.pi); w = (.056 + .030 * v) * H * wide
+            u = t / 30; z = low + (ck + .012 * H - low) * u; v = max(0, min(1, (z - hz) / L['spine'])); d = .050 * H + .006 * H * math.sin(v * math.pi); w = (bw + (.087 - bw) * v) * H * wide; d += .006 * H * (1 - v) * bool(legs)
             if z < hz: d += (hz - z) * .10; w += (hz - z) * .12
             top_ = max(0, (z - (ck - .055 * H)) / (.067 * H)); k = math.sqrt(max(0, 1 - top_ ** 2.4)) if top_ > 0 else 1; T.append((z, max(d * (.35 + .65 * k), .02 * H), max(w * (.30 + .70 * k), .022 * H)))
         s.torso(T, 1); s.limb(['sp2', 'head'], [V((0, 0, ck - .02 * H)), V((0, 0, ck + L['neck'])), V((0, 0, ck + L['neck'] + s.rh * .5))], .021 * H, 0)
@@ -226,19 +229,26 @@ class Person:
         if phones:   # headphones over the hair
             for i in range(25): a = math.pi * i / 24; s.blob('head', s.hc + V((0, math.cos(a), math.sin(a))) * s.rh * 1.07, (s.rh * .11, s.rh * .09, s.rh * .09), 8, .6, 10)
             for y in (-1, 1): s.blob('head', s.hc + V((0, y * s.rh * 1.02, -.02 * s.rh)), (s.rh * .34, s.rh * .17, s.rh * .38), 8, .8)
-        if snowy:
-            rnd = random.Random(3); top_z = s.rh * (1.02 if hat else .96); s.blob('head', s.hc + V((.06 * s.rh, 0, top_z)), (s.rh * .92, s.rh * .86, s.rh * .20 * snowy), 9, 0); s.blob('head', s.hc + V((1.08, 0, .46)) * s.rh, (s.rh * .36, s.rh * .56, s.rh * .10 * snowy), 9, 0)
-            for y in (-1, 1): s.blob('sp2', V((0, y * .068 * H, ck - .004 * H)), (.040 * H, .046 * H, .020 * H * snowy), 9, 0)
+        if snowy:   # snow lies snugly on the head or the cap, and on the shoulders
+            c, r = s.hc, s.rh; R = []; a0 = math.radians(58 if hat else 42)
+            for i in range(12):
+                a = a0 * (1 - i / 11); k = 1.03 + .13 * snowy * (1 - (a / a0) ** 3); q = r * k
+                R.append([c + (V((1.04 * 1.10 * q * math.sin(a) ** .8 * math.cos(2 * math.pi * j / 32) + r * .09, 1.10 * q * math.sin(a) ** .8 * math.sin(2 * math.pi * j / 32), r * .32 + r * .74 * (k + .02) * math.cos(a) ** .8)) if hat else V((q * math.sin(a) * math.cos(2 * math.pi * j / 32), q * math.sin(a) * math.sin(2 * math.pi * j / 32), q * math.cos(a)))) for j in range(32)])
+            s.rings(R, 9, [{'head': 1}] * 12, 0, seg=32)
+            if hat: s.blob('head', c + V((1.10, 0, .455)) * r, (r * .36, r * .56, r * .055), 9, 0)
+            if snowy > .5:
+                for y in (-1, 1): s.blob('sp2', V((0, y * .062 * H, ck + .000 * H)), (.036 * H, .040 * H, .016 * H), 9, 0)
         s.hairdo(hair, hat); s.build()
 
     # geometry with weights
-    def add(s, vs, fs, mi, w, rw):
-        k = len(s.vs); s.vs += [tuple(v) for v in vs]; s.fs += [tuple(k + i for i in f) for f in fs]; s.mi += [mi] * len(fs); s.w += w; s.rw += [rw] * len(vs) if not isinstance(rw, list) else rw
-    def rim(s, r, f=1.0): q = min(.92, f * .0052 * (s.h / 1.75) ** .5 / r); return math.sqrt(1 - (1 - q) ** 2)
-    def rings(s, R, mi, W, rw, cap=True, seg=24):
+    def add(s, vs, fs, mi, w, rw, ax=0, uv=None):
+        k = len(s.vs); s.ax += [ax] * len(vs); s.uv += uv or [[(0, 0)] * len(f) for f in fs]; s.vs += [tuple(v) for v in vs]; s.fs += [tuple(k + i for i in f) for f in fs]; s.mi += [mi] * len(fs); s.w += w; s.rw += [rw] * len(vs) if not isinstance(rw, list) else rw
+    def rim(s, r, f=1.0): q = min(.92, f * .0044 * (s.h / 1.75) ** .5 / r); return math.sqrt(1 - (1 - q) ** 2)
+    def rings(s, R, mi, W, rw, cap=True, seg=24, ax=0):
         n = len(R); vs = [v for r in R for v in r]; fs = [(i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j) for i in range(n - 1) for j in range(seg)]
-        if cap: fs += [tuple(range(seg))[::-1], tuple((n - 1) * seg + j for j in range(seg))]
-        s.add(vs, fs, mi, [w for w in W for _ in range(seg)], rw)
+        uv = [[(i / n, j / seg), (i / n, (j + 1) / seg), ((i + 1) / n, (j + 1) / seg), ((i + 1) / n, j / seg)] for i in range(n - 1) for j in range(seg)]
+        if cap: fs += [tuple(range(seg))[::-1], tuple((n - 1) * seg + j for j in range(seg))]; uv += [[(math.cos(a / seg * 6.283), math.sin(a / seg * 6.283)) for a in range(seg)]] * 2
+        s.add(vs, fs, mi, [w for w in W for _ in range(seg)], rw, ax, uv)
     def limb(s, bones, P, r, mi, flat=False, seg=24):
         """Vertical tube through the points P; weights blend softly round each joint."""
         Z = [p.z for p in P]; top, bot = Z[0], Z[-1]; sg = 1 if bot < top else -1; Ln = abs(top - bot); zs = [r * (1 - math.cos(a * math.pi / 12)) - r for a in range(7)] + [Ln * i / 34 for i in range(1, 34)]
@@ -251,11 +261,11 @@ class Person:
             R.append([V((q.x + rr * math.cos(2 * math.pi * j / seg), q.y + rr * math.sin(2 * math.pi * j / seg), z)) for j in range(seg)])
             if len(P) == 2: W.append({bones[0]: 1})
             else: j = abs(top - Z[1]); k = ease((d - j + r * 1.5) / (3 * r)); W.append({bones[0]: 1 - k, bones[1]: k})
-        s.rings(R, mi, W, s.rim(r))
+        s.rings(R, mi, W, s.rim(r), ax=1)
     def torso(s, T, mi, seg=36):
         hz = s.L['hip']; mid = s.L['spine'] / 2; R, W = [], []
         for z, d, w in T: R.append([V((d * math.cos(2 * math.pi * j / seg), w * math.sin(2 * math.pi * j / seg), z)) for j in range(seg)]); k = ease((z - hz - mid * .3) / (mid * 1.4)); W.append({'sp1': 1 - k, 'sp2': k})
-        s.rings(R, mi, W, s.rim(.055 * s.h), seg=seg)
+        s.rings(R, mi, W, s.rim(.055 * s.h), seg=seg, ax=1)
     def blob(s, bone, c, r, mi, f=1.0, seg=24):
         R = [[c + V((r[0] * math.sin(math.pi * i / 20) * math.cos(2 * math.pi * j / seg), r[1] * math.sin(math.pi * i / 20) * math.sin(2 * math.pi * j / seg), -r[2] * math.cos(math.pi * i / 20))) for j in range(seg)] for i in range(21)]; s.rings(R, mi, [{bone: 1}] * 21, s.rim(max(r[0], r[1]), f), False, seg)
     def foot(s, bone, a):
@@ -283,7 +293,8 @@ class Person:
             for i in range(70):
                 a = math.acos(1 - rnd.random() * .95); b = i * 2.39996; d = V((math.sin(a) * math.cos(b) - .15, math.sin(a) * math.sin(b), math.cos(a))); s.blob('head', c + d.normalized() * r * .96, (r * .2,) * 3, 3, .7, 12)
         if hair == 'sides':   # short hair round the back of the head, below a cap
-            for i in range(26): b = math.radians(70 + 220 * i / 25); s.blob('head', c + V((math.cos(b) * .93, math.sin(b) * .93, -.02 - .1 * (i % 2))) * r, (r * .19,) * 3, 3, .7, 12)
+            for q, z, k in ((.90, .10, .24), (.91, -.12, .21), (.86, -.32, .15)):
+                for i in range(60): b = math.radians(72 + 216 * i / 59); u = i / 59; e = min(1, 6 * min(u, 1 - u) + .35); s.blob('head', c + V((math.cos(b) * q, math.sin(b) * q, z)) * r, (r * k * e, r * k * e, r * k * 1.1 * e), 3, .35, 12)
         if hat and hat[0] == 'cap':   # flat cap: soft crown, short peak
             R = []
             for i in range(15): u = i / 14; a = u * math.pi / 2; q = r * 1.10 * math.cos(a) ** .55 if i < 14 else .002; R.append([c + V((q * math.cos(2 * math.pi * j / 32) * 1.04 + r * .10 * u, q * math.sin(2 * math.pi * j / 32), r * .30 + r * .74 * math.sin(a) + .10 * r * math.cos(2 * math.pi * j / 32) * (1 - u))) for j in range(32)])
@@ -295,7 +306,7 @@ class Person:
     def build(s):
         used = [i for i, m in enumerate(s.mats) if m]; ix = {i: k for k, i in enumerate(used)}; o = mesh(s.name, s.vs, s.fs, None, True)
         for i in used: o.data.materials.append(s.mats[i])
-        o.data.polygons.foreach_set('material_index', [ix[i] for i in s.mi]); o.data.attributes.new('rimw', 'FLOAT', 'POINT').data.foreach_set('value', s.rw)
+        o.data.polygons.foreach_set('material_index', [ix[i] for i in s.mi]); o.data.attributes.new('rimw', 'FLOAT', 'POINT').data.foreach_set('value', s.rw); o.data.attributes.new('axial', 'FLOAT', 'POINT').data.foreach_set('value', [float(a) for a in s.ax]); o.data.uv_layers.new(name='axis').data.foreach_set('uv', [x for f in s.uv for q in f for x in q])
         ar = bpy.data.armatures.new(s.name); s.rig = link(bpy.data.objects.new(s.name + '_rig', ar)); bpy.context.view_layer.objects.active = s.rig; bpy.ops.object.mode_set(mode='EDIT')
         for n in BONES: b = ar.edit_bones.new(n); b.head = (0, 0, 0); b.tail = (0, .1, 0); b.matrix = s.rest[n]
         bpy.ops.object.mode_set(mode='OBJECT'); g = {n: o.vertex_groups.new(name=n) for n in BONES}; bag = {}
@@ -349,7 +360,7 @@ class Person:
         for n in BONES:
             b = s.rig.pose.bones[n]; m = s.rest[n].inverted() @ M[n]; q = m.to_quaternion(); n in s.prev and q.make_compatible(s.prev[n]); s.prev[n] = q.copy(); b.location = m.translation; b.rotation_quaternion = q
             b.keyframe_insert('location', frame=f); b.keyframe_insert('rotation_quaternion', frame=f)
-        s.log.setdefault('head', {})[f] = tuple(out['head']); s.log.setdefault('hands', {})[f] = (tuple(out['hL']), tuple(out['hR'])); return out
+        s.log.setdefault('feet', {})[f] = {k: tuple(P['feet'][k][:3]) for k in 'LR'}; s.log.setdefault('head', {})[f] = tuple(out['head']); s.log.setdefault('hands', {})[f] = (tuple(out['hL']), tuple(out['hR'])); return out
 
 
 class Walk:

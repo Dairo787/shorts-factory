@@ -81,8 +81,8 @@ def house(season='summer', lamp_on=lambda f: 1, n=1, inside=1.0, door=lambda f: 
     # wall of overlapping boards, with a gable
     for i in range(34):
         z = .30 + i * .165; lim = lambda q: max(0, min(3.2, (5.62 - q) / .5818 * 1.0)); a, b = lim(z - .092), lim(z + .092)
-        if a > .05: o = mesh('board', [(-a, -.012, -.092), (a, -.012, -.092), (b, .010, .092), (-b, .010, .092), (-a, .012, -.092), (a, .012, -.092)], [(0, 1, 2, 3), (4, 5, 1, 0)], side[rnd.randrange(3)]); o.location = (0, .0, z)
-    box('core', (6.3, .1, 3.6), (0, .12, 1.8), side[0]); box('base', (6.5, .16, .34), (0, -.02, .13), stone)
+        for l0, r0, l1, r1 in ([(-a, a, -b, b)] if not DECK - .1 < z < DECK + 2.10 else [(-a, -.47, -b, -.47), (.47, a, .47, b)]) if a > .05 else []: o = mesh('board', [(l0, -.012, -.092), (r0, -.012, -.092), (r1, .010, .092), (l1, .010, .092), (l0, .012, -.092), (r0, .012, -.092)], [(0, 1, 2, 3), (4, 5, 1, 0)], side[rnd.randrange(3)]); o.location = (0, .0, z)
+    [box('core', (2.68, .1, 3.6), (s * 1.81, .12, 1.8), side[0]) for s in (-1, 1)]; box('core', (.96, .1, 1.0), (0, .12, 3.14), side[0]); box('base', (6.5, .16, .34), (0, -.02, .13), stone)
     for x in (-3.2, 3.2): box('corner', (.14, .12, 3.5), (x, -.02, 1.95), trim)
     for s in (-1, 1):   # gable roof edge
         a = math.atan2(1.92, 3.3); box('eave', (4.15, .75, .10), (s * 1.72, -.22, 4.73), roof, (0, s * a, 0)); box('fascia', (4.15, .06, .20), (s * 1.72, -.60, 4.68), trim, (0, s * a, 0))
@@ -106,7 +106,7 @@ def house(season='summer', lamp_on=lambda f: 1, n=1, inside=1.0, door=lambda f: 
     # door with a hinge on its left side
     dx = DOOR_X; w, h = .94, 2.08
     for x in (-1, 1): box('jamb', (.11, .14, h + .1), (dx + x * (w / 2 + .055), -.05, DECK + h / 2 + .03), trim)
-    box('lintel', (w + .34, .15, .13), (dx, -.05, DECK + h + .10), trim); hole = glow('hall', (1, .52, .20), 1.5 * inside); box('hall', (w, .02, h), (dx, .02, DECK + h / 2), hole, bevel=0)
+    box('lintel', (w + .34, .15, .13), (dx, -.05, DECK + h + .10), trim); hw = mat('hallw', C('8f7f5e'), .9, .07, 3, .08); [box('hallside', (.06, 2.2, 2.6), (dx + s * .72, 1.27, DECK + 1.3), hw, bevel=0) for s in (-1, 1)]; box('hallback', (1.5, .06, 2.6), (dx, 2.3, DECK + 1.3), hw, bevel=0); box('halltop', (1.5, 2.3, .06), (dx, 1.25, DECK + 2.5), hw, bevel=0); box('hallfloor', (1.5, 2.35, .05), (dx, 1.14, DECK - .02), deck[0], bevel=0); box('hallpic', (.42, .03, .52), (dx - .1, 2.25, DECK + 1.55), trim); box('hallpic2', (.34, .03, .44), (dx - .1, 2.23, DECK + 1.55), wood); lamp('halll', (dx + .2, 1.5, DECK + 2.2), 34 * inside, (1, .60, .28), .12)
     hinge = link(bpy.data.objects.new('hinge', None)); hinge.location = (dx - w / 2, -.055, DECK + .01); parts = [box('door', (w - .01, .05, h - .01), (w / 2, 0, h / 2), wood)]
     for zz, hh in ((.42, .58), (1.10, .56)):
         for xx in (.25, .69): parts.append(box('panel', (.34, .03, hh), (xx, -.022, zz), wood, bevel=.014))
@@ -114,6 +114,7 @@ def house(season='summer', lamp_on=lambda f: 1, n=1, inside=1.0, door=lambda f: 
     for o in parts: o.parent = hinge
     key(hinge, 'rotation_euler', door, n, 2)
     box('mat', (.80, .46, .02), (dx, -.46, DECK + .012), mat('doormat', C('4a3826'), .98, .25, 30, .8))
+    ch = mat('chr', C('5c4632'), .6, .1, 5, .1); box('chs', (.52, .50, .05), (-1.60, -.52, DECK + .44), ch); box('chb', (.52, .05, .62), (-1.60, -.26, DECK + .76), ch); [box('chl', (.05, .05, .44), (-1.60 + sx * .22, -.52 + sy * .21, DECK + .22), ch) for sx in (-1, 1) for sy in (-1, 1)]
     # the porch lamp: arm, cap, bulb
     x, y, z = LAMP; box('plate', (.10, .03, .24), (x, -.05, z + .04), iron); box('arm', (.022, .26, .022), (x, -.17, z + .14), iron); lathe('shade', [(.022, .15), (.03, .13), (.05, .115), (.135, .055), (.142, .045), (.128, .05), (.045, .10), (.001, .11)], iron, (x, y, z)); lathe('socket', [(.024, .11), (.024, .045)], iron, (x, y, z))
     bm = glow('bulb', (1, .62, .28), 1); bulb = lathe('bulb', [(.002, -.062), (.022, -.056), (.036, -.036), (.040, -.014), (.034, .010), (.020, .034), (.018, .055)], bm, (x, y, z)); bulb.visible_shadow = False
@@ -123,6 +124,7 @@ def house(season='summer', lamp_on=lambda f: 1, n=1, inside=1.0, door=lambda f: 
     # path, garden, street
     for i in range(9):
         r = random.Random(i); box('slab', (1.18 + r.uniform(-.05, .05), .66, .07), (r.uniform(-.03, .03), -2.98 - i * .72, .0), stone, (0, 0, r.uniform(-.03, .03)), .02)
+        if snow: snow_cap((1.12, .62), (0, -2.98 - i * .72, .034), white, 40 + i, .022)
     gm = white or soil; N = 90; vs = [((i / N - .5) * 44, -34 + 44 * j / N, 0) for i in range(N + 1) for j in range(N + 1)]
     def gh(x, y): p = min(1, max(0, (abs(x) - .60) / .35)) if y > -9.2 else 0; return (-.012 + (.085 if snow else .02) * p + (.035 if snow else .02) * p * (math.sin(x * 1.7 + 2) * math.sin(y * 1.3) + .5 * math.sin(x * 4 + y * 3)))
     mesh('ground', [(x, y, gh(x, y)) for x, y, _ in vs], [(i * (N + 1) + j, (i + 1) * (N + 1) + j, (i + 1) * (N + 1) + j + 1, i * (N + 1) + j + 1) for i in range(N) for j in range(N)], gm, True)
@@ -142,6 +144,11 @@ def house(season='summer', lamp_on=lambda f: 1, n=1, inside=1.0, door=lambda f: 
         for s in (-1, 1): box('nr', (w_ * .66, 5.4, .16), (xx + s * w_ * .25, yy, hh + w_ * .16), nr, (0, s * a, 0))
         if snow: [setattr(snow_cap((w_ * .66, 5.4), (xx + s * w_ * .25, yy, hh + w_ * .16 + .1), white, i, .12), 'rotation_euler', (0, s * a, 0)) for s in (-1, 1)]
         for k in range(3): box('nw', (.55, .03, .75), (xx + (k - 1) * 1.5, yy - 2.52, hh * .62), far if (i + k) % 4 == 0 else nr, bevel=0)
+    for i, (xx, w_, hh) in enumerate(((-13, 7, 4.8), (-4.2, 6.2, 4.2), (4.6, 6.6, 5.0), (13.5, 7, 4.6))):
+        yy = -25.5; box('nb', (w_, 5, hh), (xx, yy, hh / 2), nb)
+        for s in (-1, 1): box('nr', (w_ * .66, 5.4, .16), (xx + s * w_ * .25, yy, hh + w_ * .16), white if snow else nr, (0, s * .62, 0))
+        for k in range(3): box('nw', (.6, .03, .8), (xx + (k - 1) * 1.6, yy + 2.52, hh * .52), far if (i * 2 + k) % 5 == 0 else nr, bevel=0)
+    for xx, sd in ((-8.6, 21), (9.2, 23), (.4, 27)): tree((xx, -19.8, 0), 6.0, bark, sd)
     return dict(lamp=L, bulb=bulb, hinge=hinge, pane=pane)
 
 
@@ -152,12 +159,25 @@ def stars(n=260, seed=4):
     mesh('stars', vs, fs, glow('star', (.8, .88, 1), 1.6))
 
 
+def moon(at=(14.5, 85, 39), r=2.3):
+    """A quiet full moon behind the roof."""
+    ball('moon', r, at, glow('moonm', (.80, .87, 1), 1.5)); return at
+
+
+def puff(n, at, f0, m, count=26, seed=1):
+    """A little snow falls from a sleeve at frame f0."""
+    rnd = random.Random(seed)
+    for _ in range(count):
+        o = ball('puff', rnd.uniform(.005, .013), (0, 0, 0), m); v = V((rnd.gauss(-.05, .25), rnd.gauss(-.15, .2), rnd.uniform(0, .5))); b = V(at) + V((rnd.gauss(0, .035), rnd.gauss(0, .03), 0)); s = f0 + rnd.uniform(0, 18)
+        for f in range(0, n + 2): q = (f - s) / FPS; o.location = b + v * q + V((0, 0, -3.4)) * q * q if q > 0 else (0, 0, -5); o.keyframe_insert('location', frame=f)
+
+
 def night(moon=.9, sky=1.0, to=(0, -1, 1), frm=(-7, -9, 9)):
     """Blue night: weak sky and a soft moon from the left."""
     world((.010, .022, .066), (.060, .070, .125), sky); lamp('moon', frm, moon, (.42, .56, 1.0), math.radians(3), 'SUN', to)
 
 
-def flakes(n, count=900, area=((-6, 6), (-9, 0), (0, 6)), size=.012, speed=.75, seed=3, col=(.9, .93, 1), streak=None):
+def flakes(n, count=900, area=((-6, 6), (-10, -2.35), (0, 7)), size=.012, speed=.75, seed=3, col=(.9, .93, 1), streak=None):
     """Falling snow (or rain with streak = length). Position is a function of the frame."""
     rnd = random.Random(seed); m = mat('flake', col, .9, 0, 1, 0) if not streak else glow('drop', (.55, .66, .9), .16); (x0, x1), (y0, y1), (z0, z1) = area; H = z1 - z0; k = 8
     for g in range(k):   # eight groups that fall at slightly different speeds; each group is stacked twice so it never runs out
@@ -167,8 +187,8 @@ def flakes(n, count=900, area=((-6, 6), (-9, 0), (0, 6)), size=.012, speed=.75, 
             for zz in (z, z + H):
                 b = len(vs)
                 if streak: vs += [(x - r, y, zz), (x + r, y, zz), (x + r + .03 * streak, y, zz + streak), (x - r + .03 * streak, y, zz + streak)]; fs.append((b, b + 1, b + 2, b + 3))
-                else: vs += [(x + r, y, zz), (x - r, y, zz), (x, y + r, zz), (x, y - r, zz), (x, y, zz + r), (x, y, zz - r)]; fs += [(b + p, b + q, b + s) for p, q, s in ((0, 2, 4), (2, 1, 4), (1, 3, 4), (3, 0, 4), (2, 0, 5), (1, 2, 5), (3, 1, 5), (0, 3, 5))]
-        o = mesh('fall', vs, fs, m); ph = rnd.random() * 6
+                else: vs += [(x + r * math.sin(a) * math.cos(j * 1.0472), y + r * math.sin(a) * math.sin(j * 1.0472), zz + r * math.cos(a)) for a in (.25, .95, 1.5708, 2.19, 2.89) for j in range(6)]; fs += [(b + i * 6 + j, b + i * 6 + (j + 1) % 6, b + i * 6 + 6 + (j + 1) % 6, b + i * 6 + 6 + j) for i in range(4) for j in range(6)]
+        o = mesh('fall', vs, fs, m, not streak); ph = rnd.random() * 6
         for f in range(0, n + 2):
             t = f / FPS + g * .7; o.location = (0 if streak else .12 * math.sin(t * .9 + ph), 0, z0 - (t * sp) % H); o.keyframe_insert('location', frame=f)
         for fc in o.animation_data.action.fcurves: [setattr(p, 'interpolation', 'LINEAR') for p in fc.keyframe_points]
@@ -217,8 +237,8 @@ def flat(n, light=lambda f: 0, corridor=lambda f: 1):
     wl = mat('fw', C('5d6470'), .9, .06, 3, .10, dirt=.25); fl = mat('ff', C('3a3a3f'), .35, .12, 3, .10); fr = mat('ffr', C('23262d'), .5, .05, 4, 0); trim = mat('ft', C('8d929b'), .6, .05, 4, 0)
     box('floor', (7, 6, .1), (0, -2.2, -.05), fl, bevel=0); box('back', (7, .1, 3), (0, .75, 1.5), wl, bevel=0); box('right', (.1, 6, 3), (2.35, -2.2, 1.5), wl, bevel=0); box('ceil', (7, 6, .1), (0, -2.2, 2.85), trim, bevel=0); box('left', (.1, 6, 3), (-2.6, -2.2, 1.5), wl, bevel=0)
     # window in the back wall: city lights behind it
-    x0, z0, w, h = -.35, 1.55, 1.9, 1.75; box('sky', (w, .02, h), (x0, .69, z0), glow('citysky', (.05, .08, .19), 1.0), bevel=0); rnd = random.Random(9)
-    for i in range(9): bw = rnd.uniform(.16, .30); bh = rnd.uniform(.35, 1.25); box('tower', (bw, .004, bh), (x0 - w / 2 + .10 + i * .215, .676, z0 - h / 2 + bh / 2), glow('tw', (.012, .018, .045), 1), bevel=0)
+    x0, z0, w, h = -.35, 1.55, 1.9, 1.75; box('sky', (w, .02, h), (x0, .69, z0), glow('citysky', (.016, .028, .080), 1.0), bevel=0); rnd = random.Random(9)
+    for i in range(9): bw = rnd.uniform(.16, .30); bh = rnd.uniform(.35, 1.25); box('tower', (bw, .004, bh), (x0 - w / 2 + .10 + i * .215, .676, z0 - h / 2 + bh / 2), glow('tw', (.004, .006, .016), 1), bevel=0)
     lights = [glow('l1', (1, .62, .28), 3.2), glow('l2', (.7, .82, 1), 2.2), glow('l3', (1, .40, .16), 2.6)]
     for i in range(80): box('cl', (.022, .003, .028), (x0 + rnd.uniform(-.46, .46) * w, .672, z0 - h / 2 + rnd.random() ** 1.5 * h * .62 + .03), lights[rnd.randrange(3)], bevel=0)
     for sx in (-1, 0, 1): box('wf', (.06, .08, h + .1), (x0 + sx * w / 2, .65, z0), fr)
