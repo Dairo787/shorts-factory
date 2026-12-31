@@ -1075,7 +1075,7 @@
    "idea": "This video follows Sparta after the Battle of Leuctra, when its old military system is shaken and its dominance breaks. The payoff is how one defeat changed the balance of power in Greece.",
    "hook": "A shattered spear lies in the dirt while a small army stands still.",
    "subarea": "wars and battles",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-28T10:13:07+00:00",
    "source": {
     "provider": "openai",
@@ -1088,6 +1088,16 @@
      "at": "2026-12-28T10:13:07+00:00",
      "status": "unused",
      "note": "added from batch b-20261228-101307"
+    },
+    {
+     "at": "2026-12-31T05:31:15+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T05:54:44+00:00",
+     "status": "in_production",
+     "note": "video the-news-reached-sparta"
     }
    ]
   },
