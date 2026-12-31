@@ -1,16 +1,26 @@
 {
- "at": "2026-12-30T17:17:35+00:00",
+ "at": "2026-12-31T17:31:41+00:00",
  "mode": "daily",
- "run": "52800462220",
+ "run": "53008716113",
  "status": "problem",
  "title": "1 things need attention",
  "findings": [
   {
    "agent": "inspector",
    "level": "problem",
-   "title": "3 failed production runs still need attention",
-   "detail": "131 runs in the last 36 hours, 17 failed, 14 of those have a later good run of the same workflow",
+   "title": "13 failed production runs still need attention",
+   "detail": "101 runs in the last 36 hours, 13 failed, 0 of those have a later good run of the same workflow",
    "items": [
+    "metrics: metrics (2026-12-31 15:30 UTC, run 52990990138)",
+    "render-kurzgesagt: Explainer Atlas: Why Isn't Mount Everest Even Taller? (everest-height… (2026-12-31 15:19 UTC, run 52989410541)",
+    "bloxtown-daily: BloxTown: My Best Friend Spent My Money (friend-money, topic roblox-i… (2026-12-31 12:23 UTC, run 52963952683)",
+    "render-minecraft: Cubic Curious: How Deep Can a Block Tunnel Go? (tunnel-dug-too-deep) (2026-12-31 11:19 UTC, run 52955216891)",
+    "render-low-poly: Poly Jitter: The Letter From Ugarit (the-letter-from-ugarit, topic lo… (2026-12-31 11:00 UTC, run 52952474679)",
+    "render-kurzgesagt: Explainer Atlas: How Many Bacteria Live on Your Skin? (skin-bacteria-… (2026-12-31 10:20 UTC, run 52946965449)",
+    "render-minecraft: Cubic Curious: Can a Block House Survive a Hurricane? (house-vs-hurri… (2026-12-31 06:18 UTC, run 52914839334)",
+    "render-low-poly: Poly Jitter: The News Reached Sparta (Leuctra, 371 BC) (2026-12-31 05:55 UTC, run 52911908067)",
+    "render-kurzgesagt: Explainer Atlas: What If Earth Had Rings Like Saturn? (earth-had-ring… (2026-12-31 05:26 UTC, run 52908511869)",
+    "cinema: ant-size fix 1: second check: cinema: ant-size fix 1: second check (2026-12-30 21:07 UTC, run 52840122544)",
     "cinema: ant-size: model search and new faces: cinema: ant-size: model search and new faces (2026-12-30 16:56 UTC, run 52796797938)",
     "cinema: Zany cinema: test of the start button, cut of run-200: cinema: Zany cinema: test of the start button, cut of run-200 (2026-12-30 15:43 UTC, run 52783640224)",
     "render-minecraft: Cubic Curious: How Much Weight Can a 10-Block Tower Hold? (tower-weig… (2026-12-30 11:15 UTC, run 52738492021)"
@@ -66,7 +76,7 @@
   {
    "agent": "janitor",
    "level": "warn",
-   "title": "Build caches use 12.7 of 10 GB",
+   "title": "Build caches use 9.7 of 10 GB",
    "detail": "Nothing old enough to remove.",
    "items": [],
    "more": 0
@@ -82,7 +92,7 @@
   {
    "agent": "janitor",
    "level": "ok",
-   "title": "620 temporary run files, 3213 MB",
+   "title": "1273 temporary run files, 7900 MB",
    "detail": "Each has an expiry date and is removed by GitHub.",
    "items": [],
    "more": 0
@@ -90,8 +100,8 @@
   {
    "agent": "organizer",
    "level": "ok",
-   "title": "Storage: project 998 MB, 217 finished videos 4.24 GB",
-   "detail": "All free on GitHub. Since 2026-12-26: project +628 MB, videos +2.38 GB.",
+   "title": "Storage: project 1114 MB, 238 finished videos 4.62 GB",
+   "detail": "All free on GitHub. Since 2026-12-26: project +744 MB, videos +2.76 GB.",
    "items": [],
    "more": 0
   },
@@ -124,7 +134,7 @@
   {
    "agent": "database",
    "level": "ok",
-   "title": "609 topics checked, no mistakes",
+   "title": "637 topics checked, no mistakes",
    "detail": "",
    "items": [],
    "more": 0
@@ -132,28 +142,28 @@
   {
    "agent": "database",
    "level": "info",
-   "title": "69 topics still say \"in production\" although their video is posted",
+   "title": "80 topics still say \"in production\" although their video is posted",
    "detail": "",
    "items": [
-    "Explainer Atlas: 9",
-    "Poly Jitter: 10",
+    "Explainer Atlas: 10",
+    "Poly Jitter: 12",
     "Cubic Curious: 10",
-    "WireFocus: 11",
-    "InfoMotion Daily: 9",
-    "BloxTown: 8",
-    "StickFolkFacts: 12"
+    "WireFocus: 12",
+    "InfoMotion Daily: 11",
+    "BloxTown: 10",
+    "StickFolkFacts: 15"
    ],
    "more": 0
   }
  ],
  "waiting": [
-  "e09a40b9",
-  "ffbd2217",
-  "c007b0d7",
   "ae12420e",
-  "2f715dfe",
-  "3da1e82e",
-  "42a6d070"
+  "ce724807",
+  "baa12390",
+  "a92dfea7",
+  "0239da0f",
+  "70770bf8",
+  "b3a3938c"
  ],
  "did_not_finish": []
 }
