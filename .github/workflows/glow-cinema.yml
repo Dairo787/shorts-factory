@@ -1,0 +1,40 @@
+# Glow of Wealth, new 3D look (TEST). Lives only on the branch glow-cinema. It renders and cuts; it never publishes or schedules.
+# A push that changes job.json starts it. job.json: {"note": "...", "story": "porchlight", "parts": ["s01:70:360:16 s02:6:360:16", ...], "cut": "clip|full|", "runs": [ids of earlier runs]}
+name: glow-cinema
+run-name: "glow: ${{ github.event.head_commit.message }}"
+on:
+  push: { branches: [glow-cinema], paths: [job.json] }
+permissions: { contents: read, actions: read }
+env: { BL: blender-4.5.9-linux-x64 }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs: { parts: '${{ steps.p.outputs.parts }}', story: '${{ steps.p.outputs.story }}', cut: '${{ steps.p.outputs.cut }}', runs: '${{ steps.p.outputs.runs }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: python3 plan.py | tee -a "$GITHUB_OUTPUT"
+      - id: c
+        uses: actions/cache@v4
+        with: { path: ~/bl, key: glow-blender-4.5.9 }
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: mkdir -p ~/bl && curl -sSfL https://download.blender.org/release/Blender4.5/$BL.tar.xz | tar xJ -C ~/bl
+  render:
+    needs: plan
+    if: needs.plan.outputs.parts != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { part: '${{ fromJSON(needs.plan.outputs.parts) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: { path: ~/bl, key: glow-blender-4.5.9, fail-on-cache-miss: true }
+      - run: sudo apt-get update -q >/dev/null; sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 >/dev/null
+      - env: { PART: '${{ matrix.part }}', STORY: '${{ needs.plan.outputs.story }}' }
+        run: |
+          set -o pipefail; mkdir -p out
+          for p in $PART; do IFS=: read -r s f w q <<< "$p"; ~/bl/$BL/blender -b --python-exit-code 1 -P engine/render.py -- "$STORY" "$s" "$f" "$w" "$q" out 2>&1 | grep -vE '^Fra:|^Saved|^Time' | tee "out/$s-${f//,/_}.txt"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'out-${{ strategy.job-index }}', path: out, retention-days: 14, if-no-files-found: ignore, overwrite: true, compression-level: 0 }

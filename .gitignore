@@ -1,0 +1,7 @@
+for-chatgpt/
+out/
+__pycache__/
+*.png
+*.jpg
+*.mp4
+*.wav
