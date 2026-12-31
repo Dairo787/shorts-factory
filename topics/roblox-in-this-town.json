@@ -1955,7 +1955,7 @@
    "idea": "One kid's clone refuses to disappear when the day ends.",
    "hook": "In this town, Everyone Gets a Clone for One Day.",
    "subarea": "mystery and unexpected situations",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-24T15:26:47+00:00",
    "source": {
     "provider": "owner",
@@ -1966,6 +1966,16 @@
      "at": "2026-12-24T15:26:47+00:00",
      "status": "unused",
      "note": "added from batch owner-2026-12-24"
+    },
+    {
+     "at": "2026-12-31T06:08:16+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2026-12-31T06:20:04+00:00",
+     "status": "in_production",
+     "note": "video clone-day"
     }
    ]
   },
