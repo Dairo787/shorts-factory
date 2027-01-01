@@ -530,7 +530,7 @@
    "idea": "Show a pawn planting one coin today while another pawn keeps waiting for a perfect pile. The payoff is that early repetition matters more than the size of the first move, especially for savings and investing habits.",
    "hook": "Small starts beat perfect delays.",
    "subarea": "financial independence",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:26+00:00",
    "source": {
     "provider": "openai",
@@ -543,6 +543,16 @@
      "at": "2026-12-19T07:47:26+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074726"
+    },
+    {
+     "at": "2027-01-01T04:15:29+00:00",
+     "status": "reserved",
+     "note": "taken for production (kind fallback: none unused)"
+    },
+    {
+     "at": "2027-01-01T04:15:30+00:00",
+     "status": "rejected",
+     "note": "repeat: start-small-and-early saving/investing is head-start's compounding head start (and too-late, future-self)"
     }
    ]
   },
@@ -552,7 +562,7 @@
    "idea": "Show one pawn adding tiny monthly icons until the wall fills up. The payoff is a straightforward subscription tally that shows how harmless-looking charges become a real monthly burden.",
    "hook": "One subscription is never just one.",
    "subarea": "recurring expenses",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:26+00:00",
    "source": {
     "provider": "openai",
@@ -565,6 +575,16 @@
      "at": "2026-12-19T07:47:26+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074726"
+    },
+    {
+     "at": "2027-01-01T04:15:30+00:00",
+     "status": "reserved",
+     "note": "taken for production (kind fallback: none unused)"
+    },
+    {
+     "at": "2027-01-01T04:15:30+00:00",
+     "status": "rejected",
+     "note": "repeat: small recurring charges adding up to a monthly bill is only-eight-dollars' payoff (a monthly bill you never agreed to pay)"
     }
    ]
   },
@@ -574,7 +594,7 @@
    "idea": "Show a pawn with a heavy cloud overhead reaching for a small purchase. The payoff is a well-supported consumer pattern: emotional lows often trigger convenience spending, and naming it can stop the reflex.",
    "hook": "Bad moods have price tags.",
    "subarea": "money and emotions",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:47:26+00:00",
    "source": {
     "provider": "openai",
@@ -587,6 +607,16 @@
      "at": "2026-12-19T07:47:26+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074726"
+    },
+    {
+     "at": "2027-01-01T04:15:30+00:00",
+     "status": "reserved",
+     "note": "taken for production (kind fallback: none unused)"
+    },
+    {
+     "at": "2027-01-01T04:15:30+00:00",
+     "status": "rejected",
+     "note": "central claim is a research finding (low mood triggers spending) that cannot be verified: research hosts refused by the cloud network policy"
     }
    ]
   },
@@ -596,7 +626,7 @@
    "idea": "Show a pawn treating a paycheck like it belongs to them all at once, then the savings line shrinking. The payoff is that people often overestimate how much of a paycheck is truly free to spend after taxes and fixed bills.",
    "hook": "Not every dollar in your paycheck is yours to spend.",
    "subarea": "budgeting and taxes",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:47:26+00:00",
    "source": {
     "provider": "openai",
@@ -609,6 +639,16 @@
      "at": "2026-12-19T07:47:26+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074726"
+    },
+    {
+     "at": "2027-01-01T04:15:30+00:00",
+     "status": "reserved",
+     "note": "taken for production (kind fallback: none unused)"
+    },
+    {
+     "at": "2027-01-01T04:25:54+00:00",
+     "status": "in_production",
+     "note": "video payday-balance"
     }
    ]
   },
