@@ -1487,3 +1487,4 @@
 {"at": "2027-01-01T10:31:14+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "stick-figure", "message": "caption saved for the-king-on-the-banknote.mp4: \"One face on a banknote may have helped stop a king in disguise.\"", "usd": 0.00088}
 {"at": "2027-01-01T10:31:38+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0035 \"The Ptolemaic Court Splinters\" -> reserved", "topic": "low-poly-0035"}
 {"at": "2027-01-01T10:52:25+00:00", "agent": "topic-intelligence", "action": "status", "channel": "low-poly", "message": "low-poly-0035 \"The Ptolemaic Court Splinters\" -> in_production", "topic": "low-poly-0035"}
+{"at": "2027-01-01T11:09:29+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "low-poly", "message": "caption saved for the-circle-around-the-king.mp4: \"A Roman envoy drew a line in the sand, and a Syrian king chose Rome\u2019s answer.\"", "usd": 0.00119}
