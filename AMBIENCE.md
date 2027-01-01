@@ -58,6 +58,9 @@ You may **add** entries, never change old ones, in: `art.py`, `props.py` (new pi
 | `harbour1` | small waves against boats at night | steady, short splashes |
 | `sea1`, `sea2` | sea from far away | slow waves |
 | `thunder1` | calm rain with soft far thunder | thunder 15 dB over the rain at 61 s, cut with the `hold` value |
+| `rain2` | gentle rain on leaves | use seconds 200 to 330; louder later, a 25 dB noise at 606 s |
+| `city1` | quiet city far away at night | steady |
+| `stream1` | small stream | very steady, use seconds 10 to 350 |
 | `birds1`, `birds2` | morning birds in a wood | lively, keep them very low |
 - The recordings stay under the music: about -35 dB for the main one, -40 dB for the second.
 
