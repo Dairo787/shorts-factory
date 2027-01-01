@@ -1,0 +1,19 @@
+There is an edge to what we can see in space, and it is not where you would expect.
+
+Sources:
+NASA Science, Hubble, "Time Travel: Observing Cosmic History" (sunlight about eight minutes old; universe about 13.8 billion years old): https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/time-travel-observing-cosmic-history/
+NASA Science, "Earth: Facts" (about eight minutes for sunlight to reach Earth): https://science.nasa.gov/earth/facts/
+NASA Science, "Universe Overview" (about 13.8 billion years; the cosmic microwave background is the oldest light we can observe; the early universe was an opaque fog): https://science.nasa.gov/universe/overview/
+NASA Science, Webb, "Early Universe" (transparent at about 380,000 years; the earliest point we can see with any form of light): https://science.nasa.gov/mission/webb/early-universe/
+ESA, "Planck and the cosmic microwave background" (early universe opaque, like fog; the furthest back we can explore using light): https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background
+David J. Eicher, "How immense is the universe?", Astronomy (observable universe radius slightly more than 46 billion light-years, about 93 billion across, because space expanded): https://www.astronomy.com/science/how-immense-is-the-universe/
+Caltech IPAC Cool Cosmos, "How big is the Universe?" (about 92 billion light-years across; nobody knows if the universe has an edge): https://coolcosmos.ipac.caltech.edu/ask/237-How-big-is-the-Universe-
+Ned Wright, UCLA, Cosmology FAQ (about 47 billion light-years; the universe's volume is more than 20 times the observable volume; flat model infinite, not proven): https://www.astro.ucla.edu/~wright/cosmology_faq.html
+NASA Science, WMAP overview (curvature within 0.4% of flat): https://science.nasa.gov/mission/wmap/wmap-overview/
+University of Illinois Physics, Ask the Van (very close to flat, so it must extend well beyond the observable universe; infinite or finite both possible): https://van.physics.illinois.edu/ask/listing/1130
+NASA Science, "Building Blocks" (normal matter 5%, dark matter 27%, dark energy 68%; dark matter doesn't reflect, absorb or radiate light): https://science.nasa.gov/universe/overview/building-blocks/
+ESA, "What are dark matter and dark energy?" (about 5% normal matter): https://www.esa.int/Science_Exploration/Space_Science/What_are_dark_matter_and_dark_energy
+Krauss & Scherrer, "The Return of a Static Universe and the End of Cosmology", General Relativity and Gravitation 39 (2007) (distant structures driven beyond the event horizon in about 100 billion years; later only the merged Local Group visible): https://arxiv.org/abs/0704.0221
+JR Minkel, "A.D. 100 Billion: Big Bang Goes Bye-Bye", Scientific American, 2007: https://www.scientificamerican.com/article/ad-100-billion-big-bang-goes-bye-bye/
+More than 90 billion light-years across: twice the 46 to 47 billion light-year radius (92 to 94 billion).
+The ruler in the picture is drawn to the true ratio 13.8 : 46.

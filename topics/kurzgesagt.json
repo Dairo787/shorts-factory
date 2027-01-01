@@ -760,7 +760,7 @@
    "idea": "Build a layered cosmic map from Earth outward, then fade into the limits of observable light. The payoff is the huge, humbling difference between the whole universe and the part we can actually detect.",
    "hook": "How much of the universe can we really see?",
    "subarea": "Space / scale comparison",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -773,6 +773,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2027-01-01T10:04:50+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T10:20:47+00:00",
+     "status": "in_production",
+     "note": "video observable-universe-bubble"
     }
    ]
   },

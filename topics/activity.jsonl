@@ -1477,3 +1477,5 @@
 {"at": "2027-01-01T10:03:55+00:00", "agent": "topic-intelligence", "action": "check", "channel": "minimalistic-graphics", "message": "{\"unused\": 21, \"reserved\": 0, \"in_production\": 18, \"published\": 1, \"rejected\": 18}"}
 {"at": "2027-01-01T10:18:02+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0128 \"The Small Client Habit\" -> in_production", "topic": "dan-koe-0128"}
 {"at": "2027-01-01T10:18:02+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0132 \"The Payday Envelope\" -> in_production", "topic": "dan-koe-0132"}
+{"at": "2027-01-01T10:04:50+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0022 \"How Much Of The Universe Can We See?\" -> reserved", "topic": "kurzgesagt-0022"}
+{"at": "2027-01-01T10:20:47+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0022 \"How Much Of The Universe Can We See?\" -> in_production", "topic": "kurzgesagt-0022"}
