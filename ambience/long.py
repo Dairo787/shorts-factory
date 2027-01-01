@@ -1,0 +1,16 @@
+"""Make a long video from one finished loop, without rendering or re-encoding the picture again.
+python3 long.py LOOP.mp4 MIX.wav OUT.mp4   (the sound decides the length; it must be a whole number of loops)"""
+import sys, subprocess, json, math, os, re, time
+L, A, O = sys.argv[1:4]; run = lambda *c, **k: subprocess.run([str(x) for x in c], check=True, capture_output=True, text=True, **k); D = os.path.dirname(os.path.abspath(O)) + '/parts'; os.makedirs(D, exist_ok=True)
+pr = json.loads(run('ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=nb_frames,r_frame_rate,width', '-of', 'json', L).stdout)['streams'][0]; FPS = int(pr['r_frame_rate'].split('/')[0]); loop = int(pr['nb_frames']) / FPS
+dur = float(run('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', A).stdout); n = round(dur / loop); assert abs(n * loop - dur) < .002, (dur, loop)
+t0 = time.time(); ENC = ['-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '16', '-aq-mode', '3', '-pix_fmt', 'yuv420p', '-g', FPS * 2, '-keyint_min', FPS * 2, '-sc_threshold', 0, '-bf', 2, '-flags', '+cgop', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-video_track_timescale', FPS * 512, '-an']
+fi, fo = 4, 8                # only these seconds at the very start and end are encoded again, for the fade
+run('ffmpeg', '-y', '-i', L, '-t', fi, '-vf', f'fade=in:0:{FPS * 3}', *ENC, f'{D}/in.mp4'); run('ffmpeg', '-y', '-ss', loop - fo, '-i', L, '-vf', f'fade=out:{FPS * (fo - 6)}:{FPS * 6 - 1}', *ENC, f'{D}/out.mp4')
+run('ffmpeg', '-y', '-ss', fi, '-i', L, '-c', 'copy', '-an', '-avoid_negative_ts', 'make_zero', f'{D}/first.mp4'); run('ffmpeg', '-y', '-i', L, '-t', loop - fo, '-c', 'copy', '-an', f'{D}/last.mp4')
+for f, want in (('in', fi), ('out', fo), ('first', loop - fi), ('last', loop - fo)): k = int(run('ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=nb_frames', '-of', 'csv=p=0', f'{D}/{f}.mp4').stdout); assert k == round(want * FPS), (f, k, want * FPS)
+open(f'{D}/list.txt', 'w').write('\n'.join(f"file '{p}'\nduration {d:.6f}" for p, d in [(f'{D}/in.mp4', fi), (f'{D}/first.mp4', loop - fi)] + [(os.path.abspath(L), loop)] * (n - 2) + [(f'{D}/last.mp4', loop - fo), (f'{D}/out.mp4', fo)]))
+e = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', A, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr; S = e[e.rindex('Summary'):]; I = float(re.search(r'I:\s+(-?[\d.]+)', S).group(1)); P = float(re.search(r'Peak:\s+(-?[\d.]+)', S).group(1)); LRA = float(re.search(r'LRA:\s+(-?[\d.]+)', S).group(1)); gain = -18 - I
+t1 = time.time(); run('ffmpeg', '-y', '-i', A, '-af', f'volume={gain:.2f}dB,alimiter=limit=0.76:attack=5:release=120:level=false', '-ar', 48000, '-c:a', 'aac', '-b:a', '256k', f'{D}/a.m4a'); t2 = time.time()
+run('ffmpeg', '-y', '-f', 'concat', '-safe', 0, '-i', f'{D}/list.txt', '-i', f'{D}/a.m4a', '-map', '0:v', '-map', '1:a', '-c', 'copy', '-t', f'{n * loop:.6f}', '-movflags', '+faststart', O); t3 = time.time()
+r = dict(seconds=n * loop, loops=n, loop_s=loop, loudness_in=I, peak_in=P, range_LU=LRA, gain_db=round(gain, 2), size_MB=round(os.path.getsize(O) / 1e6, 1), t_prepare_s=round(t1 - t0), t_aac_s=round(t2 - t1), t_join_s=round(t3 - t2)); print(json.dumps(r)); json.dump(r, open(O + '.json', 'w'))

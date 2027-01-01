@@ -5,7 +5,6 @@ run-name: "ambience: ${{ github.event.head_commit.message }}"
 on:
   push: { branches: [poly-ambience], paths: ['ambience/job.json'] }
 permissions: { contents: read, actions: read }
-concurrency: { group: ambience, cancel-in-progress: true }
 env: { BL: blender-4.5.9-linux-x64 }
 jobs:
   plan:
@@ -23,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
-        with: { path: ~/amb, key: "ambience-${{ hashFiles('ambience/assets.json', 'ambience/fetch.py') }}", restore-keys: ambience- }
+        with: { path: ~/amb, key: "ambience-${{ startsWith(matrix.part, 'plates') && 'room' || 'sound' }}-${{ hashFiles('ambience/assets.json', 'ambience/fetch.py', 'ambience/samples.py') }}" }
       - run: bash ambience/run.sh $PART
         env: { PART: '${{ matrix.part }}', GH_TOKEN: '${{ github.token }}' }
       - uses: actions/upload-artifact@v4

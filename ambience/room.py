@@ -249,7 +249,7 @@ for g in GROUPS:
     d = N.nodes.new('CompositorNodeDenoise'); d.use_hdr = True; N.links.new(rl.outputs['Combined_' + g], d.inputs['Image']); N.links.new(rl.outputs['Denoising Normal'], d.inputs['Normal']); N.links.new(rl.outputs['Denoising Albedo'], d.inputs['Albedo']); fs.append(outfile(g, d.outputs[0]))
 fs.append(outfile('z', rl.outputs['Depth'], depth='32')); S.frame_set(1); bpy.context.view_layer.update()
 px = lambda p_: (lambda q: [q.x * W, (1 - q.y) * W * 9 / 16, q.z])(world_to_camera_view(S, co, V(p_)))
-json.dump({'w': W, 'h': W * 9 // 16, 'px': {k: [[px(q) for q in p_] if isinstance(p_[0], (list, tuple)) and isinstance(p_[0][0], (list, tuple)) else px(p_) for p_ in v] for k, v in P.items()}, 'world': P, 'cam': [list(r) for r in (co.matrix_world.inverted())], 'lens': cam.lens, 'pane': [WX0, WX1, WZ0, WZ1, BY]}, open(f'{OUT}/room.json', 'w'))
+json.dump({'w': W, 'h': W * 9 // 16, 'px': {k: [[px(q) for q in p_] if isinstance(p_[0], (list, tuple)) else px(p_) for p_ in v] for k, v in P.items()}, 'world': P, 'cam': [list(r) for r in (co.matrix_world.inverted())], 'lens': cam.lens, 'pane': [WX0, WX1, WZ0, WZ1, BY]}, open(f'{OUT}/room.json', 'w'))
 bpy.ops.render.render()
 for f in fs: N.nodes.remove(f)
 # masks: target white, everything in front of it cut out (antialiased coverage)
