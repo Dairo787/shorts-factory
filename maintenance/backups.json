@@ -34,5 +34,23 @@
   "run": "52142184010",
   "artifact": "maintenance-backup-weekly",
   "recovery_test": "passed"
+ },
+ {
+  "name": "records-2027-01-01.tar.gz",
+  "made": "2027-01-01T19:01:19+00:00",
+  "bytes": 396691,
+  "sha256": "e585cf4ffdc5e8000b31d28580fdb56ab024cec31bdb48ac27d42c4a0db2ea1f",
+  "run": "53184502730",
+  "artifact": "maintenance-backup-monthly",
+  "recovery_test": "passed"
+ },
+ {
+  "name": "project-2027-01-01.bundle",
+  "made": "2027-01-01T19:01:19+00:00",
+  "bytes": 1201376088,
+  "sha256": "3b04d1968c453200f23219ca03c6f1b0c560c2e89989611b08fe7d37bd9ec8e4",
+  "run": "53184502730",
+  "artifact": "maintenance-backup-monthly",
+  "recovery_test": "passed"
  }
 ]
