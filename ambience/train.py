@@ -42,10 +42,12 @@ rb('wft', ((WX0 + WX1) / 2, BY - .02, WZ1 + .03), (WX1 - WX0 + .16, .12, .10), m
 BZ = 1.735; cyl('roller', ((WX0 + WX1) / 2, BY - .035, WZ1 - .035), .03, WX1 - WX0 - .04, lin, 8, rot=(0, math.pi / 2, 0)); n_ = 15
 cloth('blind', n_ * 4 + 1, 4, lambda u, v: (WX0 + .035 + (WX1 - WX0 - .07) * u, BY - .03, WZ1 - .04 - (WZ1 - .04 - BZ) * v - (.035 * abs(math.sin(u * n_ * math.pi)) if v == 1 else 0)), lin, lambda u, v: (u * 8, v)); box('blindbar', ((WX0 + WX1) / 2, BY - .036, BZ + .015), (WX1 - WX0 - .07, .008, .012), brass)
 P['cord'] = [(1.86, BY - .045, BZ - .02), (1.86, BY - .045, BZ - .20)]; P['pane'] = [(WX0, BY + .04, WZ1), (WX1, BY + .04, WZ1), (WX1, BY + .04, WZ0), (WX0, BY + .04, WZ0)]
-def curtain(x0, x1, tie, seed):
-    f = lambda u, v: ((lambda z: ((lambda k: tie + (x0 + (x1 - x0) * u - tie) * k)(1 - .55 * math.exp(-((z - 1.16) / .24) ** 2)), BY - .125 + .030 * math.sin(u * 27 + seed) * (.75 + .25 * v), z))(2.02 - 1.25 * v))
-    cloth('curtain', 25, 9, f, cur, lambda u, v: (u * 3, v * 3)); box('tie', (tie + .02 * (1 if tie > 2 else -1), BY - .13, 1.16), (.14, .10, .035), mat('tieb', tint=(.62, .4, .14), rough=.6), (0, .25 if tie < 2 else -.25, 0), bev=.01)
-curtain(.38, .84, .50, 0); curtain(2.56, 3.00, 2.90, 1); tube('crod', [(.28, BY - .125, 2.04), (3.10, BY - .125, 2.04)], .014, brass, 7); [lathe('cknob', [(.01, -.03), (.028, 0), (.01, .03)], 7, brass, (x, BY - .125, 2.04), (0, math.pi / 2, 0)) for x in (.27, 3.11)]; [box('chold', (x, BY - .065, 2.04), (.02, .13, .02), brass) for x in (.33, 1.7, 3.05)]
+def curtain(x0, x1, out, seed):
+    """out: the side it is pulled to. Full width at the rod, narrow at the tie, a little wider again at the hem."""
+    def f(u, v):
+        z = 2.02 - 1.25 * v; k = .46 + .54 * max(0, min(1, (z - 1.20) / .72)) ** 1.5 if z > 1.20 else .46 + .16 * min(1, (1.20 - z) / .40); w = (x1 - x0) * k; x = (x0 + w * u) if out < 0 else (x1 - w * (1 - u)); return x, BY - .13 + .024 * math.sin(u * 24 + seed) * (1.15 - .35 * k), z
+    cloth('curtain', 33, 15, f, cur, lambda u, v: (u * 3, v * 3)); w = (x1 - x0) * .47; xc = x0 + w / 2 if out < 0 else x1 - w / 2; box('tie', (xc, BY - .13, 1.19), (w + .02, .085, .035), mat('tieb', tint=(.62, .4, .14), rough=.6), bev=.01)
+curtain(.40, .88, -1, 0); curtain(2.52, 3.00, 1, 1); tube('crod', [(.28, BY - .125, 2.04), (3.10, BY - .125, 2.04)], .014, brass, 7); [lathe('cknob', [(.01, -.03), (.028, 0), (.01, .03)], 7, brass, (x, BY - .125, 2.04), (0, math.pi / 2, 0)) for x in (.27, 3.11)]; [box('chold', (x, BY - .065, 2.04), (.02, .13, .02), brass) for x in (.33, 1.7, 3.05)]
 # ---------- window seat
 B0, B1, BYF, BT = .03, 2.06, 1.96, .50
 rb('bbase', ((B0 + B1) / 2, (BYF + BY) / 2 + .03, .17), (B1 - B0, BY - BYF - .06, .30), mah); rb('bplinth', ((B0 + B1) / 2, BYF + .02, .335), (B1 - B0 + .02, .05, .05), mahd); rb('bside', (B1 + .0, (BYF + BY) / 2, .27), (.04, BY - BYF, .54), mahd)
@@ -76,21 +78,21 @@ group(bk, (2.56, 2.19, TZ), .35)
 EX, EY0, EY1, EZ = 2.84, .20, 2.56, .46
 rb('ebase', ((EX + RX) / 2 + .01, (EY0 + EY1) / 2, .17), (RX - EX - .02, EY1 - EY0, .34), mah); rb('erail', (EX + .005, (EY0 + EY1) / 2, .36), (.035, EY1 - EY0, .09), mahd); rb('efoot', ((EX + RX) / 2, EY0, .36), (RX - EX, .04, .72), mahd); rb('efootc', ((EX + RX) / 2, EY0, .735), (RX - EX + .02, .06, .03), mahd)
 for i in range(3): y = EY0 + .42 + .74 * i; rb('edr', (EX - .006, y, .17), (.018, .60, .22), mahd); box('epul', (EX - .024, y, .20), (.012, .12, .014), brass)
-box('matt', ((EX + RX) / 2 + .01, (EY0 + EY1) / 2, EZ), (RX - EX - .04, EY1 - EY0 - .05, .17), lin, bev=.04, seg=2, size=.5); q_ = random.Random(8); bump = [[q_.uniform(-.018, .022) for _ in range(40)] for _ in range(40)]
+box('matt', ((EX + RX) / 2 + .01, (EY0 + EY1) / 2, EZ), (RX - EX - .04, EY1 - EY0 - .05, .17), lin, bev=.04, seg=2, size=.5); q_ = random.Random(8); bump = [[q_.uniform(-.005, .006) for _ in range(40)] for _ in range(40)]
 def duvet(u, v, top=.035, x0=EX - .035, drop=.20, y0=EY0 + .04, y1=1.83):
-    x = x0 + (RX - .03 - x0) * u; e = (x - x0) / .10; z = EZ + .085 + top + .03 * math.sin(u * 5.2 + v * 3) * math.sin(v * 7 + 1) + bump[int(v * 22)][int(u * 16)]; k = max(0, 1 - e); y = y0 + (y1 - y0) * v
-    return (x + .03 * k * math.sin(v * 21) - (.0 if k == 0 else .012), y, z - drop * k ** .8 + (.012 * math.sin(v * 17) if k > .5 else 0))
-cloth('duvet', 17, 23, duvet, qu, lambda u, v: (u * .98, v * 1.55)); cloth('fold', 17, 4, lambda u, v: (lambda p: (p[0], p[1], p[2] + .02))(duvet(u, 1, .05, EX - .04, .17, 1.58 + .30 * v, 1.58 + .30 * v)), lin2, lambda u, v: (u * 6, v * 2))
+    x = x0 + (RX - .03 - x0) * u; e = (x - x0) / .12; z = EZ + .085 + top + .022 * math.sin(u * 5.2 + v * 3) * math.sin(v * 7 + 1) + bump[int(v * 30)][int(u * 24)]; k = max(0, 1 - e); y = y0 + (y1 - y0) * v
+    return (x + .014 * k * math.sin(v * 26) - .035 * k, y, z - drop * k ** 1.2)
+cloth('duvet', 25, 31, duvet, qu, lambda u, v: (u * .98, v * 1.55)); cloth('fold', 25, 4, lambda u, v: (lambda p: (p[0], p[1], p[2] + .02))(duvet(u, 1, .05, EX - .04, .17, 1.58 + .30 * v, 1.58 + .30 * v)), lin2, lambda u, v: (u * 6, v * 2))
 for (x, y, z, rx, rz, sd) in ((3.33, 2.36, EZ + .25, .95, .04, 4), (3.30, 2.17, EZ + .17, .42, -.10, 6)):
-    with rec() as p3: pillow(.72, .44, .17, lin, uvs=5, seed=sd)
+    with rec() as p3: pillow(.66, .42, .19, lin, uvs=5, seed=sd)
     group(p3, (x, y, z), rot=(rx, 0, rz))
 with rec() as ob:      # open book left on the blanket
     for s in (-1, 1): box('obp', (s * .068, 0, .018), (.132, .19, .016), mat('page', image=pic('page', art.linen(32, 48, 'efe4c8', 35)), rough=.9), (0, -s * .16, 0)); box('obc', (s * .071, 0, .006), (.14, .20, .006), mat('bkc'), (0, -s * .16, 0)); [box('obl', (s * .068, .065 - .018 * i, .0275), (.09, .004, .001), mat('inkl', tint=(.35, .28, .22)), (0, -s * .16, 0)) for i in range(8)]
 group(ob, (3.16, 1.30, EZ + .165), rot=(0, 0, -.35))
 with rec() as ub:      # the upper bed, folded away
-    rb('ub', (0, 0, 0), (.10, 2.30, .66), mah); rb('ubf', (-.055, 0, 0), (.012, 2.14, .52), mahd); rb('ubi', (-.064, 0, 0), (.012, 2.04, .43), mah)
+    rb('ub', (0, 0, 0), (.09, 2.30, .60), mahd); rb('ubf', (-.050, 0, 0), (.012, 2.14, .47), mah); rb('ubi', (-.058, 0, 0), (.012, 2.04, .38), mahd)
     for y in (-.7, .7): box('ublk', (-.078, y, -.20), (.02, .09, .05), brass)
-group(ub, (RX - .20, 1.38, 1.98), rot=(0, .42, 0))
+group(ub, (RX - .10, 1.38, 2.02), rot=(0, .13, 0))
 SCX = 3.36; lathe('scpl', [(.05, 0), (.045, .012), (.02, .02)], 10, brass, (SCX, BY - .02, 1.36), (math.pi / 2, 0, 0)); tube('scarm', [(SCX, BY - .03, 1.36), (SCX, BY - .12, 1.33), (SCX, BY - .15, 1.37), (SCX, BY - .15, 1.42)], .008, brass, 6); sc = lathe('scsh', [(.085, 1.40), (.078, 1.43), (.048, 1.50)], 12, shm, (SCX, BY - .15, 0), caps=False, lg='bed', size=.2); sc.visible_shadow = False; light('bedl', 'POINT', (SCX, BY - .16, 1.44), 4.2, (1, .58, .25), 'bed', .03)
 def frame(kind, c, w, h, rot=(0, 0, 0)):
     with rec() as o: rb('fr', (0, .012, 0), (w + .05, .024, h + .05), mahd); quad('frp', (0, -.002, 0), w, h, mat('p_' + kind, image=pic(kind, art.routemap() if kind == 'map' else art.print_(kind)), rough=.5))
@@ -137,5 +139,5 @@ for o in bpy.data.objects:
     if o.type == 'LIGHT' and o.data.type == 'AREA': o.visible_glossy = False; o.visible_camera = False
 w_ = bpy.data.worlds.new('w'); S.world = w_; w_.use_nodes = True; w_.node_tree.nodes['Background'].inputs[1].default_value = 0
 cam = bpy.data.cameras.new('cam'); co = bpy.data.objects.new('cam', cam); kit.ROOT.objects.link(co); S.camera = co; cam.lens = 31.5; co.location = (2.02, -1.98, 1.34); co.rotation_euler = (V((1.86, 2.6, 1.02)) - co.location).to_track_quat('-Z', 'Y').to_euler()
-cycles(W, W * 9 // 16, SPP); foxm = [o for o in fx if o.type == 'MESH']
+cycles(W, W * 9 // 16, SPP); [setattr(o, 'visible_glossy', False) for o in [*fx, shade] + [b for b in bpy.data.objects if b.name.startswith('fringe')]]      # their mirror picture right behind them looks like a second head
 finish(OUT, 'train', GROUPS, co, P, W, {'glass': [pane], 'coat': coatm}, by=BY + .04)

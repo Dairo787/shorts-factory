@@ -9,8 +9,8 @@ def pillow(w, d, h, m, n=9, uvs=1, seed=1, **k):
     for s in (1, -1):
         for j in range(n):
             for i in range(n):
-                u, v = i / (n - 1) * 2 - 1, j / (n - 1) * 2 - 1; r = max(0, (1 - abs(u) ** 2.6) * (1 - abs(v) ** 2.6)) ** .55; p = 1 - .10 * (1 - abs(u)) * abs(v) ** 3 - .0; p2 = 1 - .10 * (1 - abs(v)) * abs(u) ** 3
-                vs.append((u * w / 2 * p2, v * d / 2 * p, s * h / 2 * r + (q.uniform(-.012, .012) * h * 4 if r > .3 and s > 0 else 0)))
+                u, v = i / (n - 1) * 2 - 1, j / (n - 1) * 2 - 1; r = max(0, (1 - abs(u) ** 3) * (1 - abs(v) ** 3)) ** .5; e = (abs(u * v)) ** 4; p = p2 = 1 - .09 * e      # rounded corners
+                vs.append((u * w / 2 * p2, v * d / 2 * p, s * h / 2 * r + (q.uniform(-.02, .02) * h if r > .3 and s > 0 else 0)))
     for s in (0, 1):
         for j in range(n - 1):
             for i in range(n - 1): a = s * n * n + j * n + i; f = (a, a + 1, a + n + 1, a + n); fs.append(f if s == 0 else f[::-1])
