@@ -63,7 +63,7 @@ def puffs(img, px, py, d, t, n, rise, size, col, seed, period, drift=.2, a=.5, m
 LT = (cv2.resize(art.label(), (384, 384), interpolation=cv2.INTER_NEAREST) ** 2.2).astype(np.float32); REV = whole(33.333 / 60); STR = [(whole(1 / 6.5), 0), (whole(1 / 8.2), 2), (whole(1 / 7.3), 4)]
 yv, xv = np.mgrid[0:H, 0:W]; VIG = (1 - .30 * np.clip(np.hypot((xv - W / 2) / (W / 2), (yv - H / 2) / (H / 2)) - .45, 0, 1) ** 1.6)[..., None].astype(np.float32); DIT = ((np.random.default_rng(1).random((H, W, 1)) + np.random.default_rng(2).random((H, W, 1))) - 1).astype(np.float32) * .6
 def frame(i):
-    t = (i % N) / N; tf = (i // 2 * 2 % N) / N; fl = [1 + .36 * SF[j](tf) + .18 * SA(tf) for j in range(3)]; w = dict(LOOK); ca = 1 + .1 * SC[0](t)
+    t = (i % N) / N; tf = (i // 2 * 2 % N) / N; fl = [1 + .30 * SF[j](t) + .18 * SA(t) for j in range(3)]; w = dict(LOOK); ca = 1 + .1 * SC[0](t)
     for j in range(3): w[f'fire{j + 1}'] *= fl[j]; k, p = STR[j]; w[f'str{j + 1}'] *= 1 + .16 * math.sin(TAU * k * t + p)
     w['candle'] *= ca; L = (np.array([w[g] for g in GR], np.float32) @ G).reshape(H, W, 3)
     breathe(L, t);
