@@ -85,9 +85,60 @@ def sky(w=256, h=128):
     y = np.linspace(0, 1, h)[:, None, None]; c = [(0, '0a0f2e'), (.17, '141a49'), (.3, '35306f'), (.4, '6a4a86'), (.48, 'b0708e'), (1, 'd68f86')]; a = np.zeros((h, 1, 3), np.float32)
     for (p, q), (r, s) in zip(c, c[1:]): m = (y[:, 0, 0] >= p) & (y[:, 0, 0] <= r); a[m] = hx(q) + (hx(s) - hx(q)) * ((y[m] - p) / (r - p))
     return np.round((np.repeat(a, w, 1) + noise(h, w, 11, .012)).clip(0, 1) * 40) / 40
+# ---------- night train
+def damask(w=96, h=128, cols=('1f3d38', '2b5149', '8a7a48'), seed=21):
+    """Wallpaper: pale leaves in staggered rows, a fine gold dot between them."""
+    A, B, C = [hx(c) for c in cols]; y, x = np.mgrid[0:h, 0:w].astype(np.float32); a = np.zeros((h, w, 3), np.float32) + A
+    for ox, oy in ((0, 0), (16, 32)):
+        X, Y = (x - ox) % 32 - 16, (y - oy) % 64 - 32; r = np.abs(X) - 7.5 * np.clip(np.cos(np.clip(Y / 26, -1, 1) * np.pi / 2), 0, 1) ** .8; a[(r < 0) & (np.abs(Y) < 26)] = B; a[(np.abs(X) < .6) & (np.abs(Y) < 20)] = A; a[(np.abs((np.abs(Y + np.abs(X) * 1.1) % 7) - 3.5) < .6) & (r < -1) & (np.abs(Y) < 20)] = A
+        a[np.hypot(X - 15.5, Y) < 1.6] = C; a[(np.abs(np.abs(X) - 9) < .7) & (np.abs(np.abs(Y) - 22) < 3)] = B
+    return noise(h, w, seed, .07, a)
+def runner(w=96, h=192, cols=('5a1d24', '20303f', 'c79a55', '8e3b33')):
+    """Carpet of a railway car: fans in rows, a banded border."""
+    P = [hx(c) for c in cols]; y, x = np.mgrid[0:h, 0:w].astype(np.float32); a = np.zeros((h, w, 3), np.float32) + P[0]
+    for row in range(-1, h // 8 + 2):
+        X = (x - (row % 2) * 8) % 16 - 8; Y = y - row * 8; R = np.hypot(X, Y - 8); m = (R < 8.6) & (Y < 8) & (Y > -2)
+        for r, c in ((8.6, 2), (7.6, 1), (5.4, 3), (3, 2), (1.8, 0)): a[m & (R < r)] = P[c]
+    u = np.minimum(x, w - 1 - x)
+    for lo, hi, c in ((0, 3, 1), (3, 4, 2), (4, 9, 0), (9, 10, 2), (10, 12, 1)): a[(u >= lo) & (u < hi)] = P[c]
+    return noise(h, w, 22, .1, a)
+def quilt(w=128, h=128, seed=23):
+    """Patchwork of triangles."""
+    P = [hx(c) for c in ('d9c6a0', '2f5d5a', 'b4552f', '24384a', 'cf9440', '7d2f2c', 'e4d8bd')]; r = np.random.default_rng(seed); a = np.zeros((h, w, 3), np.float32); y, x = np.mgrid[0:16, 0:16]
+    for j in range(0, h, 16):
+        for i in range(0, w, 16): c, d = r.choice(len(P), 2, False); q = np.where(((x + y < 16) if (i + j) // 16 % 2 else (x > y))[..., None], P[c], P[d]); q = q * np.where((x == 0) | (y == 0), .8, 1)[..., None]; a[j:j + 16, i:i + 16] = q
+    return noise(h, w, seed, .08, a)
+def linen(w=64, h=64, col='e9dfca', seed=24): y, x = np.mgrid[0:h, 0:w]; return noise(h, w, seed, .05, (hx(col) * (1 - .05 * ((x % 4 == 0) | (y % 4 == 0)))[..., None]).astype(np.float32))
+def velvet(w=64, h=64, col='2f5a50', seed=25): y, x = np.mgrid[0:h, 0:w]; return noise(h, w, seed, .07, (hx(col) * (1 + .10 * np.sin(x * 2 * np.pi / 8))[..., None]).astype(np.float32))
+def routemap(w=120, h=84):
+    """A made-up railway line around a lake."""
+    a = np.zeros((h, w, 3), np.float32) + hx('e3d4ae'); y, x = np.mgrid[0:h, 0:w].astype(np.float32); R = np.hypot((x - 62) / 1.7, y - 44 + 5 * np.sin(x / 9)); a[R < 21] = hx('9cb9b4'); a[np.abs(R - 21) < 1] = hx('5f8a88'); q = np.hypot((x - 62) / 1.5, y - 43 + 3 * np.sin(x / 13)); a[np.abs(q - 30) < 1.1] = hx('a8402f')
+    for t in np.linspace(0, 2 * np.pi, 9)[:-1] + .3: X, Y = 62 + 45 * np.cos(t), 43 + 30 * np.sin(t); Y -= 3 * np.sin(X / 13); m = np.hypot(x - X, y - Y); a[m < 3.2] = hx('3a2a24'); a[m < 1.8] = hx('e3d4ae')
+    for X, Y in ((12, 14), (18, 17), (104, 12), (110, 70), (9, 66)): a[(y < Y + 5) & (y > Y - 4) & (np.abs(x - X) < (y - Y + 4) * .55)] = hx('5d7a58')
+    a[:3] = a[-3:] = hx('6b4a30'); a[:, :3] = a[:, -3:] = hx('6b4a30'); return noise(h, w, 26, .05, a)
+def print_(kind, w=64, h=84):
+    """Small framed prints: a steam engine seen from the front, a lighthouse, a mountain pass."""
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32); a = np.zeros((h, w, 3), np.float32)
+    if kind == 'engine':
+        a[:] = hx('d9b98a'); a[y > 62] = hx('7c4a33'); R = np.hypot(x - 32, y - 38); a[(np.abs(x - 32) < 20) & (y > 44) & (y < 64)] = hx('5a201e'); a[R < 19] = hx('1e2a30'); a[R < 15] = hx('2f4047'); a[(np.abs(x - 32) < 5) & (y < 22) & (y > 9)] = hx('1e2a30'); a[np.hypot(x - 32, y - 34) < 4.5] = hx('f4d98c')
+        for s in (-13, 13): a[np.hypot(x - 32 - s, y - 57) < 4] = hx('d8a24a')
+    elif kind == 'light':
+        a[:] = hx('28405a'); a[y > 56] = hx('1d5058'); a[(y > 56) & (((y * 1.7 + np.sin(x / 3) * 2) % 7) < 1)] = hx('5e9a98'); a[(np.abs(x - 40) < 4 + (y - 22) * .09) & (y > 22) & (y < 58)] = hx('e6dcc4'); a[(np.abs(x - 40) < 6) & (y > 34) & (y < 41)] = hx('b0432f'); a[(np.abs(x - 40) < 4) & (y > 15) & (y < 22)] = hx('f6d67c'); a[(y < 19 + (40 - x) * .18) & (y > 17 - (40 - x) * .12) & (x < 36)] = hx('8f9a8a'); a[np.hypot((x - 42) / 2.4, y - 63) < 7] = hx('26312f')
+    a[:4] = a[-4:] = hx('efe6cf'); a[:, :4] = a[:, -4:] = hx('efe6cf'); return noise(h, w, 27, .05, a)
+def dial(w=96, h=28):
+    """Glowing scale of an old radio."""
+    a = np.zeros((h, w, 3), np.float32) + hx('f0b45c'); y, x = np.mgrid[0:h, 0:w]; a *= (1.12 - np.abs(x - w / 2) / w * .7)[..., None]; a[(np.abs(y - 14) < 1)] = hx('5a2c12')
+    for i in range(6, w - 4, 4): a[14 - (6 if (i - 6) % 16 == 0 else 3):14, i] = hx('5a2c12')
+    for i in range(8, w - 10, 14): a[19:23, i:i + 7:2] = hx('5a2c12')
+    a[3:25, 61:63] = hx('b3201a'); a[0] = a[-1] = .05; a[:, 0] = a[:, -1] = .05; return np.clip(a, 0, 1)
+def case(w=64, h=40, col='8a4a2c', seed=28):
+    """Suitcase front: leather with straps and travel labels."""
+    a = np.zeros((h, w, 3), np.float32) + hx(col); y, x = np.mgrid[0:h, 0:w]; a[(np.abs(x - 13) < 2.5) | (np.abs(x - w + 13) < 2.5)] = hx(col) * .55; r = np.random.default_rng(seed)
+    for c in r.choice(['d9c48c', '3f7470', 'c65a35', 'e7ddc2', '35506b'], 3, False): X, Y, q = r.integers(20, w - 22), r.integers(8, h - 9), r.integers(4, 7); m = (np.hypot(x - X, y - Y) < q) if r.random() < .5 else (np.abs(x - X) < q * 1.3) & (np.abs(y - Y) < q * .8); a[m] = hx(c); a[m & (np.abs(y - Y) < 1)] = hx(c) * .45
+    return noise(h, w, seed, .09, a)
 def sheet(path):
     from PIL import Image
-    L = [rug(), plaid(), knit(), nordic(), spines(), spines(thin=True, seed=12), poster('sun'), poster('wave'), poster('disc'), label(), amp(), vu(), frost()[..., 3:] * np.ones(3), sky(), fur()]
+    L = [damask(), runner(), quilt(), routemap(), print_('engine'), print_('light'), dial(), case(), rug(), plaid(), knit(), nordic(), spines(), spines(thin=True, seed=12), poster('sun'), poster('wave'), poster('disc'), label(), amp(), vu(), frost()[..., 3:] * np.ones(3), sky(), fur()]
     im = Image.new('RGB', (1500, 900)); x = y = H = 0
     for a in L:
         q = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)); q = q.resize((q.width * 2, q.height * 2), 0)

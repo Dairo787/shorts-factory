@@ -5,7 +5,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, art
 from kit import *
 import kit
-from bpy_extras.object_utils import world_to_camera_view
 OUT, W, SPP = (sys.argv[sys.argv.index('--') + 1:] + ['out/plates', '960', '64'])[:3]; W = int(W); SPP = int(SPP); os.makedirs(OUT, exist_ok=True)
 reset(); S = bpy.context.scene; VL = S.view_layers[0]; R = random.Random(3)
 GROUPS = ['moon', 'fill', 'lamp', 'fire1', 'fire2', 'fire3', 'str1', 'str2', 'str3', 'candle', 'glow']
@@ -257,25 +256,7 @@ sk = quad('skyq', (0, 330, 10), 560, 70, mat('sky', image=pic('sky', art.sky()),
 w_ = bpy.data.worlds.new('w'); S.world = w_; w_.use_nodes = True; w_.node_tree.nodes['Background'].inputs[0].default_value = (.12, .15, .42, 1); w_.node_tree.nodes['Background'].inputs[1].default_value = .55; w_.lightgroup = 'moon'
 cam = bpy.data.cameras.new('cam'); co = bpy.data.objects.new('cam', cam); ROOT_ = kit.ROOT; ROOT_.objects.link(co); S.camera = co; cam.lens = 34; co.location = (4.55, -2.35, 1.62); co.rotation_euler = (V((2.5, 4.2, 1.1)) - co.location).to_track_quat('-Z', 'Y').to_euler(); cam.clip_end = 1000
 # ---------- render
-S.render.engine = 'CYCLES'; C = S.cycles; C.device = 'CPU'; C.samples = SPP; C.use_adaptive_sampling = False; C.max_bounces = 6; C.transparent_max_bounces = 12; C.sample_clamp_indirect = 4; C.caustics_reflective = C.caustics_refractive = False; C.use_denoising = False; C.use_light_tree = True; C.blur_glossy = 1
-S.render.resolution_x = W; S.render.resolution_y = W * 9 // 16; S.render.resolution_percentage = 100; S.view_settings.view_transform = 'Standard'; S.render.use_persistent_data = True; C.pixel_filter_type = 'BLACKMAN_HARRIS'; C.filter_width = 1.3
-VL.use_pass_z = True; VL.cycles.denoising_store_passes = True
-S.use_nodes = True; N = S.node_tree; N.nodes.clear(); rl = N.nodes.new('CompositorNodeRLayers')
-def outfile(name, sock, mode='RGB', depth='16'):
-    f = N.nodes.new('CompositorNodeOutputFile'); f.base_path = OUT; f.format.file_format = 'OPEN_EXR'; f.format.color_mode = mode; f.format.color_depth = depth; f.format.exr_codec = 'ZIP'; f.file_slots[0].path = name + '_'; N.links.new(sock, f.inputs[0]); return f
-bpy.context.view_layer.update(); fs = []
-for g in GROUPS:
-    d = N.nodes.new('CompositorNodeDenoise'); d.use_hdr = True; N.links.new(rl.outputs['Combined_' + g], d.inputs['Image']); N.links.new(rl.outputs['Denoising Normal'], d.inputs['Normal']); N.links.new(rl.outputs['Denoising Albedo'], d.inputs['Albedo']); fs.append(outfile(g, d.outputs[0]))
-fs.append(outfile('z', rl.outputs['Depth'], depth='32')); S.frame_set(1); bpy.context.view_layer.update()
-px = lambda p_: (lambda q: [q.x * W, (1 - q.y) * W * 9 / 16, q.z])(world_to_camera_view(S, co, V(p_)))
-json.dump({'w': W, 'h': W * 9 // 16, 'px': {k: [[px(q) for q in p_] if isinstance(p_[0], (list, tuple)) else px(p_) for p_ in v] for k, v in P.items()}, 'world': P, 'cam': [list(r) for r in (co.matrix_world.inverted())], 'lens': cam.lens, 'pane': [WX0, WX1, WZ0, WZ1, BY]}, open(f'{OUT}/room.json', 'w'))
-bpy.ops.render.render()
-for f in fs: N.nodes.remove(f)
-for g in GROUPS + ['z']:       # keep the full brightness range: some tools cut EXR values at 1
-    im = bpy.data.images.load(f'{OUT}/{g}_0001.exr'); a = np.empty(im.size[0] * im.size[1] * 4, np.float32); im.pixels.foreach_get(a); a = a.reshape(im.size[1], im.size[0], 4)[::-1, :, :3]; np.savez_compressed(f'{OUT}/{g}.npz', a=a[..., 0] if g == 'z' else a.astype(np.float16)); os.remove(f'{OUT}/{g}_0001.exr')
-# masks: target white, everything in front of it cut out (antialiased coverage)
-S.use_nodes = False; C.samples = 24; VL.cycles.denoising_store_passes = False; S.render.film_transparent = True; S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGBA'; C.max_bounces = 1; VL.use_pass_z = False
-inside = [o for o in bpy.data.objects if o.type == 'MESH']; glass.data.materials[0] = plast      # solid, or its mask would be see-through too
-for name, t in (('glass', [glass]), ('flame', [flame]), ('label', [lab]), ('vu', [o for o in inside if o.name.startswith('vu')])):
-    for o in inside: o.is_holdout = o not in t; o.hide_render = (o.name.startswith(('frost', 'flame', 'glass')) and o not in t)
-    flame.visible_camera = name == 'flame'; S.render.filepath = f'{OUT}/m_{name}.png'; bpy.ops.render.render(write_still=True)
+cycles(W, W * 9 // 16, SPP)
+solid = mat('solid', tint=(.03, .03, .035)); vus = [o for o in bpy.data.objects if o.name.startswith('vu')]
+def before_masks(): glass.data.materials[0] = solid      # solid, or its mask would be see-through too
+finish(OUT, 'room', GROUPS, co, P, W, {'glass': [glass], 'flame': [flame], 'label': [lab], 'vu': vus}, ('frost', 'flame', 'glass'), before_masks, pane=[WX0, WX1, WZ0, WZ1, BY])

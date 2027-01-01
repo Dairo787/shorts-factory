@@ -8,7 +8,7 @@ V = Vector
 
 def reset():
     global ROOT
-    bpy.ops.wm.read_factory_settings(use_empty=True); ROOT = bpy.context.scene.collection
+    _img.clear(); _mat.clear(); bpy.ops.wm.read_factory_settings(use_empty=True); ROOT = bpy.context.scene.collection
 
 def img_np(name, a):
     """a: h x w x 3|4 floats 0..1 sRGB, row 0 = top."""
@@ -126,3 +126,33 @@ class rec:
     """with rec() as parts: everything built inside is collected."""
     def __enter__(s): s.a = set(bpy.data.objects); s.o = []; return s.o
     def __exit__(s, *e): s.o.extend(o for o in bpy.data.objects if o not in s.a)
+
+# ---------- rendering, the same for every scene
+def cycles(w, h, spp, bounces=6):
+    S = bpy.context.scene; S.render.engine = 'CYCLES'; C = S.cycles; C.device = 'CPU'; C.samples = spp; C.use_adaptive_sampling = False; C.max_bounces = bounces; C.transparent_max_bounces = 12; C.sample_clamp_indirect = 4; C.caustics_reflective = C.caustics_refractive = False; C.use_denoising = False; C.use_light_tree = True; C.blur_glossy = 1
+    S.render.resolution_x = w; S.render.resolution_y = h; S.render.resolution_percentage = 100; S.view_settings.view_transform = 'Standard'; S.render.use_persistent_data = True; C.pixel_filter_type = 'BLACKMAN_HARRIS'; C.filter_width = 1.3
+def readexr(path, ch=3):       # keep the full brightness range: some tools cut EXR values at 1
+    im = bpy.data.images.load(path); a = np.empty(im.size[0] * im.size[1] * 4, np.float32); im.pixels.foreach_get(a); a = a.reshape(im.size[1], im.size[0], 4)[::-1, :, :ch].copy(); bpy.data.images.remove(im); os.remove(path); return a
+def light_passes(out, groups, extra):
+    """One denoised picture per light group -> {name: array}. extra: {'z': 'Depth', 'a': 'Alpha'}"""
+    S = bpy.context.scene; VL = S.view_layers[0]; VL.use_pass_z = True; VL.cycles.denoising_store_passes = True; S.use_nodes = True; N = S.node_tree; N.nodes.clear(); rl = N.nodes.new('CompositorNodeRLayers'); fs = []
+    def outfile(name, sock, depth='16'):
+        f = N.nodes.new('CompositorNodeOutputFile'); f.base_path = out; f.format.file_format = 'OPEN_EXR'; f.format.color_mode = 'RGB'; f.format.color_depth = depth; f.format.exr_codec = 'ZIP'; f.file_slots[0].path = name + '_'; N.links.new(sock, f.inputs[0]); fs.append(f)
+    bpy.context.view_layer.update()
+    for g in groups: d = N.nodes.new('CompositorNodeDenoise'); d.use_hdr = True; N.links.new(rl.outputs['Combined_' + g], d.inputs['Image']); N.links.new(rl.outputs['Denoising Normal'], d.inputs['Normal']); N.links.new(rl.outputs['Denoising Albedo'], d.inputs['Albedo']); outfile(g, d.outputs[0])
+    for n, s in extra.items(): outfile(n, rl.outputs[s], '32')
+    S.frame_set(1); bpy.context.view_layer.update(); bpy.ops.render.render()
+    for f in fs: N.nodes.remove(f)
+    return {n: readexr(f'{out}/{n}_0001.exr')[..., :1 if n in extra else 3] for n in [*groups, *extra]}
+def finish(out, scene, groups, cam, P, w, masks, hide=(), before_masks=None, **meta):
+    """Write room.json, one plate per light group, the depth and the masks (target white, everything in front of it cut out)."""
+    import json
+    from bpy_extras.object_utils import world_to_camera_view
+    S = bpy.context.scene; h = w * 9 // 16; bpy.context.view_layer.update(); px = lambda p: (lambda q: [q.x * w, (1 - q.y) * w * 9 / 16, q.z])(world_to_camera_view(S, cam, V(p)))
+    json.dump({'scene': scene, 'groups': groups, 'w': w, 'h': h, 'px': {k: [[px(q) for q in p] if isinstance(p[0], (list, tuple)) else px(p) for p in v] for k, v in P.items()}, 'world': P, 'cam': [list(r) for r in cam.matrix_world.inverted()], 'eye': list(cam.location), 'lens': cam.data.lens, **meta}, open(f'{out}/room.json', 'w'))
+    for n, a in light_passes(out, groups, {'z': 'Depth'}).items(): np.savez_compressed(f'{out}/{n}.npz', a=a[..., 0] if n == 'z' else a.astype(np.float16))
+    if before_masks: before_masks()
+    S.use_nodes = False; C = S.cycles; VL = S.view_layers[0]; C.samples = 24; VL.cycles.denoising_store_passes = False; S.render.film_transparent = True; S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGBA'; C.max_bounces = 1; VL.use_pass_z = False; allm = [o for o in bpy.data.objects if o.type == 'MESH']
+    for name, t in masks.items():
+        for o in allm: o.is_holdout = o not in t; o.hide_render = o.name.startswith(tuple(hide)) and o not in t if hide else False
+        vis = [(o, o.visible_camera) for o in t]; [setattr(o, 'visible_camera', True) for o in t]; S.render.filepath = f'{out}/m_{name}.png'; bpy.ops.render.render(write_still=True); [setattr(o, 'visible_camera', v) for o, v in vis]
