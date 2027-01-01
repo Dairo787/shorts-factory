@@ -32,7 +32,7 @@ def warp(tex, quad, interp=cv2.INTER_LINEAR, ss=1):
 # ---- flames: a small pixel picture, like a flip book, 15 pictures a second
 FW, FH = 108, 75; fy, fx = np.mgrid[0:FH, 0:FW].astype(np.float32); fyy = (FH - 1 - fy) / FH; PAL = np.array([[0, 0, 0], [.35, .03, .0], [.8, .1, .01], [1.25, .26, .02], [1.7, .5, .05], [2.1, .85, .14], [2.4, 1.3, .36], [2.6, 1.8, .8]], np.float32)
 def flames(t):
-    ht = .78 + .14 * SA(t); v = np.zeros((FH, FW), np.float32); sc = whole(.95) * 64 * t
+    ht = .94 + .15 * SA(t); v = np.zeros((FH, FW), np.float32); sc = whole(.95) * 64 * t
     for i, (c, w, h) in enumerate(((.27, .17, .8), (.5, .2, 1.05), (.73, .17, .74), (.4, .12, .9), (.62, .13, .95))):
         hh = h * ht * (1 + .30 * SF[i % 3](t)); sway = .05 * np.sin(TAU * (whole(.4 + .13 * i) * t) + fyy * 5 + i) * fyy * 2; u = (fx / FW - c - sway) / (w * (1 - .78 * np.clip(fyy / hh, 0, 1)) + .01); v = np.maximum(v, np.clip(1 - u * u, 0, 1) * np.clip(1.25 - fyy / hh, 0, 2))
     n = noise3(fx * .147, fyy * 11 - sc * .5, np.float32(whole(.12) * 32 * t)) * .62 + noise3(fx * .333 + 9, fyy * 20 - sc, np.float32(whole(.2) * 32 * t) + 5) * .38

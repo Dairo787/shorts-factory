@@ -51,9 +51,9 @@ def voice(root, q, prev, lo=52, hi=74):
     for i, pc in enumerate(pcs): c = [m for m in range(lo, hi + 1) if m % 12 == pc]; t = prev[min(i, len(prev) - 1)] if prev else 57 + i * 4; out.append(min(c, key=lambda m: abs(m - t) + (8 if m in out else 0) + 7 * any(abs(m - o) == 1 for o in out)))
     return sorted(set(out))
 def piece(a):
-    bank, seed, idx, length, key = a; global BANK, IX
+    bank, seed, idx, length, key, p1, p2 = a; global BANK, IX
     if IX is None: BANK = bank; IX = json.load(open(f'{bank}/index.json'))
-    rng = np.random.default_rng(seed * 1000 + idx); P = PROG[(idx * 5 + seed) % len(PROG)]; P2 = PROG[(idx * 5 + seed + 1 + idx % 7) % len(PROG)]; bpm = rng.uniform(54, 68); beat = 60 / bpm; bar = 4 * beat; cb = 2 if idx % 3 else 1.5; cd = bar * cb   # one chord every 6 to 9 seconds
+    rng = np.random.default_rng(seed * 1000 + idx); P, P2 = PROG[p1], PROG[p2]; bpm = rng.uniform(54, 68); beat = 60 / bpm; bar = 4 * beat; cb = 2 if idx % 3 else 1.5; cd = bar * cb   # one chord every 6 to 9 seconds
     N = int(length * SR); L = {k: np.zeros((N, 2), np.float32) for k in ('pad', 'str', 'keys', 'lead', 'bell', 'bass')}; lead = ('piano', 'vibes', 'piano', 'epiano', 'piano', 'harp')[idx % 6]; keys = ('epiano', 'piano', 'vibes', 'piano', 'harp', 'epiano')[idx % 6]; n = int((length - 9) / cd)
     # arrangement over the piece: when each layer plays (0..1 of the piece)
     on = {'pad': (0, 1), 'bass': (.1, .95), 'keys': (rng.uniform(.05, .12), .9), 'str': (rng.uniform(.28, .4), rng.uniform(.72, .85)), 'lead': (rng.uniform(.14, .22), rng.uniform(.8, .9)), 'bell': (rng.uniform(.45, .55), .95)}; rest = rng.uniform(.5, .6); live = lambda k, t: on[k][0] <= t / length <= on[k][1]
@@ -90,10 +90,17 @@ def piece(a):
     t = np.arange(N) / SR; w = t * SR + 14 * np.sin(2 * math.pi * .21 * t) + 5 * np.sin(2 * math.pi * .83 * t + 1); i = np.clip(w.astype(np.int64), 0, N - 2); f = (w - i)[:, None].clip(0, 1).astype(np.float32); x = x[i] * (1 - f) + x[i + 1] * f      # a little tape drift
     x = lp(hp(x, 32), 9000); x = x * (.09 / (np.sqrt((x[int(.2 * N):int(.8 * N)] ** 2).mean()) + 1e-9)); h = SR * 2; q = np.sqrt(np.convolve((x[:N // h * h].reshape(-1, h * 2) ** 2).mean(1), np.ones(7) / 7, 'same') + 1e-9); q[:3] = q[3]; q[-4:] = q[-4]; g = np.interp(np.arange(N), np.arange(len(q)) * h + h / 2, np.clip((.085 / q) ** .6, .6, 2.2)).astype(np.float32); x *= g[:, None]      # slow hand on the volume
     x = np.tanh(x * 1.15) / 1.15; return (x * env(N, 8, 13)).astype(np.float32)
+class chooser:
+    """Two chord sequences for each piece; one is never heard twice in the same key while an unused one is left."""
+    def __init__(s, rng): s.rng = rng; s.used = {}; s.n = 0
+    def pick(s, key, avoid=()):
+        o = [p for p in s.rng.permutation(len(PROG)) if p not in avoid]; p = int(min(o, key=lambda p: s.used.get((key % 12, int(p)), 0))); s.n += 1; s.used[key % 12, p] = s.n; return p
+    def key(s, key):       # a related key, the least used one first
+        k = [48 + (key - 48 + int(d)) % 12 for d in s.rng.permutation([5, 7, -3, 3, 2])]; return min(k, key=lambda q: sum(u[0] == q % 12 for u in s.used))
 def render(bank, out, seconds, seed, procs=4):
-    rng = np.random.default_rng(seed); jobs = []; t = 0; X = 13.; key = int(rng.integers(48, 60)); i = 0; starts = []
+    rng = np.random.default_rng(seed); jobs = []; t = 0; X = 13.; key = int(rng.integers(48, 60)); i = 0; starts = []; ch = chooser(rng); before = ()
     while t < seconds:
-        L = float(rng.uniform(230, 330)); L = seconds - t if seconds - t < L + 130 and seconds - t <= 420 else L; jobs.append((bank, seed, i, L, key)); starts.append(round(t, 2)); t += L - X; key = 48 + (key - 48 + int(rng.choice([5, 7, -3, 3, 2]))) % 12; i += 1
+        L = float(rng.uniform(230, 330)); L = seconds - t if seconds - t < L + 130 and seconds - t <= 420 else L; p1 = ch.pick(key, before); p2 = ch.pick(key, (p1,)); before = (p1, p2); jobs.append((bank, seed, i, L, key, p1, p2)); starts.append(round(t, 2)); t += L - X; key = ch.key(key); i += 1
         if L + starts[-1] >= seconds - .01: break
     with Pool(procs) as p, sf.SoundFile(out, 'w', SR, 2, 'PCM_24') as f:
         tail = np.zeros((0, 2), np.float32)
