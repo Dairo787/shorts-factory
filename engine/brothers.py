@@ -4,7 +4,7 @@ World: the camera looks towards +Y, so yaw DOWN = facing the camera. Vehicles po
 from porchlight import act, H, hand, UP, DOWN
 from town import *
 
-LEN = [('s01', 135), ('s01c', 75), ('s01v', 75), ('s02t', 75), ('s02b', 75), ('s03', 90), ('s04', 90), ('s05', 90), ('s06', 75), ('s07t', 90), ('s07b', 90), ('s08', 90), ('s09', 75), ('s10', 90), ('s11', 90), ('s11b', 54), ('s11c', 66), ('s12', 105)]
+LEN = [('s01', 135), ('s01c', 75), ('s01v', 75), ('s02t', 75), ('s02b', 75), ('s03', 90), ('s04', 90), ('s05', 90), ('s06', 75), ('s07t', 90), ('s07b', 90), ('s08', 90), ('s09', 75), ('s10', 75), ('s11', 90), ('s11b', 54), ('s11c', 66), ('s12', 105)]
 SHOTS, _a = [], 0
 for _n, _l in LEN: SHOTS.append((_n, _a, _a + _l)); _a += _l
 CAST = {}
@@ -183,7 +183,7 @@ def square_cam(n): camera([(0, (-.15, -10.6, 2.05), (.0, .2, 1.50), 46), (n, (-.
 def s03(n):   # everybody comes to look at the red car
     square(); yaw = math.radians(8); place('car', convertible, (.05, .55, 0), yaw)
     m = who('max'); a, b, c, d = who('f1'), who('f2'), who('f3'), who('f4'); L = V((-.8, -3.2, 2.8))
-    act(m, n, lambda f: stand(.42, -.52, 0, DOWN + .12, wide=.085, lean=-.09, head=(-.22, track([(18, .22), (40, -.55), (52, -.55), (74, .50)], f), 0), hands={'L': pt(.42, -.52, DOWN + .12, .14, -.07, 1.14), 'R': pt(.42, -.52, DOWN + .12, .17, .07, 1.20)}, elbow={'L': .8, 'R': .8}), L, k=2.5)
+    act(m, n, lambda f: stand(.42, -.52, 0, DOWN + .12, wide=.085, lean=-.09, head=(-.22, track([(18, .22), (40, -.55), (52, -.55), (74, .50)], f), 0), hands={'L': pt(.42, -.52, DOWN + .12, .02, .24, .98), 'R': pt(.42, -.52, DOWN + .12, .12, -.38 + .09 * math.sin(f * .45), 1.74)}, elbow={'L': 1, 'R': .9}), L, k=2.5)
     ya = math.radians(-31); wa = Walk([(-2.20, -.00), (-1.28, -.55)], [(-6, 0), (34, 1.07)], .34)
     act(a, n, lambda f: {**wa(f), 'lean': track([(30, .04), (44, .16)], f), 'hands': {k: (*pt(-1.28, -.55, ya, .30, q, 1.22), track([(30, 0), (42, 1)], f)) for k, q in (('L', -.02), ('R', .02))}, 'elbow': {'L': .5, 'R': .5}}, L, k=2.3)
     yb = math.radians(212); wb = Walk([(2.42, .35), (1.38, -.30)], [(0, 0), (42, 1.23)], .36)
@@ -219,7 +219,7 @@ def s04(n):   # the same square: the van will not go, and they laugh
 def sale(n, s, sx, sy, syaw, L):
     """The old woman gives a coin, gets a loaf. The same little action for Ben in year 1 and for Max at the end."""
     o = who('old'); yo = math.radians(152)
-    loaf_at = lambda f: V(track([(0, (.02, -.56, 1.42)), (38, (.02, -.56, 1.42)), (54, (.18, -.66, 1.38)), (72, (.34, -.82, 1.02))], f))
+    loaf_at = lambda f: V(track([(0, (.02, -.56, 1.42)), (38, (.02, -.56, 1.42)), (54, (.18, -.66, 1.38)), (72, (.48, -.86, 1.10))], f))
     coin_at = lambda f: V(track([(0, (.40, -.86, 1.20)), (10, (.40, -.86, 1.20)), (26, (-.08, -.72, 1.34)), (34, (-.08, -.72, 1.34)), (50, (-.66, -.60, 1.46))], f))
     act(s, n, lambda f: stand(sx, sy, .45, syaw, lean=.22, head=(track([(0, .10), (50, .22), (70, -.02)], f), 0, 0), hands={'L': (*(loaf_at(f) + V((-.15, .03, -.05))), track([(54, 1), (66, 0)], f)), 'R': (*(coin_at(f) + V((-.06, .02, 0))), track([(12, 0), (24, 1), (52, 1), (62, 0)], f))}), L, k=2.4)
     act(o, n, lambda f: stand(.62, -.92, 0, yo, lean=.08, round=.30, head=(-.14, -.22, 0), hands={'R': (*(coin_at(f) + V((.07, 0, 0)) if f <= 34 else loaf_at(f) + V((.15, -.03, -.06))), 1), 'L': pt(.62, -.92, yo, .26, .18, .82)}), L, k=2.4)
@@ -293,7 +293,6 @@ def s07b(n):   # the queue moves: bread out, money in
 def s08(n):
     street(sky=(.040, .060, .17), low=(.40, .24, .15), back=8.5, lamps=((-4.2, 1.6),), seed=29, lit=.3)
     bakery(-.25, 1.9)
-    place('van', lambda: bread_van(sign=True), (2.55, .35, 0), math.radians(112))
     m = who('ben'); x, y, ym = .10, -.35, DOWN + .05; L = V((-1.6, -3.0, 2.8))
     act(m, n, lambda f: stand(x, y, 0, ym, wide=.095, lean=-.06, head=(track([(8, -.05), (26, -.55), (46, -.55), (64, -.10), (74, .14), (82, -.05)], f), track([(8, 0), (26, .35), (46, .35), (64, -.35)], f), 0), hands={'L': pt(x, y, ym, .02, .24, .98), 'R': pt(x, y, ym, .02, -.24, .98)}, elbow={'L': 1, 'R': 1}), L, k=2.6)
     o = who('old'); w = Walk([(-2.45, -1.05), (-1.25, -.62)], [(-14, 0), (10, 0), (72, 1.27)], .24, lift=.04)
@@ -329,7 +328,7 @@ def s10(n):   # outside in the cold, looking in
         P = w(f); P['lean'] = track([(34, .06), (56, .16)], f); P['round'] = .50; P['head'] = (track([(40, .30), (58, .06), (74, .40)], f), .15, 0)
         P['hands'] = {k: (*pt(P['pos'][0], P['pos'][1], P['yaw'], fw, q, z), 1) for k, fw, q, z in (('L', .16, -.07, 1.14), ('R', .18, .07, 1.08))}; P['elbow'] = {'L': .2, 'R': .2}; return P
     act(m, n, pose, V((.2, 1.4, 1.9)), k=2.8, cool=1.1)
-    fill_light((3.4, -2.4, 2.2), 28); lamp('wspill', (-.4, 1.0, 1.9), 60, (1, .64, .28), .8)
+    fill_light((3.4, -2.4, 2.2), 55); lamp('maxface', (-2.4, -1.5, 2.1), 30, (.62, .72, 1), .6); lamp('wspill', (-.4, 1.0, 1.9), 60, (1, .64, .28), .8)
     camera([(0, (-.30, -6.0, 1.75), (.08, 1.0, 1.50), 46), (n, (-.20, -5.4, 1.70), (.10, 1.3, 1.50), 46)], n, 2.4); finish(.45, .35)
 
 
