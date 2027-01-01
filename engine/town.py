@@ -48,7 +48,7 @@ def wheel(x, y, z=.34, r=.34, flat=False):
 
 def convertible(old=False, hood_open=False, wheels=True, lights=True):
     """Red open two-seater, about 3.9 m long. old = rusty and dull."""
-    red = rusty('oldred', C('a86a60'), 1.0, .75, '3a1a08') if old else paint('red', C('c21a12'), .12, .25)
+    red = rusty('oldred', C('b0352a'), .7, .65, '3a1a08') if old else paint('red', C('c21a12'), .12, .25)
     dark = mat('seat', C('231a18'), .6, .05, 5, .1); chrome = mat('chrome', C('c4c6cc'), .4 if old else .15, .05, 4, 0, metal=1)
     box('floor', (3.7, 1.56, .14), (0, 0, .35), dark, bevel=.05)
     for s in (-1, 1):
@@ -149,7 +149,6 @@ def price_card(loc, s='$5,000', w=1.4):
     post = mat('pcpost', C('2a2623'), .5, .05, 4, 0); card = glow('pccard', (.90, .84, .66), .85)
     box('pcard', (w, .04, .52), loc, card, bevel=.02); box('pframe', (w + .07, .02, .59), (loc[0], loc[1] + .02, loc[2]), post, bevel=.01)
     text(s, .38, (loc[0], loc[1] - .03, loc[2]), mat('pcink', (.004, .004, .004), .9, 0, 1, 0))
-    box('pstick', (.06, .06, loc[2] - .2), (loc[0], loc[1] + .03, (loc[2] - .2) / 2), post)
 
 
 def coins(loc, stacks, r=.085):
@@ -161,7 +160,7 @@ def coins(loc, stacks, r=.085):
 
 def coin(r=.095):
     """One coin facing -Y, to be passed from hand to hand."""
-    g = link(bpy.data.objects.new('coinhold', None)); o = lathe('coin1', [(.001, -.012), (r, -.012), (r, .012), (.001, .012)], mat('coing', C('f0b32e'), .3, .04, 5, 0, metal=1), (0, 0, 0), 24, (math.pi / 2, 0, 0)); o.parent = g; return g
+    g = link(bpy.data.objects.new('coinhold', None)); o = lathe('coin1', [(.001, -.012), (r, -.012), (r, .012), (.001, .012)], mat('coing', C('f0b32e'), .3, .04, 5, 0, metal=1), (0, 0, 0), 24, (math.pi / 2, 0, 0)); o.parent = g; text('$', r * 1.4, (0, -.016, 0), mat('coinink', C('4a3006'), .8, 0, 1, 0)).parent = g; return g
 
 
 def keys(s=1.0, tag='VAN', col='f0b32e'):

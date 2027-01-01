@@ -116,19 +116,19 @@ def buy(n, van):
     street(sky=(.030, .040, .11), low=(.30, .17, .12), back=11.5, lamps=((-4.0, 8.0), (4.6, 8.0)), seed=13 if van else 9, lit=.3)
     if van: place('van', lambda: bread_van(sign=True), (.1, 4.9, 0), math.radians(-10))
     else: place('car', convertible, (.0, 4.7, 0), math.radians(192))
-    price_card((.0, 2.7, 2.30))
+    price_card((.0, 3.7, 1.80))
     q = 1 if van else -1; p = who('ben' if van else 'max'); s = who('vanman' if van else 'dealer'); L = V((-.4, -2.4, 2.3))
     pn, sn, sf = ('L', 'R', 'L') if van else ('R', 'L', 'R')   # the arm nearest the camera, and the seller's far arm
     yp, ys = (math.radians(200), math.radians(-20)) if van else (math.radians(-20), math.radians(200))
     env = lambda f: V(track([(0, (q * .28, -.16, 1.18)), (12, (q * .28, -.16, 1.18)), (26, (0, -.14, 1.22)), (42, (-q * .34, -.06, 1.08))], f))
     offer = lambda f: V(track([(0, (-q * .36, -.40, 1.36)), (34, (-q * .36, -.40, 1.36)), (48, (0, -.38, 1.30))], f))
-    take = lambda f: V(track([(36, tuple(env(36) + V((q * .19, 0, -.04)))), (48, (q * .03, -.40, 1.28)), (54, (q * .03, -.40, 1.28)), (66, (q * .34, -.46, 1.44))], f))
-    mine = lambda f: env(f) + V((q * .19, 0, -.04)) if f <= 36 else take(f)
+    take = lambda f: V(track([(26, tuple(env(26) + V((q * .19, 0, -.04)))), (48, (q * .03, -.40, 1.28)), (54, (q * .03, -.40, 1.28)), (66, (q * .34, -.46, 1.44))], f))
+    mine = lambda f: env(f) + V((q * .19, 0, -.04)) if f <= 26 else take(f)
     theirs = lambda f: env(f) + V((-q * .19, .02, -.06))
     act(p, n, lambda f: stand(q * .62, -.02, 0, yp, lean=track([(12, 0), (28, .08), (60, -.02)], f), head=(track([(0, .16), (44, .24), (60, .0)], f), track([(56, 0), (70, q * .7)], f), 0), hands={pn: (*mine(f), 1)}, elbow={pn: .4}), L, k=2.3)
     act(s, n, lambda f: stand(-q * .62, .02, 0, ys, lean=track([(14, .02), (28, .09), (60, .0)], f), head=(track([(0, .10), (28, .24), (60, .05)], f), 0, 0), hands={sn: (*offer(f), track([(54, 1), (68, 0)], f)), sf: (*theirs(f), track([(12, 0), (26, 1)], f))}, elbow={sn: .5}), L, k=2.3)
     put(envelope(1.45), env, n)
-    near(p, pn, mine, range(1, 37)); near(s, sf, theirs, range(26, n + 1))
+    near(p, pn, mine, range(1, 27)); near(s, sf, theirs, range(26, n + 1))
     fist = lambda who_, side: (lambda f: V(who_.log['hands'][f][side == 'R']) + V((0, -.03, -.07)))
     a, c = fist(s, sn), fist(p, pn)
     put(keys(2.6, 'VAN') if van else keys(2.6, 'CAR', 'c9ccd4'), lambda f: a(f).lerp(c(f), ease((f - 49) / 5)), n)
@@ -210,8 +210,8 @@ def s04(n):   # the same square: the van will not go, and they laugh
     near(m, 'L', hl, range(1, n + 1)); near(m, 'R', hr, range(1, n + 1))
     # two on the right: one points and leans back laughing, one is doubled over
     ha = lambda f: math.sin(f * 1.15); hb = lambda f: math.sin(f * 1.02 + 1.6)
-    ya = math.radians(196); act(a, n, lambda f: stand(1.30, -1.40, 0, ya, wide=.09, lean=-.19 + .06 * ha(f), round=-.12 + .07 * ha(f), head=(-.46 + .13 * ha(f), -.30, .12), hands={'R': toward(1.30, -1.40, ya, -1, (-1.8 + go(f), .2, 1.25 + .06 * ha(f)), 1.66), 'L': pt(1.30, -1.40, ya, .16, .02, .92 + .02 * ha(f))}, elbow={'L': .9}), L, k=2.5)
-    yb = math.radians(232); act(b, n, lambda f: stand(1.92, -.55, 0, yb, wide=.10, hip=.10 + .025 * hb(f), lean=.42 + .11 * hb(f), round=.36 + .08 * hb(f), head=(-.10 + .14 * hb(f), -.25, .20), hands={'R': toward(1.92, -.55, yb, -1, (-1.8 + go(f), .2, 1.1), 1.80), 'L': pt(1.92, -.55, yb, .22, .16, .80 + .03 * hb(f))}, elbow={'L': .8}), L, k=2.5)
+    ya = math.radians(196); act(a, n, lambda f: stand(1.08, -1.40, 0, ya, wide=.09, lean=-.19 + .06 * ha(f), round=-.12 + .07 * ha(f), head=(-.46 + .13 * ha(f), -.30, .12), hands={'R': toward(1.08, -1.40, ya, -1, (-1.8 + go(f), .2, 1.25 + .06 * ha(f)), 1.66), 'L': pt(1.08, -1.40, ya, .16, .02, .92 + .02 * ha(f))}, elbow={'L': .9}), L, k=2.5)
+    yb = math.radians(232); act(b, n, lambda f: stand(1.62, -.55, 0, yb, wide=.10, hip=.10 + .025 * hb(f), lean=.42 + .11 * hb(f), round=.36 + .08 * hb(f), head=(-.10 + .14 * hb(f), -.25, .20), hands={'R': toward(1.62, -.55, yb, -1, (-1.8 + go(f), .2, 1.1), 1.80), 'L': pt(1.62, -.55, yb, .22, .16, .80 + .03 * hb(f))}, elbow={'L': .8}), L, k=2.5)
     key_light((-3.0, -4.0, 3.4), 260); fill_light((4.0, -3.0, 2.4), 110)
     square_cam(n); finish(.4, .35)
 
@@ -219,7 +219,7 @@ def s04(n):   # the same square: the van will not go, and they laugh
 def sale(n, s, sx, sy, syaw, L):
     """The old woman gives a coin, gets a loaf. The same little action for Ben in year 1 and for Max at the end."""
     o = who('old'); yo = math.radians(152)
-    loaf_at = lambda f: V(track([(0, (.02, -.56, 1.42)), (38, (.02, -.56, 1.42)), (54, (.18, -.66, 1.42)), (72, (.40, -.82, 1.30))], f))
+    loaf_at = lambda f: V(track([(0, (.02, -.56, 1.42)), (38, (.02, -.56, 1.42)), (54, (.18, -.66, 1.38)), (72, (.34, -.82, 1.02))], f))
     coin_at = lambda f: V(track([(0, (.40, -.86, 1.20)), (10, (.40, -.86, 1.20)), (26, (-.08, -.72, 1.34)), (34, (-.08, -.72, 1.34)), (50, (-.66, -.60, 1.46))], f))
     act(s, n, lambda f: stand(sx, sy, .45, syaw, lean=.22, head=(track([(0, .10), (50, .22), (70, -.02)], f), 0, 0), hands={'L': (*(loaf_at(f) + V((-.15, .03, -.05))), track([(54, 1), (66, 0)], f)), 'R': (*(coin_at(f) + V((-.06, .02, 0))), track([(12, 0), (24, 1), (52, 1), (62, 0)], f))}), L, k=2.4)
     act(o, n, lambda f: stand(.62, -.92, 0, yo, lean=.08, round=.30, head=(-.14, -.22, 0), hands={'R': (*(coin_at(f) + V((.07, 0, 0)) if f <= 34 else loaf_at(f) + V((.15, -.03, -.06))), 1), 'L': pt(.62, -.92, yo, .26, .18, .82)}), L, k=2.4)
@@ -312,7 +312,7 @@ def s09(n):
     up = lambda f: track([(26, 1), (46, 0)], f)
     act(m, n, lambda f: stand(x, y, 0, ym, wide=.085, lean=track([(26, .06), (52, .18)], f), round=track([(26, .20), (52, .42)], f), head=(track([(26, .22), (52, .55)], f), track([(0, -.35), (26, -.35), (52, 0), (58, .3), (64, -.3), (70, 0)], f), 0), hands={'L': (x - .10, y + .10, 1.66, up(f)), 'R': (x + .12, y - .02, 1.66, up(f))}, elbow={'L': 1, 'R': 1}), L, k=2.4, cool=.9)
     key_light((-3.0, -3.4, 3.2), 190, (.95, .86, .76)); fill_light((3.8, -2.2, 2.2), 140)
-    camera([(0, (-.15, -6.9, 2.05), (.0, .2, .92), 52), (n, (-.10, -6.4, 1.98), (.0, .2, .92), 52)], n, 4); finish(.25, .20)
+    camera([(0, (.15, -9.4, 2.5), (.22, .4, 1.0), 48), (n, (.15, -8.8, 2.4), (.22, .4, 1.0), 48)], n, 4); finish(.25, .20)
 
 
 # ------------------------------------------------------------------ 10 and 11: the window, the keys
@@ -330,7 +330,7 @@ def s10(n):   # outside in the cold, looking in
         P['hands'] = {k: (*pt(P['pos'][0], P['pos'][1], P['yaw'], fw, q, z), 1) for k, fw, q, z in (('L', .16, -.07, 1.14), ('R', .18, .07, 1.08))}; P['elbow'] = {'L': .2, 'R': .2}; return P
     act(m, n, pose, V((.2, 1.4, 1.9)), k=2.8, cool=1.1)
     fill_light((3.4, -2.4, 2.2), 28); lamp('wspill', (-.4, 1.0, 1.9), 60, (1, .64, .28), .8)
-    camera([(0, (-.85, -5.6, 1.75), (-.45, 1.0, 1.45), 46), (n, (-.75, -4.6, 1.70), (-.32, 1.3, 1.45), 46)], n, 2.4); finish(.45, .35)
+    camera([(0, (-.30, -6.0, 1.75), (.08, 1.0, 1.50), 46), (n, (-.20, -5.4, 1.70), (.10, 1.3, 1.50), 46)], n, 2.4); finish(.45, .35)
 
 
 def key_scene(n, t0, cam):
@@ -372,7 +372,7 @@ def s11c(n):   # it is his now; Ben shows him the van
 # ------------------------------------------------------------------ 12: the next first loaf
 def s12(n):
     street(sky=(.060, .110, .28), low=(.75, .40, .20), back=9.0, lamps=((-4.6, 2.0),), seed=29, lit=.2)
-    bakery(-3.0, 3.0)
+    bakery(-3.0, 3.0, sign='')
     place('van', lambda: bread_van(hatch=True, inside=.8, sign=True), (.15, .55, 0), math.radians(2))
     sale(n, who('max'), -.38, -.08, math.radians(-35), V((-.3, -.9, 2.4)))
     b = who('ben'); ya = math.radians(28); clap = lambda f: .02 + .09 * abs(math.sin(f * .42)) if f > 66 else .06
