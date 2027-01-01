@@ -27,6 +27,7 @@ film) py; bank; if [ $3 = parts ]; then gh run download $2 -R $GITHUB_REPOSITORY
     ffmpeg -v error -y -i in/loop.mp4 -vf scale=1280:-2:flags=lanczos $X -crf 23 -g 240 out/l720.mp4; python3 ambience/long.py out/l720.mp4 out/mix.flac out/film720.mp4 23; rm -rf out/parts out/l720.mp4
     ffmpeg -v error -y -i out/film.mp4 -t 180 -vf scale=1280:-2:flags=lanczos,fade=out:5280:120 -af afade=out:st=176:d=4 -c:v libx264 -preset slow -crf 22 -maxrate 1100k -bufsize 4M -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart out/first3min_720p.mp4; fi
   ls -l out; rm out/mix.flac;;   # film RUN ARTIFACT|parts SECONDS SEED [small]: the long video from a finished loop (or its pieces), checked; small adds 720p copies
+pick) from $2 $3 in; cp in/$4 out/;;   # pick RUN ARTIFACT FILE: one file of a big result on its own
 contact) python3 ambience/fetch.py ~/amb; pip install -q --break-system-packages pillow; python3 ambience/contact.py ~/amb/tex out/contact.jpg;;
 esac
 echo "$* took $SECONDS s" | tee -a out/time.txt
