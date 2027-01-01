@@ -1,0 +1,18 @@
+How many pillars can we pull out before this tower falls?
+Nine block pillars hold up a tower fourteen floors tall.
+This toy simulation has one rule.
+The blocks never break.
+The tower stands while its centre of weight is over the pillars that are left.
+Test one, pull a corner.
+Eight left, no problem.
+Test two, all four corners.
+Five left, and it holds.
+Test three, the four around the middle.
+One pillar left, right under the centre, and it still stands.
+Now all nine go back.
+Test four, pull the whole right row.
+Six left, and the centre is still over the middle row.
+Test five, pull the middle row too.
+Three pillars left, all on one side, and it tips.
+One pillar in the middle held it, but three on the edge could not.
+It was never how many, only where.

@@ -2051,7 +2051,7 @@
    "idea": "A bridge of glass blocks takes an engine, then wagons, until the panels crack or surprise everyone.",
    "hook": "A heavy train stops before a see-through bridge.",
    "subarea": "load tests",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-28T13:27:51+00:00",
    "source": {
     "provider": "owner",
@@ -2062,6 +2062,16 @@
      "at": "2026-12-28T13:27:51+00:00",
      "status": "unused",
      "note": "added from batch owner-20261228"
+    },
+    {
+     "at": "2027-01-01T06:04:05+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T06:04:05+00:00",
+     "status": "rejected",
+     "note": "near-duplicate of the worked example bridge-vs-train (a block bridge holding a train); same question, same test"
     }
    ]
   },
@@ -2082,6 +2092,16 @@
      "at": "2026-12-28T13:27:51+00:00",
      "status": "unused",
      "note": "added from batch owner-20261228"
+    },
+    {
+     "at": "2027-01-01T06:04:05+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T06:04:05+00:00",
+     "status": "unused",
+     "note": "put back: height limit right after tunnel-dug-too-deep (height/depth); taking 0069 for variety"
     }
    ]
   },
@@ -2111,7 +2131,7 @@
    "idea": "Take supports out of an empty block skyscraper one by one. Find the one that matters.",
    "hook": "A support block slides out from a tall tower.",
    "subarea": "what-if structures",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-28T13:27:51+00:00",
    "source": {
     "provider": "owner",
@@ -2122,6 +2142,16 @@
      "at": "2026-12-28T13:27:51+00:00",
      "status": "unused",
      "note": "added from batch owner-20261228"
+    },
+    {
+     "at": "2027-01-01T06:04:05+00:00",
+     "status": "reserved",
+     "note": "taken for production (out of queue order for variety: load/support after height/depth)"
+    },
+    {
+     "at": "2027-01-01T06:16:08+00:00",
+     "status": "in_production",
+     "note": "video pull-out-the-pillars"
     }
    ]
   },
