@@ -1207,6 +1207,16 @@
      "at": "2026-12-30T10:06:38+00:00",
      "status": "unused",
      "note": "added from batch b-20261230-100638"
+    },
+    {
+     "at": "2027-01-01T15:07:36+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T15:30:19+00:00",
+     "status": "unused",
+     "note": "script failed review: 3 rounds blocked on M4 clear narration (R1 rhythm runs, R2 L10-L11 mirror pair, R3 L11 'made the same mix smell more minty' sound clash/misparse); facts passed (Sobel et al. Nature 1999 nostril airflow study), reframe as 'each nostril smells a slightly different world' is sound"
     }
    ]
   },
