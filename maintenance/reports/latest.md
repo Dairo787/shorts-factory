@@ -1,11 +1,42 @@
-# Daily maintenance report, 2026-12-31 17:31 UTC
+# Daily maintenance report, 2027-01-01 17:43 UTC
 
 **1 things need attention.**
 
 ## Needs attention
 
-- **13 failed production runs still need attention** (System Inspector). 101 runs in the last 36 hours, 13 failed, 0 of those have a later good run of the same workflow
-  - metrics: metrics (2026-12-31 15:30 UTC, run 52990990138)
+- **23 failed production runs still need attention** (System Inspector). 109 runs in the last 36 hours, 25 failed, 2 of those have a later good run of the same workflow
+  - ambience: Ambience test: rehearse the 1 hour and 5 hour files
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>: ambience: Ambience test: rehearse the 1 hour and 5 hour files
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> (2027-01-01 16:17 UTC, run 53164716198)
+  - ambience: Ambience test: open window view, cat, coals, clip/loop/film steps
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>: ambience: Ambience test: open window view, cat, coals, clip/loop/film steps
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> (2027-01-01 15:29 UTC, run 53158973408)
+  - render-kurzgesagt: Explainer Atlas: Why Do Some Rocks Float? (rocks-that-float, topic ku… (2027-01-01 15:25 UTC, run 53158499845)
+  - ambience: Ambience test: room with moving parts, first music
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>: ambience: Ambience test: room with moving parts, first music
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> (2027-01-01 15:17 UTC, run 53157526834)
+  - ambience: Ambience test: first look at the listening room
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>: ambience: Ambience test: first look at the listening room
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com> (2027-01-01 15:12 UTC, run 53156932232)
+  - bloxtown-daily: BloxTown failed day: topic queue empty (2027-01-01 12:08 UTC, run 53136317242)
+  - render-minecraft: Cubic Curious: Can a Train Climb a Track This Steep? (train-vs-steep-… (2027-01-01 11:17 UTC, run 53130866444)
+  - render-low-poly: Poly Jitter: The Circle Around The King (the-circle-around-the-king, … (2027-01-01 10:52 UTC, run 53128218533)
+  - render-kurzgesagt: Explainer Atlas: How Much of the Universe Can We See? (observable-uni… (2027-01-01 10:21 UTC, run 53124907718)
+  - render-minecraft: Cubic Curious: How Many Pillars Can We Pull Out? (pull-out-the-pillar… (2027-01-01 06:16 UTC, run 53099406581)
+  - bloxtown-daily: BloxTown: failed day (empty topic queue) (2027-01-01 06:08 UTC, run 53098584162)
+  - render-low-poly: Poly Jitter: The Hill Rome Cursed (the-hill-rome-cursed, topic low-po… (2027-01-01 05:50 UTC, run 53096793870)
+  - render-kurzgesagt: Explainer Atlas: How Far Can a Blue Whale's Call Travel? (whale-call-… (2027-01-01 05:28 UTC, run 53094544589)
+  - bloxtown-daily: BloxTown: failed day (empty topic queue) (2027-01-01 00:08 UTC, run 53059939947)
+  - cinema: never-sleep: scenes, first stills: cinema: never-sleep: scenes, first stills (2026-12-31 23:53 UTC, run 53058271437)
+  - bloxtown-daily: BloxTown: The Gate That Trades People (one-gate, topic roblox-in-this… (2026-12-31 18:27 UTC, run 53016910842)
   - render-kurzgesagt: Explainer Atlas: Why Isn't Mount Everest Even Taller? (everest-height… (2026-12-31 15:19 UTC, run 52989410541)
   - bloxtown-daily: BloxTown: My Best Friend Spent My Money (friend-money, topic roblox-i… (2026-12-31 12:23 UTC, run 52963952683)
   - render-minecraft: Cubic Curious: How Deep Can a Block Tunnel Go? (tunnel-dug-too-deep) (2026-12-31 11:19 UTC, run 52955216891)
@@ -13,28 +44,22 @@
   - render-kurzgesagt: Explainer Atlas: How Many Bacteria Live on Your Skin? (skin-bacteria-… (2026-12-31 10:20 UTC, run 52946965449)
   - render-minecraft: Cubic Curious: Can a Block House Survive a Hurricane? (house-vs-hurri… (2026-12-31 06:18 UTC, run 52914839334)
   - render-low-poly: Poly Jitter: The News Reached Sparta (Leuctra, 371 BC) (2026-12-31 05:55 UTC, run 52911908067)
-  - render-kurzgesagt: Explainer Atlas: What If Earth Had Rings Like Saturn? (earth-had-ring… (2026-12-31 05:26 UTC, run 52908511869)
-  - cinema: ant-size fix 1: second check: cinema: ant-size fix 1: second check (2026-12-30 21:07 UTC, run 52840122544)
-  - cinema: ant-size: model search and new faces: cinema: ant-size: model search and new faces (2026-12-30 16:56 UTC, run 52796797938)
-  - cinema: Zany cinema: test of the start button, cut of run-200: cinema: Zany cinema: test of the start button, cut of run-200 (2026-12-30 15:43 UTC, run 52783640224)
-  - render-minecraft: Cubic Curious: How Much Weight Can a 10-Block Tower Hold? (tower-weig… (2026-12-30 11:15 UTC, run 52738492021)
 
 ## Look at this
 
-- **Build caches use 9.7 of 10 GB** (Digital Janitor). Nothing old enough to remove.
+- **Build caches use 11.1 of 10 GB** (Digital Janitor). Nothing old enough to remove.
 
 ## Good to know
 
-- **13 finished videos on live channels are not on YouTube** (System Inspector). Often on purpose (test or replaced versions). Nothing is posted or removed by maintenance.
-  - InfoMotion Daily: InfoMotion Daily · How to Unclog a Slow Sink Drain
+- **12 finished videos on live channels are not on YouTube** (System Inspector). Often on purpose (test or replaced versions). Nothing is posted or removed by maintenance.
+  - Explainer Atlas: Explainer Atlas · Your shout barely gets into the sea. So how far can a blue whale's call travel?
+  - Poly Jitter: Poly Jitter · A messenger walks toward Sparta with news from a battlefield, while the whole city watche…
+  - Poly Jitter: Poly Jitter · The king of Ugarit wrote that enemy ships were burning his cities, and his army and fleet…
+  - Explainer Atlas: Explainer Atlas · Your skin is crowded with bacteria, unevenly, and partly out of sight. How many, and is t…
+  - Explainer Atlas: Explainer Atlas · Everest is still being pushed upward. So why isn't it far taller?
+  - Explainer Atlas: Explainer Atlas · What would Earth look like with rings like Saturn's, and could it ever really happen?
   - Explainer Atlas: Explainer Atlas · An octopus carries most of its nerve cells far from its head, so where does its thinking…
-  - InfoMotion Daily: InfoMotion Daily · How to Drive a Car
-  - InfoMotion Daily: InfoMotion Daily · How Does a Car Actually Work?
-  - InfoMotion Daily: InfoMotion Daily · Why a New York Tower's Midday Shadow Outgrows It Five Months a Year
   - StickFolkFacts: StickFolkFacts · A traffic jam can appear from nothing but tiny slowdowns.
-  - Cubic Curious: Cubic Curious · How does a train climb the steepest cog railway in the world without its gear popping out?
-  - Cubic Curious: Cubic Curious · Hoover Dam had a heat problem, and the fix was hidden inside every block.
-  - Cubic Curious: Cubic Curious · How does a tower crane get taller than the building it is building?
   - Poly Jitter: Poly Jitter · In old clay letters, the last king of Ur complains that the man he sent to buy grain char…
   - Poly Jitter: Poly Jitter · Later writers said fiery dragons flew over northern England in 793, just before Viking ra…
   - Poly Jitter: Poly Jitter · A farmer shot a pig in 1859, and two empires nearly went to war over it.
@@ -49,14 +74,14 @@
   - glow-figure/fonts/OFL-inter.txt = low-poly/engine/fonts/OFL-inter.txt = motion-graphics/engine/fonts/OFL-inter.txt = night-parable/fonts/OFL-inter.txt
   - glow-figure/fonts/OFL-intertight.txt = motion-graphics/engine/fonts/OFL-intertight.txt = night-parable/fonts/OFL-intertight.txt
   - bloxtown-engine/engine/fonts/OFL-poppins.txt = kurzgesagt/engine/fonts/OFL-poppins.txt = stick-figure/engine/fonts/OFL-poppins.txt
-- **80 topics still say "in production" although their video is posted** (Database Caretaker)
+- **88 topics still say "in production" although their video is posted** (Database Caretaker)
   - Explainer Atlas: 10
   - Poly Jitter: 12
   - Cubic Curious: 10
   - WireFocus: 12
-  - InfoMotion Daily: 11
-  - BloxTown: 10
-  - StickFolkFacts: 15
+  - InfoMotion Daily: 13
+  - BloxTown: 13
+  - StickFolkFacts: 18
 
 ## Fine
 
@@ -64,10 +89,10 @@
 - **No abandoned topics** (System Inspector)
 - **All data files can be read** (System Inspector)
 - **No junk files** (Digital Janitor)
-- **1273 temporary run files, 7900 MB** (Digital Janitor). Each has an expiry date and is removed by GitHub.
-- **Storage: project 1114 MB, 238 finished videos 4.62 GB** (File Organizer). All free on GitHub. Since 2026-12-26: project +744 MB, videos +2.76 GB.
+- **1952 temporary run files, 49773 MB** (Digital Janitor). Each has an expiry date and is removed by GitHub.
+- **Storage: project 1194 MB, 254 finished videos 4.9 GB** (File Organizer). All free on GitHub. Since 2026-12-26: project +824 MB, videos +3.04 GB.
 - **Publishing log has no double posts** (Database Caretaker)
-- **637 topics checked, no mistakes** (Database Caretaker)
+- **666 topics checked, no mistakes** (Database Caretaker)
 
 ## What was done
 
@@ -79,8 +104,8 @@
 - `ce724807` Mark 10 posted Explainer Atlas topics as published. Their videos are on YouTube, but the queue still says "in production". Risk: Low: only the status changes, the history stays.
 - `baa12390` Mark 12 posted Poly Jitter topics as published. Their videos are on YouTube, but the queue still says "in production". Risk: Low: only the status changes, the history stays.
 - `a92dfea7` Mark 12 posted WireFocus topics as published. Their videos are on YouTube, but the queue still says "in production". Risk: Low: only the status changes, the history stays.
-- `0239da0f` Mark 11 posted InfoMotion Daily topics as published. Their videos are on YouTube, but the queue still says "in production". Risk: Low: only the status changes, the history stays.
-- `70770bf8` Mark 10 posted BloxTown topics as published. Their videos are on YouTube, but the queue still says "in production". Risk: Low: only the status changes, the history stays.
-- `b3a3938c` Mark 15 posted StickFolkFacts topics as published. Their videos are on YouTube, but the queue still says "in production". Risk: Low: only the status changes, the history stays.
+- `a221ec6e` Mark 13 posted InfoMotion Daily topics as published. Their videos are on YouTube, but the queue still says "in production". Risk: Low: only the status changes, the history stays.
+- `be04d9ce` Mark 13 posted BloxTown topics as published. Their videos are on YouTube, but the queue still says "in production". Risk: Low: only the status changes, the history stays.
+- `0618b1ae` Mark 18 posted StickFolkFacts topics as published. Their videos are on YouTube, but the queue still says "in production". Risk: Low: only the status changes, the history stays.
 
 Approve or decline: Actions, maintenance, Run workflow (or the Maintenance building in AI Town).
