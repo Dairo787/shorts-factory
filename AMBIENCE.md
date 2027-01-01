@@ -47,7 +47,18 @@ You may **add** entries, never change old ones, in: `art.py`, `props.py` (new pi
 
 ### Sound rules
 - Mood: one of `hearth`, `night_train`, `snowfall`, `deep_night`, `morning`, `harbour`, not used in the last four videos, and a **new seed**. With none left, add a new one to `MOODS` that differs in key, tempo, instruments and figures.
-- Background: real recordings, CC0 only, from freesound.org. Open the page of each recording and check that the licence is "Creative Commons 0". Put the page address in `SRC`. Run `beds NAME` first: no voices, no bangs, steady level; put clean seconds in `USE`.
+- Background: real recordings, CC0 only, from freesound.org. Open the page of each recording and check that the licence is "Creative Commons 0". Put the page address in `SRC`. Run `beds NAME` first: no voices, no bangs, steady level; put clean seconds in `USE`. If freesound.org cannot be opened, use only recordings that are already in `SRC`.
+- Already in `SRC` and checked by machine on 2027-01-01 (licence on the page, no speech found; nobody has listened to them):
+
+| name | what | level over its length |
+|---|---|---|
+| `crickets1`, `crickets2` | quiet summer night | very steady |
+| `rain1` | rain inside a small greenhouse | very steady |
+| `rainroof` | rain on a roof | slow changes of up to 13 dB, use seconds 150 to 400 |
+| `harbour1` | small waves against boats at night | steady, short splashes |
+| `sea1`, `sea2` | sea from far away | slow waves |
+| `thunder1` | calm rain with soft far thunder | thunder 15 dB over the rain at 61 s, cut with the `hold` value |
+| `birds1`, `birds2` | morning birds in a wood | lively, keep them very low |
 - The recordings stay under the music: about -35 dB for the main one, -40 dB for the second.
 
 ## 4. Check it: push a job, look, fix
@@ -71,7 +82,7 @@ Repeat it while the run goes on (a film takes longest). `jobs.txt` names the fai
 Look at **every** picture at full size, and at cut-outs of each corner, before you go on. Then:
 1. **Blind review.** Give a separate agent only the pictures and the clip: no name, no story, no files of this repository. Ask what the place is, what happens, every mistake with its position, and scores from 1 to 10 for cosiness, cleanness and "would you leave it on for an hour". It passes when the place and the story are understood, no mistake is called bad, and every score is 7 or more.
 2. **Loop join.** In the clip the join is in the middle (frame 180). The change between frames there must not be larger than between its neighbours.
-3. **Sounds.** `mood.json` of the new mood must differ clearly from the last video (notes a minute, brightness, share of minor). No speech in `beds.json`.
+3. **Sounds.** `mood.json` of the new mood must differ clearly from the last video (brightness, share of minor, share of low and high, strength of the beat; `notes_a_minute` counts too many in very sparse music). No speech in `beds.json`.
 4. At most 6 rounds of fixes. Still not passed: push nothing more, write why in `LOG.md`, stop.
 
 ## 5. The film
