@@ -31,16 +31,13 @@ def water(img, glow, t):
     g = cv2.GaussianBlur(glow[:row + 2], (1, 2 * int(13 * U) + 1), 6 * U); gr = cv2.remap(cv2.copyMakeBorder(g, 40, 0, 0, 0, cv2.BORDER_CONSTANT), mx + r2 * A * .25, np.clip(yw + 40 - (wy - yw) * .62 - 2 * r1 * A, 0, row + 40), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     dark = (.80 - .30 * np.clip(WV, 0, 1))[..., None]; spark = np.clip((r1 + r2 * .5) * 4 - 1.15, 0, 1)[..., None] * np.clip(WV * 3, 0, 1)[..., None]; w = c * dark * f3(.80, .96, 1.0) + f3(.004, .014, .018) + gr * 1.5 * (1 + 1.2 * r1[..., None]) + spark * HORIZON * .22; e = np.clip(wy - yw + .5, 0, 1)[..., None]; img[row:] = img[row:] * (1 - e) + w * e; return r1, r2, A
 # ---- things right beside the track
-POLES = [30 + 60 * i for i in range(round(DIST / 60))]; LAMPS = [248, 270, 292, 706, 728, 1236, 1258, 1280, 1632]; SP, SLM = D0 / (7 + D0), D0 / (13 + D0); mb = SPEED / FPS * .5
+LAMPS = [248, 270, 292, 706, 728, 1236, 1258, 1280, 1632]; SLM = D0 / (13 + D0); mb = SPEED / FPS * .5
 def near_x(X, t, s): return Cx + ((X - DIST * t - Cx + DIST / 2) % DIST - DIST / 2) * s
 def beside(img, t):
     for X in LAMPS:
         x = near_x(X, t, SLM)
         if WX0 - .5 < x < WX1 + .5:
             h = np.abs(XW[0] - x); post = np.clip((.045 * SLM + mb * SLM / 2 - h) / (mb * SLM) + .25, 0, .85)[None, :, None] * (ZW[..., None] < Cz + (2.45 - Cz) * SLM); img = img * (1 - post) + f3(.010, .014, .018) * post; z = Cz + (2.55 - Cz) * SLM; r2 = (np.maximum(np.abs(XW - x) - mb * SLM / 2, 0) ** 2 + (ZW - z) ** 2)[..., None]; img = img + f3(1, .60, .26) * (2.6 * np.exp(-r2 / .022 ** 2) + .30 * np.exp(-r2 / .085 ** 2) + .07 * np.exp(-r2 / .26 ** 2))
-    for X in POLES:
-        x = near_x(X, t, SP)
-        if WX0 - .2 < x < WX1 + .2: a = np.clip((.10 * SP + mb * SP / 2 - np.abs(XW[0] - x)) / (mb * SP), 0, .80)[None, :, None]; img = img * (1 - a) + f3(.010, .015, .019) * a
     return img
 RS = [(rng.random(), whole(1 / rng.uniform(.30, .50)), int(rng.integers(1 << 30)), rng.uniform(.5, 1)) for _ in range(150)]
 def air(img, t):
