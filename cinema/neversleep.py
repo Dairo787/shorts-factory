@@ -50,7 +50,7 @@ def abed(yaw=62.):
 
 def glass_head(n, yaw, k, t0):
     """The man as glass from head to chest, his brain at its real place behind the eyes. Returns the brain, its bright and red parts as key functions, and the head's way."""
-    P = Person('max'); e = V(P.body['eye']); s = 1 / P.body['hs']; M = P.body.matrix_world.copy(); at = lambda p: M @ (e + (V(p) - V((0, -.1245, .7284))) * s); bpy.context.view_layer.update(); chest(P); c0 = at((0, -.024, .780)); loc = lambda p: at(p) - c0
+    P = Person('max'); e = V(P.body['eye']); s = 1 / P.body['hs']; M = P.body.matrix_world.copy(); at = lambda p: M @ (e + (V(p) - V((0, -.1245, .7284))) * s); bpy.context.view_layer.update(); chest(P); c0 = at((0, -.033, .780)); loc = lambda p: at(p) - c0
     W = body.Window(P, [('head', c0, (9, 9, 9))], (.30, .62, 1.), 1.1, ghost=.10); no_mouth(P)
     for o in P.obs:
         if o.type == 'CURVES' or re.search('eyebrow|eyelash|short', o.name): o.hide_render = True
@@ -278,8 +278,8 @@ def n6(n):   # inside an artery: germs slip past a white blood cell that is too 
 
 def n7(n):   # the glass head from the side: the glowing brain goes dark in one wave, and comes back
     inside((.05, .08, .16), (.006, .010, .022), .6); room(True); P, W, B, m, g, src, pos, keep, H = glass_head(n, math.radians(70), Take('77_02'), 1.3); keep.outputs[0].default_value = .62; q = g.n('ShaderNodeSeparateXYZ'); g.put(q.inputs[0], pos); a, b, tm = (g.n('ShaderNodeValue') for _ in range(3))
-    on = g.math('MAXIMUM', g.smooth(g.math('SUBTRACT', q.outputs[1], a.outputs[0]), -.012, .012), g.smooth(g.math('SUBTRACT', b.outputs[0], q.outputs[1]), -.012, .012)); nz = g.noise(pos, 46, 3, .55, tm.outputs[0]).outputs[0]; net = g.math('SUBTRACT', 1, g.smooth(g.math('ABSOLUTE', g.math('SUBTRACT', nz, .5)), 0, .075)); spots = g.smooth(g.noise(pos, 20, 2, .5, g.math('ADD', tm.outputs[0], 9)).outputs[0], .45, .68); p = principled(m); p.inputs['Emission Color'].default_value = 1, .34, .045, 1; g.put(p.inputs['Emission Strength'], g.math('MULTIPLY', on, g.math('ADD', .32, g.math('MULTIPLY', g.math('ADD', net, g.math('MULTIPLY', spots, .8)), 1.9))))
-    old = p.inputs['Base Color'].links[0].from_socket; g.put(p.inputs['Base Color'], g.mix(on, g.vmath('MULTIPLY', old, (.16, .22, .42)), old)); L = bpy.data.lights.new('thought', 'POINT'); L.color = 1, .45, .12; L.shadow_soft_size = .04; o = link(bpy.data.objects.new('thought', L)); W.hold(o); o.location = 0, 0, -.075
+    on = g.math('MAXIMUM', g.smooth(g.math('SUBTRACT', q.outputs[1], a.outputs[0]), -.012, .012), g.smooth(g.math('SUBTRACT', b.outputs[0], q.outputs[1]), -.012, .012)); nz = g.noise(pos, 46, 3, .55, tm.outputs[0]).outputs[0]; net = g.math('SUBTRACT', 1, g.smooth(g.math('ABSOLUTE', g.math('SUBTRACT', nz, .5)), 0, .075)); spots = g.smooth(g.noise(pos, 20, 2, .5, g.math('ADD', tm.outputs[0], 9)).outputs[0], .45, .68); p = principled(m); p.inputs['Emission Color'].default_value = 1, .20, .012, 1; g.put(p.inputs['Emission Strength'], g.math('MULTIPLY', on, g.math('ADD', .10, g.math('MULTIPLY', g.math('ADD', net, g.math('MULTIPLY', spots, .5)), 1.05))))
+    old = p.inputs['Base Color'].links[0].from_socket; g.put(p.inputs['Base Color'], g.mix(on, g.vmath('MULTIPLY', old, (.16, .22, .42)), g.vmath('MULTIPLY', old, (.55, .30, .20)))); L = bpy.data.lights.new('thought', 'POINT'); L.color = 1, .45, .12; L.shadow_soft_size = .04; o = link(bpy.data.objects.new('thought', L)); W.hold(o); o.location = 0, 0, -.075
     c = Cam(50, 3.2, (.02, 200)); T = tag(c, 'MICROSLEEP', 38); lamp((-1.3, -1.4, 2.2), (0, 0, 1.7), .7, 20, (1, .90, .80)); lamp((1.2, .9, 2.0), (0, 0, 1.7), .6, 24, (.45, .68, 1))
     for f in range(0, n + 2):
         u = ease(f / n); a.outputs[0].default_value = lerp(-.11, .11, ease(f, 28, 46)); b.outputs[0].default_value = lerp(-.11, .11, ease(f, 68, 86)); tm.outputs[0].default_value = f / FPS * .9; [z.outputs[0].keyframe_insert('default_value', frame=f) for z in (a, b, tm)]
