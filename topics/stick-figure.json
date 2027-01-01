@@ -1098,7 +1098,7 @@
    "idea": "A pirate crew panics when something huge rises beside their ship in a stormy harbor. The payoff is that the 'monster' is a harmless natural event, but the crew's wild reaction causes real damage.",
    "hook": "A cannon flashes at a giant shape breaking the water beside the ship.",
    "subarea": "pirates and seafaring",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-30T10:06:38+00:00",
    "source": {
     "provider": "openai",
@@ -1111,6 +1111,16 @@
      "at": "2026-12-30T10:06:38+00:00",
      "status": "unused",
      "note": "added from batch b-20261230-100638"
+    },
+    {
+     "at": "2027-01-01T05:07:34+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T05:30:41+00:00",
+     "status": "in_production",
+     "note": "video the-baby-sea-serpent"
     }
    ]
   },
