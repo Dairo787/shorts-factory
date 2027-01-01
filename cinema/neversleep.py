@@ -17,7 +17,7 @@ def label(c, tag, f, y, w, d):   # y = place in the finished picture, also when 
 
 
 def tag(c, words, f0):
-    t = Tag(c, words, .06, YEL, f0, font=world.FONT); principled(t.o.data.materials[0]).inputs['Base Color'].default_value = .03, .012, 0, 1; principled(t.o.data.materials[0]).inputs['Specular IOR Level'].default_value = 0; return t   # only its own light: lamps and sun would bleach it
+    t = Tag(c, words, .06, YEL, f0, font=world.FONT); principled(t.o.data.materials[0]).inputs['Base Color'].default_value = .03, .012, 0, 1; [setattr(principled(o.data.materials[0]).inputs['Specular IOR Level'], 'default_value', 0) for o in (t.o, *t.o.children)]; return t   # only its own light: lamps and sun would bleach it
 
 
 # ---------------------------------------------------------------- the man
@@ -34,6 +34,7 @@ def lids(P, f, v):
 
 def wet_eyes(P):
     for m in P.part('high-poly').material_slots: p = principled(m.material); p.inputs['Coat Weight'].default_value = 1; p.inputs['Coat Roughness'].default_value = .02; p.inputs['Roughness'].default_value = .18
+    for m in P.part('eyelash').material_slots: p = principled(m.material); p.inputs['Roughness'].default_value = 1; p.inputs['Specular IOR Level'].default_value = 0   # no white sparks on the lashes
 
 
 def carried(P, p, n, bone='head'):
@@ -252,7 +253,7 @@ def germ(r=1.):
 
 def white_cell(R):
     """A pale, ruffled white blood cell. Shape keys: reach (an arm that grows towards +X and the lens) and two slow wobbles."""
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=7, radius=1); o = bpy.context.object; o.name = 'white cell'; m = body.wet('white cell', (.93, .92, .90), .42, .30, .35, .10, 9, .06); principled(m).inputs['Subsurface Scale'].default_value = .10; principled(m).inputs['Subsurface Radius'].default_value = 1, .85, .75; principled(m).inputs['Emission Color'].default_value = .80, .88, 1, 1; principled(m).inputs['Emission Strength'].default_value = .16; o.data.materials.append(m); o.data.shade_smooth(); q = coords(o); D = [V(p).normalized() for p in q]
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=7, radius=1); o = bpy.context.object; o.name = 'white cell'; m = body.wet('white cell', (.84, .81, .76), .46, .45, .25, .12, 9, .08); principled(m).inputs['Subsurface Scale'].default_value = .10; principled(m).inputs['Subsurface Radius'].default_value = 1, .85, .75; principled(m).inputs['Emission Color'].default_value = .80, .88, 1, 1; principled(m).inputs['Emission Strength'].default_value = .05; o.data.materials.append(m); o.data.shade_smooth(); q = coords(o); D = [V(p).normalized() for p in q]
     lump = lambda d, s: 1 + .12 * noise.noise(d * 2.2 + V((s, 0, 0))) + .10 * noise.noise(d * 4.6 + V((0, s, 0))) + .035 * noise.noise(d * 9 + V((s, s, 0)))
     base = np.array([d * lump(d, 0) * R for d in D]); o.data.vertices.foreach_set('co', base.astype(np.float32).ravel()); o.shape_key_add(name='Basis'); ax = V((.82, .50, .06)).normalized(); arm = []
     for d, p in zip(D, base): c = max(d.dot(ax), 0); side = d - ax * d.dot(ax); f = ease(c, .45, .93); arm.append(np.array(V(p) + ax * R * 1.35 * f - side * R * .22 * f + V((0, 0, R * .25)) * f * f + V((0, 0, R * .16 * noise.noise(d * 4))) * f))
@@ -263,14 +264,14 @@ def white_cell(R):
 def n6(n):   # inside an artery: germs slip past a white blood cell that is too slow
     inside((.50, .10, .07), (.10, .015, .012), .55); o, path = body.vessel(1., 30, .45); principled(o.data.materials[0]).inputs['Coat Weight'].default_value = .18; principled(o.data.materials[0]).inputs['Roughness'].default_value = .5; r = random.Random(12); cell = body.red_cell('rbc', .105); cell.hide_render = True; G_ = germ(1.); G_.hide_render = True; Q = []
     for i in range(150): a = r.random() * 6.283; d = .30 + .56 * math.sqrt(r.random()); a = -a if d * math.sin(a) > .26 else a; e = link(bpy.data.objects.new('cell', cell.data)); Q.append((e, r.random() * 20, d * math.cos(a), d * math.sin(a), r.uniform(.9, 1.15), r.uniform(-1, 1), r.uniform(.9, 1.1)))
-    W = white_cell(.36); at = path(3.05) + V((-.33, 0, -.02)); W.location = at; K = W.data.shape_keys.key_blocks; F = [(5.2, .34, .10, 1.00, .135), (6.4, .10, .34, 1.05, .12), (7.0, .52, -.16, 1.1, .13), (8.2, .22, -.06, 1.12, .14), (9.4, .46, .30, 1.05, .11), (10.5, -.02, .12, 1.1, .13), (11.5, .40, .02, 1.1, .12)]; GO = [(link(bpy.data.objects.new('germ', G_.data)), *x) for x in F]
+    W = white_cell(.36); at = path(3.05) + V((-.33, 0, -.02)); W.location = at; K = W.data.shape_keys.key_blocks; F = [(5.2, .34, .08, 1.00, .135), (6.4, .10, .06, 1.05, .12), (7.0, .52, -.16, 1.1, .13), (8.2, .22, -.06, 1.12, .14), (9.4, .46, .10, 1.05, .11), (10.5, .12, .0, 1.1, .13), (11.5, .40, .02, 1.1, .12)]; GO = [(link(bpy.data.objects.new('germ', G_.data)), *x) for x in F]
     for y, p, col in ((-1.0, 9, (1, .90, .86)), (-4.4, 15, (1, .72, .60)), (-8, 30, (1, .55, .40)), (-15, 80, (1, .42, .28)), (-23, 150, (1, .42, .28))): l = bpy.data.lights.new('l', 'POINT'); l.energy = p; l.color = col; l.shadow_soft_size = .3; x = link(bpy.data.objects.new('l', l)); x.location = path(-y) + V((.35, 0, .68))
-    lamp(at + V((.15, 1.5, .55)), at, .35, 14, (.93, .97, 1)); c = up(Cam(27, 5.6, (.01, 100)), .05); T = tag(c, 'WHITE\nBLOOD CELL', 34)
+    lamp(at + V((.15, 1.5, .55)), at, .45, 10, (.95, .97, 1)); c = up(Cam(27, 5.6, (.01, 100)), .05); T = tag(c, 'WHITE\nBLOOD CELL', 34)
     for f in range(0, n + 2):
         t = f / FPS; u = ease(f / n)
         for e, s0, x, z, v, w, sc in Q:
             s = (s0 - 1.15 * v * t) % 20 + .9; s2 = (s0 - 1.15 * v * (t - 1 / FPS)) % 20 + .9; near = math.hypot(x + .33, z) < .55 and 2.2 < s < 4.0; e.rotation_mode = 'XYZ'; key(e, f, location=path(s) + V((x, 0, z)), rotation_euler=(w * 2 + t * w, s0 + t * .8 * w, w * 5), scale=(0,) * 3 if s > s2 or near else (sc,) * 3)
-        for i, (e, s0, x, z, v, rr) in enumerate(GO): s = s0 - 1.55 * v * t; q = ease((3.6 - s) / 1.6); key(e, f, location=path(max(s, -1)) + V((x + .16 * q, 0, z + .04 * math.sin(t * 2 + i))), rotation_euler=(t * .9 + i, t * .6 + 2 * i, i), scale=(rr if s > .35 else 0,) * 3)
+        for i, (e, s0, x, z, v, rr) in enumerate(GO): s = s0 - 1.55 * v * t; q = ease((3.6 - s) / 1.6); key(e, f, location=path(max(s, -1)) + V((x + .16 * q, 0, z + .04 * math.sin(t * 2 + i) - .16 * ease((2.0 - s) / 1.4))), rotation_euler=(t * .9 + i, t * .6 + 2 * i, i), scale=(rr if s > .35 else 0,) * 3)
         K['reach'].value = ease(t, .7, 2.7) * .95 + .05 * math.sin(t * 5); K['a'].value = .5 + .5 * math.sin(t * 1.9); K['b'].value = .5 * math.sin(t * 1.3 + 1); [K[x].keyframe_insert('value', frame=f) for x in ('reach', 'a', 'b')]
         c.key(f, path(.35 + .35 * u) + V((.10 - .06 * u, 0, .12)), path(4.2) + V((.02, 0, -.02)), roll=-5 + 8 * u, focus=path(2.95), shake=.02); label(c, T, f, .12, .66, .85)
     done(.35, .14)
@@ -295,14 +296,14 @@ def n8(n):   # three ticks of the clock, and behind it his eyes fall shut
 
 
 def n9(n):   # eyes wide open, a light moves over them, and they do not follow
-    inside((.055, .045, .06), (.010, .008, .012), .8); P = man(browInnerUp=.10, eyeWideLeft=.25, eyeWideRight=.25, eyeBlinkLeft=0, eyeBlinkRight=0); wet_eyes(P); k = Take('77_02')
-    for f in range(0, n + 2): P.pose(f, k, 1.2 + (f - 1) / FPS * .5, travel=True)
+    inside((.055, .045, .06), (.010, .008, .012), .8); P = man(browInnerUp=.15, eyeWideLeft=.5, eyeWideRight=.5, eyeBlinkLeft=0, eyeBlinkRight=0); wet_eyes(P); k = Take('77_02')
+    for f in range(0, n + 2): P.pose(f, k, 2.2 + (f - 1) / FPS * .05, travel=True)   # asleep with open eyes: almost still
     H = carried(P, P.body.matrix_world @ V(P.body['eye']), n); e = H[1].copy(); g_ = carried(P, P.body.matrix_world @ (V(P.body['eye']) + V((0, -1, 0))), n)[n // 2] - H[n // 2]; yw = math.atan2(g_.x, -g_.y); R_ = Matrix.Rotation(yw, 3, 'Z'); print('GAZE', round(math.degrees(yw), 1), flush=True); r = random.Random(4)
     for i in range(16): bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=r.uniform(.02, .05), location=e + R_ @ V((r.uniform(-1.6, 1.6), r.uniform(3.2, 5.5), r.uniform(-1.1, 1.4)))); bpy.context.object.data.materials.append(mat('far light', (0, 0, 0), .5, Emission_Color=(*r.choice(((1, .48, .14), (1, .70, .40), (.95, .10, .04), (.45, .65, 1))), 1), Emission_Strength=r.uniform(5, 14)))
-    S = lamp(e + V((0, -1, .3)), e, .30, 1, (1, .84, .62)); lamp(e + R_ @ V((-.7, -.8, .5)), e, .5, 5.5, (.62, .76, 1)); lamp(e + R_ @ V((.9, .5, .3)), e, .4, 6, (1, .42, .16)); c = Cam(74, 7, (.02, 100))
+    S = lamp(e + V((0, -1, .3)), e, .30, 1, (1, .84, .62)); lamp(e + R_ @ V((-.7, -.8, .5)), e, .5, 10, (.66, .80, 1)); lamp(e + R_ @ V((.9, .5, .3)), e, .4, 6, (1, .42, .16)); c = Cam(74, 7, (.02, 100))
     for f in range(0, n + 2):
         s = ((f + 4) % 27) / 27; a = -1.25 + 2.5 * s; q = e + R_ @ V((.85 * math.sin(a), -.85 * math.cos(a), .34)); key(S, f, location=q, rotation_euler=(q - e).to_track_quat('Z', 'Y').to_euler()); S.data.energy = .3 + 13 * math.sin(math.pi * s) ** 1.5; S.data.keyframe_insert('energy', frame=f)
-        u = ease(f / n); h = H[f]; c.key(f, h + R_ @ V((.12 - .08 * u, -.53 + .08 * u, .012)), h + V((0, 0, -.010)), roll=1.5 - 2 * u, focus=H[f], shake=.004)
+        u = ease(f / n); h = H[f]; c.key(f, h + R_ @ V((.07 - .05 * u, -.385 + .045 * u, .010)), h + V((0, 0, -.006)), roll=1.5 - 2 * u, focus=H[f], shake=.004)
     P.fast(False); done(.45, .16)
 
 
@@ -332,9 +333,9 @@ def clear(x0, x1, y0, y1, flat=-.35):
 
 def n10(n):   # from the air: the car drives past a whole football field, a yellow line grows behind it
     sky('qwantani_mid_morning_puresky', az=205, strength=.9, sun=4.2, elev=34); world.highway(-260, 620, 23, (-90, 90), (-60, 60), lamps=False); L = 50 * YD; clear(-70, -9, -L - 14, L + 14, -.04); football(-13.5, paint_mat('chalk', (.86, .86, .84), .22)); C = red_car(False); f0, f1 = 8, 103; v = 2 * L / ((f1 - f0) / FPS); y0 = L + v * (f0 - 1) / FPS; y = steer(C, n, lambda t: 0., v, y0)
-    ye = mat('trail', (.10, .05, 0), .9, Emission_Color=(1, .50, .002, 1), Emission_Strength=.9); tr = mesh('trail', [(-1.1, 0, .03), (1.1, 0, .03), (1.1, -1, .03), (-1.1, -1, .03)], [(0, 1, 2, 3)], ye); tr.location.y = L; quads('ends', [(-13.5, 2.2, s * L - .35, s * L + .35) for s in (-1, 1)], .045, ye); c = up(Cam(25, 11), .05); T = tag(c, '100 YARDS', 62); print('SPEED', round(v * 2.23694, 1), 'mph', flush=True)
+    ye = mat('trail', (.10, .05, 0), .9, Emission_Color=(1, .60, 0, 1), Emission_Strength=.9); tr = mesh('trail', [(-1.1, 0, .03), (1.1, 0, .03), (1.1, -1, .03), (-1.1, -1, .03)], [(0, 1, 2, 3)], ye); tr.location.y = L; quads('ends', [(-13.5, 2.2, s * L - .35, s * L + .35) for s in (-1, 1)], .045, ye); c = up(Cam(25, 11), .05); T = tag(c, '100 YARDS', 62); print('SPEED', round(v * 2.23694, 1), 'mph', flush=True)
     for f in range(0, n + 2): u = ease(f / n, 0, .9); yb = min(max(y(f) + 2.2, -L), L - .01); key(tr, f, scale=(1, L - yb, 1)); c.key(f, (-24, -L - 46 - 14 * u, 50 + 9 * u), (-24 - u, -L + 31 - u, 0), roll=0, focus=(0, y(f), .7), shake=.12); label(c, T, f, .12, .78, 12.)
-    haze(dist=3600); done(.2, .12)
+    haze(dist=1500); done(.2, .12)
 
 
 def n11(n):   # payoff: it drifts off the road, and at the last moment swerves back
