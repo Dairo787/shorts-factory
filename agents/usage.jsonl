@@ -178,3 +178,4 @@
 {"at": "2027-01-01T10:07:42+00:00", "purpose": "topics:roblox-in-this-town", "model": "gpt-6.1-terra", "response_id": "resp_04cdf1504d6430cc006b377a970d0487d2858df79bcb8ad02c", "input_tokens": 2765, "output_tokens": 5330, "usd": 0.02942}
 {"at": "2027-01-01T10:08:04+00:00", "purpose": "topics-edit:roblox-in-this-town", "model": "gpt-6.1-terra", "response_id": "resp_0ea9b17149de5d6b006b377aee56a087d29178cd85758d6236", "input_tokens": 4896, "output_tokens": 1892, "usd": 0.01436}
 {"at": "2027-01-01T10:28:25+00:00", "purpose": "caption:kurzgesagt", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_0abb49b6c6d898b6006b377fc843cc87d2b9c18caab14c7cc0", "input_tokens": 869, "output_tokens": 43, "usd": 0.00085}
+{"at": "2027-01-01T10:31:14+00:00", "purpose": "caption:stick-figure", "model": "gpt-5.4-mini-2026-03-17", "response_id": "resp_029145791c508096006b3780717eac87d18aaa5aa211bff4d6", "input_tokens": 895, "output_tokens": 47, "usd": 0.00088}
