@@ -88,7 +88,7 @@ def frame(i):
     s = cv2.resize(L, (W // 4, H // 4), interpolation=cv2.INTER_AREA); b = np.clip(s - .85, 0, 3); g = cv2.GaussianBlur(b, (0, 0), 5 * K) * .22 + cv2.GaussianBlur(b, (0, 0), 20 * K) * .22; L += cv2.resize(g, (W, H), interpolation=cv2.INTER_LINEAR)
     L *= LOOK.get('exposure', 1.); L *= VIG; lum = L @ np.float32([.25, .6, .15]); L = lum[..., None] + (L - lum[..., None]) * LOOK.get('sat', 1.08); x = np.clip(L, 0, None); x = x * (1 + x / 9) / (1 + x * .82); x = np.clip(x, 0, 1) ** (1 / 2.2); return (np.clip(x * 255 + DIT, 0, 255) + .5).astype(np.uint8)
 # a key frame only every 8 s and fine quality: with one every 2 s the still walls visibly 'breathe'
-ENC = ['-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '12', '-aq-mode', '3', '-pix_fmt', 'yuv420p', '-g', str(FPS * 8), '-keyint_min', str(FPS * 8), '-sc_threshold', '0', '-bf', '2', '-flags', '+cgop', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-video_track_timescale', str(FPS * 512)]
+ENC = ['-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '12', '-aq-mode', '3', '-x264-params', 'stitchable=1', '-pix_fmt', 'yuv420p', '-g', str(FPS * 8), '-keyint_min', str(FPS * 8), '-sc_threshold', '0', '-bf', '2', '-flags', '+cgop', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-video_track_timescale', str(FPS * 512)]
 def encode(fr, out, procs=4):
     f = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', *ENC, out], stdin=subprocess.PIPE)
     with Pool(procs) as p:

@@ -1,10 +1,10 @@
 """Make a long video from one finished loop, without rendering or re-encoding the picture again.
-python3 long.py LOOP.mp4 MIX.wav OUT.mp4   (the sound decides the length; it must be a whole number of loops)"""
+python3 long.py LOOP.mp4 MIX.wav OUT.mp4 [CRF of the loop]   (the sound decides the length; it must be a whole number of loops)"""
 import sys, subprocess, json, math, os, re, time
-L, A, O = sys.argv[1:4]; run = lambda *c, **k: subprocess.run([str(x) for x in c], check=True, capture_output=True, text=True, **k); D = os.path.dirname(os.path.abspath(O)) + '/parts'; os.makedirs(D, exist_ok=True)
+L, A, O = sys.argv[1:4]; CRF = sys.argv[4] if len(sys.argv) > 4 else '12'; run = lambda *c, **k: subprocess.run([str(x) for x in c], check=True, capture_output=True, text=True, **k); D = os.path.dirname(os.path.abspath(O)) + '/parts'; os.makedirs(D, exist_ok=True)
 pr = json.loads(run('ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=nb_frames,r_frame_rate,width', '-of', 'json', L).stdout)['streams'][0]; FPS = int(pr['r_frame_rate'].split('/')[0]); loop = int(pr['nb_frames']) / FPS
 dur = float(run('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', A).stdout); n = round(dur / loop); assert abs(n * loop - dur) < .002, (dur, loop)
-t0 = time.time(); ENC = ['-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '12', '-aq-mode', '3', '-pix_fmt', 'yuv420p', '-g', FPS * 2, '-keyint_min', FPS * 2, '-sc_threshold', 0, '-bf', 2, '-flags', '+cgop', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-video_track_timescale', FPS * 512, '-an']
+t0 = time.time(); ENC = ['-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', CRF, '-aq-mode', '3', '-x264-params', 'stitchable=1', '-pix_fmt', 'yuv420p', '-g', FPS * 2, '-keyint_min', FPS * 2, '-sc_threshold', 0, '-bf', 2, '-flags', '+cgop', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-video_track_timescale', FPS * 512, '-an']
 fi, fo = 8, 8                # a key frame of the loop falls on both; only these seconds at the very start and end are encoded again, for the fade
 run('ffmpeg', '-y', '-i', L, '-t', fi, '-vf', f'fade=in:0:{FPS * 3}', *ENC, f'{D}/in.mp4'); run('ffmpeg', '-y', '-ss', loop - fo, '-i', L, '-vf', f'fade=out:{FPS * (fo - 6)}:{FPS * 6 - 1}', *ENC, f'{D}/out.mp4')
 run('ffmpeg', '-y', '-ss', fi, '-i', L, '-c', 'copy', '-an', '-avoid_negative_ts', 'make_zero', f'{D}/first.mp4'); run('ffmpeg', '-y', '-i', L, '-t', loop - fo, '-c', 'copy', '-an', f'{D}/last.mp4')

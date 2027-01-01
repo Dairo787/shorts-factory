@@ -116,7 +116,7 @@ for sx in (-1, 1):
     for sy in (-1, 1): box('leg', (fx + sx * .4, SY + sy * .25, .2), (.07, .07, .24), iron, (0, sx * .12, 0))
 tube('handle', [(fx + .41, y0 - .03, fz - .06), (fx + .41, y0 - .07, fz - .04), (fx + .41, y0 - .07, fz + .06)], .012, brass, 5)
 pipe = cyl('pipe', (fx, SY + .12, 2.0), .085, 2.0, ironl, 10, size=.8); [cyl('ring', (fx, SY + .12, z), .1, .05, iron, 10) for z in (1.06, 1.62, 2.4)]
-char = mat('char', 'pine_bark', 48, (.2, .13, .1)); brick = mat('fbrick', 'mixed_brick_wall', 96, (.5, .32, .25)); box('firebrick', (fx, SY + .25, fz), (.84, .04, .54), brick, size=.7); ember = mat('ember', 'pine_bark', 32, (1, .3, .05), val=3, emit=3.5, emit_only=True)
+char = mat('char', 'pine_bark', 48, (.2, .13, .1)); brick = mat('fbrick', 'mixed_brick_wall', 96, (.3, .2, .16)); box('firebrick', (fx, SY + .25, fz), (.84, .04, .54), brick, size=.7); ember = mat('ember', 'pine_bark', 32, (1, .3, .05), val=3, emit=3.5, emit_only=True)
 for i, (x, y, z, rz, ry) in enumerate(((-.1, -.1, .485, .12, .05), (.12, .03, .485, -.15, -.04), (.0, -.04, .575, .35, .1))): o = cyl('log', (fx + x, SY + y, z), .055, .46, char, 7, size=.5); o.rotation_euler = (0, math.pi / 2 + ry, rz)
 embers = [mat(f'em{i}', tint=c, emit=e, emit_only=True) for i, (c, e) in enumerate((((1, .1, .01), .5), ((1, .2, .02), 1.5), ((1, .34, .05), 3.2), ((.12, .05, .04), .15)))]
 for i in range(90): s_ = R.uniform(.018, .045); x, y = R.uniform(-.36, .36), R.uniform(-.22, .18); box('coal', (fx + x, SY + y, .418 + R.uniform(0, .022)), (s_ * 1.3, s_, s_ * .8), embers[R.choice((0, 0, 1, 1, 2, 3, 3))], (R.random(), R.random(), R.random() * 3), lg='fire' + str(1 + int((x + .36) / .241) % 3))
