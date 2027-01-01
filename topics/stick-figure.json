@@ -1130,7 +1130,7 @@
    "idea": "A Viking crew lands for a fast raid, but one tiny delay turns into a longer, stranger day than planned. The payoff is that the delay changes who arrives first, and the crew has to escape with the wrong prize.",
    "hook": "A hornless Viking helmet pops up behind a bush while someone is already setting food down.",
    "subarea": "Vikings and early medieval life",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-30T10:06:38+00:00",
    "source": {
     "provider": "openai",
@@ -1143,6 +1143,16 @@
      "at": "2026-12-30T10:06:38+00:00",
      "status": "unused",
      "note": "added from batch b-20261230-100638"
+    },
+    {
+     "at": "2027-01-01T10:08:16+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T10:08:29+00:00",
+     "status": "rejected",
+     "note": "no documented event: a breakfast-delayed raid with the wrong prize is invented; the nearest real case (Hastein mistaking Luna for Rome) rests on an 11th-century legend, too thin to carry a whole history video"
     }
    ]
   },
@@ -1152,7 +1162,7 @@
    "idea": "A ruler tries to slip through a crowded street without being recognized. The payoff is that the disguise works too well until one ridiculous detail gives him away.",
    "hook": "A crowned figure crouches inside a rolling cart with only one eye peeking out.",
    "subarea": "empires and rulers",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-30T10:06:38+00:00",
    "source": {
     "provider": "openai",
@@ -1165,6 +1175,16 @@
      "at": "2026-12-30T10:06:38+00:00",
      "status": "unused",
      "note": "added from batch b-20261230-100638"
+    },
+    {
+     "at": "2027-01-01T10:08:30+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T10:26:32+00:00",
+     "status": "in_production",
+     "note": "video the-king-on-the-banknote"
     }
    ]
   },
