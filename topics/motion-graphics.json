@@ -1114,7 +1114,7 @@
    "idea": "Show how to park level, pull the dipstick, wipe it, check the level, and top up only if needed. The payoff is a simple habit that helps a beginner avoid low oil and know when to ask for help.",
    "hook": "A hood open and a dipstick held up with an oil line marked on screen.",
    "subarea": "car and transport",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-28T13:28:46+00:00",
    "source": {
     "provider": "openai",
@@ -1172,6 +1172,16 @@
      "at": "2026-12-31T14:33:49+00:00",
      "status": "unused",
      "note": "returned for variety: the last video (parallel-park) was a car topic; kept for a later run"
+    },
+    {
+     "at": "2027-01-01T04:33:46+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T04:42:04+00:00",
+     "status": "in_production",
+     "note": "video check-engine-oil"
     }
    ]
   },
