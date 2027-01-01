@@ -1,0 +1,42 @@
+# 01 Research: whale-call-distance
+
+Topic: kurzgesagt-0021, queue title "Could A Whale Hear You From Miles Away?" (Animals / comparisons across nature). Area: animals (last three in the log: space, body, Earth; rotation fine).
+
+## Topic check
+The single surprising true thing: a person shouting at the sea from a boat gets almost nothing into the water (the surface reflects about 99.9% of the sound energy), while a blue whale's hum, made inside the water and so deep people often cannot hear it, has been picked up by Navy microphones more than 1,500 km away, and one team calculated another whale could hear it up to about 1,300 km away in the best case. It can be shown in flat vector (boat, surface as a mirror, whale, a deep glowing layer, distance bars). It can be sourced from a primary paper read in full (Širović et al. 2007), DOSITS (University of Rhode Island), NOAA Ocean Service, an oceanography textbook, AIP and Physics World. It is not a retelling of another creator's video.
+
+Angle note: the queue title asks whether a whale could hear *you*. Whether a baleen whale's ear would detect the sliver of a shout that enters the water is not measured in any source we opened, so the video never says that. The narrated question is "How far can a blue whale's call travel?", with the human shout as the opening contrast (what crosses the surface). The owner should know the title changed.
+
+## Sources opened (2027-01-01)
+- [SIR] tier 1. Širović, Hildebrand & Wiggins, "Blue and fin whale call source levels and propagation range in the Southern Ocean", J. Acoust. Soc. Am. 122(2), 1208-1215 (2007), doi 10.1121/1.2749452. Abstract via Europe PMC REST; full text (PDF) from eScholarship https://escholarship.org/uc/item/8mr3c6vn, read as extracted text. Gives: blue whales localized up to 200 km; blue call source level 189 ± 3 dB re 1 µPa at 1 m over 25-29 Hz; blue calls last 8-18 s; "these whales could be heard out to a distance of about 1300 km" (theoretical, assuming zero signal-to-noise threshold, and "shortened by the real-life constraints" such as sound-speed changes at Antarctic Circumpolar Current fronts); cites Clark (1995) detecting blue whales in the Atlantic "at ranges of up to 1600 km" with sensors "placed in the sound channel"; Stafford et al. 1998 400-600 km in the North Pacific.
+- [DOSBW] tier 2. DOSITS (Discovery of Sound in the Sea, University of Rhode Island), Blue Whale audio gallery: https://dosits.org/galleries/audio-gallery/marine-mammals/baleen-whales/blue-whale/ . Calls "typically in the 15-40 Hz range, often below the threshold of human hearing"; song units about 15-20 s; Antarctic blue whale source level "estimated to be 189 underwater dB".
+- [DOSSC] tier 2. DOSITS, "How does sound travel long distances? The SOFAR Channel": https://dosits.org/science/movement/sofar-channel . "A sound channel exists in the ocean that allows low-frequency sound to travel great distances"; figure: source at 1000 m to receiver 210 km away.
+- [DOSTR] tier 2. DOSITS, "Sound Travel in the SOFAR Channel": https://dosits.org/science/movement/sofar-channel/sound-travel-in-the-sofar-channel . Slowest sound speed "at a depth of about 800 to 1000 meters"; rays leaving at less than about 12° are refracted back toward the minimum (sound bends back into the layer).
+- [NOAA] tier 2. NOAA Ocean Service, "What is the SOFAR channel?": https://oceanservice.noaa.gov/facts/sofar.html . Sound can travel in the zone "hundreds, sometimes thousands of miles"; hydrophones at the channel axis record whale calls from vast distances; "low-frequency sounds can be heard across entire ocean basins"; whales use the channel (page's wording; the whale-use claim is not narrated).
+- [STEW] tier 3 (textbook). R. H. Stewart, Introduction to Physical Oceanography (Texas A&M), section 3.6 Sound in the Ocean, LibreTexts: https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Physical_Oceanography_(Stewart)/03%3A_The_Physical_Setting/3.6%3A_Sound_in_the_Ocean . Absorption "0.08 dB/km at 1000 Hz, and 50 dB/km at 100,000 Hz"; channel depth "from 10 m to 1200 m depending on geographical area"; low-frequency sounds detected at distances of megameters; the Navy's SOSUS was used to "track whales up to 1,700 km away". (Raw page text fetched with curl and the exact sentences checked.) Also: "rays propagating downward at small angles to the horizontal are bent upward" (and upward ones downward).
+- [AIP] tier 2/3. AIP Scilight (M. Shapiro, 10 Nov 2023) on Zhou et al., Applied Physics Letters 2023: https://www.aip.org/scilights/gradient-impedance-metafluids-enable-broadband-water-air-sound-signal-transmission . "the impedance of water is 3600 times that of air"; "about 99.9% of an underwater sound signal reflects into the water without being transmitted".
+- [PW] tier 3. Physics World (H. Johnston, 31 Jan 2018): https://physicsworld.com/cws/article/news/2018/jan/31/how-to-eavesdrop-on-underwater-conversations . "Underwater sound reflects almost completely from the air-water interface", "only about 0.1% of the sound energy emerging into the air"; impedance of water "about 3600 times greater than air".
+- [NOAAF] tier 2. NOAA Fisheries, Blue whale species page: https://www.fisheries.noaa.gov/species/blue-whale . Antarctic blue whales "up to 110 feet" (33.5 m); North Atlantic/Pacific "up to about 90 feet".
+- [WWF] tier 3. WWF-UK, "Blue whales" briefing (2001), PDF: https://assets.wwf.org.uk/downloads/bluewhale.pdf . "The average length of a blue whale today is reckoned to be between 24 and 28m ... The record confirmed length is 31m, and whalers have reported maximum lengths of up to 33.5m." (Read as extracted PDF text.)
+- [OLE] tier 1 (abstract). Oleson, Calambokidis, Burgess, McDonald, LeDuc & Hildebrand 2007, "Behavioral context of call production by eastern North Pacific blue whales", MEPS 330: 269-284, abstract on Cascadia Research: https://cascadiaresearch.org/publications/behavioral-context-call-production-eastern-north-pacific-blue-whales/ . "All calls are produced at shallow depth". Used only for where the whale is drawn (round 3 picture fix).
+- [BAIRD] tier 2. C. Baird, West Texas A&M, "How does sound going slower in water make it hard to talk to someone underwater?": https://wtamu.edu/~cbaird/sq/2013/11/12/how-does-sound-going-slower-in-water-make-it-hard-to-talk-to-someone-underwater/ . Sound waves "mostly get reflected at the air-water interface"; 343 m/s in air, about 1,480 m/s in water.
+
+## Derived numbers
+- D1, air to water: AIP and PW describe water-to-air. For plane sound hitting a flat boundary head-on, the energy transmission coefficient is T = 4 Z1 Z2 / (Z1 + Z2)^2, which is the same in both directions. With Z_water / Z_air = 3600: T = 4 x 3600 / 3601^2 = 14,400 / 12,967,201 = 0.00111, about 0.1%, "about one part in a thousand". BAIRD independently says sound from air "mostly" reflects at the surface. Simplified model (flat calm surface, head-on); real transmission varies with angle and frequency (Godin, arXiv physics/0609019, argues low-frequency sound from shallow *underwater* sources can escape better; lead only, not opened in full), so the narration says "about".
+
+- D2, whale line: 1,300 km / 33.5 m = 38,806; / 31 m = 41,935: "about forty thousand of the longest blue whales".
+
+## Pages that would not open
+- PubMed abstract page for SIR (browser check; abstract taken from Europe PMC instead).
+- MIT Press Reader, "The Cold War's Accidental Whale Observatory" (403).
+- NOAA Ocean Explorer acoustics page (404); DOSITS sound-absorption page (404); NOAA PMEL whale sounds page (redirects to a generic data page).
+
+## Conflicts and decisions
+- Longest Navy detection: SIR (citing Clark 1995) up to 1,600 km; STEW up to 1,700 km. Narrated as "more than 1,500 kilometres", which both support. Clark 1995 itself not opened: this rests on SIR's peer-reviewed citation plus the textbook.
+- The 1,300 km is a calculation, not an observation, and the authors say real conditions shorten it: narrated as "on paper" and "best case".
+- Channel depth varies (10-1200 m by region, near the surface in polar waters): narrated "In much of the ocean ... about a kilometre down".
+- Decibels underwater and in air use different references; no dB comparison with a human voice is made. 189 dB is shown only as "189 dB underwater" if at all (not narrated).
+- No claim is made about what a whale can or cannot hear of a human voice.
+
+## Sensitive points
+None (no injury, no people named, no safety advice). Navy hydrophones are mentioned without insignia.

@@ -728,7 +728,7 @@
    "idea": "Show sound traveling through water, scaling up from human speech to low-frequency whale calls. The payoff is that ocean sound behaves so differently that distance can mean something very unlike air.",
    "hook": "Can a whale hear you from far away?",
    "subarea": "Animals / comparisons across nature",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -741,6 +741,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2027-01-01T05:04:45+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T05:27:44+00:00",
+     "status": "in_production",
+     "note": "video whale-call-distance"
     }
    ]
   },

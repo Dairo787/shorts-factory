@@ -1419,3 +1419,5 @@
 {"at": "2027-01-01T04:33:46+00:00", "agent": "topic-intelligence", "action": "status", "channel": "motion-graphics", "message": "motion-graphics-0034 \"How To Check Engine Oil On A Car\" -> reserved", "topic": "motion-graphics-0034"}
 {"at": "2027-01-01T04:42:04+00:00", "agent": "topic-intelligence", "action": "status", "channel": "motion-graphics", "message": "motion-graphics-0034 \"How To Check Engine Oil On A Car\" -> in_production", "topic": "motion-graphics-0034"}
 {"at": "2027-01-01T04:45:47+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "motion-graphics", "message": "caption saved for check-engine-oil.mp4: \"Check your engine oil before it gets too low.\"", "usd": 0.00074}
+{"at": "2027-01-01T05:04:45+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0021 \"Could A Whale Hear You From Miles Away?\" -> reserved", "topic": "kurzgesagt-0021"}
+{"at": "2027-01-01T05:27:44+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0021 \"Could A Whale Hear You From Miles Away?\" -> in_production", "topic": "kurzgesagt-0021"}

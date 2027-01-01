@@ -1,0 +1,17 @@
+Your shout barely gets into the sea. So how far can a blue whale's call travel?
+
+Sources:
+Širović, A., Hildebrand, J. A. & Wiggins, S. M. (2007). Blue and fin whale call source levels and propagation range in the Southern Ocean. Journal of the Acoustical Society of America 122(2), 1208-1215 (blue whale calls 25-29 Hz; theoretical range for another whale about 1,300 km, shortened in the real ocean; Clark 1995 detections to 1,600 km with sensors in the sound channel): https://escholarship.org/uc/item/8mr3c6vn
+DOSITS, University of Rhode Island, "Blue Whale" (calls 15-40 Hz, often below human hearing): https://dosits.org/galleries/audio-gallery/marine-mammals/baleen-whales/blue-whale/
+DOSITS, "How does sound travel long distances? The SOFAR Channel": https://dosits.org/science/movement/sofar-channel
+DOSITS, "Sound Travel in the SOFAR Channel" (slowest sound at about 800-1,000 m; sound bends back toward the channel): https://dosits.org/science/movement/sofar-channel/sound-travel-in-the-sofar-channel
+NOAA Ocean Service, "What is the SOFAR channel?": https://oceanservice.noaa.gov/facts/sofar.html
+R. H. Stewart, Introduction to Physical Oceanography, 3.6 Sound in the Ocean (absorption 0.08 dB/km at 1,000 Hz vs 50 dB/km at 100,000 Hz; whales tracked up to 1,700 km): https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Physical_Oceanography_(Stewart)/03%3A_The_Physical_Setting/3.6%3A_Sound_in_the_Ocean
+AIP Scilight (2023), water-air sound transmission (water's acoustic impedance 3,600 times air's; about 99.9% reflected): https://www.aip.org/scilights/gradient-impedance-metafluids-enable-broadband-water-air-sound-signal-transmission
+Physics World (2018), "How to eavesdrop on underwater conversations" (about 0.1% of the energy crosses the surface): https://physicsworld.com/cws/article/news/2018/jan/31/how-to-eavesdrop-on-underwater-conversations
+C. Baird, West Texas A&M, sound at the air-water interface: https://wtamu.edu/~cbaird/sq/2013/11/12/how-does-sound-going-slower-in-water-make-it-hard-to-talk-to-someone-underwater/
+NOAA Fisheries, "Blue Whale" (up to 110 feet, about 33.5 m): https://www.fisheries.noaa.gov/species/blue-whale
+WWF-UK, "Blue whales" (2001): record confirmed length 31 m; whalers reported up to 33.5 m: https://assets.wwf.org.uk/downloads/bluewhale.pdf
+Oleson et al. (2007), Marine Ecology Progress Series 330 (blue whale calls are produced at shallow depth): https://cascadiaresearch.org/publications/behavioral-context-call-production-eastern-north-pacific-blue-whales/
+One part in a thousand: energy transmitted across a flat boundary head-on = 4 x 3,600 / 3,601² ≈ 0.0011 (the same in either direction).
+About forty thousand whales: 1,300 km / 33.5 m ≈ 38,800; 1,300 km / 31 m ≈ 41,900.
