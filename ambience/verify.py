@@ -8,14 +8,16 @@ def snd(f, t, d): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', 
 q = pr(F, 'v', 'stream=r_frame_rate,nb_frames,duration')[0].split(','); FPS = int(q[0].split('/')[0]); dv = float(q[1]); nf = int(q[2]); da = float(pr(F, 'a', 'stream=duration')[0]); nl = int(pr(L, 'v', 'stream=nb_frames')[0]); loop = nl / FPS; n = round(nf / nl)
 R['video_s'], R['audio_s'], R['frames'], R['expected_frames'] = dv, da, nf, n * nl
 p = np.sort(np.array([float(x.strip(',')) for x in pr(F, 'v', 'packet=pts_time')])); d = np.diff(p); R['timestamps'] = dict(count=len(p), first=p[0], last=round(p[-1], 4), step_min=round(float(d.min()), 5), step_max=round(float(d.max()), 5))
-# picture: step between neighbouring frames at the joins, compared with the normal step inside the loop
+# picture: step between neighbouring frames at the joins, compared with the steps right before and after: a passing tree is not a jump, and a quiet moment hides nothing.
+# A key frame alone adds up to 0.17 grey levels (measured in the night train); a join may add 0.25
+def jump(g): s = [float(np.abs(g[i + 1] - g[i]).mean()) for i in range(7)]; return max(s[2:5]) - max(s[:2] + s[5:])
 norm = []
 for t in np.linspace(loop * .1, loop * .9, 12): g = grab(L, t, 9); norm += [float(np.abs(g[i + 1] - g[i]).mean()) for i in range(len(g) - 1)]
-js = list(range(1, n)); js = js if len(js) <= 24 else [js[int(i)] for i in np.linspace(0, len(js) - 1, 24)]; J = []; jm = []
+js = list(range(1, n)); js = js if len(js) <= 24 else [js[int(i)] for i in np.linspace(0, len(js) - 1, 24)]; J = []; EX = []
 for k in js:
-    g = grab(F, k * loop - 4 / FPS + .001, 8); s = [float(np.abs(g[i + 1] - g[i]).mean()) for i in range(7)]; J.append(max(s[2:5])); m = np.abs(g[4] - g[3]); jm.append(float(np.percentile(m, 99.9)))
-inner = [max(float(np.abs(g[i + 1] - g[i]).mean()) for i in (2, 3, 4)) for g in (grab(L, loop * k / 5 - 4 / FPS + .001, 8) for k in range(1, 5))]      # where the pieces made on different machines meet
-R['joins'] = dict(piece_join_step_max=round(max(inner), 3), checked=len(js), normal_step_mean=round(np.mean(norm), 3), normal_step_max=round(max(norm), 3), join_step_mean=round(np.mean(J), 3), join_step_max=round(max(J), 3))
+    g = grab(F, k * loop - 4 / FPS + .001, 8); s = [float(np.abs(g[i + 1] - g[i]).mean()) for i in range(7)]; J.append(max(s[2:5])); EX.append(jump(g))
+inner = [jump(g) for g in (grab(L, loop * k / 5 - 4 / FPS + .001, 8) for k in range(1, 5))]      # where the pieces made on different machines meet
+R['joins'] = dict(piece_join_over_neighbours_max=round(max(inner), 3), loop_join_over_neighbours_max=round(max(EX), 3), checked=len(js), normal_step_mean=round(np.mean(norm), 3), normal_step_max=round(max(norm), 3), join_step_mean=round(np.mean(J), 3), join_step_max=round(max(J), 3))
 # the parts that were encoded again (first and last 8 s) and the copied parts show the same pictures as the loop
 same = {}
 for t in (5, 7.9, 8.1, loop - 1, T_ - 8.1 if (T_ := n * loop) else 0, T_ - 7.9): same[round(t, 1)] = round(float(np.abs(grab(F, t + .001, 1)[0] - grab(L, t % loop + .001, 1)[0]).mean()), 3)
@@ -34,5 +36,5 @@ while True:
     e = np.abs(np.diff(w)); i = int(e.argmax()); pop.append((float(e[i]), round(pos + i / SR, 2)))
     pos += len(w) / SR
 lv = 20 * np.log10(np.array(lv) + 1e-9); R['sound'] = dict(quietest_50ms_dB=round(20 * math.log10(low + 1e-9), 1), level_20s_min_dB=round(float(lv[1:-1].min()), 1), level_20s_max_dB=round(float(lv[1:-1].max()), 1), biggest_sample_steps=sorted(pop, reverse=True)[:5])
-R['ok'] = bool(nf == n * nl and len(p) == nf and abs(dv - da) < .05 and abs(d.max() - d.min()) < .0005 and max(J + inner) < max(norm) * 1.25 and abs(R['sound_offset_at_end_ms']) < 30 and R['picture_offset_at_end_frames'] == 0 and max(same.values()) < 2 and R['sound']['quietest_50ms_dB'] > -60 and max(pop)[0] < .3)
+R['ok'] = bool(nf == n * nl and len(p) == nf and abs(dv - da) < .05 and abs(d.max() - d.min()) < .0005 and max(EX + inner) < .25 and abs(R['sound_offset_at_end_ms']) < 30 and R['picture_offset_at_end_frames'] == 0 and max(same.values()) < 2 and R['sound']['quietest_50ms_dB'] > -60 and max(pop)[0] < .3)
 print(json.dumps(R, indent=1)); json.dump(R, open(F + '.check.json', 'w'), indent=1)
