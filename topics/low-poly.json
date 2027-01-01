@@ -1139,7 +1139,7 @@
    "idea": "After the Third Punic War, Carthage is destroyed and rebuilt into a Roman city, turning a rival capital into conquered ground. The payoff is the lasting Roman imprint on North Africa and how cities can be remade after total defeat.",
    "hook": "Smoke hangs over ruined walls as Roman standards enter the frame.",
    "subarea": "ancient civilizations",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-28T10:13:07+00:00",
    "source": {
     "provider": "openai",
@@ -1152,6 +1152,16 @@
      "at": "2026-12-28T10:13:07+00:00",
      "status": "unused",
      "note": "added from batch b-20261228-101307"
+    },
+    {
+     "at": "2027-01-01T05:31:30+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T05:50:20+00:00",
+     "status": "in_production",
+     "note": "video the-hill-rome-cursed"
     }
    ]
   },
