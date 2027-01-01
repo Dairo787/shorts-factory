@@ -39,7 +39,9 @@ def one(a):
     if sr != SR: g = np.gcd(sr, SR); x = resample_poly(x, SR // g, sr // g, axis=0).astype(np.float32)
     e = np.abs(x).max(1); t = np.argmax(e > e.max() * .02); x = x[max(0, t - 200):][:SR * 12]
     n = re.findall(r'_([A-G]#?)(-?\d)(?=[_.])', os.path.basename(path))[0]; m = NOTE[n[0][0]] + n[0].count('#') + 12 * (int(n[1]) + 1); mm, f, conf = pitch(x.mean(1), m); cents = 1200 * np.log2(f / (440 * 2 ** ((mm - 69) / 12)))
-    rms = np.sqrt((x[:SR * 2] ** 2).mean()); np.save(f'{out}/{mm}.npy', (x / (rms + 1e-9) * .1).astype(np.float32)); return inst, mm, float(cents), float(conf), os.path.basename(path)
+    rms = np.sqrt((x[:SR * 2] ** 2).mean())
+    if conf < .6: return inst, mm, 0., -1., 'skipped ' + os.path.basename(path)      # pitch not certain
+    np.save(f'{out}/{mm}.npy', (x / (rms + 1e-9) * .1).astype(np.float32)); return inst, mm, float(cents), float(conf), os.path.basename(path)
 if __name__ == '__main__':
     D = sys.argv[1]; jobs = []; credit = []
     for repo in (V, S):
@@ -48,5 +50,7 @@ if __name__ == '__main__':
             if r == repo: f = [t['path'] for t in tree if re.search(pat, t['path'])]; print(k, len(f)); jobs += [(k, r, p, D) for p in f]
     with cf.ThreadPoolExecutor(10) as ex: R = list(ex.map(one, jobs))
     ix = {}
-    for i, m, c, conf, n in sorted(R): ix.setdefault(i, {})[m] = round(c, 1); print(i, m, round(c, 1), round(conf, 2), n)
+    for i, m, c, conf, n in sorted(R, key=lambda z: z[3]):
+        if conf < 0: print(n); continue
+        ix.setdefault(i, {})[m] = round(c, 1); print(i, m, round(c, 1), round(conf, 2), n)
     json.dump(ix, open(f'{D}/index.json', 'w'))

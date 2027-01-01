@@ -24,7 +24,7 @@ class bed:
         while len(s.buf) < n: s.more()
         o, s.buf = s.buf[:n], s.buf[n:]; return o
 if __name__ == '__main__':
-    seed = int(sys.argv[3]) if len(sys.argv) > 3 else 1; fire = bed([rec('fire1', 70, 11000), rec('fire2', 90, 11000)], -41, seed); wind = bed([rec('wind', 60, 2200)], -46, seed + 1); pk = 0; n = 0
+    seed = int(sys.argv[3]) if len(sys.argv) > 3 else 1; fire = bed([rec('fire1', 70, 11000), rec('fire2', 90, 11000)], -38, seed); wind = bed([rec('wind', 60, 2200)], -44, seed + 1); pk = 0; n = 0
     with sf.SoundFile(sys.argv[1]) as m, sf.SoundFile(sys.argv[2], 'w', SR, 2, 'PCM_24') as o:
         T = len(m)
         while True:

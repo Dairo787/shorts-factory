@@ -48,7 +48,7 @@ PENT = (0, 2, 4, 7, 9)
 def voice(root, q, prev, lo=52, hi=74):
     """Close voicing in the middle register that moves as little as possible from the last chord."""
     pcs = [(root + i) % 12 for i in Q[q][1:]]; out = []
-    for i, pc in enumerate(pcs): c = [m for m in range(lo, hi + 1) if m % 12 == pc]; t = prev[min(i, len(prev) - 1)] if prev else 57 + i * 4; out.append(min(c, key=lambda m: abs(m - t) + (8 if m in out else 0)))
+    for i, pc in enumerate(pcs): c = [m for m in range(lo, hi + 1) if m % 12 == pc]; t = prev[min(i, len(prev) - 1)] if prev else 57 + i * 4; out.append(min(c, key=lambda m: abs(m - t) + (8 if m in out else 0) + 7 * any(abs(m - o) == 1 for o in out)))
     return sorted(set(out))
 def piece(a):
     bank, seed, idx, length, key = a; global BANK, IX
@@ -65,8 +65,8 @@ def piece(a):
         put(L['pad'], T, pad(v, hold, rng, rng.uniform(600, 1050) * (1.25 if .3 < T / length < .8 else 1)), .55)
         if live('bass', T): t = np.arange(int((hold + 1.5) * SR)) / SR; f = 440 * 2 ** ((b - 69) / 12); s = (np.sin(2 * math.pi * f * t) + .28 * np.sin(4 * math.pi * f * t) + .08 * np.sin(6 * math.pi * f * t)).astype(np.float32); put(L['bass'], T, np.repeat(s[:, None], 2, 1) * env(len(s), .5, 1.8), .07)
         if live('str', T):
-            put(L['str'], T, sustain('cellos', b + 12, hold), .5, -.25); put(L['str'], T, sustain('violas', v[0] if v[0] > 50 else v[0] + 12, hold), .32, .1)
-            if len(v) > 2: put(L['str'], T, sustain('violins', v[-1], hold, 2.6), .22, .3)
+            put(L['str'], T, sustain('cellos', b + 12, hold), .36, -.25); put(L['str'], T, sustain('violas', v[0] if v[0] > 50 else v[0] + 12, hold), .23, .1)
+            if len(v) > 2: put(L['str'], T, sustain('violins', v[-1], hold, 2.6), .15, .3)
         if live('keys', T):
             tones = [b + 12] + v; quiet = abs(T / length - rest) < .05
             for k in range(1 if quiet else int(cb * 4)):
@@ -84,13 +84,16 @@ def piece(a):
         if live('bell', T) and rng.random() < .42: m = int(rng.choice(v)) + 12; put(L['bell'], T + rng.uniform(0, cd * .6), note('bowed' if rng.random() < .6 else 'glass', m if m < 84 else m - 12), .2, rng.uniform(-.6, .6))
     # felt-like tone, width, space
     L['keys'] = lp(L['keys'], 2300); L['lead'] = lp(L['lead'], 3000); L['str'] = lp(hp(L['str'], 90), 2400); L['bell'] = lp(L['bell'], 3600); L['pad'] = hp(L['pad'], 110)
+    t = np.arange(N, dtype=np.float32) / SR; sm = lambda z: (lambda c: c * c * (3 - 2 * c))(np.clip(z, 0, 1))
+    for k, rp in (('bass', 22), ('str', 34), ('bell', 15)): a_, b_ = on[k][0] * length, on[k][1] * length; L[k] *= (sm((t - a_ + 2) / rp) * sm((b_ + 6 - t) / rp))[:, None]      # layers grow and leave slowly, never switch on
     dry = sum(L.values()); wet = reverb(L['pad'] * .35 + L['str'] * .6 + L['keys'] * .55 + L['lead'] * .8 + L['bell'] * 1.1, 5.5, 5); x = dry * .8 + wet * .62
     t = np.arange(N) / SR; w = t * SR + 14 * np.sin(2 * math.pi * .21 * t) + 5 * np.sin(2 * math.pi * .83 * t + 1); i = np.clip(w.astype(np.int64), 0, N - 2); f = (w - i)[:, None].clip(0, 1).astype(np.float32); x = x[i] * (1 - f) + x[i + 1] * f      # a little tape drift
-    x = lp(hp(x, 32), 9000); x = x * (.09 / (np.sqrt((x[int(.2 * N):int(.8 * N)] ** 2).mean()) + 1e-9)); x = np.tanh(x * 1.15) / 1.15; return (x * env(N, 5, 9)).astype(np.float32)
+    x = lp(hp(x, 32), 9000); x = x * (.09 / (np.sqrt((x[int(.2 * N):int(.8 * N)] ** 2).mean()) + 1e-9)); h = SR * 2; q = np.sqrt(np.convolve((x[:N // h * h].reshape(-1, h * 2) ** 2).mean(1), np.ones(7) / 7, 'same') + 1e-9); q[:3] = q[3]; q[-4:] = q[-4]; g = np.interp(np.arange(N), np.arange(len(q)) * h + h / 2, np.clip((.085 / q) ** .6, .6, 2.2)).astype(np.float32); x *= g[:, None]      # slow hand on the volume
+    x = np.tanh(x * 1.15) / 1.15; return (x * env(N, 8, 13)).astype(np.float32)
 def render(bank, out, seconds, seed, procs=4):
-    rng = np.random.default_rng(seed); jobs = []; t = 0; X = 7.; key = int(rng.integers(48, 60)); i = 0; starts = []
+    rng = np.random.default_rng(seed); jobs = []; t = 0; X = 13.; key = int(rng.integers(48, 60)); i = 0; starts = []
     while t < seconds:
-        L = float(rng.uniform(230, 330)); L = seconds - t if seconds - t < L + 120 and seconds - t <= 400 else L; jobs.append((bank, seed, i, L, key)); starts.append(round(t, 2)); t += L - X; key = 48 + (key - 48 + int(rng.choice([5, 7, -3, 3, 2]))) % 12; i += 1
+        L = float(rng.uniform(230, 330)); L = seconds - t if seconds - t < L + 130 and seconds - t <= 420 else L; jobs.append((bank, seed, i, L, key)); starts.append(round(t, 2)); t += L - X; key = 48 + (key - 48 + int(rng.choice([5, 7, -3, 3, 2]))) % 12; i += 1
         if L + starts[-1] >= seconds - .01: break
     with Pool(procs) as p, sf.SoundFile(out, 'w', SR, 2, 'PCM_24') as f:
         tail = np.zeros((0, 2), np.float32)

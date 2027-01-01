@@ -24,7 +24,7 @@ def sig(f0, f1, n, seed, p=.5):
 def whole(hz): return max(1, round(hz * LOOP))
 SF = [sig(.25, 6, 26, 10 + i, .28) for i in range(3)]; SA = sig(.08, .7, 10, 20, .3); SC = [sig(.5, 5, 14, 30 + i, .3) for i in range(8)]; SV = [sig(.35, 3.2, 16, 40 + i, .25) for i in range(2)]; SM = sig(.05, .3, 8, 44, .2)
 R3 = rng.random((32, 64, 32)).astype(np.float32)
-def noise3(x, y, t): return map_coordinates(R3, [x % 32, y % 64, t % 32], order=1, mode='grid-wrap')
+def noise3(x, y, t): return map_coordinates(R3, np.broadcast_arrays(x % 32, y % 64, t % 32), order=1, mode='grid-wrap')
 def warp(tex, quad, interp=cv2.INTER_LINEAR, ss=1):
     h, w = tex.shape[:2]; A = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), np.float32([[q[0], q[1]] for q in quad])); x0, y0 = [int(max(0, min(q[i] for q in quad) - 3)) for i in (0, 1)]; x1 = int(min(W, max(q[0] for q in quad) + 4)); y1 = int(min(H, max(q[1] for q in quad) + 4))
     B = np.array([[2, 0, -2 * x0], [0, 2, -2 * y0], [0, 0, 1.]]) @ A; o = cv2.warpPerspective(tex, B, (2 * (x1 - x0), 2 * (y1 - y0)), flags=interp); return cv2.resize(o, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA), slice(y0, y1), slice(x0, x1)

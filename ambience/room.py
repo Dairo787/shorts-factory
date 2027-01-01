@@ -85,7 +85,7 @@ def ridge(y, h, seed, m, w=110, n_=34):
 mr1 = mat('mr1', 'snow_03', 96, (.5, .55, .78)); mr2 = mat('mr2', 'snow_03', 64, (.42, .42, .68)); ridge(150, 9.5, 2, mr1); ridge(230, 20, 5, mr2, 190)
 for x, y, h in ((-2.75, 9.6, 4.4), (-4.9, 13.5, 4.3), (.75, 13, 4), (2.9, 9.2, 3.7), (-7.2, 19, 4.2), (-.7, 20, 2.7)): pinetree(x, y, gz(x, y) - .1, h)
 for i in range(80): x = R.uniform(-75, 5); y = R.uniform(40, 92); (pinetree(x, y, -2.7, R.uniform(2.6, 4.6)) if y > 66 or not -33 < x < -4 else 0)
-win = mat('win', tint=(1, .62, .25), emit=5, emit_only=True); housew = [mat(f'hw{i}', 'wood_planks', 64, c) for i, c in enumerate(((.55, .3, .22), (.5, .42, .36), (.35, .25, .2)))]; P['chimneys'] = []
+win = mat('win', tint=(1, .5, .14), emit=1.7, emit_only=True); housew = [mat(f'hw{i}', 'wood_planks', 64, c) for i, c in enumerate(((.55, .3, .22), (.5, .42, .36), (.35, .25, .2)))]; P['chimneys'] = []
 def house(x, y, z, w, d, h, rz, m):
     with rec() as o:
         rf = w * .5; prism('hb', [(-w / 2, 0), (w / 2, 0), (w / 2, h), (0, h + rf), (-w / 2, h)], d, m, size=3)
@@ -103,7 +103,7 @@ with rec() as ch:   # village church
 group(ch, (-21.5, 63, -2.6), .3, scale=.8)
 for i in range(7): x = -2.5 + i * 1.25; cyl('post', (x, 7.6, gz(x, 7.6) + .35), .06, .9, bark, 6); lathe('pcap', [(.1, 0), (.09, .06), (.02, .1)], 7, snow, (x, 7.6, gz(x, 7.6) + .8))
 for z in (.3, .62): tube('rail', [(-2.5 + i * 1.25, 7.55, gz(-2.5 + i * 1.25, 7.6) + z) for i in range(7)], .035, bark, 5)
-LP = V((.35, 7.6, gz(.35, 7.6) + 1.72)); cyl('lpost', (.35, 7.68, gz(.35, 7.6) + .8), .045, 1.9, bark, 6); box('larm', (.35, 7.62, LP.z + .2), (.05, .2, .04), bark); box('lant', LP, (.16, .16, .2), mat('lantg', tint=(1, .55, .2), emit=14, emit_only=True), lg='glow'); lathe('lantt', [(.15, 0), (.02, .1)], 4, iron, LP + V((0, 0, .1))); light('lantern', 'POINT', LP - V((0, .2, 0)), 45, (1, .55, .2), 'glow', .08); P['lantern'] = [tuple(LP)]
+LP = V((.35, 7.6, gz(.35, 7.6) + 1.72)); cyl('lpost', (.35, 7.68, gz(.35, 7.6) + .8), .045, 1.9, bark, 6); box('larm', (.35, 7.62, LP.z + .2), (.05, .2, .04), bark); box('lant', LP, (.16, .16, .2), mat('lantg', tint=(1, .5, .15), emit=3.2, emit_only=True), lg='glow'); lathe('lantt', [(.15, 0), (.02, .1)], 4, iron, LP + V((0, 0, .1))); light('lantern', 'POINT', LP - V((0, .2, 0)), 30, (1, .55, .2), 'glow', .08); P['lantern'] = [tuple(LP)]
 # ---------- stove on a stone hearth
 SX, SY = 4.42, 3.42
 box('stonewall', (4.68, BY - .06, 1.25), (2.44, .12, 2.6), stone, size=1.5); box('hearth', (4.68, 3.45, .05), (2.44, 1.5, .1), slab, size=1.4, bev=.02)
@@ -118,7 +118,7 @@ for sx in (-1, 1):
 tube('handle', [(fx + .41, y0 - .03, fz - .06), (fx + .41, y0 - .07, fz - .04), (fx + .41, y0 - .07, fz + .06)], .012, brass, 5)
 pipe = cyl('pipe', (fx, SY + .12, 2.0), .085, 2.0, ironl, 10, size=.8); [cyl('ring', (fx, SY + .12, z), .1, .05, iron, 10) for z in (1.06, 1.62, 2.4)]
 char = mat('char', 'pine_bark', 48, (.2, .13, .1)); brick = mat('fbrick', 'mixed_brick_wall', 96, (.5, .32, .25)); box('firebrick', (fx, SY + .25, fz), (.84, .04, .54), brick, size=.7); ember = mat('ember', 'pine_bark', 32, (1, .3, .05), val=3, emit=3.5, emit_only=True)
-for i, (x, y, z, rz, ry) in enumerate(((-.12, -.1, .47, .15, .05), (.14, -.02, .47, -.2, -.04), (0, -.06, .56, .5, .1))): o = cyl('log', (fx + x, SY + y, z), .055, .46, char, 7, size=.5); o.rotation_euler = (0, math.pi / 2 + ry, rz)
+for i, (x, y, z, rz, ry) in enumerate(((-.1, -.1, .485, .12, .05), (.12, .03, .485, -.15, -.04), (.0, -.04, .575, .35, .1))): o = cyl('log', (fx + x, SY + y, z), .055, .46, char, 7, size=.5); o.rotation_euler = (0, math.pi / 2 + ry, rz)
 embers = [mat(f'em{i}', tint=c, emit=e, emit_only=True) for i, (c, e) in enumerate((((1, .1, .01), .5), ((1, .2, .02), 1.5), ((1, .34, .05), 3.2), ((.12, .05, .04), .15)))]
 for i in range(90): s_ = R.uniform(.018, .045); x, y = R.uniform(-.36, .36), R.uniform(-.22, .18); box('coal', (fx + x, SY + y, .418 + R.uniform(0, .022)), (s_ * 1.3, s_, s_ * .8), embers[R.choice((0, 0, 1, 1, 2, 3, 3))], (R.random(), R.random(), R.random() * 3), lg='fire' + str(1 + int((x + .36) / .241) % 3))
 flame = quad('flame', (fx, SY - .1, .655), .64, .44, mat('flame', tint=(1, .4, .08), emit=9, emit_only=True), lg='fire1'); flame.visible_camera = False; flame.visible_shadow = False
@@ -231,17 +231,19 @@ with rec() as bs:   # basket with yarn and a folded blanket
     lathe('bsk', [(.17, 0), (.21, .2), (.215, .22), (.19, .22), (.18, .1)], 12, mat('wick', 'wood_table_worn', 48, (.9, .6, .35)), size=.25); [lathe('yarn', [(.02, -.075), (.07, -.04), (.08, 0), (.07, .04), (.02, .075)], 8, k_, c_, (.4, .3, 0), size=.2) for k_, c_ in ((kn2, (-.06, .03, .2)), (kn, (.07, -.03, .21)), (pla, (.02, .09, .22)))]
 group(bs, (3.225, 3.68, 0))
 # ---------- a cat asleep on the rug
-fur = mat('fur', image=pic('fur', art.fur()), rough=.95); furl = mat('furl', tint=(.78, .6, .42), rough=.95); nose = mat('nose', tint=(.35, .12, .1), rough=.6); fuv = lambda p, n_: (math.atan2(p.x, p.y) / 6.2832 * 1.5, p.z / .24)
+fur = mat('fur', image=pic('fur', art.fur()), rough=.95); furp = mat('furp', image=pic('furp', art.fur(stripe=0)), rough=.95); furl = mat('furl', tint=(.86, .68, .5), rough=.95); nose = mat('nose', tint=(.4, .13, .12), rough=.6); pinkc = mat('pinkc', tint=(.62, .28, .2), rough=.9)
+fuv = lambda p, n_: (math.atan2(p.x, p.y) / 6.2832 * 2, p.z / .2); fuv2 = lambda p, n_: (p.x * 5 + p.y * 3, p.z * 5)
 with rec() as ct:
-    A_ = [math.radians(a) for a in range(-62, 236, 27)]; RR = [.055, .088, .104, .108, .106, .1, .1, .098, .09, .082, .066, .05]
-    tube('cbody', [(.118 * math.cos(a), .125 * math.sin(a), r * .86) for a, r in zip(A_, RR)], RR, fur, 8, uv=fuv); lathe('cfill', [(.02, 0), (.09, .02), (.1, .07), (.06, .12), (.01, .135)], 8, fur, (0, 0, 0), uv=fuv)
-    T_ = [math.radians(a) for a in (-48, -62, -78, -96, -114, -130)]; tube('ctail', [((.2 + .004 * i) * math.cos(a), (.205 - .002 * i) * math.sin(a), .03) for i, a in enumerate(T_)], [.03, .031, .031, .03, .027, .012], fur, 7, uv=lambda p, n_: (p.x * 5, p.z / .24))
+    A_ = [math.radians(a) for a in range(-62, 236, 27)]; RR = [.06, .09, .104, .106, .1, .094, .092, .09, .086, .078, .066, .05]
+    tube('cbody', [(.125 * math.cos(a), .13 * math.sin(a), r * .72) for a, r in zip(A_, RR)], RR, fur, 9, uv=fuv); lathe('cfill', [(.05, 0), (.1, .03), (.09, .07), (.04, .1)], 9, furp, (0, 0, 0), uv=fuv2)
+    lathe('chaunch', [(.03, -.05), (.085, -.03), (.1, .0), (.08, .035), (.03, .055)], 9, furp, (.135, -.045, .085), (0, .75, -.25), uv=fuv2)
+    T_ = [math.radians(a) for a in (-28, -44, -60, -76, -92, -106)]; tp = [((.222 + .002 * i) * math.cos(a), (.232 - .002 * i) * math.sin(a), .026) for i, a in enumerate(T_)]; tube('ctail', tp, [.026, .027, .027, .026, .025, .022], furp, 7, uv=fuv2); tube('ctip', [tp[-1], (-.088, -.215, .026), (-.108, -.205, .026)], [.0225, .02, .006], furl, 7)
     with rec() as hd:
-        lathe('chead', [(.012, -.05), (.042, -.042), (.06, -.012), (.058, .018), (.036, .045), (.01, .052)], 8, fur, uv=lambda p, n_: (p.x * 4 + .1, p.z / .2 + .3)); lathe('cmuz', [(.008, -.02), (.026, -.014), (.028, .006), (.012, .018)], 7, furl, (0, -.05, -.016)); box('cnose', (0, -.078, -.004), (.011, .008, .008), nose)
-        for s in (-1, 1): mesh('cear', [(s * .012, .005, .038), (s * .05, .005, .024), (s * .04, .012, .082), (s * .03, .03, .03)], [(0, 1, 2), (1, 3, 2), (3, 0, 2)], fur, uv=lambda p, n_: (.1, p.z * 3)); tube('ceye', [(s * .016, -.052, .006), (s * .026, -.053, .002), (s * .037, -.045, .007)], .0022, plast, 4)
-    group(hd, (-.05, -.135, .075), rot=(.2, .32, .25))
-    lathe('cpaw', [(.008, -.045), (.024, -.03), (.026, .02), (.012, .045)], 7, furl, (.045, -.15, .026), (0, math.pi / 2, .25))
-CT = V((3.62, 2.28, .016)); group(ct, CT, .12, scale=1.28); P['cat'] = [tuple(CT), tuple(CT + V((0, 0, .27)))]
+        lathe('chead', [(.016, -.056), (.05, -.046), (.072, -.014), (.07, .016), (.046, .046), (.014, .056)], 9, furp, uv=fuv2); lathe('cmuz', [(.01, -.022), (.032, -.014), (.034, .006), (.014, .02)], 8, furl, (0, -.058, -.02)); box('cnose', (0, -.091, -.005), (.013, .008, .009), nose)
+        for s_ in (-1, 1): mesh('cear', [(s_ * .012, .0, .042), (s_ * .062, .0, .022), (s_ * .05, .01, .104), (s_ * .036, .034, .032)], [(0, 1, 2), (1, 3, 2), (3, 0, 2)], furp, uv=fuv2); mesh('cearin', [(s_ * .021, -.003, .046), (s_ * .054, -.003, .034), (s_ * .047, .0055, .09)], [(0, 1, 2)], pinkc); tube('ceye', [(s_ * .018, -.0655, .007), (s_ * .03, -.066, .002), (s_ * .044, -.057, .008)], .0027, plast, 4)
+    group(hd, (-.07, -.15, .088), rot=(.12, .22, .2))
+    for x in (-.01, .045): lathe('cpaw', [(.008, -.04), (.022, -.028), (.024, .018), (.01, .036)], 7, furl, (x, -.172 + x * .25, .024), (math.pi / 2, 0, .35))
+CT = V((3.6, 2.22, .016)); group(ct, CT, .1, scale=1.25); P['cat'] = [tuple(CT), tuple(CT + V((0, 0, .25)))]
 # ---------- big lights
 light('moon', 'SUN', (-4, 12, 8), 2.6, (.36, .5, 1), 'moon', .02, target=(2.3, 2.4, 0)); light('skyin', 'AREA', ((WX0 + WX1) / 2, BY + .5, 1.75), 26, (.34, .4, 1), 'moon', 1.9, target=((WX0 + WX1) / 2 + .2, 1, .3)); light('fill', 'AREA', (4.4, -2.2, 2.6), 26, (.5, .36, .95), 'fill', 3, target=(2.2, 3.4, .8))
 for o in bpy.data.objects:
