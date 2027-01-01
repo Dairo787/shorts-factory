@@ -34,5 +34,5 @@ while True:
     e = np.abs(np.diff(w)); i = int(e.argmax()); pop.append((float(e[i]), round(pos + i / SR, 2)))
     pos += len(w) / SR
 lv = 20 * np.log10(np.array(lv) + 1e-9); R['sound'] = dict(quietest_50ms_dB=round(20 * math.log10(low + 1e-9), 1), level_20s_min_dB=round(float(lv[1:-1].min()), 1), level_20s_max_dB=round(float(lv[1:-1].max()), 1), biggest_sample_steps=sorted(pop, reverse=True)[:5])
-R['ok'] = bool(nf == n * nl and len(p) == nf and abs(dv - da) < .05 and abs(d.max() - d.min()) < .0005 and max(J + inner) < max(norm) * 1.25 and abs(R['sound_offset_at_end_ms']) < 30 and R['picture_offset_at_end_frames'] == 0 and max(same.values()) < 2 and R['sound']['quietest_50ms_dB'] > -60)
+R['ok'] = bool(nf == n * nl and len(p) == nf and abs(dv - da) < .05 and abs(d.max() - d.min()) < .0005 and max(J + inner) < max(norm) * 1.25 and abs(R['sound_offset_at_end_ms']) < 30 and R['picture_offset_at_end_frames'] == 0 and max(same.values()) < 2 and R['sound']['quietest_50ms_dB'] > -60 and max(pop)[0] < .3)
 print(json.dumps(R, indent=1)); json.dump(R, open(F + '.check.json', 'w'), indent=1)

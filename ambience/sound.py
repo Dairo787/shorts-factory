@@ -24,11 +24,12 @@ class bed:
         while len(s.buf) < n: s.more()
         o, s.buf = s.buf[:n], s.buf[n:]; return o
 if __name__ == '__main__':
-    seed = int(sys.argv[3]) if len(sys.argv) > 3 else 1; fire = bed([rec('fire1', 70, 11000), rec('fire2', 90, 11000)], -38, seed); wind = bed([rec('wind', 60, 2200)], -44, seed + 1); pk = 0; n = 0
+    seed = int(sys.argv[3]) if len(sys.argv) > 3 else 1; fire = bed([rec('fire1', 70, 11000), rec('fire2', 90, 11000)], -38, seed); wind = bed([rec('wind', 60, 2200)], -44, seed + 1); pk = 0; n = 0; lp = butter(2, 5500, 'low', fs=SR, output='sos'); zi = np.zeros((1, 2, 2))
     with sf.SoundFile(sys.argv[1]) as m, sf.SoundFile(sys.argv[2], 'w', SR, 2, 'PCM_24') as o:
         T = len(m)
         while True:
             a = m.read(SR * 20, dtype='float32', always_2d=True)
             if not len(a): break
-            b = np.tanh(fire.take(len(a)) * 3) / 3 + wind.take(len(a)); t = (n + np.arange(len(a))) / SR; e = np.clip(t / 3, 0, 1) * np.clip((T / SR - t) / 6, 0, 1); x = a + b * e[:, None].astype(np.float32); o.write(x); pk = max(pk, float(np.abs(x).max())); n += len(a)
+            f, zi = sosfilt(lp, np.tanh(fire.take(len(a)) * 22) / 22, axis=0, zi=zi); b = f.astype(np.float32) + wind.take(len(a));      # snaps of the wood stay under about -27 dB: this is for sleeping
+            t = (n + np.arange(len(a))) / SR; e = np.clip(t / 3, 0, 1) * np.clip((T / SR - t) / 6, 0, 1); x = a + b * e[:, None].astype(np.float32); o.write(x); pk = max(pk, float(np.abs(x).max())); n += len(a)
     print('mix', n / SR, 's, peak', round(20 * math.log10(pk), 1), 'dB')

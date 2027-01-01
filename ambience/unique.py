@@ -12,9 +12,10 @@ F = feat(x); MU, SD = F.mean(0), F.std(0) + 1e-6; F = (F - MU) / SD; N = len(F);
 T = np.fft.rfft(F, nfft, axis=0); c1 = np.cumsum(np.vstack([np.zeros(BANDS), F]), 0); c2 = np.cumsum(np.r_[0, (F ** 2).sum(1)]); m = (c1[WIN:] - c1[:-WIN]).sum(1) / WIN / BANDS; e = np.sqrt(np.maximum(c2[WIN:] - c2[:-WIN] - WIN * BANDS * m ** 2, 1e-6))
 def best(q, skip=None):
     q = q - q.mean(); r = np.fft.irfft((T * np.conj(np.fft.rfft(q, nfft, axis=0))).sum(1), nfft)[:N - WIN + 1] / e / np.sqrt((q ** 2).sum())
-    if skip is not None: r[max(0, skip - 4 * 30):skip + 4 * 30] = -1                          # not itself and its neighbours
-    j = int(r.argmax()); return float(r[j]), j / HZ
-R = [(*best(F[i:i + WIN], i), i / HZ) for i in range(0, N - WIN, WIN)]; v = np.array([r[0] for r in R]); top = sorted(R, reverse=True)[:5]
-ctl = [best((feat(x[int((t + .11) * SR):int((t + 17.5) * SR)])[:WIN] - MU) / SD)[0] for t in (60, 200)]      # the same music, started a little off the grid
-res = dict(pieces_compared=len(R), typical=round(float(np.median(v)), 3), highest=round(float(v.max()), 3), top=[dict(likeness=round(a, 3), at_s=c, like_s=b) for a, b, c in top], control_same_music=[round(c, 3) for c in ctl], ok=bool(v.max() < .8 and min(ctl) > .85))
+    if skip is None: return float(r.max())
+    i = np.arange(len(r)); far = np.abs(i - skip) > 400 * HZ; near = (np.abs(i - skip) > 30 * HZ) & ~far      # another piece (they last 4 to 6 minutes) | a theme that returns inside the same piece
+    return [(float(np.where(k, r, -1).max()), int(np.where(k, r, -1).argmax()) / HZ) if k.any() else (-1., 0.) for k in (far, near)]
+R = [(best(F[i:i + WIN], i), i / HZ) for i in range(0, N - WIN, WIN)]; v, w = (np.array([r[0][k][0] for r in R]) for k in (0, 1)); top = sorted(((*r[0][0], r[1]) for r in R), reverse=True)[:5]
+ctl = [best((feat(x[int((t + .11) * SR):int((t + 17.5) * SR)])[:WIN] - MU) / SD) for t in (60, 200)]      # the same music, started a little off the grid
+res = dict(pieces_compared=len(R), other_piece_typical=round(float(np.median(v)), 3), other_piece_highest=round(float(v.max()), 3), theme_returns_inside_a_piece_highest=round(float(w.max()), 3), theme_returns_share=round(float((w > .8).mean()), 3), top=[dict(likeness=round(a, 3), at_s=c, like_s=b) for a, b, c in top], control_same_music=[round(c, 3) for c in ctl], ok=bool(v.max() < .8 and min(ctl) > .85))
 print(json.dumps(res)); json.dump(res, open(sys.argv[2], 'w'), indent=1)
