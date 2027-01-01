@@ -89,7 +89,7 @@ for (x, y, z, rx, rz, sd) in ((3.33, 2.36, EZ + .25, .95, .04, 4), (3.30, 2.17, 
     group(p3, (x, y, z), rot=(rx, 0, rz))
 with rec() as ob:      # open book left on the blanket
     for s in (-1, 1): box('obp', (s * .068, 0, .018), (.132, .19, .016), mat('page', image=pic('page', art.linen(32, 48, 'efe4c8', 35)), rough=.9), (0, -s * .16, 0)); box('obc', (s * .071, 0, .006), (.14, .20, .006), mat('bkc'), (0, -s * .16, 0)); [box('obl', (s * .068, .065 - .018 * i, .0275), (.09, .004, .001), mat('inkl', tint=(.35, .28, .22)), (0, -s * .16, 0)) for i in range(8)]
-group(ob, (3.16, 1.30, EZ + .165), rot=(0, 0, -.35))
+bz = max(duvet((x - EX + .035) / (RX - .03 - EX + .035), (y - EY0 - .04) / (1.79 - EY0))[2] for x in np.linspace(3.02, 3.30, 8) for y in np.linspace(1.19, 1.41, 8)); group(ob, (3.16, 1.30, bz - .004), rot=(0, 0, -.35))      # on the highest fold, not above it
 with rec() as ub:      # the upper bed, folded away
     rb('ub', (0, 0, 0), (.06, 1.62, .46), mahd); rb('ubf', (-.034, 0, 0), (.012, 1.50, .35), mahd); box('ubm', (.035, 0, .01), (.04, 1.58, .43), lin, bev=.012)
     for y in (-.45, .45): box('ubst', (-.012, y, 0), (.078, .045, .49), mat('strap', tint=(.20, .10, .05), rough=.6)); box('ublk', (-.054, y, -.06), (.012, .065, .05), brass)
