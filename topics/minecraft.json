@@ -2102,6 +2102,16 @@
      "at": "2027-01-01T06:04:05+00:00",
      "status": "unused",
      "note": "put back: height limit right after tunnel-dug-too-deep (height/depth); taking 0069 for variety"
+    },
+    {
+     "at": "2027-01-01T11:03:57+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T11:05:18+00:00",
+     "status": "unused",
+     "note": "put back: fourth block tower in five videos after pull-out-the-pillars; taking 0074 (vehicles) for variety"
     }
    ]
   },
@@ -2241,7 +2251,7 @@
    "idea": "Make a block railway steeper in steps and switch drive systems when wheels slip. The last step is fictional.",
    "hook": "A train looks up a wall of track.",
    "subarea": "vehicles and transport",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-28T13:27:51+00:00",
    "source": {
     "provider": "owner",
@@ -2252,6 +2262,16 @@
      "at": "2026-12-28T13:27:51+00:00",
      "status": "unused",
      "note": "added from batch owner-20261228"
+    },
+    {
+     "at": "2027-01-01T11:05:18+00:00",
+     "status": "reserved",
+     "note": "taken for production (out of queue order for variety: vehicles after a what-if tower)"
+    },
+    {
+     "at": "2027-01-01T11:17:10+00:00",
+     "status": "in_production",
+     "note": "video train-vs-steep-track"
     }
    ]
   },

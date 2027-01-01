@@ -1,0 +1,19 @@
+Can a train climb a track this steep?
+A ten block ramp, and a twenty tonne engine.
+This toy simulation has one rule.
+Climb one block in every ten, and a tenth of the engine's weight pulls it back.
+Smooth wheels slip once that pull passes six tonnes.
+Test one, one block up.
+Two tonnes of pull, easy.
+Test two, three blocks up, six tonnes, right on the limit.
+It still climbs.
+Test three, four blocks up.
+Eight tonnes, the wheels spin, and it slides back.
+So we add a middle rail with teeth, and a gear to bite it.
+Teeth cannot slip, so the limit is now the motor, sixteen tonnes.
+Test four, eight blocks up.
+Sixteen tonnes, right on the limit, and it climbs.
+Test five, nine blocks up.
+Eighteen tonnes beats the motor, and it rolls back down.
+Smooth wheels made three blocks, teeth made eight.
+Nine is one block too steep.
