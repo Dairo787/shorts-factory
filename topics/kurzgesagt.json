@@ -929,6 +929,644 @@
      "note": "added from batch b-20261219-074601"
     }
    ]
+  },
+  {
+   "id": "kurzgesagt-0030",
+   "title": "What If You Shrank To The Size Of A Bacterium?",
+   "idea": "Show a person shrinking from room scale to bacterial scale, then compare dust, skin cells, and the air gap around every surface. The payoff is the hidden rule that the microscopic world is more about surfaces than spaces.",
+   "hook": "A tiny human stands beside a dust mote that becomes a boulder.",
+   "subarea": "human body / scale what-if",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0031",
+   "title": "How Many Red Blood Cells Pass Through You?",
+   "idea": "Animate a single heartbeat turning into a river of red cells racing through the body. The payoff is a concrete count that makes your circulation feel enormous and constant.",
+   "hook": "A red stream fills a looping body map, then splits into millions of dots.",
+   "subarea": "human body / how it works",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0032",
+   "title": "What If You Could See Your Immune System?",
+   "idea": "Show immune cells moving like patrols through tissue, meeting germs and damaged cells in real time. The payoff is that “defense” is not one thing but a crowded, fast-moving system with different jobs.",
+   "hook": "A tiny infection blooms, then white cells swarm in from all sides.",
+   "subarea": "human body / how it works",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0033",
+   "title": "Why Do Your Bones Get Heavier When You Lift?",
+   "idea": "Show bone as living tissue that responds to load, not a static scaffold, with comparisons between weak and stressed bone. The payoff is the simple rule: bones remodel because pressure tells them where strength is needed.",
+   "hook": "A bent arm turns into a living beam with layers being added.",
+   "subarea": "human body / why it is like that",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0034",
+   "title": "How Long Would Your Body Hold Its Breath?",
+   "idea": "Show oxygen stores running out in stages: lungs, blood, then tissues. The payoff is a timed countdown that explains why the limiting factor is not just your lungs.",
+   "hook": "A timer starts at zero while air in the lungs shrinks into a few bubbles.",
+   "subarea": "human body / what-if at scale",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0035",
+   "title": "What If Earth Spun Twice As Fast?",
+   "idea": "Show day and night compressing, oceans bulging at the equator, and your weight changing slightly by latitude. The payoff is a clear comparison between the familiar 24-hour Earth and a faster, more deformed one.",
+   "hook": "The globe spins faster while coastlines stretch outward at the middle.",
+   "subarea": "Earth / what-if at scale",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0036",
+   "title": "How Fast Are The Continents Really Moving?",
+   "idea": "Use a map to show plates drifting by centimeters each year, then scale that to millions of years. The payoff is that “slow” becomes visible when you turn it into a lifetime, a city block, and a mountain range.",
+   "hook": "Two continents separate by a hairline that steadily widens.",
+   "subarea": "Earth / how it works",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0037",
+   "title": "Why Do Volcanoes Cluster In Lines?",
+   "idea": "Show plate boundaries, hotspots, and chains of eruptions as a pattern instead of random dots. The payoff is that Earth’s most dramatic openings mostly follow its hidden cracks and moving plates.",
+   "hook": "A glowing line appears across the globe, then eruptions pop along it.",
+   "subarea": "Earth / why it is like that",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0038",
+   "title": "How Much Of Earth Is Ice Right Now?",
+   "idea": "Compare glaciers, ice sheets, sea ice, and snow with simple volume labels and true scale. The payoff is a surprising answer about where most of Earth’s freshwater is actually parked.",
+   "hook": "A blue-white block grows beside the planet until the ice becomes tangible.",
+   "subarea": "Earth / comparisons across nature",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0039",
+   "title": "What If All The Air In A City Vanished?",
+   "idea": "Show a city block where pressure disappears and every everyday object reacts differently. The payoff is a simple rule about why air is invisible but still one of the strongest forces around us.",
+   "hook": "Buildings stand in silence as all loose papers and water start to misbehave.",
+   "subarea": "Earth / what-if at scale",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0040",
+   "title": "How Deep Can Life Go Underground?",
+   "idea": "Take the viewer down through soil, rock, and isolated pockets of water where microbes can still survive. The payoff is the comparison between the surface world and a hidden biosphere measured in depth and time.",
+   "hook": "A tiny drill descends through layers of ground into darkness.",
+   "subarea": "Earth / mystery",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0041",
+   "title": "Why Do Some Deserts Get Cold At Night?",
+   "idea": "Show heat escaping fast from dry ground compared with moist land and cloud cover. The payoff is the plain reason deserts can be scorching by day and surprisingly cold after sunset.",
+   "hook": "Sunset hits a desert and the temperature drops like a stone.",
+   "subarea": "Earth / why it is like that",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0042",
+   "title": "What If You Lived On The Moon For One Day?",
+   "idea": "Show how one day on the Moon changes movement, shadows, and what you could carry or lift. The payoff is the strange comparison between the Moon’s low gravity and Earth’s normal scale of life.",
+   "hook": "A person jumps once and hangs in the air much longer than expected.",
+   "subarea": "space / what-if at scale",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0043",
+   "title": "How Far Is A Light Minute?",
+   "idea": "Build distance from the Sun to a moving beam of light, then compare it with Earth-scale travel. The payoff is a clean number that makes solar-system distances feel immediate instead of abstract.",
+   "hook": "A light beam leaves the Sun while a tiny Earth waits far away.",
+   "subarea": "space / scale comparison",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0044",
+   "title": "What Happens When A Star Runs Out Of Fuel?",
+   "idea": "Show a star’s layers, pressure balance, and final paths depending on its mass. The payoff is the surprising fork between white dwarf, neutron star, or black hole, depending on one main rule.",
+   "hook": "A glowing star slowly shrinks while its core changes color.",
+   "subarea": "space / how it works",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0045",
+   "title": "How Many Moons Could Fit Around Jupiter?",
+   "idea": "Compare Jupiter’s size with its large moon family and with Earth’s Moon. The payoff is a striking count that turns Jupiter from “big planet” into a miniature system.",
+   "hook": "A giant planet appears with many small moons orbiting like beads.",
+   "subarea": "space / comparisons across nature",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0046",
+   "title": "What If You Fell Into Saturn’s Rings?",
+   "idea": "Show ring particles spreading far apart, then scale them against a person and a spacecraft. The payoff is that the rings look solid from afar but are mostly empty space with countless moving pieces.",
+   "hook": "A hand reaches for a ring and passes through glittering particles.",
+   "subarea": "space / what-if at scale",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0047",
+   "title": "Why Are Some Planets Rock And Others Gas?",
+   "idea": "Show early solar-system material sorting by temperature and gravity, forming different planet types. The payoff is the simple contrast: what formed near the Sun was not what formed far away.",
+   "hook": "The same disk splits into pebbles inside and gas giants outside.",
+   "subarea": "space / why it is like that",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0048",
+   "title": "How Long Does It Take A Message To Mars?",
+   "idea": "Animate a signal leaving Earth, crossing the gap, and arriving with a delay that changes as planets move. The payoff is a practical sense of communication lag across space, not just distance.",
+   "hook": "A text bubble drifts slowly through the void toward Mars.",
+   "subarea": "space / how it works",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0049",
+   "title": "What If The Moon Moved Much Closer?",
+   "idea": "Show the Moon swelling in the sky, tides rising, and the sky’s apparent motion changing. The payoff is a concrete look at how one nearby object quietly shapes oceans and rhythms on Earth.",
+   "hook": "The Moon expands until it dominates the sky above the ocean.",
+   "subarea": "space / what-if at scale",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0050",
+   "title": "How Did The First Cities Change The Air?",
+   "idea": "Show early metallurgy, burning wood, and rising soot as a turning point in local and global atmosphere. The payoff is a history-as-cause story where human settlement began changing the environment in measurable ways.",
+   "hook": "A small ancient fire line grows into a smoky landscape.",
+   "subarea": "history / cause and effect",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0051",
+   "title": "Why Did The Iron Age Matter So Much?",
+   "idea": "Show the shift from rare metal to widespread tools, weapons, and farming equipment. The payoff is that stronger, cheaper tools changed what people could build, grow, and defend.",
+   "hook": "A bronze tool is replaced by a harder black blade.",
+   "subarea": "history / cause and effect",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0052",
+   "title": "What Changed When Glass Became Cheap?",
+   "idea": "Show glass moving from luxury to mass-made windows, lenses, and jars. The payoff is that one material quietly changed homes, science, food storage, and how people saw the world.",
+   "hook": "A single glass bead becomes a window, a bottle, and a microscope lens.",
+   "subarea": "history / cause and effect",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0053",
+   "title": "How Did Maps Get So Accurate?",
+   "idea": "Show navigation improving from rough coastlines to measured longitude and global charts. The payoff is the hidden story of how better maps changed travel, trade, and power.",
+   "hook": "A blurry coastline sharpens into a precise world map.",
+   "subarea": "history / how it works",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0054",
+   "title": "What If Every Tree On Earth Stopped Growing?",
+   "idea": "Show forests, carbon storage, and animal habitats freezing in a single moment. The payoff is a broad but measurable view of how much living systems depend on continuous growth.",
+   "hook": "A forest pauses mid-rustle as new rings stop forming.",
+   "subarea": "Earth / what-if at scale",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0055",
+   "title": "How Big Is A Supernova Compared With Our Solar System?",
+   "idea": "Scale a star’s explosion from the star itself out past planetary orbits. The payoff is the real shock of how much space a single stellar death can fill.",
+   "hook": "A star flashes, then expands until it dwarfs an entire planetary system.",
+   "subarea": "space / scale comparison",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0056",
+   "title": "Why Do Some Animals Live So Long?",
+   "idea": "Compare a few long-lived animals and the biological tradeoffs that help them last. The payoff is that longevity often comes with slow growth, low risk, or unusual repair systems rather than one magic trick.",
+   "hook": "A small creature ages almost not at all beside a fast-living one.",
+   "subarea": "animals / why it is like that",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0057",
+   "title": "How Do Bees Tell Others Where Food Is?",
+   "idea": "Show the waggle dance translated into direction and distance on a hive wall. The payoff is a clean demonstration that a tiny body can carry map-like information.",
+   "hook": "A bee traces a figure-eight path that becomes an arrow and a distance label.",
+   "subarea": "animals / how it works",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
+  },
+  {
+   "id": "kurzgesagt-0058",
+   "title": "What If The Ocean Became Twice As Warm?",
+   "idea": "Show temperature layers, marine life stress, and the changing behavior of storms and currents. The payoff is a scale comparison between a small temperature shift and a huge planetary response.",
+   "hook": "A blue ocean band turns warmer in layers from the surface down.",
+   "subarea": "Earth / what-if at scale",
+   "status": "unused",
+   "created": "2027-01-01T10:06:14+00:00",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "response_id": "resp_0fed692f5d73afd4006b377a8cbc7087d2adeb4511da049a92",
+    "batch": "b-20270101-100614"
+   },
+   "history": [
+    {
+     "at": "2027-01-01T10:06:14+00:00",
+     "status": "unused",
+     "note": "added from batch b-20270101-100614"
+    }
+   ]
   }
  ]
 }
