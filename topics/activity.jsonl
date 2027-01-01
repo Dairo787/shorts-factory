@@ -1434,3 +1434,4 @@
 {"at": "2027-01-01T06:04:05+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0067 \"How High Can We Build Before It Collapses?\" -> unused", "topic": "minecraft-0067"}
 {"at": "2027-01-01T06:04:05+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0069 \"Remove One Support: Does the Skyscraper Fall?\" -> reserved", "topic": "minecraft-0069"}
 {"at": "2027-01-01T06:16:08+00:00", "agent": "topic-intelligence", "action": "status", "channel": "minecraft", "message": "minecraft-0069 \"Remove One Support: Does the Skyscraper Fall?\" -> in_production", "topic": "minecraft-0069"}
+{"at": "2027-01-01T06:32:27+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "minecraft", "message": "caption saved for pull-out-the-pillars.mp4: \"Build it. Test it. Pull one more pillar \u2014 and see what the tower really needs.\"", "usd": 0.00088}
