@@ -3,7 +3,11 @@ python3 sound.py MUSIC.wav OUT.wav [SEED]   recordings: CC0 from freesound.org, 
 import sys, os, io, subprocess, urllib.request as u, math
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
-SR = 48000; SRC = {'fire1': ('501/501417_10869493', 'https://freesound.org/people/visionear/sounds/501417/ (CC0)'), 'fire2': ('444/444127_1744434', 'https://freesound.org/people/lurpsis/sounds/444127/ (CC0)'), 'wind': ('797/797666_10938187', 'https://freesound.org/people/HenKonen/sounds/797666/ (CC0)')}
+SR = 48000
+# name: (freesound preview file, page). Every one is CC0. `use`: the seconds of the recording that are free of voices and bangs (None = all).
+SRC = {'fire1': ('501/501417_10869493', 'https://freesound.org/people/visionear/sounds/501417/ (CC0)'), 'fire2': ('444/444127_1744434', 'https://freesound.org/people/lurpsis/sounds/444127/ (CC0)'), 'wind': ('797/797666_10938187', 'https://freesound.org/people/HenKonen/sounds/797666/ (CC0)'),
+       'train1': ('788/788565_16902384', 'https://freesound.org/people/HT4891/sounds/788565/ (CC0)'), 'train2': ('467/467904_6492282', 'https://freesound.org/people/triadtravelogues/sounds/467904/ (CC0)'), 'train3': ('881/881068_14469752', 'https://freesound.org/people/kevinklang/sounds/881068/ (CC0)'),
+       'rainglass1': ('845/845591_1118942', 'https://freesound.org/people/AderuMoro/sounds/845591/ (CC0)'), 'rainglass2': ('752/752101_2911101', 'https://freesound.org/people/fluctuating_frequency/sounds/752101/ (CC0)'), 'rainroof': ('845/845519_14079354', 'https://freesound.org/people/TSP-Talk/sounds/845519/ (CC0)')}
 def rec(k, f0, f1):
     p = os.path.expanduser(f'~/amb/{k}.mp3')
     if not os.path.exists(p): open(p, 'wb').write(u.urlopen(u.Request(f'https://cdn.freesound.org/previews/{SRC[k][0]}-hq.mp3', headers={'User-Agent': 'ambience-fetch/1.0'}), timeout=120).read())
