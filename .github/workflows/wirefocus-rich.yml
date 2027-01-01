@@ -1,0 +1,28 @@
+# TEST only (owner brief 2027-01-01, stage 2): renders wirefocus-rich/one-more-saturday without sound and keeps it as an
+# artifact. Runs only on the branch wirefocus-rich. It never narrates, releases, posts or touches main.
+name: wirefocus-rich
+on:
+  push: { branches: [wirefocus-rich], paths: ['wirefocus-rich/job.json'] }
+permissions: { contents: read }
+concurrency: { group: wirefocus-rich, cancel-in-progress: true }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "/*.*\n/glow-figure/\n/wirefocus-rich/", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: |
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund
+      - env: { CHROME_PATH: /usr/bin/google-chrome }
+        run: |
+          D=wirefocus-rich/one-more-saturday; FROM=$(jq -r .from wirefocus-rich/job.json); LEN=$(jq -r .len wirefocus-rich/job.json); DUR=$(jq -r .dur wirefocus-rich/job.json)
+          python3 wirefocus-rich/build.py $D $DUR; mkdir -p out
+          node render2d.mjs $D/work out/raw.mp4 $LEN 30 --from $FROM
+          ffmpeg -v error -y -i out/raw.mp4 -c:v libx264 -crf 20 -preset slow -pix_fmt yuv420p -movflags +faststart out/picture.mp4
+          ffmpeg -v error -y -i out/raw.mp4 -vf "fps=4,scale=270:-1" -q:v 4 out/f-%04d.jpg; rm out/raw.mp4; ls -la out | head -4
+      - uses: actions/upload-artifact@v4
+        with: { name: wirefocus-rich, path: out/, retention-days: 7 }
