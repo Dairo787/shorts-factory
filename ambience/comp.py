@@ -12,7 +12,8 @@ J = json.load(open(f'{D}/room.json')); W, H = J['w'], J['h']; K = W / 1920; rng 
 def rd(n): a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{D}/{n}_0001.exr', '-f', 'rawvideo', '-pix_fmt', 'gbrpf32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(3, H, W); return np.stack([a[2], a[0], a[1]], -1)   # new OpenCV builds cannot read EXR
 GR = ['moon', 'fill', 'lamp', 'fire1', 'fire2', 'fire3', 'str1', 'str2', 'str3', 'candle', 'glow']
 LOOK = dict(moon=1, fill=1, lamp=1, fire1=1, fire2=1, fire3=1, str1=1, str2=1, str3=1, candle=1, glow=1); LOOK.update(json.load(open(f'{os.path.dirname(os.path.abspath(__file__))}/look.json')) if os.path.exists(f'{os.path.dirname(os.path.abspath(__file__))}/look.json') else {})
-G = np.stack([rd(g).ravel() for g in GR]); Z = rd('z')[..., 0]
+TINT = dict(fire1=(1.08, .84, .72), fire2=(1.08, .84, .72), fire3=(1.08, .84, .72), lamp=(1.03, .93, .86), str1=(1.03, .92, .84), str2=(1.03, .92, .84), str3=(1.03, .92, .84), glow=(1.05, .9, .75), moon=(.92, .97, 1.1), fill=(.97, .93, 1.1))
+G = np.stack([(rd(g) * np.float32(TINT.get(g, (1, 1, 1)))).ravel() for g in GR]); Z = rd('z')[..., 0]
 M = {k: (cv2.imread(f'{D}/m_{k}.png', -1)[..., 3] / 255.).astype(np.float32) for k in ('glass', 'flame', 'label', 'vu')}
 CAM = np.array(J['cam']); FOC = W * J['lens'] / 36
 def proj(p): q = np.c_[p, np.ones(len(p))] @ CAM.T; d = -q[:, 2]; return W / 2 + FOC * q[:, 0] / d, H / 2 - FOC * q[:, 1] / d, d
@@ -31,7 +32,7 @@ def warp(tex, quad, interp=cv2.INTER_LINEAR, ss=1):
 # ---- flames: a small pixel picture, like a flip book, 15 pictures a second
 FW, FH = 72, 50; fy, fx = np.mgrid[0:FH, 0:FW].astype(np.float32); fyy = (FH - 1 - fy) / FH; PAL = np.array([[0, 0, 0], [.35, .03, .0], [.8, .1, .01], [1.25, .26, .02], [1.7, .5, .05], [2.1, .85, .14], [2.4, 1.3, .36], [2.6, 1.8, .8]], np.float32)
 def flames(t):
-    ht = .62 + .13 * SA(t); v = np.zeros((FH, FW), np.float32); sc = whole(.95) * 64 * t
+    ht = .78 + .14 * SA(t); v = np.zeros((FH, FW), np.float32); sc = whole(.95) * 64 * t
     for i, (c, w, h) in enumerate(((.27, .17, .8), (.5, .2, 1.05), (.73, .17, .74), (.4, .12, .9), (.62, .13, .95))):
         hh = h * ht * (1 + .30 * SF[i % 3](t)); sway = .05 * np.sin(TAU * (whole(.4 + .13 * i) * t) + fyy * 5 + i) * fyy * 2; u = (fx / FW - c - sway) / (w * (1 - .78 * np.clip(fyy / hh, 0, 1)) + .01); v = np.maximum(v, np.clip(1 - u * u, 0, 1) * np.clip(1.25 - fyy / hh, 0, 2))
     n = noise3(fx * .22, fyy * 11 - sc * .5, np.float32(whole(.12) * 32 * t)) * .62 + noise3(fx * .5 + 9, fyy * 20 - sc, np.float32(whole(.2) * 32 * t) + 5) * .38

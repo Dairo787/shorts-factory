@@ -7,7 +7,7 @@ SR = 48000; SRC = {'fire1': ('501/501417_10869493', 'https://freesound.org/peopl
 def rec(k, f0, f1):
     p = os.path.expanduser(f'~/amb/{k}.mp3')
     if not os.path.exists(p): open(p, 'wb').write(u.urlopen(u.Request(f'https://cdn.freesound.org/previews/{SRC[k][0]}-hq.mp3', headers={'User-Agent': 'ambience-fetch/1.0'}), timeout=120).read())
-    x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()[int(1.5 * SR):-int(1.5 * SR)]
+    x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-t', '900', '-i', p, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()[int(1.5 * SR):-int(1.5 * SR)]
     return sosfilt(butter(2, (f0, f1), 'band', fs=SR, output='sos'), x, axis=0).astype(np.float32)
 def level(x):       # the steady level, not the pops
     n = len(x) // (SR // 2); r = np.sqrt((x[:n * (SR // 2)].reshape(n, -1) ** 2).mean(1)); return float(np.median(r))

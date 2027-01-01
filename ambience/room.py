@@ -272,7 +272,7 @@ bpy.ops.render.render()
 for f in fs: N.nodes.remove(f)
 # masks: target white, everything in front of it cut out (antialiased coverage)
 S.use_nodes = False; C.samples = 24; VL.cycles.denoising_store_passes = False; S.render.film_transparent = True; S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGBA'; C.max_bounces = 1; VL.use_pass_z = False
-inside = [o for o in bpy.data.objects if o.type == 'MESH']
+inside = [o for o in bpy.data.objects if o.type == 'MESH']; glass.data.materials[0] = plast      # solid, or its mask would be see-through too
 for name, t in (('glass', [glass]), ('flame', [flame]), ('label', [lab]), ('vu', [o for o in inside if o.name.startswith('vu')])):
     for o in inside: o.is_holdout = o not in t; o.hide_render = (o.name.startswith(('frost', 'flame', 'glass')) and o not in t)
     flame.visible_camera = name == 'flame'; S.render.filepath = f'{OUT}/m_{name}.png'; bpy.ops.render.render(write_still=True)
