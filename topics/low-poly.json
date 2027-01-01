@@ -1171,7 +1171,7 @@
    "idea": "The video follows the Ptolemies as rival siblings and court factions fight for Egypt’s throne. The payoff is how internal rivalry weakens a dynasty even when the kingdom itself is wealthy and powerful.",
    "hook": "Two royal figures stand apart in a painted palace, staring past each other.",
    "subarea": "rulers and leaders",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-28T10:13:07+00:00",
    "source": {
     "provider": "openai",
@@ -1184,6 +1184,16 @@
      "at": "2026-12-28T10:13:07+00:00",
      "status": "unused",
      "note": "added from batch b-20261228-101307"
+    },
+    {
+     "at": "2027-01-01T10:31:38+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T10:52:25+00:00",
+     "status": "in_production",
+     "note": "video the-circle-around-the-king"
     }
    ]
   },
