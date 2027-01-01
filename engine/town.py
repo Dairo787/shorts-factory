@@ -153,12 +153,14 @@ def price_card(loc, s='$5,000', w=.94):
 
 
 def keys(s=1.0):
-    """The van key: black head, flat blade, a little loaf on a chain; origin at the ring."""
-    steel = mat('ksteel', C('d5d8de'), .22, .03, 4, 0, metal=1); black = mat('kblack', C('17181c'), .35, .03, 4, 0, spec=.6)
-    g = link(bpy.data.objects.new('keys', None)); parts = [tube('kring', [(.030 * s * math.cos(a), 0, .030 * s * math.sin(a)) for a in (i * math.pi / 12 for i in range(25))], .006 * s, steel)]
-    parts.append(box('khead', (.068 * s, .024 * s, .075 * s), (.018 * s, 0, -.060 * s), black, bevel=.022 * s)); parts.append(box('kblade', (.022 * s, .008 * s, .105 * s), (.018 * s, 0, -.145 * s), steel, bevel=.002))
-    parts += [box('ktooth', (.016 * s, .008 * s, .012 * s), (.034 * s, 0, z * s), steel, bevel=.001) for z in (-.135, -.165, -.185)]
-    parts.append(tube('kchain', [(-.020 * s, 0, -.020 * s), (-.075 * s, 0, -.085 * s)], .004 * s, steel)); parts.append(loaf((-.085 * s, 0, -.110 * s), .34 * s, 0))
+    """The van key: gold, with a paper tag that says VAN; origin at the ring."""
+    gold = mat('kgold', C('f0b32e'), .28, .03, 4, 0, metal=1); card = glow('ktag', (.90, .84, .66), .8)
+    g = link(bpy.data.objects.new('keys', None)); parts = [tube('kring', [(.030 * s * math.cos(a), 0, .030 * s * math.sin(a)) for a in (i * math.pi / 12 for i in range(25))], .007 * s, gold)]
+    parts.append(box('khead', (.068 * s, .024 * s, .075 * s), (.0, 0, -.062 * s), gold, bevel=.022 * s)); parts.append(box('kblade', (.022 * s, .010 * s, .105 * s), (.0, 0, -.148 * s), gold, bevel=.002))
+    parts += [box('ktooth', (.020 * s, .010 * s, .014 * s), (.019 * s, 0, z * s), gold, bevel=.001) for z in (-.135, -.165, -.188)]
+    parts.append(tube('kstring', [(-.022 * s, 0, -.020 * s), (-.075 * s, 0, -.062 * s)], .003 * s, gold))
+    parts.append(box('ktagc', (.085 * s, .006 * s, .050 * s), (-.092 * s, -.004 * s, -.085 * s), card, bevel=.006 * s))
+    parts.append(text('VAN', .032 * s, (-.092 * s, -.010 * s, -.085 * s), mat('ktagink', (.004, .004, .004), .9, 0, 1, 0)))
     for o in parts: o.parent = g
     return g
 

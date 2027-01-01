@@ -1,10 +1,10 @@
 """TWO BROTHERS. The same envelope of money: one buys a red car to be seen in, one an old bread van that works.
-Moving so far: shots 1, 2, 4 and 11 (the test clip). The others still hold one pose.
+Moving so far: shots 1, 2, 4 and 11 a-c (the test clip). The others still hold one pose.
 World: the camera looks towards +Y, so yaw DOWN = facing the camera. Vehicles point to +X unless turned."""
 from porchlight import act, H, hand, UP, DOWN
 from town import *
 
-LEN = [('s01t', 75), ('s01b', 75), ('s02t', 75), ('s02b', 75), ('s03', 90), ('s04', 90), ('s05', 90), ('s06', 75), ('s07t', 90), ('s07b', 90), ('s08', 90), ('s09', 75), ('s10', 90), ('s11', 120), ('s12', 105)]
+LEN = [('s01', 135), ('s02t', 75), ('s02b', 75), ('s03', 90), ('s04', 90), ('s05', 90), ('s06', 75), ('s07t', 90), ('s07b', 90), ('s08', 90), ('s09', 75), ('s10', 90), ('s11', 90), ('s11b', 54), ('s11c', 66), ('s12', 105)]
 SHOTS, _a = [], 0
 for _n, _l in LEN: SHOTS.append((_n, _a, _a + _l)); _a += _l
 CAST = {}
@@ -86,28 +86,27 @@ def smoke(at, count=26, seed=2, col=(.010, .009, .009), r=.09, rise=(-.55, .10, 
         o = ball('sm', r * (.5 + 1.8 * u), tuple(p), m); o.visible_shadow = False
 
 
-# ------------------------------------------------------------------ 1: the same money, two things to buy
-def gift(n, k, vehicle, rl):
-    half(); street(sky=(.030, .040, .11), low=(.30, .17, .12), lamps=((-4.0, 4.6), (4.6, 4.6)), seed=8, lit=.3)
-    if vehicle == 'car': place('car', convertible, (.95, 2.3, 0), math.radians(198))
-    else: place('van', lambda: bread_van(sign=True), (1.05, 2.6, 0), math.radians(196))
-    price_card((.92, .55, .92))
-    dad = who('dad', 'dad' if k == 'max' else 'dad2'); b = who(k)
-    D, E, S = (-.90, -.13, 1.08), (-.62, -.10, 1.16), (-.38, -.14, 1.09)
-    at = lambda f: V(track([(4, D), (30, E), (40, E), (60, S)], f))
-    dx, dy, dyaw = -1.22, -.05, math.radians(-8); bx, by, byaw = -.06, -.05, math.radians(212)
-    dh = lambda f: at(f) + V((-.21, .02, -.05)); br = lambda f: at(f) + V((.21, .02, -.06)); bl = lambda f: at(f) + V((.10, -.07, -.15))
-    grab = lambda f: track([(10, 0), (29, 1)], f)
-    act(dad, n, lambda f: stand(dx, dy, 0, dyaw, lean=track([(4, .03), (30, .10), (40, .10), (56, .02)], f), head=(track([(30, .10), (52, -.06), (62, .12)], f), .15, 0), hands={'L': (*dh(f), track([(40, 1), (58, 0)], f))}, elbow={'L': .2}), V((-.4, -2.2, 2.2)), k=2.2)
-    act(b, n, lambda f: stand(bx, by, 0, byaw, lean=track([(10, -.01), (30, .08), (60, -.04)], f), hip=track([(56, .012), (63, .05), (70, .0)], f), head=(track([(0, .10), (26, .28), (56, .32), (70, .14)], f), .10, 0), hands={'R': (*br(f), grab(f)), 'L': (*bl(f), grab(f))}, elbow={'R': .2, 'L': .5}), V((.6, -2.4, 2.2)), k=2.2)
-    near(dad, 'L', dh, range(1, 41)); near(b, 'R', br, range(30, n + 1)); near(b, 'L', bl, range(30, n + 1))
-    put(envelope(1.3), at, n)
-    key_light((-2.2, -3.2, 2.6), 120); fill_light((3.0, -2.0, 2.0), 90); lamp('rim', (1.0, 1.0, 2.6), 90, (1, .60, .28), .3)
-    camera([(0, (-.05, -5.6, 1.38), (-.12, 0, 1.12), rl), (n, (-.05, -5.3, 1.38), (-.12, 0, 1.12), rl)], n, 4.5); finish(.3, .35)
-
-
-def s01t(n): gift(n, 'max', 'car', 62)
-def s01b(n): gift(n, 'ben', 'van', 62)
+# ------------------------------------------------------------------ 1: one father, the same money to both sons, two things to buy
+def s01(n):
+    street(sky=(.030, .040, .11), low=(.30, .17, .12), lamps=((-4.0, 4.6), (4.6, 4.6)), seed=8, lit=.3)
+    place('car', convertible, (-1.75, 2.7, 0), math.radians(198)); place('van', lambda: bread_van(sign=True), (2.05, 3.0, 0), math.radians(-16))
+    price_card((-.98, 1.35, .62), w=.80); price_card((.98, 1.35, .62), w=.80)
+    dad = who('dad'); m = who('max'); b = who('ben'); L = V((-.4, -2.4, 2.3))
+    ends = {'max': (-1, V((-.40, -.20, 1.16)), V((-.70, -.24, 1.10))), 'ben': (1, V((.40, -.20, 1.16)), V((.70, -.24, 1.10)))}
+    where = {k: (lambda f, E=E, S=S: V(track([(0, tuple(E)), (62, tuple(E)), (82, tuple(S))], f))) for k, (_, E, S) in ends.items()}
+    give = {k: (lambda f, k=k, q=q: where[k](f) + V((-q * .17, .01, -.04))) for k, (q, _, _) in ends.items()}
+    act(dad, n, lambda f: stand(0, .02, 0, DOWN, wide=.07, lean=track([(0, .04), (40, .07), (80, .02)], f), head=(track([(0, .10), (58, .10), (80, .02)], f), track([(0, 0), (12, .35), (34, -.35), (56, 0)], f), 0), hands={'R': (*give['max'](f), track([(58, 1), (78, 0)], f)), 'L': (*give['ben'](f), track([(58, 1), (78, 0)], f))}, elbow={'L': .7, 'R': .7}), L, k=2.2)
+    for p, k, yaw in ((m, 'max', math.radians(-24)), (b, 'ben', math.radians(204))):
+        q = ends[k][0]; x = .98 * q; grab = lambda f: track([(34, 0), (54, 1)], f)
+        outer = lambda f, k=k, q=q: where[k](f) + V((q * .17, .01, -.05))
+        low = lambda f, k=k, q=q: where[k](f) + V((q * .08, -.08, -.14))
+        a, c = ('L', 'R') if q < 0 else ('R', 'L')
+        act(p, n, lambda f, x=x, q=q, yaw=yaw, outer=outer, low=low, a=a, c=c, grab=grab: stand(x, -.04, 0, yaw, lean=track([(34, -.01), (54, .07), (90, -.04)], f), hip=track([(80, .012), (88, .055), (96, .0)], f), twist=track([(96, 0), (118, -q * .55)], f), head=(track([(0, .16), (54, .28), (84, .28), (110, -.06)], f), track([(96, 0), (118, -q * 1.35)], f), 0), hands={a: (*low(f), grab(f)), c: (*outer(f), grab(f))}, elbow={a: .5, c: .2}), L, k=2.2)
+        near(p, c, outer, range(56, n + 1))
+    near(dad, 'R', give['max'], range(1, 59)); near(dad, 'L', give['ben'], range(1, 59))
+    for k in ('max', 'ben'): put(envelope(1.1), where[k], n)
+    key_light((-2.2, -3.6, 2.8), 150); fill_light((3.2, -2.4, 2.2), 100); lamp('rim', (1.2, 1.0, 2.8), 90, (1, .60, .28), .3)
+    camera([(0, (0, -7.9, 1.72), (0, 0, 1.55), 58), (n, (0, -7.3, 1.66), (0, 0, 1.48), 58)], n, 4.0); finish(.3, .35)
 
 
 # ------------------------------------------------------------------ 2: each drives away
@@ -275,20 +274,40 @@ def s10(n):   # outside in the cold, looking in
     camera([(0, (-.85, -5.2, 1.75), (-.30, 1.2, 1.45), 46), (n, (-.75, -4.5, 1.70), (-.30, 1.3, 1.45), 46)], n, 2.4); finish(.45, .35)
 
 
-def s11(n):   # the keys
+def key_scene(n, t0, cam):
+    """One action over three camera set-ups; T = time in the whole action, f = frame of this shot."""
     street(sky=(.010, .018, .055), low=(.10, .09, .15), back=8.5, lamps=((-4.0, 1.4),), seed=29, lit=.12)
-    bakery(-.6, 3.9); place('van', lambda: bread_van(sign=True), (.62, 1.75, 0), 0)
-    b = who('ben'); m = who('max'); E = V((.00, -.20, 1.36)); L = V((-.6, -2.4, 2.4))
-    yb = math.radians(-20); D = 1.10; w = Walk([(-.62 - D * math.cos(yb), .02 - D * math.sin(yb)), (-.62, .02)], [(-6, 0), (38, D), (n + 2, D)], .36, wide=.06, lift=.06)
-    bh = E + V((-.07, -.02, .07)); offer = lambda f: track([(36, 0), (56, 1)], f) * track([(98, 1), (112, 0)], f)
-    act(b, n, lambda f: (lambda P: {**P, 'lean': P['lean'] + track([(36, 0), (58, .08), (98, .08), (112, .02)], f), 'head': (track([(38, 0), (60, -.02), (100, -.10)], f), -.1, 0), 'hands': {'L': (*bh, offer(f))}, 'elbow': {'L': .2}})(w(f, .015, .04, .35)), L, k=2.5)
-    ym = math.radians(200); mh = E + V((.11, -.02, -.11)); take = lambda f: V(track([(92, tuple(mh)), (102, tuple(mh)), (n, (.34, -.16, 1.20))], f))
-    act(m, n, lambda f: stand(.60, -.06, 0, ym, lean=track([(56, .04), (78, .07), (108, -.01)], f), round=track([(50, .32), (70, .20), (110, .10)], f), head=(track([(40, .40), (60, .05), (70, -.04), (80, .16), (96, .12), (112, .30)], f), track([(40, .25), (60, .05)], f), 0), hands={'R': (*take(f), track([(70, 0), (91, 1)], f)), 'L': pt(.60, -.06, ym, .06, .20, .80)}), L, k=2.5)
-    near(b, 'L', lambda f: bh, range(58, 97)); near(m, 'R', take, range(93, n + 1))
-    T = 95; end = E + V((0, -.03, .02)); ha = hand(b, 'L'); hm = hand(m, 'R'); oa, om = end - ha(T), end - hm(T)
-    put(keys(2.3), lambda f: ha(f) + V((0, -.03, -.01)).lerp(oa, offer(min(f, T))) if f < T else hm(f) + om, n)
-    key_light((-2.4, -3.4, 2.6), 110); fill_light((3.4, -2.4, 2.2), 70); lamp('keyglint', (-.1, -.9, 1.7), 22, (1, .78, .45), .1)
-    camera([(0, (.05, -5.6, 1.50), (.02, -.1, 1.28), 62), (n, (.03, -4.9, 1.46), (.02, -.1, 1.28), 62)], n, 2.8); finish(.45, .35)
+    bakery(-.6, 3.9); place('van', lambda: bread_van(sign=True), (1.45, 1.75, 0), 0)
+    b = who('ben'); m = who('max'); K = V((-.02, -.22, 1.40)); L = V((-.6, -2.4, 2.4))
+    yb = math.radians(-20); D = 1.05; bx = -.54
+    w = Walk([(bx - D * math.cos(yb), .02 - D * math.sin(yb)), (bx, .02)], [(-6, 0), (36, D), (270, D)], .36, wide=.06, lift=.06)
+    def ben_hand(T):   # walks in with the key up, holds it out, lets go, then shows the van
+        P = w(T); x, y = P['pos'][0], P['pos'][1]; carry = V(pt(x, y, yb, .30, .10, 1.30)); hold = K + V((-.03, 0, .02)); away = V((-.34, -.14, 1.36)); show = V((-.16, .30, 1.34))
+        return V(tuple(carry.lerp(hold, track([(34, 0), (54, 1)], T)))) if T <= 112 else V(track([(112, tuple(hold)), (128, tuple(away)), (152, tuple(away)), (174, tuple(show))], T))
+    mpalm = K + V((.04, -.02, -.26))
+    max_hand = lambda T: V(track([(96, tuple(mpalm)), (142, tuple(mpalm)), (166, (.30, -.30, 1.22))], T))
+    act(b, n, lambda f: (lambda P, T: {**P, 'lean': P['lean'] + track([(34, 0), (56, .07), (118, .07), (132, .0)], T), 'head': (track([(30, -.02), (100, .08), (140, -.05)], T), track([(150, -.1), (176, .5), (196, -.1)], T), 0), 'hands': {'L': (*ben_hand(T), 1)}, 'elbow': {'L': .25}})(w(f + t0, .015, .04, .35), f + t0), L, k=2.5)
+    ym = math.radians(200)
+    act(m, n, lambda f: (lambda T: stand(.54, -.06, 0, ym, lean=track([(44, .04), (100, .07), (150, -.02)], T), round=track([(40, .32), (66, .16), (170, .08)], T), head=(track([(34, .40), (54, .06), (96, .22), (166, .30), (184, -.04)], T), track([(30, .25), (52, .05), (178, .05), (196, -1.1)], T), 0), hands={'R': (*max_hand(T), track([(90, 0), (106, 1)], T)), 'L': pt(.54, -.06, ym, .06, .20, .80)}))(f + t0), L, k=2.5)
+    bh = hand(b, 'L'); mh = hand(m, 'R'); ring = lambda f: bh(f) + V((.03, -.03, -.01))
+    def key_at(f):   # in Ben's hand, then it drops into Max's and stays there
+        T = f + t0; k = ease((T - 114) / 5); sway = V((.012 * math.sin(T * .22) * (54 < T < 100), 0, 0))
+        return (ring(f) + sway).lerp(mh(f) + V((-.02, -.04, .17)), k)
+    put(keys(2.6), key_at, n)
+    key_light((-2.4, -3.4, 2.6), 110); fill_light((3.4, -2.4, 2.2), 70); lamp('keyglint', (-.1, -.9, 1.7), 30, (1, .78, .45), .1)
+    cam(n); finish(.45, .35)
+
+
+def s11(n):   # Ben comes with the key and holds it out
+    key_scene(n, 0, lambda n: camera([(0, (.0, -5.7, 1.50), (.0, -.1, 1.26), 62), (n, (.0, -4.9, 1.46), (.0, -.1, 1.28), 62)], n, 2.8))
+
+
+def s11b(n):   # close: the key drops into Max's hand
+    key_scene(n, 90, lambda n: camera([(0, (.02, -2.75, 1.34), (.01, -.22, 1.18), 62), (n, (.02, -2.5, 1.32), (.01, -.22, 1.17), 62)], n, 2.2))
+
+
+def s11c(n):   # it is his now; Ben shows him the van
+    key_scene(n, 144, lambda n: camera([(0, (.05, -4.9, 1.46), (.04, -.1, 1.28), 62), (n, (.10, -5.3, 1.48), (.10, -.1, 1.28), 62)], n, 2.8))
 
 
 # ------------------------------------------------------------------ 12: the next first loaf
