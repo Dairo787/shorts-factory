@@ -1,0 +1,11 @@
+A rock full of open holes should soak up water and sink. Some float across an ocean instead.
+
+Sources:
+Fauria, K. E., Manga, M. & Wei, Z., "Trapped bubbles keep pumice afloat and gas diffusion makes pumice sink", Earth and Planetary Science Letters 460, 50-59 (2017) (pumice floats months to years; pores connected and water wets the glass; X-ray microtomography shows water trapping gas; surface tension holds it; gas diffusion makes pumice sink; larger pumice floats longer; porosity typically 50-90 %; glass 2.4 g/cm3): https://www.osti.gov/servlets/purl/1479300
+UC Berkeley Research / Berkeley Lab, "How X-rays helped to solve mystery of floating rocks" (23 May 2017) (pores "more like an uncorked bottle"; surface tension acts like a thin skin and keeps the bubbles locked in): https://vcresearch.berkeley.edu/news/how-x-rays-helped-solve-mystery-floating-rocks
+Jutzeler, M. et al., "On the fate of pumice rafts formed during the 2012 Havre submarine eruption", Nature Communications 5, 3660 (2014) (initial raft 400 km2; more than 550,000 km2 of ocean reached in 3 months; strandings on the Great Barrier Reef about 440 days after the eruption): https://pmc.ncbi.nlm.nih.gov/articles/PMC3997806
+Carey, R. et al., "The largest deep-ocean silicic volcanic eruption of the past century", Science Advances 4, e1701121 (2018) (2012 Havre eruption, vents 900-1,220 m deep; 400 km2 raft about a day after it first appeared): https://pmc.ncbi.nlm.nih.gov/articles/PMC5762192
+USGS Volcano Hazards Program, "Volcanic Ash: Density & Hardness" (pumice 700-1,200 kg/m3; volcanic glass 2,350-2,450 kg/m3): https://volcanoes.usgs.gov/volcanic_ash/density_hardness.html
+USGS Volcano Hazards Program glossary, "Pumice" (magma frothed up by escaping gases; typically light enough to float): https://volcanoes.usgs.gov/vsc/glossary/pumice.html
+USGS Water Science School, "Water Density" (about 1 g/cm3): https://www.usgs.gov/water-science-school/science/water-density
+Derived: glass 2,350 kg/m3 ÷ water 1,000 kg/m3 = 2.35, so "more than twice as dense". The map's dashed area is drawn to true scale (about 20,800 px² at 5.14 km per px ≈ 550,000 km²); the drift path is schematic.

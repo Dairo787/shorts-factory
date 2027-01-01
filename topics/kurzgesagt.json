@@ -792,7 +792,7 @@
    "idea": "Use a calm, clinical countdown to show what blood pressure and oxygen delivery do second by second. The payoff is a sharp understanding of why blood matters more than people intuitively think.",
    "hook": "What if all your blood vanished?",
    "subarea": "Human body / what-if at scale",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -805,6 +805,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2027-01-01T15:04:58+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T15:05:03+00:00",
+     "status": "rejected",
+     "note": "death-countdown what-if: second-by-second bleed-out timeline not sourceable, near gore (channel rule), overlaps blood-full-loop"
     }
    ]
   },
@@ -814,7 +824,7 @@
    "idea": "Show pumice and other low-density rocks beside ordinary stone and water. The payoff is the surprising geology lesson that “rock” does not always mean “heavy enough to sink.”",
    "hook": "How can a rock float?",
    "subarea": "Earth / unexpected discovery",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -827,6 +837,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2027-01-01T15:05:03+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T15:25:21+00:00",
+     "status": "in_production",
+     "note": "video rocks-that-float"
     }
    ]
   },
