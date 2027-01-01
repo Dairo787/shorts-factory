@@ -39,16 +39,16 @@
   shot(0, L(1), [[0, 540, 760, .98], [at('who') + .1, 560, 745, 1.04], [at('saturday') + .15, 532, 720, 1.07], [at('hand') - .05, 540, 790, .97], [at('up') + .2, 534, 720, 1.06], [L(1) + .2, 534, 700, 1.08]], (c, t, far) => {
     const up = out(ramp(t, at('hand') + .02, .38)), got = ramp(t, at('first') + .05, .28), ask = clamp(.45 + .55 * pulse(t, .1, .8) + pulse(t, at('saturday'), .9)) * (1 - got * .6);
     officeBack(c, t, { ask, q: ramp(t, .02, .25) * (1 - ramp(t, at('first') - .05, .15)), sat: [got, 0, 0] });
-    price(c, 838, 832, 200, OLD, { lit: .6, y0: 730 }); manager(c, 300, .8 + .2 * ramp(t, 0, .3) - .2 * pulse(t, at('asks'), .4) - .2 * pulse(t, at('saturday') - .1, .4));
+    price(c, 838, 832, 200, OLD, { lit: .7, y0: 730 }); text(c, 838, 906, 'YOUR HOUR', 30, .7); manager(c, 300, .8 + .2 * ramp(t, 0, .3) - .2 * pulse(t, at('asks'), .4) - .2 * pulse(t, at('saturday') - .1, .4));
     const duckL = ramp(t, at('who'), .5), duck = ramp(t, at('cover') + .1, .5);   // nobody else wants it: they sink out of sight, one after the other
-    fig(c, 110, F + 20, 430, { lit: .32, squash: lerp(1, .84, duckL), lean: -.09 * duckL }); fig(c, 960, F + 20, 430, { lit: .32, squash: lerp(1, .84, duck), lean: .09 * duck });
+    fig(c, 110, F + 20 + 84 * duckL, 430, { lit: .32, lean: -.05 * duckL }); fig(c, 960, F + 20 + 84 * duck, 430, { lit: .32, lean: .05 * duck });
     const h = mix([.16, .1], [.14, -.72], up); fig(c, 560, F + 20, 450, { lit: 1, squash: 1 + .04 * pulse(t, at('hand') + .05, .5), armR: up > 0 ? h : null });
-    if (up > .5) { const [hx, hy] = hand(560, F + 20, 450, 1, h), k = ramp(t, at('up') - .05, .6); sparks(c, hx, hy, k, 9, 120); glow(c, hx, hy, 110, .35 * up); }
+    if (up > .5) { const [hx, hy] = hand(560, F + 20, 450, 1, h), k = ramp(t, at('up') - .05, .6); sparks(c, hx, hy, k, 9, 78); glow(c, hx, hy, 110, .35 * up); }
   });
 
   // S2: "Working more hours is the only raise you know how to give yourself."  Each block the manager slides in lifts you; pay climbs.
   const H2 = ['more', 'hours', 'only', 'raise', 'give'].map(w => at(w) - .22);
-  shot(L(1) - .12, L(2), [[L(1) - .12, 500, 930, 1.3], [at('raise') - .2, 520, 790, 1.02], [L(2), 540, 740, .9]], (c, t, far) => {
+  shot(L(1) - .12, L(2), [[L(1) - .12, 530, 930, 1.12], [at('raise') - .2, 520, 790, 1.02], [L(2), 540, 740, .9]], (c, t, far) => {
     far(.35, c => { for (let i = 0; i < 9; i++) { rect(c, -260 + i * 200, -200, 150, 1400, .1, { fill: null, lw: 2 }); } });
     for (let i = 0; i < 12; i++) { const y = F - i * 150; seg(c, [[150, y], [i % 2 ? 182 : 205, y]], .35, 4); } seg(c, [[150, -300], [150, F]], .35, 4);
     text(c, 130, 250, 'PAY', 40, .6, { align: 'left' });
@@ -93,7 +93,7 @@
     const g = ease(ramp(t, rentUp, .4)), car = ease(ramp(t, carIn, .42)), hs = lerp(140, lerp(200, 176, car), g), hx = LX - lerp(0, 98, car), hb = LY + D;
     c.save(); line(c, 1, 5); c.fillStyle = '#0d0d0d'; path(c, [[hx - hs / 2, hb], [hx - hs / 2, hb - hs * .6], [hx, hb - hs], [hx + hs / 2, hb - hs * .6], [hx + hs / 2, hb]], true); c.fill(); c.stroke(); c.restore();
     rect(c, hx - hs * .1, hb - hs * .28, hs * .2, hs * .28, .9, { r: 2 }); text(c, hx, hb - hs * .46, 'RENT', hs * .2, 1);
-    if (g > 0) { const k = pulse(t, rentUp, 1.1); if (k > 0) { seg(c, [[hx + hs * .75, hb - hs * .5], [hx + hs * .75, hb - hs * 1.15]], k, 10); seg(c, [[hx + hs * .75 - 24, hb - hs * 1.15 + 26], [hx + hs * .75, hb - hs * 1.15], [hx + hs * .75 + 24, hb - hs * 1.15 + 26]], k, 10); } }
+    if (g > 0) { const k = pulse(t, rentUp, 1.1); if (k > 0) { text(c, hx + hs * .78, hb - hs * .8, '+$', 84, k); } }
     if (car > 0) { const cx = LX + 102, cy = hb - 4 - (1 - car) * 700, flat = ramp(t, carIn + .35, .2); c.save(); line(c, 1, 5); c.fillStyle = '#0d0d0d'; path(c, [[cx - 90, cy - 18], [cx - 90, cy - 46], [cx - 52, cy - 52], [cx - 34, cy - 88], [cx + 30, cy - 88], [cx + 52, cy - 52], [cx + 88, cy - 44], [cx + 88, cy - 18]], true); c.fill(); c.stroke(); c.restore(); seg(c, [[cx - 52, cy - 52], [cx + 52, cy - 52]], 1, 4); seg(c, [[cx, cy - 86], [cx, cy - 52]], 1, 4); disc(c, cx - 52, cy - 18, 18, '#0a0a0a', 1, 6);   // one tyre goes flat
       const wx = cx + 52, wy = cy - 18; put(c, wx, cy, c => { disc(c, 0, -18, 18, '#0a0a0a', 1, 6); }, { sx: 1 + .35 * flat, sy: 1 - .45 * flat });
       const k = ramp(t, at('tires') - .1, .5); if (k > 0) { G.ring(c, wx, wy, k, 90); } const bang = pulse(t, at('tires') - .05, 1.1); if (bang > 0) plate(c, cx + 14, cy - 156, 'FLAT TIRE', clamp(bang * 2), { size: 38, r: 0 }); }
@@ -102,9 +102,9 @@
     const YX = 650, YS = 320;
     [[satIn, 'SAT', -44, 210], [sunIn, 'SUN', 44, 210]].forEach(([ti, nm, ox, oy], i) => {
       const grab = ramp(t, ti - .75, .3), fly = ease(ramp(t, ti - .22, .36)); if (grab <= 0) return;
-      const held = [YX, F - YS * 1.2], end = [RX + ox, PY - oy], p = mix(held, end, fly); hour(c, p[0], p[1] - Math.sin(fly * Math.PI) * 60, 104, { lit: 1, label: nm, a: grab, r: (1 - fly) * -.08 }); });
+      const held = [YX, F - YS * 1.2], end = [RX + ox, PY - oy], p = mix(held, end, fly); hour(c, p[0], p[1] - Math.sin(fly * Math.PI) * 60, lerp(132, 104, fly), { lit: 1, label: nm, a: grab, r: (1 - fly) * -.08 }); });
     const hold = Math.max(ramp(t, satIn - .8, .25) * (1 - ramp(t, satIn + .05, .3)), ramp(t, sunIn - .8, .25) * (1 - ramp(t, sunIn + .05, .3)));
-    fig(c, YX, F, YS, { lit: 1, lean: .1 * Math.max(pulse(t, satIn - .3, .5), pulse(t, sunIn - .3, .5)), armL: hold > .02 ? mix([-.1, .1], [.02, -.58], hold) : null, armR: hold > .02 ? mix([.1, .1], [.06, -.58], hold) : null });
+    fig(c, YX, F, YS, { lit: 1, lean: .1 * Math.max(pulse(t, satIn - .3, .5), pulse(t, sunIn - .3, .5)), armL: hold > .02 ? mix([-.1, .1], [-.05, -.6], hold) : null, armR: hold > .02 ? mix([.1, .1], [.05, -.6], hold) : null });
   }, { arrive: 'right' });
 
   // ---------- the hour shop: 7 x 24 shelves = the real 168 hours of a week ----------
@@ -142,7 +142,7 @@
     const Y = [230, 440], M = [850, 440], hy = F - 300, lh = lerp(.24, .5, act ? pulse(cur, 0, .55) : 0);
     fig(c, M[0], F, M[1], { lit: .58, tie: true, armL: [-lerp(.22, .46, act ? pulse(cur, .25, .7) : 0), .02] }); fig(c, Y[0], F, Y[1], { lit: 1, lean: .03, armR: [lh, .02] });
     rect(c, 360, F - 200, 360, 200, .8, { r: 8 }); rect(c, 340, F - 222, 400, 26, .9, { r: 6 });
-    const bx = act ? lerp(430, 655, pass) : 430; if (act && pay > 0 && pay < 1) coin(c, lerp(650, 430, pay), F - 290 - Math.sin(pay * Math.PI) * 90, 54, { txt: '$20' });
+    const bx = act ? lerp(430, 655, pass) : 430; if (act && pay > 0 && pay < 1) coin(c, lerp(650, 430, pay), F - 284 - Math.sin(pay * Math.PI) * 14, 50, { txt: '$20' });
     hour(c, bx, F - 284, 118, { lit: 1, a: act ? 1 - clamp(pay * 3) : 1 }); if (pay > .55) hour(c, 430, F - 284, 118, { lit: 1, a: (pay - .55) / .45 }); if (t > sells[0] + .6) coin(c, 470, F - 98, 56, { txt: '$20' }); if (t > sells[1] + .6) coin(c, 610, F - 98, 56, { txt: '$20' });
     price(c, 540, F - 470, 270, OLD, { lit: .95, webA: 1, y0: 740 });
   }, { arrive: 'down', d: .32 });
@@ -171,8 +171,8 @@
     fig(c, cx + 265, F, 420, { lit: .55, tie: true, armL: [-.22, .06], armR: [-.3, .1], lean: .06 });
     seg(c, [[cx + 150, F - 210], [cx + 205, F - 300], [cx + 215, F - 200]], .8, 8); rect(c, cx - 190, F - 230, 340, 160, .8, { r: 10, lw: 6 }); text(c, cx - 20, F - 150, 'SOLD', 66, .95); for (const w of [-130, 90]) disc(c, cx + w, F - 34, 32, '#0a0a0a', .8, 7);
     const slots = [[-140, 0], [-30, 0], [80, 0], [-85, 1], [25, 1]]; slots.forEach(([x, r]) => { hour(c, cx + x, F - 288 - r * 108, 102, { lit: .62 }); });
-    const S = 440, X = 210, from = [cx - 30, F - 504], to = [X + 5, F - S * 1.2], p = mix(from, to, back_), bs = lerp(102, 156, back_);
-    const reach = ramp(t, T8 - .1, .35), ht = [(p[0] - lerp(50, -62, back_) - X) / S - .16, (p[1] + lerp(20, 70, back_) - (F - S * .45)) / S]; fig(c, X, F, S, { lit: 1, lean: lerp(.1, 0, back_) * reach, armR: mix([.14, .2], ht, reach), armL: back_ > .05 ? mix([-.1, .1], [(to[0] - 62 - X) / S + .16, ht[1]], back_) : null }); hour(c, p[0], p[1] - 40 * pulse(t, TK, .4) * (1 - back_), bs, { lit: 1, r: -.25 * Math.sin(back_ * Math.PI) });
+    const S = 440, X = 210, from = [cx - 30, F - 504], to = [X + 5, F - S * 1.2], p = mix(from, to, back_), bs = lerp(102, 176, back_);
+    const reach = ramp(t, T8 - .1, .35), ht = [(p[0] - lerp(50, -98, back_) - X) / S - .16, (p[1] + lerp(20, 70, back_) - (F - S * .45)) / S]; fig(c, X, F, S, { lit: 1, lean: lerp(.1, 0, back_) * reach, armR: mix([.14, .2], ht, reach), armL: back_ > .05 ? mix([-.1, .1], [(to[0] - 98 - X) / S + .16, ht[1]], back_) : null }); hour(c, p[0], p[1] - 40 * pulse(t, TK, .4) * (1 - back_), bs, { lit: 1, r: -.25 * Math.sin(back_ * Math.PI) });
     const k = ramp(t, at('back') - .05, .55); sparks(c, to[0], to[1], k, 12, 210); glow(c, to[0], to[1], 260, .35 * back_);
   }, { arrive: 'left' });
 
@@ -182,13 +182,13 @@
   const cross = (c, x, y, k) => { if (k > 0) G.cross(c, x, y, 34, k, 1); };
   // S9: "Spend it on the one skill nobody else at work does well."
   const T9 = L(9), fails = [at('nobody'), at('else'), at('work', 1)];
-  shot(T9, L(10), [[T9, 596, 780, .9], [at('skill') + .1, 650, 750, .96], [at('nobody'), 596, 780, .89], [L(10), 596, 760, .88]], (c, t, far) => {
+  shot(T9, L(10), [[T9, 596, 780, .9], [at('skill') + .1, 604, 750, .91], [at('nobody'), 596, 780, .89], [L(10), 596, 760, .88]], (c, t, far) => {
     far(.35, c => { for (let i = 0; i < 10; i++) seg(c, [[-200 + i * 190, -100], [-200 + i * 190, F]], .08, 2); win(c, 60, 380, 300, 300, { p: .4, kind: 'sun', day: .5, lit: .28 }); });
     rect(c, 560, 250, 440, 104, .9, { r: 12 }); seg(c, [[620, -200], [620, 250]], .4, 4); seg(c, [[940, -200], [940, 250]], .4, 4); text(c, 780, 302, 'BROKEN LAMP', 54, 1);
     rect(c, 600, F - 170, 360, 170, .8, { r: 10, lw: 5 }); bulb(c, 780, F - 170, 430, 0, { lit: .85 });
     rect(c, 660, F - 130, 130, 92, .6, { r: 6, lw: 3 }); wires(c, 690, F - 84, 900, F - 60, 0, .7); sparks(c, 800, F - 90, ramp(t, at('skill') - .1, .45), 9, 130);
     [[100, 370], [290, 400], [480, 370]].forEach(([x, s], i) => { const k = ramp(t, fails[i] - .1, .3); fig(c, x, F, s, { lit: .5, armL: k > 0 ? mix([-.05, .1], [-.15, -.14], out(k)) : null, armR: k > 0 ? mix([.05, .1], [.15, -.14], out(k)) : null, squash: 1 - .04 * pulse(t, fails[i] - .1, .35) }); cross(c, x, F - s - 70, k); });
-    const walk = ease(ramp(t, T9 - .1, .8)), x = lerp(1330, 1085, walk) - 20 * ramp(t, at('does') - .1, .4), hop = Math.abs(Math.sin(walk * Math.PI * 2)) * 30 * (walk < 1 ? 1 : 0), s = 420; fig(c, x, F - hop, s, { lit: 1, lean: -.05, armL: [-.06, .1], armR: [.06, .1] }); hour(c, x, F - hop - 150, 124, { lit: 1 });
+    const walk = ease(ramp(t, T9 - .3, .75)), x = lerp(1330, 1085, walk) - 20 * ramp(t, at('does') - .1, .4), hop = Math.abs(Math.sin(walk * Math.PI * 2)) * 30 * (walk < 1 ? 1 : 0), s = 420; fig(c, x, F - hop, s, { lit: 1, lean: -.05, armL: [-.06, .1], armR: [.06, .1] }); hour(c, x, F - hop - 150, 124, { lit: 1 });
   }, { arrive: 'right' });
 
   // S10: "Practice it tonight."  One lit window in a dark building.
@@ -204,7 +204,7 @@
   }, { arrive: 'down', d: .32 });
 
   // S11-S13: your table at home. Night one: a knot, a bang. Night two: a weak light. Then: full light, and the price moves.
-  const T11 = L(11), T13 = L(13), bang = at('badly') + .28, weak = at('little') - .05, full = at('good', 1) - .05, roll = at('worth') - .1;
+  const T11 = L(11), T13 = L(13), bang = at('badly') + .28, weak = at('little') - .05, full = at('so') - .02, roll = at('worth') - .1;
   function table(c, t, k, tidy, o = {}) {
     for (let i = 0; i < 8; i++) seg(c, [[-120 + i * 190, -300], [-120 + i * 190, F]], .07 + .1 * k, 2);
     win(c, 660, 380, 330, 380, { p: o.p ?? .55, kind: o.kind || 'moon', day: o.day || 0, lit: .45, seed: 3 });
@@ -214,7 +214,7 @@
   shot(T11, T13 - .02, [[T11, 530, 800, 1.02], [bang + .1, 530, 830, 1.08], [T11 + 1.3, 530, 790, 1], [at('tomorrow') + .5, 540, 780, 1], [T13, 550, 830, 1.1]], (c, t) => {
     const u = clamp((t - (L(12) - .1)) / .95), turn = u > 0 && u < 1, second = u >= .5, w = ramp(t, weak, .25), fl = t > weak && t < weak + .5 && wave(t, 9) < -.2 ? .3 : 1, flash = pulse(t, bang, .16);
     const sky = u <= 0 ? { p: .55 } : u < .3 ? { p: .55 + u * 2 } : u < .7 ? { p: (u - .3) / .4, kind: 'sun', day: Math.sin((u - .3) / .4 * Math.PI) } : { p: lerp(-.05, .5, (u - .7) / .3) };
-    table(c, t, Math.max(flash, .32 * w * fl), second ? lerp(.35, .7, ramp(t, at('tomorrow') + .5, .7)) : 0, { ...sky, broken: !second ? ramp(t, bang, .08) : 0 });
+    table(c, t, Math.max(flash, .13 * w * fl), second ? lerp(.35, .7, ramp(t, at('tomorrow') + .5, .7)) : 0, { ...sky, broken: !second ? ramp(t, bang, .08) : 0 });
     sparks(c, 840, F - 400, ramp(t, bang, .45), 13, 270); smoke(c, 840, F - 470, clamp((t - bang) / 1.5), 1.3);
     const shock = ramp(t, bang, .12) * (1 - ramp(t, L(12) - .15, .3)), work = second ? wave(t, 1.6) * .03 : wave(t, 2.6) * .05, x = 270 - 12 * shock;
     fig(c, x, F - 20, 450, { lit: 1, side: shock < .5, lean: -.1 * shock + .05 * (1 - shock), armR: mix([.5 + work, .0 + work], [.1, -.24], shock), armL: shock < .5 ? [.53 - work, .06 - work] : [-.1, -.24 * shock] });
@@ -222,23 +222,23 @@
   }, { arrive: 'zoom', d: .42, fx: 548, fy: 745 });
 
   // S13: "Get so good at it that your hour is worth more."  At home the lamp works; then you fix the one at work, and the manager lifts your price.
-  const TB = at('that') - .04, fix = TB + .16;
-  shot(T13, TB, [[T13, 550, 830, 1.1], [full + .2, 540, 760, 1], [TB, 540, 740, 1.02]], (c, t) => {
-    const k = lerp(.32, 1, out(ramp(t, full, .2))), up = out(ramp(t, full + .1, .3)); glow(c, 840, F - 410, 1200, .28 * (k - .32));
+  const TB = at('good', 1) + .31, fix = TB + .36;
+  shot(T13, TB, [[T13, 550, 830, 1.1], [full + .15, 540, 760, 1], [TB, 540, 740, 1.02]], (c, t) => {
+    const k = lerp(.13, 1, out(ramp(t, full, .2))), up = out(ramp(t, full + .1, .3)); glow(c, 840, F - 410, 1200, .28 * (k - .13));
     table(c, t, k, 1, { p: .62 }); sparks(c, 840, F - 405, ramp(t, full, .5), 14, 330);
     fig(c, 270, F - 20, 450, { lit: 1, side: up < .4, armR: mix([.5, 0], [.26, -.5], up), armL: up < .4 ? [.53, .06] : mix([-.1, .1], [-.26, -.5], up), squash: 1 + .05 * pulse(t, full + .1, .4) });
-    cal(c, 560, 560, 150, 'NIGHT', String(Math.round(lerp(2, 100, ramp(t, T13 - .05, .75)))), { lit: .8, f: 1 });
+    cal(c, 560, 560, 150, 'NIGHT', String(Math.round(lerp(2, 100, ramp(t, T13 - .25, .45)))), { lit: .8, f: 1 });
   });
-  shot(TB, L(14), [[TB, 596, 780, .9], [roll + .5, 592, 740, .92], [L(14), 592, 735, .93]], (c, t, far) => {
+  shot(TB, L(14), [[TB, 598, 780, .87], [roll + .5, 598, 740, .885], [L(14), 598, 735, .895]], (c, t, far) => {
     const k = out(ramp(t, fix, .18)), up = out(ramp(t, fix + .1, .3)), m = ease(ramp(t, roll, .5)), free = ramp(t, at('hour', 2) - .05, .3);
     far(.35, c => { for (let i = 0; i < 10; i++) seg(c, [[-200 + i * 190, -100], [-200 + i * 190, F]], .08, 2); }); glow(c, 780, F - 390, 1100, .24 * k);
     put(c, 780, 302, c => { rect(c, -220, -52, 440, 104, .9, { r: 12 }); text(c, 0, 0, k > .5 ? 'FIXED' : 'BROKEN LAMP', k > .5 ? 64 : 54, 1); }, { s: 1 + .12 * pulse(t, fix + .05, .35) }); seg(c, [[620, -200], [620, 250]], .4, 4); seg(c, [[940, -200], [940, 250]], .4, 4);
     rect(c, 600, F - 170, 360, 170, .8, { r: 10, lw: 5 }); bulb(c, 780, F - 170, 430, k, { lit: .85 }); rect(c, 660, F - 130, 130, 92, .6, { r: 6, lw: 3 }); wires(c, 690, F - 84, 900, F - 84, k, .8); sparks(c, 780, F - 400, ramp(t, fix, .5), 14, 330);
-    for (const [x, s] of [[100, 370], [290, 400]]) fig(c, x, F, s, { lit: .5, armL: up > 0 ? mix([-.05, .1], [0, -.5], up) : null, armR: up > 0 ? mix([.05, .1], [0, -.5], up) : null });
-    fig(c, 1070, F, 420, { lit: 1, armL: up > 0 ? mix([-.3, .1], [0, -.55], up) : [-.3, .1], armR: up > 0 ? mix([.05, .1], [0, -.55], up) : null, squash: 1 + .05 * pulse(t, fix + .1, .4) });
+    for (const [x, s] of [[100, 370], [290, 400]]) fig(c, x, F, s, { lit: .5, armL: up > 0 ? mix([-.05, .1], [-.09, -.5], up) : null });
+    fig(c, 1070, F, 420, { lit: 1, armL: up > 0 ? mix([-.3, .1], [-.13, -.45], up) : [-.3, .1], armR: up > 0 ? mix([.05, .1], [.09, -.47], up) : null, squash: 1 + .05 * pulse(t, fix + .1, .4) });
     // the manager pushes your price up with the same stick
     const y = lerp(690, 500, m), h = [-.02, lerp(-.3, -.56, m)], [hx, hy] = hand(470, F, 390, 1, h); seg(c, [[hx, hy], [420, y + 92]], .75, 8); fig(c, 470, F, 390, { lit: .62, tie: true, armR: h });
-    price(c, 300, y, 420, '$' + Math.round(lerp(20, 40, m)) + '/HR', { lit: 1, y0: -300, webA: 1 - free, solid: m >= 1 }); sparks(c, 300, y, ramp(t, roll + .45, .6), 14, 250);
+    sparks(c, 300, y, ramp(t, roll + .45, .6), 14, 300); price(c, 300, y, 420, '$' + Math.round(lerp(20, 40, m)) + '/HR', { lit: 1, y0: -300, webA: 1 - free, solid: m >= 1 });
     for (let i = 0; i < 6; i++) { const q = clamp(free * 1.1); if (q > 0 && q < 1) seg(c, [[130 + i * 60, y + 60 + q * q * 260 + i * 7], [154 + i * 60, y + 80 + q * q * 280]], 1 - q, 3); }
   }, { arrive: 'right', d: .3 });
 
@@ -246,7 +246,7 @@
   const T14 = L(14), sam = at('hand', 2) - .25, stay = at('stays') - .05;
   shot(T14, G.dur + 1, [[T14, 540, 740, 1], [at('saturday', 3), 534, 730, 1.06], [sam + .2, 540, 790, .97], [stay + .5, 538, 770, 1.04], [G.dur + .4, 536, 760, 1.07, 'lin']], (c, t) => {
     const s2 = ramp(t, sam + .4, .28), fr = ramp(t, stay + .25, .3), ask = clamp(.35 + pulse(t, T14 + .2, .7) + pulse(t, at('saturday', 3), .9)) * (1 - fr);
-    officeBack(c, t, { ask, q: ramp(t, T14 + .1, .25) * (1 - ramp(t, sam + .3, .15)), sat: [0, s2, 0], free: fr }); price(c, 838, 832, 200 + 20 * pulse(t, at('friday'), .5), NEW, { lit: 1, solid: true, y0: 730 }); manager(c, 300, 1 - .12 * pulse(t, at('saturday', 3) - .1, .4));
+    officeBack(c, t, { ask, q: ramp(t, T14 + .1, .25) * (1 - ramp(t, sam + .3, .15)), sat: [0, s2, 0], free: fr }); price(c, 838, 832, 200 + 20 * pulse(t, at('friday'), .5), NEW, { lit: 1, solid: true, y0: 730 }); text(c, 838, 906, 'YOUR HOUR', 30, .9); manager(c, 300, 1 - .12 * pulse(t, at('saturday', 3) - .1, .4));
     const up = out(ramp(t, sam, .35)); fig(c, 110, F + 20, 430, { lit: .32 }); fig(c, 940, F + 20, 430, { lit: .5, armR: up > 0 ? mix([.05, .1], [.0, -.7], up) : null });
     G.spotlight && R.put(c, 0, 0, c => { const g = c.createLinearGradient(0, 100, 0, F); g.addColorStop(0, grey(1, 0)); g.addColorStop(1, grey(1, .16)); c.fillStyle = g; path(c, [[500, -200], [620, -200], [800, F], [320, F]], true); c.fill(); }, { a: ramp(t, stay - .2, .5) });
     // the mug stays in your hands: both hands are down on purpose

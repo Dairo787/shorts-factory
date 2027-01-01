@@ -41,7 +41,7 @@ const R = (() => {
     if (tie) { c.fillStyle = '#111'; path(c, [[0, by + s * .03], [-s * .035, by + s * .22], [0, by + s * .3], [s * .035, by + s * .22]], true); c.fill(); }
     for (const [sgn, h] of [[-1, armL], [1, armR]]) {
       if (!h) continue;
-      const sx = (side ? 1 : sgn) * bw * .62 - (side && sgn < 0 ? s * .03 : 0), sy = by + s * .17, hx = sx + h[0] * s, hy = sy + h[1] * s;
+      const sx = (side ? 1 : sgn) * bw * .62 - (side && sgn < 0 ? s * .03 : 0), sh = by + s * .17, hx = sx + h[0] * s, hy = sh + h[1] * s, sy = sh - s * .07 * clamp(-h[1] * 2.5);   // a raised arm starts higher, at the shoulder
       const mx = (sx + hx) / 2 + (side ? 1 : sgn) * s * .05, my = (sy + hy) / 2 + s * .07;                 // a soft elbow
       for (const [w, st] of hairline ? [[s * .115, 'rgba(0,0,0,.55)'], [s * .085, h[0] * sgn > 0 ? col : col2]] : [[s * .085, col]]) {
         c.strokeStyle = st; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(sx, sy); c.quadraticCurveTo(mx, my, hx, hy); c.stroke();
