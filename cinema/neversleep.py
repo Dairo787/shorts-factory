@@ -178,8 +178,8 @@ def steer(C, n, x, v, y0=0., roll=.9):
 # ---------------------------------------------------------------- shots
 def n1(n):   # hook: three o'clock at night, wide awake
     P, top = abed(64); P.face(eyeWideLeft=.8, eyeWideRight=.8, browInnerUp=.6, browOuterUpLeft=.35, browOuterUpRight=.35); wet_eyes(P); inside((.10, .17, .36), (.008, .014, .04), .42); window_light(-38, 30, (.05, .35, top + .2), 3.6, (.56, .74, 1)); bedroom(P, top, 'awake')
-    nightstand((1.10, .10, 0), 0); clock((1.00, .13, .616), math.radians(84), lambda f: 10800 + f // 30, n, 1.15); lamp((2.0, -.5, 1.5), (1.0, .1, .7), .4, 4.5, (.66, .80, 1)); lamp((-.9, .2, 1.9), (0, .4, .8), .5, 6, (.50, .66, 1)); c = up(Cam(50, 8, (.02, 200)), .17)
-    for f in range(0, n + 2): u = ease(f / n); breathe(P, f, f / FPS, .3); c.key(f, (2.00 - .10 * u, -.08 + .03 * u, 1.06 - .04 * u), (.42 - .04 * u, .27 + .02 * u, .77), roll=1 - 2 * u, focus=(.10, .42, .82), shake=.008)
+    nightstand((1.10, .10, 0), 0); clock((1.00, .13, .616), math.radians(82), lambda f: 10800 + f // 30, n); lamp((2.0, -.5, 1.5), (1.0, .1, .7), .4, 4.5, (.66, .80, 1)); lamp((-.9, .2, 1.9), (0, .4, .8), .5, 6, (.50, .66, 1)); c = up(Cam(92, 22, (.02, 200)), .14)
+    for f in range(0, n + 2): u = ease(f / n); breathe(P, f, f / FPS, .3); c.key(f, (2.75 - .15 * u, -.15 + .03 * u, 1.14 - .02 * u), (.45, .32, .76), roll=1 - 2 * u, focus=(.48, .30, .78), shake=.006)
     done(.55, .14)
 
 
@@ -190,17 +190,17 @@ def n2(n):   # dusk: a car weaves over the lines of its lane
 
 
 def n3(n):   # the glass head: two small almond shapes deep in the brain flash red
-    inside((.05, .08, .16), (.006, .010, .022), .6); O = room(True); P, W, B, m, g, src, pos, keep, H = glass_head(n, math.radians(-26), Take('77_02'), 1., .5); keep.outputs[0].default_value = .34; tone = principled(m).inputs['Base Color']; g.put(tone, g.vmath('MULTIPLY', tone.links[0].from_socket, (.42, .58, .95))); k = lambda f: body.pulse((f - 1) / FPS, [.50 + .46 * i for i in range(7)], .12, .05, .28)
+    inside((.05, .08, .16), (.006, .010, .022), .6); O = room(True); P, W, B, m, g, src, pos, keep, H = glass_head(n, math.radians(-26), Take('77_02'), 2.35, .15); keep.outputs[0].default_value = .34; tone = principled(m).inputs['Base Color']; g.put(tone, g.vmath('MULTIPLY', tone.links[0].from_socket, (.42, .58, .95))); k = lambda f: body.pulse((f - 1) / FPS, [.50 + .46 * i for i in range(7)], .12, .05, .28)
     em = mat('alarm', (.25, .004, .002), .4, Emission_Color=(1, .012, .004, 1), Emission_Strength=1.); D = []; c1 = V((.0235, -.022, -.010))
     for sx in (-1, 1):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=24, radius=1); o = bpy.context.object; o.data.transform(Matrix.Translation((sx * c1.x, c1.y, c1.z)) @ Euler((.35, 0, sx * -.5)).to_matrix().to_4x4() @ Matrix.Diagonal((.0085, .0140, .0095, 1))); [setattr(v, 'co', v.co + V((0, 0, .0018 * (v.co.y - c1.y) / .014))) for v in o.data.vertices]; o.data.shade_smooth(); o.data.materials.append(em); W.hold(o); q = bpy.data.lights.new('alarm', 'POINT'); q.color = 1, .04, .015; q.shadow_soft_size = .012; D.append(q); o = link(bpy.data.objects.new('alarm', q)); W.hold(o); o.location = sx * c1.x, c1.y - .004, c1.z + .016
     d = g.math('MINIMUM', *(g.vmath('LENGTH', g.vmath('SUBTRACT', pos, (sx * c1.x, c1.y, c1.z))) for sx in (-1, 1))); r, s = g.n('ShaderNodeValue'), g.n('ShaderNodeValue'); p = principled(m); p.inputs['Emission Color'].default_value = 1, .015, .005, 1; g.put(p.inputs['Emission Strength'], g.math('MULTIPLY', s.outputs[0], g.math('SUBTRACT', 1, g.smooth(g.math('DIVIDE', d, r.outputs[0]), 0, 1)))); pe = principled(em)
-    c = Cam(52, 3.2, (.02, 200)); T = tag(c, 'AMYGDALA', 6); lamp((-1.1, -1.5, 2.3), (0, 0, 1.7), .7, 22, (1, .90, .80)); lamp((1.2, .9, 2.0), (0, 0, 1.7), .6, 22, (.45, .68, 1))
+    c = Cam(52, 5.6, (.02, 200)); T = tag(c, 'AMYGDALA', 6); lamp((-1.1, -1.5, 2.3), (0, 0, 1.7), .7, 22, (1, .90, .80)); lamp((1.2, .9, 2.0), (0, 0, 1.7), .6, 22, (.45, .68, 1))
     for f in range(0, n + 2):
         v = k(f); w = ease(f / n, 0, .9); pe.inputs['Emission Strength'].default_value = .7 + (1.8 + 1.4 * w) * v; pe.inputs['Emission Strength'].keyframe_insert('default_value', frame=f); r.outputs[0].default_value = .028 + .050 * w * (.5 + .5 * v); s.outputs[0].default_value = (.15 + .75 * w) * (.15 + .85 * v)
         for z in (r, s): z.outputs[0].keyframe_insert('default_value', frame=f)
         for q in D: q.energy = .006 + (.030 + .05 * w) * v; q.keyframe_insert('energy', frame=f)
-        u = ease(f / n); h = H[f] * .7 + H[1] * .3; c.key(f, h + V((.20 - .12 * u, -.86 + .17 * u, .02)), h + V((0, -.02, -.055)), roll=-2 + 3 * u, focus=H[f] + V((0, -.03, -.02)), shake=.008); label(c, T, f, .12, .72, .45)
+        u = ease(f / n); h = H[f] * .7 + H[1] * .3; c.key(f, h + V((.20 - .12 * u, -.86 + .17 * u, .02)), h + V((0, -.02, -.055)), roll=-2 + 3 * u, focus=H[f] + V((0, -.03, -.02)), shake=.008); label(c, T, f, .12, .72, .62)
     done(.4, .16)
 
 
@@ -281,17 +281,17 @@ def n7(n):   # the glass head from the side: the glowing brain goes dark in one 
     inside((.05, .08, .16), (.006, .010, .022), .6); room(True); P, W, B, m, g, src, pos, keep, H = glass_head(n, math.radians(70), Take('77_02'), 1.3); keep.outputs[0].default_value = .62; q = g.n('ShaderNodeSeparateXYZ'); g.put(q.inputs[0], pos); a, b, tm = (g.n('ShaderNodeValue') for _ in range(3))
     on = g.math('MAXIMUM', g.smooth(g.math('SUBTRACT', q.outputs[1], a.outputs[0]), -.012, .012), g.smooth(g.math('SUBTRACT', b.outputs[0], q.outputs[1]), -.012, .012)); nz = g.noise(pos, 46, 3, .55, tm.outputs[0]).outputs[0]; net = g.math('SUBTRACT', 1, g.smooth(g.math('ABSOLUTE', g.math('SUBTRACT', nz, .5)), 0, .075)); spots = g.smooth(g.noise(pos, 20, 2, .5, g.math('ADD', tm.outputs[0], 9)).outputs[0], .45, .68); p = principled(m); p.inputs['Emission Color'].default_value = 1, .20, .012, 1; g.put(p.inputs['Emission Strength'], g.math('MULTIPLY', on, g.math('ADD', .10, g.math('MULTIPLY', g.math('ADD', net, g.math('MULTIPLY', spots, .5)), 1.05))))
     old = p.inputs['Base Color'].links[0].from_socket; g.put(p.inputs['Base Color'], g.mix(on, g.vmath('MULTIPLY', old, (.16, .22, .42)), g.vmath('MULTIPLY', old, (.55, .30, .20)))); L = bpy.data.lights.new('thought', 'POINT'); L.color = 1, .45, .12; L.shadow_soft_size = .04; o = link(bpy.data.objects.new('thought', L)); W.hold(o); o.location = 0, 0, -.075
-    c = Cam(50, 3.2, (.02, 200)); T = tag(c, 'MICROSLEEP', 38); lamp((-1.3, -1.4, 2.2), (0, 0, 1.7), .7, 20, (1, .90, .80)); lamp((1.2, .9, 2.0), (0, 0, 1.7), .6, 24, (.45, .68, 1))
+    c = Cam(50, 5.6, (.02, 200)); T = tag(c, 'MICROSLEEP', 38); lamp((-1.3, -1.4, 2.2), (0, 0, 1.7), .7, 20, (1, .90, .80)); lamp((1.2, .9, 2.0), (0, 0, 1.7), .6, 24, (.45, .68, 1))
     for f in range(0, n + 2):
         u = ease(f / n); a.outputs[0].default_value = lerp(-.11, .11, ease(f, 28, 46)); b.outputs[0].default_value = lerp(-.11, .11, ease(f, 68, 86)); tm.outputs[0].default_value = f / FPS * .9; [z.outputs[0].keyframe_insert('default_value', frame=f) for z in (a, b, tm)]
-        L.energy = .30 * max(1 - ease(f, 28, 46), ease(f, 68, 86)) + .004; L.keyframe_insert('energy', frame=f); h = H[f] * .7 + H[1] * .3; c.key(f, h + V((-.34 + .24 * u, -.84 + .07 * u, -.06 + .07 * u)), h + V((.015, -.02, -.055)), roll=2 - 3 * u, focus=H[f] + V((0, -.05, 0)), shake=.008); label(c, T, f, .12, .76, .45)
+        L.energy = .30 * max(1 - ease(f, 28, 46), ease(f, 68, 86)) + .004; L.keyframe_insert('energy', frame=f); h = H[f] * .7 + H[1] * .3; c.key(f, h + V((-.34 + .24 * u, -.84 + .07 * u, -.06 + .07 * u)), h + V((.015, -.02, -.055)), roll=2 - 3 * u, focus=H[f] + V((0, -.05, 0)), shake=.008); label(c, T, f, .12, .76, .68)
     done(.4, .16)
 
 
 def n8(n):   # three ticks of the clock, and behind it his eyes fall shut
-    P, top = abed(44); P.face(browInnerUp=.2); wet_eyes(P); sky('hotel_room', az=200, strength=.26, sun=0); window_light(-64, 24, (.05, .35, top + .2), 3.0, (1, .80, .58)); bedroom(P, top, 'awake'); nightstand((1.10, .10, 0), 0); t0 = 5 * 3600 + 17 * 60 + 20.; tick = lambda f: sum(ease(f, x, x + 2) for x in (4, 34, 64)); clock((1.00, .02, .616), math.radians(62), lambda f: t0 + tick(f), n, 1.15)
-    lamp((2.1, -.9, 1.5), (.9, .1, .7), .6, 5, (1, .96, .90)); c = up(Cam(45, 13, (.02, 200)), .15)
-    for f in range(0, n + 2): u = ease(f / n); lids(P, f, .12 + .88 * (ease(f, 16, 27) - ease(f, 52, 58))); breathe(P, f, f / FPS, .25); c.key(f, (1.64 - .07 * u, -.37 + .03 * u, .91), (.66, .21, .755), roll=-1 + 1.5 * u, focus=(.90, .08, .74), shake=.006)
+    P, top = abed(44); P.face(browInnerUp=.2); wet_eyes(P); sky('hotel_room', az=200, strength=.26, sun=0); window_light(-64, 24, (.05, .35, top + .2), 3.0, (1, .80, .58)); bedroom(P, top, 'awake'); nightstand((1.10, .10, 0), 0); t0 = 5 * 3600 + 17 * 60 + 20.; tick = lambda f: sum(ease(f, x, x + 2) for x in (4, 34, 64)); clock((1.00, .02, .616), math.radians(62), lambda f: t0 + tick(f), n)
+    lamp((2.1, -.9, 1.5), (.9, .1, .7), .6, 5, (1, .96, .90)); c = up(Cam(92, 22, (.02, 200)), .14)
+    for f in range(0, n + 2): u = ease(f / n); lids(P, f, .12 + .88 * (ease(f, 16, 27) - ease(f, 52, 58))); breathe(P, f, f / FPS, .25); c.key(f, (2.62 - .12 * u, -.95 + .05 * u, 1.12 - .02 * u), (.5, .25, .76), roll=-1 + 1.5 * u, focus=(.48, .25, .78), shake=.005)
     done(.3, .12)
 
 
