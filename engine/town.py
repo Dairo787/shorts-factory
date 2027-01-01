@@ -145,13 +145,6 @@ def envelope(s=1.0):
     return g
 
 
-def price_card(loc, s='$5,000', w=.94):
-    post = mat('pcpost', C('2a2623'), .5, .05, 4, 0); card = glow('pccard', (.90, .84, .66), .85)
-    box('pcard', (w, .04, .40), loc, card, bevel=.02); box('pframe', (w + .06, .02, .46), (loc[0], loc[1] + .02, loc[2]), post, bevel=.01)
-    text(s, .25, (loc[0], loc[1] - .03, loc[2]), mat('pcink', (.004, .004, .004), .9, 0, 1, 0))
-    box('pstick', (.05, .05, loc[2] - .2), (loc[0], loc[1] + .03, (loc[2] - .2) / 2), post)
-
-
 def keys(s=1.0):
     """The van key: gold, with a paper tag that says VAN; origin at the ring."""
     gold = mat('kgold', C('f0b32e'), .28, .03, 4, 0, metal=1); card = glow('ktag', (.90, .84, .66), .8)
