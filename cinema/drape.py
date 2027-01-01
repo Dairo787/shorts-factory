@@ -34,7 +34,7 @@ for nm in os.environ['NAMES'].split(','):
     if nm == 'theatre':
         m = heart.mound(); m.data.materials.append(mat('m', (.3, .2, .2))); cloth(nm, -.75, .75, -.8, .8, .36, [m], hole=lambda x, y: (x / .105) ** 2 + ((y - .01) / .125) ** 2 < 1, step=.0125); look = (0, 0, .2)
     else:
-        P, top = (heart.sleeper('dan') if nm == 'bed' else heart.patient()); s.frame_set(1); b = solid(P); w = .75 if nm == 'bed' else .43
+        P, top = (heart.sleeper('dan') if nm == 'bed' else __import__('neversleep').abed() if nm == 'awake' else heart.patient()); s.frame_set(1); b = solid(P); w = .75 if nm in ('bed', 'awake') else .43
         box = boxes('base', [((0, -.42, top - .15), (2 * w, 2.1, .3))], mat('m', (.7, .7, .7)), .04); print('LIE', nm, 'top', round(top, 3), 'body', coords(b).min(0).round(3), coords(b).max(0).round(3), flush=True)
-        cloth(nm, -w - (.30 if nm == 'bed' else .12), w + (.30 if nm == 'bed' else .12), -1.62, -.12, top + .42, [b, box]); look = (0, -.2, top)
+        cloth(nm, -w - (.30 if nm in ('bed', 'awake') else .12), w + (.30 if nm in ('bed', 'awake') else .12), -1.62, .02 if nm == 'awake' else -.12, top + .42, [b, box]); look = (0, -.2, top)
     sky('hotel_room', az=-50, strength=1, sun=3, elev=45); c = Cam(32, 11); c.key(1, V(look) + V((.7, -1.6, 1.7)), look); s.render.filepath = f'{O}/drape_{nm}.jpg'; bpy.ops.render.render(write_still=True)

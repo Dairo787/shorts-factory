@@ -1,0 +1,193 @@
+{
+ "voice": "narration/voice.wav",
+ "words": "narration/words.json",
+ "master": -2,
+ "out": "mix.wav",
+ "beds": [
+  {
+   "sfx": "room_tone",
+   "from": 0,
+   "to": 1.8,
+   "lu": -29,
+   "fade": 0.08
+  },
+  {
+   "sfx": "wind",
+   "from": 1.8,
+   "to": 6.2,
+   "lu": -22,
+   "fade": 0.1
+  },
+  {
+   "sfx": "room_tone",
+   "from": 6.2,
+   "to": 15.267,
+   "lu": -28,
+   "fade": 0.08
+  },
+  {
+   "sfx": "inside_flow",
+   "from": 15.267,
+   "to": 18.233,
+   "lu": -21,
+   "fade": 0.06
+  },
+  {
+   "sfx": "room_tone",
+   "from": 18.233,
+   "to": 23.733,
+   "lu": -28,
+   "fade": 0.08
+  },
+  {
+   "sfx": "wind",
+   "from": 23.733,
+   "to": 32.2,
+   "lu": -21,
+   "fade": 0.1
+  }
+ ],
+ "cues": [
+  {
+   "sfx": "metal_click",
+   "at": 0.067,
+   "lu": -25
+  },
+  {
+   "sfx": "cloth",
+   "at": 0.333,
+   "lu": -26
+  },
+  {
+   "sfx": "metal_click",
+   "at": 1.033,
+   "lu": -25
+  },
+  {
+   "sfx": "whoosh",
+   "at": 2.4,
+   "lu": -23
+  },
+  {
+   "sfx": "whoosh",
+   "at": 3.867,
+   "lu": -23
+  },
+  {
+   "sfx": "whoosh",
+   "at": 5.267,
+   "lu": -23
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 6.7,
+   "lu": -22
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 7.16,
+   "lu": -22
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 7.62,
+   "lu": -22
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 8.08,
+   "lu": -22
+  },
+  {
+   "sfx": "heart_thump",
+   "at": 8.54,
+   "lu": -22
+  },
+  {
+   "sfx": "whoosh",
+   "at": 9.2,
+   "lu": -25
+  },
+  {
+   "sfx": "cloth",
+   "at": 12.133,
+   "lu": -24
+  },
+  {
+   "sfx": "cloth",
+   "at": 12.933,
+   "lu": -25
+  },
+  {
+   "sfx": "cloth",
+   "at": 13.667,
+   "lu": -26
+  },
+  {
+   "sfx": "whoosh",
+   "at": 19.167,
+   "lu": -24
+  },
+  {
+   "sfx": "whoosh_quick",
+   "at": 20.5,
+   "lu": -25
+  },
+  {
+   "sfx": "metal_click",
+   "at": 21.567,
+   "lu": -21
+  },
+  {
+   "sfx": "metal_click",
+   "at": 22.567,
+   "lu": -21
+  },
+  {
+   "sfx": "metal_click",
+   "at": 23.567,
+   "lu": -21
+  },
+  {
+   "sfx": "whoosh",
+   "at": 23.933,
+   "lu": -26
+  },
+  {
+   "sfx": "whoosh",
+   "at": 24.8,
+   "lu": -26
+  },
+  {
+   "sfx": "whoosh",
+   "at": 25.7,
+   "lu": -23
+  },
+  {
+   "sfx": "step_snow",
+   "at": 30.5,
+   "lu": -20
+  },
+  {
+   "sfx": "step_snow",
+   "at": 30.733,
+   "lu": -19
+  },
+  {
+   "sfx": "step_snow",
+   "at": 30.967,
+   "lu": -19
+  },
+  {
+   "sfx": "step_snow",
+   "at": 31.167,
+   "lu": -21
+  },
+  {
+   "sfx": "whoosh_quick",
+   "at": 31.233,
+   "lu": -18
+  }
+ ],
+ "steps": []
+}

@@ -130,11 +130,11 @@ def at_cam(c, tag, f, y, w, d, x=0.):
     cam_at(c, f); Hh = 36 / c.o.data.lens * d; W = Hh * 9 / 16; tag.key(f, c.now @ V((x * W, (.5 - y) * Hh, -d))); tag.o.scale = tag.o.scale * (w * W / tag.w); tag.o.keyframe_insert('scale', frame=f)
 
 
-def bedroom(P, top):
+def bedroom(P, top, quilt='bed'):
     """A tidy bed in the morning sun: mattress, dented pillow, duvet with real folds, oak headboard, wall, floor, bedside table."""
     bedsheet(P, top, 1.52)
     for x, tint in ((0, (.95, .94, .92)), (.72, (.80, .86, .92))): p = body.fit(body.plain('pillow'), .70, .46, .17, (x - .02, .43, top + .055)); p.data.materials.append(cloth('pillow', tint, 'cotton_jersey', .30, .0008)); dent(p, P, .003, 4)
-    drape('bed', cloth('duvet', (.20, .38, .62)), .028, .02); oak = ground('oak', 'oak_veneer_01', 1.1, (.95, .82, .66), .12, .002, .8); boxes('headboard', [((0, .74, top + .16), (1.75, .05, .75)), ((0, .74, top + .55), (1.80, .08, .04))], oak, .008); boxes('frame', [((0, -.42, top - .33), (1.60, 2.16, .16))], oak, .01)
+    drape(quilt, cloth('duvet', (.20, .38, .62)), .028, .02); oak = ground('oak', 'oak_veneer_01', 1.1, (.95, .82, .66), .12, .002, .8); boxes('headboard', [((0, .74, top + .16), (1.75, .05, .75)), ((0, .74, top + .55), (1.80, .08, .04))], oak, .008); boxes('frame', [((0, -.42, top - .33), (1.60, 2.16, .16))], oak, .01)
     mesh('floor', [(-5, -5, 0), (5, -5, 0), (5, 1.2, 0), (-5, 1.2, 0)], [(0, 1, 2, 3)], ground('floor', 'laminate_floor_02', 1.7, (.95, .88, .80), .12, .002, .8)); mesh('wall', [(-5, .80, 0), (5, .80, 0), (5, .80, 3), (-5, .80, 3)], [(0, 1, 2, 3)], ground('wall', 'painted_plaster_wall', 1.8, (.93, .92, .88), .06, .003))
     boxes('rug', [((-1.35, -.5, .012), (.9, 1.7, .024))], cloth('rug', (.75, .70, .62), 'rough_linen', .9, .006), .008)
 
