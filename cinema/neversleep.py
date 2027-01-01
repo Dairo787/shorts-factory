@@ -49,7 +49,7 @@ def abed(yaw=62.):
     P = chest(Person('max')); P.part('shoe').hide_render = True; d = dict(DOWN); d.update({'upperarm01.L': (.34, .05, -1), 'lowerarm01.L': (.16, -.05, -1), 'upperarm01.R': (-.34, .05, -1), 'lowerarm01.R': (-.16, -.05, -1)}); lie(P, .60, d, 11, (4, 0, yaw)); return P, .60
 
 
-def glass_head(n, yaw, k, t0):
+def glass_head(n, yaw, k, t0, rate=1.):
     """The man as glass from head to chest, his brain at its real place behind the eyes. Returns the brain, its bright and red parts as key functions, and the head's way."""
     P = Person('max'); e = V(P.body['eye']); s = 1 / P.body['hs']; M = P.body.matrix_world.copy(); at = lambda p: M @ (e + (V(p) - V((0, -.1245, .7284))) * s); bpy.context.view_layer.update(); chest(P); c0 = at((0, -.033, .780)); loc = lambda p: at(p) - c0
     W = body.Window(P, [('head', c0, (9, 9, 9))], (.30, .62, 1.), 1.1, ghost=.10); no_mouth(P)
@@ -58,8 +58,8 @@ def glass_head(n, yaw, k, t0):
     B = body.brain((0, 0, 0), .112, .138, .098); W.hold(B); m = B.data.materials[0]; g = G(m.node_tree); out = next(x for x in m.node_tree.nodes if x.type == 'OUTPUT_MATERIAL' and x.is_active_output); src = out.inputs[0].links[0].from_socket; pos = g.n('ShaderNodeTexCoord').outputs['Object']
     ln = g.n('ShaderNodeLayerWeight'); ln.inputs[0].default_value = .4; keep = g.n('ShaderNodeValue'); keep.outputs[0].default_value = 1.; mx = g.n('ShaderNodeMixShader'); g.put(mx.inputs[0], g.math('ADD', keep.outputs[0], g.math('MULTIPLY', ln.outputs['Facing'], .5), clamp=True)); g.put(mx.inputs[1], g.n('ShaderNodeBsdfTransparent').outputs[0]); g.put(mx.inputs[2], src); g.put(out.inputs[0], mx.outputs[0])
     way = [(at((0, -.016, .735)), 'head'), (at((0, -.006, .700)), 'head'), (V((0, P.b - .052, P.heart.z + .235)), 'neck01'), (V((0, P.b - .050, P.heart.z + .13)), 'spine01'), (V((0, P.b - .045, P.heart.z - .08)), 'spine02'), (V((0, P.b - .05, P.heart.z - .40)), 'spine03')]
-    for f in range(0, n + 2): P.pose(f, k, t0 + (f - 1) / FPS, yaw=yaw, travel=True)
-    cord = [carried(P, *x[:1], n, x[1]) for x in way]; stem = body.nerve('stem', [x[1] for x in cord], [.0105, .0085, .0072, .0068, .0065, .006], body.wet('cord', (.85, .66, .50), .4, .2, .3)); sp = stem.data.splines[0].points   # the cord bends with the neck
+    for f in range(0, n + 2): P.pose(f, k, t0 + rate * (f - 1) / FPS, yaw=yaw, travel=True)
+    cord = [carried(P, *x[:1], n, x[1]) for x in way]; stem = body.nerve('stem', [x[1] for x in cord], [.0105, .0085, .0072, .0068, .0065, .006], body.wet('cord', (.46, .36, .30), .5, .2, .1)); sp = stem.data.splines[0].points   # the cord bends with the neck
     for f in range(0, n + 2):
         for q, x in zip(sp, cord): q.co = (*x[f], 1); q.keyframe_insert('co', frame=f)
     H = carried(P, c0, n); P.fast(False); return P, W, B, m, g, src, pos, keep, H   # H = middle of the brain in every frame
@@ -178,8 +178,8 @@ def steer(C, n, x, v, y0=0., roll=.9):
 # ---------------------------------------------------------------- shots
 def n1(n):   # hook: three o'clock at night, wide awake
     P, top = abed(64); P.face(eyeWideLeft=.8, eyeWideRight=.8, browInnerUp=.6, browOuterUpLeft=.35, browOuterUpRight=.35); wet_eyes(P); inside((.10, .17, .36), (.008, .014, .04), .42); window_light(-38, 30, (.05, .35, top + .2), 3.6, (.56, .74, 1)); bedroom(P, top, 'awake')
-    nightstand((1.10, .10, 0), 0); clock((1.00, .13, .616), math.radians(84), lambda f: 10800 + f // 30, n, 1.15); lamp((2.0, -.5, 1.5), (1.0, .1, .7), .4, 4.5, (.66, .80, 1)); lamp((-.9, .2, 1.9), (0, .4, .8), .5, 6, (.50, .66, 1)); c = up(Cam(46, 8, (.02, 200)), .07)
-    for f in range(0, n + 2): u = ease(f / n); breathe(P, f, f / FPS, .3); c.key(f, (1.92 - .20 * u, .02 + .06 * u, 1.34 - .07 * u), (.42 - .06 * u, .27 + .04 * u, .74), roll=1 - 2 * u, focus=(.10, .42, .82), shake=.008)
+    nightstand((1.10, .10, 0), 0); clock((1.00, .13, .616), math.radians(84), lambda f: 10800 + f // 30, n, 1.15); lamp((2.0, -.5, 1.5), (1.0, .1, .7), .4, 4.5, (.66, .80, 1)); lamp((-.9, .2, 1.9), (0, .4, .8), .5, 6, (.50, .66, 1)); c = up(Cam(50, 8, (.02, 200)), .17)
+    for f in range(0, n + 2): u = ease(f / n); breathe(P, f, f / FPS, .3); c.key(f, (2.00 - .10 * u, -.08 + .03 * u, 1.06 - .04 * u), (.42 - .04 * u, .27 + .02 * u, .77), roll=1 - 2 * u, focus=(.10, .42, .82), shake=.008)
     done(.55, .14)
 
 
@@ -190,7 +190,7 @@ def n2(n):   # dusk: a car weaves over the lines of its lane
 
 
 def n3(n):   # the glass head: two small almond shapes deep in the brain flash red
-    inside((.05, .08, .16), (.006, .010, .022), .6); O = room(True); P, W, B, m, g, src, pos, keep, H = glass_head(n, math.radians(-10), Take('77_02'), 1.); keep.outputs[0].default_value = .34; tone = principled(m).inputs['Base Color']; g.put(tone, g.vmath('MULTIPLY', tone.links[0].from_socket, (.42, .58, .95))); k = lambda f: body.pulse((f - 1) / FPS, [.50 + .46 * i for i in range(7)], .12, .05, .28)
+    inside((.05, .08, .16), (.006, .010, .022), .6); O = room(True); P, W, B, m, g, src, pos, keep, H = glass_head(n, math.radians(-26), Take('77_02'), 1., .5); keep.outputs[0].default_value = .34; tone = principled(m).inputs['Base Color']; g.put(tone, g.vmath('MULTIPLY', tone.links[0].from_socket, (.42, .58, .95))); k = lambda f: body.pulse((f - 1) / FPS, [.50 + .46 * i for i in range(7)], .12, .05, .28)
     em = mat('alarm', (.25, .004, .002), .4, Emission_Color=(1, .012, .004, 1), Emission_Strength=1.); D = []; c1 = V((.0235, -.022, -.010))
     for sx in (-1, 1):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=24, radius=1); o = bpy.context.object; o.data.transform(Matrix.Translation((sx * c1.x, c1.y, c1.z)) @ Euler((.35, 0, sx * -.5)).to_matrix().to_4x4() @ Matrix.Diagonal((.0085, .0140, .0095, 1))); [setattr(v, 'co', v.co + V((0, 0, .0018 * (v.co.y - c1.y) / .014))) for v in o.data.vertices]; o.data.shade_smooth(); o.data.materials.append(em); W.hold(o); q = bpy.data.lights.new('alarm', 'POINT'); q.color = 1, .04, .015; q.shadow_soft_size = .012; D.append(q); o = link(bpy.data.objects.new('alarm', q)); W.hold(o); o.location = sx * c1.x, c1.y - .004, c1.z + .016
@@ -200,7 +200,7 @@ def n3(n):   # the glass head: two small almond shapes deep in the brain flash r
         v = k(f); w = ease(f / n, 0, .9); pe.inputs['Emission Strength'].default_value = .7 + (1.8 + 1.4 * w) * v; pe.inputs['Emission Strength'].keyframe_insert('default_value', frame=f); r.outputs[0].default_value = .028 + .050 * w * (.5 + .5 * v); s.outputs[0].default_value = (.15 + .75 * w) * (.15 + .85 * v)
         for z in (r, s): z.outputs[0].keyframe_insert('default_value', frame=f)
         for q in D: q.energy = .006 + (.030 + .05 * w) * v; q.keyframe_insert('energy', frame=f)
-        u = ease(f / n); h = H[f] * .7 + H[1] * .3; c.key(f, h + V((.26 - .14 * u, -1.06 + .20 * u, .0)), h + V((0, -.02, -.055)), roll=-2 + 3 * u, focus=H[f] + V((0, -.03, -.02)), shake=.008); label(c, T, f, .12, .72, .7)
+        u = ease(f / n); h = H[f] * .7 + H[1] * .3; c.key(f, h + V((.20 - .12 * u, -.86 + .17 * u, .02)), h + V((0, -.02, -.055)), roll=-2 + 3 * u, focus=H[f] + V((0, -.03, -.02)), shake=.008); label(c, T, f, .12, .72, .45)
     done(.4, .16)
 
 
@@ -284,25 +284,27 @@ def n7(n):   # the glass head from the side: the glowing brain goes dark in one 
     c = Cam(50, 3.2, (.02, 200)); T = tag(c, 'MICROSLEEP', 38); lamp((-1.3, -1.4, 2.2), (0, 0, 1.7), .7, 20, (1, .90, .80)); lamp((1.2, .9, 2.0), (0, 0, 1.7), .6, 24, (.45, .68, 1))
     for f in range(0, n + 2):
         u = ease(f / n); a.outputs[0].default_value = lerp(-.11, .11, ease(f, 28, 46)); b.outputs[0].default_value = lerp(-.11, .11, ease(f, 68, 86)); tm.outputs[0].default_value = f / FPS * .9; [z.outputs[0].keyframe_insert('default_value', frame=f) for z in (a, b, tm)]
-        L.energy = .30 * max(1 - ease(f, 28, 46), ease(f, 68, 86)) + .004; L.keyframe_insert('energy', frame=f); h = H[f] * .7 + H[1] * .3; c.key(f, h + V((-.42 + .30 * u, -1.02 + .06 * u, -.08 + .08 * u)), h + V((.015, -.02, -.055)), roll=2 - 3 * u, focus=H[f] + V((0, -.05, 0)), shake=.008); label(c, T, f, .12, .76, .7)
+        L.energy = .30 * max(1 - ease(f, 28, 46), ease(f, 68, 86)) + .004; L.keyframe_insert('energy', frame=f); h = H[f] * .7 + H[1] * .3; c.key(f, h + V((-.34 + .24 * u, -.84 + .07 * u, -.06 + .07 * u)), h + V((.015, -.02, -.055)), roll=2 - 3 * u, focus=H[f] + V((0, -.05, 0)), shake=.008); label(c, T, f, .12, .76, .45)
     done(.4, .16)
 
 
 def n8(n):   # three ticks of the clock, and behind it his eyes fall shut
     P, top = abed(44); P.face(browInnerUp=.2); wet_eyes(P); sky('hotel_room', az=200, strength=.26, sun=0); window_light(-64, 24, (.05, .35, top + .2), 3.0, (1, .80, .58)); bedroom(P, top, 'awake'); nightstand((1.10, .10, 0), 0); t0 = 5 * 3600 + 17 * 60 + 20.; tick = lambda f: sum(ease(f, x, x + 2) for x in (4, 34, 64)); clock((1.00, .02, .616), math.radians(62), lambda f: t0 + tick(f), n, 1.15)
-    lamp((2.1, -.9, 1.5), (.9, .1, .7), .6, 5, (1, .96, .90)); c = up(Cam(45, 13, (.02, 200)), .09)
-    for f in range(0, n + 2): u = ease(f / n); lids(P, f, .12 + .88 * (ease(f, 16, 27) - ease(f, 52, 58))); breathe(P, f, f / FPS, .25); c.key(f, (1.55 - .05 * u, -.33 + .03 * u, 1.00), (.66, .21, .755), roll=-1 + 1.5 * u, focus=(.90, .08, .74), shake=.006)
+    lamp((2.1, -.9, 1.5), (.9, .1, .7), .6, 5, (1, .96, .90)); c = up(Cam(45, 13, (.02, 200)), .15)
+    for f in range(0, n + 2): u = ease(f / n); lids(P, f, .12 + .88 * (ease(f, 16, 27) - ease(f, 52, 58))); breathe(P, f, f / FPS, .25); c.key(f, (1.64 - .07 * u, -.37 + .03 * u, .91), (.66, .21, .755), roll=-1 + 1.5 * u, focus=(.90, .08, .74), shake=.006)
     done(.3, .12)
 
 
 def n9(n):   # eyes wide open, a light moves over them, and they do not follow
-    inside((.055, .045, .06), (.010, .008, .012), .8); P = man(browInnerUp=.15, eyeWideLeft=.5, eyeWideRight=.5, eyeBlinkLeft=0, eyeBlinkRight=0); wet_eyes(P); k = Take('77_02')
+    inside((.055, .045, .06), (.010, .008, .012), .8); P = man(browInnerUp=.15, eyeWideLeft=.5, eyeWideRight=.5, eyeBlinkLeft=0, eyeBlinkRight=0); wet_eyes(P); k = Take('77_02'); la = P.part('eyelash'); M = P.body.matrix_world; z0 = (M @ V(P.body['eye'])).z
+    low = la.vertex_groups.new(name='low'); low.add([v.index for v in la.data.vertices if (la.matrix_world @ v.co).z < z0 - .003], 1, 'REPLACE'); q = la.modifiers.new('no lower lashes', 'MASK'); q.vertex_group = 'low'; q.invert_vertex_group = True; print('LASH', len(la.data.vertices), len([v for v in la.data.vertices if (la.matrix_world @ v.co).z < z0 - .003]), flush=True)   # so close, the lit lid between the clumps looks like teeth
+    for m in P.part('high-poly').material_slots: i = principled(m.material).inputs['Base Color']; g = G(m.material.node_tree); h = g.n('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value = .62; h.inputs['Value'].default_value = 1.35; g.put(h.inputs['Color'], i.links[0].from_socket); g.put(i, h.outputs[0])
     for f in range(0, n + 2): P.pose(f, k, 2.2 + (f - 1) / FPS * .05, travel=True)   # asleep with open eyes: almost still
     H = carried(P, P.body.matrix_world @ V(P.body['eye']), n); e = H[1].copy(); g_ = carried(P, P.body.matrix_world @ (V(P.body['eye']) + V((0, -1, 0))), n)[n // 2] - H[n // 2]; yw = math.atan2(g_.x, -g_.y); R_ = Matrix.Rotation(yw, 3, 'Z'); print('GAZE', round(math.degrees(yw), 1), flush=True); r = random.Random(4)
     for i in range(16): bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=r.uniform(.02, .05), location=e + R_ @ V((r.uniform(-1.6, 1.6), r.uniform(3.2, 5.5), r.uniform(-1.1, 1.4)))); bpy.context.object.data.materials.append(mat('far light', (0, 0, 0), .5, Emission_Color=(*r.choice(((1, .48, .14), (1, .70, .40), (.95, .10, .04), (.45, .65, 1))), 1), Emission_Strength=r.uniform(5, 14)))
-    S = lamp(e + V((0, -1, .3)), e, .30, 1, (1, .84, .62)); lamp(e + R_ @ V((-.7, -.8, .5)), e, .5, 10, (.66, .80, 1)); lamp(e + R_ @ V((.9, .5, .3)), e, .4, 6, (1, .42, .16)); c = Cam(74, 7, (.02, 100))
+    S = lamp(e + V((0, -1, .3)), e, .30, 1, (1, .84, .62)); lamp(e + R_ @ V((-.7, -.8, .5)), e, .5, 10, (.66, .80, 1)); lamp(e + R_ @ V((.9, .5, .3)), e, .4, 6, (1, .42, .16)); c = Cam(74, 7, (.02, 100)); bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=.05); spark = bpy.context.object; spark.data.materials.append(mat('spark', (0, 0, 0), .5, Emission_Color=(1, .80, .55, 1), Emission_Strength=40.))   # its mirror image travels over both eyes
     for f in range(0, n + 2):
-        s = ((f + 4) % 27) / 27; a = -1.25 + 2.5 * s; q = e + R_ @ V((.85 * math.sin(a), -.85 * math.cos(a), .34)); key(S, f, location=q, rotation_euler=(q - e).to_track_quat('Z', 'Y').to_euler()); S.data.energy = .3 + 13 * math.sin(math.pi * s) ** 1.5; S.data.keyframe_insert('energy', frame=f)
+        s = ((f + 4) % 27) / 27; a = -1.25 + 2.5 * s; q = e + R_ @ V((.85 * math.sin(a), -.85 * math.cos(a), .34)); key(S, f, location=q, rotation_euler=(q - e).to_track_quat('Z', 'Y').to_euler()); S.data.energy = .3 + 13 * math.sin(math.pi * s) ** 1.5; S.data.keyframe_insert('energy', frame=f); key(spark, f, location=e + R_ @ V((.75 * math.sin(a), -.75 * math.cos(a), .24)))
         u = ease(f / n); h = H[f]; c.key(f, h + R_ @ V((.07 - .05 * u, -.385 + .045 * u, .010)), h + V((0, 0, -.006)), roll=1.5 - 2 * u, focus=H[f], shake=.004)
     P.fast(False); done(.45, .16)
 
