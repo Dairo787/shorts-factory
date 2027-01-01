@@ -1297,7 +1297,7 @@
    "idea": "Show the corner-tucking method in a few visual steps that turn a wrinkled sheet into a neat rectangle. The payoff is a frustrating laundry task made easy to copy at home.",
    "hook": "A tangled fitted sheet held up like a puzzle before folding begins.",
    "subarea": "home and cleaning",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-28T13:28:46+00:00",
    "source": {
     "provider": "openai",
@@ -1310,6 +1310,16 @@
      "at": "2026-12-28T13:28:46+00:00",
      "status": "unused",
      "note": "added from batch b-20261228-132846"
+    },
+    {
+     "at": "2027-01-01T14:34:03+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T14:41:20+00:00",
+     "status": "in_production",
+     "note": "video fold-a-fitted-sheet"
     }
    ]
   },
