@@ -1498,3 +1498,4 @@
 {"at": "2027-01-01T15:05:03+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0023 \"What If You Lost All Your Blood At Once?\" -> rejected", "topic": "kurzgesagt-0023"}
 {"at": "2027-01-01T15:05:03+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0024 \"Why Do Some Rocks Float?\" -> reserved", "topic": "kurzgesagt-0024"}
 {"at": "2027-01-01T15:25:21+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0024 \"Why Do Some Rocks Float?\" -> in_production", "topic": "kurzgesagt-0024"}
+{"at": "2027-01-01T15:30:09+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "kurzgesagt", "message": "caption saved for rocks-that-float.mp4: \"A rock full of holes can float for over a year.\"", "usd": 0.00085}
