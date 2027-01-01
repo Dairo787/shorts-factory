@@ -1,4 +1,4 @@
-# Poly Jitter ambience TEST (branch poly-ambience). Renders and checks only; it never publishes.
+# Poly Jitter ambience (branch poly-ambience). Renders and checks. Only the step 'send' can upload, and it refuses while ambience/upload.json says no.
 # A push that changes ambience/job.json starts it. The job says what to do: see ambience/run.sh
 name: ambience
 run-name: "ambience: ${{ github.event.head_commit.message }}"
@@ -12,7 +12,7 @@ jobs:
     outputs: { matrix: '${{ steps.m.outputs.matrix }}', then: '${{ steps.m.outputs.then }}' }
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: ambience }
+        with: { sparse-checkout: "ambience\nagents" }
       - id: m
         run: echo "matrix=$(python3 -c 'import json;print(json.dumps(json.load(open("ambience/job.json"))["parts"]))')" >> "$GITHUB_OUTPUT"; echo "then=$(python3 -c 'import json;print(json.dumps(json.load(open("ambience/job.json")).get("then",[])))')" >> "$GITHUB_OUTPUT"
   run:
@@ -22,11 +22,16 @@ jobs:
     strategy: { fail-fast: false, max-parallel: 6, matrix: { part: '${{ fromJSON(needs.plan.outputs.matrix) }}' } }
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: ambience }
+        with: { sparse-checkout: "ambience\nagents" }
       - uses: actions/cache@v4
         with: { path: ~/amb, key: "ambience-${{ (startsWith(matrix.part, 'plates') || startsWith(matrix.part, 'strips')) && 'room' || 'sound' }}-${{ hashFiles('ambience/assets.json', 'ambience/fetch.py', 'ambience/samples.py') }}" }
       - run: bash ambience/run.sh $PART
-        env: { PART: '${{ matrix.part }}', GH_TOKEN: '${{ github.token }}' }
+        env:
+          PART: '${{ matrix.part }}'
+          GH_TOKEN: '${{ github.token }}'
+          YT_CLIENT_ID: "${{ startsWith(matrix.part, 'send ') && secrets.YT_CLIENT_ID || '' }}"      # only the send step gets the account
+          YT_CLIENT_SECRET: "${{ startsWith(matrix.part, 'send ') && secrets.YT_CLIENT_SECRET || '' }}"
+          YT_TOKEN_LOW_POLY: "${{ startsWith(matrix.part, 'send ') && secrets.YT_TOKEN_LOW_POLY || '' }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "${{ strategy.job-index }}", path: out, retention-days: 14, compression-level: 0, if-no-files-found: ignore, overwrite: true }
@@ -41,14 +46,36 @@ jobs:
     strategy: { fail-fast: false, max-parallel: 6, matrix: { part: '${{ fromJSON(needs.plan.outputs.then) }}' } }
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: ambience }
+        with: { sparse-checkout: "ambience\nagents" }
       - uses: actions/cache@v4
         with: { path: ~/amb, key: "ambience-${{ (startsWith(matrix.part, 'plates') || startsWith(matrix.part, 'strips')) && 'room' || 'sound' }}-${{ hashFiles('ambience/assets.json', 'ambience/fetch.py', 'ambience/samples.py') }}" }
       - run: bash ambience/run.sh $PART
-        env: { PART: '${{ matrix.part }}', GH_TOKEN: '${{ github.token }}' }
+        env:
+          PART: '${{ matrix.part }}'
+          GH_TOKEN: '${{ github.token }}'
+          YT_CLIENT_ID: "${{ startsWith(matrix.part, 'send ') && secrets.YT_CLIENT_ID || '' }}"      # only the send step gets the account
+          YT_CLIENT_SECRET: "${{ startsWith(matrix.part, 'send ') && secrets.YT_CLIENT_SECRET || '' }}"
+          YT_TOKEN_LOW_POLY: "${{ startsWith(matrix.part, 'send ') && secrets.YT_TOKEN_LOW_POLY || '' }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "then${{ strategy.job-index }}", path: out, retention-days: 14, compression-level: 0, if-no-files-found: ignore, overwrite: true }
       - uses: actions/upload-artifact@v4      # the small results again on their own, so nobody has to download hours of video
         if: always()
         with: { name: "then${{ strategy.job-index }}-small", path: "out/first*\nout/*.jpg\nout/clip.mp4\nout/*.json\nout/*.txt", retention-days: 14, compression-level: 0, if-no-files-found: ignore, overwrite: true }
+  show:      # the small pictures and numbers of this run on the branch ambience-show (one commit, always replaced), so a writer that only has git can look at them
+    needs: [plan, run, then]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: write, actions: read }
+    steps:
+      - env: { GH_TOKEN: '${{ github.token }}', RES: '${{ needs.run.result }} ${{ needs.then.result }}' }
+        run: |
+          mkdir show && cd show && git init -q -b ambience-show
+          for n in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '.artifacts[].name' | sort -u | grep small); do gh run download $GITHUB_RUN_ID -R $GITHUB_REPOSITORY -n $n -D ${n%-small}; done
+          find . -path ./.git -prune -o -name 'first*' -exec rm {} +      # no long films in git
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" --jq '.jobs[]|"\(.conclusion) \(.name)"' > jobs.txt
+          for j in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" --jq '.jobs[]|select(.conclusion=="failure")|.id'); do gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$j/logs" | tail -60 > failed_$j.txt; done
+          printf '%s\nrun %s\nparts: %s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$RES" > RUN.txt; cat RUN.txt jobs.txt; ls -R | head -60
+          git add -A && git -c user.name=ambience -c user.email=ambience@users.noreply.github.com commit -qm "Results of run $GITHUB_RUN_ID"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" ambience-show
