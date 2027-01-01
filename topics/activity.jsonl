@@ -1423,3 +1423,4 @@
 {"at": "2027-01-01T05:27:44+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0021 \"Could A Whale Hear You From Miles Away?\" -> in_production", "topic": "kurzgesagt-0021"}
 {"at": "2027-01-01T05:07:34+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0031 \"The Pirate Ship That Fired At A Sea Monster\" -> reserved", "topic": "stick-figure-0031"}
 {"at": "2027-01-01T05:30:41+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0031 \"The Pirate Ship That Fired At A Sea Monster\" -> in_production", "topic": "stick-figure-0031"}
+{"at": "2027-01-01T05:31:57+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "kurzgesagt", "message": "caption saved for whale-call-distance.mp4: \"A blue whale\u2019s call can travel farther than you\u2019d think.\"", "usd": 0.0008}
