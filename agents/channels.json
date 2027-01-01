@@ -4,7 +4,7 @@
   "channels": {
     "stick-figure":        {"name": "StickFolkFacts",    "auto_publish": true,  "live": true,  "youtube_category": 27, "ai_label": true},
     "kurzgesagt":          {"name": "Explainer Atlas",   "auto_publish": true,  "live": true,  "youtube_category": 27, "ai_label": true},
-    "low-poly":            {"name": "Poly Jitter",       "auto_publish": true,  "live": true, "slot_hours": [8, 14],  "youtube_category": 27, "ai_label": true},
+    "low-poly":            {"name": "Poly Jitter",       "auto_publish": false, "paused": "owner 2027-01-01: history shorts ended, channel moves to 1 hour ambience videos (branch poly-ambience); the old writer and render workflow are off",  "live": true, "slot_hours": [8, 14],  "youtube_category": 27, "ai_label": true},
     "minecraft":           {"name": "Cubic Curious", "slot_hours": [8, 14],     "auto_publish": false, "paused": "owner 2027-01-01, until further notice; to resume set auto_publish true, enable the render workflow and the cloud writer",  "live": true,   "youtube_category": 27, "ai_label": true},
     "motion-graphics":     {"name": "InfoMotion Daily",  "auto_publish": false, "paused": "owner 2027-01-01, until further notice; to resume set auto_publish true, enable the render workflow and the cloud writer",  "live": true, "slot_hours": [8, 14],  "youtube_category": 27, "ai_label": true},
     "roblox-in-this-town": {"name": "BloxTown",          "auto_publish": true,  "live": true, "slot_hours": [8, 11, 14, 18],  "youtube_category": 20, "ai_label": true},
