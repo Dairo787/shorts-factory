@@ -4,4 +4,4 @@ One line per video. The next one must differ from the last four in place, weathe
 | slug | place | time and weather | main colours | who and what story | mood, seed | sounds | state |
 |---|---|---|---|---|---|---|---|
 | winter-cabin | log cabin living room with stove and record player (`room.py`) | night, snow | orange, brown, blue window | fox sleeps by the stove, somebody was just here | hearth, 1 | fire, wind | approved by the owner 2027-01-01, not posted |
-| night-train | sleeping compartment of an old train by a lake (`train.py`) | night, rain, moving | dark green, red wood, mustard | fox stays up to watch the villages pass, raincoat drying | night_train, 21 | train, rain on glass | made 2027-01-01, not posted |
+| night-train | sleeping compartment of an old train by a lake (`train.py`) | night, rain, moving | dark green, red wood, mustard | fox stays up to watch the villages pass, raincoat drying | night_train, 21 | train, rain on glass | finished 2027-01-01 (film in run 53193387679, kept until 2027-01-15), all checks ok, waits for the owner, not posted |
