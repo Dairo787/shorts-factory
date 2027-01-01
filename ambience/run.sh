@@ -9,12 +9,12 @@ blender_() {
   python3 ambience/fetch.py ~/amb; ~/amb/$BL/blender -b --python-exit-code 3 -P "$@" > out/blender.log 2>&1 || { tail -40 out/blender.log; exit 3; }
   grep -iE "error|warn" out/blender.log | head -20 || true
 }
-py() { pip install -q --break-system-packages numpy pillow opencv-python-headless scipy soundfile; command -v ffmpeg >/dev/null || { sudo apt-get update -q >/dev/null; sudo apt-get install -y -q ffmpeg >/dev/null; }; }
+py() { for i in 1 2 3; do timeout 120 pip install -q --break-system-packages numpy pillow opencv-python-headless scipy soundfile && break; done; command -v ffmpeg >/dev/null || { sudo apt-get update -q >/dev/null; sudo apt-get install -y -q ffmpeg >/dev/null; }; }
 bank() { [ -f ~/amb/bank/index.json ] || python3 ambience/samples.py ~/amb/bank > out/samples.txt; }
 mix() { /usr/bin/time -f "music %e s" python3 ambience/music.py ~/amb/bank out/music.flac $1 $2; /usr/bin/time -f "mix %e s" python3 ambience/sound.py out/music.flac out/mix.flac $2; rm out/music.flac; }   # flac: a 5 hour wav would pass the 4 GB limit of that format
 from() { gh run download $1 -R $GITHUB_REPOSITORY -n $2 -D $3; }   # a result of an earlier run
 case $1 in
-plates) blender_ ambience/$2.py -- out/plates $3 $4; py; python3 ambience/preview.py out/plates out/preview; python3 ambience/comp.py out/plates out/still 60 still;;   # plates SCENE WIDTH SAMPLES
+plates) blender_ ambience/$2.py -- out/plates $3 $4; py; python3 ambience/preview.py out/plates out/preview; python3 ambience/comp.py out/plates out/still 240 still; [ $3 -lt 1900 ] || python3 ambience/comp.py out/plates out/clip.mp4 240 clip;;   # plates SCENE WIDTH SAMPLES
 music) py; bank; cat out/samples.txt 2>/dev/null || true; mix $2 $3
   ffmpeg -v error -y -i out/mix.flac -b:a 160k out/mix.mp3; ffmpeg -v error -y -i out/mix.flac -lavfi showspectrumpic=s=1600x500:legend=0:fscale=log:stop=12000 out/spec.png; rm out/mix.flac;;   # music SECONDS SEED
 clip) py; from $2 $3 in; python3 ambience/comp.py in/plates out/clip.mp4 $4 clip; python3 ambience/comp.py in/plates out/still $4 still;;   # clip RUN ARTIFACT LOOP_SECONDS: 12 s with the loop join in the middle
