@@ -50,7 +50,7 @@ gl = bpy.data.materials.new('glass'); gl.use_nodes = True; n = gl.node_tree; n.n
 mx.inputs[0].default_value = .05; n.links.new(t_.outputs[0], mx.inputs[1]); n.links.new(g_.outputs[0], mx.inputs[2]); n.links.new(mx.outputs[0], o_.inputs[0])
 glass = quad('glass', ((WX0 + WX1) / 2, BY + .05, (WZ0 + WZ1) / 2), WX1 - WX0, WZ1 - WZ0, gl)
 for i in range(3):
-    for j, (z0, z1) in enumerate(((WZ0, WZ0 + .76), (WZ0 + .8, WZ1))): quad('frost', (WX0 + ww * (i + .5), BY + .045, (z0 + z1) / 2), ww - .05, z1 - z0, mat(f'frost{i}{j}', image=pic(f'frost{i}{j}', art.frost(64 if j == 0 else 40, i + 3 * j)), alpha=True))
+    for j, (z0, z1) in enumerate(((WZ0, WZ0 + .76),)): quad('frost', (WX0 + ww * (i + .5), BY + .045, (z0 + z1) / 2), ww - .05, z1 - z0, mat(f'frost{i}{j}', image=pic(f'frost{i}{j}', art.frost(64 if j == 0 else 40, i + 3 * j)), alpha=True))
 for i in range(3): o = lathe('sillsnow', [(.36, 0), (.33, .05), (.18, .1 + .02 * i), (.02, .11 + .02 * i)], 9, snow, (WX0 + ww * (i + .5), BY + .15, WZ0 - .01)); o.scale = (1, .28, 1)
 # curtains: folded cloth, gathered to the sides
 def curtain(x0, x1, tie):
@@ -81,7 +81,7 @@ def ridge(y, h, seed, m, w=110, n_=34):
     for i in range(n_): x = -w * .8 + w * 1.6 * i / (n_ - 1); vs += [(x, y - h * 1.1, -6), (x + q.uniform(-1, 1), y - h * .45, -6 + z[i] * .5 + q.uniform(-.06, .06) * h), (x, y, -6 + z[i])]
     for i in range(n_ - 1):
         for j in range(2): a_ = i * 3 + j; fs += [(a_, a_ + 3, a_ + 4), (a_, a_ + 4, a_ + 1)]
-    mesh('ridge', vs, fs, m, size=12)
+    mesh('ridge', vs, fs, m, size=45)
 mr1 = mat('mr1', 'snow_03', 96, (.5, .55, .78)); mr2 = mat('mr2', 'snow_03', 64, (.42, .42, .68)); ridge(150, 9.5, 2, mr1); ridge(230, 20, 5, mr2, 190)
 for x, y, h in ((-2.75, 9.6, 4.4), (-4.9, 13.5, 4.3), (.75, 13, 4), (2.9, 9.2, 3.7), (-7.2, 19, 4.2), (-.7, 20, 2.7)): pinetree(x, y, gz(x, y) - .1, h)
 for i in range(80): x = R.uniform(-75, 5); y = R.uniform(40, 92); (pinetree(x, y, -2.7, R.uniform(2.6, 4.6)) if y > 66 or not -33 < x < -4 else 0)
@@ -103,7 +103,7 @@ with rec() as ch:   # village church
 group(ch, (-21.5, 63, -2.6), .3, scale=.8)
 for i in range(7): x = -2.5 + i * 1.25; cyl('post', (x, 7.6, gz(x, 7.6) + .35), .06, .9, bark, 6); lathe('pcap', [(.1, 0), (.09, .06), (.02, .1)], 7, snow, (x, 7.6, gz(x, 7.6) + .8))
 for z in (.3, .62): tube('rail', [(-2.5 + i * 1.25, 7.55, gz(-2.5 + i * 1.25, 7.6) + z) for i in range(7)], .035, bark, 5)
-LP = V((.35, 7.6, gz(.35, 7.6) + 1.72)); cyl('lpost', (.35, 7.68, gz(.35, 7.6) + .8), .045, 1.9, bark, 6); box('larm', (.35, 7.62, LP.z + .2), (.05, .2, .04), bark); box('lant', LP, (.16, .16, .2), mat('lantg', tint=(1, .5, .15), emit=3.2, emit_only=True), lg='glow'); lathe('lantt', [(.15, 0), (.02, .1)], 4, iron, LP + V((0, 0, .1))); light('lantern', 'POINT', LP - V((0, .2, 0)), 30, (1, .55, .2), 'glow', .08); P['lantern'] = [tuple(LP)]
+LP = V((.35, 7.6, gz(.35, 7.6) + 1.72)); cyl('lpost', (.35, 7.68, gz(.35, 7.6) + .8), .045, 1.9, bark, 6); [box('lbar', LP + V((a_ * .085, b_ * .085, 0)), (.022, .022, .24), iron) for a_ in (-1, 1) for b_ in (-1, 1)]; [box('lbar', LP + V((0, 0, z_)), (.2, .2, .025), iron) for z_ in (-.11, .11)]; box('lant', LP, (.15, .15, .2), mat('lantg', tint=(1, .5, .15), emit=3.2, emit_only=True), lg='glow'); lathe('lantt', [(.15, 0), (.02, .1)], 4, iron, LP + V((0, 0, .12))); light('lantern', 'POINT', LP - V((0, .2, 0)), 30, (1, .55, .2), 'glow', .08); P['lantern'] = [tuple(LP)]
 # ---------- stove on a stone hearth
 SX, SY = 4.42, 3.42
 box('stonewall', (4.68, BY - .06, 1.25), (2.44, .12, 2.6), stone, size=1.5); box('hearth', (4.68, 3.45, .05), (2.44, 1.5, .1), slab, size=1.4, bev=.02)
@@ -193,7 +193,7 @@ def strand(a_, b_, n_, sag, off, ph):
     for i in range(n_ * k + 1): t = i / (n_ * k); u = (t * n_ / 3) % 1; p_ = V(a_).lerp(V(b_), t); p_.z -= sag * 4 * u * (1 - u); pts.append(p_)
     tube('wire', pts, .006, cable, 4)
     for i in range(n_ + 1):
-        p_ = pts[min(i * k, len(pts) - 1)]; g = 'str' + str((i + ph) % 3 + 1); cyl('sock', p_ - V((0, 0, .018)), .011, .03, cable, 6); lathe('bulb', [(.008, -.062), (.019, -.045), (.02, -.03), (.01, -.008)], 7, mat('bulb', tint=(1, .55, .2), emit=42, emit_only=True), p_ - V((0, 0, .022)), lg=g); P.setdefault(g, []).append(tuple(p_ - V((0, 0, .06))))
+        p_ = pts[min(i * k, len(pts) - 1)]; g = 'str' + str((i + ph) % 3 + 1); cyl('sock', p_ - V((0, 0, .018)), .011, .03, cable, 6); lathe('bulb', [(.008, -.062), (.019, -.045), (.02, -.03), (.01, -.008)], 7, mat('bulb', tint=(1, .55, .2), emit=42, emit_only=True), p_ - V((0, 0, .022)), lg=g).visible_glossy = False; P.setdefault(g, []).append(tuple(p_ - V((0, 0, .06))))
 strand((.06, BY - .16, 2.4), (RX - .05, BY - .16, 2.4), 18, .11, 0, 0); strand((.05, 1.2, 2.5), (.05, BY - .16, 2.4), 9, .11, 0, 1)
 # ---------- guitar on a wall hook between window and stove
 with rec() as gt:
@@ -217,7 +217,6 @@ with rec() as ac:   # faces -y before turning
     o = mesh('blanket', vs, [(j * N + i, j * N + i + 1, (j + 1) * N + i + 1, (j + 1) * N + i) for j in range(M_ - 1) for i in range(N - 1)], pla); l = o.data.uv_layers[0]
     for p in o.data.polygons:
         for li, vi in zip(p.loop_indices, p.vertices): l.data[li].uv = (vi % N / (N - 1) * .8, vi // N / (M_ - 1) * 2)
-    box('pillow', (-.17, .14, .64), (.36, .12, .34), kn, (-.3, .12, .2), bev=.05, size=.5)
 group(ac, (1.28, 2.55, 0), 1.0)
 KX, KY, KZ = 2.72, 1.98, .42
 with rec() as tb:
@@ -230,7 +229,12 @@ group(tb, (KX, KY, 0)); P['mug'] = [(KX - .08, KY - .12, KZ + .1)]; P['candles']
 with rec() as bs:   # basket with yarn and a folded blanket
     lathe('bsk', [(.17, 0), (.21, .2), (.215, .22), (.19, .22), (.18, .1)], 12, mat('wick', 'wood_table_worn', 48, (.9, .6, .35)), size=.25); [lathe('yarn', [(.02, -.075), (.07, -.04), (.08, 0), (.07, .04), (.02, .075)], 8, k_, c_, (.4, .3, 0), size=.2) for k_, c_ in ((kn2, (-.06, .03, .2)), (kn, (.07, -.03, .21)), (pla, (.02, .09, .22)))]
 group(bs, (3.225, 3.68, 0))
-# ---------- a cat asleep on the rug
+with rec() as bt:   # boots drying by the stove
+    for dy, rz in ((-.09, .12), (.09, -.1)):
+        with rec() as b1: prism('boot', [(0, .02), (.26, .02), (.285, .05), (.27, .095), (.19, .125), (.125, .165), (.118, .3), (0, .3)], .095, leath, (0, -.047, 0), size=.5); box('sole', (.14, 0, .012), (.29, .105, .025), plast); box('cuff', (.059, 0, .3), (.135, .112, .045), cream, bev=.01); [box('lace', (.155 + .022 * i, 0, .152 - .014 * i), (.01, .07, .01), cream, (0, .5, 0)) for i in range(3)]
+        group(b1, (0, dy, 0), rz)
+group(bt, (3.69, 3.36, .1), -1.35)
+# ---------- a cat asleep in the armchair
 fur = mat('fur', image=pic('fur', art.fur()), rough=.95); furp = mat('furp', image=pic('furp', art.fur(stripe=0)), rough=.95); furl = mat('furl', tint=(.86, .68, .5), rough=.95); nose = mat('nose', tint=(.4, .13, .12), rough=.6); pinkc = mat('pinkc', tint=(.62, .28, .2), rough=.9)
 fuv = lambda p, n_: (math.atan2(p.x, p.y) / 6.2832 * 2, p.z / .2); fuv2 = lambda p, n_: (p.x * 5 + p.y * 3, p.z * 5)
 with rec() as ct:
@@ -243,7 +247,7 @@ with rec() as ct:
         for s_ in (-1, 1): mesh('cear', [(s_ * .012, .0, .042), (s_ * .062, .0, .022), (s_ * .05, .01, .104), (s_ * .036, .034, .032)], [(0, 1, 2), (1, 3, 2), (3, 0, 2)], furp, uv=fuv2); mesh('cearin', [(s_ * .021, -.003, .046), (s_ * .054, -.003, .034), (s_ * .047, .0055, .09)], [(0, 1, 2)], pinkc); tube('ceye', [(s_ * .018, -.0655, .007), (s_ * .03, -.066, .002), (s_ * .044, -.057, .008)], .0027, plast, 4)
     group(hd, (-.07, -.15, .088), rot=(.12, .22, .2))
     for x in (-.01, .045): lathe('cpaw', [(.008, -.04), (.022, -.028), (.024, .018), (.01, .036)], 7, furl, (x, -.172 + x * .25, .024), (math.pi / 2, 0, .35))
-CT = V((3.6, 2.22, .016)); group(ct, CT, .1, scale=1.25); P['cat'] = [tuple(CT), tuple(CT + V((0, 0, .25)))]
+CT = V((1.28, 2.55, 0)) + Matrix.Rotation(1.0, 3, 'Z') @ V((-.035, -.07, .497)); group(ct, CT, .62, scale=1.02); P['cat'] = [tuple(CT), tuple(CT + V((0, 0, .2)))]
 # ---------- big lights
 light('moon', 'SUN', (-4, 12, 8), 2.6, (.36, .5, 1), 'moon', .02, target=(2.3, 2.4, 0)); light('skyin', 'AREA', ((WX0 + WX1) / 2, BY + .5, 1.75), 26, (.34, .4, 1), 'moon', 1.9, target=((WX0 + WX1) / 2 + .2, 1, .3)); light('fill', 'AREA', (4.4, -2.2, 2.6), 26, (.5, .36, .95), 'fill', 3, target=(2.2, 3.4, .8))
 for o in bpy.data.objects:

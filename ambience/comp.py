@@ -33,7 +33,7 @@ FW, FH = 72, 50; fy, fx = np.mgrid[0:FH, 0:FW].astype(np.float32); fyy = (FH - 1
 def flames(t):
     ht = .62 + .13 * SA(t); v = np.zeros((FH, FW), np.float32); sc = whole(.95) * 64 * t
     for i, (c, w, h) in enumerate(((.27, .17, .8), (.5, .2, 1.05), (.73, .17, .74), (.4, .12, .9), (.62, .13, .95))):
-        hh = h * ht * (1 + .30 * SF[i % 3](t)); sway = .05 * np.sin(TAU * (whole(.4 + .13 * i) * t) + fyy * 5 + i) * fyy * 2; u = (fx / FW - c - sway) / (w * (1 - .78 * np.clip(fyy / hh, 0, 1)) + .01); v = np.maximum(v, (1 - u * u) * (1.25 - fyy / hh))
+        hh = h * ht * (1 + .30 * SF[i % 3](t)); sway = .05 * np.sin(TAU * (whole(.4 + .13 * i) * t) + fyy * 5 + i) * fyy * 2; u = (fx / FW - c - sway) / (w * (1 - .78 * np.clip(fyy / hh, 0, 1)) + .01); v = np.maximum(v, np.clip(1 - u * u, 0, 1) * np.clip(1.25 - fyy / hh, 0, 2))
     n = noise3(fx * .22, fyy * 11 - sc * .5, np.float32(whole(.12) * 32 * t)) * .62 + noise3(fx * .5 + 9, fyy * 20 - sc, np.float32(whole(.2) * 32 * t) + 5) * .38
     q = np.clip(v * 1.15 - (n - .28) * (.55 + 1.5 * fyy), 0, 1); q *= np.clip(fyy * 14 + .6, 0, 1); ix = np.clip((q * 9.2).astype(int), 0, 7); return PAL[ix], (ix > 0).astype(np.float32)
 SPK = [(rng.random(), rng.uniform(.2, .8), rng.uniform(.8, 1.6), rng.uniform(-.25, .25), rng.integers(1, 9)) for _ in range(int(LOOP / 2.2))]
@@ -43,7 +43,7 @@ ys, xs = np.where(M['glass'] > .02); gx0, gx1, gy0, gy1 = xs.min(), xs.max() + 1
 def snow(t):
     x = x0 + (x1 - x0) * ((sx + sd * t) % 1) + sa * np.sin(TAU * sk * t + sp); z = z0 + (z1 - z0) * ((sz - sv * t) % 1); u, v, d = proj(np.c_[x, sy, z]); c = np.zeros((gy1 - gy0, gx1 - gx0), np.uint8); ok = (u > gx0) & (u < gx1) & (v > gy0) & (v < gy1)
     for a, b, e, r in zip(u[ok], v[ok], d[ok], sr[ok]):
-        if Z[int(b), int(a)] > e: cv2.circle(c, (int((a - gx0) * 16), int((b - gy0) * 16)), max(10, int(r * FOC / e * 16)), int(min(255, 110 + 900 / e)), -1, cv2.LINE_AA, 4)
+        if Z[int(b), int(a)] > e: cv2.circle(c, (int((a - gx0) * 16), int((b - gy0) * 16)), max(10, int(r * FOC / e * 16)), int(min(255, 130 + 1100 / e)), -1, cv2.LINE_AA, 4)
     return c.astype(np.float32) / 255 * gm
 sky = (Z > 280) & (M['glass'] > .5); yy, xx = np.where(sky); pick = rng.choice(len(yy), min(110, len(yy)), replace=False) if len(yy) else []; STAR = [(yy[i], xx[i], rng.uniform(.25, 1) ** 2, whole(rng.uniform(.06, .3)), rng.uniform(0, TAU)) for i in pick]; skyh = (yy.min(), yy.max()) if len(yy) else (0, 1)
 sky0 = ((Z > 280) * M['glass'])[gy0:gy1, gx0:gx1]; ah, aw = sky0.shape; AU = np.mgrid[0:ah, 0:aw].astype(np.float32) / K
@@ -58,14 +58,14 @@ CA = [(x, y, FOC / d) for x, y, d in J['px']['cat']]; cs = CA[0][2] * .33; cx0, 
 def breathe(L, t):
     """The cat breathes: its body rises and sinks by about two pixels."""
     b = (.5 - .5 * math.cos(TAU * BR * t + .9 * math.sin(TAU * BR * t))) * .042 * cs; L[cy0:cy1, cx0:cx1] = cv2.remap(L[cy0:cy1, cx0:cx1].copy(), CX - cx0 + .25 * b * CW * -cu, CY - cy0 + b * CW, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-def puffs(img, px, py, d, t, n, rise, size, col, seed, period, drift=.2, a=.5):
+def puffs(img, px, py, d, t, n, rise, size, col, seed, period, drift=.2, a=.5, mask=None):
     """Soft rising wisps of steam or smoke."""
     r = np.random.default_rng(seed); k = whole(1 / period); S_ = FOC / d; bx0, bx1 = int(max(0, px - .5 * rise * S_ - 6)), int(min(W, px + .5 * rise * S_ + 6)); by0, by1 = int(max(0, py - 1.15 * rise * S_ - 6)), int(min(H, py + 6))
     if by1 - by0 < 4: return
     q = max(1, int(2 * K)); c = np.zeros(((by1 - by0) // q + 1, (bx1 - bx0) // q + 1), np.float32); gy, gx = np.mgrid[0:c.shape[0], 0:c.shape[1]] * float(q)
     for i in range(n):
         l = (k * t + i / n) % 1; w = r.uniform(0, TAU); s = size * S_ * (.35 + 1.1 * l) * r.uniform(.8, 1.2); cx = px + S_ * (drift * rise * l * l + .11 * rise * math.sin(l * 5.5 + w) * l) - bx0; cy = py - S_ * rise * l - by0; c += a * r.uniform(.5, 1) * math.sin(math.pi * l) ** 1.2 * np.exp(-((gx - cx) ** 2 / (s * s) + (gy - cy) ** 2 / (2.6 * s * s)))
-    nz = noise3(gx / (size * S_ * 1.1), gy / (size * S_ * 1.7) + 64 * t * max(1, round(k * .25)), np.float32(3.)); c = np.clip(c * (.25 + 1.5 * nz), 0, .8); c = cv2.resize(c, (bx1 - bx0, by1 - by0), interpolation=cv2.INTER_LINEAR)[..., None]; img[by0:by1, bx0:bx1] += c * np.float32(col)
+    nz = noise3(gx / (size * S_ * 1.1), gy / (size * S_ * 1.7) + 64 * t * max(1, round(k * .25)), np.float32(3.)); c = np.clip(c * (.25 + 1.5 * nz), 0, .8); c = cv2.resize(c, (bx1 - bx0, by1 - by0), interpolation=cv2.INTER_LINEAR)[..., None]; c = c if mask is None else c * mask[by0:by1, bx0:bx1, None]; img[by0:by1, bx0:bx1] += c * np.float32(col)
 LT = (cv2.resize(art.label(), (384, 384), interpolation=cv2.INTER_NEAREST) ** 2.2).astype(np.float32); REV = whole(33.333 / 60); STR = [(whole(1 / 6.5), 0), (whole(1 / 8.2), 2), (whole(1 / 7.3), 4)]
 yv, xv = np.mgrid[0:H, 0:W]; VIG = (1 - .30 * np.clip(np.hypot((xv - W / 2) / (W / 2), (yv - H / 2) / (H / 2)) - .45, 0, 1) ** 1.6)[..., None].astype(np.float32); DIT = ((np.random.default_rng(1).random((H, W, 1)) + np.random.default_rng(2).random((H, W, 1))) - 1).astype(np.float32) * .6
 def frame(i):
@@ -75,7 +75,7 @@ def frame(i):
     breathe(L, t); L[gy0:gy1, gx0:gx1] += aurora(t) * LOOK.get('aurora', .5)
     for (y, x, b, k, p) in STAR: s = max(1, round(1.4 * K)); L[y:y + s, x:x + s] += b * (.65 + .35 * math.sin(TAU * k * t + p)) * np.float32([.75, .8, 1]) * .75 * (1 - .8 * (y - skyh[0]) / max(1, skyh[1] - skyh[0]))
     for j, (x, y, d) in enumerate(J['px']['chimneys']):
-        if gx0 < x < gx1 and gy0 < y < gy1: b = L[gy0:gy1, gx0:gx1].copy(); puffs(L, x, y, d, t, 9, 5.5, .5, (.14, .13, .2), 60 + j, 17, .5, .5); q = gm[..., None]; L[gy0:gy1, gx0:gx1] = L[gy0:gy1, gx0:gx1] * q + b * (1 - q)
+        if gx0 < x < gx1 and gy0 < y < gy1: puffs(L, x, y, d, t, 9, 4.5, .4, (.12, .11, .17), 60 + j, 17, .5, .5, M['glass'] * (Z > d * .97))
     L[gy0:gy1, gx0:gx1] += snow(t)[..., None] * np.float32([.50, .56, .78]) * LOOK.get('snow', 1)
     col, al = flames(tf); q = J['px']['flame']; a, sy_, sx_ = warp(np.dstack([col, al]), q, cv2.INTER_NEAREST); m = M['flame'][sy_, sx_][..., None]; L[sy_, sx_] = L[sy_, sx_] * (1 - a[..., 3:] * m * .85) + a[..., :3] * m * LOOK.get('flame', 1.15)
     for p0, x, life, dr, seed in SPK:
