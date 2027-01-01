@@ -6,9 +6,9 @@ from scipy.signal import butter, sosfilt
 SR = 48000
 # name: (freesound preview file, page). Every one is CC0. USE: the seconds of a recording that are free of voices and bangs (bedcheck.py finds them); no entry = all of it.
 SRC = {'fire1': ('501/501417_10869493', 'https://freesound.org/people/visionear/sounds/501417/ (CC0)'), 'fire2': ('444/444127_1744434', 'https://freesound.org/people/lurpsis/sounds/444127/ (CC0)'), 'wind': ('797/797666_10938187', 'https://freesound.org/people/HenKonen/sounds/797666/ (CC0)'),
-       'train1': ('788/788565_16902384', 'https://freesound.org/people/HT4891/sounds/788565/ (CC0)'), 'train2': ('467/467904_6492282', 'https://freesound.org/people/triadtravelogues/sounds/467904/ (CC0)'), 'train3': ('881/881068_14469752', 'https://freesound.org/people/kevinklang/sounds/881068/ (CC0)'),
-       'rainglass1': ('845/845591_1118942', 'https://freesound.org/people/AderuMoro/sounds/845591/ (CC0)'), 'rainglass2': ('752/752101_2911101', 'https://freesound.org/people/fluctuating_frequency/sounds/752101/ (CC0)'), 'rainroof': ('845/845519_14079354', 'https://freesound.org/people/TSP-Talk/sounds/845519/ (CC0)')}
-USE = {'train2': (0, 286)}      # train2 ends with a passing train
+       'train1': ('788/788565_16902384', 'https://freesound.org/people/HT4891/sounds/788565/ (CC0)'), 'train2': ('467/467904_6492282', 'https://freesound.org/people/triadtravelogues/sounds/467904/ (CC0)'),
+       'rainglass1': ('845/845591_1118942', 'https://freesound.org/people/AderuMoro/sounds/845591/ (CC0)'), 'rainroof': ('845/845519_14079354', 'https://freesound.org/people/TSP-Talk/sounds/845519/ (CC0)')}
+USE = {'train1': (230, 615), 'train2': (0, 286)}      # train1: bangs before, a jump in level after; train2 ends with a passing train
 def rec(k, f0, f1, whole=False):
     p = os.path.expanduser(f'~/amb/{k}.mp3')
     if not os.path.exists(p): open(p, 'wb').write(u.urlopen(u.Request(f'https://cdn.freesound.org/previews/{SRC[k][0]}-hq.mp3', headers={'User-Agent': 'ambience-fetch/1.0'}), timeout=120).read())
@@ -31,7 +31,7 @@ class bed:
         o, s.buf = s.buf[:n], s.buf[n:]; return o
 # the sounds of each place: (recordings, lowest and highest frequency, steady level in dB, how hard loud moments are held down)
 SCENES = {'room': [(('fire1', 'fire2'), 80, 11000, -38, 22), (('wind',), 60, 2200, -44, 0)],
-          'train': [(('train1', 'train2'), 45, 2600, -35, 16), (('rainglass1', 'rainglass2'), 250, 9000, -40, 20)]}
+          'train': [(('train1',), 45, 700, -37, 14), (('train2',), 90, 2600, -40, 18), (('rainglass1',), 250, 9000, -42, 20)]}
 if __name__ == '__main__':
     seed = int(sys.argv[3]) if len(sys.argv) > 3 else 1; B = [(bed([rec(k, lo, hi) for k in ks], db, seed + i), hold, butter(2, 5500, 'low', fs=SR, output='sos'), np.zeros((1, 2, 2))) for i, (ks, lo, hi, db, hold) in enumerate(SCENES[sys.argv[4] if len(sys.argv) > 4 else 'room'])]; pk = 0; n = 0
     with sf.SoundFile(sys.argv[1]) as m, sf.SoundFile(sys.argv[2], 'w', SR, 2, 'PCM_24') as o:

@@ -129,7 +129,7 @@ for x in (.55, 1.74, 2.93): tube('rkb', [(x, BY - .01, 2.06), (x, BY - .30, 2.11
 suitcase((1.02, BY - .19, 2.122), (.52, .26, .17), '8c6a34', 47, .03); suitcase((2.34, BY - .19, 2.122), (.60, .26, .18), '6b2f2b', 51, -.02); lathe('hatb', [(.13, 0), (.13, .13), (.137, .13), (.137, .17), (.02, .18)], 14, mat('hatb', tint=(.44, .50, .44), rough=.7), (1.62, BY - .18, 2.122)); cyl('hatr', (1.62, BY - .18, 2.19), .1315, .022, mat('hatr', tint=(.55, .16, .1)), 14)
 # ---------- floor
 quad_ = mesh('carpet', [(.95, -1.4, .006), (2.55, -1.4, .006), (2.55, 1.86, .006), (.95, 1.86, .006)], [(0, 1, 2, 3)], mat('runner', image=pic('runner', art.runner()), rough=1), uv=lambda p, n: ((p.x - .95) / 1.6, (p.y + 1.4) / 3.26))
-for i, (x, y, rz) in enumerate(((2.50, 1.66, -.30), (2.655, 1.56, -.12))):       # slippers beside the bed
+for i, (x, y, rz) in enumerate(((2.46, 1.74, 2.05), (2.50, 1.57, 2.30))):       # slippers beside the bed
     fw = lambda y: .050 * max(0, 1 - abs(y / .137) ** 2.6) ** .5 * (1 + .9 * y); ol = [(s * fw(y), y) for s, ys in ((1, np.linspace(-.136, .136, 11)), (-1, np.linspace(.136, -.136, 11)[1:-1])) for y in ys]; nn = len(ol)
     with rec() as sl:      # open at the heel: sole, woollen inside, toe cap, fluffy edge
         [mesh('sls', [(x * k, y * k, z) for z in (z0, z1) for x, y in ol], [tuple(range(nn, 2 * nn))] + [(j, (j + 1) % nn, nn + (j + 1) % nn, nn + j) for j in range(nn)], m, size=.3) for k, z0, z1, m in ((1.04, 0, .018, mat('sls', tint=(.20, .12, .07))), (.97, .016, .026, mat('slw', image=pic('slw', art.knit(48, 48, 'e6d6b4', 37)), rough=1)))]
