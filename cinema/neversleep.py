@@ -335,8 +335,8 @@ def clear(x0, x1, y0, y1, flat=-.35):
 
 def n10(n):   # from the air: the car drives past a whole football field, a yellow line grows behind it
     sky('qwantani_mid_morning_puresky', az=205, strength=.9, sun=4.2, elev=34); world.highway(-260, 620, 23, (-90, 90), (-60, 60), lamps=False); L = 50 * YD; clear(-70, -9, -L - 14, L + 14, -.04); football(-13.5, paint_mat('chalk', (.86, .86, .84), .22)); C = red_car(False); f0, f1 = 8, 103; v = 2 * L / ((f1 - f0) / FPS); y0 = L + v * (f0 - 1) / FPS; y = steer(C, n, lambda t: 0., v, y0)
-    ye = mat('trail', (.10, .05, 0), .9, Emission_Color=(1, .60, 0, 1), Emission_Strength=.9); tr = mesh('trail', [(-1.1, 0, .03), (1.1, 0, .03), (1.1, -1, .03), (-1.1, -1, .03)], [(0, 1, 2, 3)], ye); tr.location.y = L; quads('ends', [(-13.5, 2.2, s * L - .35, s * L + .35) for s in (-1, 1)], .045, ye); c = up(Cam(25, 11), .05); T = tag(c, '100 YARDS', 62); print('SPEED', round(v * 2.23694, 1), 'mph', flush=True)
-    for f in range(0, n + 2): u = ease(f / n, 0, .9); yb = min(max(y(f) + 2.2, -L), L - .01); key(tr, f, scale=(1, L - yb, 1)); c.key(f, (-24, -L - 46 - 14 * u, 50 + 9 * u), (-24 - u, -L + 31 - u, 0), roll=0, focus=(0, y(f), .7), shake=.12); label(c, T, f, .12, .78, 12.)
+    ye = mat('trail', (.10, .05, 0), .9, Emission_Color=(1, .60, 0, 1), Emission_Strength=.9); tr = mesh('trail', [(-1.1, 0, .03), (1.1, 0, .03), (1.1, -1, .03), (-1.1, -1, .03)], [(0, 1, 2, 3)], ye); tr.location.y = L; quads('ends', [(-13.5, 2.2, s * L - .35, s * L + .35) for s in (-1, 1)], .045, ye); c = up(Cam(24, 11), .05); T = tag(c, '100 YARDS', 62); print('SPEED', round(v * 2.23694, 1), 'mph', flush=True)
+    for f in range(0, n + 2): u = ease(f / n, .02, .97); yb = min(max(y(f) + 2.2, -L), L - .01); key(tr, f, scale=(1, L - yb, 1)); c.key(f, V((-6.5, y(f) - 14, 6.5)).lerp(V((-27, -L - 64, 64)), u), V((-2.2, y(f) + 1, .3)).lerp(V((-26, -L + 30, 0)), u), roll=0, focus=(0, y(f), .7), shake=.12); label(c, T, f, .12, .78, 12.)
     haze(dist=1500); done(.2, .12)
 
 
