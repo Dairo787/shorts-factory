@@ -134,8 +134,8 @@ def dial(w=96, h=28):
 def case(w=64, h=40, col='8a4a2c', seed=28):
     """Suitcase front: leather with straps and travel labels."""
     S = w / 64; a = np.zeros((h, w, 3), np.float32) + hx(col); y, x = np.mgrid[0:h, 0:w]; b = (np.abs(x - 13 * S) < 2.5 * S) | (np.abs(x - w + 13 * S) < 2.5 * S); a[b] = hx(col) * .55; r = np.random.default_rng(seed)
-    for c, X0, d in zip(r.choice(['d9c48c', '3f7470', 'c65a35', 'e7ddc2', '35506b'], 3, False), (.31, .69, .74), (.45, .36, .70)):      # beside the handle, never under it
-        X, Y, q = w * (X0 + r.uniform(-.02, .02)), h * (d + r.uniform(-.06, .06)), S * r.uniform(3.6, 4.8); round_ = r.random() < .5; u, v = (x - X) / q, (y - Y) / q; e = np.hypot(u, v) if round_ else np.maximum(np.abs(u) / 1.3, np.abs(v) / .85); a[e < 1] = hx('e9dfc6'); a[e < .86] = hx(c)
+    for c, X0, d in zip(r.choice(['d9c48c', '3f7470', 'c65a35', 'e7ddc2', '35506b'], 3, False), (.33, .67, .67), (.50, .27, .74)):      # beside the handle, never under it
+        X, Y, q = w * (X0 + r.uniform(-.02, .02)), h * (d + r.uniform(-.06, .06)), S * r.uniform(3.3, 4.1); round_ = r.random() < .5; u, v = (x - X) / q, (y - Y) / q; e = np.hypot(u, v) if round_ else np.maximum(np.abs(u) / 1.3, np.abs(v) / .85); a[e < 1] = hx('e9dfc6'); a[e < .86] = hx(c)
         a[(e < .86) & (v > .15 + .25 * np.abs((u * 2.2) % 1 - .5) * 2)] = hx(c) * .55; a[(np.hypot(u - .25, v + .32) < .2)] = hx('f0d9a0')      # hills and a sun
     return noise(h, w, seed, .09, a)
 def sheet(path):

@@ -65,6 +65,7 @@ def mid():
     def ferry(x):      # a small lake steamer with rows of lit windows
         with rec() as o:
             prism('hull', [(-8.6, 1.5), (-7.8, -.2), (7.2, -.2), (9.2, 1.9)], 3, white, size=3); prism('hullr', [(-7.95, .1), (-7.8, -.22), (7.2, -.22), (7.5, .1)], 3.02, red, (0, -.01, 0)); box('dk1', (-.4, 1.5, 2.3), (13, 2.4, 1.5), white, size=3); box('dk2', (-1, 1.5, 3.75), (8, 2.2, 1.3), white, size=3); box('dkr', (-.4, 1.5, 3.08), (13.6, 2.8, .1), wood); box('dkr', (-1, 1.5, 4.45), (8.8, 2.6, .1), wood); cyl('fun', (-2.2, 1.5, 5.4), .42, 1.9, red, 9); [quad('fw', (-6.2 + 1.06 * i, .28, 2.45), .66, .62, win, lg='glow') for i in range(12)]; [quad('fw', (-4.4 + 1.1 * i, .38, 3.85), .66, .55, win, lg='glow') for i in range(7)]; box('mlh', (7.6, 1.4, 3.1), (.2, .2, .26), lampm, lg='glow'); cyl('mst', (7.6, 1.4, 2.4), .05, 1.4, wood, 5)
+            [light('fl', 'POINT', (a, -3.2, 4.2), 130, (1, .72, .45), 'glow', .5) for a in (-5.5, -.5, 4.5)]
         group(o, (x, 0, W_))
     ferry(468); ferry(1462); boat(585, 1.1); boat(1322, .9, False); boat(1368, 1.15); boat(40, 1.1)
     with rec() as bh: prism('bh', [(-2.6, 0), (2.6, 0), (2.6, 2.5), (0, 4.4), (-2.6, 2.5)], 6, mat('bhw', 'wood_planks', 64, (.62, .26, .18), val=1.3), size=3); [box('roof', (s * 1.42, 3, 3.5), (3.5, 6.6, .16), roof, (0, s * .63, 0), size=3) for s in (-1, 1)]; box('bhd', (0, -.02, 1.0), (2.6, .06, 2.0), mat('dk', tint=(.03, .03, .035))); quad('bhw', (0, -.05, 3.1), .7, .7, win, lg='glow'); lamp(3.2, -.2, 0, 2.2, 60)

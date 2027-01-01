@@ -69,29 +69,29 @@ lathe('lbase', [(.062, 0), (.062, .012), (.03, .03), (.014, .05), (.011, .17), (
 for i in range(28): a = i * math.pi / 14; box('fringe', (LX + .128 * math.cos(a), LY + .128 * math.sin(a), TZ + .205), (.006, .006, .024), mat('fringe', tint=(.9, .55, .2), emit=.5, rough=.9), lg='lamp')
 light('lamp', 'POINT', (LX, LY, TZ + .27), 9, (1, .60, .27), 'lamp', .035)
 with rec() as tea:      # tea glass in a brass holder on a saucer
-    lathe('saucer', [(.03, 0), (.058, .008), (.060, .012), (.03, .008)], 14, cream); gl = mat('teag', tint=(.55, .16, .03), rough=.08, spec=.6, coat=.6, emit=.10); cyl('teal', (0, 0, .058), .031, .078, gl, 12); cyl('teat', (0, 0, .098), .031, .003, mat('teat', tint=(.75, .28, .06), rough=.1, spec=.7), 12); lathe('teagl', [(.033, .096), (.0335, .110), (.032, .110)], 12, mat('teagl', tint=(.30, .17, .09), rough=.08, spec=.9), caps=False); cyl('lemon', (.022, -.020, .112), .019, .005, mat('lemon', tint=(.86, .62, .10), rough=.5), 12, rot=(1.25, 0, .5))
-    lathe('hold', [(.036, .01), (.037, .02), (.034, .026)], 12, brass, caps=False); lathe('hold2', [(.0345, .062), (.0365, .070), (.0345, .078)], 12, brass, caps=False); [box('holdb', (.0355 * math.cos(a), .0355 * math.sin(a), .044), (.006, .006, .045), brass, (0, 0, a)) for a in [i * math.pi / 4 for i in range(8)]]; tube('holdh', [(-.036, 0, .07), (-.062, 0, .066), (-.066, 0, .045), (-.055, 0, .026), (-.036, 0, .022)], .0045, brass, 5); tube('spoon', [(.012, .004, .09), (.036, .012, .165)], .003, brass, 5); box('sug', (.046, -.02, .018), (.014, .014, .012), cream, (0, 0, .4))
-group(tea, (2.24, 2.20, TZ), -.5); P['tea'] = [(2.24, 2.20, TZ + .102)]
+    lathe('saucer', [(.03, 0), (.058, .008), (.060, .012), (.03, .008)], 14, cream); gl = mat('teag', tint=(.80, .27, .05), rough=.08, spec=.6, coat=.6, emit=.30); cyl('teal', (0, 0, .058), .031, .078, gl, 12); cyl('teat', (0, 0, .098), .031, .003, mat('teat', tint=(.75, .28, .06), rough=.1, spec=.7), 12); lathe('teagl', [(.033, .096), (.0335, .110), (.032, .110)], 12, mat('teagl', tint=(.30, .17, .09), rough=.08, spec=.9), caps=False); cyl('lemon', (.022, -.020, .112), .019, .005, mat('lemon', tint=(.86, .62, .10), rough=.5), 12, rot=(1.25, 0, .5))
+    lathe('hold', [(.036, .01), (.037, .02), (.034, .026)], 12, brass, caps=False); lathe('hold2', [(.0345, .062), (.0365, .070), (.0345, .078)], 12, brass, caps=False); [box('holdb', (.0355 * math.cos(a), .0355 * math.sin(a), .044), (.004, .004, .045), brass, (0, 0, a)) for a in [i * math.pi / 3 + .3 for i in range(6)]]; tube('holdh', [(-.036, 0, .07), (-.062, 0, .066), (-.066, 0, .045), (-.055, 0, .026), (-.036, 0, .022)], .0045, brass, 5); tube('spoon', [(.012, .004, .09), (.036, .012, .165)], .003, brass, 5); box('sug', (.046, -.02, .018), (.014, .014, .012), cream, (0, 0, .4))
+group(tea, (2.24, 2.20, TZ), -.5, scale=1.22); P['tea'] = [(2.24, 2.20, TZ + .125)]
 with rec() as bk: box('bk1', (0, 0, .014), (.13, .19, .028), mat('bkc', tint=(.34, .09, .07), rough=.6)); box('bkp', (.004, 0, .014), (.128, .182, .020), cream); box('tk', (.01, -.01, .0300), (.055, .125, .0015), mat('tick', tint=(.85, .62, .36), rough=.8), (0, 0, .35)); box('tk2', (.01, -.01, .0309), (.040, .014, .001), mat('tickr', tint=(.55, .1, .07)), (0, 0, .35))
 group(bk, (2.56, 2.19, TZ), .35)
 # ---------- bed on the right
 EX, EY0, EY1, EZ = 2.84, .20, 2.56, .46
 rb('ebase', ((EX + RX) / 2 + .01, (EY0 + EY1) / 2, .17), (RX - EX - .02, EY1 - EY0, .34), mah); rb('erail', (EX + .005, (EY0 + EY1) / 2, .36), (.035, EY1 - EY0, .09), mahd); rb('efoot', ((EX + RX) / 2, EY0, .30), (RX - EX, .04, .60), mahd); rb('efootp', ((EX + RX) / 2, EY0 - .024, .34), (RX - EX - .16, .012, .38), mah); rb('efootc', ((EX + RX) / 2, EY0, .615), (RX - EX + .02, .06, .03), mahd)
 for i in range(3): y = EY0 + .42 + .74 * i; rb('edr', (EX - .006, y, .17), (.018, .60, .22), mahd); box('epul', (EX - .024, y, .20), (.012, .12, .014), brass)
-box('matt', ((EX + RX) / 2 + .01, (EY0 + EY1) / 2, EZ), (RX - EX - .04, EY1 - EY0 - .05, .17), lin, bev=.04, seg=2, size=.5); q_ = random.Random(8); bump = [[q_.uniform(-.005, .006) for _ in range(40)] for _ in range(40)]
+box('matt', ((EX + RX) / 2 + .04, (EY0 + EY1) / 2, EZ - .004), (RX - EX - .10, EY1 - EY0 - .05, .17), lin, bev=.04, seg=2, size=.5); q_ = random.Random(8); bump = [[q_.uniform(-.005, .006) for _ in range(40)] for _ in range(40)]
 def duvet(u, v, top=.035, x0=EX - .035, drop=.20, y0=EY0 + .04, y1=1.83):
-    x = x0 + (RX - .03 - x0) * u; e = (x - x0) / .12; z = EZ + .085 + top + .022 * math.sin(u * 5.2 + v * 3) * math.sin(v * 7 + 1) + bump[int(v * 30)][int(u * 24)]; k = max(0, 1 - e); y = y0 + (y1 - y0) * v
+    x = x0 + (RX - .03 - x0) * u; e = (x - x0) / .11; z = EZ + .085 + top + .022 * math.sin(u * 5.2 + v * 3) * math.sin(v * 7 + 1) + bump[int(v * 30)][int(u * 24)]; k = max(0, 1 - e); y = y0 + (y1 - y0) * v
     return (x + .014 * k * math.sin(v * 26) - .035 * k, y, z - drop * k ** 1.2)
 us = np.linspace(0, 1, 200); pt = np.array([duvet(u, .5) for u in us]); al = np.r_[0, np.cumsum(np.hypot(np.diff(pt[:, 0]), np.diff(pt[:, 2])))]; ev = lambda u: float(np.interp(u * al[-1], al, us))      # walk along the cloth, so the pattern is not stretched where it hangs
-cloth('duvet', 33, 31, lambda u, v: duvet(ev(u), v), qu, lambda u, v: (u * al[-1], v * 1.59)); cloth('fold', 25, 4, lambda u, v: (lambda p: (p[0], p[1], p[2] + .02))(duvet(u, 1, .05, EX - .04, .17, 1.58 + .30 * v, 1.58 + .30 * v)), lin2, lambda u, v: (u * 6, v * 2))
+cloth('duvet', 33, 31, lambda u, v: duvet(ev(u), v), qu, lambda u, v: (u * al[-1], v * 1.59)); cloth('fold', 25, 4, lambda u, v: (lambda p: (p[0], p[1], p[2] + .010 + .006 * math.sin(u * 17 + v * 2)))(duvet(u, 1, .05, EX - .04, .17, 1.58 + .30 * v, 1.58 + .30 * v)), lin2, lambda u, v: (u * 6, v * 2))
 for (x, y, z, rx, rz, sd) in ((3.33, 2.36, EZ + .25, .95, .04, 4), (3.30, 2.17, EZ + .17, .42, -.10, 6)):
-    with rec() as p3: pillow(.66, .42, .19, lin, uvs=5, seed=sd)
+    with rec() as p3: pillow(.66, .42, .19, lin if sd == 4 else lin2, 15, uvs=5, seed=sd)
     group(p3, (x, y, z), rot=(rx, 0, rz))
 with rec() as ob:      # open book left on the blanket
     for s in (-1, 1): box('obp', (s * .068, 0, .018), (.132, .19, .016), mat('page', image=pic('page', art.linen(32, 48, 'efe4c8', 35)), rough=.9), (0, -s * .16, 0)); box('obc', (s * .071, 0, .006), (.14, .20, .006), mat('bkc'), (0, -s * .16, 0)); [box('obl', (s * .068, .065 - .018 * i, .0275), (.09, .004, .001), mat('inkl', tint=(.35, .28, .22)), (0, -s * .16, 0)) for i in range(8)]
 group(ob, (3.16, 1.30, EZ + .165), rot=(0, 0, -.35))
 with rec() as ub:      # the upper bed, folded away
-    rb('ub', (0, 0, 0), (.06, 1.62, .46), mahd); rb('ubf', (-.034, 0, 0), (.012, 1.50, .35), mah); box('ubm', (.035, 0, .01), (.04, 1.58, .43), lin, bev=.012)
+    rb('ub', (0, 0, 0), (.06, 1.62, .46), mahd); rb('ubf', (-.034, 0, 0), (.012, 1.50, .35), mahd); box('ubm', (.035, 0, .01), (.04, 1.58, .43), lin, bev=.012)
     for y in (-.45, .45): box('ubst', (-.012, y, 0), (.078, .045, .49), mat('strap', tint=(.20, .10, .05), rough=.6)); box('ublk', (-.054, y, -.06), (.012, .065, .05), brass)
 group(ub, (RX - .075, 1.76, 1.98), rot=(0, .07, 0))
 SCX = 3.36; lathe('scpl', [(.05, 0), (.045, .012), (.02, .02)], 10, brass, (SCX, BY - .02, 1.36), (math.pi / 2, 0, 0)); tube('scarm', [(SCX, BY - .03, 1.36), (SCX, BY - .12, 1.33), (SCX, BY - .15, 1.37), (SCX, BY - .15, 1.42)], .008, brass, 6); sc = lathe('scsh', [(.085, 1.40), (.078, 1.43), (.048, 1.50)], 12, shm, (SCX, BY - .15, 0), caps=False, lg='bed', size=.2); sc.visible_shadow = False; light('bedl', 'POINT', (SCX, BY - .16, 1.44), 4.2, (1, .58, .25), 'bed', .03)
@@ -146,6 +146,6 @@ cam = bpy.data.cameras.new('cam'); co = bpy.data.objects.new('cam', cam); kit.RO
 cycles(W, W * 9 // 16, SPP); [setattr(o, 'visible_glossy', False) for o in [*fx, shade] + [b for b in bpy.data.objects if b.name.startswith('fringe')]]      # their mirror picture right behind them looks like a second head
 for o in [*tea, *bk]: o.visible_glossy = False      # no stray bits of them in the black pane
 for o in bpy.data.objects:
-    if o.name.startswith('rk'): o.visible_shadow = False
+    if o.name.startswith(('rk', 'crod', 'cknob', 'chold')): o.visible_shadow = False
     if o.name.startswith('back'): o.visible_glossy = False
 finish(OUT, 'train', GROUPS, co, P, W, {'glass': [pane], 'coat': coatm}, by=BY + .04)

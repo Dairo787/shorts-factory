@@ -53,7 +53,7 @@ def air(img, t):
 def stamp(F, x, y, r, sy=1.25):
     k = int(r * sy) + 2; i, j = int(x), int(y); y0, y1, x0, x1 = max(0, j - k), min(TH, j + k + 1), max(0, i - k), min(TW, i + k + 1)
     if y0 >= y1 or x0 >= x1 or r < .5: return
-    px, py = (tx[y0:y1, x0:x1] - x) / r, (ty[y0:y1, x0:x1] - y) / (r * sy); q = px * px + py * py; a = np.clip((1 - np.sqrt(q)) * r + .5, 0, 1); m = a > 0; DX, DY, A, H_ = (f[y0:y1, x0:x1] for f in F); DX[m] = (-px * r * 7)[m]; DY[m] = (-py * r * 6)[m]; A[m] = np.maximum(A[m], a[m]); H_[m] = ((1 - .55 * q) + 2.4 * np.exp(-((px + .35) ** 2 + (py + .42) ** 2) / .055))[m]
+    px, py = (tx[y0:y1, x0:x1] - x) / r, (ty[y0:y1, x0:x1] - y) / (r * sy); q = px * px + py * py; a = np.clip((1 - np.sqrt(q)) * r + .5, 0, 1); m = a > 0; DX, DY, A, H_ = (f[y0:y1, x0:x1] for f in F); DX[m] = (-px * r * 7)[m]; DY[m] = (-py * r * 6)[m]; A[m] = np.maximum(A[m], a[m]); H_[m] = ((1 - .55 * np.minimum(q, 1)) + 2.4 * np.exp(-((px + .35) ** 2 + (py + .42) ** 2) / .055))[m]
 DR = np.random.default_rng(77); STAT = [np.zeros((TH, TW), np.float32) for _ in range(4)]
 for _ in range(820): stamp(STAT, DR.uniform(0, TW), DR.uniform(0, TH), U * min(5.2, .9 * math.exp(DR.normal(.35, .5))), DR.uniform(1, 1.3))
 SL = [dict(k=whole(1 / DR.uniform(11, 24)), ph=DR.random(), x=DR.uniform(.02, 1.15), r=DR.uniform(3.0, 4.8), w=DR.uniform(0, 6.28), sl=DR.uniform(.10, .26), seed=int(DR.integers(1 << 30))) for _ in range(26)]
@@ -75,7 +75,7 @@ def outside(t, breath):
     img, g, a = over(img, MI, t, (.20, .25, .27), .10); img += g + cv2.GaussianBlur(g, (0, 0), 8 * U) * .6 + cv2.GaussianBlur(g, (0, 0), 26 * U) * .4; n = max(1, int(round(.6 * mb * S * NE.s))); am, gl = NE.at(t); am = cv2.blur(am, (n, 1)); img = img * (1 - am[..., 3:]) + am[..., :3] * f3(.085, .100, .088); img = beside(img, t); img = air(img, t)
     dy = (1.3 * SB(t) + .55 * SB2(t)) * U; img = cv2.warpAffine(img, np.float32([[1, 0, 0], [0, 1, dy]]), (TW, TH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); return glass(img, t, breath) * LOOK['outside']
 # ---- inside
-FXP = J['px']['fox']; fs = FOC / FXP[0][2]; BR = whole(1 / 4.3); EAR = J['px']['ears']; EV = np.random.default_rng(9); TW_ = sorted(EV.uniform(.03, .97, 14)); TL = [(i + EV.uniform(.1, .6)) / 11 for i in range(11)]; HT = (.13, .41, .74)
+FXP = J['px']['fox']; fs = FOC / FXP[0][2]; BR = whole(1 / 4.3); EAR = J['px']['ears']; EV = np.random.default_rng(9); TW_ = sorted(EV.uniform(.03, .97, 20)); TL = [(i + EV.uniform(.1, .6)) / 11 for i in range(11)]; HT = (.06, .21, .35, .52, .68, .86)
 def bend(ims, x0, x1, y0, y1, f):
     """Move a small part of the picture: f(x, y) -> how far, in pixels."""
     x0, x1, y0, y1 = max(0, int(x0)), min(W, int(x1)), max(0, int(y0)), min(H, int(y1)); gy, gx = np.mgrid[y0:y1, x0:x1].astype(np.float32); dx, dy = f(gx, gy); mx, my = (gx - x0 + dx).astype(np.float32), (gy - y0 + dy).astype(np.float32)
