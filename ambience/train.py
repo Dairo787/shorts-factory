@@ -139,4 +139,3 @@ w_ = bpy.data.worlds.new('w'); S.world = w_; w_.use_nodes = True; w_.node_tree.n
 cam = bpy.data.cameras.new('cam'); co = bpy.data.objects.new('cam', cam); kit.ROOT.objects.link(co); S.camera = co; cam.lens = 31.5; co.location = (2.02, -1.98, 1.34); co.rotation_euler = (V((1.86, 2.6, 1.02)) - co.location).to_track_quat('-Z', 'Y').to_euler()
 cycles(W, W * 9 // 16, SPP); foxm = [o for o in fx if o.type == 'MESH']
 finish(OUT, 'train', GROUPS, co, P, W, {'glass': [pane], 'coat': coatm}, by=BY + .04)
-import train_outside; train_outside.build(OUT)

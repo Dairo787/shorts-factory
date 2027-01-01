@@ -1,20 +1,21 @@
 """What passes the train window: long strips of land at different distances, seen straight from the side. One strip = one period of the loop or a whole part of it.
 Each strip is saved as out_NAME.npz: amb (lit by the sky), glow (its own lights), a (cover), with its size in metres."""
-import bpy, os, math, random
+import bpy, os, sys, math, random, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from kit import *
 import kit, props
 from props import *
 def strip(out, name, L, z0, z1, ppm, build, chunk=3600, spp=24):
     """build() makes the land from x = 0 to L (it must fit together at the ends)."""
-    reset(); S = bpy.context.scene; VL = S.view_layers[0]
+    t0 = time.time(); reset(); S = bpy.context.scene; VL = S.view_layers[0]
     for g in ('amb', 'glow'): VL.lightgroups.add(name=g)
     w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; b = w.node_tree.nodes['Background']; b.inputs[0].default_value = (.55, .75, 1, 1); b.inputs[1].default_value = .8; w.lightgroup = 'amb'; light('sun', 'SUN', (0, 0, 50), 1.6, (.75, .88, 1), 'amb', .5, target=(18, 40, 0))
     build(); c = bpy.data.cameras.new('c'); o = bpy.data.objects.new('c', c); kit.ROOT.objects.link(o); S.camera = o; c.type = 'ORTHO'; c.sensor_fit = 'HORIZONTAL'; c.clip_end = 2000; o.rotation_euler = (math.pi / 2, 0, 0); H = round((z1 - z0) * ppm); W = round(L * ppm); n = math.ceil(W / chunk); parts = {k: [] for k in ('amb', 'glow', 'a')}
     for i in range(n):
         x0, x1 = W * i // n, W * (i + 1) // n; c.ortho_scale = (x1 - x0) / ppm; o.location = ((x0 + x1) / 2 / ppm, -300, (z0 + z1) / 2); cycles(x1 - x0, H, spp, 3); S.render.film_transparent = True
         for k, a in light_passes(out, ['amb', 'glow'], {'a': 'Alpha'}).items(): parts[k].append(a)
-    np.savez_compressed(f'{out}/out_{name}.npz', **{k: np.concatenate(v, 1).astype(np.float16) for k, v in parts.items()}, L=L, z0=z0, z1=z1, ppm=ppm); print('strip', name, W, H, flush=True)
+    np.savez_compressed(f'{out}/out_{name}.npz', **{k: np.concatenate(v, 1).astype(np.float16) for k, v in parts.items()}, L=L, z0=z0, z1=z1, ppm=ppm); print('strip', name, W, H, round(time.time() - t0), 's', flush=True)
 def land(xs, ys, f, m, size, name='land'): vs = [(x, y, f(x, y)) for y in ys for x in xs]; n = len(xs); return mesh(name, vs, [(j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i) for j in range(len(ys) - 1) for i in range(n - 1)], m, size=size)
 def wave(L, seed, ks, p=1.):     # smooth, and the same at 0 and L
     r = random.Random(seed); c = [(k, r.uniform(0, 6.28), k ** -p) for k in ks]; s = sum(a for *_, a in c); return lambda x: sum(a * math.sin(2 * math.pi * k * x / L + ph) for k, ph, a in c) / s
@@ -91,5 +92,7 @@ def near():
         q = a
         while q < b: cyl('post', (q, .1, top(q, 0) + .35), .05, 1.1, wood, 5); q += 2.4
         [tube('rail', [(a + i * 2.4, .05, top(a + i * 2.4, 0) + z) for i in range(int((b - a) / 2.4))], .028, wood, 4) for z in (.35, .72)]
-def build(out):
-    strip(out, 'hills', 1920, -5, 130, 2.0, hills); strip(out, 'shore', 1920, -5, 22, 8, shore); strip(out, 'mid', 1920, -5, 7, 16, mid); strip(out, 'near', NEAR, -2.6, 7.4, 45, near)
+STRIPS = dict(hills=(1920, -5, 130, 2.0, hills), shore=(1920, -5, 22, 8, shore), mid=(1920, -5, 7, 16, mid), near=(NEAR, -2.6, 7.4, 45, near))
+if __name__ == '__main__':      # blender -b -P ambience/train_outside.py -- OUT [names]
+    a = sys.argv[sys.argv.index('--') + 1:]; os.makedirs(a[0], exist_ok=True)
+    for n in a[1:] or STRIPS: strip(a[0], n, *STRIPS[n])
