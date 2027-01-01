@@ -1,0 +1,31 @@
+# Look only: may Poly Jitter upload long videos, and what is on the channel? Changes nothing.
+name: poly-look
+on: { push: { branches: [poly-ambience], paths: [.github/workflows/poly-look.yml] } }
+permissions: { contents: read }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_TOKEN_LOW_POLY: ${{ secrets.YT_TOKEN_LOW_POLY }}
+        run: |
+          python3 - <<'P'
+          import sys; sys.path.insert(0, 'agents'); import publish as p
+          from collections import Counter
+          a = {'Authorization': 'Bearer ' + p.yt_access('low-poly')}; api = 'https://www.googleapis.com/youtube/v3/'
+          c = p.http('GET', api + 'channels?part=status,statistics,contentDetails&mine=true', headers=a)[2]['items'][0]
+          print('LOOK long uploads:', c['status'].get('longUploadsStatus'), '| public videos', c['statistics'].get('videoCount'), '| views', c['statistics'].get('viewCount'))
+          pl = c['contentDetails']['relatedPlaylists']['uploads']; ids, tok = [], ''
+          while True:
+              r = p.http('GET', api + f'playlistItems?part=contentDetails&maxResults=50&playlistId={pl}' + (f'&pageToken={tok}' if tok else ''), headers=a)[2]
+              ids += [i['contentDetails']['videoId'] for i in r['items']]; tok = r.get('nextPageToken')
+              if not tok: break
+          V = []
+          for i in range(0, len(ids), 50): V += p.http('GET', api + 'videos?part=status&id=' + ','.join(ids[i:i+50]), headers=a)[2]['items']
+          print('LOOK all videos:', len(V), dict(Counter('scheduled' if v['status'].get('publishAt') else v['status']['privacyStatus'] for v in V)))
+          print('LOOK ids:', ' '.join(v['id'] for v in V))
+          P
