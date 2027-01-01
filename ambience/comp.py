@@ -36,7 +36,7 @@ def flames(t):
     for i, (c, w, h) in enumerate(((.27, .17, .8), (.5, .2, 1.05), (.73, .17, .74), (.4, .12, .9), (.62, .13, .95))):
         hh = h * ht * (1 + .30 * SF[i % 3](t)); sway = .05 * np.sin(TAU * (whole(.4 + .13 * i) * t) + fyy * 5 + i) * fyy * 2; u = (fx / FW - c - sway) / (w * (1 - .78 * np.clip(fyy / hh, 0, 1)) + .01); v = np.maximum(v, np.clip(1 - u * u, 0, 1) * np.clip(1.25 - fyy / hh, 0, 2))
     n = noise3(fx * .147, fyy * 11 - sc * .5, np.float32(whole(.12) * 32 * t)) * .62 + noise3(fx * .333 + 9, fyy * 20 - sc, np.float32(whole(.2) * 32 * t) + 5) * .38
-    q = np.clip(v * 1.15 - (n - .28) * (.55 + 1.5 * fyy), 0, 1); q *= np.clip(fyy * 14 + .6, 0, 1); ix = np.clip((q * 9.2).astype(int), 0, 7); return PAL[ix], np.clip(ix / 3, 0, 1).astype(np.float32)
+    q = np.clip(v * 1.08 - (n - .22) * (.95 + 1.3 * fyy), 0, 1); q *= np.clip(fyy * 5 + .45, 0, 1); ix = np.clip((q * 8.4).astype(int), 0, 7); return PAL[ix], np.clip(ix / 3, 0, 1).astype(np.float32)
 SPK = [(rng.random(), rng.uniform(.2, .8), rng.uniform(.8, 1.6), rng.uniform(-.25, .25), rng.integers(1, 9)) for _ in range(int(LOOP / 2.2))]
 # ---- snow outside
 NS = 1500; x0, x1, y0_, y1_, z0, z1 = -9, 9, 4.75, 17, -2.6, 4.6; sx, sz = rng.random(NS), rng.random(NS); sy = y0_ + (y1_ - y0_) * rng.random(NS) ** .8; sv = np.round(rng.uniform(.5, .95, NS) * LOOP / (z1 - z0)); sd = np.round(rng.uniform(.05, .3, NS) * LOOP / (x1 - x0)); sa = rng.uniform(.04, .16, NS); sk = np.round(rng.uniform(.12, .4, NS) * LOOP); sp = rng.uniform(0, TAU, NS); sr = rng.uniform(.010, .021, NS)

@@ -50,7 +50,7 @@ gl = bpy.data.materials.new('glass'); gl.use_nodes = True; n = gl.node_tree; n.n
 glass = quad('glass', ((WX0 + WX1) / 2, BY + .05, (WZ0 + WZ1) / 2), WX1 - WX0, WZ1 - WZ0, gl)
 for i in range(3):
     for j, (z0, z1) in enumerate(((WZ0, WZ0 + .76),)): quad('frost', (WX0 + ww * (i + .5), BY + .045, (z0 + z1) / 2), ww - .05, z1 - z0, mat(f'frost{i}{j}', image=pic(f'frost{i}{j}', art.frost(64 if j == 0 else 40, i + 3 * j)), alpha=True))
-for i, (dx, s_, h_) in enumerate(((-.06, 1, .07), (.1, .8, .12), (-.04, 1.05, .09))): o = lathe('sillsnow', [(.36, 0), (.33, h_ * .45), (.18 - .06 * (i % 2), h_ * .9), (.02, h_)], 9 - 2 * (i % 2), snow, (WX0 + ww * (i + .5) + dx, BY + .15, WZ0 - .01), (0, 0, i * .7)); o.scale = (s_, .28, 1)
+for i, (dx, s_, h_) in enumerate(((-.06, 1, .07), (.1, .8, .12), (-.04, 1.05, .09))): o = lathe('sillsnow', [(.36, 0), (.33, h_ * .45), (.18 - .06 * (i % 2), h_ * .9), (.02, h_)], 11, snow, (WX0 + ww * (i + .5) + dx, BY + .15, WZ0 - .01), (0, 0, i * .7)); o.scale = (s_, .28, 1)
 # curtains: folded cloth, gathered to the sides
 def curtain(x0, x1, tie):
     N, M_ = 15, 7; vs = []; fs = []
@@ -82,7 +82,7 @@ def ridge(y, h, seed, m, w=110, n_=34):
         for j in range(2): a_ = i * 3 + j; fs += [(a_, a_ + 3, a_ + 4), (a_, a_ + 4, a_ + 1)]
     mesh('ridge', vs, fs, m, size=45)
 mr1 = mat('mr1', 'snow_03', 96, (.5, .55, .78)); mr2 = mat('mr2', 'snow_03', 64, (.42, .42, .68)); ridge(150, 9.5, 2, mr1); ridge(230, 20, 5, mr2, 190)
-for x, y, h in ((-2.75, 9.6, 4.4), (-4.9, 13.5, 4.3), (.75, 13, 4), (2.9, 9.2, 3.7), (-7.2, 19, 4.2), (-.7, 20, 2.7)): pinetree(x, y, gz(x, y) - .1, h)
+for x, y, h in ((-3.75, 10.8, 4.5), (-4.9, 13.5, 4.3), (.75, 13, 4), (2.9, 9.2, 3.7), (-7.2, 19, 4.2), (-.7, 20, 2.7)): pinetree(x, y, gz(x, y) - .1, h)
 for i in range(80): x = R.uniform(-75, 5); y = R.uniform(40, 92); (pinetree(x, y, -2.7, R.uniform(2.6, 4.6)) if y > 66 or not -33 < x < -4 else 0)
 win = mat('win', tint=(1, .5, .14), emit=1.7, emit_only=True); housew = [mat(f'hw{i}', 'wood_planks', 64, c) for i, c in enumerate(((.55, .3, .22), (.5, .42, .36), (.35, .25, .2)))]; P['chimneys'] = []
 def house(x, y, z, w, d, h, rz, m):
@@ -97,12 +97,12 @@ def house(x, y, z, w, d, h, rz, m):
     group(o, (x, y, z), rz); c = Matrix.LocRotScale(V((x, y, z)), Euler((0, 0, rz)), V((1, 1, 1))) @ V((w * .25, d * .6, h + rf * .9 + .6)); P['chimneys'].append(tuple(c))
 for i, (x, y, w, rz) in enumerate(((-10.3, 46, 3.2, .3), (-15.6, 47, 3.4, .1), (-21.5, 48, 3.2, .45), (-12.5, 53, 3.3, .2), (-18.6, 54, 3.5, .35), (-25, 55, 3.2, .4), (-14.6, 61, 3.3, .1), (-28.5, 62, 3.4, .4))): house(x, y, -2.6, w, w * 1.25, w * .55, rz, housew[i % 3])
 with rec() as ch:   # village church
-    box('nave', (0, 0, 1.8), (3.4, 6, 3.6), housew[1], size=3); box('tower', (0, -3.6, 3.4), (2, 2, 6.8), housew[1], size=3); lathe('spire', [(1.6, 0), (.05, 4)], 4, housew[2], (0, -3.6, 6.8), (0, 0, .785), caps=False, size=3); box('cross', (0, -3.6, 11.2), (.1, .1, 1), iron); box('cross', (0, -3.6, 11.35), (.5, .1, .1), iron); quad('cw', (0, -4.62, 5.4), .6, 1, win, lg='glow'); quad('cw', (0, -4.62, 2.2), .8, 1.3, win, lg='glow')
+    box('nave', (0, 0, 1.8), (3.4, 6, 3.6), housew[1], size=3); box('tower', (0, -3.6, 3.4), (2, 2, 6.8), housew[1], size=3); lathe('spire', [(1.6, 0), (.05, 4)], 4, housew[2], (0, -3.6, 6.8), caps=False, size=3); box('cross', (0, -3.6, 11.2), (.1, .1, 1), iron); box('cross', (0, -3.6, 11.35), (.5, .1, .1), iron); quad('cw', (0, -4.62, 5.4), .6, 1, win, lg='glow'); quad('cw', (0, -4.62, 2.2), .8, 1.3, win, lg='glow')
     for s in (-1, 1): box('roof', (s * 1.0, 0, 4.25), (2.7, 6.4, .2), snow, (0, s * .785, 0), size=3)
 group(ch, (-21.5, 63, -2.6), .3, scale=.8)
 for i in range(7): x = -2.5 + i * 1.25; cyl('post', (x, 7.6, gz(x, 7.6) + .35), .06, .9, bark, 6); lathe('pcap', [(.1, 0), (.09, .06), (.02, .1)], 7, snow, (x, 7.6, gz(x, 7.6) + .8))
 for z in (.3, .62): tube('rail', [(-2.5 + i * 1.25, 7.55, gz(-2.5 + i * 1.25, 7.6) + z) for i in range(7)], .035, bark, 5)
-LP = V((-.73, 9.4, 1.32)); cyl('lpost', (-.73, 9.4, .4), .035, 1.7, iron, 6); [box('lbar', LP + V((a_ * .06, b_ * .06, 0)), (.018, .018, .19), iron) for a_ in (-1, 1) for b_ in (-1, 1)]; [box('lbar', LP + V((0, 0, z_)), (.15, .15, .025), iron) for z_ in (-.09, .09)]; box('lant', LP, (.1, .1, .16), mat('lantg', tint=(1, .5, .15), emit=3.2, emit_only=True), lg='glow'); lathe('lantt', [(.13, 0), (.02, .1)], 4, iron, LP + V((0, 0, .1)), (0, 0, .785)); light('lantern', 'POINT', LP - V((0, .2, 0)), 30, (1, .55, .2), 'glow', .08); P['lantern'] = [tuple(LP)]
+LP = V((-.73, 9.4, 1.32)); cyl('lpost', (-.73, 9.4, .4), .035, 1.7, iron, 6); [box('lbar', LP + V((a_ * .06, b_ * .06, 0)), (.018, .018, .19), iron) for a_ in (-1, 1) for b_ in (-1, 1)]; [box('lbar', LP + V((0, 0, z_)), (.15, .15, .025), iron) for z_ in (-.09, .09)]; box('lant', LP, (.1, .1, .16), mat('lantg', tint=(1, .5, .15), emit=3.2, emit_only=True), lg='glow'); lathe('lantt', [(.13, 0), (.02, .1)], 4, iron, LP + V((0, 0, .1))); light('lantern', 'POINT', LP - V((0, .2, 0)), 12, (1, .55, .2), 'glow', .08); P['lantern'] = [tuple(LP)]
 # ---------- stove on a stone hearth
 SX, SY = 4.42, 3.42
 box('stonewall', (4.68, BY - .06, 1.25), (2.44, .12, 2.6), stone, size=1.5); box('hearth', (4.68, 3.55, .05), (2.44, 1.3, .1), slab, size=1.4, bev=.02)
