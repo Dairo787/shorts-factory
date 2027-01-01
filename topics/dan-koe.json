@@ -3976,7 +3976,7 @@
    "idea": "A stack of bills sits beside a clock and one overlooked envelope starts glowing red each time the character delays opening it. When the character finally handles it early, the red fades and the scene returns to warm gold, showing how avoidance creates extra cost.",
    "hook": "A red notice slips from a stack of unopened bills.",
    "subarea": "bill management and avoidance costs",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -3989,6 +3989,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-01T10:02:45+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T10:02:47+00:00",
+     "status": "rejected",
+     "note": "too close to pay-it-small (ignored bill, late fees grow, shadow in the room)"
     }
    ]
   },
@@ -3998,7 +4008,7 @@
    "idea": "Two roommates begin with the same income, but one keeps buying status items while the other splits rent, shops carefully, and keeps a savings corner in the room. By the end, one room looks impressive for a night, while the other quietly builds security and freedom.",
    "hook": "Two identical rooms, one glowing with clutter, one with calm light.",
    "subarea": "lifestyle choices and financial comparison",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -4011,6 +4021,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-01T10:02:47+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T10:02:53+00:00",
+     "status": "rejected",
+     "note": "too close to looking-rich and past-the-glass (same pay, one buys status, one saves) and the-night-switch (two identical flats)"
     }
    ]
   },
@@ -4020,7 +4040,7 @@
    "idea": "A phone screen cracks, and one character rushes to replace it with the newest model while another repairs the old one and keeps saving. The payoff is a clear contrast between feeding vanity and funding stability.",
    "hook": "A cracked phone screen flashes cold under a bedside lamp.",
    "subarea": "consumerism versus restraint",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -4033,6 +4053,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-01T10:02:54+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T10:02:57+00:00",
+     "status": "rejected",
+     "note": "too close to fix-it-first (repair the old one vs buy new) and the-upgrade-trap"
     }
    ]
   },
@@ -4042,7 +4072,7 @@
    "idea": "A maker starts with tiny jobs, each one paid, logged, and completed with care, while a rival chases only big dreams and never finishes anything. The visual ending shows the small jobs stacking into a steady stream of gold, proving that reliable habits build real income.",
    "hook": "A single small order lands on an empty worktable.",
    "subarea": "business growth and consistency",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -4055,6 +4085,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-01T10:03:40+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T10:18:02+00:00",
+     "status": "in_production",
+     "note": "story small-jobs-first"
     }
    ]
   },
@@ -4064,7 +4104,7 @@
    "idea": "A dark workshop brightens only when the character returns nightly to organize parts, label bins, and prepare for tomorrow’s work. The payoff is a clean, efficient system that turns late-night effort into future speed and profit.",
    "hook": "A workshop lamp switches on over scattered tools.",
    "subarea": "systems and workspace discipline",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -4077,6 +4117,11 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-01T10:03:54+00:00",
+     "status": "rejected",
+     "note": "too close to pack-the-night-before (previous run: prepare for tomorrow), a-place-for-it and the-desk-that-pays (organising a workspace)"
     }
    ]
   },
@@ -4086,7 +4131,7 @@
    "idea": "At the store, one character follows a short list and leaves with glowing essentials, while another drifts aisle to aisle and leaves with a heavy, cold cart. The ending shows the first character’s budget intact and the second character’s wallet emptied by wandering choices.",
    "hook": "A grocery cart rolls toward two very different checkout lines.",
    "subarea": "budgeting and impulse control",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -4099,6 +4144,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-01T10:03:54+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T10:03:54+00:00",
+     "status": "rejected",
+     "note": "same idea as the-list (shop with a list vs drift the aisles)"
     }
    ]
   },
@@ -4108,7 +4163,7 @@
    "idea": "A monthly card glows red as it renews for a gym, app, or club the character never uses, while a second figure cancels it and redirects the same money into a savings box. The payoff is the visible return of lost cash once the habit is cut off.",
    "hook": "A glowing membership card slides into a payment tray.",
    "subarea": "subscription waste",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -4121,6 +4176,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-01T10:03:54+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T10:03:54+00:00",
+     "status": "rejected",
+     "note": "too close to free-for-now (forgotten subscriptions renewing and draining savings)"
     }
    ]
   },
@@ -4130,7 +4195,7 @@
    "idea": "Each payday, one character opens three labeled envelopes and fills them with purpose, while another throws the same cash into a single pile and loses track of it. The ending shows how simple separation creates clarity, calm, and money that actually stays.",
    "hook": "Three plain envelopes sit under a warm desk lamp.",
    "subarea": "budgeting and allocation",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -4143,6 +4208,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-01T10:03:55+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T10:18:02+00:00",
+     "status": "in_production",
+     "note": "story four-envelopes"
     }
    ]
   },
