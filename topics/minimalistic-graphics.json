@@ -498,7 +498,7 @@
    "idea": "Show a pawn buying the trend item while the item fades on a rotating display. The payoff is a simple value-loss comparison that makes trend-chasing look expensive compared with waiting.",
    "hook": "Trends are expensive because they expire fast.",
    "subarea": "consumer behavior",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:47:26+00:00",
    "source": {
     "provider": "openai",
@@ -511,6 +511,16 @@
      "at": "2026-12-19T07:47:26+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074726"
+    },
+    {
+     "at": "2027-01-01T04:03:37+00:00",
+     "status": "reserved",
+     "note": "taken for production (kind fallback: none unused)"
+    },
+    {
+     "at": "2027-01-01T04:14:49+00:00",
+     "status": "in_production",
+     "note": "video twenty-five-a-wear"
     }
    ]
   },
