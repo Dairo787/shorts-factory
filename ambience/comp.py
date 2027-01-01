@@ -30,12 +30,12 @@ def warp(tex, quad, interp=cv2.INTER_LINEAR, ss=1):
     h, w = tex.shape[:2]; A = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), np.float32([[q[0], q[1]] for q in quad])); x0, y0 = [int(max(0, min(q[i] for q in quad) - 3)) for i in (0, 1)]; x1 = int(min(W, max(q[0] for q in quad) + 4)); y1 = int(min(H, max(q[1] for q in quad) + 4))
     B = np.array([[2, 0, -2 * x0], [0, 2, -2 * y0], [0, 0, 1.]]) @ A; o = cv2.warpPerspective(tex, B, (2 * (x1 - x0), 2 * (y1 - y0)), flags=interp); return cv2.resize(o, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA), slice(y0, y1), slice(x0, x1)
 # ---- flames: a small pixel picture, like a flip book, 15 pictures a second
-FW, FH = 72, 50; fy, fx = np.mgrid[0:FH, 0:FW].astype(np.float32); fyy = (FH - 1 - fy) / FH; PAL = np.array([[0, 0, 0], [.35, .03, .0], [.8, .1, .01], [1.25, .26, .02], [1.7, .5, .05], [2.1, .85, .14], [2.4, 1.3, .36], [2.6, 1.8, .8]], np.float32)
+FW, FH = 108, 75; fy, fx = np.mgrid[0:FH, 0:FW].astype(np.float32); fyy = (FH - 1 - fy) / FH; PAL = np.array([[0, 0, 0], [.35, .03, .0], [.8, .1, .01], [1.25, .26, .02], [1.7, .5, .05], [2.1, .85, .14], [2.4, 1.3, .36], [2.6, 1.8, .8]], np.float32)
 def flames(t):
     ht = .78 + .14 * SA(t); v = np.zeros((FH, FW), np.float32); sc = whole(.95) * 64 * t
     for i, (c, w, h) in enumerate(((.27, .17, .8), (.5, .2, 1.05), (.73, .17, .74), (.4, .12, .9), (.62, .13, .95))):
         hh = h * ht * (1 + .30 * SF[i % 3](t)); sway = .05 * np.sin(TAU * (whole(.4 + .13 * i) * t) + fyy * 5 + i) * fyy * 2; u = (fx / FW - c - sway) / (w * (1 - .78 * np.clip(fyy / hh, 0, 1)) + .01); v = np.maximum(v, np.clip(1 - u * u, 0, 1) * np.clip(1.25 - fyy / hh, 0, 2))
-    n = noise3(fx * .22, fyy * 11 - sc * .5, np.float32(whole(.12) * 32 * t)) * .62 + noise3(fx * .5 + 9, fyy * 20 - sc, np.float32(whole(.2) * 32 * t) + 5) * .38
+    n = noise3(fx * .147, fyy * 11 - sc * .5, np.float32(whole(.12) * 32 * t)) * .62 + noise3(fx * .333 + 9, fyy * 20 - sc, np.float32(whole(.2) * 32 * t) + 5) * .38
     q = np.clip(v * 1.15 - (n - .28) * (.55 + 1.5 * fyy), 0, 1); q *= np.clip(fyy * 14 + .6, 0, 1); ix = np.clip((q * 9.2).astype(int), 0, 7); return PAL[ix], np.clip(ix / 3, 0, 1).astype(np.float32)
 SPK = [(rng.random(), rng.uniform(.2, .8), rng.uniform(.8, 1.6), rng.uniform(-.25, .25), rng.integers(1, 9)) for _ in range(int(LOOP / 2.2))]
 # ---- snow outside
@@ -63,7 +63,7 @@ def puffs(img, px, py, d, t, n, rise, size, col, seed, period, drift=.2, a=.5, m
 LT = (cv2.resize(art.label(), (384, 384), interpolation=cv2.INTER_NEAREST) ** 2.2).astype(np.float32); REV = whole(33.333 / 60); STR = [(whole(1 / 6.5), 0), (whole(1 / 8.2), 2), (whole(1 / 7.3), 4)]
 yv, xv = np.mgrid[0:H, 0:W]; VIG = (1 - .30 * np.clip(np.hypot((xv - W / 2) / (W / 2), (yv - H / 2) / (H / 2)) - .45, 0, 1) ** 1.6)[..., None].astype(np.float32); DIT = ((np.random.default_rng(1).random((H, W, 1)) + np.random.default_rng(2).random((H, W, 1))) - 1).astype(np.float32) * .6
 def frame(i):
-    t = (i % N) / N; tf = (i // 2 * 2 % N) / N; fl = [1 + .26 * SF[j](tf) + .14 * SA(tf) for j in range(3)]; w = dict(LOOK); ca = 1 + .1 * SC[0](t)
+    t = (i % N) / N; tf = (i // 2 * 2 % N) / N; fl = [1 + .36 * SF[j](tf) + .18 * SA(tf) for j in range(3)]; w = dict(LOOK); ca = 1 + .1 * SC[0](t)
     for j in range(3): w[f'fire{j + 1}'] *= fl[j]; k, p = STR[j]; w[f'str{j + 1}'] *= 1 + .16 * math.sin(TAU * k * t + p)
     w['candle'] *= ca; L = (np.array([w[g] for g in GR], np.float32) @ G).reshape(H, W, 3)
     breathe(L, t);

@@ -13,7 +13,7 @@ for g in GROUPS: VL.lightgroups.add(name=g)
 P = {}      # things the compositor needs: name -> 3D points
 pic = lambda n, a: img_np(n, a)
 # ---------- materials
-wall = mat('wall', 'wood_planks', 256, (1, .8, .6), val=.95); floor = mat('floor', 'wood_floor_worn', 256, (.8, .66, .55), sat=.85, val=.8, rough=.4, spec=.45)
+wall = mat('wall', 'wood_planks', 256, (1, .8, .6), val=.95); floor = mat('floor', 'wood_floor_worn', 256, (.8, .66, .55), sat=.85, val=.72, rough=.55, spec=.25)
 ceil = mat('ceil', 'dark_wooden_planks', 256, (1, .8, .62), val=1.1); beam = mat('beam', 'weathered_brown_planks', 160, (1, .78, .6), val=.9)
 oak = mat('oak', 'oak_veneer_01', 160, (.62, .36, .19), rough=.5); wal = mat('walnut', 'black_walnut_veneer_01', 160, (.34, .19, .12), rough=.42, spec=.4); trim = mat('trim', 'oak_veneer_01', 128, (.42, .25, .15))
 stone = mat('stone', 'castle_wall_slates', 224, (.8, .74, .72), val=.95); slab = mat('slab', 'japanese_stone_wall', 128, (.8, .78, .82)); iron = mat('iron', 'snow_floor', 96, (.1, .1, .115), rough=.5, spec=.5); ironl = mat('ironl', 'snow_floor', 96, (.24, .24, .27), rough=.4, spec=.5)
@@ -50,7 +50,7 @@ gl = bpy.data.materials.new('glass'); gl.use_nodes = True; n = gl.node_tree; n.n
 glass = quad('glass', ((WX0 + WX1) / 2, BY + .05, (WZ0 + WZ1) / 2), WX1 - WX0, WZ1 - WZ0, gl)
 for i in range(3):
     for j, (z0, z1) in enumerate(((WZ0, WZ0 + .76),)): quad('frost', (WX0 + ww * (i + .5), BY + .045, (z0 + z1) / 2), ww - .05, z1 - z0, mat(f'frost{i}{j}', image=pic(f'frost{i}{j}', art.frost(64 if j == 0 else 40, i + 3 * j)), alpha=True))
-for i in range(3): o = lathe('sillsnow', [(.36, 0), (.33, .05), (.18, .1 + .02 * i), (.02, .11 + .02 * i)], 9, snow, (WX0 + ww * (i + .5), BY + .15, WZ0 - .01)); o.scale = (1, .28, 1)
+for i, (dx, s_, h_) in enumerate(((-.06, 1, .07), (.1, .8, .12), (-.04, 1.05, .09))): o = lathe('sillsnow', [(.36, 0), (.33, h_ * .45), (.18 - .06 * (i % 2), h_ * .9), (.02, h_)], 9 - 2 * (i % 2), snow, (WX0 + ww * (i + .5) + dx, BY + .15, WZ0 - .01), (0, 0, i * .7)); o.scale = (s_, .28, 1)
 # curtains: folded cloth, gathered to the sides
 def curtain(x0, x1, tie):
     N, M_ = 15, 7; vs = []; fs = []
@@ -97,15 +97,15 @@ def house(x, y, z, w, d, h, rz, m):
     group(o, (x, y, z), rz); c = Matrix.LocRotScale(V((x, y, z)), Euler((0, 0, rz)), V((1, 1, 1))) @ V((w * .25, d * .6, h + rf * .9 + .6)); P['chimneys'].append(tuple(c))
 for i, (x, y, w, rz) in enumerate(((-10.3, 46, 3.2, .3), (-15.6, 47, 3.4, .1), (-21.5, 48, 3.2, .45), (-12.5, 53, 3.3, .2), (-18.6, 54, 3.5, .35), (-25, 55, 3.2, .4), (-14.6, 61, 3.3, .1), (-28.5, 62, 3.4, .4))): house(x, y, -2.6, w, w * 1.25, w * .55, rz, housew[i % 3])
 with rec() as ch:   # village church
-    box('nave', (0, 0, 1.8), (3.4, 6, 3.6), housew[1], size=3); box('tower', (0, -3.6, 3.4), (2, 2, 6.8), housew[1], size=3); lathe('spire', [(1.6, 0), (.05, 4)], 4, snow, (0, -3.6, 6.8), caps=False, size=3); quad('cw', (0, -4.62, 5.4), .6, 1, win, lg='glow'); quad('cw', (0, -4.62, 2.2), .8, 1.3, win, lg='glow')
+    box('nave', (0, 0, 1.8), (3.4, 6, 3.6), housew[1], size=3); box('tower', (0, -3.6, 3.4), (2, 2, 6.8), housew[1], size=3); lathe('spire', [(1.6, 0), (.05, 4)], 4, housew[2], (0, -3.6, 6.8), (0, 0, .785), caps=False, size=3); box('cross', (0, -3.6, 11.2), (.1, .1, 1), iron); box('cross', (0, -3.6, 11.35), (.5, .1, .1), iron); quad('cw', (0, -4.62, 5.4), .6, 1, win, lg='glow'); quad('cw', (0, -4.62, 2.2), .8, 1.3, win, lg='glow')
     for s in (-1, 1): box('roof', (s * 1.0, 0, 4.25), (2.7, 6.4, .2), snow, (0, s * .785, 0), size=3)
 group(ch, (-21.5, 63, -2.6), .3, scale=.8)
 for i in range(7): x = -2.5 + i * 1.25; cyl('post', (x, 7.6, gz(x, 7.6) + .35), .06, .9, bark, 6); lathe('pcap', [(.1, 0), (.09, .06), (.02, .1)], 7, snow, (x, 7.6, gz(x, 7.6) + .8))
 for z in (.3, .62): tube('rail', [(-2.5 + i * 1.25, 7.55, gz(-2.5 + i * 1.25, 7.6) + z) for i in range(7)], .035, bark, 5)
-LP = V((.35, 7.6, gz(.35, 7.6) + 1.72)); cyl('lpost', (.35, 7.68, gz(.35, 7.6) + .8), .045, 1.9, bark, 6); [box('lbar', LP + V((a_ * .085, b_ * .085, 0)), (.022, .022, .24), iron) for a_ in (-1, 1) for b_ in (-1, 1)]; [box('lbar', LP + V((0, 0, z_)), (.2, .2, .025), iron) for z_ in (-.11, .11)]; box('lant', LP, (.15, .15, .2), mat('lantg', tint=(1, .5, .15), emit=3.2, emit_only=True), lg='glow'); lathe('lantt', [(.15, 0), (.02, .1)], 4, iron, LP + V((0, 0, .12))); light('lantern', 'POINT', LP - V((0, .2, 0)), 30, (1, .55, .2), 'glow', .08); P['lantern'] = [tuple(LP)]
+LP = V((-.73, 9.4, 1.32)); cyl('lpost', (-.73, 9.4, .4), .035, 1.7, iron, 6); [box('lbar', LP + V((a_ * .06, b_ * .06, 0)), (.018, .018, .19), iron) for a_ in (-1, 1) for b_ in (-1, 1)]; [box('lbar', LP + V((0, 0, z_)), (.15, .15, .025), iron) for z_ in (-.09, .09)]; box('lant', LP, (.1, .1, .16), mat('lantg', tint=(1, .5, .15), emit=3.2, emit_only=True), lg='glow'); lathe('lantt', [(.13, 0), (.02, .1)], 4, iron, LP + V((0, 0, .1)), (0, 0, .785)); light('lantern', 'POINT', LP - V((0, .2, 0)), 30, (1, .55, .2), 'glow', .08); P['lantern'] = [tuple(LP)]
 # ---------- stove on a stone hearth
 SX, SY = 4.42, 3.42
-box('stonewall', (4.68, BY - .06, 1.25), (2.44, .12, 2.6), stone, size=1.5); box('hearth', (4.68, 3.45, .05), (2.44, 1.5, .1), slab, size=1.4, bev=.02)
+box('stonewall', (4.68, BY - .06, 1.25), (2.44, .12, 2.6), stone, size=1.5); box('hearth', (4.68, 3.55, .05), (2.44, 1.3, .1), slab, size=1.4, bev=.02)
 box('mantel', (SX, BY - .2, 1.78), (1.75, .24, .08), beam, grain='x', size=1.2); [box('corbel', (SX + s * .7, BY - .17, 1.69), (.08, .16, .1), beam) for s in (-1, 1)]
 fx, fz, fw, fh = SX, .66, .72, .46; y0 = SY - .33
 box('sbot', (fx, SY, .36), (.98, .66, .1), iron, size=.8, bev=.015); box('stop', (fx, SY, 1.0), (1.04, .72, .07), ironl, size=.8, bev=.015); box('sback', (fx, SY + .3, .68), (.96, .05, .6), iron)
@@ -115,17 +115,17 @@ for s in (-1, 1): box('bar', (fx + s * .12, y0 - .005, fz), (.016, .02, fh), iro
 for sx in (-1, 1):
     for sy in (-1, 1): box('leg', (fx + sx * .4, SY + sy * .25, .2), (.07, .07, .24), iron, (0, sx * .12, 0))
 tube('handle', [(fx + .41, y0 - .03, fz - .06), (fx + .41, y0 - .07, fz - .04), (fx + .41, y0 - .07, fz + .06)], .012, brass, 5)
-pipe = cyl('pipe', (fx, SY + .12, 2.0), .085, 2.0, ironl, 10, size=.8); [cyl('ring', (fx, SY + .12, z), .1, .05, iron, 10) for z in (1.06, 1.62, 2.4)]
+pipe = cyl('pipe', (fx, SY + .12, 2.0), .085, 2.0, ironl, 10, size=.8); [cyl('ring', (fx, SY + .12, z), .1, .05, iron, 10) for z in (1.06, 1.62)]; lathe('collar', [(.19, -.02), (.19, .02)], 12, iron, (fx, SY + .12, cz(SY + .12) - .005), (-math.atan(.26), 0, 0))
 char = mat('char', 'pine_bark', 48, (.2, .13, .1)); brick = mat('fbrick', 'mixed_brick_wall', 96, (.3, .2, .16)); box('firebrick', (fx, SY + .25, fz), (.84, .04, .54), brick, size=.7); ember = mat('ember', 'pine_bark', 32, (1, .3, .05), val=3, emit=3.5, emit_only=True)
 for i, (x, y, z, rz, ry) in enumerate(((-.1, -.1, .485, .12, .05), (.12, .03, .485, -.15, -.04), (.0, -.04, .575, .35, .1))): o = cyl('log', (fx + x, SY + y, z), .055, .46, char, 7, size=.5); o.rotation_euler = (0, math.pi / 2 + ry, rz)
 embers = [mat(f'em{i}', tint=c, emit=e, emit_only=True) for i, (c, e) in enumerate((((1, .1, .01), .5), ((1, .2, .02), 1.5), ((1, .34, .05), 3.2), ((.12, .05, .04), .15)))]
 for i in range(90): s_ = R.uniform(.018, .045); x, y = R.uniform(-.36, .36), R.uniform(-.22, .18); box('coal', (fx + x, SY + y, .418 + R.uniform(0, .022)), (s_ * 1.3, s_, s_ * .8), embers[R.choice((0, 0, 1, 1, 2, 3, 3))], (R.random(), R.random(), R.random() * 3), lg='fire' + str(1 + int((x + .36) / .241) % 3))
-flame = quad('flame', (fx, SY - .1, .655), .64, .44, mat('flame', tint=(1, .4, .08), emit=9, emit_only=True), lg='fire1'); flame.visible_camera = False; flame.visible_shadow = False
-P['flame'] = [tuple(flame.matrix_world @ v.co) for v in flame.data.vertices] if False else [(fx - .32, SY - .1, .875), (fx + .32, SY - .1, .875), (fx + .32, SY - .1, .435), (fx - .32, SY - .1, .435)]
+flame = quad('flame', (fx, SY - .2, .645), .7, .44, mat('flame', tint=(1, .4, .08), emit=9, emit_only=True), lg='fire1'); flame.visible_camera = False; flame.visible_shadow = False
+P['flame'] = [tuple(flame.matrix_world @ v.co) for v in flame.data.vertices] if False else [(fx - .35, SY - .2, .865), (fx + .35, SY - .2, .865), (fx + .35, SY - .2, .425), (fx - .35, SY - .2, .425)]
 for g, dx, dz, e in (('fire1', -.17, 0, 15), ('fire2', .02, .1, 17), ('fire3', .19, -.03, 15)): light(g, 'POINT', (fx + dx, y0 - .07, fz + dz), e, (1, .36, .09), g, .07)
 with rec() as kt:   # kettle on the stove
     lathe('k', [(.1, 0), (.125, .03), (.12, .1), (.07, .16), (.03, .17)], 10, mat('enamel', tint=(.08, .16, .2), rough=.25, spec=.6, coat=.5)); cyl('kl', (0, 0, .185), .018, .03, brass, 6); tube('ks', [(.1, 0, .06), (.17, 0, .1), (.2, 0, .155)], [.028, .02, .014], mat('enamel'), 6); tube('kh', [(-.08, 0, .14), (-.07, 0, .25), (.02, 0, .275), (.08, 0, .24), (.08, 0, .14)], .009, plast, 5)
-group(kt, (fx - .25, SY - .05, 1.036), .5); P['kettle'] = [tuple(V((fx - .25, SY - .05, 1.036)) + V((.2 * math.cos(.5), .2 * math.sin(.5), .17)))]
+KA = math.pi + .35; group(kt, (fx - .27, SY - .05, 1.036), KA); P['kettle'] = [tuple(V((fx - .27, SY - .05, 1.036)) + V((.2 * math.cos(KA), .2 * math.sin(KA), .17)))]
 def log(x, y, z, r, l, ry=0): o = lathe('flog', [(r, -l / 2), (r, l / 2)], 8, [bark, cut], (x, y, z), (math.pi / 2, R.random() * 3, ry), size=.5); [setattr(p, 'material_index', 1) for p in o.data.polygons[-2:]]
 WSX = 5.5   # log pile beside the stove
 for j, n_ in enumerate((4, 3, 4, 3, 2)):
@@ -136,8 +136,8 @@ with rec() as mt:
     for i, (x, h) in enumerate(((-.62, .16), (-.5, .11), (.58, .13))): cyl('cnd', (x, 0, h / 2), .032, h, cream, 8); tube('wick', [(x, 0, h), (x, 0, h + .018)], .003, plast, 4); P.setdefault('candles', []).append((SX + x, BY - .2, 1.82 + h + .02)); light('cl', 'POINT', (SX + x, BY - .24, 1.82 + h + .06), .9, (1, .5, .17), 'candle', .03)
     lathe('vase', [(.05, 0), (.08, .07), (.06, .15), (.03, .19), (.04, .21)], 9, mat('vase', tint=(.16, .24, .27), rough=.4), (.33, 0, 0))
     for i in range(7): q = i * .9; tube('twig', [(.33, 0, .18), (.33 + .05 * math.cos(q), .03 * math.sin(q), .3), (.33 + .13 * math.cos(q), .05 * math.sin(q), .38 + .03 * (i % 3))], .004, bark, 4); lathe('berry', [(.004, -.014), (.014, 0), (.004, .014)], 5, mat('berry', tint=(.5, .04, .03), rough=.4), (.33 + .13 * math.cos(q), .05 * math.sin(q), .385 + .03 * (i % 3)))
-    with rec() as fr: box('fr', (0, 0, .15), (.24, .025, .3), oak); quad('frp', (0, -.014, .15), .2, .26, mat('p_sun2', image=pic('sun2', art.poster('sun'))))
-    group(fr, (-.15, .03, 0), rot=(-.14, 0, 0))
+    with rec() as fr: box('fr', (0, 0, .15), (.24, .025, .3), oak); quad('frp', (0, -.014, .15), .2, .26, mat('p_wave', image=pic('wave', art.poster('wave'))))
+    group(fr, (-.29, .03, 0), rot=(-.14, 0, 0))
 group(mt, (SX, BY - .2, 1.82))
 # ---------- hifi console under the window
 CX, CY, CH = 1.86, 3.86, .6
@@ -172,7 +172,7 @@ def plant(x, y, z, s, n_=11, seed=1, droop=.5, m=(leaf, leaf2)):
             for p_, w_ in zip(c, wd): vs += [p_ - N_ * w_ + V((0, 0, w_ * .35)), p_, p_ + N_ * w_ + V((0, 0, w_ * .35))]
             mesh('leaf', vs, [f for k in range(3) for f in ((k * 3, k * 3 + 1, k * 3 + 4, k * 3 + 3), (k * 3 + 1, k * 3 + 2, k * 3 + 5, k * 3 + 4))], m[i % 2])
     group(o, (x, y, z), scale=s)
-plant(.98 - .12, BY - .08, WZ0, .62, 9, 2); plant(2.72, BY - .1, WZ0, .55, 10, 5, .9)
+plant(1.15, BY - .1, WZ0, .6, 9, 2); plant(2.5, BY - .1, WZ0, .55, 10, 5, .9)
 # ---------- left wall: bookshelf, pictures, floor lamp
 BX, B0, B1 = .17, 2.72, 3.72
 for y in (B0, B1): box('bs', (BX, y, 1.0), (.32, .035, 2.0), oak, grain='z', size=1)
@@ -184,8 +184,8 @@ for i, z in enumerate((.06, .46, .86, 1.26, 1.66, 2.0)):
 plant(BX, B0 + .2, 1.275, .5, 8, 8, 1.1); lathe('pottery', [(.05, 0), (.075, .08), (.04, .15), (.05, .17)], 8, terra, (BX, B0 + .22, .476)); box('radio', (BX, B0 + .16, 1.675 + .075), (.1, .2, .15), mat('rad', tint=(.55, .2, .12), rough=.5)); plant(BX, 3.3, 2.015, .6, 11, 12, 1.5)
 for i, (y, z, k) in enumerate(((2.3, 1.72, 'disc'), (2.3, 1.05, 'sun'))): box('pf', (.02, y, z), (.03, .46, .62), trim, grain='z'); quad('pp', (.038, y, z), .4, .56, mat('p_' + k, image=pic(k, art.poster(k)), rough=.5), (0, 0, math.pi / 2))
 LX, LY = .45, 3.93   # floor lamp in the corner
-cyl('lb', (LX, LY, .015), .14, .03, iron, 10); tube('lp', [(LX, LY, .02), (LX, LY, 1.5)], .012, brass, 6)
-shade = lathe('shade', [(.21, 1.42), (.13, 1.72)], 10, mat('shade', image=pic('shade', art.knit(32, 32, 'f2c98a', 6)), emit=1.15, rough=.9), (LX, LY, 0), caps=False, lg='lamp', size=.3); light('lamp', 'POINT', (LX, LY, 1.56), 20, (1, .62, .3), 'lamp', .06); shade.visible_shadow = False
+cyl('lb', (LX, LY, .015), .14, .03, iron, 10); tube('lp', [(LX, LY, .02), (LX, LY, 1.5)], .02, brass, 6)
+shade = lathe('shade', [(.21, 1.42), (.13, 1.72)], 10, mat('shade', image=pic('shade', art.knit(32, 32, 'f2c98a', 6)), emit=2.1, rough=.9), (LX, LY, 0), caps=False, lg='lamp', size=.3); light('lamp', 'POINT', (LX, LY, 1.56), 20, (1, .62, .3), 'lamp', .06); shade.visible_shadow = False
 # ---------- string lights
 def strand(a_, b_, n_, sag, off, ph):
     pts = []; k = 4
@@ -193,7 +193,7 @@ def strand(a_, b_, n_, sag, off, ph):
     tube('wire', pts, .006, cable, 4)
     for i in range(n_ + 1):
         p_ = pts[min(i * k, len(pts) - 1)]; g = 'str' + str((i + ph) % 3 + 1); cyl('sock', p_ - V((0, 0, .018)), .011, .03, cable, 6); lathe('bulb', [(.008, -.062), (.019, -.045), (.02, -.03), (.01, -.008)], 7, mat('bulb', tint=(1, .55, .2), emit=42, emit_only=True), p_ - V((0, 0, .022)), lg=g).visible_glossy = False; P.setdefault(g, []).append(tuple(p_ - V((0, 0, .06))))
-strand((.06, BY - .16, 2.4), (RX - .05, BY - .16, 2.4), 18, .11, 0, 0); strand((.05, 1.2, 2.5), (.05, BY - .16, 2.4), 9, .11, 0, 1)
+strand((.06, BY - .3, 2.4), (RX - .05, BY - .3, 2.4), 18, .11, 0, 0); strand((.05, 1.2, 2.5), (.05, BY - .3, 2.4), 9, .11, 0, 1)
 # ---------- guitar on a wall hook between window and stove
 with rec() as gt:
     top = mat('gtop', 'oak_veneer_01', 128, (1, .62, .28), val=1.1, rough=.3, spec=.5); side = mat('gside', 'black_walnut_veneer_01', 96, (.9, .5, .3), rough=.35)
@@ -202,9 +202,10 @@ with rec() as gt:
     box('neck', (0, .01, .68), (.05, .03, .56), side); box('fb', (0, -.008, .64), (.046, .008, .62), plast); box('gh', (0, .012, 1.02), (.075, .02, .14), side); box('bridge', (0, -.006, .13), (.12, .012, .02), plast)
     for s in (-1, 1): [cyl('peg', (s * .05, .012, .985 + i * .03), .008, .018, brass, 5) for i in range(3)]
     for i in range(6): tube('gs', [(-.016 + i * .0064, -.014, .13), (-.014 + i * .0056, -.014, .95)], .0012, brass, 3)
-group(gt, (3.16 + .11, BY - .12, .78), rot=(.0, .05, 0)); box('hook', (3.325, BY - .03, 1.79), (.1, .06, .03), iron)
+group(gt, (3.16 + .11, BY - .12, .78), rot=(.0, .05, 0)); box('hook', (3.33, BY - .03, 1.75), (.13, .05, .05), iron); [box('hook', (3.33 + s * .045, BY - .1, 1.755), (.018, .15, .02), iron) for s in (-1, 1)]
+lathe('pouf', [(.15, 0), (.235, .07), (.245, .15), (.2, .25), (.05, .285)], 12, kn, (.88, 1.78, 0), size=.5)          # knitted seat in the empty corner
 # ---------- rug, armchair, table
-box('rug', (3.05, 2.55, .008), (2.5, 1.66, .016), mat('rug', image=pic('rug', art.rug()), rough=1), (0, 0, .06), uv=lambda p, n_: (p.x / 2.5 + .5, p.y / 1.66 + .5))
+box('rug', (2.98, 2.09, .008), (2.7, 1.5, .016), mat('rug', image=pic('rug', art.rug()), rough=1), (0, 0, .015), uv=lambda p, n_: (p.x / 2.7 + .5, p.y / 1.5 + .5))
 with rec() as ac:   # faces -y before turning
     box('seat', (0, 0, .3), (.66, .68, .16), leath, bev=.03, size=.8); box('cush', (0, -.03, .43), (.56, .6, .14), leath, bev=.045, size=.8); box('back', (0, .32, .66), (.68, .17, .78), leath, (-.2, 0, 0), bev=.05, size=.8)
     for s in (-1, 1): box('armr', (s * .38, -.02, .44), (.15, .74, .36), leath, bev=.045, size=.8)
@@ -232,7 +233,7 @@ with rec() as bt:   # boots drying by the stove
     for dy, rz in ((-.09, .12), (.09, -.1)):
         with rec() as b1: prism('boot', [(0, .02), (.26, .02), (.285, .05), (.27, .095), (.19, .125), (.125, .165), (.118, .3), (0, .3)], .095, mat('bootl', 'brown_leather', 64, (.72, .56, .44), val=.9, rough=.6), (0, -.047, 0), size=.5); box('sole', (.14, 0, .012), (.29, .105, .025), plast); box('cuff', (.059, 0, .3), (.135, .112, .045), mat('cuffm', tint=(.42, .33, .24)), bev=.01); [box('lace', (.155 + .022 * i, 0, .152 - .014 * i), (.01, .07, .01), mat('lacem', tint=(.4, .3, .2)), (0, .5, 0)) for i in range(3)]
         group(b1, (0, dy, 0), rz)
-group(bt, (3.69, 3.36, .1), -1.35)
+group(bt, (3.84, 3.33, .1), math.pi + .5)
 # ---------- a fox asleep in the armchair: our own character
 fur = mat('fur', image=pic('fur', art.fur()), rough=.95); furp = mat('furp', image=pic('furp', art.fur(stripe=0)), rough=.95); furl = mat('furl', tint=(.86, .68, .5), rough=.95); nose = mat('nose', tint=(.03, .02, .02), rough=.35); sock = mat('sock', tint=(.06, .035, .03), rough=.9)
 fuv = lambda p, n_: (math.atan2(p.x, p.y) / 6.2832 * 2, p.z / .2); fuv2 = lambda p, n_: (p.x * 5 + p.y * 3, p.z * 5)

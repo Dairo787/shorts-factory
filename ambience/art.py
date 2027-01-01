@@ -39,9 +39,9 @@ def spines(w=256, h=48, seed=5, thin=False):
     while x < w:
         k = int(r.integers(2, 4)) if thin else int(r.integers(5, 11)); t = 1 if thin else int(r.integers(0, 12)); c = P[r.integers(len(P))]; s = slice(x, min(w, x + k)); a[t:, s] = c * r.uniform(.75, 1.1)
         if not thin:
-            a[t:, x] *= .6; g = P[10] if c.mean() < .5 else P[7]
-            for q in r.choice(range(t + 4, h - 4), 2): a[q:q + 1, s] = g
-            a[t + 10:t + 10 + int(r.integers(6, 14)), min(w - 1, x + k // 2)] = g
+            a[t:, x] *= .6; g = P[10] if c.mean() < .5 else P[7]; z = int(r.integers(0, 4))      # bands at the ends, a title between them, or nothing
+            if z % 2: a[t + 3:t + 4, s] = g; a[h - 6:h - 5, s] = g
+            if z > 1: a[t + 9:t + 9 + int(r.integers(7, 15)), min(w - 1, x + k // 2)] = g * .9
         elif r.random() < .6: q = int(r.integers(6, h // 2)); a[q:q + int(r.integers(5, 16)), min(w - 1, x + k // 2)] = P[r.choice([5, 10, 3])]
         x += k
     return noise(h, w, seed, .08, np.clip(a, 0, 1))
