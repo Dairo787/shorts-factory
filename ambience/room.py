@@ -46,8 +46,7 @@ wf('wf', ((WX0 + WX1) / 2, BY - .01, WZ1 + .03), (WX1 - WX0 + .26, .24, .12)); w
 ww = (WX1 - WX0) / 3
 for i in (1, 2): wf('mull', (WX0 + ww * i, BY + .05, (WZ0 + WZ1) / 2), (.055, .07, WZ1 - WZ0))
 wf('mullh', ((WX0 + WX1) / 2, BY + .05, WZ0 + .78), (WX1 - WX0, .06, .045))
-gl = bpy.data.materials.new('glass'); gl.use_nodes = True; n = gl.node_tree; n.nodes.clear(); o_ = n.nodes.new('ShaderNodeOutputMaterial'); mx = n.nodes.new('ShaderNodeMixShader'); t_ = n.nodes.new('ShaderNodeBsdfTransparent'); g_ = n.nodes.new('ShaderNodeBsdfGlossy'); g_.inputs['Roughness'].default_value = .03
-mx.inputs[0].default_value = .05; n.links.new(t_.outputs[0], mx.inputs[1]); n.links.new(g_.outputs[0], mx.inputs[2]); n.links.new(mx.outputs[0], o_.inputs[0])
+gl = bpy.data.materials.new('glass'); gl.use_nodes = True; n = gl.node_tree; n.nodes.clear(); o_ = n.nodes.new('ShaderNodeOutputMaterial'); t_ = n.nodes.new('ShaderNodeBsdfTransparent'); n.links.new(t_.outputs[0], o_.inputs[0])
 glass = quad('glass', ((WX0 + WX1) / 2, BY + .05, (WZ0 + WZ1) / 2), WX1 - WX0, WZ1 - WZ0, gl)
 for i in range(3):
     for j, (z0, z1) in enumerate(((WZ0, WZ0 + .76),)): quad('frost', (WX0 + ww * (i + .5), BY + .045, (z0 + z1) / 2), ww - .05, z1 - z0, mat(f'frost{i}{j}', image=pic(f'frost{i}{j}', art.frost(64 if j == 0 else 40, i + 3 * j)), alpha=True))
@@ -231,7 +230,7 @@ with rec() as bs:   # basket with yarn and a folded blanket
 group(bs, (3.225, 3.68, 0))
 with rec() as bt:   # boots drying by the stove
     for dy, rz in ((-.09, .12), (.09, -.1)):
-        with rec() as b1: prism('boot', [(0, .02), (.26, .02), (.285, .05), (.27, .095), (.19, .125), (.125, .165), (.118, .3), (0, .3)], .095, leath, (0, -.047, 0), size=.5); box('sole', (.14, 0, .012), (.29, .105, .025), plast); box('cuff', (.059, 0, .3), (.135, .112, .045), cream, bev=.01); [box('lace', (.155 + .022 * i, 0, .152 - .014 * i), (.01, .07, .01), cream, (0, .5, 0)) for i in range(3)]
+        with rec() as b1: prism('boot', [(0, .02), (.26, .02), (.285, .05), (.27, .095), (.19, .125), (.125, .165), (.118, .3), (0, .3)], .095, mat('bootl', 'brown_leather', 64, (.72, .56, .44), val=.9, rough=.6), (0, -.047, 0), size=.5); box('sole', (.14, 0, .012), (.29, .105, .025), plast); box('cuff', (.059, 0, .3), (.135, .112, .045), mat('cuffm', tint=(.42, .33, .24)), bev=.01); [box('lace', (.155 + .022 * i, 0, .152 - .014 * i), (.01, .07, .01), mat('lacem', tint=(.4, .3, .2)), (0, .5, 0)) for i in range(3)]
         group(b1, (0, dy, 0), rz)
 group(bt, (3.69, 3.36, .1), -1.35)
 # ---------- a cat asleep in the armchair

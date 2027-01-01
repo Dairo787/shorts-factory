@@ -36,25 +36,18 @@ def flames(t):
     for i, (c, w, h) in enumerate(((.27, .17, .8), (.5, .2, 1.05), (.73, .17, .74), (.4, .12, .9), (.62, .13, .95))):
         hh = h * ht * (1 + .30 * SF[i % 3](t)); sway = .05 * np.sin(TAU * (whole(.4 + .13 * i) * t) + fyy * 5 + i) * fyy * 2; u = (fx / FW - c - sway) / (w * (1 - .78 * np.clip(fyy / hh, 0, 1)) + .01); v = np.maximum(v, np.clip(1 - u * u, 0, 1) * np.clip(1.25 - fyy / hh, 0, 2))
     n = noise3(fx * .22, fyy * 11 - sc * .5, np.float32(whole(.12) * 32 * t)) * .62 + noise3(fx * .5 + 9, fyy * 20 - sc, np.float32(whole(.2) * 32 * t) + 5) * .38
-    q = np.clip(v * 1.15 - (n - .28) * (.55 + 1.5 * fyy), 0, 1); q *= np.clip(fyy * 14 + .6, 0, 1); ix = np.clip((q * 9.2).astype(int), 0, 7); return PAL[ix], (ix > 0).astype(np.float32)
+    q = np.clip(v * 1.15 - (n - .28) * (.55 + 1.5 * fyy), 0, 1); q *= np.clip(fyy * 14 + .6, 0, 1); ix = np.clip((q * 9.2).astype(int), 0, 7); return PAL[ix], np.clip(ix / 3, 0, 1).astype(np.float32)
 SPK = [(rng.random(), rng.uniform(.2, .8), rng.uniform(.8, 1.6), rng.uniform(-.25, .25), rng.integers(1, 9)) for _ in range(int(LOOP / 2.2))]
 # ---- snow outside
 NS = 1500; x0, x1, y0_, y1_, z0, z1 = -9, 9, 4.75, 17, -2.6, 4.6; sx, sz = rng.random(NS), rng.random(NS); sy = y0_ + (y1_ - y0_) * rng.random(NS) ** .8; sv = np.round(rng.uniform(.5, .95, NS) * LOOP / (z1 - z0)); sd = np.round(rng.uniform(.05, .3, NS) * LOOP / (x1 - x0)); sa = rng.uniform(.04, .16, NS); sk = np.round(rng.uniform(.12, .4, NS) * LOOP); sp = rng.uniform(0, TAU, NS); sr = rng.uniform(.010, .021, NS)
 ys, xs = np.where(M['glass'] > .02); gx0, gx1, gy0, gy1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1; gm = M['glass'][gy0:gy1, gx0:gx1]
 def snow(t):
-    x = x0 + (x1 - x0) * ((sx + sd * t) % 1) + sa * np.sin(TAU * sk * t + sp); z = z0 + (z1 - z0) * ((sz - sv * t) % 1); u, v, d = proj(np.c_[x, sy, z]); c = np.zeros((gy1 - gy0, gx1 - gx0), np.uint8); ok = (u > gx0) & (u < gx1) & (v > gy0) & (v < gy1)
+    x = x0 + (x1 - x0) * ((sx + sd * t) % 1) + sa * np.sin(TAU * sk * t + sp); z = z0 + (z1 - z0) * ((sz - sv * t) % 1); u, v, d = proj(np.c_[x, sy, z]); c = np.zeros((gy1 - gy0, gx1 - gx0), np.float32); ok = (u > gx0 + 7) & (u < gx1 - 7) & (v > gy0 + 7) & (v < gy1 - 7)
     for a, b, e, r in zip(u[ok], v[ok], d[ok], sr[ok]):
-        if Z[int(b), int(a)] > e: cv2.circle(c, (int((a - gx0) * 16), int((b - gy0) * 16)), max(10, int(r * FOC / e * 16)), int(min(255, 130 + 1100 / e)), -1, cv2.LINE_AA, 4)
-    return c.astype(np.float32) / 255 * gm
+        if Z[int(b), int(a)] > e:      # a soft round flake, placed between pixels so it glides
+            X, Y = a - gx0, b - gy0; i, j = int(X), int(Y); q = max(.75, r * FOC / e); k = int(q * 1.6) + 1; p = np.arange(-k, k + 1, dtype=np.float32); d2 = (p[None] + i + .5 - X) ** 2 + (p[:, None] + j + .5 - Y) ** 2; w = np.exp(-d2 / (q * q * .8)) * min(1., .45 + 4.5 / e) * min(1, r * FOC / e / .75); y0, x0_ = max(0, j - k), max(0, i - k); o = c[y0:j + k + 1, x0_:i + k + 1]; o += w[y0 - j + k:y0 - j + k + o.shape[0], x0_ - i + k:x0_ - i + k + o.shape[1]]
+    return np.minimum(c, 1) * gm
 sky = (Z > 280) & (M['glass'] > .5); yy, xx = np.where(sky); pick = rng.choice(len(yy), min(110, len(yy)), replace=False) if len(yy) else []; STAR = [(yy[i], xx[i], rng.uniform(.25, 1) ** 2, whole(rng.uniform(.06, .3)), rng.uniform(0, TAU)) for i in pick]; skyh = (yy.min(), yy.max()) if len(yy) else (0, 1)
-sky0 = ((Z > 280) * M['glass'])[gy0:gy1, gx0:gx1]; ah, aw = sky0.shape; AU = np.mgrid[0:ah, 0:aw].astype(np.float32) / K
-def aurora(t):
-    """Two slow curtains of northern light, drawn only on the sky."""
-    y, x = AU; o = np.zeros((ah, aw, 3), np.float32)
-    for j, (b, hgt, c0, c1, s) in enumerate(((118, 95, (.05, .55, .36), (.22, .16, .6), .8), (92, 70, (.06, .42, .46), (.4, .14, .5), .5))):
-        k = TAU * t; c = b + 17 * np.sin(x / 88 + k * whole(1 / 48) + j * 2) + 9 * np.sin(x / 37 - k * whole(1 / 34) + j); u = (c - y) / hgt; rays = .55 + .3 * np.sin(x / 6.3 + 1.6 * np.sin(x / 41 + k * whole(1 / 40)) + k * whole(1 / 26)) * np.sin(x / 15.7 - k * whole(1 / 31) + j) + .25 * np.sin(x / 63 + k * whole(1 / 21) + 3 * j)
-        a = np.clip(u * 7 + .6, 0, 1) * np.exp(-np.clip(u, 0, 9) * 2.1) * np.clip(rays, 0, 1.2) * s * (.8 + .2 * math.sin(k * whole(1 / 29) + j)); v = np.clip(u * 1.3, 0, 1)[..., None]; o += a[..., None] * (np.float32(c0) * (1 - v) + np.float32(c1) * v)
-    return o * sky0[..., None]
 CA = [(x, y, FOC / d) for x, y, d in J['px']['cat']]; cs = CA[0][2] * .33; cx0, cx1, cy0, cy1 = [int(v) for v in (CA[0][0] - cs * 1.25, CA[0][0] + cs * 1.25, CA[0][1] - cs * 1.15, CA[0][1] + cs * .6)]; cy1 = min(cy1, H); CY, CX = np.mgrid[cy0:cy1, cx0:cx1].astype(np.float32); cu = (CX - CA[0][0]) / cs; cv = (CA[0][1] - CY) / cs; CW = np.clip(1 - cu ** 2, 0, 1) ** 1.5 * np.clip(cv + .25, 0, 1.2) * np.clip((1.1 - cv) * 3, 0, 1); BR = whole(1 / 4.1)
 def breathe(L, t):
     """The cat breathes: its body rises and sinks by about two pixels."""
@@ -73,10 +66,10 @@ def frame(i):
     t = (i % N) / N; tf = (i // 2 * 2 % N) / N; fl = [1 + .26 * SF[j](tf) + .14 * SA(tf) for j in range(3)]; w = dict(LOOK); ca = 1 + .1 * SC[0](t)
     for j in range(3): w[f'fire{j + 1}'] *= fl[j]; k, p = STR[j]; w[f'str{j + 1}'] *= 1 + .16 * math.sin(TAU * k * t + p)
     w['candle'] *= ca; L = (np.array([w[g] for g in GR], np.float32) @ G).reshape(H, W, 3)
-    breathe(L, t); L[gy0:gy1, gx0:gx1] += aurora(t) * LOOK.get('aurora', .5)
+    breathe(L, t);
     for (y, x, b, k, p) in STAR: s = max(1, round(1.4 * K)); L[y:y + s, x:x + s] += b * (.65 + .35 * math.sin(TAU * k * t + p)) * np.float32([.75, .8, 1]) * .75 * (1 - .8 * (y - skyh[0]) / max(1, skyh[1] - skyh[0]))
     for j, (x, y, d) in enumerate(J['px']['chimneys']):
-        if gx0 < x < gx1 and gy0 < y < gy1: puffs(L, x, y, d, t, 9, 4.5, .4, (.12, .11, .17), 60 + j, 17, .5, .5, M['glass'] * (Z > d * .97))
+        if gx0 < x < gx1 and gy0 < y < gy1: puffs(L, x, y, d, t, 14, 3.4, .2, (.17, .16, .23), 60 + j, 19, .6, .5, M['glass'] * (Z > d * .97))
     L[gy0:gy1, gx0:gx1] += snow(t)[..., None] * np.float32([.50, .56, .78]) * LOOK.get('snow', 1)
     col, al = flames(tf); q = J['px']['flame']; a, sy_, sx_ = warp(np.dstack([col, al]), q, cv2.INTER_NEAREST); m = M['flame'][sy_, sx_][..., None]; L[sy_, sx_] = L[sy_, sx_] * (1 - a[..., 3:] * m * .85) + a[..., :3] * m * LOOK.get('flame', 1.15)
     for p0, x, life, dr, seed in SPK:
@@ -102,5 +95,5 @@ def encode(fr, out, procs=4):
     f.stdin.close(); assert f.wait() == 0
 if __name__ == '__main__':
     if MODE == 'still': [cv2.imwrite(f'{OUT}_{i}.png', frame(i)[..., ::-1]) for i in (0, int(N * .37))]
-    elif MODE == 'clip': encode(range(0, FPS * 12), OUT)
+    elif MODE == 'clip': encode(range(N - FPS * 6, N + FPS * 6), OUT)      # 12 s with the loop join in the middle
     else: encode(range(N), OUT)

@@ -17,7 +17,7 @@ case $1 in
 plates) blender_ ambience/$2.py -- out/plates $3 $4; py; python3 ambience/preview.py out/plates out/preview; python3 ambience/comp.py out/plates out/still 60 still;;   # plates SCENE WIDTH SAMPLES
 music) py; bank; cat out/samples.txt 2>/dev/null || true; mix $2 $3
   ffmpeg -v error -y -i out/mix.flac -b:a 160k out/mix.mp3; ffmpeg -v error -y -i out/mix.flac -lavfi showspectrumpic=s=1600x500:legend=0:fscale=log:stop=12000 out/spec.png; rm out/mix.flac;;   # music SECONDS SEED
-clip) py; from $2 $3 in; python3 ambience/comp.py in/plates out/clip.mp4 $4 clip; python3 ambience/comp.py in/plates out/still $4 still;;   # clip RUN ARTIFACT LOOP_SECONDS: the first 12 s of the loop
+clip) py; from $2 $3 in; python3 ambience/comp.py in/plates out/clip.mp4 $4 clip; python3 ambience/comp.py in/plates out/still $4 still;;   # clip RUN ARTIFACT LOOP_SECONDS: 12 s with the loop join in the middle
 loop) py; from $2 $3 in; python3 ambience/comp.py in/plates out/loop.mp4 $4 loop; ls -l out;;   # loop RUN ARTIFACT LOOP_SECONDS
 film) py; bank; from $2 $3 in; df -h / | tail -1; mix $4 $5; python3 ambience/long.py in/loop.mp4 out/mix.flac out/film.mp4; rm -rf out/parts; python3 ambience/verify.py out/film.mp4 in/loop.mp4 out/mix.flac; df -h / | tail -1; rm out/mix.flac
   ffmpeg -v error -y -i out/film.mp4 -t 150 -vf scale=1280:-2 -c:v libx264 -preset slow -crf 24 -c:a aac -b:a 128k -movflags +faststart out/small.mp4;;   # film RUN ARTIFACT SECONDS SEED: the long video from a finished loop, checked
