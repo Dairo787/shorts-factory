@@ -27,7 +27,7 @@ look) py; all $2; python3 ambience/comp.py in/plates out/still 240 still $3; [ "
 still) py; from $2 $3 in; python3 ambience/comp.py in/plates out/still 240 still $4;;   # still RUN ARTIFACT 0,.1,.5: moments of the loop from finished plates
 loop) py; from $2 $3 in; python3 ambience/comp.py in/plates out/loop.mp4 $4 loop; ls -l out;;   # loop RUN ARTIFACT LOOP_SECONDS
 part) py; all $2; python3 ambience/comp.py in/plates out/part_$4.mp4 $3 part 30 $4 $5;;   # part RUNS LOOP_SECONDS I K: piece I of K of the loop, so K machines can share it. RUNS: plates and strips (a,b,c; later ones win)
-film) py; bank; R=$2; [ $R != self ] || R=$GITHUB_RUN_ID; v() { python3 -c "import json;print(json.load(open('ambience/videos/$SLUG.json')).get('$1','$2'))"; }; SLUG=$4
+film) py; bank; R=$2; [ $R != self ] || R=$GITHUB_RUN_ID; v() { python3 -c "import json;print(json.load(open('ambience/videos/$SLUG.json')).get('$1','${2:-}'))"; }; SLUG=$4
   gh run download $R -R $GITHUB_REPOSITORY -D in; for f in $(ls in/*/part_*.mp4 | awk -F_ '{print $NF, $0}' | sort -n | cut -d' ' -f2); do echo "file '$PWD/$f'"; done > in/list.txt; cat in/list.txt; ffmpeg -v error -f concat -safe 0 -i in/list.txt -c copy -video_track_timescale 15360 in/loop.mp4; rm in/*/part_*.mp4
   mix $3 $(v seed) $(v mood hearth) $(v scene) numbers; python3 ambience/long.py in/loop.mp4 out/mix.flac out/film.mp4; rm -rf out/parts; df -h / | tail -1; python3 ambience/verify.py out/film.mp4 in/loop.mp4 out/mix.flac; /usr/bin/time -f 'repeat test %e s' python3 ambience/unique.py out/mix.flac out/repeat.json
   ffmpeg -v error -y -ss $(v thumb_s 31) -i in/loop.mp4 -frames:v 1 -vf "scale=1280:720:flags=lanczos,eq=gamma=1.18:saturation=1.08:contrast=1.03" -q:v 2 out/thumb.jpg
