@@ -1,0 +1,31 @@
+# Poly Jitter ambience TEST (branch poly-ambience). Renders and checks only; it never publishes.
+# A push that changes ambience/job.json starts it. The job says what to do: see ambience/run.sh
+name: ambience
+run-name: "ambience: ${{ github.event.head_commit.message }}"
+on:
+  push: { branches: [poly-ambience], paths: ['ambience/job.json'] }
+permissions: { contents: read, actions: read }
+concurrency: { group: ambience, cancel-in-progress: true }
+env: { BL: blender-4.5.9-linux-x64 }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { matrix: '${{ steps.m.outputs.matrix }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: echo "matrix=$(python3 -c 'import json;print(json.dumps(json.load(open("ambience/job.json"))["parts"]))')" >> "$GITHUB_OUTPUT"
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: { fail-fast: false, max-parallel: 6, matrix: { part: '${{ fromJSON(needs.plan.outputs.matrix) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/amb, key: "ambience-${{ hashFiles('ambience/assets.json', 'ambience/fetch.py') }}", restore-keys: ambience- }
+      - run: bash ambience/run.sh $PART
+        env: { PART: '${{ matrix.part }}', GH_TOKEN: '${{ github.token }}' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "${{ strategy.job-index }}", path: out, retention-days: 14, if-no-files-found: ignore, overwrite: true }
