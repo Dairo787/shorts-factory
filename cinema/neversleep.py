@@ -45,7 +45,7 @@ def carried(P, p, n, bone='head'):
 
 def abed(yaw=62.):
     """On his back under the duvet, arms beside the body, head turned on the pillow towards the night table. Also used by drape.py (awake)."""
-    P = chest(Person('max')); d = dict(DOWN); d.update({'upperarm01.L': (.34, .05, -1), 'lowerarm01.L': (.16, -.05, -1), 'upperarm01.R': (-.34, .05, -1), 'lowerarm01.R': (-.16, -.05, -1)}); lie(P, .60, d, 11, (4, 0, yaw)); return P, .60
+    P = chest(Person('max')); P.part('shoe').hide_render = True; d = dict(DOWN); d.update({'upperarm01.L': (.34, .05, -1), 'lowerarm01.L': (.16, -.05, -1), 'upperarm01.R': (-.34, .05, -1), 'lowerarm01.R': (-.16, -.05, -1)}); lie(P, .60, d, 11, (4, 0, yaw)); return P, .60
 
 
 def glass_head(n, yaw, k, t0):

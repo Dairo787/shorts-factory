@@ -25,7 +25,7 @@ def solid(P):
     """The posed person as one still mesh."""
     dg = bpy.context.evaluated_depsgraph_get(); obs = []
     for o in P.parts:
-        if o is P.body or 'short' in o.name: me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); me.transform(o.matrix_world); obs.append(link(bpy.data.objects.new('solid', me)))
+        if o is P.body or 'short' in o.name or nm == 'awake' and 'shirt' in o.name: me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); me.transform(o.matrix_world); obs.append(link(bpy.data.objects.new('solid', me)))
     o = join(obs, 'solid'); d = o.modifiers.new('d', 'DECIMATE'); d.ratio = min(1, 40000 / len(o.data.polygons)); print('SOLID', len(o.data.polygons), flush=True); return o
 
 
