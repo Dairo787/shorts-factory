@@ -233,20 +233,20 @@ with rec() as bt:   # boots drying by the stove
         with rec() as b1: prism('boot', [(0, .02), (.26, .02), (.285, .05), (.27, .095), (.19, .125), (.125, .165), (.118, .3), (0, .3)], .095, mat('bootl', 'brown_leather', 64, (.72, .56, .44), val=.9, rough=.6), (0, -.047, 0), size=.5); box('sole', (.14, 0, .012), (.29, .105, .025), plast); box('cuff', (.059, 0, .3), (.135, .112, .045), mat('cuffm', tint=(.42, .33, .24)), bev=.01); [box('lace', (.155 + .022 * i, 0, .152 - .014 * i), (.01, .07, .01), mat('lacem', tint=(.4, .3, .2)), (0, .5, 0)) for i in range(3)]
         group(b1, (0, dy, 0), rz)
 group(bt, (3.69, 3.36, .1), -1.35)
-# ---------- a cat asleep in the armchair
-fur = mat('fur', image=pic('fur', art.fur()), rough=.95); furp = mat('furp', image=pic('furp', art.fur(stripe=0)), rough=.95); furl = mat('furl', tint=(.86, .68, .5), rough=.95); nose = mat('nose', tint=(.4, .13, .12), rough=.6); pinkc = mat('pinkc', tint=(.62, .28, .2), rough=.9)
+# ---------- a fox asleep in the armchair: our own character
+fur = mat('fur', image=pic('fur', art.fur()), rough=.95); furp = mat('furp', image=pic('furp', art.fur(stripe=0)), rough=.95); furl = mat('furl', tint=(.86, .68, .5), rough=.95); nose = mat('nose', tint=(.03, .02, .02), rough=.35); sock = mat('sock', tint=(.06, .035, .03), rough=.9)
 fuv = lambda p, n_: (math.atan2(p.x, p.y) / 6.2832 * 2, p.z / .2); fuv2 = lambda p, n_: (p.x * 5 + p.y * 3, p.z * 5)
 with rec() as ct:
     A_ = [math.radians(a) for a in range(-62, 236, 27)]; RR = [.06, .09, .104, .106, .1, .094, .092, .09, .086, .078, .066, .05]
-    tube('cbody', [(.125 * math.cos(a), .13 * math.sin(a), r * .72) for a, r in zip(A_, RR)], RR, fur, 9, uv=fuv); lathe('cfill', [(.05, 0), (.1, .03), (.09, .07), (.04, .1)], 9, furp, (0, 0, 0), uv=fuv2)
+    tube('cbody', [(.125 * math.cos(a), .13 * math.sin(a), r * .72) for a, r in zip(A_, RR)], RR, furp, 9, uv=fuv); lathe('cfill', [(.05, 0), (.1, .03), (.09, .07), (.04, .1)], 9, furp, (0, 0, 0), uv=fuv2)
     lathe('chaunch', [(.03, -.05), (.085, -.03), (.1, .0), (.08, .035), (.03, .055)], 9, furp, (.135, -.045, .085), (0, .75, -.25), uv=fuv2)
-    T_ = [math.radians(a) for a in (-28, -44, -60, -76, -92, -106)]; tp = [((.222 + .002 * i) * math.cos(a), (.232 - .002 * i) * math.sin(a), .026) for i, a in enumerate(T_)]; tube('ctail', tp, [.026, .027, .027, .026, .025, .022], furp, 7, uv=fuv2); tube('ctip', [tp[-1], (-.088, -.215, .026), (-.108, -.205, .026)], [.0225, .02, .006], furl, 7)
+    T_ = [math.radians(a) for a in (-28, -44, -60, -76, -92, -106)]; tr = [.03, .044, .053, .055, .052, .046]; tp = [((.222 + .002 * i) * math.cos(a), (.24 - .002 * i) * math.sin(a), r_ * .86) for i, (a, r_) in enumerate(zip(T_, tr))]; tube('ctail', tp, tr, furp, 8, uv=fuv2); tube('ctip', [tp[-1], (-.105, -.212, .036), (-.15, -.178, .03)], [.0462, .036, .005], furl, 8)
     with rec() as hd:
-        lathe('chead', [(.016, -.056), (.05, -.046), (.072, -.014), (.07, .016), (.046, .046), (.014, .056)], 9, furp, uv=fuv2); lathe('cmuz', [(.01, -.022), (.032, -.014), (.034, .006), (.014, .02)], 8, furl, (0, -.058, -.02)); box('cnose', (0, -.091, -.005), (.013, .008, .009), nose)
-        for s_ in (-1, 1): mesh('cear', [(s_ * .012, .0, .042), (s_ * .062, .0, .022), (s_ * .05, .01, .104), (s_ * .036, .034, .032)], [(0, 1, 2), (1, 3, 2), (3, 0, 2)], furp, uv=fuv2); mesh('cearin', [(s_ * .021, -.003, .046), (s_ * .054, -.003, .034), (s_ * .047, .0055, .09)], [(0, 1, 2)], pinkc); tube('ceye', [(s_ * .018, -.0655, .007), (s_ * .03, -.066, .002), (s_ * .044, -.057, .008)], .0027, plast, 4)
+        lathe('chead', [(.016, -.056), (.05, -.046), (.072, -.014), (.07, .016), (.046, .046), (.014, .056)], 9, furp, uv=fuv2); tube('cmuz', [(0, -.035, -.02), (0, -.072, -.022), (0, -.118, -.028)], [.046, .034, .013], furl, 7); box('cnose', (0, -.121, -.019), (.016, .012, .013), nose, bev=.003)
+        for s_ in (-1, 1): mesh('cear', [(s_ * .012, .0, .042), (s_ * .062, .0, .022), (s_ * .052, .01, .122), (s_ * .036, .034, .032)], [(0, 1, 2), (1, 3, 2), (3, 0, 2)], furp, uv=fuv2); mesh('cearin', [(s_ * .0225, -.003, .046), (s_ * .055, -.003, .034), (s_ * .049, .006, .104)], [(0, 1, 2)], sock); tube('ceye', [(s_ * .018, -.0655, .007), (s_ * .03, -.066, .002), (s_ * .044, -.057, .008)], .0027, plast, 4)
     group(hd, (-.07, -.15, .088), rot=(.12, .22, .2))
-    for x in (-.01, .045): lathe('cpaw', [(.008, -.04), (.022, -.028), (.024, .018), (.01, .036)], 7, furl, (x, -.172 + x * .25, .024), (math.pi / 2, 0, .35))
-CT = V((1.28, 2.55, 0)) + Matrix.Rotation(1.0, 3, 'Z') @ V((-.035, -.07, .497)); group(ct, CT, .62, scale=1.02); P['cat'] = [tuple(CT), tuple(CT + V((0, 0, .2)))]
+    for x in (-.01, .045): lathe('cpaw', [(.008, -.04), (.022, -.028), (.024, .018), (.01, .036)], 7, sock, (x, -.172 + x * .25, .024), (math.pi / 2, 0, .35))
+CT = V((1.28, 2.55, 0)) + Matrix.Rotation(1.0, 3, 'Z') @ V((-.035, -.045, .497)); group(ct, CT, .62, scale=.96); P['fox'] = [tuple(CT), tuple(CT + V((0, 0, .2)))]
 # ---------- big lights
 light('moon', 'SUN', (-4, 12, 8), 2.6, (.36, .5, 1), 'moon', .02, target=(2.3, 2.4, 0)); light('skyin', 'AREA', ((WX0 + WX1) / 2, BY + .5, 1.75), 26, (.34, .4, 1), 'moon', 1.9, target=((WX0 + WX1) / 2 + .2, 1, .3)); light('fill', 'AREA', (4.4, -2.2, 2.6), 26, (.5, .36, .95), 'fill', 3, target=(2.2, 3.4, .8))
 for o in bpy.data.objects:

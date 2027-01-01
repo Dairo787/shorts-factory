@@ -48,9 +48,9 @@ def snow(t):
             X, Y = a - gx0, b - gy0; i, j = int(X), int(Y); q = max(.75, r * FOC / e); k = int(q * 1.6) + 1; p = np.arange(-k, k + 1, dtype=np.float32); d2 = (p[None] + i + .5 - X) ** 2 + (p[:, None] + j + .5 - Y) ** 2; w = np.exp(-d2 / (q * q * .8)) * min(1., .45 + 4.5 / e) * min(1, r * FOC / e / .75); y0, x0_ = max(0, j - k), max(0, i - k); o = c[y0:j + k + 1, x0_:i + k + 1]; o += w[y0 - j + k:y0 - j + k + o.shape[0], x0_ - i + k:x0_ - i + k + o.shape[1]]
     return np.minimum(c, 1) * gm
 sky = (Z > 280) & (M['glass'] > .5); yy, xx = np.where(sky); pick = rng.choice(len(yy), min(110, len(yy)), replace=False) if len(yy) else []; STAR = [(yy[i], xx[i], rng.uniform(.25, 1) ** 2, whole(rng.uniform(.06, .3)), rng.uniform(0, TAU)) for i in pick]; skyh = (yy.min(), yy.max()) if len(yy) else (0, 1)
-CA = [(x, y, FOC / d) for x, y, d in J['px']['cat']]; cs = CA[0][2] * .33; cx0, cx1, cy0, cy1 = [int(v) for v in (CA[0][0] - cs * 1.25, CA[0][0] + cs * 1.25, CA[0][1] - cs * 1.15, CA[0][1] + cs * .6)]; cy1 = min(cy1, H); CY, CX = np.mgrid[cy0:cy1, cx0:cx1].astype(np.float32); cu = (CX - CA[0][0]) / cs; cv = (CA[0][1] - CY) / cs; CW = np.clip(1 - cu ** 2, 0, 1) ** 1.5 * np.clip(cv + .25, 0, 1.2) * np.clip((1.1 - cv) * 3, 0, 1); BR = whole(1 / 4.1)
+CA = [(x, y, FOC / d) for x, y, d in J['px']['fox' if 'fox' in J['px'] else 'cat']]; cs = CA[0][2] * .33; cx0, cx1, cy0, cy1 = [int(v) for v in (CA[0][0] - cs * 1.25, CA[0][0] + cs * 1.25, CA[0][1] - cs * 1.15, CA[0][1] + cs * .6)]; cy1 = min(cy1, H); CY, CX = np.mgrid[cy0:cy1, cx0:cx1].astype(np.float32); cu = (CX - CA[0][0]) / cs; cv = (CA[0][1] - CY) / cs; CW = np.clip(1 - cu ** 2, 0, 1) ** 1.5 * np.clip(cv + .25, 0, 1.2) * np.clip((1.1 - cv) * 3, 0, 1); BR = whole(1 / 4.1)
 def breathe(L, t):
-    """The cat breathes: its body rises and sinks by about two pixels."""
+    """The fox breathes: its body rises and sinks by about two pixels."""
     b = (.5 - .5 * math.cos(TAU * BR * t + .9 * math.sin(TAU * BR * t))) * .042 * cs; L[cy0:cy1, cx0:cx1] = cv2.remap(L[cy0:cy1, cx0:cx1].copy(), CX - cx0 + .25 * b * CW * -cu, CY - cy0 + b * CW, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 def puffs(img, px, py, d, t, n, rise, size, col, seed, period, drift=.2, a=.5, mask=None):
     """Soft rising wisps of steam or smoke."""
@@ -95,5 +95,6 @@ def encode(fr, out, procs=4):
     f.stdin.close(); assert f.wait() == 0
 if __name__ == '__main__':
     if MODE == 'still': [cv2.imwrite(f'{OUT}_{i}.png', frame(i)[..., ::-1]) for i in (0, int(N * .37))]
+    elif MODE == 'raw': ENC[:] = ['-c:v', 'libx264', '-preset', 'ultrafast', '-qp', '0', '-pix_fmt', 'yuv420p', '-g', '30']; encode(range(N - FPS * 10, N + FPS * 10), OUT)
     elif MODE == 'clip': encode(range(N - FPS * 6, N + FPS * 6), OUT)      # 12 s with the loop join in the middle
     else: encode(range(N), OUT)
