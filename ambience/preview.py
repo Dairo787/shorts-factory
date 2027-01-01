@@ -1,9 +1,7 @@
 import subprocess,sys,json,numpy as np
 from PIL import Image
 D,o=sys.argv[1:3]; J=json.load(open(D+'/room.json')); W,H=J['w'],J['h']
-def rd(n):
-    b=subprocess.run(['ffmpeg','-v','error','-i',f'{D}/{n}_0001.exr','-f','rawvideo','-pix_fmt','gbrpf32le','-'],capture_output=True,check=True).stdout
-    a=np.frombuffer(b,np.float32).reshape(3,H,W); return np.stack([a[2],a[0],a[1]],-1)
+rd=lambda n: np.load(f'{D}/{n}.npz')['a'].astype(np.float32)
 GR=['moon','fill','lamp','fire1','fire2','fire3','str1','str2','str3','candle','glow']
 w=json.loads(sys.argv[3]) if len(sys.argv)>3 else {}
 G={g:rd(g) for g in GR}; print({g:round(float(v.mean()),4) for g,v in G.items()})

@@ -62,8 +62,8 @@ def curtain(x0, x1, tie):
     o = mesh('curtain', vs, fs, cur); l = o.data.uv_layers[0]
     for p in o.data.polygons:
         for li, vi in zip(p.loop_indices, p.vertices): i, j = vi % N, vi // N; l.data[li].uv = (i / (N - 1) * 1.0, 1 - j / (M_ - 1) * 1.45)
-curtain(.38, .98, .5); curtain(2.66, 3.24, 3.12)
-tube('rod', [(.26, BY - .17, 2.33), (3.36, BY - .17, 2.33)], .016, brass, 6); [cyl('rodend', (x, BY - .17, 2.33), .035, .05, brass, 6) for x in (.25, 3.37)]; [box('rodh', (x, BY - .09, 2.33), (.03, .18, .03), brass) for x in (.34, 1.82, 3.3)]
+curtain(.38, .98, .5); curtain(2.62, 3.08, 3.0)
+tube('rod', [(.26, BY - .17, 2.33), (3.2, BY - .17, 2.33)], .016, brass, 6); [cyl('rodend', (x, BY - .17, 2.33), .035, .05, brass, 6) for x in (.25, 3.21)]; [box('rodh', (x, BY - .09, 2.33), (.03, .18, .03), brass) for x in (.34, 1.82, 3.13)]
 # ---------- outside
 def pinetree(x, y, z, h):
     cyl('trunk', (x, y, z + h * .08), h * .03, h * .2, bark, 5); k = 6
@@ -269,6 +269,8 @@ px = lambda p_: (lambda q: [q.x * W, (1 - q.y) * W * 9 / 16, q.z])(world_to_came
 json.dump({'w': W, 'h': W * 9 // 16, 'px': {k: [[px(q) for q in p_] if isinstance(p_[0], (list, tuple)) else px(p_) for p_ in v] for k, v in P.items()}, 'world': P, 'cam': [list(r) for r in (co.matrix_world.inverted())], 'lens': cam.lens, 'pane': [WX0, WX1, WZ0, WZ1, BY]}, open(f'{OUT}/room.json', 'w'))
 bpy.ops.render.render()
 for f in fs: N.nodes.remove(f)
+for g in GROUPS + ['z']:       # keep the full brightness range: some tools cut EXR values at 1
+    im = bpy.data.images.load(f'{OUT}/{g}_0001.exr'); a = np.empty(im.size[0] * im.size[1] * 4, np.float32); im.pixels.foreach_get(a); a = a.reshape(im.size[1], im.size[0], 4)[::-1, :, :3]; np.savez_compressed(f'{OUT}/{g}.npz', a=a[..., 0] if g == 'z' else a.astype(np.float16)); os.remove(f'{OUT}/{g}_0001.exr')
 # masks: target white, everything in front of it cut out (antialiased coverage)
 S.use_nodes = False; C.samples = 24; VL.cycles.denoising_store_passes = False; S.render.film_transparent = True; S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGBA'; C.max_bounces = 1; VL.use_pass_z = False
 inside = [o for o in bpy.data.objects if o.type == 'MESH']; glass.data.materials[0] = plast      # solid, or its mask would be see-through too

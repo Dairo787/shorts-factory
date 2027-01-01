@@ -9,11 +9,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import art
 cv2.setNumThreads(1)
 D, OUT = sys.argv[1:3]; LOOP = float(sys.argv[3]); MODE = sys.argv[4]; FPS = int(sys.argv[5]) if len(sys.argv) > 5 else 30; N = round(LOOP * FPS); TAU = 2 * math.pi
 J = json.load(open(f'{D}/room.json')); W, H = J['w'], J['h']; K = W / 1920; rng = np.random.default_rng(4)
-def rd(n): a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{D}/{n}_0001.exr', '-f', 'rawvideo', '-pix_fmt', 'gbrpf32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(3, H, W); return np.stack([a[2], a[0], a[1]], -1)   # new OpenCV builds cannot read EXR
+rd = lambda n: np.load(f'{D}/{n}.npz')['a'].astype(np.float32)
 GR = ['moon', 'fill', 'lamp', 'fire1', 'fire2', 'fire3', 'str1', 'str2', 'str3', 'candle', 'glow']
 LOOK = dict(moon=1, fill=1, lamp=1, fire1=1, fire2=1, fire3=1, str1=1, str2=1, str3=1, candle=1, glow=1); LOOK.update(json.load(open(f'{os.path.dirname(os.path.abspath(__file__))}/look.json')) if os.path.exists(f'{os.path.dirname(os.path.abspath(__file__))}/look.json') else {})
 TINT = dict(fire1=(1.08, .84, .72), fire2=(1.08, .84, .72), fire3=(1.08, .84, .72), lamp=(1.03, .93, .86), str1=(1.03, .92, .84), str2=(1.03, .92, .84), str3=(1.03, .92, .84), glow=(1.05, .9, .75), moon=(.92, .97, 1.1), fill=(.97, .93, 1.1))
-G = np.stack([(rd(g) * np.float32(TINT.get(g, (1, 1, 1)))).ravel() for g in GR]); Z = rd('z')[..., 0]
+G = np.stack([(rd(g) * np.float32(TINT.get(g, (1, 1, 1)))).ravel() for g in GR]); Z = rd('z')
 M = {k: (cv2.imread(f'{D}/m_{k}.png', -1)[..., 3] / 255.).astype(np.float32) for k in ('glass', 'flame', 'label', 'vu')}
 CAM = np.array(J['cam']); FOC = W * J['lens'] / 36
 def proj(p): q = np.c_[p, np.ones(len(p))] @ CAM.T; d = -q[:, 2]; return W / 2 + FOC * q[:, 0] / d, H / 2 - FOC * q[:, 1] / d, d
@@ -58,7 +58,7 @@ def puffs(img, px, py, d, t, n, rise, size, col, seed, period, drift=.2, a=.5, m
     if by1 - by0 < 4: return
     q = max(1, int(2 * K)); c = np.zeros(((by1 - by0) // q + 1, (bx1 - bx0) // q + 1), np.float32); gy, gx = np.mgrid[0:c.shape[0], 0:c.shape[1]] * float(q)
     for i in range(n):
-        l = (k * t + i / n) % 1; w = r.uniform(0, TAU); s = size * S_ * (.35 + 1.1 * l) * r.uniform(.8, 1.2); cx = px + S_ * (drift * rise * l * l + .11 * rise * math.sin(l * 5.5 + w) * l) - bx0; cy = py - S_ * rise * l - by0; c += a * r.uniform(.5, 1) * math.sin(math.pi * l) ** 1.2 * np.exp(-((gx - cx) ** 2 / (s * s) + (gy - cy) ** 2 / (2.6 * s * s)))
+        l = (k * t + i / n) % 1; w = r.uniform(0, TAU); s = size * S_ * (.22 + 1.25 * l) * r.uniform(.8, 1.2); cx = px + S_ * (drift * rise * l * l + .11 * rise * math.sin(l * 5.5 + w) * l) - bx0; cy = py - S_ * rise * l - by0; c += a * r.uniform(.5, 1) * min(1, l * 9) * (1 - l) ** 1.3 * 1.3 * np.exp(-((gx - cx) ** 2 / (s * s) + (gy - cy) ** 2 / (2.6 * s * s)))
     nz = noise3(gx / (size * S_ * 1.1), gy / (size * S_ * 1.7) + 64 * t * max(1, round(k * .25)), np.float32(3.)); c = np.clip(c * (.25 + 1.5 * nz), 0, .8); c = cv2.resize(c, (bx1 - bx0, by1 - by0), interpolation=cv2.INTER_LINEAR)[..., None]; c = c if mask is None else c * mask[by0:by1, bx0:bx1, None]; img[by0:by1, bx0:bx1] += c * np.float32(col)
 LT = (cv2.resize(art.label(), (384, 384), interpolation=cv2.INTER_NEAREST) ** 2.2).astype(np.float32); REV = whole(33.333 / 60); STR = [(whole(1 / 6.5), 0), (whole(1 / 8.2), 2), (whole(1 / 7.3), 4)]
 yv, xv = np.mgrid[0:H, 0:W]; VIG = (1 - .30 * np.clip(np.hypot((xv - W / 2) / (W / 2), (yv - H / 2) / (H / 2)) - .45, 0, 1) ** 1.6)[..., None].astype(np.float32); DIT = ((np.random.default_rng(1).random((H, W, 1)) + np.random.default_rng(2).random((H, W, 1))) - 1).astype(np.float32) * .6
@@ -69,7 +69,7 @@ def frame(i):
     breathe(L, t);
     for (y, x, b, k, p) in STAR: s = max(1, round(1.4 * K)); L[y:y + s, x:x + s] += b * (.65 + .35 * math.sin(TAU * k * t + p)) * np.float32([.75, .8, 1]) * .75 * (1 - .8 * (y - skyh[0]) / max(1, skyh[1] - skyh[0]))
     for j, (x, y, d) in enumerate(J['px']['chimneys']):
-        if gx0 < x < gx1 and gy0 < y < gy1: puffs(L, x, y, d, t, 14, 3.4, .2, (.17, .16, .23), 60 + j, 19, .6, .5, M['glass'] * (Z > d * .97))
+        if gx0 < x < gx1 and gy0 < y < gy1: puffs(L, x, y, d, t, 14, 3.2, .22, (.085, .085, .13), 60 + j, 19, .35, .5, M['glass'] * (Z > d * .97))
     L[gy0:gy1, gx0:gx1] += snow(t)[..., None] * np.float32([.50, .56, .78]) * LOOK.get('snow', 1)
     col, al = flames(tf); q = J['px']['flame']; a, sy_, sx_ = warp(np.dstack([col, al]), q, cv2.INTER_NEAREST); m = M['flame'][sy_, sx_][..., None]; L[sy_, sx_] = L[sy_, sx_] * (1 - a[..., 3:] * m * .85) + a[..., :3] * m * LOOK.get('flame', 1.15)
     for p0, x, life, dr, seed in SPK:
