@@ -19,9 +19,9 @@ jobs:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund
       - env: { CHROME_PATH: /usr/bin/google-chrome }
         run: |
-          D=wirefocus-rich/one-more-saturday; FROM=$(jq -r .from wirefocus-rich/job.json); LEN=$(jq -r .len wirefocus-rich/job.json); DUR=$(jq -r .dur wirefocus-rich/job.json)
+          D=wirefocus-rich/one-more-saturday; FROM=$(jq -r .from wirefocus-rich/job.json); LEN=$(jq -r .len wirefocus-rich/job.json); DUR=$(jq -r .dur wirefocus-rich/job.json); FPS=$(jq -r '.fps // 30' wirefocus-rich/job.json)   # fps 4 = quick draft
           python3 wirefocus-rich/build.py $D $DUR; mkdir -p out
-          node render2d.mjs $D/work out/raw.mp4 $LEN 30 --from $FROM
+          node render2d.mjs $D/work out/raw.mp4 $LEN $FPS --from $FROM
           ffmpeg -v error -y -i out/raw.mp4 -c:v libx264 -crf 20 -preset slow -pix_fmt yuv420p -movflags +faststart out/picture.mp4
           ffmpeg -v error -y -i out/raw.mp4 -vf "fps=4,scale=270:-1" -q:v 4 out/f-%04d.jpg; rm out/raw.mp4; ls -la out | head -4
       - uses: actions/upload-artifact@v4

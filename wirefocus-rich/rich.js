@@ -138,7 +138,7 @@ const R = (() => {
       const g = c.createLinearGradient(0, fy, 0, fy + 120); g.addColorStop(0, 'rgba(5,5,5,0)'); g.addColorStop(1, 'rgba(5,5,5,1)'); c.fillStyle = g; c.fillRect(0, fy, W, H - fy);
       const l = c.createLinearGradient(0, 0, W, 0); l.addColorStop(0, grey(1, .05)); l.addColorStop(.5, grey(1, .45)); l.addColorStop(1, grey(1, .05)); c.fillStyle = l; c.fillRect(0, fy - 1, W, 3); } }
   }
-  function smear(b, cv, dx, dy, vx, vy) { const n = Math.abs(vx) + Math.abs(vy) > 8 ? 7 : 1; for (let i = 0; i < n; i++) { b.globalAlpha = 1 / (i + 1); const q = n > 1 ? i / (n - 1) - .5 : 0; b.drawImage(cv, dx + vx * q, dy + vy * q); } b.globalAlpha = 1; }
+  function smear(b, cv, dx, dy, vx, vy) { const n = Math.abs(vx) + Math.abs(vy) > 8 ? 15 : 1; for (let i = 0; i < n; i++) { b.globalAlpha = 1 / (i + 1); const q = n > 1 ? i / (n - 1) - .5 : 0; b.drawImage(cv, dx + vx * q, dy + vy * q); } b.globalAlpha = 1; }
   // the stage ends above the captions: nothing is ever drawn behind the words
   function render(b, t) { frame(b, t); const g = b.createLinearGradient(0, 1375, 0, 1425); g.addColorStop(0, 'rgba(5,5,5,0)'); g.addColorStop(1, 'rgba(5,5,5,1)'); b.fillStyle = g; b.fillRect(0, 1375, W, H - 1375); }
   function frame(b, t) {
