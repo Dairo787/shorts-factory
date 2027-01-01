@@ -1,5 +1,5 @@
 """Mix the music with the real fire and wind recordings, for any length, in small blocks (never the whole file in memory).
-python3 sound.py MUSIC.wav OUT.wav [SEED]   recordings: CC0 from freesound.org, listed below."""
+python3 sound.py MUSIC.wav OUT.wav [SEED] [SCENE]   recordings: CC0 from freesound.org, listed below."""
 import sys, os, io, subprocess, urllib.request as u, math
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
@@ -27,13 +27,20 @@ class bed:
     def take(s, n):
         while len(s.buf) < n: s.more()
         o, s.buf = s.buf[:n], s.buf[n:]; return o
+# the sounds of each place: (recordings, lowest and highest frequency, steady level in dB, how hard loud moments are held down)
+SCENES = {'room': [(('fire1', 'fire2'), 80, 11000, -38, 22), (('wind',), 60, 2200, -44, 0)],
+          'train': [(('train1', 'train2'), 45, 2600, -35, 16), (('rainglass1', 'rainglass2'), 250, 9000, -40, 20)]}
 if __name__ == '__main__':
-    seed = int(sys.argv[3]) if len(sys.argv) > 3 else 1; fire = bed([rec('fire1', 70, 11000), rec('fire2', 90, 11000)], -38, seed); wind = bed([rec('wind', 60, 2200)], -44, seed + 1); pk = 0; n = 0; lp = butter(2, 5500, 'low', fs=SR, output='sos'); zi = np.zeros((1, 2, 2))
+    seed = int(sys.argv[3]) if len(sys.argv) > 3 else 1; B = [(bed([rec(k, lo, hi) for k in ks], db, seed + i), hold, butter(2, 5500, 'low', fs=SR, output='sos'), np.zeros((1, 2, 2))) for i, (ks, lo, hi, db, hold) in enumerate(SCENES[sys.argv[4] if len(sys.argv) > 4 else 'room'])]; pk = 0; n = 0
     with sf.SoundFile(sys.argv[1]) as m, sf.SoundFile(sys.argv[2], 'w', SR, 2, 'PCM_24') as o:
         T = len(m)
         while True:
             a = m.read(SR * 20, dtype='float32', always_2d=True)
             if not len(a): break
-            f, zi = sosfilt(lp, np.tanh(fire.take(len(a)) * 22) / 22, axis=0, zi=zi); b = f.astype(np.float32) + wind.take(len(a));      # snaps of the wood stay under about -27 dB: this is for sleeping
+            b = np.zeros_like(a)
+            for j, (src, hold, lp, zi) in enumerate(B):
+                x = src.take(len(a))
+                if hold: x, zi = sosfilt(lp, np.tanh(x * hold) / hold, axis=0, zi=zi); B[j] = (src, hold, lp, zi)      # snaps and bangs stay under about -27 dB: this is for sleeping
+                b += x.astype(np.float32)
             t = (n + np.arange(len(a))) / SR; e = np.clip(t / 3, 0, 1) * np.clip((T / SR - t) / 6, 0, 1); x = a + b * e[:, None].astype(np.float32); o.write(x); pk = max(pk, float(np.abs(x).max())); n += len(a)
     print('mix', n / SR, 's, peak', round(20 * math.log10(pk), 1), 'dB')
