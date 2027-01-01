@@ -54,6 +54,12 @@ def pine_tree(h, R, needles, bark, k=7, snow=None):
             mesh('pine', [*ring, (0, 0, h * (.10 + 1.3 / k))], [(j, (j + 1) % n, n) for j in range(n)], needles, (R.uniform(-.012, .012) * h, 0, z), (0, 0, R.random() * 6), size=1.2)      # ragged branches: long and short tips in turn
             if snow: lathe('psnow', [(r * .8, h * .045), (r * .42, h * .125), (.01, h * .24)], 7, snow, (0, 0, z), (0, 0, R.random() * 6), size=1.5, caps=False)
     return join(o, 'pinetree')
+def leafball(name, c, s, m, R, k=42, flat=.8, lo=-.5):
+    """A bunch of leaves: a small dark core and many single leaves standing off it."""
+    vs = []; fs = []
+    for _ in range(k):
+        z = R.uniform(lo, 1); a = R.uniform(0, 6.283); q = math.sqrt(max(0, 1 - z * z)); n = V((q * math.cos(a), q * math.sin(a), z)); p = V(c) + V((n.x, n.y, n.z * flat)) * s * R.uniform(.72, 1); t = n.cross(V((R.uniform(-1, 1), R.uniform(-1, 1), R.uniform(-1, 1)))).normalized(); w = s * R.uniform(.16, .30); i = len(vs); vs += [p - t * w * .6, p + t * w * .6, p + n * w * .9 + n.cross(t) * w * .7]; fs.append((i, i + 1, i + 2))
+    mesh(name, vs, fs, m, size=1.2); lathe(name, [(s * .3, -s * .5 * flat), (s * .74, -s * .15 * flat), (s * .70, s * .3 * flat), (s * .2, s * .74 * flat)], 7, m, c, (0, 0, R.random() * 6), size=1.2)
 def bare_tree(h, R, bark, leaves=None):
     """A leafless tree, or one with a few flat bunches of leaves."""
     with rec() as o:
@@ -61,7 +67,7 @@ def bare_tree(h, R, bark, leaves=None):
             q = p + d * l * .5 + V((R.uniform(-.1, .1), R.uniform(-.1, .1), .05)) * l; e = p + d * l; tube('limb', [p, q, e], [r, r * .8, r * .55], bark, 5, caps=False)
             if n: [limb(p.lerp(e, R.uniform(.55, 1)), (d + V((R.uniform(-.85, .85), R.uniform(-.85, .85), R.uniform(.0, .5)))).normalized(), l * R.uniform(.5, .72), r * .52, n - 1) for _ in range(3)]
             elif leaves:
-                for c in (p.lerp(e, .5), e): s = l * R.uniform(.55, .95); lathe('leafb', [(s * .35, -s * .6), (s * .85, -s * .25), (s * .9, s * .2), (s * .5, s * .6), (s * .08, s * .8)], 7, leaves, c, (R.uniform(-.5, .5), R.uniform(-.5, .5), R.random() * 6), size=1.2)
+                leafball('leafb', p.lerp(e, .6), max(l, h * .10) * R.uniform(.95, 1.35), leaves, R, 30)
         limb(V((0, 0, -.2)), V((R.uniform(-.08, .08), 0, 1)).normalized(), h * .42, h * .028, 3)
     return join(o, 'tree')
 def house_(w, d, h, wall, roof, chim, win, R, lit=.6, steep=.5):

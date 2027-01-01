@@ -87,7 +87,7 @@ def near():
         o = mesh('tuft', vs, fs, m); o.location = (0, 0, -500); return o
     T = [tuft(26, h, reed[i % 3]) for i, h in enumerate((.45, .6, .9, .5, 1.25, .7))]; bush = []
     for i in range(4):
-        with rec() as o: [lathe('bu', [(s * .5, -s * .3), (s, 0), (s * .8, s * .5), (s * .2, s * .8)], 7, lf[(i + j) % 3], (R.uniform(-.6, .6), R.uniform(-.3, .3), R.uniform(.1, .5)), (R.random() * .5, R.random() * .5, R.random() * 6), size=.9) for j, s in enumerate((.5, .42, .38, .3))]
+        with rec() as o: [leafball('bu', (R.uniform(-.55, .55), R.uniform(-.3, .3), R.uniform(.15, .45)), s, lf[(i + (j > 2)) % 3], R, 60, .9, -.2) for j, s in enumerate((.5, .42, .38, .3))]
         b = join(o, 'bush'); b.location = (0, 0, -500); bush.append(b)
     trees = [bare_tree(h, R, (bark, birch)[i % 2], (None, lf[0], lf[1], None, lf[2])[i]) for i, h in enumerate((6, 7, 5.5, 6.5, 5))] + [pine_tree(h, R, nd, bark, 14) for h in (6.5, 5, 7.5)]; [setattr(o, 'location', (0, 0, -500)) for o in trees]
     for _ in range(2600): x, y = R.uniform(.6, L - .6), R.uniform(-.1, 4.3); copy(R.choice(T[:4] if g(x) > -.1 else T), (x, y, top(x, max(0, y))), R.uniform(-.4, .4), R.uniform(.7, 1.3))
