@@ -98,4 +98,5 @@ if __name__ == '__main__':
     if MODE == 'still': [cv2.imwrite(f'{OUT}_{i}.png', frame(i)[..., ::-1]) for i in (0, int(N * .37))]
     elif MODE == 'raw': ENC[:] = ['-c:v', 'libx264', '-preset', 'ultrafast', '-qp', '0', '-pix_fmt', 'yuv420p', '-g', '30']; encode(range(N - FPS * 10, N + FPS * 10), OUT)
     elif MODE == 'clip': encode(range(N - FPS * 6, N + FPS * 6), OUT)      # 12 s with the loop join in the middle
+    elif MODE == 'part': i, k = int(sys.argv[6]), int(sys.argv[7]); assert N // k % (FPS * 8) == 0, 'parts must start on a key frame'; encode(range(N // k * i, N // k * (i + 1)), OUT)      # one of k pieces, for k machines at once
     else: encode(range(N), OUT)
