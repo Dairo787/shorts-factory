@@ -3752,7 +3752,7 @@
    "idea": "A broken chair, leaking faucet, and cracked window each trigger a choice between quick waste and a careful repair, with every repair turning warm gold on screen. The payoff is a home that grows brighter and more stable because fixing things is cheaper than replacing them on impulse.",
    "hook": "A cracked chair glows cold at the center of a dark room.",
    "subarea": "maintenance and responsible spending",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -3765,6 +3765,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-01T03:02:37+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T03:02:40+00:00",
+     "status": "rejected",
+     "note": "too close to fix-it-first (repair instead of replace)"
     }
    ]
   },
@@ -3774,7 +3784,7 @@
    "idea": "One drawer fills with random receipts, gadgets, and impulse buys, while a second drawer holds only tools, bills, and a small savings envelope, each lit differently. The ending shows the organized drawer opening to calm gold light, proving that order creates breathing room and options.",
    "hook": "A drawer slides open: clutter on one side, calm on the other.",
    "subarea": "organization and budgeting",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -3787,6 +3797,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-01T03:02:37+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T03:02:40+00:00",
+     "status": "rejected",
+     "note": "too close to the-receipt-drawer / a-place-for-it (drawer of receipts, order)"
     }
    ]
   },
@@ -3796,7 +3816,7 @@
    "idea": "After work, a tired figure sits under a warm lamp and studies by candlelike glow while the neighboring room flickers with distractions and cold screens. The payoff is not instant riches but a visible rise in confidence, better work, and a brighter future path.",
    "hook": "A lone desk lamp turns on in a dark apartment.",
    "subarea": "skill-building and self-improvement",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -3809,6 +3829,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-01T03:03:22+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T03:03:22+00:00",
+     "status": "rejected",
+     "note": "too close to the-night-switch / wall-of-excuses (study at the desk instead of the screen)"
     }
    ]
   },
@@ -3818,7 +3848,7 @@
    "idea": "A glowing credit card sits inside a small lockbox while nearby temptations flash red and try to pull the character toward them. The character chooses the lockbox, and the final image shows calm bills paid on time and money growing instead of leaking away.",
    "hook": "A credit card glints inside a tiny locked box.",
    "subarea": "debt avoidance and self-control",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -3831,6 +3861,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-01T03:03:22+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T03:03:22+00:00",
+     "status": "rejected",
+     "note": "too close to the-locked-box / one-tap (lock the money or card away)"
     }
    ]
   },
@@ -3840,7 +3880,7 @@
    "idea": "Each payday, one character automatically moves a tiny gold coin pile aside before touching the rest, while another spends everything and hopes for luck. Over time, the small reserved pile becomes a visible shield against bad days, making the payoff feel believable and earned.",
    "hook": "A single gold coin is set apart before the rest is spent.",
    "subarea": "saving discipline and automation",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -3853,6 +3893,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-01T03:03:22+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T03:15:48+00:00",
+     "status": "in_production",
+     "note": "story three-of-a-hundred"
     }
    ]
   },
@@ -3862,7 +3912,7 @@
    "idea": "A character keeps refilling a glowing coffee cup, only to watch the money stream out as fast as it goes in, while a second cup is replaced by a thermos and a lunch container. The ending turns the daily leak into surplus, showing how routine treats can quietly drain wealth.",
    "hook": "Steam rises from a cup while coins vanish beneath the table.",
    "subarea": "small leaks and routine spending",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -3875,6 +3925,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-01T03:03:24+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T03:03:24+00:00",
+     "status": "rejected",
+     "note": "too close to the-lunch-box (buy the coffee/lunch vs bring a thermos and lunch container)"
     }
    ]
   },
@@ -3884,7 +3944,7 @@
    "idea": "Before each job, one worker checks every tool, tightens every screw, and packs every cable in glowing order, while another starts rushed and loses time, parts, and money. The payoff is a smooth, profitable day built on preparation rather than panic.",
    "hook": "A toolbox opens under amber light, every tool in its place.",
    "subarea": "preparation and work quality",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -3897,6 +3957,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-01T03:03:24+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-01T03:15:48+00:00",
+     "status": "in_production",
+     "note": "story pack-the-night-before"
     }
    ]
   },
