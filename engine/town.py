@@ -145,15 +145,34 @@ def envelope(s=1.0):
     return g
 
 
-def keys(s=1.0):
-    """The van key: gold, with a paper tag that says VAN; origin at the ring."""
-    gold = mat('kgold', C('f0b32e'), .28, .03, 4, 0, metal=1); card = glow('ktag', (.90, .84, .66), .8)
+def price_card(loc, s='$5,000', w=1.4):
+    post = mat('pcpost', C('2a2623'), .5, .05, 4, 0); card = glow('pccard', (.90, .84, .66), .85)
+    box('pcard', (w, .04, .52), loc, card, bevel=.02); box('pframe', (w + .07, .02, .59), (loc[0], loc[1] + .02, loc[2]), post, bevel=.01)
+    text(s, .38, (loc[0], loc[1] - .03, loc[2]), mat('pcink', (.004, .004, .004), .9, 0, 1, 0))
+    box('pstick', (.06, .06, loc[2] - .2), (loc[0], loc[1] + .03, (loc[2] - .2) / 2), post)
+
+
+def coins(loc, stacks, r=.085):
+    """Stacks of gold coins side by side: money earned."""
+    gold = mat('coing', C('f0b32e'), .3, .04, 5, 0, metal=1); x, y, z = loc
+    for i, k in enumerate(stacks):
+        for j in range(k): lathe('coin', [(.001, 0), (r, 0), (r, .020), (.001, .020)], gold, (x + i * r * 2.15, y, z + j * .025), 20)
+
+
+def coin(r=.095):
+    """One coin facing -Y, to be passed from hand to hand."""
+    g = link(bpy.data.objects.new('coinhold', None)); o = lathe('coin1', [(.001, -.012), (r, -.012), (r, .012), (.001, .012)], mat('coing', C('f0b32e'), .3, .04, 5, 0, metal=1), (0, 0, 0), 24, (math.pi / 2, 0, 0)); o.parent = g; return g
+
+
+def keys(s=1.0, tag='VAN', col='f0b32e'):
+    """A big vehicle key with a paper tag (VAN, CAR); origin at the ring."""
+    gold = mat('kgold' + col, C(col), .28, .03, 4, 0, metal=1); card = glow('ktag', (.90, .84, .66), .8)
     g = link(bpy.data.objects.new('keys', None)); parts = [tube('kring', [(.030 * s * math.cos(a), 0, .030 * s * math.sin(a)) for a in (i * math.pi / 12 for i in range(25))], .007 * s, gold)]
     parts.append(box('khead', (.068 * s, .024 * s, .075 * s), (.0, 0, -.062 * s), gold, bevel=.022 * s)); parts.append(box('kblade', (.022 * s, .010 * s, .105 * s), (.0, 0, -.148 * s), gold, bevel=.002))
     parts += [box('ktooth', (.020 * s, .010 * s, .014 * s), (.019 * s, 0, z * s), gold, bevel=.001) for z in (-.135, -.165, -.188)]
     parts.append(tube('kstring', [(-.022 * s, 0, -.020 * s), (-.075 * s, 0, -.062 * s)], .003 * s, gold))
     parts.append(box('ktagc', (.085 * s, .006 * s, .050 * s), (-.092 * s, -.004 * s, -.085 * s), card, bevel=.006 * s))
-    parts.append(text('VAN', .032 * s, (-.092 * s, -.010 * s, -.085 * s), mat('ktagink', (.004, .004, .004), .9, 0, 1, 0)))
+    parts.append(text(tag, .032 * s, (-.092 * s, -.010 * s, -.085 * s), mat('ktagink', (.004, .004, .004), .9, 0, 1, 0)))
     for o in parts: o.parent = g
     return g
 

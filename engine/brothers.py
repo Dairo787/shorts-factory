@@ -1,10 +1,10 @@
 """TWO BROTHERS. The same envelope of money: one buys a red car to be seen in, one an old bread van that works.
-Moving so far: shots 1, 2, 4 and 11 a-c (the test clip). The others still hold one pose.
+Each shot shows one cause: money goes to a seller, coins come from bread, a bill eats what is left.
 World: the camera looks towards +Y, so yaw DOWN = facing the camera. Vehicles point to +X unless turned."""
 from porchlight import act, H, hand, UP, DOWN
 from town import *
 
-LEN = [('s01', 135), ('s02t', 75), ('s02b', 75), ('s03', 90), ('s04', 90), ('s05', 90), ('s06', 75), ('s07t', 90), ('s07b', 90), ('s08', 90), ('s09', 75), ('s10', 90), ('s11', 90), ('s11b', 54), ('s11c', 66), ('s12', 105)]
+LEN = [('s01', 135), ('s01c', 75), ('s01v', 75), ('s02t', 75), ('s02b', 75), ('s03', 90), ('s04', 90), ('s05', 90), ('s06', 75), ('s07t', 90), ('s07b', 90), ('s08', 90), ('s09', 75), ('s10', 90), ('s11', 90), ('s11b', 54), ('s11c', 66), ('s12', 105)]
 SHOTS, _a = [], 0
 for _n, _l in LEN: SHOTS.append((_n, _a, _a + _l)); _a += _l
 CAST = {}
@@ -17,6 +17,8 @@ def who(k, key=None):
     P = dict(max=lambda: mk('max', 1.78, top=RED, hair='cowlick', collar=True, legs=C('17171c')),
              ben=lambda: mk('ben', 1.74, top=OCHRE, hat=('beanie', C('6a4a2e')), legs=C('3a3128'), wide=1.08),
              dad=lambda: mk('dad', 1.76, top=GREEN, hair='sides', white=True, hat=('cap', C('6b5a45')), collar=True, legs=C('3a3530')),
+             dealer=lambda: mk('dealer', 1.82, top=C('27364f'), hair='sides', collar=True, legs=C('15151a'), wide=1.05),
+             vanman=lambda: mk('vanman', 1.68, top=C('7d6a58'), hair='sides', white=True, coat=.12, legs=C('33312c')),
              old=lambda: mk('old', 1.56, top=C('6b3f63'), hair='bun', white=True, coat=.16, scarf=C('c9b98f')),
              f1=lambda: mk('f1', 1.66, top=C('3d6f8a'), hair='curls', coat=.10),
              f2=lambda: mk('f2', 1.80, top=C('5f7360'), hair='sides', legs=C('2a2a30')),
@@ -108,6 +110,36 @@ def s01(n):
     camera([(0, (0, -10.4, 6.15), (0, 0, 2.6), 62), (n, (0, -9.8, 5.85), (0, 0, 2.5), 62)], n, 11); finish(.3, .35)
 
 
+# ------------------------------------------------------------------ 1b: each pays $5,000 and gets a key
+def buy(n, van):
+    """Envelope from the brother to the seller, then the key from the seller to the brother. Max buys on the left, Ben on the right."""
+    street(sky=(.030, .040, .11), low=(.30, .17, .12), back=11.5, lamps=((-4.0, 8.0), (4.6, 8.0)), seed=13 if van else 9, lit=.3)
+    if van: place('van', lambda: bread_van(sign=True), (.1, 4.9, 0), math.radians(-10))
+    else: place('car', convertible, (.0, 4.7, 0), math.radians(192))
+    price_card((.0, 2.7, 2.30))
+    q = 1 if van else -1; p = who('ben' if van else 'max'); s = who('vanman' if van else 'dealer'); L = V((-.4, -2.4, 2.3))
+    pn, sn, sf = ('L', 'R', 'L') if van else ('R', 'L', 'R')   # the arm nearest the camera, and the seller's far arm
+    yp, ys = (math.radians(200), math.radians(-20)) if van else (math.radians(-20), math.radians(200))
+    env = lambda f: V(track([(0, (q * .28, -.16, 1.18)), (12, (q * .28, -.16, 1.18)), (26, (0, -.14, 1.22)), (42, (-q * .34, -.06, 1.08))], f))
+    offer = lambda f: V(track([(0, (-q * .36, -.40, 1.36)), (34, (-q * .36, -.40, 1.36)), (48, (0, -.38, 1.30))], f))
+    take = lambda f: V(track([(36, tuple(env(36) + V((q * .19, 0, -.04)))), (48, (q * .03, -.40, 1.28)), (54, (q * .03, -.40, 1.28)), (66, (q * .34, -.46, 1.44))], f))
+    mine = lambda f: env(f) + V((q * .19, 0, -.04)) if f <= 36 else take(f)
+    theirs = lambda f: env(f) + V((-q * .19, .02, -.06))
+    act(p, n, lambda f: stand(q * .62, -.02, 0, yp, lean=track([(12, 0), (28, .08), (60, -.02)], f), head=(track([(0, .16), (44, .24), (60, .0)], f), track([(56, 0), (70, q * .7)], f), 0), hands={pn: (*mine(f), 1)}, elbow={pn: .4}), L, k=2.3)
+    act(s, n, lambda f: stand(-q * .62, .02, 0, ys, lean=track([(14, .02), (28, .09), (60, .0)], f), head=(track([(0, .10), (28, .24), (60, .05)], f), 0, 0), hands={sn: (*offer(f), track([(54, 1), (68, 0)], f)), sf: (*theirs(f), track([(12, 0), (26, 1)], f))}, elbow={sn: .5}), L, k=2.3)
+    put(envelope(1.45), env, n)
+    near(p, pn, mine, range(1, 37)); near(s, sf, theirs, range(26, n + 1))
+    fist = lambda who_, side: (lambda f: V(who_.log['hands'][f][side == 'R']) + V((0, -.03, -.07)))
+    a, c = fist(s, sn), fist(p, pn)
+    put(keys(2.6, 'VAN') if van else keys(2.6, 'CAR', 'c9ccd4'), lambda f: a(f).lerp(c(f), ease((f - 49) / 5)), n)
+    key_light((-2.2, -3.6, 2.8), 150); fill_light((3.2, -2.4, 2.2), 100); lamp('rim', (1.2, 1.0, 2.8), 90, (1, .60, .28), .3); lamp('cars', (-1.5, 2.0, 5.0), 420, (1, .82, .62), 2.0, 'AREA', (0, 6.5, .6))
+    camera([(0, (0, -9.4, 4.7), (0, .6, 1.80), 62), (n, (0, -8.8, 4.45), (0, .6, 1.76), 62)], n, 11); finish(.3, .35)
+
+
+def s01c(n): buy(n, False)
+def s01v(n): buy(n, True)
+
+
 # ------------------------------------------------------------------ 2: each drives away
 def s02t(n):
     half(); street(sky=(.030, .040, .11), low=(.30, .17, .12), lamps=((-4.0, 4.0), (2.8, 4.2)), seed=21)
@@ -151,13 +183,17 @@ def square_cam(n): camera([(0, (-.15, -10.6, 2.05), (.0, .2, 1.50), 46), (n, (-.
 def s03(n):   # everybody comes to look at the red car
     square(); yaw = math.radians(8); place('car', convertible, (.05, .55, 0), yaw)
     m = who('max'); a, b, c, d = who('f1'), who('f2'), who('f3'), who('f4'); L = V((-.8, -3.2, 2.8))
-    act(m, n, lambda f: stand(.42, -.52, 0, DOWN + .12, wide=.085, lean=-.09, head=(-.22, .22, 0), hands={'L': pt(.42, -.52, DOWN + .12, .14, -.07, 1.14), 'R': pt(.42, -.52, DOWN + .12, .17, .07, 1.20)}, elbow={'L': .8, 'R': .8}), L, k=2.5)
-    ya = math.radians(-32); act(a, n, lambda f: stand(-1.28, -.55, 0, ya, lean=.14, head=(.10, .0, 0), hands={'L': pt(-1.28, -.55, ya, .30, -.02, 1.22), 'R': pt(-1.28, -.55, ya, .30, .02, 1.22)}, elbow={'L': .5, 'R': .5}), L, k=2.3)
-    yb = math.radians(212); act(b, n, lambda f: stand(1.38, -.30, 0, yb, lean=-.02, head=(.06, .0, 0), hands={'L': pt(1.38, -.30, yb, .40, .05, 1.52), 'R': pt(1.38, -.30, yb, .40, -.11, 1.52)}, elbow={'L': .9, 'R': .9}), L, k=2.3)
+    act(m, n, lambda f: stand(.42, -.52, 0, DOWN + .12, wide=.085, lean=-.09, head=(-.22, track([(18, .22), (40, -.55), (52, -.55), (74, .50)], f), 0), hands={'L': pt(.42, -.52, DOWN + .12, .14, -.07, 1.14), 'R': pt(.42, -.52, DOWN + .12, .17, .07, 1.20)}, elbow={'L': .8, 'R': .8}), L, k=2.5)
+    ya = math.radians(-31); wa = Walk([(-2.20, -.00), (-1.28, -.55)], [(-6, 0), (34, 1.07)], .34)
+    act(a, n, lambda f: {**wa(f), 'lean': track([(30, .04), (44, .16)], f), 'hands': {k: (*pt(-1.28, -.55, ya, .30, q, 1.22), track([(30, 0), (42, 1)], f)) for k, q in (('L', -.02), ('R', .02))}, 'elbow': {'L': .5, 'R': .5}}, L, k=2.3)
+    yb = math.radians(212); wb = Walk([(2.42, .35), (1.38, -.30)], [(0, 0), (42, 1.23)], .36)
+    act(b, n, lambda f: {**wb(f), 'hands': {k: (*pt(1.38, -.30, yb, .40, q, 1.52), track([(38, 0), (50, 1)], f)) for k, q in (('L', .05), ('R', -.11))}, 'elbow': {'L': .9, 'R': .9}}, L, k=2.3)
     phone = box('phone', (.10, .025, .17), (0, 0, 0), mat('phm', C('101014'), .3, 0, 1, 0)); scr = box('screen', (.08, .004, .14), (0, .015, 0), glow('phg', (.6, .75, 1), 2.5)); scr.parent = phone
     follow(phone, lambda f: (V(b.log['hands'][f][0]) + V(b.log['hands'][f][1])) / 2 + V((0, 0, .02)), n, lambda f: yb - math.pi / 2)
-    yc = math.radians(58); act(c, n, lambda f: stand(-1.05, 1.55, 0, math.radians(-45), lean=.10, hands={'R': toward(-1.05, 1.55, math.radians(-45), -1, (-.3, .5, 1.0), 1.62)}), L, k=2.0)
-    act(d, n, lambda f: stand(-.55, -.72, 0, math.radians(20), lean=.12, head=(-.15, .0, 0), hands={'R': toward(-.55, -.72, math.radians(20), -1, (.2, -.2, 1.0), 1.14)}), L, k=2.3)
+    flash = lamp('flash', (1.15, -.45, 1.55), 0, (.85, .90, 1), .05)
+    for f in range(0, n + 2): flash.data.energy = 160 if f in (60, 61, 74, 75) else 0; flash.data.keyframe_insert('energy', frame=f)
+    act(c, n, lambda f: stand(-1.05, 1.55, 0, math.radians(-45), lean=.10, hands={'R': toward(-1.05, 1.55, math.radians(-45), -1, (-.3, .5, 1.0), 1.62)}), L, k=2.0)
+    act(d, n, lambda f: stand(-.55, -.72, 0, math.radians(20), lean=.12 + .05 * math.sin(f * .2), head=(-.15, .0, 0), hands={'R': toward(-.55, -.72, math.radians(20), -1, (.2, -.2, 1.0), 1.14)}), L, k=2.3)
     key_light((-3.0, -4.0, 3.4), 260); fill_light((4.0, -3.0, 2.4), 110); lamp('carlight', (.4, -1.4, 2.4), 45, (1, .70, .40), .4)
     square_cam(n); finish(.4, .35)
 
@@ -180,32 +216,44 @@ def s04(n):   # the same square: the van will not go, and they laugh
     square_cam(n); finish(.4, .35)
 
 
+def sale(n, s, sx, sy, syaw, L):
+    """The old woman gives a coin, gets a loaf. The same little action for Ben in year 1 and for Max at the end."""
+    o = who('old'); yo = math.radians(152)
+    loaf_at = lambda f: V(track([(0, (.02, -.56, 1.42)), (38, (.02, -.56, 1.42)), (54, (.18, -.66, 1.42)), (72, (.40, -.82, 1.30))], f))
+    coin_at = lambda f: V(track([(0, (.40, -.86, 1.20)), (10, (.40, -.86, 1.20)), (26, (-.08, -.72, 1.34)), (34, (-.08, -.72, 1.34)), (50, (-.66, -.60, 1.46))], f))
+    act(s, n, lambda f: stand(sx, sy, .45, syaw, lean=.22, head=(track([(0, .10), (50, .22), (70, -.02)], f), 0, 0), hands={'L': (*(loaf_at(f) + V((-.15, .03, -.05))), track([(54, 1), (66, 0)], f)), 'R': (*(coin_at(f) + V((-.06, .02, 0))), track([(12, 0), (24, 1), (52, 1), (62, 0)], f))}), L, k=2.4)
+    act(o, n, lambda f: stand(.62, -.92, 0, yo, lean=.08, round=.30, head=(-.14, -.22, 0), hands={'R': (*(coin_at(f) + V((.07, 0, 0)) if f <= 34 else loaf_at(f) + V((.15, -.03, -.06))), 1), 'L': pt(.62, -.92, yo, .26, .18, .82)}), L, k=2.4)
+    cn = cane(); lh = hand(o, 'L'); follow(cn, lambda f: lh(f), n, lambda f: yo)
+    put(loaf((0, 0, 0), 1.5), loaf_at, n, .15); put(coin(), coin_at, n)
+
+
 # ------------------------------------------------------------------ 5: the first loaf
 def s05(n):
     street(sky=(.006, .012, .045), low=(.030, .045, .11), back=6.0, lamps=((-3.4, 3.4),), seed=12, lit=.06); stars(120)
     place('van', lambda: bread_van(hatch=True, inside=1.0, sign=True), (.15, .55, 0), math.radians(2))
-    m = who('ben'); o = who('old'); E = V((.14, -.62, 1.42))
-    act(m, n, lambda f: stand(-.38, -.08, .45, math.radians(-35), lean=.24, head=(.14, .0, 0), hands={'L': (*(E + V((-.14, .03, -.05))), 1), 'R': pt(-.38, -.08, math.radians(-35), .22, -.20, 1.42)}), V((-.3, -.7, 2.3)), k=2.4)
-    yo = math.radians(152); act(o, n, lambda f: stand(.58, -.90, 0, yo, lean=.08, round=.30, head=(-.12, -.25, 0), hands={'R': (*(E + V((.15, -.02, -.06))), 1), 'L': pt(.58, -.90, yo, .26, .18, .82)}), V((-.3, -.7, 2.3)), k=2.4)
-    cn = cane(); lh = hand(o, 'L'); follow(cn, lambda f: lh(f), n, lambda f: yo)
-    lf = loaf((0, 0, 0), 1.5); put(lf, tuple(E), n, .15)
+    coins((-.82, -.52, 1.335), (2, 1))
+    sale(n, who('ben'), -.38, -.08, math.radians(-35), V((-.3, -.7, 2.3)))
     key_light((-2.6, -3.4, 2.6), 55, (1, .70, .42)); fill_light((3.6, -2.4, 2.2), 70); lamp('spill', (-.5, -1.1, 2.0), 30, (1, .66, .30), .3)
-    camera([(0, (-.30, -6.9, 1.80), (-.20, -.2, 1.42), 56), (n, (-.22, -6.4, 1.76), (-.14, -.2, 1.42), 56)], n, 3.2); finish(.45, .40)
+    camera([(0, (-.30, -7.2, 1.80), (-.20, -.2, 1.40), 56), (n, (-.24, -6.6, 1.76), (-.16, -.2, 1.40), 56)], n, 3.2); finish(.45, .40)
 
 
 # ------------------------------------------------------------------ 6: the car costs
 def s06(n):
     street(sky=(.012, .020, .060), low=(.10, .09, .14), back=6.0, lamps=((-2.9, 3.0), (3.4, 3.4)), seed=44, lit=.2)
     yaw = math.radians(188); place('car', lambda: convertible(hood_open=True, lights=False), (.95, .75, 0), yaw)
-    smoke((-.40, .60, 1.05), 60, 9, (.30, .30, .33), .06, (-.10, -.05, .62))
+    puffs(lambda f: (-.40, .60, 1.05), n, range(-45, n, 3), 9, (.30, .30, .33), .11, (-.10, -.05, .62))
     m = who('max'); x, y, ym = -.55, -.75, DOWN + .10; L = V((-1.6, -3.0, 2.8))
-    act(m, n, lambda f: stand(x, y, 0, ym, lean=.14, round=.34, head=(.55, .0, .06), hands={'L': pt(x, y, ym, .36, .20, 1.14), 'R': pt(x, y, ym, .36, -.20, 1.14)}, elbow={'L': .5, 'R': .5}), L, k=2.5)
+    act(m, n, lambda f: stand(x, y, 0, ym, lean=track([(8, .02), (44, .16)], f), round=track([(20, .10), (50, .36)], f), head=(track([(0, -.05), (10, -.05), (32, .55)], f), track([(0, .8), (10, .8), (30, 0), (52, 0), (60, .35), (66, -.35), (72, 0)], f), .06), hands={'L': pt(x, y, ym, .36, .20, 1.14), 'R': pt(x, y, ym, .36, -.20, 1.14)}, elbow={'L': .5, 'R': .5}), L, k=2.5)
     paper = mat('bill', C('e6e0cf'), .8, .04, 9, .05); ink = mat('billink', C('303238'), .9, 0, 1, 0); red = mat('billred', C('c0261c'), .9, 0, 1, 0)
-    top = (V(m.log['hands'][1][0]) + V(m.log['hands'][1][1])) / 2
-    box('sheet', (.36, .008, top.z + .05), (top.x, top.y - .05, (top.z + .05) / 2), paper, bevel=0); box('tail', (.36, .34, .008), (top.x, top.y - .22, .006), paper, bevel=0)
-    text('REPAIRS', .075, (top.x, top.y - .06, top.z - .12), ink)
-    for i in range(10): box('line', (.26 - .05 * (i % 3), .004, .014), (top.x - .02 * (i % 2), top.y - .056, top.z - .21 - i * .075), ink, bevel=0)
-    box('total', (.28, .004, .06), (top.x, top.y - .058, .17), red, bevel=0); text('$2,900', .085, (top.x, top.y - .06, top.z - .02), red)
+    top = (V(m.log['hands'][20][0]) + V(m.log['hands'][20][1])) / 2; h = top.z
+    def sheet():   # built hanging from the origin, then unrolled from there
+        box('sheet', (.46, .008, h + .05), (0, 0, -(h - .05) / 2), paper, bevel=0); box('tail', (.46, .34, .008), (0, -.17, -h + .006), paper, bevel=0)
+        text('REPAIRS', .095, (0, -.01, -.13), ink)
+        for i in range(8): box('line', (.34 - .06 * (i % 3), .004, .014), (-.02 * (i % 2), -.006, -.36 - i * .075), ink, bevel=0)
+        box('total', (.40, .004, .012), (0, -.008, -h + .36), red, bevel=0); text('$2,900', .12, (0, -.01, -h + .22), red)
+        text('$2,900', .11, (0, -.01, -.25), red)
+    g = place('billpaper', sheet, (top.x, top.y - .05, h), 0)
+    for f in range(0, n + 2): g.scale = (1, 1, .06 + .94 * ease((f - 10) / 24)); g.keyframe_insert('scale', frame=f)
     key_light((-2.8, -3.6, 2.8), 130); fill_light((3.8, -2.4, 2.2), 100)
     camera([(0, (-.55, -6.6, 1.55), (-.10, -.3, 1.12), 56), (n, (-.55, -6.1, 1.52), (-.14, -.3, 1.12), 56)], n, 3.5); finish(.3, .30)
 
@@ -214,25 +262,31 @@ def s06(n):
 def s07t(n):
     half(); street(sky=(.010, .016, .045), low=(.070, .085, .13), back=5.5, lamps=((3.4, 3.2),), seed=61, wet=True, lit=.1); rain(n)
     place('car', lambda: convertible(old=True, hood_open=True, lights=False), (.55, .55, 0), math.radians(190))
-    smoke((-.75, .42, 1.0), 40, 4, (.22, .23, .26), .08, (-.08, -.05, .50))
+    puffs(lambda f: (-.75, .42, 1.0), n, range(-45, n, 4), 4, (.22, .23, .26), .11, (-.08, -.05, .50))
     m = who('max'); x, y, ym = -1.05, -.55, DOWN + .15
-    act(m, n, lambda f: stand(x, y, 0, ym, wide=.075, lean=.20, round=.42, head=(.55, -.1, 0), hands={'L': pt(x, y, ym, .08, .20, .80), 'R': pt(x, y, ym, .08, -.20, .80)}), V((-1.8, -2.6, 2.4)), k=2.2, cool=.9)
+    act(m, n, lambda f: stand(x, y, 0, ym, wide=.075, lean=track([(10, .06), (50, .24)], f), round=track([(10, .20), (50, .46)], f), head=(track([(0, .15), (40, .58)], f), track([(44, 0), (54, .45), (64, -.45), (74, .2), (84, 0)], f), 0), hands={'L': pt(x, y, ym, .08, .20, .80), 'R': pt(x, y, ym, .08, -.20, .80)}), V((-1.8, -2.6, 2.4)), k=2.2, cool=.9)
     key_light((-2.4, -3.2, 2.6), 80, (.80, .82, 1)); fill_light((3.4, -2.0, 2.0), 110)
     camera([(0, (-.1, -7.0, 1.45), (-.15, 0, .98), 62), (n, (-.1, -6.8, 1.45), (-.15, 0, .98), 62)], n, 5); finish(.3, .25)
 
 
-def s07b(n):
+def s07b(n):   # the queue moves: bread out, money in
     half(); street(sky=(.030, .040, .11), low=(.30, .17, .12), back=5.5, lamps=((-3.2, 3.2), (3.8, 3.4)), seed=17, lit=.45)
     place('van', lambda: bread_van(hatch=True, inside=1.2, sign=True), (-.75, .65, 0), math.radians(2))
-    m = who('ben'); act(m, n, lambda f: stand(-1.25, .05, .45, math.radians(-35), lean=.24, head=(.05, .0, 0), hands={'L': pt(-1.25, .05, math.radians(-35), .46, .0, 1.62), 'R': pt(-1.25, .05, math.radians(-35), .22, -.22, 1.42)}), V((-1.0, -.6, 2.3)), k=2.4)
-    L = V((-.8, -2.4, 2.4))
-    for k, x, y, lean in (('f3', -.20, -1.00, .04), ('f1', .52, -.98, .02), ('old', 1.18, -.94, .08), ('f2', 1.88, -.90, .00), ('f4', 2.45, -1.00, .02)):
-        p = who(k); ya = math.radians(176)
-        act(p, n, lambda f, x=x, y=y, ya=ya, lean=lean, h=p.h, k=k: stand(x, y, 0, ya, lean=lean, head=(0, -.35 if k in ('f1', 'f4') else -.05, 0), hands={'R': pt(x, y, ya, .26, -.10, .66 * h)} if k in ('f3', 'f2') else {}), L, k=2.2)
-    lf = loaf((0, 0, 0), 1.35); follow(lf, lambda f: V(CAST['f3'].log['hands'][f][1]) + V((-.04, -.05, .06)), n)
-    lf2 = loaf((0, 0, 0), 1.35); follow(lf2, lambda f: V(m.log['hands'][f][0]) + V((0, -.03, .07)), n)
+    coins((-2.05, -.40, 1.335), (7, 9, 6), .095)
+    m = who('ben'); ya = math.radians(176); L = V((-.8, -2.4, 2.4))
+    give = lambda f: V(track([(0, (-.86, -.46, 1.62)), (10, (-.86, -.46, 1.62)), (28, (-.50, -.86, 1.30))], f))
+    act(m, n, lambda f: stand(-1.25, .05, .45, math.radians(-35), lean=.24, head=(.05, .0, 0), hands={'L': (*give(f), track([(30, 1), (44, 0)], f)), 'R': pt(-1.25, .05, math.radians(-35), .22, -.22, 1.42)}), V((-1.0, -.6, 2.3)), k=2.4)
+    for k, x, y, lean, to in (('f3', -.20, -1.00, .04, (-2.2, -1.55)), ('f1', .52, -.98, .02, (-.20, -1.0)), ('old', 1.18, -.94, .08, (.52, -.98)), ('f2', 1.88, -.90, .00, (1.18, -.94)), ('f4', 2.45, -1.00, .02, (1.88, -.92))):
+        p = who(k); t0 = 30 if k == 'f3' else 40; dist = math.hypot(to[0] - x, to[1] - y); w = Walk([(x, y), to], [(-14, 0), (t0, 0), (n + 14, dist * (1.25 if k == 'f3' else 1))], .26 if k == 'f4' else .34)
+        def pose(f, p=p, k=k, w=w, x=x, y=y, lean=lean, t0=t0):
+            P = w(f); P['lean'] = lean + P['lean']; P['head'] = (0, -.35 if k in ('f1', 'f4') else -.05, 0)
+            if f < t0: P['yaw'] = ya; P['feet'] = stand(x, y, 0, ya)['feet']
+            if k == 'f3': P['hands'] = {'R': (*(give(f) + V((.10, -.02, -.07))), 1)} if f <= 34 else {'R': (*pt(P['pos'][0], P['pos'][1], P['yaw'], .24, -.12, 1.10), 1)}
+            return P
+        act(p, n, pose, L, k=2.2)
+    follow(loaf((0, 0, 0), 1.35), lambda f: give(f) if f <= 30 else V(CAST['f3'].log['hands'][f][1]) + V((-.04, -.05, .06)), n)
     key_light((-2.4, -3.6, 2.8), 130); fill_light((3.8, -2.2, 2.0), 80)
-    camera([(0, (.45, -7.6, 1.65), (.30, -.1, 1.20), 58), (n, (.45, -7.4, 1.65), (.30, -.1, 1.20), 58)], n, 4.5); finish(.4, .35)
+    camera([(0, (.20, -7.6, 1.65), (.05, -.1, 1.20), 58), (n, (.20, -7.4, 1.65), (.05, -.1, 1.20), 58)], n, 4.5); finish(.4, .35)
 
 
 # ------------------------------------------------------------------ 8: his own shop
@@ -241,10 +295,11 @@ def s08(n):
     bakery(-.25, 1.9)
     place('van', lambda: bread_van(sign=True), (2.55, .35, 0), math.radians(112))
     m = who('ben'); x, y, ym = .10, -.35, DOWN + .05; L = V((-1.6, -3.0, 2.8))
-    act(m, n, lambda f: stand(x, y, 0, ym, wide=.095, lean=-.06, head=(-.26, .0, 0), hands={'L': pt(x, y, ym, .02, .24, .98), 'R': pt(x, y, ym, .02, -.24, .98)}, elbow={'L': 1, 'R': 1}), L, k=2.6)
-    o = who('old'); yo = math.radians(130); act(o, n, lambda f: stand(-1.55, -.55, 0, yo, round=.28, head=(-.18, -.3, 0), hands={'L': pt(-1.55, -.55, yo, .24, .2, .82), 'R': pt(-1.55, -.55, yo, .20, -.10, 1.02)}), L, k=2.3)
-    lf = loaf((0, 0, 0), 1.3); follow(lf, lambda f: V(o.log['hands'][f][1]) + V((0, -.05, .06)), n)
-    cn = cane(); lh = hand(o, 'L'); follow(cn, lambda f: lh(f), n, lambda f: yo)
+    act(m, n, lambda f: stand(x, y, 0, ym, wide=.095, lean=-.06, head=(track([(8, -.05), (26, -.55), (46, -.55), (64, -.10), (74, .14), (82, -.05)], f), track([(8, 0), (26, .35), (46, .35), (64, -.35)], f), 0), hands={'L': pt(x, y, ym, .02, .24, .98), 'R': pt(x, y, ym, .02, -.24, .98)}, elbow={'L': 1, 'R': 1}), L, k=2.6)
+    o = who('old'); w = Walk([(-2.45, -1.05), (-1.25, -.62)], [(-14, 0), (10, 0), (72, 1.27)], .24, lift=.04)
+    act(o, n, lambda f: {**w(f), 'round': .28, 'head': (-.16, -.2, 0), 'hands': {'L': (*pt(w(f)['pos'][0], w(f)['pos'][1], w(f)['yaw'], .24, .22, .82), 1), 'R': (*pt(w(f)['pos'][0], w(f)['pos'][1], w(f)['yaw'], .22, -.10, 1.02), 1)}}, L, k=2.3)
+    follow(loaf((0, 0, 0), 1.3), lambda f: V(o.log['hands'][f][1]) + V((0, -.05, .06)), n)
+    cn = cane(); lh = hand(o, 'L'); follow(cn, lambda f: lh(f), n, lambda f: w(f)['yaw'])
     key_light((-3.4, -4.2, 3.4), 190); fill_light((3.6, -3.2, 2.4), 90)
     camera([(0, (.10, -9.6, 1.75), (.15, .6, 2.05), 46), (n, (.10, -8.8, 1.72), (.15, .6, 2.02), 46)], n, 4); finish(.45, .35)
 
@@ -254,7 +309,8 @@ def s09(n):
     scrapyard(); yaw = math.radians(194); place('car', lambda: convertible(old=True, hood_open=True, wheels=False, lights=False), (.55, 1.0, -.16), yaw)
     lathe('loose', [(.16, -.09), (.30, -.09), (.34, 0), (.30, .09), (.16, .09), (.16, -.09)], mat('lt', (.006, .006, .007), .75, .05, 8, .3), (1.55, -.55, .10), 28)
     m = who('max'); x, y, ym = -.95, -.55, math.radians(-55); L = V((-2.4, -2.6, 2.8))
-    act(m, n, lambda f: stand(x, y, 0, ym, wide=.085, lean=.06, round=.24, head=(.30, -.35, 0), hands={'L': (V((x - .10, y, 1.66)).x, y + .10, 1.66, 1), 'R': (x + .12, y - .02, 1.66, 1)}, elbow={'L': 1, 'R': 1}), L, k=2.4, cool=.9)
+    up = lambda f: track([(26, 1), (46, 0)], f)
+    act(m, n, lambda f: stand(x, y, 0, ym, wide=.085, lean=track([(26, .06), (52, .18)], f), round=track([(26, .20), (52, .42)], f), head=(track([(26, .22), (52, .55)], f), track([(0, -.35), (26, -.35), (52, 0), (58, .3), (64, -.3), (70, 0)], f), 0), hands={'L': (x - .10, y + .10, 1.66, up(f)), 'R': (x + .12, y - .02, 1.66, up(f))}, elbow={'L': 1, 'R': 1}), L, k=2.4, cool=.9)
     key_light((-3.0, -3.4, 3.2), 190, (.95, .86, .76)); fill_light((3.8, -2.2, 2.2), 140)
     camera([(0, (-.15, -6.9, 2.05), (.0, .2, .92), 52), (n, (-.10, -6.4, 1.98), (.0, .2, .92), 52)], n, 4); finish(.25, .20)
 
@@ -264,13 +320,17 @@ def s10(n):   # outside in the cold, looking in
     street(sky=(.004, .008, .030), low=(.025, .035, .085), back=8.5, lamps=((-4.6, 1.2),), seed=29, lit=.08); stars(100)
     bakery(.55, 1.6)
     b = who('ben'); c = who('f1')
-    act(b, n, lambda f: stand(-.95, 2.55, 0, math.radians(-20), lean=.12, hands={'L': (-.42, 2.10, 1.22, 1)}, head=(.06, 0, 0)), V((.0, 2.2, 2.5)), k=2.0)
-    act(c, n, lambda f: stand(.25, 1.86, 0, math.radians(178), lean=.06, hands={'R': (-.28, 2.08, 1.18, 1)}, head=(.05, 0, 0)), V((.0, 2.2, 2.5)), k=2.0)
-    lf = loaf((0, 0, 0), 1.4); put(lf, (-.34, 2.08, 1.24), n)
-    m = who('max'); x, y, ym = -.95, -.20, math.radians(24)
-    act(m, n, lambda f: stand(x, y, 0, ym, lean=.16, round=.50, head=(.30, .15, 0), hands={'L': pt(x, y, ym, .16, -.07, 1.14), 'R': pt(x, y, ym, .18, .07, 1.08)}, elbow={'L': .2, 'R': .2}), V((.2, 1.4, 1.9)), k=2.8, cool=1.1)
+    at = lambda f: V(track([(0, (-.40, 2.08, 1.22)), (40, (-.40, 2.08, 1.22)), (66, (-.06, 2.02, 1.24))], f))
+    act(b, n, lambda f: stand(-.95, 2.55, 0, math.radians(-20), lean=.12, hands={'L': (*(at(f) + V((-.10, 0, -.04))), track([(70, 1), (84, 0)], f))}, head=(.06, 0, 0)), V((.0, 2.2, 2.5)), k=2.0)
+    act(c, n, lambda f: stand(.25, 1.86, 0, math.radians(178), lean=.06, hands={'R': (*(at(f) + V((.10, 0, -.06))), track([(40, 0), (62, 1)], f))}, head=(.05, 0, 0)), V((.0, 2.2, 2.5)), k=2.0)
+    put(loaf((0, 0, 0), 1.4), at, n)
+    m = who('max'); x, y, ym = -.95, -.20, math.radians(24); w = Walk([(-2.05, -.69), (x, y)], [(-14, 0), (42, 1.20)], .30, lift=.04)
+    def pose(f):
+        P = w(f); P['lean'] = track([(34, .06), (56, .16)], f); P['round'] = .50; P['head'] = (track([(40, .30), (58, .06), (74, .40)], f), .15, 0)
+        P['hands'] = {k: (*pt(P['pos'][0], P['pos'][1], P['yaw'], fw, q, z), 1) for k, fw, q, z in (('L', .16, -.07, 1.14), ('R', .18, .07, 1.08))}; P['elbow'] = {'L': .2, 'R': .2}; return P
+    act(m, n, pose, V((.2, 1.4, 1.9)), k=2.8, cool=1.1)
     fill_light((3.4, -2.4, 2.2), 28); lamp('wspill', (-.4, 1.0, 1.9), 60, (1, .64, .28), .8)
-    camera([(0, (-.85, -5.2, 1.75), (-.30, 1.2, 1.45), 46), (n, (-.75, -4.5, 1.70), (-.30, 1.3, 1.45), 46)], n, 2.4); finish(.45, .35)
+    camera([(0, (-.85, -5.6, 1.75), (-.45, 1.0, 1.45), 46), (n, (-.75, -4.6, 1.70), (-.32, 1.3, 1.45), 46)], n, 2.4); finish(.45, .35)
 
 
 def key_scene(n, t0, cam):
@@ -314,11 +374,8 @@ def s12(n):
     street(sky=(.060, .110, .28), low=(.75, .40, .20), back=9.0, lamps=((-4.6, 2.0),), seed=29, lit=.2)
     bakery(-3.0, 3.0)
     place('van', lambda: bread_van(hatch=True, inside=.8, sign=True), (.15, .55, 0), math.radians(2))
-    m = who('max'); o = who('old'); b = who('ben'); E = V((.14, -.62, 1.42))
-    act(m, n, lambda f: stand(-.38, -.08, .45, math.radians(-35), lean=.22, head=(-.02, .0, 0), hands={'L': (*(E + V((-.14, .03, -.05))), 1), 'R': pt(-.38, -.08, math.radians(-35), .22, -.20, 1.42)}), V((-.3, -.9, 2.4)), k=2.4)
-    yo = math.radians(152); act(o, n, lambda f: stand(.58, -.90, 0, yo, lean=.08, round=.30, head=(-.16, -.2, 0), hands={'R': (*(E + V((.15, -.02, -.06))), 1), 'L': pt(.58, -.90, yo, .26, .18, .82)}), V((-.3, -.9, 2.4)), k=2.4)
-    cn = cane(); lh = hand(o, 'L'); follow(cn, lambda f: lh(f), n, lambda f: yo)
-    act(b, n, lambda f: stand(-1.42, -1.15, 0, math.radians(28), lean=-.03, head=(-.08, .1, 0), hands={'L': pt(-1.42, -1.15, math.radians(28), .15, -.06, 1.18), 'R': pt(-1.42, -1.15, math.radians(28), .18, .06, 1.12)}, elbow={'L': .8, 'R': .8}), V((-.6, -2.0, 2.6)), k=2.4)
-    lf = loaf((0, 0, 0), 1.5); put(lf, tuple(E), n, .15)
+    sale(n, who('max'), -.38, -.08, math.radians(-35), V((-.3, -.9, 2.4)))
+    b = who('ben'); ya = math.radians(28); clap = lambda f: .02 + .09 * abs(math.sin(f * .42)) if f > 66 else .06
+    act(b, n, lambda f: stand(-1.42, -1.15, 0, ya, lean=-.03, head=(track([(60, -.08), (72, .12), (82, -.08)], f), .1, 0), hands={'L': pt(-1.42, -1.15, ya, .24, clap(f), 1.20), 'R': pt(-1.42, -1.15, ya, .24, -clap(f), 1.20)}, elbow={'L': .8, 'R': .8}), V((-.6, -2.0, 2.6)), k=2.4)
     key_light((-2.8, -3.6, 2.8), 130, (1, .76, .50)); fill_light((3.6, -2.4, 2.2), 70); lamp('sun', (4.0, 2.0, 3.0), 250, (1, .60, .30), .6)
     camera([(0, (-.40, -7.2, 1.85), (-.30, -.2, 1.55), 46), (n, (-.45, -7.8, 1.90), (-.35, -.2, 1.62), 46)], n, 3.5); finish(.45, .35)
