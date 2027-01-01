@@ -50,13 +50,14 @@ def poster(kind, w=72, h=100):
     if kind == 'sun':
         a[:] = hx('e9d3a4'); a[(x - 36) ** 2 + (y - 40) ** 2 < 22 ** 2] = hx('cf5a2c'); a[((y.astype(int) % 6) < 2) & (y > 42) & ((x - 36) ** 2 + (y - 40) ** 2 < 22 ** 2)] = hx('e9d3a4')
         for i, c in enumerate(('a3562e', '5d4a5c', '2b3550')): a[y > 62 + i * 9 + 7 * np.sin(x / (9 + 4 * i) + i * 2) + 3 * np.sin(x / 4 + i)] = hx(c)
-    elif kind == 'wave':
-        a[:] = hx('1d2a44')
-        for i in range(9): a[np.abs(y - 26 - i * 6 - 9 * np.exp(-((x - 36) / 13) ** 2) * np.sin(x * .55 + i * 1.7) * (1 - i / 12)) < 1] = hx(('e9d3a4', 'd98a4a', 'c4553a')[i % 3])
+    elif kind == 'pine':      # one tree on a hill under a big pale moon
+        a[:] = hx('24405a'); a[y > 40] = hx('2f5468'); a[(x - 46) ** 2 + (y - 30) ** 2 < 15 ** 2] = hx('f0dcae'); a[y > 74 + 5 * np.cos((x - 30) / 16)] = hx('e6e2d4')
+        for k in range(5): a[(y > 26 + k * 10) & (y < 41 + k * 10) & (np.abs(x - 30) < (y - 25 - k * 10) * (.55 + .12 * k))] = hx('16302c' if k % 2 else '1d3c36')
+        a[(y > 78) & (y < 85) & (np.abs(x - 30) < 3)] = hx('4a3226')
     else:
         a[:] = hx('3a5a50'); R = np.hypot(x - 36, y - 44); a[R < 27] = hx('14161c'); a[(R < 27) & (R.astype(int) % 4 == 0)] = hx('262a33'); a[R < 10] = hx('e0a552'); a[R < 2] = hx('14161c')
     a[:4] = a[-4:] = hx('efe6cf'); a[:, :4] = a[:, -4:] = hx('efe6cf')
-    if kind != 'wave': a[86:88, 14:58] = hx('efe6cf' if kind == 'disc' else 'e9d3a4')
+    if kind != 'pine': a[86:88, 14:58] = hx('efe6cf' if kind == 'disc' else 'e9d3a4')
     return noise(h, w, 6, .05, a)
 def label(n=96):
     y, x = np.mgrid[0:n, 0:n] - n / 2 + .5; R = np.hypot(x, y) / (n / 2); a = np.zeros((n, n, 3), np.float32) + hx('d9762f'); a[y > 2] = hx('ecd9ae'); a[np.abs(y) < 3] = hx('6e2b21')

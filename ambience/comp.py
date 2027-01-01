@@ -51,7 +51,7 @@ sky = (Z > 280) & (M['glass'] > .5); yy, xx = np.where(sky); pick = rng.choice(l
 CA = [(x, y, FOC / d) for x, y, d in J['px']['fox' if 'fox' in J['px'] else 'cat']]; cs = CA[0][2] * .33; cx0, cx1, cy0, cy1 = [int(v) for v in (CA[0][0] - cs * 1.25, CA[0][0] + cs * 1.25, CA[0][1] - cs * 1.15, CA[0][1] + cs * .6)]; cy1 = min(cy1, H); CY, CX = np.mgrid[cy0:cy1, cx0:cx1].astype(np.float32); cu = (CX - CA[0][0]) / cs; cv = (CA[0][1] - CY) / cs; CW = np.clip(1 - cu ** 2, 0, 1) ** 1.5 * np.clip(cv + .25, 0, 1.2) * np.clip((1.1 - cv) * 3, 0, 1); BR = whole(1 / 4.1)
 def breathe(L, t):
     """The fox breathes: its body rises and sinks by about two pixels."""
-    b = (.5 - .5 * math.cos(TAU * BR * t + .9 * math.sin(TAU * BR * t))) * .042 * cs; L[cy0:cy1, cx0:cx1] = cv2.remap(L[cy0:cy1, cx0:cx1].copy(), CX - cx0 + .25 * b * CW * -cu, CY - cy0 + b * CW, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    b = (.5 - .5 * math.cos(TAU * BR * t + .9 * math.sin(TAU * BR * t))) * .06 * cs; L[cy0:cy1, cx0:cx1] = cv2.remap(L[cy0:cy1, cx0:cx1].copy(), CX - cx0 + .25 * b * CW * -cu, CY - cy0 + b * CW, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 def puffs(img, px, py, d, t, n, rise, size, col, seed, period, drift=.2, a=.5, mask=None):
     """Soft rising wisps of steam or smoke."""
     r = np.random.default_rng(seed); k = whole(1 / period); S_ = FOC / d; bx0, bx1 = int(max(0, px - .5 * rise * S_ - 6)), int(min(W, px + .5 * rise * S_ + 6)); by0, by1 = int(max(0, py - 1.15 * rise * S_ - 6)), int(min(H, py + 6))
