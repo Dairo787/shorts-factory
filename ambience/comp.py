@@ -1,7 +1,7 @@
 """Bring the finished room to life. The room itself is rendered once per light; every frame here is the sum of those lights, each with its own
 flicker, plus moving things (flames, snow, steam, record, meters). Every motion runs a whole number of cycles in the loop, so the last frame leads into the first.
 python3 comp.py PLATES OUT LOOP_SECONDS [still|clip|loop] [fps]"""
-import os, sys, json, math, subprocess; os.environ['OPENCV_IO_ENABLE_OPENEXR'] = '1'; os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
+import os, sys, json, math, subprocess; os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
 import cv2, numpy as np
 from multiprocessing import Pool
 from scipy.ndimage import map_coordinates
@@ -9,10 +9,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import art
 cv2.setNumThreads(1)
 D, OUT = sys.argv[1:3]; LOOP = float(sys.argv[3]); MODE = sys.argv[4]; FPS = int(sys.argv[5]) if len(sys.argv) > 5 else 30; N = round(LOOP * FPS); TAU = 2 * math.pi
 J = json.load(open(f'{D}/room.json')); W, H = J['w'], J['h']; K = W / 1920; rng = np.random.default_rng(4)
-rd = lambda n: cv2.imread(f'{D}/{n}_0001.exr', -1)[..., 2::-1].astype(np.float32)
+def rd(n): a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{D}/{n}_0001.exr', '-f', 'rawvideo', '-pix_fmt', 'gbrpf32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(3, H, W); return np.stack([a[2], a[0], a[1]], -1)   # new OpenCV builds cannot read EXR
 GR = ['moon', 'fill', 'lamp', 'fire1', 'fire2', 'fire3', 'str1', 'str2', 'str3', 'candle', 'glow']
 LOOK = dict(moon=1, fill=1, lamp=1, fire1=1, fire2=1, fire3=1, str1=1, str2=1, str3=1, candle=1, glow=1); LOOK.update(json.load(open(f'{os.path.dirname(os.path.abspath(__file__))}/look.json')) if os.path.exists(f'{os.path.dirname(os.path.abspath(__file__))}/look.json') else {})
-G = np.stack([rd(g).ravel() for g in GR]); Z = cv2.imread(f'{D}/z_0001.exr', -1); Z = Z[..., 0] if Z.ndim == 3 else Z
+G = np.stack([rd(g).ravel() for g in GR]); Z = rd('z')[..., 0]
 M = {k: (cv2.imread(f'{D}/m_{k}.png', -1)[..., 3] / 255.).astype(np.float32) for k in ('glass', 'flame', 'label', 'vu')}
 CAM = np.array(J['cam']); FOC = W * J['lens'] / 36
 def proj(p): q = np.c_[p, np.ones(len(p))] @ CAM.T; d = -q[:, 2]; return W / 2 + FOC * q[:, 0] / d, H / 2 - FOC * q[:, 1] / d, d
@@ -46,6 +46,18 @@ def snow(t):
         if Z[int(b), int(a)] > e: cv2.circle(c, (int((a - gx0) * 16), int((b - gy0) * 16)), max(10, int(r * FOC / e * 16)), int(min(255, 110 + 900 / e)), -1, cv2.LINE_AA, 4)
     return c.astype(np.float32) / 255 * gm
 sky = (Z > 280) & (M['glass'] > .5); yy, xx = np.where(sky); pick = rng.choice(len(yy), min(110, len(yy)), replace=False) if len(yy) else []; STAR = [(yy[i], xx[i], rng.uniform(.25, 1) ** 2, whole(rng.uniform(.06, .3)), rng.uniform(0, TAU)) for i in pick]; skyh = (yy.min(), yy.max()) if len(yy) else (0, 1)
+sky0 = ((Z > 280) * M['glass'])[gy0:gy1, gx0:gx1]; ah, aw = sky0.shape; AU = np.mgrid[0:ah, 0:aw].astype(np.float32) / K
+def aurora(t):
+    """Two slow curtains of northern light, drawn only on the sky."""
+    y, x = AU; o = np.zeros((ah, aw, 3), np.float32)
+    for j, (b, hgt, c0, c1, s) in enumerate(((118, 95, (.05, .55, .36), (.22, .16, .6), .8), (92, 70, (.06, .42, .46), (.4, .14, .5), .5))):
+        k = TAU * t; c = b + 17 * np.sin(x / 88 + k * whole(1 / 48) + j * 2) + 9 * np.sin(x / 37 - k * whole(1 / 34) + j); u = (c - y) / hgt; rays = .55 + .3 * np.sin(x / 6.3 + 1.6 * np.sin(x / 41 + k * whole(1 / 40)) + k * whole(1 / 26)) * np.sin(x / 15.7 - k * whole(1 / 31) + j) + .25 * np.sin(x / 63 + k * whole(1 / 21) + 3 * j)
+        a = np.clip(u * 7 + .6, 0, 1) * np.exp(-np.clip(u, 0, 9) * 2.1) * np.clip(rays, 0, 1.2) * s * (.8 + .2 * math.sin(k * whole(1 / 29) + j)); v = np.clip(u * 1.3, 0, 1)[..., None]; o += a[..., None] * (np.float32(c0) * (1 - v) + np.float32(c1) * v)
+    return o * sky0[..., None]
+CA = [(x, y, FOC / d) for x, y, d in J['px']['cat']]; cs = CA[0][2] * .33; cx0, cx1, cy0, cy1 = [int(v) for v in (CA[0][0] - cs * 1.25, CA[0][0] + cs * 1.25, CA[0][1] - cs * 1.15, CA[0][1] + cs * .6)]; cy1 = min(cy1, H); CY, CX = np.mgrid[cy0:cy1, cx0:cx1].astype(np.float32); cu = (CX - CA[0][0]) / cs; cv = (CA[0][1] - CY) / cs; CW = np.clip(1 - cu ** 2, 0, 1) ** 1.5 * np.clip(cv + .25, 0, 1.2) * np.clip((1.1 - cv) * 3, 0, 1); BR = whole(1 / 4.1)
+def breathe(L, t):
+    """The cat breathes: its body rises and sinks by about two pixels."""
+    b = (.5 - .5 * math.cos(TAU * BR * t + .9 * math.sin(TAU * BR * t))) * .042 * cs; L[cy0:cy1, cx0:cx1] = cv2.remap(L[cy0:cy1, cx0:cx1].copy(), CX - cx0 + .25 * b * CW * -cu, CY - cy0 + b * CW, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 def puffs(img, px, py, d, t, n, rise, size, col, seed, period, drift=.2, a=.5):
     """Soft rising wisps of steam or smoke."""
     r = np.random.default_rng(seed); k = whole(1 / period); S_ = FOC / d; bx0, bx1 = int(max(0, px - .5 * rise * S_ - 6)), int(min(W, px + .5 * rise * S_ + 6)); by0, by1 = int(max(0, py - 1.15 * rise * S_ - 6)), int(min(H, py + 6))
@@ -60,6 +72,7 @@ def frame(i):
     t = (i % N) / N; tf = (i // 2 * 2 % N) / N; fl = [1 + .26 * SF[j](tf) + .14 * SA(tf) for j in range(3)]; w = dict(LOOK); ca = 1 + .1 * SC[0](t)
     for j in range(3): w[f'fire{j + 1}'] *= fl[j]; k, p = STR[j]; w[f'str{j + 1}'] *= 1 + .16 * math.sin(TAU * k * t + p)
     w['candle'] *= ca; L = (np.array([w[g] for g in GR], np.float32) @ G).reshape(H, W, 3)
+    breathe(L, t); L[gy0:gy1, gx0:gx1] += aurora(t) * LOOK.get('aurora', .5)
     for (y, x, b, k, p) in STAR: s = max(1, round(1.4 * K)); L[y:y + s, x:x + s] += b * (.65 + .35 * math.sin(TAU * k * t + p)) * np.float32([.75, .8, 1]) * .75 * (1 - .8 * (y - skyh[0]) / max(1, skyh[1] - skyh[0]))
     for j, (x, y, d) in enumerate(J['px']['chimneys']):
         if gx0 < x < gx1 and gy0 < y < gy1: b = L[gy0:gy1, gx0:gx1].copy(); puffs(L, x, y, d, t, 9, 5.5, .5, (.14, .13, .2), 60 + j, 17, .5, .5); q = gm[..., None]; L[gy0:gy1, gx0:gx1] = L[gy0:gy1, gx0:gx1] * q + b * (1 - q)

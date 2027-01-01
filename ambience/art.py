@@ -77,13 +77,16 @@ def frost(n=64, seed=9):
     """Ice in the corners of a window pane (rgba)."""
     r = np.random.default_rng(seed); y, x = np.mgrid[0:n, 0:n] / (n - 1); d = np.minimum.reduce([np.hypot(x, 1 - y) * 1.0, np.hypot(1 - x, 1 - y) * 1.1, (1 - y) * 2.2 + .12]); q = r.random((n, n)); q = (q + np.roll(q, 1, 0) + np.roll(q, 1, 1)) / 3
     al = np.clip((.30 - d + (q - .5) * .55) * 4, 0, 1) * .75; return np.dstack([np.zeros((n, n, 3)) + [.82, .9, 1.], np.round(al * 5) / 5]).astype(np.float32)
+def fur(w=64, h=32, seed=12):
+    """Ginger tabby: soft dark stripes, pale belly."""
+    y, x = np.mgrid[0:h, 0:w]; q = np.sin(x * 2 * np.pi / 8 + 1.1 * np.sin(y * .5)); a = np.where((q > .35)[..., None], hx('a4561f'), hx('d98a45')); a = np.where((y > h - 9)[..., None], hx('e2b482'), a); return noise(h, w, seed, .1, a)
 def sky(w=256, h=128):
-    y = np.linspace(0, 1, h)[:, None, None]; c = [(0, '0d1233'), (.45, '24265e'), (.75, '5a4584'), (.92, 'a8688c'), (1, 'd68f86')]; a = np.zeros((h, 1, 3), np.float32)
+    y = np.linspace(0, 1, h)[:, None, None]; c = [(0, '0a0f2e'), (.17, '141a49'), (.3, '35306f'), (.4, '6a4a86'), (.48, 'b0708e'), (1, 'd68f86')]; a = np.zeros((h, 1, 3), np.float32)
     for (p, q), (r, s) in zip(c, c[1:]): m = (y[:, 0, 0] >= p) & (y[:, 0, 0] <= r); a[m] = hx(q) + (hx(s) - hx(q)) * ((y[m] - p) / (r - p))
     return np.round((np.repeat(a, w, 1) + noise(h, w, 11, .012)).clip(0, 1) * 40) / 40
 def sheet(path):
     from PIL import Image
-    L = [rug(), plaid(), knit(), nordic(), spines(), spines(thin=True, seed=12), poster('sun'), poster('wave'), poster('disc'), label(), amp(), vu(), frost()[..., 3:] * np.ones(3), sky()]
+    L = [rug(), plaid(), knit(), nordic(), spines(), spines(thin=True, seed=12), poster('sun'), poster('wave'), poster('disc'), label(), amp(), vu(), frost()[..., 3:] * np.ones(3), sky(), fur()]
     im = Image.new('RGB', (1500, 900)); x = y = H = 0
     for a in L:
         q = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)); q = q.resize((q.width * 2, q.height * 2), 0)

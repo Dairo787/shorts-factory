@@ -12,6 +12,7 @@ jobs:
     outputs: { matrix: '${{ steps.m.outputs.matrix }}' }
     steps:
       - uses: actions/checkout@v4
+        with: { sparse-checkout: ambience }
       - id: m
         run: echo "matrix=$(python3 -c 'import json;print(json.dumps(json.load(open("ambience/job.json"))["parts"]))')" >> "$GITHUB_OUTPUT"
   run:
@@ -21,6 +22,7 @@ jobs:
     strategy: { fail-fast: false, max-parallel: 6, matrix: { part: '${{ fromJSON(needs.plan.outputs.matrix) }}' } }
     steps:
       - uses: actions/checkout@v4
+        with: { sparse-checkout: ambience }
       - uses: actions/cache@v4
         with: { path: ~/amb, key: "ambience-${{ startsWith(matrix.part, 'plates') && 'room' || 'sound' }}-${{ hashFiles('ambience/assets.json', 'ambience/fetch.py', 'ambience/samples.py') }}" }
       - run: bash ambience/run.sh $PART

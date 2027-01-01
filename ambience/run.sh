@@ -11,10 +11,16 @@ blender_() {
 }
 py() { pip install -q --break-system-packages numpy pillow opencv-python-headless scipy soundfile; command -v ffmpeg >/dev/null || { sudo apt-get update -q >/dev/null; sudo apt-get install -y -q ffmpeg >/dev/null; }; }
 bank() { [ -f ~/amb/bank/index.json ] || python3 ambience/samples.py ~/amb/bank > out/samples.txt; }
+mix() { /usr/bin/time -f "music %e s" python3 ambience/music.py ~/amb/bank out/music.flac $1 $2; /usr/bin/time -f "mix %e s" python3 ambience/sound.py out/music.flac out/mix.flac $2; rm out/music.flac; }   # flac: a 5 hour wav would pass the 4 GB limit of that format
+from() { gh run download $1 -R $GITHUB_REPOSITORY -n $2 -D $3; }   # a result of an earlier run
 case $1 in
-plates) blender_ ambience/$2.py -- out/plates $3 $4; py; python3 ambience/preview.py out/plates out/preview.jpg; python3 ambience/comp.py out/plates out/still 60 still;;   # plates SCENE WIDTH SAMPLES
-music) py; bank; cat out/samples.txt 2>/dev/null || true; time python3 ambience/music.py ~/amb/bank out/music.wav $2 $3; python3 ambience/sound.py out/music.wav out/mix.wav
-  ffmpeg -v error -y -i out/mix.wav -b:a 160k out/mix.mp3; ffmpeg -v error -y -i out/mix.wav -lavfi showspectrumpic=s=1600x500:legend=0:fscale=log:stop=12000 out/spec.png; rm out/*.wav;;   # music SECONDS SEED
+plates) blender_ ambience/$2.py -- out/plates $3 $4; py; python3 ambience/preview.py out/plates out/preview; python3 ambience/comp.py out/plates out/still 60 still;;   # plates SCENE WIDTH SAMPLES
+music) py; bank; cat out/samples.txt 2>/dev/null || true; mix $2 $3
+  ffmpeg -v error -y -i out/mix.flac -b:a 160k out/mix.mp3; ffmpeg -v error -y -i out/mix.flac -lavfi showspectrumpic=s=1600x500:legend=0:fscale=log:stop=12000 out/spec.png; rm out/mix.flac;;   # music SECONDS SEED
+clip) py; from $2 $3 in; python3 ambience/comp.py in/plates out/clip.mp4 $4 clip; python3 ambience/comp.py in/plates out/still $4 still;;   # clip RUN ARTIFACT LOOP_SECONDS: the first 12 s of the loop
+loop) py; from $2 $3 in; python3 ambience/comp.py in/plates out/loop.mp4 $4 loop; ls -l out;;   # loop RUN ARTIFACT LOOP_SECONDS
+film) py; bank; from $2 $3 in; df -h / | tail -1; mix $4 $5; python3 ambience/long.py in/loop.mp4 out/mix.flac out/film.mp4; rm -rf out/parts; python3 ambience/verify.py out/film.mp4 in/loop.mp4 out/mix.flac; df -h / | tail -1; rm out/mix.flac
+  ffmpeg -v error -y -i out/film.mp4 -t 150 -vf scale=1280:-2 -c:v libx264 -preset slow -crf 24 -c:a aac -b:a 128k -movflags +faststart out/small.mp4;;   # film RUN ARTIFACT SECONDS SEED: the long video from a finished loop, checked
 contact) python3 ambience/fetch.py ~/amb; pip install -q --break-system-packages pillow; python3 ambience/contact.py ~/amb/tex out/contact.jpg;;
 esac
 echo "$* took $SECONDS s" | tee -a out/time.txt

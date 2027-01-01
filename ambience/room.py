@@ -73,18 +73,18 @@ def pinetree(x, y, z, h):
         lathe('pine', [(r, 0), (r * .5, h * .1), (.02, h * .25)], 7, pine, (x, y, zz), (0, 0, q), size=1.2, caps=False); lathe('psnow', [(r * .8, h * .045), (r * .42, h * .125), (.01, h * .262)], 7, snow, (x, y, zz), (0, 0, q + .3), size=1.5, caps=False)
 def ground(name, xs, ys, f, m, size):
     vs = [(x, y, f(x, y)) for y in ys for x in xs]; n_ = len(xs); mesh(name, vs, [(j * n_ + i, j * n_ + i + 1, (j + 1) * n_ + i + 1, (j + 1) * n_ + i) for j in range(len(ys) - 1) for i in range(n_ - 1)], m, size=size)
-gz = lambda x, y: -.35 - max(0, y - 9) * .17 + .28 * math.sin(x * .7 + y * .35) * min(1, (y - 4) / 5) + .15 * math.sin(x * 1.9 - y * .8)
+gz = lambda x, y: -.35 - max(0, y - 9) * .085 + .28 * math.sin(x * .7 + y * .35) * min(1, (y - 4) / 5) + .15 * math.sin(x * 1.9 - y * .8)
 ground('yard', [-16 + i * 1.5 for i in range(25)], [4.45 + i * 1.6 for i in range(20)], gz, snow, 3)
-ground('valley', [-70 + i * 9 for i in range(16)], [34 + i * 7 for i in range(10)], lambda x, y: -5.2 + .9 * math.sin(x * .12 + y * .1), snow, 14)
+ground('valley', [-70 + i * 9 for i in range(16)], [34 + i * 7 for i in range(10)], lambda x, y: -2.55 + .25 * math.sin(x * .12 + y * .1), snow, 14)
 def ridge(y, h, seed, m, w=110, n_=34):
     q = random.Random(seed); z = [h * (.5 + .5 * abs(math.sin(i * .55 + seed)) * .7 + .35 * q.random()) for i in range(n_)]; vs = []; fs = []
     for i in range(n_): x = -w * .8 + w * 1.6 * i / (n_ - 1); vs += [(x, y - h * 1.1, -6), (x + q.uniform(-1, 1), y - h * .45, -6 + z[i] * .5 + q.uniform(-.06, .06) * h), (x, y, -6 + z[i])]
     for i in range(n_ - 1):
         for j in range(2): a_ = i * 3 + j; fs += [(a_, a_ + 3, a_ + 4), (a_, a_ + 4, a_ + 1)]
     mesh('ridge', vs, fs, m, size=12)
-mr1 = mat('mr1', 'snow_03', 96, (.5, .55, .78)); mr2 = mat('mr2', 'snow_03', 64, (.42, .42, .68)); ridge(150, 24, 2, mr1); ridge(230, 46, 5, mr2, 190)
-for x, y, h in ((-1.6, 9.5, 4.6), (-3.6, 11, 5.6), (.2, 13.5, 4.4), (2.9, 9.2, 3.7), (4.4, 11.5, 5.2), (-5.5, 14, 6), (-.9, 17, 4.2), (5.9, 15, 5.8), (-7, 18, 6)): pinetree(x, y, gz(x, y) - .1, h)
-for i in range(70): x = R.uniform(-60, 32); y = R.uniform(36, 78); (pinetree(x, y, -5.4, R.uniform(3.2, 6)) if abs(x + 12) > 11 or y > 62 else 0)
+mr1 = mat('mr1', 'snow_03', 96, (.5, .55, .78)); mr2 = mat('mr2', 'snow_03', 64, (.42, .42, .68)); ridge(150, 9.5, 2, mr1); ridge(230, 20, 5, mr2, 190)
+for x, y, h in ((-2.75, 9.6, 4.4), (-4.9, 13.5, 4.3), (.75, 13, 4), (2.9, 9.2, 3.7), (-7.2, 19, 4.2), (-.7, 20, 2.7)): pinetree(x, y, gz(x, y) - .1, h)
+for i in range(80): x = R.uniform(-75, 5); y = R.uniform(40, 92); (pinetree(x, y, -2.7, R.uniform(2.6, 4.6)) if y > 66 or not -33 < x < -4 else 0)
 win = mat('win', tint=(1, .62, .25), emit=5, emit_only=True); housew = [mat(f'hw{i}', 'wood_planks', 64, c) for i, c in enumerate(((.55, .3, .22), (.5, .42, .36), (.35, .25, .2)))]; P['chimneys'] = []
 def house(x, y, z, w, d, h, rz, m):
     with rec() as o:
@@ -96,17 +96,17 @@ def house(x, y, z, w, d, h, rz, m):
         if R.random() < .7: quad('hw', (0, -.03, h + rf * .35), w * .13, h * .25, win, lg='glow')
         for wy in (.3, .7): quad('hw', (w / 2 + .03, d * wy, h * .55), d * .15, h * .36, win, (0, 0, math.pi / 2), lg='glow')
     group(o, (x, y, z), rz); c = Matrix.LocRotScale(V((x, y, z)), Euler((0, 0, rz)), V((1, 1, 1))) @ V((w * .25, d * .6, h + rf * .9 + .6)); P['chimneys'].append(tuple(c))
-for i, (x, y, w, rz) in enumerate(((-9, 44, 4.2, .25), (-14.5, 47, 4.6, -.1), (-4.5, 49, 4, -.3), (-19.5, 52, 4.4, .2), (-10.5, 55, 5, .05), (.5, 56, 4.2, .3), (-15.5, 60, 4.4, -.2), (-5, 61, 4.4, .15))): house(x, y, -5.3, w, w * 1.25, w * .55, rz, housew[i % 3])
+for i, (x, y, w, rz) in enumerate(((-10.3, 46, 3.2, .3), (-15.6, 47, 3.4, .1), (-21.5, 48, 3.2, .45), (-12.5, 53, 3.3, .2), (-18.6, 54, 3.5, .35), (-25, 55, 3.2, .4), (-14.6, 61, 3.3, .1), (-28.5, 62, 3.4, .4))): house(x, y, -2.6, w, w * 1.25, w * .55, rz, housew[i % 3])
 with rec() as ch:   # village church
     box('nave', (0, 0, 1.8), (3.4, 6, 3.6), housew[1], size=3); box('tower', (0, -3.6, 3.4), (2, 2, 6.8), housew[1], size=3); lathe('spire', [(1.6, 0), (.05, 4)], 4, snow, (0, -3.6, 6.8), caps=False, size=3); quad('cw', (0, -4.62, 5.4), .6, 1, win, lg='glow'); quad('cw', (0, -4.62, 2.2), .8, 1.3, win, lg='glow')
     for s in (-1, 1): box('roof', (s * 1.0, 0, 4.25), (2.7, 6.4, .2), snow, (0, s * .785, 0), size=3)
-group(ch, (-9.5, 66, -5.3), .1)
+group(ch, (-21.5, 63, -2.6), .3, scale=.8)
 for i in range(7): x = -2.5 + i * 1.25; cyl('post', (x, 7.6, gz(x, 7.6) + .35), .06, .9, bark, 6); lathe('pcap', [(.1, 0), (.09, .06), (.02, .1)], 7, snow, (x, 7.6, gz(x, 7.6) + .8))
 for z in (.3, .62): tube('rail', [(-2.5 + i * 1.25, 7.55, gz(-2.5 + i * 1.25, 7.6) + z) for i in range(7)], .035, bark, 5)
-LP = V((1.25, 7.6, gz(1.25, 7.6) + .95)); box('lant', LP, (.16, .16, .2), mat('lantg', tint=(1, .55, .2), emit=14, emit_only=True), lg='glow'); lathe('lantt', [(.15, 0), (.02, .1)], 4, iron, LP + V((0, 0, .1))); light('lantern', 'POINT', LP - V((0, .2, 0)), 45, (1, .55, .2), 'glow', .08); P['lantern'] = [tuple(LP)]
+LP = V((.35, 7.6, gz(.35, 7.6) + 1.72)); cyl('lpost', (.35, 7.68, gz(.35, 7.6) + .8), .045, 1.9, bark, 6); box('larm', (.35, 7.62, LP.z + .2), (.05, .2, .04), bark); box('lant', LP, (.16, .16, .2), mat('lantg', tint=(1, .55, .2), emit=14, emit_only=True), lg='glow'); lathe('lantt', [(.15, 0), (.02, .1)], 4, iron, LP + V((0, 0, .1))); light('lantern', 'POINT', LP - V((0, .2, 0)), 45, (1, .55, .2), 'glow', .08); P['lantern'] = [tuple(LP)]
 # ---------- stove on a stone hearth
 SX, SY = 4.42, 3.42
-box('stonewall', (SX, BY - .06, 1.25), (1.95, .12, 2.6), stone, size=1.5); box('hearth', (SX, 3.45, .05), (1.95, 1.5, .1), slab, size=1.4, bev=.02)
+box('stonewall', (4.68, BY - .06, 1.25), (2.44, .12, 2.6), stone, size=1.5); box('hearth', (4.68, 3.45, .05), (2.44, 1.5, .1), slab, size=1.4, bev=.02)
 box('mantel', (SX, BY - .2, 1.78), (1.75, .24, .08), beam, grain='x', size=1.2); [box('corbel', (SX + s * .7, BY - .17, 1.69), (.08, .16, .1), beam) for s in (-1, 1)]
 fx, fz, fw, fh = SX, .66, .72, .46; y0 = SY - .33
 box('sbot', (fx, SY, .36), (.98, .66, .1), iron, size=.8, bev=.015); box('stop', (fx, SY, 1.0), (1.04, .72, .07), ironl, size=.8, bev=.015); box('sback', (fx, SY + .3, .68), (.96, .05, .6), iron)
@@ -119,7 +119,8 @@ tube('handle', [(fx + .41, y0 - .03, fz - .06), (fx + .41, y0 - .07, fz - .04), 
 pipe = cyl('pipe', (fx, SY + .12, 2.0), .085, 2.0, ironl, 10, size=.8); [cyl('ring', (fx, SY + .12, z), .1, .05, iron, 10) for z in (1.06, 1.62, 2.4)]
 char = mat('char', 'pine_bark', 48, (.2, .13, .1)); brick = mat('fbrick', 'mixed_brick_wall', 96, (.5, .32, .25)); box('firebrick', (fx, SY + .25, fz), (.84, .04, .54), brick, size=.7); ember = mat('ember', 'pine_bark', 32, (1, .3, .05), val=3, emit=3.5, emit_only=True)
 for i, (x, y, z, rz, ry) in enumerate(((-.12, -.1, .47, .15, .05), (.14, -.02, .47, -.2, -.04), (0, -.06, .56, .5, .1))): o = cyl('log', (fx + x, SY + y, z), .055, .46, char, 7, size=.5); o.rotation_euler = (0, math.pi / 2 + ry, rz)
-box('coals', (fx, SY - .06, .425), (.6, .34, .03), ember, lg='fire2', size=.3)
+embers = [mat(f'em{i}', tint=c, emit=e, emit_only=True) for i, (c, e) in enumerate((((1, .1, .01), .5), ((1, .2, .02), 1.5), ((1, .34, .05), 3.2), ((.12, .05, .04), .15)))]
+for i in range(90): s_ = R.uniform(.018, .045); x, y = R.uniform(-.36, .36), R.uniform(-.22, .18); box('coal', (fx + x, SY + y, .418 + R.uniform(0, .022)), (s_ * 1.3, s_, s_ * .8), embers[R.choice((0, 0, 1, 1, 2, 3, 3))], (R.random(), R.random(), R.random() * 3), lg='fire' + str(1 + int((x + .36) / .241) % 3))
 flame = quad('flame', (fx, SY - .1, .655), .64, .44, mat('flame', tint=(1, .4, .08), emit=9, emit_only=True), lg='fire1'); flame.visible_camera = False; flame.visible_shadow = False
 P['flame'] = [tuple(flame.matrix_world @ v.co) for v in flame.data.vertices] if False else [(fx - .32, SY - .1, .875), (fx + .32, SY - .1, .875), (fx + .32, SY - .1, .435), (fx - .32, SY - .1, .435)]
 for g, dx, dz, e in (('fire1', -.17, 0, 15), ('fire2', .02, .1, 17), ('fire3', .19, -.03, 15)): light(g, 'POINT', (fx + dx, y0 - .07, fz + dz), e, (1, .36, .09), g, .07)
@@ -173,7 +174,6 @@ def plant(x, y, z, s, n_=11, seed=1, droop=.5, m=(leaf, leaf2)):
             mesh('leaf', vs, [f for k in range(3) for f in ((k * 3, k * 3 + 1, k * 3 + 4, k * 3 + 3), (k * 3 + 1, k * 3 + 2, k * 3 + 5, k * 3 + 4))], m[i % 2])
     group(o, (x, y, z), scale=s)
 plant(.98 - .12, BY - .08, WZ0, .62, 9, 2); plant(2.72, BY - .1, WZ0, .55, 10, 5, .9)
-cyl('mugs', (CX + .02, CY - .1, CH + .025), .05, .008, cream, 8)
 # ---------- left wall: bookshelf, pictures, floor lamp
 BX, B0, B1 = .17, 2.72, 3.72
 for y in (B0, B1): box('bs', (BX, y, 1.0), (.32, .035, 2.0), oak, grain='z', size=1)
@@ -229,12 +229,24 @@ with rec() as tb:
 group(tb, (KX, KY, 0)); P['mug'] = [(KX - .08, KY - .12, KZ + .1)]; P['candles'].append((KX + .2, KY - .17, KZ + .085)); light('cl', 'POINT', (KX + .2, KY - .17, KZ + .14), 1.3, (1, .5, .17), 'candle', .03)
 with rec() as bs:   # basket with yarn and a folded blanket
     lathe('bsk', [(.17, 0), (.21, .2), (.215, .22), (.19, .22), (.18, .1)], 12, mat('wick', 'wood_table_worn', 48, (.9, .6, .35)), size=.25); [lathe('yarn', [(.02, -.075), (.07, -.04), (.08, 0), (.07, .04), (.02, .075)], 8, k_, c_, (.4, .3, 0), size=.2) for k_, c_ in ((kn2, (-.06, .03, .2)), (kn, (.07, -.03, .21)), (pla, (.02, .09, .22)))]
-group(bs, (3.42, 3.78, 0))
+group(bs, (3.225, 3.68, 0))
+# ---------- a cat asleep on the rug
+fur = mat('fur', image=pic('fur', art.fur()), rough=.95); furl = mat('furl', tint=(.78, .6, .42), rough=.95); nose = mat('nose', tint=(.35, .12, .1), rough=.6); fuv = lambda p, n_: (math.atan2(p.x, p.y) / 6.2832 * 1.5, p.z / .24)
+with rec() as ct:
+    A_ = [math.radians(a) for a in range(-62, 236, 27)]; RR = [.055, .088, .104, .108, .106, .1, .1, .098, .09, .082, .066, .05]
+    tube('cbody', [(.118 * math.cos(a), .125 * math.sin(a), r * .86) for a, r in zip(A_, RR)], RR, fur, 8, uv=fuv); lathe('cfill', [(.02, 0), (.09, .02), (.1, .07), (.06, .12), (.01, .135)], 8, fur, (0, 0, 0), uv=fuv)
+    T_ = [math.radians(a) for a in (-48, -62, -78, -96, -114, -130)]; tube('ctail', [((.2 + .004 * i) * math.cos(a), (.205 - .002 * i) * math.sin(a), .03) for i, a in enumerate(T_)], [.03, .031, .031, .03, .027, .012], fur, 7, uv=lambda p, n_: (p.x * 5, p.z / .24))
+    with rec() as hd:
+        lathe('chead', [(.012, -.05), (.042, -.042), (.06, -.012), (.058, .018), (.036, .045), (.01, .052)], 8, fur, uv=lambda p, n_: (p.x * 4 + .1, p.z / .2 + .3)); lathe('cmuz', [(.008, -.02), (.026, -.014), (.028, .006), (.012, .018)], 7, furl, (0, -.05, -.016)); box('cnose', (0, -.078, -.004), (.011, .008, .008), nose)
+        for s in (-1, 1): mesh('cear', [(s * .012, .005, .038), (s * .05, .005, .024), (s * .04, .012, .082), (s * .03, .03, .03)], [(0, 1, 2), (1, 3, 2), (3, 0, 2)], fur, uv=lambda p, n_: (.1, p.z * 3)); tube('ceye', [(s * .016, -.052, .006), (s * .026, -.053, .002), (s * .037, -.045, .007)], .0022, plast, 4)
+    group(hd, (-.05, -.135, .075), rot=(.2, .32, .25))
+    lathe('cpaw', [(.008, -.045), (.024, -.03), (.026, .02), (.012, .045)], 7, furl, (.045, -.15, .026), (0, math.pi / 2, .25))
+CT = V((3.62, 2.28, .016)); group(ct, CT, .12, scale=1.28); P['cat'] = [tuple(CT), tuple(CT + V((0, 0, .27)))]
 # ---------- big lights
 light('moon', 'SUN', (-4, 12, 8), 2.6, (.36, .5, 1), 'moon', .02, target=(2.3, 2.4, 0)); light('skyin', 'AREA', ((WX0 + WX1) / 2, BY + .5, 1.75), 26, (.34, .4, 1), 'moon', 1.9, target=((WX0 + WX1) / 2 + .2, 1, .3)); light('fill', 'AREA', (4.4, -2.2, 2.6), 26, (.5, .36, .95), 'fill', 3, target=(2.2, 3.4, .8))
 for o in bpy.data.objects:
     if o.type == 'LIGHT' and o.data.type == 'AREA': o.visible_glossy = False; o.visible_camera = False
-sk = quad('skyq', (0, 330, 60), 560, 170, mat('sky', image=pic('sky', art.sky()), emit=.55, emit_only=True), lg='moon'); P['sky'] = [(-280, 330, 145), (280, 330, 145), (280, 330, -25), (-280, 330, -25)]
+sk = quad('skyq', (0, 330, 10), 560, 70, mat('sky', image=pic('sky', art.sky()), emit=.55, emit_only=True), lg='moon'); P['sky'] = [(-280, 330, 45), (280, 330, 45), (280, 330, -25), (-280, 330, -25)]
 w_ = bpy.data.worlds.new('w'); S.world = w_; w_.use_nodes = True; w_.node_tree.nodes['Background'].inputs[0].default_value = (.12, .15, .42, 1); w_.node_tree.nodes['Background'].inputs[1].default_value = .55; w_.lightgroup = 'moon'
 cam = bpy.data.cameras.new('cam'); co = bpy.data.objects.new('cam', cam); ROOT_ = kit.ROOT; ROOT_.objects.link(co); S.camera = co; cam.lens = 34; co.location = (4.55, -2.35, 1.62); co.rotation_euler = (V((2.5, 4.2, 1.1)) - co.location).to_track_quat('-Z', 'Y').to_euler(); cam.clip_end = 1000
 # ---------- render

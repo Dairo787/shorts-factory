@@ -1,11 +1,13 @@
-"""Quick look at the plates: sum of the light groups with a simple tone curve (python3 preview.py PLATES OUT.jpg)."""
-import os, sys, json; os.environ['OPENCV_IO_ENABLE_OPENEXR'] = '1'
-import cv2, numpy as np, glob
-D, o = sys.argv[1:3]; G = {os.path.basename(f)[:-9]: cv2.imread(f, -1)[..., :3] for f in glob.glob(D + '/*_0001.exr') if '/z_' not in f}
-print({k: round(float(v.mean()), 4) for k, v in G.items()})
-tone = lambda a: (255 * np.clip(1 - np.exp(-np.clip(a, 0, None) * 1.5), 0, 1) ** (1 / 2.2)).astype(np.uint8)
-cv2.imwrite(o, tone(sum(G.values())), [1, 93]); h, w = G['moon'].shape[:2]; t = []
-for k in sorted(G): q = cv2.resize(tone(G[k] * 2), (480, 270)); cv2.putText(q, k, (8, 22), 0, .7, (0, 255, 255), 2); t.append(q)
-for f in sorted(glob.glob(D + '/m_*.png')): q = cv2.resize(cv2.cvtColor(cv2.imread(f, -1)[..., 3], cv2.COLOR_GRAY2BGR), (480, 270)); t.append(q)
-while len(t) % 4: t.append(t[0] * 0)
-cv2.imwrite(o.replace('.jpg', '_groups.jpg'), np.vstack([np.hstack(t[i:i + 4]) for i in range(0, len(t), 4)]), [1, 85])
+import subprocess,sys,json,numpy as np
+from PIL import Image
+D,o=sys.argv[1:3]; J=json.load(open(D+'/room.json')); W,H=J['w'],J['h']
+def rd(n):
+    b=subprocess.run(['ffmpeg','-v','error','-i',f'{D}/{n}_0001.exr','-f','rawvideo','-pix_fmt','gbrpf32le','-'],capture_output=True,check=True).stdout
+    a=np.frombuffer(b,np.float32).reshape(3,H,W); return np.stack([a[2],a[0],a[1]],-1)
+GR=['moon','fill','lamp','fire1','fire2','fire3','str1','str2','str3','candle','glow']
+w=json.loads(sys.argv[3]) if len(sys.argv)>3 else {}
+G={g:rd(g) for g in GR}; print({g:round(float(v.mean()),4) for g,v in G.items()})
+def tone(L): x=np.clip(L,0,None); x=x*(1+x/9)/(1+x*.82); return (np.clip(x,0,1)**(1/2.2)*255).astype(np.uint8)
+Image.fromarray(tone(sum(G[g]*w.get(g,1) for g in GR))).save(o+'.png')
+t=[np.asarray(Image.fromarray(tone(v*2)).resize((480,270))) for v in G.values()]+[np.zeros((270,480,3),np.uint8)]
+Image.fromarray(np.vstack([np.hstack(t[i:i+4]) for i in (0,4,8)])).save(o+'_g.jpg',quality=85)
