@@ -1,1 +1,1 @@
-{"parts": ["sendtest"]}
+{"parts": ["plates train 1280 24", "strips train shore", "strips train mid", "strips train near"], "then": ["look 53185093573,self 0,.131,.243,.37,.62 clip"]}

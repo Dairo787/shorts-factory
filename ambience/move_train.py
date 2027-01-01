@@ -53,7 +53,7 @@ def air(img, t):
 def stamp(F, x, y, r, sy=1.25):
     k = int(r * sy) + 2; i, j = int(x), int(y); y0, y1, x0, x1 = max(0, j - k), min(TH, j + k + 1), max(0, i - k), min(TW, i + k + 1)
     if y0 >= y1 or x0 >= x1 or r < .5: return
-    px, py = (tx[y0:y1, x0:x1] - x) / r, (ty[y0:y1, x0:x1] - y) / (r * sy); q = px * px + py * py; a = np.clip((1 - np.sqrt(q)) * r + .5, 0, 1); m = a > 0; DX, DY, A, H_ = (f[y0:y1, x0:x1] for f in F); DX[m] = (-px * r * 7)[m]; DY[m] = (-py * r * 9)[m]; A[m] = np.maximum(A[m], a[m]); H_[m] = ((1 - .55 * q) + 2.4 * np.exp(-((px + .35) ** 2 + (py + .42) ** 2) / .055))[m]
+    px, py = (tx[y0:y1, x0:x1] - x) / r, (ty[y0:y1, x0:x1] - y) / (r * sy); q = px * px + py * py; a = np.clip((1 - np.sqrt(q)) * r + .5, 0, 1); m = a > 0; DX, DY, A, H_ = (f[y0:y1, x0:x1] for f in F); DX[m] = (-px * r * 7)[m]; DY[m] = (-py * r * 6)[m]; A[m] = np.maximum(A[m], a[m]); H_[m] = ((1 - .55 * q) + 2.4 * np.exp(-((px + .35) ** 2 + (py + .42) ** 2) / .055))[m]
 DR = np.random.default_rng(77); STAT = [np.zeros((TH, TW), np.float32) for _ in range(4)]
 for _ in range(820): stamp(STAT, DR.uniform(0, TW), DR.uniform(0, TH), U * min(5.2, .9 * math.exp(DR.normal(.35, .5))), DR.uniform(1, 1.3))
 SL = [dict(k=whole(1 / DR.uniform(11, 24)), ph=DR.random(), x=DR.uniform(.02, 1.15), r=DR.uniform(3.0, 4.8), w=DR.uniform(0, 6.28), sl=DR.uniform(.10, .26), seed=int(DR.integers(1 << 30))) for _ in range(26)]
@@ -72,10 +72,10 @@ SB, SB2 = sig(.15, .6, 8, 50, .3), sig(1.2, 3.2, 10, 51, .2); QUAD = np.float32(
 def outside(t, breath):
     img = sky(t); img, g, a = over(img, HI, t, (.16, .21, .24), .62); img, g, a = over(img, SH, t, (.20, .25, .27), .30); haze = cv2.GaussianBlur(g, (0, 0), 5 * U) * .55 + cv2.GaussianBlur(g, (0, 0), 16 * U) * .35; img += g + haze; r1, r2, A = water(img, g, t)
     fl, fg = MI.at(t, True); q = np.dstack([fl, fg]); mx = wx + r2 * A * .28; my = wy - 1.6 * r1 * A; part = [cv2.remap(q[..., c], mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) for c in (slice(0, 4), slice(4, 7))]; a = part[0][..., 3:] * .8; img[row:] = img[row:] * (1 - a) + part[0][..., :3] * f3(.13, .17, .18) + cv2.GaussianBlur(part[1], (1, 2 * int(6 * U) + 1), 3 * U) * .8
-    img, g, a = over(img, MI, t, (.20, .25, .27), .10); img += g + cv2.GaussianBlur(g, (0, 0), 8 * U) * .6 + cv2.GaussianBlur(g, (0, 0), 26 * U) * .4; n = max(1, int(round(mb * S * NE.s))); am, gl = NE.at(t); am = cv2.blur(am, (n, 1)); img = img * (1 - am[..., 3:]) + am[..., :3] * f3(.085, .100, .088); img = beside(img, t); img = air(img, t)
+    img, g, a = over(img, MI, t, (.20, .25, .27), .10); img += g + cv2.GaussianBlur(g, (0, 0), 8 * U) * .6 + cv2.GaussianBlur(g, (0, 0), 26 * U) * .4; n = max(1, int(round(.6 * mb * S * NE.s))); am, gl = NE.at(t); am = cv2.blur(am, (n, 1)); img = img * (1 - am[..., 3:]) + am[..., :3] * f3(.085, .100, .088); img = beside(img, t); img = air(img, t)
     dy = (1.3 * SB(t) + .55 * SB2(t)) * U; img = cv2.warpAffine(img, np.float32([[1, 0, 0], [0, 1, dy]]), (TW, TH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); return glass(img, t, breath) * LOOK['outside']
 # ---- inside
-FXP = J['px']['fox']; fs = FOC / FXP[0][2]; BR = whole(1 / 4.3); EAR = J['px']['ears']; EV = np.random.default_rng(9); TW_ = sorted(EV.uniform(.03, .97, 9)); TL = sorted(EV.uniform(.05, .95, 7))
+FXP = J['px']['fox']; fs = FOC / FXP[0][2]; BR = whole(1 / 4.3); EAR = J['px']['ears']; EV = np.random.default_rng(9); TW_ = sorted(EV.uniform(.03, .97, 14)); TL = [(i + EV.uniform(.1, .6)) / 11 for i in range(11)]; HT = (.13, .41, .74)
 def bend(ims, x0, x1, y0, y1, f):
     """Move a small part of the picture: f(x, y) -> how far, in pixels."""
     x0, x1, y0, y1 = max(0, int(x0)), min(W, int(x1)), max(0, int(y0)), min(H, int(y1)); gy, gx = np.mgrid[y0:y1, x0:x1].astype(np.float32); dx, dy = f(gx, gy); mx, my = (gx - x0 + dx).astype(np.float32), (gy - y0 + dy).astype(np.float32)
@@ -87,13 +87,16 @@ def frame(i):
     xs = [near_x(X, t, SLM) for X in LAMPS]; xm = (WX0 + WX1) / 2
     for j, xj in enumerate((WX0 + .25, xm, WX1 - .25)): w[f'pass{j + 1}'] = LOOK['pass'] * .55 * sum(math.exp(-((x - xj) / .85) ** 2) for x in xs)
     L = lit(G, w); m = MG.copy(); both = (L, m); fx, fy, _ = FXP[0]; top = FXP[1][1]
-    u = lambda gx, gy: ((gx - fx) / (.17 * fs), (fy - gy) / (.40 * fs)); bend(both, fx - .26 * fs, fx + .26 * fs, fy - .50 * fs, fy + .02 * fs, lambda gx, gy: (lambda a, b: ((-a * np.clip(1 - a * a * .45, 0, 1) * np.clip(1 - ((b - .45) / .5) ** 2, 0, 1)) * br * .010 * fs, np.clip(1 - a * a * .45, 0, 1) * np.clip(b, 0, 1) * np.clip((1.25 - b) * 4, 0, 1) * br * .007 * fs))(*u(gx, gy)))
+    u = lambda gx, gy: ((gx - fx) / (.17 * fs), (fy - gy) / (.40 * fs)); bend(both, fx - .26 * fs, fx + .26 * fs, fy - .50 * fs, fy + .02 * fs, lambda gx, gy: (lambda a, b: ((-a * np.clip(1 - a * a * .45, 0, 1) * np.clip(1 - ((b - .45) / .5) ** 2, 0, 1)) * br * .013 * fs, np.clip(1 - a * a * .45, 0, 1) * np.clip(b, 0, 1) * np.clip((1.25 - b) * 4, 0, 1) * br * .009 * fs))(*u(gx, gy)))
     for n, e in enumerate(EAR):
         a = sum(pulse_(t, q, .22) + .6 * pulse_(t, q + .34 / LOOP, .2) for q in TW_[n::2])
         if a: r = .050 * fs; bend(both, e[0] - 2 * r, e[0] + 2 * r, e[1] - 2 * r, e[1] + 2 * r, lambda gx, gy: (lambda k: (k * a * .016 * fs * (1 if n else -1), -k * a * .008 * fs))(np.exp(-(((gx - e[0]) / r) ** 2 + ((gy - e[1]) / r) ** 2) * 1.3)))
     a = sum(pulse_(t, q, 2.6) for q in TL)
-    if a: X, Y, r = fx + .15 * fs, fy + .34 * fs, .11 * fs; bend((L,), X - 2 * r, X + 2 * r, Y - 2 * r, Y + 2 * r, lambda gx, gy: (np.exp(-(((gx - X) / r) ** 2 + ((gy - Y) / (1.2 * r)) ** 2) * 1.6) * -a * .026 * fs, gy * 0))
-    (cx0, cy0, _), (cx1, cy1, _) = CO; sw = SW(t) * 2.6 * K; bend((L,), cx0 - .3 * fs, cx0 + .3 * fs, cy0 - .05 * fs, cy1 + .12 * fs, lambda gx, gy: (MC[int(gy[0, 0]):int(gy[0, 0]) + gy.shape[0], int(gx[0, 0]):int(gx[0, 0]) + gx.shape[1]] * np.clip((gy - cy0) / (cy1 - cy0), 0, 1.2) * sw, gy * 0))
+    if a: X, Y, r = fx + .15 * fs, fy + .33 * fs, .12 * fs; bend((L,), X - 2 * r, X + 2 * r, Y - 2 * r, Y + 2 * r, lambda gx, gy: (np.exp(-(((gx - X) / r) ** 2 + ((gy - Y) / (1.2 * r)) ** 2) * 1.6) * -a * .040 * fs, gy * 0))
+    a = sum(pulse_(t, q, 9) for q in HT)      # now and then it turns its head a little further after a light
+    if a: X, Y, r = (EAR[0][0] + EAR[1][0]) / 2, (EAR[0][1] + EAR[1][1]) / 2 + .08 * fs, .115 * fs; bend(both, X - 2.2 * r, X + 2.2 * r, Y - 1.9 * r, Y + 1.9 * r, lambda gx, gy: (np.exp(-(((gx - X) / (1.25 * r)) ** 4 + ((gy - Y) / (1.1 * r)) ** 4)) * ((gx - X) * .13 - .016 * fs) * a, gy * 0))
+    for n, e in enumerate(J['px']['hem']): c, r = SW((t + .37 + .2 * n) % 1) * 1.7 * K, .16 * fs; bend(both, e[0] - 1.6 * r, e[0] + 1.6 * r, e[1] - 2.2 * r, e[1] + 2.2 * r, lambda gx, gy: (np.exp(-(((gx - e[0]) / r) ** 4 + ((gy - e[1]) / (1.5 * r)) ** 4)) * c, gy * 0))      # the curtains swing with the car
+    (cx0, cy0, _), (cx1, cy1, _) = CO; sw = SW(t) * 4.6 * K; bend((L,), cx0 - .3 * fs, cx0 + .3 * fs, cy0 - .05 * fs, cy1 + .12 * fs, lambda gx, gy: (MC[int(gy[0, 0]):int(gy[0, 0]) + gy.shape[0], int(gx[0, 0]):int(gx[0, 0]) + gx.shape[1]] * np.clip((gy - cy0) / (cy1 - cy0), 0, 1.2) * sw, gy * 0))
     O = cv2.warpPerspective(outside(t, .5 * br), cv2.getPerspectiveTransform(np.float32([[0, 0], [TW, 0], [TW, TH], [0, TH]]), QUAD), (W, H), flags=cv2.INTER_LINEAR); L += O * m[..., None]
     (ax, ay, d), (bx, by_, _) = J['px']['cord']; l = by_ - ay; an = .050 * SW2(t) + .012 * SB2(t); ex, ey = ax + l * math.sin(an), ay + l * math.cos(an); x0, y0 = int(ax - .1 * fs), int(ay - 4); ph, pw = int(l + .09 * fs), int(.2 * fs); c = np.zeros((ph * 4, pw * 4), np.uint8); q = lambda x, y: (int((x - x0) * 64), int((y - y0) * 64)); cv2.line(c, q(ax, ay), q(ex, ey), 255, max(1, round(5.5 * K)), cv2.LINE_AA, 4); cv2.ellipse(c, (int((ex - x0) * 4), int((ey + .013 * fs - y0) * 4)), (max(1, int(.011 * fs * 4)), max(1, int(.019 * fs * 4))), -math.degrees(an), 0, 360, 255, -1, cv2.LINE_AA)
     c = cv2.resize(c, (pw, ph), interpolation=cv2.INTER_AREA)[..., None].astype(np.float32) / 255; L[y0:y0 + ph, x0:x0 + pw] = L[y0:y0 + ph, x0:x0 + pw] * (1 - c) + c * f3(.15, .085, .035) * (1 + .5 * (np.arange(pw)[None, :, None] > pw / 2))

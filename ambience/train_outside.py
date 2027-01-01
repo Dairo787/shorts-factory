@@ -30,10 +30,10 @@ def shore():
     L = 1920; R = random.Random(12); bark = mat('bark', 'pine_bark', 64, (.8, .7, .65)); nd = [mat(f'nd{i}', 'snow_floor', 48, c) for i, c in enumerate(((.16, .30, .26), (.20, .34, .24), (.13, .25, .25)))]; lf = [mat(f'lf{i}', 'snow_floor', 48, c) for i, c in enumerate(((.52, .30, .12), (.42, .34, .14), (.30, .32, .16)))]
     win = mat('win', tint=(1, .55, .17), emit=2.6, emit_only=True); wl = [mat(f'hw{i}', 'wood_planks', 64, c, val=1.3) for i, c in enumerate(((.62, .30, .22), (.72, .66, .55), (.50, .52, .50), (.66, .48, .26)))]; rf = [mat(f'rf{i}', 'snow_floor', 48, c) for i, c in enumerate(((.24, .16, .15), (.20, .22, .26)))]; stone = mat('st', 'castle_wall_slates', 96, (.7, .7, .72))
     g = wave(L, 4, (2, 3, 5, 9, 14)); top = lambda x, y: WATER + .5 + y * (.10 + .05 * g(x)) + .6 * g(x * 1.0) ** 2; n = 240; land([i * L / n for i in range(n + 1)], [-3 + 6 * i for i in range(10)], lambda x, y: -6 if y < 0 else top(x, y), mat('gr', 'snow_floor', 128, (.30, .36, .20)), 12)
-    pines = [pine_tree(h, R, nd[i % 3], bark, 6) for i, h in enumerate((8, 10, 12, 9, 13))]; trees = [bare_tree(h, R, bark, lf[i % 3]) for i, h in enumerate((7, 9, 8))]; [setattr(o, 'location', (0, 0, -500)) for o in pines + trees]; V_ = [(150, 420), (880, 1180), (1560, 1660)]; inv = lambda x: any(a < x < b for a, b in V_)
+    pines = [pine_tree(h, R, nd[i % 3], bark, 6) for i, h in enumerate((8, 10, 12, 9, 13))]; trees = [bare_tree(h, R, bark, lf[i % 3]) for i, h in enumerate((7, 9, 8))]; [setattr(o, 'location', (0, 0, -500)) for o in pines + trees]; V_ = [(150, 420), (880, 1180), (1560, 1660)]; LONE = (62, 478, 548, 640, 716, 790, 1262, 1330, 1408, 1480, 1745, 1830); inv = lambda x: any(a < x < b for a, b in V_)
     for i in range(900):
         x = R.uniform(6, L - 6); y = R.uniform(2, 50)
-        if inv(x) and (y < 30 or R.random() < .5): continue
+        if inv(x) and (y < 30 or R.random() < .5) or y < 17 and any(abs(x - q) < 8 for q in LONE): continue
         t = R.choice(pines) if R.random() < .72 else R.choice(trees); copy(t, (x, y, top(x, y) - .2), R.random() * 6, R.uniform(.7, 1.15))
     lampm = mat('lampm', tint=(1, .62, .25), emit=14, emit_only=True)
     for a, b in V_:
@@ -44,6 +44,9 @@ def shore():
             group(o, (x, y, top(x, y)), R.uniform(-.35, .35)); x += R.uniform(5.5, 12) if y < 6 else R.uniform(2, 6)
         for x in range(a, b, 19): z = top(x, 1); cyl('lp', (x, 1, z + 1.8), .07, 3.6, rf[1], 5); box('lh', (x, .9, z + 3.7), (.42, .42, .5), lampm, lg='glow'); light('ll', 'POINT', (x, .2, z + 3.4), 260, (1, .58, .24), 'glow', .3)
         box('quay', ((a + b) / 2, -.6, WATER + .3), (b - a, 1.2, 1.5), stone, size=3)
+    for i, x in enumerate(LONE):      # single farms between the villages, so a light is never far away
+        with rec() as o: house_(R.uniform(6, 9), 7, R.choice((2.8, 3.2)), R.choice(wl), R.choice(rf), stone, win, R, .8, R.uniform(.45, .7))
+        group(o, (x, 7, top(x, 7)), R.uniform(-.3, .3)); z = top(x + 6, 1); cyl('lp', (x + 6, 1, z + 1.8), .07, 3.6, rf[1], 5); box('lh', (x + 6, .9, z + 3.7), (.42, .42, .5), lampm, lg='glow'); light('ll', 'POINT', (x + 6, .2, z + 3.4), 200, (1, .58, .24), 'glow', .3)
     with rec() as ch: box('nave', (0, 4, 3), (6, 12, 6), wl[1], size=4); box('tower', (-4.6, 2, 6.5), (3.6, 3.6, 13), wl[1], size=4); lathe('spire', [(2.9, 0), (.05, 9)], 4, rf[1], (-4.6, 2, 13), caps=False, size=3); [box('roof', (s * 1.9, 4, 7.4), (4.9, 12.5, .2), rf[0], (0, s * .8, 0), size=3) for s in (-1, 1)]; [quad('cw', (x, -2.05, 3), .9, 2.6, win, lg='glow') for x in (-1.6, 0, 1.6)]; quad('cw', (-4.6, .15, 9.5), 1.1, 1.9, win, lg='glow')
     group(ch, (1040, 20, top(1040, 20)), .1)
 def mid():
@@ -58,7 +61,12 @@ def mid():
     for x0 in (560, 1330):      # landing stages
         for i in range(9): [cyl('pile', (x0 + i * 2.2, y, W_ + .1), .10, 2.2, wood, 6) for y in (0, 1.6)]
         box('deck', (x0 + 8.8, .8, W_ + .95), (19, 2, .14), wood, grain='x', size=2); lamp(x0 + .6, .3, W_ + 1, 2.3); lamp(x0 + 16.8, .3, W_ + 1, 2.3)
-    boat(585, 1.1); boat(1322, .9, False); boat(1368, 1.15); boat(40, 1.1)
+    [boat(x, s, m) for x, s, m in ((700, 1.1, True), (985, 1., False), (1810, 1.2, True))]
+    def ferry(x):      # a small lake steamer with rows of lit windows
+        with rec() as o:
+            prism('hull', [(-8.6, 1.5), (-7.8, -.2), (7.2, -.2), (9.2, 1.9)], 3, white, size=3); prism('hullr', [(-7.95, .1), (-7.8, -.22), (7.2, -.22), (7.5, .1)], 3.02, red, (0, -.01, 0)); box('dk1', (-.4, 1.5, 2.3), (13, 2.4, 1.5), white, size=3); box('dk2', (-1, 1.5, 3.75), (8, 2.2, 1.3), white, size=3); box('dkr', (-.4, 1.5, 3.08), (13.6, 2.8, .1), wood); box('dkr', (-1, 1.5, 4.45), (8.8, 2.6, .1), wood); cyl('fun', (-2.2, 1.5, 5.4), .42, 1.9, red, 9); [quad('fw', (-6.2 + 1.06 * i, .28, 2.45), .66, .62, win, lg='glow') for i in range(12)]; [quad('fw', (-4.4 + 1.1 * i, .38, 3.85), .66, .55, win, lg='glow') for i in range(7)]; box('mlh', (7.6, 1.4, 3.1), (.2, .2, .26), lampm, lg='glow'); cyl('mst', (7.6, 1.4, 2.4), .05, 1.4, wood, 5)
+        group(o, (x, 0, W_))
+    ferry(468); ferry(1462); boat(585, 1.1); boat(1322, .9, False); boat(1368, 1.15); boat(40, 1.1)
     with rec() as bh: prism('bh', [(-2.6, 0), (2.6, 0), (2.6, 2.5), (0, 4.4), (-2.6, 2.5)], 6, mat('bhw', 'wood_planks', 64, (.62, .26, .18), val=1.3), size=3); [box('roof', (s * 1.42, 3, 3.5), (3.5, 6.6, .16), roof, (0, s * .63, 0), size=3) for s in (-1, 1)]; box('bhd', (0, -.02, 1.0), (2.6, .06, 2.0), mat('dk', tint=(.03, .03, .035))); quad('bhw', (0, -.05, 3.1), .7, .7, win, lg='glow'); lamp(3.2, -.2, 0, 2.2, 60)
     group(bh, (1352, 2.5, W_ + .6)); box('bhp', (1353, 4, W_ + .25), (9, 6, .8), stone, size=3)
     def island(x, w, house):
@@ -81,7 +89,7 @@ def near():
     for i in range(4):
         with rec() as o: [lathe('bu', [(s * .5, -s * .3), (s, 0), (s * .8, s * .5), (s * .2, s * .8)], 7, lf[(i + j) % 3], (R.uniform(-.6, .6), R.uniform(-.3, .3), R.uniform(.1, .5)), (R.random() * .5, R.random() * .5, R.random() * 6), size=.9) for j, s in enumerate((.5, .42, .38, .3))]
         b = join(o, 'bush'); b.location = (0, 0, -500); bush.append(b)
-    trees = [bare_tree(h, R, (bark, birch)[i % 2], (None, lf[0], lf[1], None, lf[2])[i]) for i, h in enumerate((6, 7, 5.5, 6.5, 5))] + [pine_tree(h, R, nd, bark, 9) for h in (6.5, 5, 7.5)]; [setattr(o, 'location', (0, 0, -500)) for o in trees]
+    trees = [bare_tree(h, R, (bark, birch)[i % 2], (None, lf[0], lf[1], None, lf[2])[i]) for i, h in enumerate((6, 7, 5.5, 6.5, 5))] + [pine_tree(h, R, nd, bark, 14) for h in (6.5, 5, 7.5)]; [setattr(o, 'location', (0, 0, -500)) for o in trees]
     for _ in range(2600): x, y = R.uniform(.6, L - .6), R.uniform(-.1, 4.3); copy(R.choice(T[:4] if g(x) > -.1 else T), (x, y, top(x, max(0, y))), R.uniform(-.4, .4), R.uniform(.7, 1.3))
     for _ in range(95): x = R.uniform(2, L - 2); copy(R.choice(bush), (x, R.uniform(1, 4), top(x, 2)), R.random() * 6, R.uniform(.5, 1.25))
     x = 14

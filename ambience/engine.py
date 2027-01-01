@@ -39,7 +39,9 @@ def puffs(img, px, py, d, t, n, rise, size, col, seed, period, drift=.2, a=.5, m
 yv, xv = np.mgrid[0:H, 0:W]; VIG = (1 - .30 * np.clip(np.hypot((xv - W / 2) / (W / 2), (yv - H / 2) / (H / 2)) - .45, 0, 1) ** 1.6)[..., None].astype(np.float32); DIT = ((np.random.default_rng(1).random((H, W, 1)) + np.random.default_rng(2).random((H, W, 1))) - 1).astype(np.float32) * .6
 def finish(L):
     """Glow around bright things, vignette, colour, film curve, a little dither."""
-    s = cv2.resize(L, (W // 4, H // 4), interpolation=cv2.INTER_AREA); b = np.clip(s - .85, 0, 3); g = cv2.GaussianBlur(b, (0, 0), 5 * K) * .22 + cv2.GaussianBlur(b, (0, 0), 20 * K) * .22; L += cv2.resize(g, (W, H), interpolation=cv2.INTER_LINEAR)
+    s = cv2.resize(L, (W // 4, H // 4), interpolation=cv2.INTER_AREA); b = np.clip(s - .85, 0, 3)
+    if LOOK.get('soft_glow'): q = (s @ np.float32([.3, .6, .1]))[..., None]; b = np.minimum(s, 4) * np.clip(1 - .85 / np.maximum(q, .01), 0, 1) * np.float32([.62, .78, 1])      # keeps the colour of the lamp; cutting each colour alone turns the glow red
+    g = cv2.GaussianBlur(b, (0, 0), 5 * K) * .22 + cv2.GaussianBlur(b, (0, 0), 20 * K) * .22; L += cv2.resize(g, (W, H), interpolation=cv2.INTER_LINEAR)
     L *= LOOK.get('exposure', 1.); L *= VIG; lum = L @ np.float32([.25, .6, .15]); L = lum[..., None] + (L - lum[..., None]) * LOOK.get('sat', 1.08); x = np.clip(L, 0, None); x = x * (1 + x / 9) / (1 + x * .82); x = np.clip(x, 0, 1) ** (1 / 2.2); return (np.clip(x * 255 + DIT, 0, 255) + .5).astype(np.uint8)
 # a key frame only every 8 s and fine quality: with one every 2 s the still walls visibly 'breathe'
 ENC = ['-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '12', '-aq-mode', '3', '-x264-params', 'stitchable=1', '-pix_fmt', 'yuv420p', '-g', str(FPS * 8), '-keyint_min', str(FPS * 8), '-sc_threshold', '0', '-bf', '2', '-flags', '+cgop', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-video_track_timescale', str(FPS * 512)]
