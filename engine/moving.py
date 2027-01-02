@@ -281,8 +281,8 @@ def s07(n):   # headlights in the rain: Sam, with the message still on the phone
 
 
 def s08(n):   # two of them: up it goes
-    morning(False, 31); L = V((-2.6, -2.6, 2.8)); yv = math.radians(18); d = V((math.cos(yv), math.sin(yv), 0)); side = V((-d.y, d.x, 0))
-    mid = V((-.62, -.48, 0)); v = mid + d * 3.95; place('van', lambda: bread_van(sign=False), (v.x, v.y, 0), yv)
+    morning(False, 31); L = V((-2.6, -2.6, 2.8)); yv = math.radians(8); d = V((math.cos(yv), math.sin(yv), 0)); side = V((-d.y, d.x, 0))
+    mid = V((-.52, -.48, 0)); v = mid + d * 3.95; place('van', lambda: bread_van(sign=False), (v.x, v.y, 0), yv)
     rear = v - d * 1.93; dk = mat('hole', (.004, .004, .005), .9, 0, 1, 0); box('hole', (.03, 1.5, 1.25), (rear.x, rear.y, 1.05), dk, (0, 0, yv), .01)
     for q, z in ((-.45, .45), (.02, .45), (-.45, .77)): c_ = rear + side * q + d * .02; carton((c_.x, c_.y, z), .8, yv + math.pi / 2)
     leaf = rear + side * 1.05 - d * .25; box('rdoor', (.72, .05, 1.25), (leaf.x, leaf.y, 1.05), mat('rd', C('8fa79a'), .6, .1, 5, .2, dirt=.4), (0, 0, yv + .6), .015)
@@ -291,11 +291,12 @@ def s08(n):   # two of them: up it goes
     for f in range(0, n + 2): p = mid + d * go(f); g.location = (p.x, p.y, up(f)); g.keyframe_insert('location', frame=f)
     leo, sam = who('leo'), who('sam')
     for p, q, yaw in ((leo, -1, yv), (sam, 1, yv + math.pi)):
-        at = lambda f, q=q: mid + d * (q * 1.34 + go(f)); grip = lambda f, s_, q=q: (*(mid + d * (q * 1.11 + go(f)) + side * s_ * (-q) * .24 + V((0, 0, .36 + up(f)))), 1)
+        off = -.26 if p is sam else 0
+        at = lambda f, q=q, off=off: mid + d * (q * 1.36 + go(f)) + side * off; grip = lambda f, s_, q=q, off=off: (*(mid + d * (q * 1.11 + go(f)) + side * (off * .6 + s_ * (-q) * .22) + V((0, 0, .36 + up(f)))), 1)
         act(p, n, lambda f, at=at, grip=grip, yaw=yaw: stand(at(f).x, at(f).y, 0, yaw, wide=.11, ahead=.10, hip=.28 - .20 * ease((f - 4) / 16), lean=.40 - .24 * ease((f - 4) / 16), head=(-.18, 0, 0), hands={'L': grip(f, 1), 'R': grip(f, -1)}, elbow={'L': .4, 'R': .4}), L, k=2.5)
         for s_, k_ in (('L', 1), ('R', -1)): near(p, s_, lambda f, k_=k_, grip=grip: grip(f, k_)[:3], range(24, n))
     key_light((-3.4, -3.6, 3.0), 260, (1, .74, .48)); fill_light((3.6, -3.0, 2.4), 110)
-    camera([(0, (0, -9.8, 3.5), (.05, 0, 1.15), 46), (n, (.1, -9.4, 3.35), (.15, 0, 1.15), 46)], n, 4); finish(.35, .3)
+    camera([(0, (-.1, -9.8, 3.5), (-.05, 0, 1.15), 44), (n, (0, -9.4, 3.35), (.03, 0, 1.15), 44)], n, 4); finish(.35, .3)
 
 
 def s09(n):   # night, the new room: this time Leo takes the cup
@@ -348,7 +349,7 @@ def s10(n):   # a year later, Sam is about to ask for help
     ph = lambda f: V((-.04, .78, 1.56 - .02 * math.sin(f * .1)))
     act(sam, n, lambda f: stand(.04, 1.16, .40, DOWN, wide=.08, lean=.06, round=.08, head=(track([(20, -.1), (40, .42)], f), 0, 0), hands={'R': (*(ph(f) + V((-.05, 0, -.06))), 1), 'L': (*(ph(f) + V((.08, 0, -.05))), track([(36, 0), (50, 1)], f))}, elbow={'L': .5, 'R': .5}), L, k=2.4)
     follow(phone3(1.5), ph, n, lambda f: math.pi); lamp('phl', (0, .6, 1.75), 4, (.6, .75, 1), .1)
-    door_lights(); camera([(0, (0, -3.7, 2.42), (0, 1.16, 2.24), 68), (n, (0, -3.35, 2.40), (0, 1.16, 2.22), 68)], n, 4); finish(.4, .3)
+    door_lights(); camera([(0, (0, -5.4, 2.78), (0, 1.16, 2.64), 68), (n, (0, -5.0, 2.74), (0, 1.16, 2.62), 68)], n, 4); finish(.4, .3)
 
 
 def s11(n):   # Leo is already there, with two cups
