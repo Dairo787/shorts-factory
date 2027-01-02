@@ -1,0 +1,27 @@
+{
+ "sha": "3b86889a044de8c4",
+ "ok": false,
+ "problems": [
+  "n6 (525-527, seen until 546): a germ comes out through the solid white blood cell. At 525 only spike tips stick out of the white surface, at 526 half the green ball, at 527-528 the whole germ. It is in the middle of the picture, on the subject named by the label, and it turns the meaning round: the cell seems to produce the germ instead of reaching for it. Move this germ's path in front of or beside the cell.",
+  "n9 (733 to 734 and 760 to 761): the light on the face jumps in one frame. The half of the face on the right goes from evenly lit to hard black shadow (average brightness 102 to 93 and 108 to 100) because the moving light starts its path again. Nothing passes the lens, so it looks like a fault or a bad cut, twice in under 2 seconds, in a close-up. Fade the light out before it restarts, or let it pass once.",
+  "n4 (about 279-357) and n10 (about 829-876): the black edge of the label letters is broken. In 48 HOURS the 8 has lost most of its dark edge, with a small black star-shaped spike on its right side, a loose thin line under it and holes with the wall showing through. In 100 YARDS the D has the same fault, inside and under the letter. STANDARD.md already names the cure: build the edge from shifted copies of the letter.",
+  "n4 and n5 (272-457, both shots whole): his legs are dark orange-brown while his arms, neck and face are pale. He looks put together from two people, or as if he wears brown tights. Clear at phone size, in the only two shots that show him whole. Match the leg skin to the arms."
+ ],
+ "minor": [
+  "n9 (712-764): the caption runs over the tip of the nose and the upper lip for the whole shot; the eyes, which are the subject, stay free. The irises are flat purple-brown with almost no reflection, and the look is more angry than asleep.",
+  "n3 (186-271) and n7 (547-642): the brain sits high and small in the head: its underside ends above the eyes and at the top of the ears, with empty space behind the forehead. The amygdala is in the right area but much too large, and from about 242 the red glow covers most of the brain at each pulse, so the small alarm center is harder to pick out.",
+  "n3 (186-271): the glass shirt has torn, jagged edges at the shoulder and back, pale smoke-like streaks hang in the neck, and the eyeballs are skin-coloured instead of white. n7 shows the same glass shirt pieces, less strongly.",
+  "n3, n7: the caption crosses the glass shoulders and the nerve cord; head and brain stay free.",
+  "n7 (about 583-620): white sparkling dots at the front edge of the dark brain.",
+  "n5 (about 385-430): the butterflies on the left crowd into one clump and cut through each other; their bodies shine like gold foil with white glints.",
+  "n5: the shot starts with the butterflies already in the room; they do not come out of the wall as planned. It still reads well.",
+  "n4, n5: shirt shoulders and sleeves stand off like shoulder pads, the fingers stay in one stiff curled pose, and the shoes have a deep notch under the arch and an unreadable pattern at the heel. n4: the white skirting board bends in straight pieces with corners while the rest of the wall bends smoothly.",
+  "n6: the white blood cell looks like whipped cream or plaster; large hard white light patches on the vessel wall look like holes; some red cells are stuck into each other (512-546, lower right); the right half of the label turns from gold to peach and its edge to grey from about 515.",
+  "n10: yard lines run through the middle of the field numbers; from about 830 the straight edge of the ground and a brown patch show at the top behind the label; the caption covers the near 10 (about 813-820) and the edge of the red end zone (about 823-835).",
+  "n2 (54-185): the headlight pool is very bright and has a hard two-hump edge for a dusk scene; short glare on the roof edge at 66-67.",
+  "n1 (0-53): the lower eye almost touches the pillow and the brow is cut by it; the red second hand is hidden behind the minute hand until about 30.",
+  "n1 and n8 use the same bed, clock and pillow, and n4 and n5 the same standing man in the same room one after the other; light, side and action differ enough."
+ ],
+ "jumps_ok": [],
+ "weakest": "n6: the germ breaks out through the white blood cell at 525-527, and the cell looks like whipped cream, so the line about struggling against infections is shown wrongly at its key moment."
+}

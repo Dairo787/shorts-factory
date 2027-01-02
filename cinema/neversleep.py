@@ -17,12 +17,27 @@ def label(c, tag, f, y, w, d):   # y = place in the finished picture, also when 
 
 
 def tag(c, words, f0):
-    t = Tag(c, words, .06, YEL, f0, font=world.FONT); principled(t.o.data.materials[0]).inputs['Base Color'].default_value = .03, .012, 0, 1; [setattr(principled(o.data.materials[0]).inputs['Specular IOR Level'], 'default_value', 0) for o in (t.o, *t.o.children)]; return t   # only its own light: lamps and sun would bleach it
+    t = Tag(c, words, .06, YEL, f0, font=world.FONT); principled(t.o.data.materials[0]).inputs['Base Color'].default_value = 0, 0, 0, 1; [setattr(principled(o.data.materials[0]).inputs['Specular IOR Level'], 'default_value', 0) for o in (t.o, *t.o.children)]   # only its own light: lamps and sun would bleach it
+    rim = t.o.children[0]; rim.data.offset = 0   # a grown outline tears at the 8 and the D: 16 shifted copies give a clean edge
+    for i in range(16): q = link(rim.copy()); q.parent = t.o; q.location = rim.location + V((math.cos(i * math.pi / 8), math.sin(i * math.pi / 8), 0)) * .06 * .055; q.visible_shadow = False
+    return t
 
 
 # ---------------------------------------------------------------- the man
 def man(**face):
     P = Person('max'); P.sock = np.zeros(len(P.part('shoe').data.vertices), bool); P.fast(True); P.face(**{**dict(browInnerUp=.35, eyeWideLeft=.15, eyeWideRight=.15), **face}); return P
+
+
+def even_legs(P):
+    """Give the legs the skin colour of the arms: the mean colour of the skin picture is measured on both."""
+    o = P.body; me = o.data; g_ = {g.index: g.name for g in o.vertex_groups}; part = np.zeros(len(me.vertices), int)
+    for v in me.vertices:
+        if v.groups: nm = g_[max(v.groups, key=lambda q: q.weight).group]; part[v.index] = 1 if re.match('(upper|lower)leg|foot|toe', nm) else 2 if re.match('(upper|lower)arm', nm) else 0
+    for i, sl in enumerate(o.material_slots):
+        m = sl.material; p = principled(m) if m else None; tx = [n for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image and n.image.colorspace_settings.name == 'sRGB'] if p else []
+        if not tx or not p.inputs['Base Color'].links: continue
+        im = tx[0].image; w, h = im.size; a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a); a = a.reshape(h, w, 4)[..., :3]; uv = np.empty(len(me.loops) * 2, np.float32); me.uv_layers.active.data.foreach_get('uv', uv); uv = uv.reshape(-1, 2) % 1; vi = np.empty(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', vi); c = a[(uv[:, 1] * (h - 1)).astype(int), (uv[:, 0] * (w - 1)).astype(int)]; c = np.where(c < .04, c / 12.9, ((c + .055) / 1.055) ** 2.4); L, A_ = (c[part[vi] == k].mean(0) for k in (1, 2)); gain = A_ / L; print('LEGS', im.name, L.round(3), 'ARMS', A_.round(3), 'GAIN', gain.round(2), flush=True)
+        at = me.attributes.get('leg') or me.attributes.new('leg', 'FLOAT', 'POINT'); at.data.foreach_set('value', (part == 1).astype(np.float32)); g = G(m.node_tree); q = g.n('ShaderNodeAttribute'); q.attribute_name = 'leg'; bc = p.inputs['Base Color']; old = bc.links[0].from_socket; g.put(bc, g.mix(q.outputs['Fac'], old, g.vmath('MULTIPLY', old, tuple(float(x) for x in gain))))
 
 
 def lids(P, f, v):
@@ -129,7 +144,7 @@ def _sky_card(hdri, at, w, h, power, tint):
 
 
 def day_room():
-    light(-68, 34, 0, .46); lamp((-1.1, 1.95, 1.75), (.3, -.6, .9), .9, 95, (.84, .92, 1)); lamp((2.1, -2.4, 2.45), (0, 0, 1.3), .8, 52, (1, .90, .78)); lamp((-2.3, -1.6, 1.9), (0, 0, 1.1), .9, 26, (.80, .90, 1))
+    light(-68, 34, 0, .46); lamp((-1.1, 1.95, 1.75), (.3, -.6, .9), .9, 95, (.84, .92, 1)); lamp((2.1, -2.4, 2.45), (0, 0, 1.3), .8, 52, (1, .90, .78)); lamp((-2.3, -1.6, 1.9), (0, 0, 1.1), .9, 26, (.80, .90, 1)); lamp((.9, -2.6, .6), (0, 0, .45), .8, 16, (.90, .95, 1))   # the last one lifts the legs out of the orange light of the floor
 
 
 # ---------------------------------------------------------------- the clock
@@ -205,12 +220,12 @@ def n3(n):   # the glass head: two small almond shapes deep in the brain flash r
 
 
 def n4(n):   # the room bends like a reflection, he stays straight
-    day_room(); O = room(); P = man(browInnerUp=.7, eyeWideLeft=.4, eyeWideRight=.4); k = Take('77_02'); stage(P); t = lambda f: 1.2 + (f - 1) / FPS; plant(P, k, t, b=n); act(P, k, t, n); bend(O, lambda f: ease(f / n, .02, .55), n); c = up(Cam(33, 4), .075); T = tag(c, '48 HOURS', 5)
+    day_room(); O = room(); P = man(browInnerUp=.7, eyeWideLeft=.4, eyeWideRight=.4); even_legs(P); k = Take('77_02'); stage(P); t = lambda f: 1.2 + (f - 1) / FPS; plant(P, k, t, b=n); act(P, k, t, n); bend(O, lambda f: ease(f / n, .02, .55), n); c = up(Cam(33, 4), .075); T = tag(c, '48 HOURS', 5)
     for f in range(0, n + 2): u = ease(f / n); c.key(f, (-.55 + .35 * u, -3.95 + .45 * u, 1.30), (0, 0, 1.0), roll=-1.5 + 3 * u, focus=(0, 0, 1.4), shake=.025); label(c, T, f, .12, .72, 2.6)
     P.fast(False); done(.30, .12)
 
 
-def flock(n, N=54, seed=7):
+def flock(n, N=46, seed=7):
     """Butterflies that come out of the back wall, circle him and dissolve. They never pass in front of him."""
     src = join(glb('fly_a'), 'fly'); a = coords(src); s = .155 / float(np.ptp(a[:, 1])); src.data.transform(Matrix.Scale(s, 4) @ Matrix.Translation((30, 0, 3))); q = coords(src); w = np.clip((np.abs(a[:, 1]) - 2) / 5, 0, 1); print('FLY', len(q), q.min(0).round(3), q.max(0).round(3), flush=True); r = random.Random(seed); kinds = []; 
     def tr(q, d): c, z = np.cos(np.radians(d)), np.sin(np.radians(d)); y = np.abs(q[:, 1]); t = q.copy(); t[:, 1] = np.sign(q[:, 1]) * (y * c - q[:, 2] * z); t[:, 2] = y * z + q[:, 2] * c; return q + (t - q) * w[:, None]   # both wings up (d > 0) or down
@@ -220,13 +235,14 @@ def flock(n, N=54, seed=7):
         em = g.n('ShaderNodeEmission'); em.inputs[0].default_value = 1, .45, .08, 1; em.inputs[1].default_value = 3; a1, a2 = g.n('ShaderNodeMixShader'), g.n('ShaderNodeMixShader'); g.put(a1.inputs[0], rim); g.put(a1.inputs[1], sh); g.put(a1.inputs[2], em.outputs[0]); g.put(a2.inputs[0], on); g.put(a2.inputs[1], g.n('ShaderNodeBsdfTransparent').outputs[0]); g.put(a2.inputs[2], a1.outputs[0]); g.put(out.inputs[0], a2.outputs[0])
         p = principled(m); bc = p.inputs['Base Color'] if p else None
         if bc and bc.links: old = bc.links[0].from_socket; g.put(bc, g.mix(1, g.mix(g.math('GREATER_THAN', oi.outputs['Random'], .5), (1, .30, .015, 1), (1, .55, .03, 1)), old, 'MULTIPLY')); g.put(p.inputs['Emission Color'], bc.links[0].from_socket); p.inputs['Emission Strength'].default_value = .35
+        if p: [p.inputs[x].links and m.node_tree.links.remove(p.inputs[x].links[0]) for x in ('Metallic', 'Roughness')]; p.inputs['Metallic'].default_value = 0; p.inputs['Roughness'].default_value = .9; p.inputs['Specular IOR Level'].default_value = .1   # no gold foil
     for i in range(9):
         o = src.copy(); o.data = src.data.copy(); o.shape_key_add(name='Basis'); K = [o.shape_key_add(name=x) for x in ('up', 'down')]; [kb.data.foreach_set('co', v.ravel()) for kb, v in zip(K, (up_, dn))]; rate, ph0 = r.uniform(5., 7.), r.random() * 6.3
         for f in range(0, n + 2): v = math.sin(f / FPS * rate * 6.283 / 2 + ph0); K[0].value = max(v, 0); K[1].value = max(-v, 0); [x.keyframe_insert('value', frame=f) for x in K]
         kinds.append(o.data)
     src.hide_render = True; bpy.data.objects.remove(src)
     for i in range(N):
-        o = link(bpy.data.objects.new('fly', kinds[i % 9])); o.rotation_mode = 'QUATERNION'; f0 = r.uniform(-52, 14); sd = r.choice((-1, 1)); wx, wz = sd * r.uniform(.2, 1.7), r.uniform(.8, 2.2); R0 = r.uniform(.66, 1.30); th = math.pi / 2 - sd * r.uniform(.45, 1.75); om = r.uniform(.5, .95) / FPS; z0 = r.uniform(.70, 2.30); wob = r.random() * 6.3; f1 = r.uniform(58, 84); big = r.uniform(.8, 1.25)
+        o = link(bpy.data.objects.new('fly', kinds[i % 9])); o.rotation_mode = 'QUATERNION'; f0 = r.uniform(-52, 14); sd = r.choice((-1, 1)); wx, wz = sd * r.uniform(.2, 1.7), r.uniform(.8, 2.2); R0 = r.uniform(.66, 1.30); th = math.pi / 2 - sd * r.uniform(.45, 1.75); om = r.uniform(.5, .95) / FPS * (1 if i % 2 else -1); z0 = r.uniform(.70, 2.30); wob = r.random() * 6.3; f1 = r.uniform(58, 84); big = r.uniform(.8, 1.25)
         def at(f):
             s = ease((f - f0) / 62); a = math.pi / 2 + 1.95 * math.sin((th - math.pi / 2) / 1.95 + om * (f - f0 - 30)); p = V((R0 * math.cos(a), R0 * math.sin(a) + .05, z0 + .10 * math.sin(f * .11 + wob)))   # they swing from side to side behind him and stay beside his body
             return V((wx, 2.62, wz)).lerp(p, s) + V((.02 * math.sin(f * .9 + wob), 0, .025 * math.sin(f * .7 + 2 * wob)))
@@ -237,7 +253,7 @@ def flock(n, N=54, seed=7):
 
 
 def n5(n):   # butterflies that are not there
-    day_room(); room(); P = man(browInnerUp=.6, eyeWideLeft=.45, eyeWideRight=.45, browOuterUpLeft=.4, browOuterUpRight=.4); k = Take('77_02'); stage(P); t = lambda f: 4.25 + (f - 1) / FPS; plant(P, k, t, b=n); act(P, k, t, n); flock(n); bpy.context.scene.render.motion_blur_shutter = .25; c = up(Cam(30, 4.5), .10)
+    day_room(); room(); P = man(browInnerUp=.6, eyeWideLeft=.45, eyeWideRight=.45, browOuterUpLeft=.4, browOuterUpRight=.4); even_legs(P); k = Take('77_02'); stage(P); t = lambda f: 4.25 + (f - 1) / FPS; plant(P, k, t, b=n); act(P, k, t, n); flock(n); bpy.context.scene.render.motion_blur_shutter = .25; c = up(Cam(30, 4.5), .10)
     for f in range(0, n + 2): u = ease(f / n); c.key(f, (1.35 - .60 * u, -3.0 - .10 * u, 1.15 + .15 * u), (.03, .05, 1.10), roll=2 - 3 * u, focus=(0, 0, 1.6), shake=.025)
     P.fast(False); done(.30, .12)
 
@@ -261,17 +277,29 @@ def white_cell(R):
     return o
 
 
+def nucleus(W, R):
+    """Make the white cell clear like jelly, with the dark nucleus of three joined lobes inside."""
+    m = W.data.materials[0]; p = principled(m); g = G(m.node_tree); lw = g.n('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .5; g.put(p.inputs['Alpha'], g.math('ADD', .50, g.math('MULTIPLY', lw.outputs['Facing'], .9), clamp=True)); mb = bpy.data.metaballs.new('nucleus'); mb.resolution = mb.render_resolution = R * .05; o = link(bpy.data.objects.new('nucleus', mb))
+    for x, y, z, k in ((-.42, .05, .18, .50), (-.05, .12, -.22, .46), (.34, .08, .14, .50), (-.24, .10, -.03, .30), (.15, .10, -.05, .30)): e = mb.elements.new(); e.co = V((x, y, z)) * R; e.radius = k * R * 1.25
+    mb.materials.append(body.wet('nucleus', (.17, .06, .30), .5, .3, .3, .4, 8, .15)); o.parent = W
+
+
 def n6(n):   # inside an artery: germs slip past a white blood cell that is too slow
     inside((.50, .10, .07), (.10, .015, .012), .55); o, path = body.vessel(1., 30, .45); principled(o.data.materials[0]).inputs['Coat Weight'].default_value = .18; principled(o.data.materials[0]).inputs['Roughness'].default_value = .5; r = random.Random(12); cell = body.red_cell('rbc', .105); cell.hide_render = True; G_ = germ(1.); G_.hide_render = True; Q = []
-    for i in range(150): a = r.random() * 6.283; d = .30 + .56 * math.sqrt(r.random()); a = -a if d * math.sin(a) > .26 else a; e = link(bpy.data.objects.new('cell', cell.data)); Q.append((e, r.random() * 20, d * math.cos(a), d * math.sin(a), r.uniform(.9, 1.15), r.uniform(-1, 1), r.uniform(.9, 1.1)))
-    W = white_cell(.36); at = path(3.05) + V((-.33, 0, -.02)); W.location = at; K = W.data.shape_keys.key_blocks; F = [(5.2, .34, .08, 1.00, .135), (6.4, .10, .06, 1.05, .12), (7.0, .52, -.16, 1.1, .13), (8.2, .22, -.06, 1.12, .14), (9.4, .46, .10, 1.05, .11), (10.5, .12, .0, 1.1, .13), (11.5, .40, .02, 1.1, .12)]; GO = [(link(bpy.data.objects.new('germ', G_.data)), *x) for x in F]
-    for y, p, col in ((-1.0, 9, (1, .90, .86)), (-4.4, 15, (1, .72, .60)), (-8, 30, (1, .55, .40)), (-15, 80, (1, .42, .28)), (-23, 150, (1, .42, .28))): l = bpy.data.lights.new('l', 'POINT'); l.energy = p; l.color = col; l.shadow_soft_size = .3; x = link(bpy.data.objects.new('l', l)); x.location = path(-y) + V((.35, 0, .68))
+    for _ in range(6000):   # the middle stays free for the cell and the germs; all red cells keep their distance and the same speed
+        a = r.random() * 6.283; d = .30 + .56 * math.sqrt(r.random()); x, z, s0 = d * math.cos(a), d * math.sin(a), r.random() * 20
+        if z > -.44 or any((x - q[2]) ** 2 + (z - q[3]) ** 2 + min(abs(s0 - q[1]), 20 - abs(s0 - q[1])) ** 2 < .30 ** 2 for q in Q): continue
+        Q.append((link(bpy.data.objects.new('cell', cell.data)), s0, x, z, 1., r.uniform(-1, 1), r.uniform(.9, 1.1)))
+        if len(Q) == 130: break
+    print('CELLS', len(Q), flush=True)
+    W = white_cell(.36); nucleus(W, .36); at = path(3.05) + V((-.33, 0, -.02)); W.location = at; K = W.data.shape_keys.key_blocks; F = [(5.2, .34, .08, 1.00, .135), (6.4, .10, .06, 1.05, .12), (7.0, .52, -.16, 1.1, .13), (8.2, .22, -.06, 1.12, .14), (9.4, .46, .10, 1.05, .11), (10.5, .12, .0, 1.1, .13), (11.5, .40, .02, 1.1, .12)]; GO = [(link(bpy.data.objects.new('germ', G_.data)), *x) for x in F]
+    for y, p, col in ((-1.0, 9, (1, .90, .86)), (-4.4, 15, (1, .72, .60)), (-8, 30, (1, .55, .40)), (-15, 80, (1, .42, .28)), (-23, 150, (1, .42, .28))): l = bpy.data.lights.new('l', 'POINT'); l.energy = p; l.color = col; l.shadow_soft_size = .3; l.specular_factor = .2; x = link(bpy.data.objects.new('l', l)); x.location = path(-y) + V((.35, 0, .68))
     lamp(at + V((.15, 1.5, .55)), at, .45, 10, (.95, .97, 1)); c = up(Cam(27, 5.6, (.01, 100)), .05); T = tag(c, 'WHITE\nBLOOD CELL', 34)
     for f in range(0, n + 2):
         t = f / FPS; u = ease(f / n)
         for e, s0, x, z, v, w, sc in Q:
-            s = (s0 - 1.15 * v * t) % 20 + .9; s2 = (s0 - 1.15 * v * (t - 1 / FPS)) % 20 + .9; near = math.hypot(x + .33, z) < .55 and 2.2 < s < 4.0; e.rotation_mode = 'XYZ'; key(e, f, location=path(s) + V((x, 0, z)), rotation_euler=(w * 2 + t * w, s0 + t * .8 * w, w * 5), scale=(0,) * 3 if s > s2 or near else (sc,) * 3)
-        for i, (e, s0, x, z, v, rr) in enumerate(GO): s = s0 - 1.55 * v * t; q = ease((3.6 - s) / 1.6); key(e, f, location=path(max(s, -1)) + V((x + .16 * q, 0, z + .04 * math.sin(t * 2 + i) - .16 * ease((2.0 - s) / 1.4))), rotation_euler=(t * .9 + i, t * .6 + 2 * i, i), scale=(rr if s > .35 else 0,) * 3)
+            s = (s0 - 1.15 * v * t) % 20 + .9; s2 = (s0 - 1.15 * v * (t - 1 / FPS)) % 20 + .9; e.rotation_mode = 'XYZ'; key(e, f, location=path(s) + V((x, 0, z)), rotation_euler=(w * 2 + t * w, s0 + t * .8 * w, w * 5), scale=(0,) * 3 if s > s2 else (sc,) * 3)
+        for i, (e, s0, x, z, v, rr) in enumerate(GO): s = s0 - 1.55 * v * t; q = ease((5.0 - s) / 1.5); key(e, f, location=path(max(s, -1)) + V((lerp(x, max(x, .62), q), 0, z + .04 * math.sin(t * 2 + i) - .16 * ease((2.0 - s) / 1.4))), rotation_euler=(t * .9 + i, t * .6 + 2 * i, i), scale=(rr if s > .35 else 0,) * 3)
         K['reach'].value = ease(t, .7, 2.7) * .95 + .05 * math.sin(t * 5); K['a'].value = .5 + .5 * math.sin(t * 1.9); K['b'].value = .5 * math.sin(t * 1.3 + 1); [K[x].keyframe_insert('value', frame=f) for x in ('reach', 'a', 'b')]
         c.key(f, path(.35 + .35 * u) + V((.10 - .06 * u, 0, .12)), path(4.2) + V((.02, 0, -.02)), roll=-5 + 8 * u, focus=path(2.95), shake=.02); label(c, T, f, .12, .66, .85)
     done(.35, .14)
@@ -296,7 +324,7 @@ def n8(n):   # three ticks of the clock, and behind it his eyes fall shut
 
 
 def n9(n):   # eyes wide open, a light moves over them, and they do not follow
-    inside((.055, .045, .06), (.010, .008, .012), .8); P = man(browInnerUp=.15, eyeWideLeft=.5, eyeWideRight=.5, eyeBlinkLeft=0, eyeBlinkRight=0); wet_eyes(P); k = Take('77_02'); la = P.part('eyelash'); M = P.body.matrix_world; z0 = (M @ V(P.body['eye'])).z
+    inside((.055, .045, .06), (.010, .008, .012), .8); P = man(browInnerUp=.15, eyeWideLeft=.7, eyeWideRight=.7, eyeBlinkLeft=0, eyeBlinkRight=0); wet_eyes(P); k = Take('77_02'); la = P.part('eyelash'); M = P.body.matrix_world; z0 = (M @ V(P.body['eye'])).z
     low = la.vertex_groups.new(name='low'); low.add([v.index for v in la.data.vertices if (la.matrix_world @ v.co).z < z0 - .003], 1, 'REPLACE'); q = la.modifiers.new('no lower lashes', 'MASK'); q.vertex_group = 'low'; q.invert_vertex_group = True; print('LASH', len(la.data.vertices), len([v for v in la.data.vertices if (la.matrix_world @ v.co).z < z0 - .003]), flush=True)   # so close, the lit lid between the clumps looks like teeth
     for m in P.part('high-poly').material_slots: i = principled(m.material).inputs['Base Color']; g = G(m.material.node_tree); h = g.n('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value = .62; h.inputs['Value'].default_value = 1.35; g.put(h.inputs['Color'], i.links[0].from_socket); g.put(i, h.outputs[0])
     for f in range(0, n + 2): P.pose(f, k, 2.2 + (f - 1) / FPS * .05, travel=True)   # asleep with open eyes: almost still
@@ -305,7 +333,7 @@ def n9(n):   # eyes wide open, a light moves over them, and they do not follow
     S = lamp(e + V((0, -1, .3)), e, .30, 1, (1, .84, .62)); lamp(e + R_ @ V((-.7, -.8, .5)), e, .5, 10, (.66, .80, 1)); lamp(e + R_ @ V((.9, .5, .3)), e, .4, 6, (1, .42, .16)); c = up(Cam(74, 7, (.02, 100)), .14); bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=.05); spark = bpy.context.object; spark.data.materials.append(mat('spark', (0, 0, 0), .5, Emission_Color=(1, .80, .55, 1), Emission_Strength=40.))   # its mirror image travels over both eyes
     for f in range(0, n + 2):
         s = ((f + 4) % 27) / 27; a = -1.25 + 2.5 * s; q = e + R_ @ V((.85 * math.sin(a), -.85 * math.cos(a), .34)); key(S, f, location=q, rotation_euler=(q - e).to_track_quat('Z', 'Y').to_euler()); S.data.energy = .3 + 13 * math.sin(math.pi * s) ** 1.5; S.data.keyframe_insert('energy', frame=f); key(spark, f, location=e + R_ @ V((.75 * math.sin(a), -.75 * math.cos(a), .24)), scale=(max(math.sin(math.pi * s), .001),) * 3)   # grows and fades, so it never jumps from one side to the other
-        u = ease(f / n); h = H[f]; c.key(f, h + R_ @ V((.09 - .06 * u, -.67 + .06 * u, .012)), h + V((0, 0, -.004)), roll=1.5 - 2 * u, focus=H[f], shake=.004)
+        u = ease(f / n); h = H[f]; c.key(f, h + R_ @ V((.09 - .06 * u, -.67 + .03 * u, .012)), h + V((0, 0, -.004)), roll=1.5 - 2 * u, focus=H[f], shake=.004)
     P.fast(False); done(.45, .16)
 
 
