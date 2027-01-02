@@ -35,7 +35,7 @@ One line with one of these ids. Pick the one that fits the story best; the two s
 - `two-faced` (has a beat drop, see below), `solitude` (has a beat drop, see below), `solace` (slowed, starts quiet and builds), `good-man` (a good man with a broken heart), `insonamia`, `ominous`, `luki`, `wealth`.
 The song replaces the sound effects. Commit `song.txt` with the story folder.
 
-**A song is never looped** (owner 2027-01-02). Song lengths in seconds: `solitude` 79, `insonamia` 63, `wealth` 40, `discipline` 45, `ominous` 47, `solace` 57, `luki` 61, `good-man` 67, `two-faced` 356 (counted from where it starts). Pick a song at least as long as the video. A video whose song is too short is not released; the owner gets an issue and finds a longer version.
+**A song is never looped** (owner 2027-01-02). Song lengths in seconds: `solitude` 79, `insonamia` 63, `wealth` 80, `discipline` 45, `ominous` 47, `solace` 57, `luki` 61, `good-man` 67, `two-faced` 356 (counted from where it starts). Pick a song at least as long as the video. A video whose song is too short is not released; the owner gets an issue and finds a longer version.
 
 **Solitude** (owner 2027-01-02): like Two Faced, add `drop: S`, but S must be 3 to 7.5 s (its intro is quiet, so a later drop is refused and another song is used).
 
