@@ -888,7 +888,7 @@
    "idea": "Animate a chameleon’s skin changing under stress, communication, and temperature cues rather than just camouflage. The payoff is that the famous color shift is more about signaling and physiology than movie-style invisibility.",
    "hook": "Why does a chameleon change color?",
    "subarea": "Animals / why it is like that",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-19T07:46:01+00:00",
    "source": {
     "provider": "openai",
@@ -901,6 +901,16 @@
      "at": "2026-12-19T07:46:01+00:00",
      "status": "unused",
      "note": "added from batch b-20261219-074601"
+    },
+    {
+     "at": "2027-01-02T10:04:43+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-02T10:33:46+00:00",
+     "status": "in_production",
+     "note": "video chameleon-yellow-rival"
     }
    ]
   },
