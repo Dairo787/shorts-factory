@@ -1560,3 +1560,4 @@
 {"at": "2027-01-02T10:30:29+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "stick-figure", "message": "caption saved for why-the-rock-climbs-after-a-waterfall.mp4: \"After a waterfall, stillness can look like motion.\"", "usd": 0.00086}
 {"at": "2027-01-02T10:04:43+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0026 \"Why Do Chameleons Change Color?\" -> reserved", "topic": "kurzgesagt-0026"}
 {"at": "2027-01-02T10:33:46+00:00", "agent": "topic-intelligence", "action": "status", "channel": "kurzgesagt", "message": "kurzgesagt-0026 \"Why Do Chameleons Change Color?\" -> in_production", "topic": "kurzgesagt-0026"}
+{"at": "2027-01-02T10:40:50+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "kurzgesagt", "message": "caption saved for chameleon-yellow-rival.mp4: \"A chameleon\u2019s color shift may be crystal physics, not just pigment.\"", "usd": 0.00096}
