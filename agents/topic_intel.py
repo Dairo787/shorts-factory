@@ -4,6 +4,8 @@ Queue: topics/<style id>.json. Every topic keeps its status (unused, reserved, i
 its source (provider, model, batch, response id) and a history of every status change. Each step the agent takes is
 one line in topics/activity.jsonl, which AI Town reads to show the agent at work. A topic in the queue is only a
 candidate: it still has to pass the channel's research, script and creative checks before anything is made.
+BloxTown refills are saved as 'pending' and cannot be reserved until the owner says yes (owner, 2027-01-02):
+`set roblox-in-this-town <id> unused "owner approved"`, or `rejected`.
 
     python3 agents/topic_intel.py check                    # count each queue (no API call)
     python3 agents/topic_intel.py replenish [style ...]    # request 30 for every queue under 10 unused
@@ -26,7 +28,7 @@ ACTIVITY = TOPICS / 'activity.jsonl'
 CHANNELS = {'stick-figure': 'StickFolkFacts', 'kurzgesagt': 'Explainer Atlas', 'low-poly': 'Poly Jitter',
             'minecraft': 'Cubic Curious', 'zach-3d-films': 'Zany Experiments', 'motion-graphics': 'InfoMotion Daily',
             'roblox-in-this-town': 'BloxTown', 'dan-koe': 'Glow of Wealth', 'minimalistic-graphics': 'WireFocus'}
-STATUSES = ('unused', 'reserved', 'in_production', 'published', 'rejected')
+STATUSES = ('pending', 'unused', 'reserved', 'in_production', 'published', 'rejected')
 BATCH, LOW = 30, 10
 STOP = set('a an the of to in on for and or is are was be your you how why what when who it its this that with from at by as'.split())
 
@@ -194,13 +196,13 @@ def request(style: str, q: dict, n: int = BATCH) -> list[dict]:
     return keep
 
 
-def add(q: dict, keep: list[dict], batch: str) -> None:
+def add(q: dict, keep: list[dict], batch: str, status: str = 'unused') -> None:
     style, n = q['channel'], len(q['topics'])
     for i, p in enumerate(keep, 1):
         q['topics'].append({'id': f'{style}-{n + i:04d}', 'title': p['title'].strip(), 'idea': p['idea'], 'hook': p['hook'],
-                            'subarea': p['subarea'], 'status': 'unused', 'created': now(),
+                            'subarea': p['subarea'], 'status': status, 'created': now(),
                             'source': dict(p.get('_source', {}), batch=batch),
-                            'history': [{'at': now(), 'status': 'unused', 'note': f'added from batch {batch}'}]})
+                            'history': [{'at': now(), 'status': status, 'note': f'added from batch {batch}'}]})
 
 
 def replenish(styles: list[str]) -> None:
@@ -208,7 +210,7 @@ def replenish(styles: list[str]) -> None:
         style, _, n = arg.partition(':')  # 'style:20' = ask for 20 now (owner-approved top-up), even if not low
         q = load(style); c = counts(q)
         log('check', style, f"{c['unused']} unused, {c['reserved']} reserved, {c['in_production']} in production, {c['published']} published", counts=c)
-        if c['unused'] >= LOW and not n:
+        if c['unused'] + c['pending'] >= LOW and not n:  # ideas waiting for the owner count too
             continue
         n = int(n or BATCH)
         log('replenish', style, f"requesting {n} topics" + ('' if c['unused'] >= LOW else f" (reserve low: {c['unused']} < {LOW})"))
@@ -220,8 +222,8 @@ def replenish(styles: list[str]) -> None:
         log('review', style, f'kept {len(keep)}, rejected {len(drop)} as duplicates or unusable',
             rejected=[{'title': p['title'], 'why': why} for p, why in drop])
         batch = f"b-{datetime.datetime.now(datetime.timezone.utc):%Y%m%d-%H%M%S}"
-        add(q, keep, batch); save(q)
-        log('save', style, f"saved {len(keep)} topics; {counts(q)['unused']} unused now", batch=batch)
+        add(q, keep, batch, 'pending' if style == BLOXTOWN else 'unused'); save(q)
+        log('save', style, f"saved {len(keep)} topics; {counts(q)['unused']} unused, {counts(q)['pending']} waiting for the owner", batch=batch)
 
 
 def ask(arg: str) -> None:
@@ -264,6 +266,9 @@ def selftest() -> None:
     keep, drop = judge([{'title': t} for t in 'abcde'],
                        [dict(good, n=1), dict(good, n=2, ending=3), dict(good, n=3, variation=True, same_as='x'), dict(good, n=4, fresh=5)], 5)
     assert [p['title'] for p in keep] == ['d', 'a'] and [p['title'] for p, _ in drop] == ['b', 'c', 'e'], (keep, drop)
+    q = {'channel': BLOXTOWN, 'topics': []}
+    add(q, [{'title': 'x', 'idea': '', 'hook': '', 'subarea': ''}], 'b', 'pending')
+    assert counts(q)['pending'] == 1 and not any(t['status'] == 'unused' for t in q['topics']), q
     print('selftest ok')
 
 
