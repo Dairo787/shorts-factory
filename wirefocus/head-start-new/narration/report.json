@@ -1,0 +1,32 @@
+{
+ "voice": "Jessica",
+ "model": "inworld-tts-1.5-max",
+ "delivery_mode": null,
+ "speed": 1.0,
+ "sound": "asetrate=48000*0.96,aresample=48000,atempo=1.0417,highpass=f=70,equalizer=f=120:t=q:w=1:g=6,equalizer=f=500:t=q:w=1:g=-5,equalizer=f=3000:t=q:w=1:g=5,aexciter=amount=2:freq=6000,acompressor=threshold=-30dB:ratio=8:attack=2:release=80:makeup=4,acompressor=threshold=-14dB:ratio=4:attack=1:release=50,asoftclip=type=tanh:threshold=0.8,",
+ "chunks": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ]
+ ],
+ "duration": 58.71,
+ "wps": 2.83
+}

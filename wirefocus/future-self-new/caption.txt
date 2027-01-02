@@ -1,0 +1,5 @@
+Why saving always starts "next month", and the simple trick that changed it in experiments.
+
+Sources:
+- Ersner-Hershfield, H., Wimmer, G. E., & Knutson, B. (2009). Saving for the future self: neural measures of future self-continuity predict temporal discounting. Social Cognitive and Affective Neuroscience, 4(1), 85-92.
+- Hershfield, H. E., et al. (2011). Increasing saving behavior through age-progressed renderings of the future self. Journal of Marketing Research, 48(SPL), S23-S37. (Choices used hypothetical money.)

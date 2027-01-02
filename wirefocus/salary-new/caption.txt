@@ -1,0 +1,6 @@
+You got a raise. So why does the month end the same? The answer is the gap, not the salary.
+
+Sources:
+- PYMNTS Intelligence (2024). New Reality Check: The Paycheck-to-Paycheck Report, US consumer survey fielded Jan 9-16, 2024 (self-reported).
+- Ganong, P., Jones, D., Noel, P., Greig, F., Farrell, D., & Wheat, C. (2020). Wealth, Race, and Consumption Smoothing of Typical Income Shocks. NBER Working Paper 27552.
+Example only: $250 a month for 20 years at an assumed 7% a year. Not financial advice.
