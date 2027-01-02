@@ -1,8 +1,25 @@
 {
- "scene": "train", "mood": "night_train", "seed": 21,
+ "scene": "train",
+ "mood": "night_train",
+ "seed": 21,
  "story": "A small fox takes the night train around the lake. Its raincoat still hangs to dry, the tea is hot, and it will not go to bed before the lights on the other side have passed.",
  "title": "the last train around the lake.. 1 hour of night train, rain and quiet music",
- "description": "The raincoat is still wet, the tea is hot, and the lights on the far shore go by slowly. The little fox should have been in bed an hour ago, but there is always one more village to look at.\n\nOne hour in a small sleeping compartment: rain on the window, wheels on the rails and quiet music that does not repeat. For sleeping, reading, studying or just looking out.",
- "hashtags": ["#ambience", "#nighttrain", "#rainsounds"],
- "tags": ["night train ambience", "train ambience", "rain on window", "sleep ambience", "study ambience", "low poly", "cozy ambience", "calm music", "sleeping compartment"]
+ "description": "The raincoat is still wet and the tea is too hot to drink. The fox should have been in bed an hour ago, but there is always one more village coming up across the lake.\n\nRain on the glass, wheels on the rails and slow music under it all. Good company for a late chapter, and it will still be going when you nod off.",
+ "hashtags": [
+  "#nighttrain",
+  "#rainsounds",
+  "#cozyambience"
+ ],
+ "tags": [
+  "night train ambience",
+  "train ambience",
+  "rain on window",
+  "sleep ambience",
+  "study ambience",
+  "low poly",
+  "cozy ambience",
+  "calm music",
+  "sleeping compartment"
+ ],
+ "written_after": "53193387679"
 }

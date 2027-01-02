@@ -1,8 +1,26 @@
 {
- "scene": "room", "mood": "hearth", "seed": 23,
+ "scene": "room",
+ "mood": "hearth",
+ "seed": 23,
  "story": "A small fox sleeps in the armchair while it snows outside. The record is still turning and the tea is still warm: somebody was just here.",
- "title": "somebody kept the fire going.. 1 hour of winter cabin, snow and quiet music",
- "description": "It is snowing again, the stove is warm and the record is still turning. The little fox fell asleep in the armchair before the tea was finished, and nobody has the heart to wake it.\n\nOne hour in a small log cabin: a crackling fire, wind outside and quiet music that does not repeat. For sleeping, reading, studying or just sitting still.",
- "hashtags": ["#ambience", "#wintercabin", "#fireplacesounds"],
- "tags": ["winter cabin ambience", "fireplace ambience", "snow ambience", "sleep ambience", "study ambience", "low poly", "cozy ambience", "calm music", "crackling fire"]
+ "title": "snowed in at the cabin.. 1 hour of crackling fire, a little wind and quiet music",
+ "description": "It has been snowing since the afternoon and nobody is going anywhere. The record is still turning, there is tea on the table, and the fox has taken the good chair.\n\nThe stove crackles, the wind stays outside, and the music never starts over. Leave it on while you read, or let it run until you fall asleep.",
+ "hashtags": [
+  "#cozyambience",
+  "#wintercabin",
+  "#cracklingfire",
+  "#sleep"
+ ],
+ "tags": [
+  "winter cabin ambience",
+  "fireplace ambience",
+  "snow ambience",
+  "sleep ambience",
+  "study ambience",
+  "low poly",
+  "cozy ambience",
+  "calm music",
+  "crackling fire"
+ ],
+ "written_after": ""
 }

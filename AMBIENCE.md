@@ -92,9 +92,7 @@ Look at **every** picture at full size, and at cut-outs of each corner, before y
 The `film` step joins the pieces, composes the music, mixes, and checks length, every loop join, sound and picture together, clicks, gaps and repeats in the music. `film.mp4.check.json` must say `"ok": true`, and `repeat.json` must show no repeats. A film that fails is never sent.
 
 ## 6. Title, description, slot
-- Title: lower case, one calm picture, two dots, then what it is. Example: `the last train around the lake.. 1 hour of night train, rain and quiet music`. At most 100 letters. New words every time.
-- Description: two or three sentences of the small story, then what one hears and what it is for. No credits or sources paragraph, and nothing about how the scene or music was made (owner 2027-01-02). True statements only. Never "no AI", "human made" or anything like it.
-- 2 to 5 hashtags.
+Read `ambience/TITLES.md` and follow it. Write the title and description **only after the film passed**, while looking at its final pictures, with its sounds and music mood open. Then set `"written_after": "RUN"` (the film's run number) in `videos/SLUG.json`; the upload step refuses without it. Run `python3 ambience/upload.py text SLUG`, then let a fresh agent check the text as TITLES.md describes.
 - Sending is the step `send RUN SLUG` (RUN = the run with the film). With `upload.json` on `no` it refuses and sends nothing. Once the owner allows it, the video waits for the next free **Friday 17:00 Copenhagen**, one a week; the step picks the day itself. Use this step only when `upload.json` does not say `no`.
 
 ## 7. Finish
