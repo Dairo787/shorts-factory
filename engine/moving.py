@@ -2,7 +2,7 @@
 One big orange sofa carries the story: full, too heavy alone, easy with two.
 World: the camera looks towards +Y, so yaw DOWN = facing the camera. Vehicles point to +X unless turned."""
 from porchlight import act, hand, UP, DOWN
-from brothers import half, pt, key_light, fill_light
+from brothers import half, pt, key_light, fill_light, roll
 from town import *
 
 LEN = [('s01t', 75), ('s01b', 75), ('s02', 60), ('s02b', 60), ('s03', 45), ('s04', 90), ('s05', 75), ('s06', 75), ('s07', 90), ('s08', 75), ('s09', 120), ('s10', 75), ('s11', 120), ('s12', 120)]
@@ -164,7 +164,7 @@ def s02b(n):   # close: Leo sees the cup and turns away
     cupz = lambda f: V((track([(0, .02), (12, -.01), (28, -.01), (52, .24)], f), track([(0, -.16), (28, -.16), (52, -.22)], f), track([(0, 1.24), (12, 1.34), (30, 1.34), (52, .98)], f)))
     act(sam, n, lambda f: stand(.42, .0, 0, math.pi + .15, lean=track([(8, .06), (34, .02), (52, -.02)], f), head=(track([(0, -.05), (30, .0), (52, .42)], f), 0, 0), round=track([(30, 0), (52, .2)], f), hands={'R': (*(cupz(f)), 1)}, elbow={'R': .4}), L, k=2.6)
     held(cup('e9e2d0'), sam, 'R', n, (-.02, -.03, .06))
-    for i, x, y in ((0, -.85, 1.05), (1, .15, 1.2), (2, 1.0, 1.0)):
+    for i, x, y in ((0, -1.05, 1.5), (2, 1.15, 1.4)):
         g = who(f'g{i}'); act(g, n, lambda f, x=x, y=y, i=i: stand(x, y, 0, DOWN + .3 * i - .3, sway=.04 * math.sin(f * .3 + i), head=(-.1, 0, 0), hands={'R': (x - .3, y - .2, 1.7 + .08 * math.sin(f * .35 + i))}), L, k=2.0)
         held(cup(), g, 'R', n)
     key_light((-2.0, -3.0, 2.6), 70); fill_light((2.6, -2.4, 2.0), 40)
@@ -204,10 +204,10 @@ def cobbles(seed=2, wet=False):
 
 
 def morning(wet=False, seed=31):
-    street(sky=(.16, .20, .30) if not wet else (.055, .075, .13), low=(.42, .30, .24) if not wet else (.10, .11, .15), back=5.2, lamps=((-2.9, 2.5),), seed=seed, wet=wet, lit=.18); cobbles(2, wet)
+    street(sky=(.45, .55, .75) if not wet else (.12, .16, .26), low=(.90, .66, .50) if not wet else (.22, .25, .33), back=5.2, lamps=((-2.9, 2.5),), seed=seed, wet=wet, lit=.18); cobbles(2, wet)
 
 
-def street_cam(n, x=0.0): camera([(0, (x, -9.6, 3.1), (x, .1, 1.30), 52), (n, (x, -9.1, 2.95), (x, .1, 1.28), 52)], n, 4)
+def street_cam(n, x=0.0): camera([(0, (x, -9.6, 2.7), (x, .1, 1.18), 59), (n, (x, -9.1, 2.6), (x, .1, 1.17), 59)], n, 4)
 
 
 def s05(n):   # 7 AM: dragging it out alone, and it catches on the kerb
@@ -218,8 +218,8 @@ def s05(n):   # 7 AM: dragging it out alone, and it catches on the kerb
     end = lambda f, q: (-.66 + go(f), -.18 + q, .62 + tip(f) * 1.5)
     act(leo, n, lambda f: stand(-1.18 + go(f), -.18, 0, 0, wide=.10, ahead=.26, hip=.16, lean=.40 - .22 * track([(46, 0), (58, 1)], f), round=.2, head=(.15 - .3 * track([(46, 0), (58, 1)], f), -.25, 0), hands={'L': (*end(f, .26), 1), 'R': (*end(f, -.26), 1)}, elbow={'L': .5, 'R': .5}), L, k=2.5)
     for x, y, s, a in ((-1.5, 2.2, 1.1, .2), (-.9, 2.3, .9, -.3), (1.55, 2.25, 1.2, .35)): carton((x, y, .14 if y > 2.6 else 0), s, a)
-    key_light((-3.4, -3.6, 3.0), 260, (1, .74, .48)); fill_light((3.6, -3.0, 2.4), 110)
-    street_cam(n); finish(.35, .3)
+    carton((1.25, -1.75, 0), .8, .5); key_light((-3.4, -3.6, 3.0), 380, (1, .76, .52)); fill_light((3.6, -3.0, 2.4), 200)
+    street_cam(n); finish(.35, .45)
 
 
 def s06(n):   # 8 AM, rain: two guests see him and walk faster
@@ -230,7 +230,7 @@ def s06(n):   # 8 AM, rain: two guests see him and walk faster
         w = Walk([(2.6 + dx, .85 + dy), (-1.6 + dx, .85 + dy)], [(-12, 0), (34, 1.25), (n + 2, 3.6)], .38)
         act(p, n, lambda f, w=w: {**w(f), 'head': (.08, track([(20, 0), (34, .85), (44, .85), (54, -.2)], f), 0), 'hands': {'L': (*pt(*w(f)['pos'][:2], w(f)['yaw'], .22, .06, 1.22), 1)} if p is a else {}}, L, k=2.0)
     held(umbrella(), a, 'L', n, (.10, .02, -.02))
-    rain(n, (-4, 4), 2600)
+    rain(n, (-4, 4), 2600); carton((-1.5, -1.6, 0), .75, -.4)
     key_light((-3.4, -3.6, 3.0), 170, (.80, .86, 1)); fill_light((3.6, -3.0, 2.4), 90); lamp('warmshop', (2.6, 2.4, 2.0), 90, (1, .62, .28), .4)
     street_cam(n); finish(.35, .3)
 
@@ -306,7 +306,7 @@ def swing(h, fn, n):
     for f in range(0, n + 2): h.rotation_euler[2] = 1.75 * fn(f); h.keyframe_insert('rotation_euler', frame=f)
 
 
-def door_cam(n): camera([(0, (.1, -8.8, 2.9), (0, .6, 1.45), 56), (n, (.1, -8.3, 2.75), (0, .6, 1.42), 56)], n, 4)
+def door_cam(n): camera([(0, (.1, -8.8, 2.75), (0, .6, 1.42), 68), (n, (.1, -8.3, 2.65), (0, .6, 1.40), 68)], n, 4)
 
 
 def door_lights(): key_light((-3.4, -3.6, 3.0), 200, (1, .76, .52)); fill_light((3.6, -3.0, 2.4), 100)
@@ -322,16 +322,20 @@ def s10(n):   # a year later, Sam is about to ask for help
 
 def s11(n):   # Leo is already there, with two cups
     swing(doorway(lambda f: 1), lambda f: 1, n); leo, sam = who('leo'), who('sam'); L = V((-2.4, -2.4, 2.6))
-    up = lambda f: track([(34, 0), (62, 1)], f)
+    up = lambda f: track([(34, 0), (58, 1)], f); turn = lambda f: track([(52, 0), (74, 1)], f); meet = V((.17, .72, 1.34))
     def lp(f):
         a = sit(-.18, .56, DOWN + .15, 1.76, seat=.40, floor=.20, fwd=.40, lean=.14, head=(track([(16, .1), (30, -.3)], f), track([(14, 0), (28, -.9), (40, -.4)], f), 0))
-        b = stand(-.18, .26, .20, DOWN + .15, wide=.10, lean=.0, head=(-.05, -.25, 0)); k = up(f); mixv = lambda p, q: tuple(x + (y - x) * k for x, y in zip(p, q))
-        P = dict(a); P['pos'] = mixv(a['pos'], b['pos']); P['feet'] = {s: mixv(a['feet'][s], b['feet'][s]) for s in 'LR'}; P['lean'] = a['lean'] + (b['lean'] - a['lean']) * k + .55 * math.sin(math.pi * k); P['hip'] = .012 * k; P['head'] = mixv(a['head'], b['head'])
-        P['hands'] = {'R': mixv((-.50, .22, .92), (-.55, -.05, 1.38)), 'L': mixv((.14, .22, .92), (.16, -.08, 1.34))}; P['elbow'] = {'L': .5, 'R': .5}; return P
+        yaw = DOWN + .15 + (.75 - DOWN - .15) * turn(f); b = stand(-.22, .26, .20, yaw, wide=.10, head=(-.08, 0, 0)); k = up(f); mixv = lambda p, q: tuple(x + (y - x) * k for x, y in zip(p, q))
+        P = dict(a); P['pos'] = mixv(a['pos'], b['pos']); P['yaw'] = a['yaw'] + (yaw - a['yaw']) * k; P['feet'] = {s: mixv(a['feet'][s], b['feet'][s]) for s in 'LR'}
+        P['lean'] = a['lean'] * (1 - k) + .55 * math.sin(math.pi * k) + .06 * turn(f); P['hip'] = .012 * k; P['head'] = mixv(a['head'], b['head'])
+        give = V((-.50, .22, .92)).lerp(meet + V((-.07, -.02, 0)), k); own = V((.14, .22, .92)).lerp(V((-.52, .50, 1.22)), k)
+        P['hands'] = {'R': tuple(give.lerp(meet + V((-.06, -.02, 0)), turn(f))), 'L': tuple(own)}; P['elbow'] = {'L': .5, 'R': .5}; return P
     act(leo, n, lp, L, k=2.6)
-    held(cup('e9e2d0'), leo, 'L', n, (0, -.04, .05)); held(cup(), leo, 'R', n, (0, -.04, .05))
-    act(sam, n, lambda f: stand(.28, 1.22, .40, DOWN - .2, head=(track([(10, .4), (24, .18), (60, .05)], f), track([(20, 0), (40, -.4)], f), 0), hands={'R': track([(36, (.14, .90, 1.38, 1)), (58, (.46, 1.10, .92, 1))], f)}, elbow={'R': .5}), L, k=2.4)
-    follow(phone3(1.5), lambda f: V(sam.log['hands'][f][1]) + V((0, -.05, .06)), n, lambda f: math.pi)
+    taken = lambda f: ease((f - 82) / 12); sh = lambda f: V((.46, 1.10, .95)).lerp(meet + V((.06, .02, 0)), track([(60, 0), (80, 1)], f))
+    act(sam, n, lambda f: stand(.42, 1.22, .40, DOWN - .2 - .45 * track([(50, 0), (74, 1)], f), head=(track([(10, .4), (24, .18), (60, .15)], f), track([(20, 0), (40, -.4)], f), 0), hands={'R': (*sh(f), 1), 'L': (.66, 1.12, 1.16)}, elbow={'R': .5, 'L': .4}), L, k=2.4)
+    held(cup(), leo, 'L', n, (0, -.04, .05))
+    follow(cup('e9e2d0'), lambda f: V(leo.log['hands'][f][1]).lerp(V(sam.log['hands'][f][1]), taken(f)) + V((0, -.04, .05)), n)
+    follow(phone3(1.5), lambda f: V(sam.log['hands'][f][0]) + V((0, -.05, .06)), n, lambda f: math.pi)
     door_lights(); door_cam(n); finish(.4, .3)
 
 
@@ -344,5 +348,5 @@ def s12(n):   # and they carry it together
         act(p, n, lambda f, w=w, at=at: {**w(f), 'lean': -.04, 'head': (-.05, -.35 if p is sam else .35, 0), 'hands': {k: (*(at(f) + V((-math.sin(w(f)['yaw']), math.cos(w(f)['yaw']), 0)) * q + V((0, 0, -.08))), 1) for k, q in (('L', .22), ('R', -.22))}, 'elbow': {'L': .7, 'R': .7}}, L, k=2.6)
         g = carton((0, 0, 0), .78); follow(g, lambda f, at=at: at(f) + V((0, 0, -.14)), n, lambda f, w=w: w(f)['yaw'] + math.pi / 2)
     for x, y, s, a in ((-1.6, 2.2, 1.1, .2), (-1.0, 2.35, .8, -.3)): carton((x, y, 0), s, a)
-    lamp('sunup', (3.6, 3.6, 3.4), 300, (1, .62, .30), .6); key_light((-3.4, -3.6, 3.0), 250, (1, .74, .48)); fill_light((3.6, -3.0, 2.4), 100)
-    camera([(0, (-.1, -9.4, 3.0), (-.1, 0, 1.35), 52), (n, (-.1, -9.9, 3.15), (0, 0, 1.40), 52)], n, 4); finish(.45, .35)
+    lamp('sunup', (1.6, -.4, 3.6), 220, (1, .62, .30), .4); key_light((-3.4, -3.6, 3.0), 460, (1, .74, .48)); fill_light((3.6, -3.0, 2.4), 200); carton((1.2, -1.7, 0), .8, .4)
+    camera([(0, (-.1, -9.4, 2.6), (-.1, 0, 1.22), 58), (n, (-.1, -9.9, 2.75), (0, 0, 1.28), 58)], n, 4); finish(.45, .45)
