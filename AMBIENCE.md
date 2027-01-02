@@ -93,7 +93,7 @@ The `film` step joins the pieces, composes the music, mixes, and checks length, 
 
 ## 6. Title, description, slot
 - Title: lower case, one calm picture, two dots, then what it is. Example: `the last train around the lake.. 1 hour of night train, rain and quiet music`. At most 100 letters. New words every time.
-- Description: two or three sentences of the small story, then what one hears and what it is for, then the sources (instruments VCSL and VSCO 2 CE, field recordings from freesound.org, all CC0). True statements only. Never "no AI", "human made" or anything like it.
+- Description: two or three sentences of the small story, then what one hears and what it is for. No credits or sources paragraph, and nothing about how the scene or music was made (owner 2027-01-02). True statements only. Never "no AI", "human made" or anything like it.
 - 2 to 5 hashtags.
 - Sending is the step `send RUN SLUG` (RUN = the run with the film). With `upload.json` on `no` it refuses and sends nothing. Once the owner allows it, the video waits for the next free **Friday 17:00 Copenhagen**, one a week; the step picks the day itself. Use this step only when `upload.json` does not say `no`.
 
