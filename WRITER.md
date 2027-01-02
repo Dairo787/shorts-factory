@@ -35,6 +35,8 @@ One line with one of these ids. Pick the one that fits the story best; the two s
 - `two-faced` (has a beat drop, see below), `solace` (slowed, starts quiet and builds), `good-man` (a good man with a broken heart), `solitude`, `insonamia`, `ominous`, `luki`, `wealth`.
 The song replaces the sound effects. Commit `song.txt` with the story folder.
 
+**A song is never looped** (owner 2027-01-02). Song lengths in seconds: `solitude` 28, `insonamia` 40, `wealth` 40, `discipline` 45, `ominous` 47, `solace` 57, `luki` 61, `good-man` 67, `two-faced` 356 (counted from where it starts). Pick a song at least as long as the video. A video whose song is too short is not released; the owner gets an issue and finds a longer version.
+
 **Two Faced** (owner 2026-12-26): use it when the story has a clear turn where the figure gets serious: starts working, or does something that signals success. Add a second line `drop: S`, the second of that exact moment, read from your `timeline.js`. The beat drop lands there. Waiting is fine, the drop follows the story: any time from 3 s up to 25 s at most (owner 2026-12-26), and at least 4 s before the end. Build the story so the turn happens by then.
 
 ## Check before pushing (mandatory)

@@ -8,6 +8,8 @@ Songs: the private Dairo787/shorts-factory-assets, songs/<wirefocus|glow-of-weal
 The writer chooses in <video folder>/song.txt: line 1 the song id. For two-faced, where the beat drop lands:
 WireFocus "line: N" (the script line, spoken 3 to 10 s in), Glow of Wealth "drop: S" (seconds, when the figure gets serious).
 Without song.txt the song is picked from the slug.
+A song is never looped (owner 2027-01-02): if it ends before the video does, no song is added, exit code 3, and render.yml
+leaves that video out and tells the owner, who finds a longer version.
 WireFocus: the song plays under the voice (2 LU below it after the drop, otherwise 3). Glow of Wealth (no voice): the song
 replaces the sound at -14 LUFS. Songs play from their start, except two-faced, which starts so that the drop hits on time.
 A Glow story that names two-faced without a usable drop time gets another song and a warning.
@@ -54,13 +56,25 @@ def ff(*a):
     return r.stderr
 
 
-def lufs(path, start=0, length=None, loop=False):
-    args = (['-stream_loop', '-1'] if loop else []) + ['-ss', start] + (['-t', length] if length else [])
+def lufs(path, start=0, length=None):
+    args = ['-ss', start] + (['-t', length] if length else [])
     return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', ff(*args, '-i', path, '-vn', '-af', 'ebur128', '-f', 'null', '-'))[-1])
 
 
 def duration(path):
     return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(path)]))
+
+
+def covers(song_s, start, video_s):
+    """Does the song, played from start, last as long as the video?"""
+    return song_s - start >= video_s - 0.05
+
+
+def need(name, song, start, dur):
+    have = duration(song) - start
+    if covers(duration(song), start, dur): return
+    print(f'::error::song too short: {name} gives {have:.1f} s, the video is {dur:.1f} s. The owner has to find a longer version.')
+    sys.exit(3)
 
 
 def add(style, slug, video, songs_dir):
@@ -87,7 +101,7 @@ def add(style, slug, video, songs_dir):
             start, gain = round(DROP[name] - moment, 2), voice - 2 - lufs(song, DROP[name], 20)
             print(f'{slug}: {name}, beat drop at {moment:.1f} s')
         else:
-            gain = voice - 3 - lufs(song, 0, dur, loop=True)
+            gain = voice - 3 - lufs(song, 0, dur)
         graph = (f'[1:a]volume={gain:.1f}dB,afade=t=in:d=0.3,afade=t=out:st={dur - 1.5:.2f}:d=1.5[m];'
                  '[0:a][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89:level=0[a]')
     else:
@@ -95,9 +109,10 @@ def add(style, slug, video, songs_dir):
             start, gain = round(DROP[name] - drop, 2), -14 - lufs(song, DROP[name], 20)
             print(f'{slug}: {name}, beat drop at {drop:.1f} s')
         else:
-            gain = -14 - lufs(song, 0, dur, loop=True)
+            gain = -14 - lufs(song, 0, dur)
         graph = f'[1:a]volume={gain:.1f}dB,alimiter=limit=0.89:level=0,afade=t=out:st={dur - 0.8:.2f}:d=0.8[a]'
-    ff('-i', video, '-stream_loop', '-1', '-ss', start, '-i', song, '-filter_complex', graph, '-map', '0:v', '-map', '[a]',
+    need(name, song, start, dur)
+    ff('-i', video, '-ss', start, '-i', song, '-filter_complex', graph, '-map', '0:v', '-map', '[a]',
        '-map_metadata', '-1', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', f'{dur:.3f}',
        '-movflags', '+faststart', out)
     os.replace(out, video)
@@ -116,6 +131,7 @@ def selftest():
     assert drop_moment([0, 3.9, 7.9], 1) == 7.9 and drop_moment([0, 12]) == 6.0
     try: pick('nope', 'x', songs); raise AssertionError('unknown song must fail')
     except SystemExit: pass
+    assert covers(69.2, 0, 59.3) and not covers(34.0, 0, 45.4) and not covers(356.8, 320, 45)
     print('selftest ok')
 
 

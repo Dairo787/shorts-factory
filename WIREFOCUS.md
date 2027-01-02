@@ -49,6 +49,8 @@ Line 1 is one of these ids. Pick the one that fits the script best and vary betw
 - `meaningful-love`: instrumental.
 - `d34th`: hoodtrap.
 
+**A song is never looped** (owner 2027-01-02). Song lengths: `two-faced` 356 s, `d34th` 69 s, `meaningful-love` 49 s. Pick a song at least as long as the video. A video whose song is too short is not released; the owner gets an issue and finds a longer version.
+
 ## Check before pushing (mandatory)
 1. Setup: `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install`. Use Google Chrome if present (`export CHROME_PATH=$(which google-chrome || which chromium || which chromium-browser)`), otherwise `npx playwright install chromium` and leave `CHROME_PATH` unset. Install `ffmpeg` if it is missing.
 2. Stand-in narration (no API call, the real voice is made on GitHub): `python3 agents/narrate.py estimate wirefocus/<slug>`, then `python3 glow-figure/build.py wirefocus/<slug>`. It prints the length: there is no target (the story decides, `wirefocus.md` section 7), but keep it under about 170 s so the real read stays under the 180 s Shorts ceiling.
