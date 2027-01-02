@@ -1501,3 +1501,21 @@
 {"at": "2027-01-01T15:30:09+00:00", "agent": "topic-intelligence", "action": "caption", "channel": "kurzgesagt", "message": "caption saved for rocks-that-float.mp4: \"A rock full of holes can float for over a year.\"", "usd": 0.00085}
 {"at": "2027-01-01T15:07:36+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0034 \"Why Your Nose Catches Smells So Fast\" -> reserved", "topic": "stick-figure-0034"}
 {"at": "2027-01-01T15:30:19+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0034 \"Why Your Nose Catches Smells So Fast\" -> unused", "topic": "stick-figure-0034"}
+{"at": "2027-01-02T03:02:28+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0133 \"The Night Market Choice\" -> reserved", "topic": "dan-koe-0133"}
+{"at": "2027-01-02T03:02:31+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0133 \"The Night Market Choice\" -> rejected", "topic": "dan-koe-0133"}
+{"at": "2027-01-02T03:03:24+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0134 \"The Stairwell Carry\" -> reserved", "topic": "dan-koe-0134"}
+{"at": "2027-01-02T03:03:24+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0135 \"The Small Raise Choice\" -> reserved", "topic": "dan-koe-0135"}
+{"at": "2027-01-02T03:03:24+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0135 \"The Small Raise Choice\" -> rejected", "topic": "dan-koe-0135"}
+{"at": "2027-01-02T03:03:25+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0136 \"The Rainy Walk Home\" -> reserved", "topic": "dan-koe-0136"}
+{"at": "2027-01-02T03:03:25+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0136 \"The Rainy Walk Home\" -> rejected", "topic": "dan-koe-0136"}
+{"at": "2027-01-02T03:03:25+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0137 \"The Inventory Night\" -> reserved", "topic": "dan-koe-0137"}
+{"at": "2027-01-02T03:03:25+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0137 \"The Inventory Night\" -> rejected", "topic": "dan-koe-0137"}
+{"at": "2027-01-02T03:03:25+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0138 \"The Unopened Statement\" -> reserved", "topic": "dan-koe-0138"}
+{"at": "2027-01-02T03:03:25+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0138 \"The Unopened Statement\" -> rejected", "topic": "dan-koe-0138"}
+{"at": "2027-01-02T03:03:25+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0139 \"The Tool You Rent\" -> reserved", "topic": "dan-koe-0139"}
+{"at": "2027-01-02T03:03:25+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0139 \"The Tool You Rent\" -> rejected", "topic": "dan-koe-0139"}
+{"at": "2027-01-02T03:03:25+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0140 \"The Long Way to Richer\" -> reserved", "topic": "dan-koe-0140"}
+{"at": "2027-01-02T03:04:03+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0140 \"The Long Way to Richer\" -> unused", "topic": "dan-koe-0140"}
+{"at": "2027-01-02T03:04:03+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0141 \"The Pocket Change Plan\" -> reserved", "topic": "dan-koe-0141"}
+{"at": "2027-01-02T03:22:49+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0134 \"The Stairwell Carry\" -> in_production", "topic": "dan-koe-0134"}
+{"at": "2027-01-02T03:22:49+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0141 \"The Pocket Change Plan\" -> in_production", "topic": "dan-koe-0141"}

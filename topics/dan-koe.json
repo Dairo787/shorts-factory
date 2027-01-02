@@ -4227,7 +4227,7 @@
    "idea": "At a glowing night market, one character spends on flashy extras, while another buys only the one tool that can earn more later. The payoff is a purchase that becomes a job, a skill, or a return instead of a momentary thrill.",
    "hook": "A night market stall glows gold beside cold, tempting trinkets.",
    "subarea": "value-based spending",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -4240,6 +4240,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-02T03:02:28+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-02T03:02:31+00:00",
+     "status": "rejected",
+     "note": "too close to the-toolbox (tool vs status buy) and past-the-glass (two people passing tempting stalls)"
     }
    ]
   },
@@ -4249,7 +4259,7 @@
    "idea": "A character keeps carrying heavy boxes up a stairwell alone while refusing help or a dolly, slowing every trip and increasing the strain. When they finally use the right tool, the work becomes lighter, faster, and more profitable, showing the value of working smarter.",
    "hook": "A dark stairwell with one heavy box on the first step.",
    "subarea": "efficiency and labor",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -4262,6 +4272,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-02T03:03:24+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-02T03:22:49+00:00",
+     "status": "in_production",
+     "note": "story carry-smarter"
     }
    ]
   },
@@ -4271,7 +4291,7 @@
    "idea": "When income rises, one character immediately upgrades everything, while another keeps the same life and lets the gap fill with savings and investments. The final image shows the second character’s money glowing quietly in the background while the first is trapped in bigger bills.",
    "hook": "A paycheck slips into two paths at a crossing table.",
    "subarea": "income growth and restraint",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -4284,6 +4304,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-02T03:03:24+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-02T03:03:24+00:00",
+     "status": "rejected",
+     "note": "too close to the-raise-trap (raise spent on upgrades vs kept)"
     }
    ]
   },
@@ -4293,7 +4323,7 @@
    "idea": "Two figures leave work as rain starts falling; one spends extra on quick comfort every time weather or mood changes, while the other keeps a simple umbrella and a steady plan. The payoff shows that readiness beats constant reaction and preserves money for real needs.",
    "hook": "Rain begins over a streetlamp as one figure reaches for a costly shelter.",
    "subarea": "preparedness and impulsive spending",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -4306,6 +4336,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-02T03:03:25+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-02T03:03:25+00:00",
+     "status": "rejected",
+     "note": "too close to the-umbrella and the-walk-home (umbrella vs paying for comfort on the way home)"
     }
    ]
   },
@@ -4315,7 +4355,7 @@
    "idea": "A small seller counts boxes after dark, finding hidden stock, missing items, and dead weight that has been quietly draining the business. By the end, the shelves are labeled, the waste is gone, and the store looks ready to earn instead of merely exist.",
    "hook": "A dim stockroom lights up as boxes are counted one by one.",
    "subarea": "small business operations",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -4328,6 +4368,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-02T03:03:25+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-02T03:03:25+00:00",
+     "status": "rejected",
+     "note": "too close to count-what-sells (night stock count finds dead stock) and a-place-for-it (labelled shelves)"
     }
    ]
   },
@@ -4337,7 +4387,7 @@
    "idea": "A bank statement sits unopened on a table while shadows creep around the room, and each ignored day makes the pile of problems thicker. When the character finally opens it, the numbers become visible and manageable, turning fear into action.",
    "hook": "A sealed bank statement waits under a shaking lamp.",
    "subarea": "financial awareness and avoidance",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -4350,6 +4400,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-02T03:03:25+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-02T03:03:25+00:00",
+     "status": "rejected",
+     "note": "too close to pay-it-small (ignored envelope, shadow seeps into the room until it is opened)"
     }
    ]
   },
@@ -4359,7 +4419,7 @@
    "idea": "One character keeps renting what they need over and over, while another buys the right tool once and uses it repeatedly for work and repairs. The payoff is a clear lesson in ownership creating lasting value, while repeat rental drains cash without leaving anything behind.",
    "hook": "A rented tool tag swings from a glowing handle.",
    "subarea": "assets versus recurring costs",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -4372,6 +4432,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-02T03:03:25+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-02T03:03:25+00:00",
+     "status": "rejected",
+     "note": "too close to the-toolbox (owning the right tools pays back) and its two-people shape was used in the previous run"
     }
    ]
   },
@@ -4394,6 +4464,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-02T03:03:25+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-02T03:04:03+00:00",
+     "status": "unused",
+     "note": "returned, not made: too close to the-shortcut / the-walk-home / the-night-switch, but the run's 6-rejection cap was reached"
     }
    ]
   },
@@ -4403,7 +4483,7 @@
    "idea": "Every day, a character drops loose change into a small container and ignores it, while a second character treats spare change as the start of a real plan. The payoff is a surprisingly visible pile of gold that proves small amounts become meaningful when they are never wasted.",
    "hook": "Coins fall from a hand into a tiny container on a table.",
    "subarea": "micro-saving habits",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -4416,6 +4496,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-02T03:04:03+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-02T03:22:49+00:00",
+     "status": "in_production",
+     "note": "story loose-change"
     }
    ]
   },
