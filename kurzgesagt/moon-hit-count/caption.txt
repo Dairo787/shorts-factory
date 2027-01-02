@@ -1,0 +1,19 @@
+One researcher counted the Moon's craters by hand. The Moon keeps adding more.
+
+Sources:
+Robbins, S. J. (2019), "A New Global Database of Lunar Impact Craters >1-2 km: 1", Journal of Geophysical Research: Planets 124(4), 871-892 (over 2 million craters; 1.3 million at least 1 km wide; traced by hand): https://doi.org/10.1029/2018JE005592
+USGS Astrogeology, "Moon Crater Database v1 Robbins" (about 1.3 million craters; rims manually traced): https://astrogeology.usgs.gov/search/map/moon_crater_database_v1_robbins
+NASA Space Place, "Why Does the Moon Have Craters?" (Earth is a bigger target; about 180 known craters on Earth; erosion and tectonics erase them; no atmosphere or tectonics on the Moon; lava covered early craters; footsteps still there): https://spaceplace.nasa.gov/craters/en/
+Smithsonian National Air and Space Museum, "Where Are All the Impact Craters on Earth?" (2025; about 190 confirmed craters on Earth, over 2 million on the Moon): https://airandspace.si.edu/stories/editorial/where-are-all-impact-craters-earth
+NASA Science, "Lunar Craters" (erosion and plate tectonics erase Earth's craters): https://science.nasa.gov/moon/lunar-craters/
+LROC, "Ghost crater in Mare Imbrium" (lava fills in and covers older craters): https://lroc.im-ldi.com/posts/608
+NASA SVS, "New LRO Images Offer Sharper Views of Apollo 12, 14, and 17 Sites" (2011; astronauts' paths visible from orbit): https://science.nasa.gov/svs/new-lro-images-offer-sharper-views-of-apollo-12-14-and-17-sites
+NASA SVS, "March 17, 2013 Lunar Impact Forms a New Crater" (flash seen on the night side; 30-40 cm rock; 18 m crater found months later): https://science.nasa.gov/svs/march-17-2013-lunar-impact-forms-a-new-crater
+LROC, "17 March 2013 Event: Before/After" (new 18 m crater): https://lroc.im-ldi.com/featured_sites/view_site/40
+Speyerer, E. J. et al. (2016), "Quantifying crater production and regolith overturn on the Moon with temporal imaging", Nature 538, 215-218 (222 new craters in before-and-after images; top 2 cm churned in about 81,000 years, the authors' estimate): https://doi.org/10.1038/nature19829
+NASA, "LRO lunar cratering" release (2016; over 47,000 faint splotches, many likely from thrown-out material): https://www.nasa.gov/press-release/goddard/2016/lro-lunar-cratering
+Arizona State University News (2016; 222 new craters over about seven years): https://news.asu.edu/20161012-asu-scientists-discover-moon-getting-hit-more-often
+NASA Science, "Moon Facts" (the Moon is less than a third of Earth's width): https://science.nasa.gov/moon/facts/
+About 7 years of photos: LRO reached lunar orbit in June 2009 and the study appeared in October 2016 (about 7.3 years).
+New craters, dozens a year: 222 new craters in about 7 years is about 30 a year, in the photographed patches only, so the whole Moon gets at least that many.
+Decades later: the Apollo walks (1969-1972) were photographed from orbit in 2011, 39 to 42 years later.
