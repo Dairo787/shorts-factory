@@ -10,7 +10,7 @@ TEXT = {'s01': [LINE('s01', .045, 84, [('PARTY: ', 0), ('40', 1), (' CAME', 0)])
         's02': TAGS('s02'),
         's03': [MSG('s03', 10, 'Who can help\nme move?', .5, .17)],
         's04': [MSG('s04', 8, 'Busy!', .40, .36), MSG('s04', 22, 'Sick!', .58, .47), MSG('s04', 36, 'Next time!', .42, .58), MSG('s04', 62, 'Sam is typing . . .', .52, .69, 48)],
-        's07': [MSG('s07', 58, 'Who can help\nme move?', .40, .27, 54)],
+        's07': [MSG('s07', 58, 'LEO: Who can\nhelp me move?', .40, .27, 54)],
         's05': [LINE('s05', .09, 92, [('7 AM', 1)])], 's06': [LINE('s06', .09, 92, [('8 AM', 1)])],
         's09': [LINE('s09', .08, 74, [('40', 1), (' CAME TO THE PARTY.', 0)], [('1', 1), (' CAME TO HELP.', 0)], a=50, gap=20)],
         's10': [LINE('s10', .09, 84, [('ONE YEAR LATER', 0)]), MSG('s10', 44, 'Who can help\nme move?', .50, .215), MSG('s10', 68, 'Busy!', .27, .33), MSG('s10', 82, 'Sick!', .73, .36)],
