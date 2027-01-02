@@ -47,7 +47,7 @@ def finish(L):
 ENC = ['-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '12', '-aq-mode', '3', '-x264-params', 'stitchable=1', '-pix_fmt', 'yuv420p', '-g', str(FPS * 8), '-keyint_min', str(FPS * 8), '-sc_threshold', '0', '-bf', '2', '-flags', '+cgop', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-video_track_timescale', str(FPS * 512)]
 def encode(fr, out, frame, procs=4):
     f = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', *ENC, out], stdin=subprocess.PIPE)
-    ahead = threading.Semaphore(96)      # the workers wait for the encoder, or finished frames fill the memory of a slow machine
+    ahead = threading.Semaphore(max(16, int(96 / K / K)))      # the workers wait for the encoder, or finished frames fill the memory of a slow machine
     def feed():
         for i in fr: ahead.acquire(); yield i
     with Pool(procs) as p:
