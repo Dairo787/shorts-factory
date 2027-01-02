@@ -416,9 +416,9 @@ def s11(n):   # Leo is already there; Sam lights up, comes down and holds out th
 
 def s12(n):   # and they carry it together
     morning(False, 41); L = V((-2.6, -2.6, 2.8)); place('van', lambda: bread_van(sign=False), (2.9, 1.55, 0), math.radians(30))
-    leo, sam = who('leo'), who('sam'); ang = .30; u = V((math.cos(ang), math.sin(ang), 0)); side = V((-u.y, u.x, 0)); c0 = V((-.72, -.50, 0))
-    walk = lambda q: Walk([tuple((c0 + u * (q * .95 - .8))[:2]), tuple((c0 + u * (q * .95 + .8))[:2])], [(-12, 0), (n + 12, 1.6)], .30)
-    ws, wl = walk(-1), walk(1); mid = lambda f: c0 + u * (ws.dist(f) - .8)
+    leo, sam = who('leo'), who('sam'); ang = .30; u = V((math.cos(ang), math.sin(ang), 0)); side = V((-u.y, u.x, 0)); c0 = V((-.40, -.50, 0))
+    walk = lambda q: Walk([tuple((c0 + u * (q * .95 - .5))[:2]), tuple((c0 + u * (q * .95 + .5))[:2])], [(-12, 0), (n + 12, 1.0)], .30)
+    ws, wl = walk(-1), walk(1); mid = lambda f: c0 + u * (ws.dist(f) - .5)
     for p, w, q in ((sam, ws, -1), (leo, wl, 1)):
         grip = lambda f, s_, q=q: (*(mid(f) + u * q * .66 + side * s_ * (-q) * .18 + V((0, 0, .94))), 1)
         def pose(f, w=w, q=q, grip=grip):
@@ -431,4 +431,4 @@ def s12(n):   # and they carry it together
     big.rotation_euler[2] = ang; follow(big, lambda f: mid(f) + V((0, 0, 1.02 + .012 * math.sin(f * .4))), n, lambda f: ang)
     for x, y, s, a in ((-1.6, 2.2, 1.1, .2), (-1.0, 2.35, .8, -.3)): carton((x, y, 0), s, a)
     lamp('sunup', (1.6, -.4, 3.6), 220, (1, .62, .30), .4); key_light((-3.4, -3.6, 3.0), 460, (1, .74, .48)); fill_light((3.6, -3.0, 2.4), 200); carton((1.2, -1.7, 0), .8, .4)
-    camera([(0, (-.2, -9.4, 2.6), (-.2, 0, 1.22), 56), (n, (-.1, -9.9, 2.75), (0, 0, 1.28), 56)], n, 4); finish(.45, .45)
+    camera([(0, (-.2, -9.4, 2.6), (-.2, 0, 1.22), 52), (n, (-.1, -9.9, 2.75), (0, 0, 1.28), 52)], n, 4); finish(.45, .45)
