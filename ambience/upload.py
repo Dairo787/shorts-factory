@@ -19,6 +19,7 @@ def slot(taken, now):
         d += timedelta(days=1)
 WORN = r"immers\w+|escape (in)?to|experience the|serenity|wash(es)? over|transports? you|step into a world|whisk\w*|nestled|tranquil\w*|\bhaven|oasis|tapestry|symphony|whether you|not just|\bcredits?\b|\bcc0\b|freesound|no ai\b|without ai|ai[- ]generated|hand-?made|human[- ]made|[\u2013\u2014!]"
 HEARD = [(r'fire\w*|crackl\w*|stove', 'fire'), (r'rain\w*|drizzle', 'rain|thunder'), (r'thunder\w*|storm\w*', 'thunder'), (r'waves?|ocean|sea', 'sea|harbour'), (r'trains?|rails', 'train'), (r'winds?', 'wind'), (r'bird\w*', 'birds'), (r'crickets?', 'crickets'), (r'stream|brook|river', 'stream'), (r'city', 'city')]      # word in the title: recording it needs
+LINE4K = 'For the best viewing experience, select 2160p (4K) in video quality settings.'      # owner 2027-01-02
 def sounds(scene):
     """The recordings of a scene, read from sound.py without loading its libraries."""
     for n in ast.parse((HERE / 'sound.py').read_text()).body:
@@ -30,6 +31,7 @@ def info(slug, root=HERE / 'videos', seconds=None, v=None, width=None):
     if not t or not d: sys.exit(f'{slug}: no title or description yet; write them when the film is finished (TITLES.md)')
     full = d + '\n\n' + ' '.join(tags)
     if width is not None and width < 3840 and re.search(r'\b4k\b', t + ' ' + full, re.I): sys.exit(f'{slug}: the text says 4K but the film is {width or "not known to be 4K"} wide (TITLES.md)')
+    if width and width >= 3840: full = d + '\n\n' + LINE4K + '\n\n' + ' '.join(tags)
     if v.get('test'): return v, t, full      # a private test; send() refuses to make it public
     old = [o for f in root.glob('*.json') if f.stem != slug and (o := json.loads(f.read_text())).get('title') and not o.get('test')]; runs = lambda x: {tuple(w[i:i + 5]) for w in [words(x)] for i in range(len(w) - 4)}; plain = t.removesuffix(' (4K)'); tail = plain.split('..')[-1].strip()
     m = re.search(r'(\d+) (hour|minute)s?\b', tail); long = int(m[1]) * (3600 if m[2] == 'hour' else 60) if m else 0; have = sounds(v['scene'])
@@ -151,6 +153,7 @@ def selftest(big=None):
     assert 'not written for this film' in refused(run='1', allowed='private', status='allowed') and 'the film has' in str(no(seconds=480))
     for k, x, why in (('title', 'The Last Train.. 1 hour of rain', 'lower case'), ('title', 'the last train, 1 hour of rain', 'two dots'), ('title', 'the last train.. rain and music', 'length'), ('title', 'the last train.. 1 hour of ocean waves', 'promises'), ('description', 'Immerse yourself in the rain. ' * 4, 'worn-out'), ('hashtags', ['#one'], 'hashtags')): assert why in no(v={**GOOD, k: x}), (k, x)
     assert 'says 4K' in no(v={**GOOD, 'title': GOOD['title'] + ' (4K)'}, width=1920) and not no(v={**GOOD, 'title': GOOD['title'] + ' (4K)'}, width=3840)
+    assert LINE4K in info('night-train', width=3840)[2] and LINE4K not in info('night-train', width=1920)[2]
     assert 'same words' in no(v={**GOOD, 'description': info(ready[-1])[0]['description']})
     if own: chk.unlink()
     print(f'upload selftest ok: {G["got"] / 1e6:.0f} MB arrived unchanged in {G["puts"]} requests, {mb:.0f} MB more memory')

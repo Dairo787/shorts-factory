@@ -27,7 +27,9 @@ Examples from the owner:
 ## 4K (owner, 2027-01-02: "If videos are 4k. Also mention that in title or description. But dont put 4k in every title.")
 - Say 4K only when the film is 4K **and YouTube already offers 2160p** for it. A 4K render alone is not enough. Never for a 1080p film.
 - The description carries it, in a natural sentence ("enjoy this cosy low-poly world in 4K"). A title may end with ` (4K)`, but not on every video. No big 4K label on the thumbnail.
-- Our upload key cannot edit text after the upload. So keep 4K out of `videos/SLUG.json`; once YouTube shows 2160p, add it in Studio, signed in as Poly Jitter.
+- The upload step adds this line to the description of every 4K film by itself: "For the best viewing experience, select 2160p (4K) in video quality settings." Keep it out of `videos/SLUG.json`, and never put it in a title.
+- A new upload is private or scheduled, so YouTube has time to make 2160p. Before the video is shared or promoted as 4K, check that 2160p is there. Do not delay publishing because YouTube does not pick 4K by itself for every viewer.
+- Our upload key cannot edit text after the upload. A `(4K)` in a title is added in Studio, signed in as Poly Jitter, once 2160p shows.
 - The upload step refuses "4K" when the film is narrower than 3840.
 
 ## Description
