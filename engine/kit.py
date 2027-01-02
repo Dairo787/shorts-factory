@@ -321,6 +321,9 @@ class Person:
             for i in range(15): u = i / 14; a = u * math.pi / 2; q = r * 1.10 * math.cos(a) ** .55 if i < 14 else .002; R.append([c + V((q * math.cos(2 * math.pi * j / 32) * 1.04 + r * .10 * u, q * math.sin(2 * math.pi * j / 32), r * .30 + r * .74 * math.sin(a) + .10 * r * math.cos(2 * math.pi * j / 32) * (1 - u))) for j in range(32)])
             s.rings(R, 4, [{'head': 1}] * 15, s.rim(r), seg=32)
             s.blob('head', c + V((1.02, 0, .40)) * r, (r * .52, r * .74, r * .075), 4, .6)
+        if hat and hat[0] == 'bucket':   # straight crown, brim all round
+            R = [[c + V((q * math.cos(2 * math.pi * j / 32), q * math.sin(2 * math.pi * j / 32), z)) * 1 for j in range(32)] for q, z in ((r * 1.36, r * .26), (r * 1.09, r * .50), (r * .98, r * .98), (r * .80, r * 1.14), (r * .02, r * 1.19))]
+            s.rings(R, 4, [{'head': 1}] * 5, s.rim(r), seg=32)
         if hat and hat[0] == 'beanie':
             R = [[c + V((q * math.cos(2 * math.pi * j / 32), q * math.sin(2 * math.pi * j / 32), z)) for j in range(32)] for q, z in ((r * 1.07 * math.cos(a), r * .16 + r * 1.0 * math.sin(a)) for a in (i * math.pi / 2 / 14 for i in range(15)))]
             s.rings(R, 4, [{'head': 1}] * 15, s.rim(r), seg=32); s.ring('head', c + V((0, 0, .20)) * r, r * 1.0, r * .13, 4); s.blob('head', c + V((0, 0, 1.24)) * r, (r * .24,) * 3, 4)

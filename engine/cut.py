@@ -45,7 +45,9 @@ def draw(im, shot, f):
         if t['kind'] == 'count':
             v = t['from'] if 'to' not in t else int(round(t['from'] + (t['to'] - t['from']) * clamp((f - a) / max(1, t.get('until', b) - a)))); s = f'{v:,}'; lab = t.get('label', 'NIGHT '); paste(im, ('c', lab, s), lambda: words([(lab, WHITE), (s, AMBER)], 92), W / 2, H * .125, 1, i * o)
         if t['kind'] == 'line':
-            for j, parts in enumerate(t['lines']): k = soft((f - a - j * t.get('gap', 14) + 1) / 10); paste(im, ('l', shot, j), lambda: words([(p, AMBER if hot else WHITE) for p, hot in parts], t.get('px', 98)), W / 2, H * t.get('y', .115) + j * t.get('px', 98) * 1.12, 1, k * o)
+            for j, parts in enumerate(t['lines']): k = soft((f - a - j * t.get('gap', 14) + 1) / 10); paste(im, ('l', shot, j, t.get('y')), lambda: words([(p, AMBER if hot else WHITE) for p, hot in parts], t.get('px', 98)), W / 2, H * t.get('y', .115) + j * t.get('px', 98) * 1.12, 1, k * o)
+        if t['kind'] == 'msg':   # phone message, fixed place, pops in
+            key = ('m', t['text']); CACHE.get(key) or CACHE.__setitem__(key, bubble(t['text'], t.get('px', 62))); p = clamp((f - a + 1) / 7); paste(im, key, None, t['x'] * W, t['y'] * H, 1 + .10 * np.sin(p * np.pi) - (1 - p) ** 2 * .5, min(1, p * 2) * o)
         if t['kind'] == 'tag':   # name over the head
             m = META.setdefault(shot, meta(shot)); x, y, r = m['heads'][t['who']][min(f, m['n']) - 1]; paste(im, ('t', t['text']), lambda: words([(t['text'], WHITE)], 58), x * W, max(H * .03, (y - r) * H - 62), 1, i * o)
         if t['kind'] == 'say':
