@@ -158,17 +158,17 @@ def s02(n):   # everybody lifts a cup to Leo; Sam comes with one too
 
 def s02b(n):   # close: Leo sees the cup and turns away
     room('party', 7); L = V((-.4, -2.0, 2.4)); leo, sam = who('leo'), who('sam')
-    ya = lambda f: track([(0, -.15), (18, -.15), (36, 2.85), (n, 2.95)], f)
-    act(leo, n, lambda f: stand(-.36, .05, 0, ya(f), head=(track([(8, .25), (18, .15), (36, -.1)], f), 0, 0), hands={'R': pt(-.36, .05, ya(f), .22, -.30, 1.32 + .18 * track([(22, 0), (40, 1)], f))}, elbow={'R': .6}), L, k=2.6)
-    held(cup(), leo, 'R', n)
+    go = lambda f: track([(22, 0), (44, 1)], f); ya = lambda f: -.15 + 3.3 * go(f); lx = lambda f: -.34 - .22 * go(f)
+    act(leo, n, lambda f: stand(lx(f), .05, 0, ya(f), head=(track([(8, .25), (18, .15), (40, -.3)], f), 0, 0), hands={'R': tuple(V(pt(lx(f), .05, ya(f), .14, -.24, 1.04)).lerp(V((-.92, -.18, 1.90)), go(f)))}, elbow={'R': .7}), L, k=2.6)
+    held(cup(), leo, 'R', n, (0, -.03, .05))
     cupz = lambda f: V((track([(0, .02), (12, -.01), (28, -.01), (52, .24)], f), track([(0, -.16), (28, -.16), (52, -.22)], f), track([(0, 1.24), (12, 1.34), (30, 1.34), (52, .98)], f)))
     act(sam, n, lambda f: stand(.42, .0, 0, math.pi + .15, lean=track([(8, .06), (34, .02), (52, -.02)], f), head=(track([(0, -.05), (30, .0), (52, .42)], f), 0, 0), round=track([(30, 0), (52, .2)], f), hands={'R': (*(cupz(f)), 1)}, elbow={'R': .4}), L, k=2.6)
     held(cup('e9e2d0'), sam, 'R', n, (-.02, -.03, .06))
-    for i, x, y in ((0, -1.05, 1.5), (2, 1.15, 1.4)):
+    for i, x, y in ((0, -1.2, .25), (2, 1.15, 1.4)):
         g = who(f'g{i}'); act(g, n, lambda f, x=x, y=y, i=i: stand(x, y, 0, DOWN + .3 * i - .3, sway=.04 * math.sin(f * .3 + i), head=(-.1, 0, 0), hands={'R': (x - .3, y - .2, 1.7 + .08 * math.sin(f * .35 + i))}), L, k=2.0)
         held(cup(), g, 'R', n)
     key_light((-2.0, -3.0, 2.6), 70); fill_light((2.6, -2.4, 2.0), 40)
-    camera([(0, (.05, -4.7, 1.72), (.02, 0, 1.30), 60), (n, (.05, -4.3, 1.66), (.06, 0, 1.28), 60)], n, 2.2); finish(.45, .3)
+    camera([(0, (-.08, -4.7, 1.72), (-.08, 0, 1.34), 50), (n, (-.08, -4.35, 1.66), (-.08, 0, 1.32), 50)], n, 2.2); finish(.45, .3)
 
 
 def s03(n):   # alone among the boxes he writes to everybody
@@ -224,7 +224,7 @@ def s05(n):   # 7 AM: dragging it out alone, and it catches on the kerb
 
 def s06(n):   # 8 AM, rain: two guests see him and walk faster
     morning(True); L = V((-2.6, -2.6, 2.8)); place('sofa', sofa, (-.40, -.35, 0), math.radians(6)); leo = who('leo')
-    act(leo, n, lambda f: sit(-.40, -.52, DOWN + .1, 1.76, lean=.38, round=.34, head=(.55, track([(30, 0), (46, .5), (62, .2)], f), 0), hands={'L': (-.27, -.94, .78), 'R': (-.55, -.93, .78)}, elbow={'L': .7, 'R': .7}), L, k=2.2)
+    act(leo, n, lambda f: sit(-.40, -.50, DOWN + .75, 1.76, lean=.38, round=.34, head=(.55, track([(30, 0), (46, .5), (62, .2)], f), 0), hands={'L': pt(-.40, -.50, DOWN + .75, .40, .12, .76), 'R': pt(-.40, -.50, DOWN + .75, .40, -.14, .76)}, elbow={'L': .7, 'R': .7}), L, k=2.2)
     xa = lambda f: 2.35 - 2.3 * (f / n) - .5 * max(0, (f - 40) / n); a, b = who('g0'), who('g2')
     for p, dx, dy, tw in ((a, 0, 0, 0), (b, .42, .30, 0)):
         w = Walk([(2.6 + dx, .85 + dy), (-1.6 + dx, .85 + dy)], [(-12, 0), (34, 1.25), (n + 2, 3.6)], .38)
@@ -242,7 +242,7 @@ def s07(n):   # headlights in the rain: Sam, with the message still on the phone
     for y in (-.62, .62):
         s = lamp('head', (-.55, y, .82), 160, (1, .88, .64), .12); follow(s, lambda f, y=y: (-.55 + go(f), .55 + y - .25, .84), n)
     leo, sam = who('leo'), who('sam'); lookup = lambda f: track([(30, 0), (52, 1)], f)
-    act(leo, n, lambda f: sit(.85, -.52, DOWN - .12, 1.76, lean=.38 - .30 * lookup(f), round=.34 - .28 * lookup(f), head=(.55 - .75 * lookup(f), -1.0 * lookup(f), 0), hands={'L': (.98, -.94, .78), 'R': (.70, -.93, .78)}, elbow={'L': .7, 'R': .7}), V((-1.0, -1.0, 2.0)), k=2.6)
+    act(leo, n, lambda f: sit(.85, -.50, DOWN - .75, 1.76, lean=.38 - .30 * lookup(f), round=.34 - .28 * lookup(f), head=(.55 - .75 * lookup(f), -.35 * lookup(f), 0), hands={'L': pt(.85, -.50, DOWN - .75, .40, .14, .76), 'R': pt(.85, -.50, DOWN - .75, .40, -.12, .76)}, elbow={'L': .7, 'R': .7}), V((-1.0, -1.0, 2.0)), k=2.6)
     w = Walk([(-1.25, -.45), (-.48, -.72)], [(36, 0), (66, .80)], .34)
     ph = lambda f: V(pt(*w(f)['pos'][:2], .05, .34, -.16, 1.30))
     act(sam, n, lambda f: {**w(f), 'yaw': .05, 'head': (.02, .1, 0), 'hands': {'R': (*ph(f), 1)}, 'elbow': {'R': .6}}, L, k=2.6)
@@ -335,7 +335,7 @@ def s11(n):   # Leo is already there, with two cups
     act(sam, n, lambda f: stand(.42, 1.22, .40, DOWN - .2 - .45 * track([(50, 0), (74, 1)], f), head=(track([(10, .4), (24, .18), (60, .15)], f), track([(20, 0), (40, -.4)], f), 0), hands={'R': (*sh(f), 1), 'L': (.66, 1.12, 1.16)}, elbow={'R': .5, 'L': .4}), L, k=2.4)
     held(cup(), leo, 'L', n, (0, -.04, .05))
     follow(cup('e9e2d0'), lambda f: V(leo.log['hands'][f][1]).lerp(V(sam.log['hands'][f][1]), taken(f)) + V((0, -.04, .05)), n)
-    follow(phone3(1.5), lambda f: V(sam.log['hands'][f][0]) + V((0, -.05, .06)), n, lambda f: math.pi)
+    follow(phone3(1.5), lambda f: V(sam.log['hands'][f][0]) + V((0, -.05, .06)) if f < 56 else V((-9, 0, 1)), n, lambda f: math.pi)
     door_lights(); door_cam(n); finish(.4, .3)
 
 
