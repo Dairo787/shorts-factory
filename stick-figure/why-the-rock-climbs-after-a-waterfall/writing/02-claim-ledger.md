@@ -1,0 +1,38 @@
+# 02 Claim ledger: why-the-rock-climbs-after-a-waterfall
+
+All sources opened 2027-01-02. Tiers and URLs below the table. [Add] = Addams 1834 (primary); [TW] = Thompson and Wright 1994; [Sci] = The Scientist 2021; [SA] = Scientific American 2010; [II] = Illusions Index (Glasgow).
+
+| ID | Claim | Type | Sources | Evidence | Uncertainty | Safe to narrate | Used in |
+|---|---|---|---|---|---|---|---|
+| C01 | A man looked away from a waterfall, and the rock face beside it seemed to move upward | F | Add, Sci, II | Add: looked at the cascade, then at the rocks beside the fall, "I saw the rocky surface as if in motion upwards". Sci and II retell it | Low | Yes, with "seemed" (it is an illusion) | L01, L04, S01, S15 |
+| C02 | He was Robert Addams, a science lecturer touring the Scottish Highlands | F | Add, Sci | Add byline "R. Addams, Lecturer on Chemistry and Natural Philosophy"; "a recent tour through the Highlands of Scotland". Sci: Robert Addams, travelling lecturer in chemistry and natural philosophy | Low | Yes ("science lecturer" = chemistry and natural philosophy) | L02, label "Robert Addams" |
+| C03 | The waterfall was the Falls of Foyers, by Loch Ness | F | Add, Sci | Add: "the celebrated Falls of Foyers on the border of Loch Ness" | Low | Yes, on a label only ("Falls of Foyers, Scotland") | label S01 |
+| C04 | He had stared at one spot in the falling water for a few seconds | F | Add, Sci | Add: "steadfastly looked for a few seconds at a particular part of the cascade". Sci: "a few seconds" | Low | Yes | L03 |
+| C05 | The rock seemed to move upward as fast as the water fell | F | Add, Sci | Add: "with an apparent velocity equal to that of the descending water". Sci repeats it and says this part was accurate | Low (his own estimate) | Yes, as what he saw: "To him, the rock rose as fast as the water fell" | L04 |
+| C06 | Addams guessed his eyes kept twitching downward after the water, even after he looked away | F | Add | Add: "involuntary and unconscious muscular movement of the eyeball"; eyes "cannot be prevented moving downwards through a small space"; the muscles "perform at least one of these movements after the exciting cause ceases" | Low (his own words) | Yes: "Addams guessed his eyes kept twitching downward, even after he looked away" | L05 |
+| C07 | That guess was wrong | F | Sci, II, TW | Sci: his eye-movement explanation was wrong. II and TW give the adaptation explanation instead | Low | Yes | L06 |
+| C08 | Key evidence came from a rabbit's eye, more than a century later (1963) | D | TW | TW: Barlow and Hill (1963) gave "physiological plausibility" with cells in the rabbit retina. 1963 - 1834 = 129 years | Low. "Key evidence", not "first" or "proof" | Yes: "Key evidence came from a rabbit's eye, more than a century later" | L07 |
+| C09 | In 1963, scientists recorded cells in that eye that respond to movement in one direction | F | TW | TW: "direction-selective ganglion cells in the rabbit"; reference Barlow H B, Hill R M, 1963 (two authors) | Low | Yes. Label "Rabbit eye study, 1963" | L08 |
+| C10 | As the movement went on, those cells fired less and less | F | TW, SA | TW: "a reduction in firing rate over time in response to prolonged stimulation". SA (general): cells "fire vigorously but taper off over time" | Low | Yes | L09 |
+| C11 | When the movement stopped, the cells fell silent | F | TW | TW: "the abolition of all firing in the cells after the stimulation ceased" | Medium: one secondary description of a paper we could not open; no duration known | Yes, without a duration: "When it stopped, they fell silent" | L10 |
+| C12 | The leading explanation: the brain judges motion by comparing cells tuned to opposite directions | T | TW, SA, II | TW: "the most widely accepted model": direction-selective units "grouped in pairs with opposite preferred directions" (ratio model). SA: brain reads motion "from the ratio of activity among cells responding to different directions". II: opposite-direction neurons | Low for "leading"; it is a model, so marked | Yes, with "The leading explanation is" | L11 |
+| C13 | When nothing moves, the up and down cells are in balance | T | SA, TW | SA: motion is read from the ratio; after adaptation the "higher baseline" of the upward cells tips the ratio, so at rest the ratio reads as no motion. TW: ratio model of opposed pairs | Medium: our plain wording of the ratio model | Yes, inside the "leading explanation" passage: "When nothing moves, the upward cells and the downward cells stay in balance" | L12 |
+| C14 | Watching a waterfall tires the cells for downward movement | T | SA, Sci, II | SA: "you fatigue the cells for downward movement". Sci: downward-sensitive neurons become less responsive. II: neurons for one direction adapt | Low | Yes: "Staring at a waterfall tires the downward cells" | L13 |
+| C15 | Looking at the still rock, the upward cells briefly win, and the brain reads the imbalance as upward motion | T | SA, Sci, II | SA: higher baseline in upward cells, ratio read as "going up". Sci: the imbalance gives a "brief impression of upward motion". II: opposite neurons relatively more active, scene seems to move that way | Low | Yes | L14, L15 |
+| C18 | Addams's visit was in the 1830s (his account was published in 1834, describing "a recent tour") | F | Add, Sci | Add: vol. 5 of the 3rd series, 1834, "during a recent tour". Sci: "In the early 1830s" | Low for the decade; the exact year is not known | On screen only, as "1830s" on the calendar; never a single year | calendar S07 |
+| C16 | The apparently moving thing also seems to stay in place | F | II | II quoting Frisby: the features "seem to stay still" | Medium | Not used (cut from the draft; only one source) | not used |
+| C17 | Aristotle described the effect long before | F | II, SA | Both | Low | Not used (third name; not needed) | not used |
+
+## Sources
+- [Add] Tier 1. R. Addams, London and Edinburgh Philosophical Magazine, 3rd series, vol. 5 (1834), pp. 373-374, Internet Archive OCR text: https://archive.org/download/londonedinburghp05lond/londonedinburghp05lond_djvu.txt (opened 2027-01-02)
+- [TW] Tier 1. P. Thompson, J. Wright, Perception 23 (1994) 1233-1240: https://www-users.york.ac.uk/~pt2/Thompson_Wright1994.pdf (opened 2027-01-02, text extracted)
+- [II] Tier 2. Illusions Index, University of Glasgow, "Waterfall Illusion": https://www.illusionsindex.org/i/waterfall-illusion (opened 2027-01-02, via summary)
+- [Sci] Tier 3. C. Offord, The Scientist, October 2021: https://www.the-scientist.com/falling-water-rising-rocks-1834-69225 (opened 2027-01-02, via summary)
+- [SA] Tier 3. V. S. Ramachandran, D. Rogers-Ramachandran, Scientific American, 1 March 2010: https://www.scientificamerican.com/article/aristotles-error/ (opened 2027-01-02, via summary with short verbatim quotes)
+
+Could not be opened: Barlow and Hill 1963 (Nature, paywall); Scholarpedia (503); core.ac.uk (403); Utrecht repository PDF (timeout).
+Independence: Addams is the primary account; The Scientist retells it. The mechanism rests on TW (peer-reviewed), SA and II, written by different authors; all three describe the same long-standing model.
+Reading method: Addams and TW read as raw text; II, Sci and SA through a summarising fetch tool (their wording is medium confidence, but every narrated point also rests on a raw-text source or two agreeing summaries).
+
+## Gate A
+The central surprising claim (C01, C05: a still rock seems to climb after watching falling water) rests on the primary account. The answer (C12-C15) is the leading explanation, narrated with that marker, in three sources. Every narrated line maps to a row marked safe. Gate A passed.

@@ -1555,3 +1555,5 @@
 {"at": "2027-01-02T10:03:28+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0148 \"The Extra Bowl\" -> reserved", "topic": "dan-koe-0148"}
 {"at": "2027-01-02T10:16:40+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0143 \"The Light Switch Habit\" -> in_production", "topic": "dan-koe-0143"}
 {"at": "2027-01-02T10:16:40+00:00", "agent": "topic-intelligence", "action": "status", "channel": "dan-koe", "message": "dan-koe-0148 \"The Extra Bowl\" -> in_production", "topic": "dan-koe-0148"}
+{"at": "2027-01-02T10:07:43+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0035 \"Why Your Eyes Sometimes See Motion That Is Not There\" -> reserved", "topic": "stick-figure-0035"}
+{"at": "2027-01-02T10:24:39+00:00", "agent": "topic-intelligence", "action": "status", "channel": "stick-figure", "message": "stick-figure-0035 \"Why Your Eyes Sometimes See Motion That Is Not There\" -> in_production", "topic": "stick-figure-0035"}

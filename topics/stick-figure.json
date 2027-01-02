@@ -1236,7 +1236,7 @@
    "idea": "A bright, moving background and a still object create the illusion of a tiny false movement. The payoff is how the brain guesses motion from patterns and gets fooled.",
    "hook": "A stick figure stares at a stationary object that seems to wobble on its own.",
    "subarea": "perception and brain",
-   "status": "unused",
+   "status": "in_production",
    "created": "2026-12-30T10:06:38+00:00",
    "source": {
     "provider": "openai",
@@ -1249,6 +1249,16 @@
      "at": "2026-12-30T10:06:38+00:00",
      "status": "unused",
      "note": "added from batch b-20261230-100638"
+    },
+    {
+     "at": "2027-01-02T10:07:43+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-02T10:24:39+00:00",
+     "status": "in_production",
+     "note": "video why-the-rock-climbs-after-a-waterfall"
     }
    ]
   },

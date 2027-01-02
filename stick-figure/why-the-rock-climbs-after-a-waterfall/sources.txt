@@ -1,0 +1,12 @@
+Why A Still Rock Seems To Climb After You Watch A Waterfall (StickFolkFacts) - sources, all opened 2027-01-02
+
+1. R. Addams, "An Account of a peculiar Optical Phaenomenon seen after having looked at a moving Body", London and Edinburgh Philosophical Magazine and Journal of Science, 3rd series, vol. 5 (1834), pp. 373-374. Internet Archive scan: https://archive.org/details/londonedinburghp05lond (text: https://archive.org/download/londonedinburghp05lond/londonedinburghp05lond_djvu.txt)
+   Used for: Addams, lecturer on chemistry and natural philosophy, on a tour of the Scottish Highlands at the Falls of Foyers; looked for a few seconds at one part of the cascade, then at the rocks beside it, which seemed to move upward at the speed of the falling water; his explanation: involuntary downward movements of the eyeball that continue after he looked away.
+2. Catherine Offord, "Falling Water, Rising Rocks, 1834", The Scientist, October 2021. https://www.the-scientist.com/falling-water-rising-rocks-1834-69225
+   Used for: the Addams account retold; his eye-movement explanation was wrong; the modern explanation: downward-sensitive neurons become less responsive and the imbalance gives a brief impression of upward motion.
+3. Peter Thompson and Justin Wright, "The role of intervening patterns in the storage of the movement aftereffect", Perception 23 (1994) 1233-1240. https://www-users.york.ac.uk/~pt2/Thompson_Wright1994.pdf
+   Used for: the most widely accepted model pairs direction-selective units with opposite preferred directions (the ratio model); Barlow and Hill (1963, Nature 200: 1345-1347) found direction-selective cells in the rabbit retina fired less and less during prolonged movement and stopped firing altogether after it ceased.
+4. V. S. Ramachandran and D. Rogers-Ramachandran, "Aristotle's Error", Scientific American, 1 March 2010. https://www.scientificamerican.com/article/aristotles-error/
+   Used for: the brain reads motion from the ratio of activity among cells tuned to different directions; gazing at a waterfall fatigues the cells for downward movement, so the upward cells' higher baseline is read as upward motion.
+5. F. Macpherson and U. Baysan, "Waterfall Illusion", The Illusions Index, Centre for the Study of Perceptual Experience, University of Glasgow (2017). https://www.illusionsindex.org/i/waterfall-illusion
+   Used for: neurons for one direction adapt, so neurons for the opposite direction are relatively more active and a still scene seems to move that way; Addams popularised the illusion in 1834.
