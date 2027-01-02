@@ -64,6 +64,17 @@ From the ant video:
 - A thick outline on letters throws spikes at sharp corners: build it from shifted copies of the letter.
 - Still open: a thick water coat over a person looks like ice, and it bends dark trousers into a round shape at the hand. Keep the hand away from the hips, or the coat thinner.
 
+From the sleep video (`cinema/neversleep.py`):
+- Labels: build the dark outline from 16 shifted copies of the letter (`tag`). A grown outline breaks the letter edges. Keep the label about 0.6 m from the camera and the lens at f 5.6 or higher, or the label is blurry.
+- A light that travels and starts again must fade to zero before it jumps back; otherwise the frame check reports a flash.
+- Small things flying at the camera (germs, blood cells, butterflies) need their own lanes: keep them outside the space of the main subject, check the distance in code, and give cells in one stream the same speed.
+- A cell reads as a cell when it is see-through with a visible dark nucleus. An opaque white blob reads as cream.
+- Legs looked orange although the skin was right: light bounced off the wooden floor. A weak cool lamp at knee height fixes it. Measure the skin colour before changing it.
+- A face and an object beside it (clock) in one picture: use a long lens from far away, not a wide lens close by.
+- Lower lashes can look like white teeth in a close-up: leave them out.
+- A line for a falling cord, strap or wire must not cross the face: check its path in all frames, or use another part of the motion capture.
+- Repair a finished render with `"parts"` in ranges of 6 frames plus `"runs":[first run]`: only the changed shots are rendered again.
+
 ## Look settings (one place: `cinema/lib.py`)
 Cycles, AgX with medium-high contrast, light bloom, a trace of lens fringe, soft vignette, fine grain and one mild colour lift for the whole video (`grade` in `edit.py`), never a different grade per shot. Captions: Montserrat bold white, 1 to 3 words, below the middle. Voice loudest (about -15 LUFS), recorded CC0 effects only, no music.
 

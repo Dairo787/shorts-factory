@@ -1,0 +1,29 @@
+{
+ "sha": "174c8cde1f266273",
+ "ok": true,
+ "problems": [],
+ "minor": [
+  "n5 (358-440): many butterflies overlap and fly through each other, the shelf and the chair (clearest at 395, 405, 425, right edge and left at the chair); seen from the front with closed wings they look a little like shells or beetles.",
+  "n5 (426-440): a small black square (about 12 pixels) sits on the cross of the window bars beside his arm, then disappears behind him; the same spot is dark at the start of n4 (272-273) and is a soft dark dot in n3 (186 to about 240). It could pass for a window catch.",
+  "n5 (426-430): one butterfly dissolves exactly along his shoulder on the right of the picture and looks for a moment as if it comes out of the shirt.",
+  "n4 and n5 (272-457): the man looks a little like a shop dummy: wide padded shoulders with short cap sleeves, half-closed hands, legs much more orange than arms and face, a blank face. Same pose and clothes twice in a row; the room, angle and butterflies keep the two shots apart.",
+  "n4 (about 335-357): a small bright white spot above his ear on the left of the picture where the window light shines through between hair and ear.",
+  "n3 (186-271) and n7 (547-642): the brain sits a little high and small in the glass head (its underside is level with the top of the ears, above the eyes), and the spinal cord is thick and smooth like a pipe.",
+  "n3 (186-271): the glowing almond shapes lie close to the outside of the brain instead of deep inside, and at the later peaks (for example 246, 258, 270) most of the brain turns red; the label and the brightest spot still show which part is meant. Jagged edges of the glass shirt are visible at the shoulder.",
+  "n6 (500-546): some red blood cells stick through each other (515: left, middle and right below the white cell).",
+  "n9 (712-764): the irises are mauve-brown and have almost no bright reflection, so the eyes look a little flat in close-up; a few loose hairs stand alone in the middle of the forehead.",
+  "n1 (0-53): the two eyes reflect the light differently, the lower one has a pale ring round the iris.",
+  "n8 (643-711) has nearly the same composition as n1 (man in bed, alarm clock in front); warm morning light, another clock time and the closing eyes keep it different.",
+  "n10 (about 815-876): far away the highway ends in a bare beige patch and the edge of the grass plate shows, partly behind the label.",
+  "Labels 48 HOURS (276-357) and 100 YARDS (829-876): the black edge is slightly stepped at full size.",
+  "Captions: the last words of a line stay for the first 3 or 4 frames of the next shot at every cut, and 'day' stands alone (about 376-387).",
+  "n3 (about 190-271): the curtain rod runs into the label AMYGDALA from behind.",
+  "n6 (about 500-546): one germ passes behind the see-through white cell and comes out at its left tip. It now reads as passing behind, but for a moment it can still look as if it comes out of the cell.",
+  "n7 (547-565): at the start the head is turned away and one ear sits in front of the eyes; the two bare eyeballs look odd (605, 620).",
+  "n2 (60, 120): the headlight pool starts a little in front of the car.",
+  "n10 (765-780): the field is only a yellow bar at first and reads as a football field after about one second; the caption crosses the field numbers and the red end zone (about 812-835).",
+  "n11 (934-942): the gravel bits are long streaks that look a little like sparks; a white strip lies at the end of the road on the horizon; no driver can be seen in the car."
+ ],
+ "weakest": "n5: the swarm is a tangle of butterflies that pass through each other, and the man hardly reacts to it; the idea (they appear, then crumble and the room is empty) still reads at once.",
+ "jumps_ok": []
+}
