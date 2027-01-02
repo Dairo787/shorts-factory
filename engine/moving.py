@@ -5,7 +5,7 @@ from porchlight import act, hand, UP, DOWN
 from brothers import half, pt, key_light, fill_light, roll, near
 from town import *
 
-LEN = [('s01t', 75), ('s01b', 75), ('s02', 60), ('s02b', 75), ('s03', 45), ('s04', 90), ('s05', 75), ('s06', 75), ('s07', 90), ('s08', 75), ('s08b', 60), ('s09', 120), ('s10', 90), ('s11', 120), ('s12', 120)]
+LEN = [('s01t', 75), ('s01b', 75), ('s02', 60), ('s02b', 75), ('s03', 45), ('s04', 90), ('s05', 75), ('s06', 75), ('s07', 90), ('s08', 75), ('s08b', 75), ('s09', 120), ('s09b', 75), ('s10', 90), ('s11', 120), ('s12', 120)]
 SHOTS, _a = [], 0
 for _n, _l in LEN: SHOTS.append((_n, _a, _a + _l)); _a += _l
 CAST = {}
@@ -91,7 +91,7 @@ def umbrella(col='26262e'):
 # ------------------------------------------------------------------ the room, party and empty
 def room(mode, seed=3):
     """mode: party (warm, lights), bare (cold daylight), new (night, one lamp)."""
-    rnd = random.Random(seed); wall = mat('wall', C({'party': '8a4f4a', 'bare': '9a9488', 'new': '4a5266'}[mode]), .9, .07, 3, .10, dirt=.3)
+    rnd = random.Random(seed); wall = mat('wall', C({'party': '8a4f4a', 'bare': '9a9488', 'new': '4a5266', 'home': 'b08a66'}[mode]), .9, .07, 3, .10, dirt=.3)
     planks = [mat(f'pl{i}', C(c), .45, .14, 5, .2, (8, .6, 1)) for i, c in enumerate(('7a5636', '6b4a2e', '86603c'))]; trim = mat('rtrim', C('d9cfb8'), .7, .06, 5, .1)
     box('under', (12, 12, .1), (0, -1, -.09), planks[1], bevel=0)
     for i in range(-14, 15):
@@ -99,7 +99,7 @@ def room(mode, seed=3):
         while y < 1.6: l = rnd.uniform(1.0, 2.2); box('plank', (.232, min(l, 1.6 - y) - .012, .03), (i * .24, y + min(l, 1.6 - y) / 2, -.02), planks[rnd.randrange(3)], bevel=.004); y += l
     box('rback', (9, .12, 5), (0, 1.66, 2.5), wall, bevel=0); box('skirt', (9, .05, .16), (0, 1.58, .08), trim)
     for s in (-1, 1): box('rside', (.12, 8, 5), (s * 2.75, -2.3, 2.5), wall, bevel=0)
-    window(-.95, 2.35, 1.05, 1.25, trim, glass('rwin', {'party': (.10, .14, .35), 'bare': (.75, .84, 1.0), 'new': (.05, .09, .26)}[mode], {'party': .6, 'bare': 3.0, 'new': .9}[mode]), 1.60)
+    window(-.95, 2.35, 1.05, 1.25, trim, glass('rwin', {'party': (.10, .14, .35), 'bare': (.75, .84, 1.0), 'new': (.05, .09, .26), 'home': (.75, .84, 1.0)}[mode], {'party': .6, 'bare': 3.0, 'new': .9, 'home': 2.2}[mode]), 1.60)
     if mode == 'party':
         world((.020, .012, .030), (.08, .04, .04), 1.0)
         tube('wire', [(-2.7 + i * .45, 1.52, 3.55 - .22 * math.sin(math.pi * (i % 4) / 4)) for i in range(13)], .006, mat('wr', (.01, .01, .01), .8, 0, 1, 0))
@@ -108,8 +108,10 @@ def room(mode, seed=3):
         for x, y, z, col in ((1.15, 1.35, 2.7, 'd33a4a'), (1.45, 1.40, 2.45, 'e6a820'), (1.75, 1.30, 2.75, '8a4fb0'), (-2.2, 1.35, 2.3, 'e6a820')):
             ball('balloon', .19, (x, y, z), mat('bl' + col, C(col), .25, .02, 3, 0, spec=.6), (1, 1, 1.2)); tube('str', [(x, y, z - .22), (x + .05, y, z - .8)], .003, trim)
         lamp('p1', (-1.4, -.6, 3.2), 110, (1, .55, .24), .3); lamp('p2', (1.5, -.9, 2.9), 80, (1, .35, .45), .3); lamp('p3', (.2, .9, 2.6), 45, (.45, .55, 1), .3)
-    else:
+    elif mode != 'home':
         for x, z, w, h in ((.75, 2.5, .55, .70), (1.55, 2.2, .45, .45)): box('mark', (w, .004, h), (x, 1.597, z), mat('mark', C('b5b0a4' if mode == 'bare' else '5a6378'), .95, .03, 3, 0), bevel=0)
+    if mode == 'home':
+        world((.05, .05, .06), (.14, .12, .10), 1.0); lamp('sun', (-2.0, -.4, 3.1), 170, (1, .82, .60), .9, 'AREA', (.4, 1.0, .1)); lamp('fill', (1.8, -2.0, 2.2), 45, (.85, .9, 1), .8)
     if mode == 'bare':
         world((.05, .06, .09), (.14, .14, .15), 1.0)
         lamp('sun', (-2.0, .4, 3.1), 190, (.80, .88, 1), .9, 'AREA', (.6, -.8, .1))
@@ -306,16 +308,23 @@ def fridge():
     for z, h in ((.46, .28), (-.05, .42)): box('frh', (.035, .035, h), (-.24, -.33, z), d, bevel=.012)
 
 
-def s08b(n):   # the heavy one: Sam is under it, Leo takes the other side
+def s08b(n):   # the heavy one: Sam is sinking under it, Leo steps in and takes the other side
     morning(False, 31); L = V((-2.6, -2.6, 2.8)); place('van', lambda: bread_van(sign=False), (2.75, 1.9, 0), math.radians(30))
-    z = lambda f: 1.00 + .14 * ease((f - 8) / 22); a = lambda f: .34 - .06 * ease((f - 24) / 24) + .025 * math.sin(f * .45)
+    z = lambda f: 1.00 + .15 * ease((f - 24) / 22) - .05 * track([(0, 0), (22, 1), (24, 1), (36, 0)], f)
+    a = lambda f: .40 + .06 * track([(0, 0), (22, 1), (26, 0)], f) - .13 * ease((f - 24) / 22) + (.035 if f < 26 else .012) * math.sin(f * .9)
     g = place('fridge', fridge, (0, -.2, 1.0))
     for f in range(0, n + 2): g.location = (0, -.2, z(f)); g.rotation_euler[1] = a(f); g.keyframe_insert('location', frame=f); g.keyframe_insert('rotation_euler', frame=f)
     leo, sam = who('leo'), who('sam')
-    for p, x, yaw, q, zl, hip, lean, hd in ((sam, .64, math.pi, 1, -.35, .32, -.04, (-.05, .35, .2)), (leo, -.74, 0, -1, .22, .10, .22, (-.15, 0, 0))):
-        grip = lambda f, s_, q=q, yaw=yaw, zl=zl: (*tipped((0, -.2, z(f)), a(f), 0, (q * .37, s_ * (-q) * .22, zl)), 1)
-        act(p, n, lambda f, x=x, yaw=yaw, hip=hip, lean=lean, hd=hd, grip=grip: stand(x, -.2, 0, yaw, wide=.16, ahead=.16, hip=hip, lean=lean, head=hd, hands={'L': grip(f, 1), 'R': grip(f, -1)}, elbow={'L': .5, 'R': .5}), L, k=2.6)
-        for s_, k_ in (('L', 1), ('R', -1)): near(p, s_, lambda f, k_=k_, grip=grip: grip(f, k_)[:3], range(n))
+    grip = lambda q, zl: (lambda f, s_: (*tipped((0, -.2, z(f)), a(f), 0, (q * .37, s_ * (-q) * .22, zl)), 1))
+    gs, gl = grip(1, -.35), grip(-1, .22); lift = lambda f: track([(24, 0), (46, 1)], f)
+    act(sam, n, lambda f: stand(.64, -.2, 0, math.pi, wide=.16, ahead=.16, hip=.38 - .10 * lift(f), lean=-.08 + .06 * lift(f), head=(-.05 + .3 * (1 - lift(f)), .35, .2), hands={'L': gs(f, 1), 'R': gs(f, -1)}, elbow={'L': .5, 'R': .5}), L, k=2.6)
+    w = Walk([(-1.45, -.2), (-.74, -.2)], [(0, 0), (22, .71)], .34); on = lambda f: track([(12, 0), (23, 1)], f)
+    def lp(f):
+        P = dict(w(f)) if f < 24 else stand(-.74, -.2, 0, 0, wide=.16, ahead=.16)
+        P.update(hip=.10 + .08 * (1 - lift(f)) * on(f), lean=.06 + .16 * on(f), head=(-.15, 0, 0), elbow={'L': .5, 'R': .5}, hands={k_: (*gl(f, s_)[:3], on(f)) for k_, s_ in (('L', 1), ('R', -1))}); return P
+    act(leo, n, lp, L, k=2.6)
+    for p, gr in ((sam, gs), (leo, gl)):
+        for s_, k_ in (('L', 1), ('R', -1)): near(p, s_, lambda f, k_=k_, gr=gr: gr(f, k_)[:3], range(24, n))
     carton((-1.15, 1.2, 0), .9, .3); carton((1.25, -1.5, 0), .7, -.4)
     key_light((-3.4, -3.6, 3.0), 260, (1, .74, .48)); fill_light((3.6, -3.0, 2.4), 120)
     camera([(0, (-.05, -6.4, 2.0), (-.02, -.1, 1.04), 56), (n, (0, -5.9, 1.9), (0, -.1, 1.04), 56)], n, 3.5); finish(.35, .35)
@@ -335,6 +344,27 @@ def s09(n):   # night, the new room: this time Leo takes the cup
         follow(lathe('slice', [(.001, 0), (.12, 0), (.12, .02), (.001, .02)], bpy.data.materials['dough'], seg=3), lambda f, bite=bite: bite(f) + V((0, -.07, .04)), n)
     fill_light((-2.4, -3.2, 2.4), 25)
     camera([(0, (0, -7.6, 2.9), (0, -.1, 1.12), 58), (n, (0, -6.9, 2.7), (0, -.1, 1.10), 58)], n, 3.5); finish(.45, .3)
+
+
+def calendar(at):
+    x, y, z = at; white = mat('calp', C('f4f1e8'), .8, .02, 3, 0); red = mat('calr', C('c8382c'), .6, .02, 3, 0); ink = mat('cali', C('15151a'), .6, 0, 1, 0)
+    box('calpage', (.74, .03, .86), (x, y, z), white, bevel=.012); box('calhead', (.74, .012, .20), (x, y - .02, z + .33), red, bevel=0)
+    text('TODAY', .13, (x, y - .03, z + .33), white); text('SAM', .24, (x, y - .02, z + .04), ink); text('MOVES', .17, (x, y - .02, z - .19), ink)
+    tube('calring', [(x + .33 * math.cos(i * .21), y - .025, z - .07 + .29 * math.sin(i * .21)) for i in range(31)], .012, red)
+
+
+def s09b(n):   # a year later: Sam's moving day is on Leo's calendar. Nobody has to ask him
+    room('home', 13); place('sofa', sofa, (-1.45, .95, 0), math.radians(8)); calendar((.02, 1.57, 1.78)); L = V((-2.0, -.8, 2.6)); leo = who('leo')
+    w = Walk([(.62, 1.18), (1.05, .55), (2.1, .35)], [(38, 0), (n + 8, 1.75)], .34)
+    tap = lambda f: track([(8, 0), (18, 1), (28, 1), (36, 0)], f); toward_ = math.pi - .15
+    def lp(f):
+        P = stand(.62, 1.18, 0, toward_) if f <= 38 else dict(w(f))
+        P['head'] = (-.08 + .22 * track([(22, 0), (27, 1), (32, 0)], f), -.25 * (f <= 38), 0)
+        if tap(f) > 0: P['hands'] = {'L': (.34, 1.46, 1.72, tap(f))}; P['elbow'] = {'L': .5}
+        return P
+    act(leo, n, lp, L, k=2.6)
+    carton((1.45, 1.25, 0), .8, -.3)
+    camera([(0, (0, -4.3, 1.80), (.02, 1.2, 1.46), 55), (n, (.05, -4.0, 1.76), (.08, 1.2, 1.44), 55)], n, 3.5); finish(.4, .3)
 
 
 # ------------------------------------------------------------------ one year later: Sam's front door
@@ -368,7 +398,7 @@ def door_lights(): key_light((-3.4, -3.6, 3.0), 200, (1, .76, .52)); fill_light(
 
 def s10(n):   # a year later, Sam is about to ask for help
     op = lambda f: ease((f - 4) / 26); swing(doorway(op), op, n); sam = who('sam'); L = V((-2.4, -2.4, 2.6))
-    ph = lambda f: V((.12, .78, 1.54 - .02 * math.sin(f * .1))); cp = lambda f: V((-.30, .92, 1.36))
+    ph = lambda f: V((.12, .78, 1.54 - .02 * math.sin(f * .1) + (.008 * math.sin(f * 1.7) if 26 <= f <= 62 else 0))); cp = lambda f: V((-.30, .92, 1.36))
     act(sam, n, lambda f: stand(.04, 1.16, .40, DOWN, wide=.08, lean=.06, round=.08, head=(track([(20, -.1), (40, .42)], f), 0, 0), hands={'L': (*(ph(f) + V((.03, 0, -.07))), 1), 'R': (*cp(f), 1)}, elbow={'L': .5, 'R': .5}), L, k=2.4)
     follow(cup('e9e2d0'), lambda f: cp(f) + V((0, -.03, .06)), n); follow(phone3(1.5), ph, n, lambda f: math.pi); lamp('phl', (0, .6, 1.75), 4, (.6, .75, 1), .1)
     door_lights(); camera([(0, (0, -5.4, 2.78), (0, 1.16, 2.64), 68), (n, (0, -5.0, 2.74), (0, 1.16, 2.62), 68)], n, 4); finish(.4, .3)
@@ -407,7 +437,7 @@ def s11(n):   # Leo is already there; Sam lights up, comes down and holds out th
         if joy(f) > 0: hands['L'] = (*high['L'], joy(f))
         elif f < 20: hands['L'] = (*V(pt(pos[0], pos[1], yaw, .30, .14, pos[2] + 1.12)), 1)
         P['hands'] = hands; P['elbow'] = {'L': .8 if joy(f) > .5 else .4, 'R': .8 if joy(f) > .5 else .4}
-        P['lean'] = -.16 * joy(f); P['head'] = (track([(8, .4), (22, -.15), (52, -.1), (60, .1), (90, .05)], f), 0, .12 * joy(f)); return P
+        P['hip'] = P.get('hip', .012) + .035 * abs(math.sin(f * .45)) * joy(f); P['lean'] = -.16 * joy(f); P['head'] = (track([(8, .4), (22, -.15), (52, -.1), (60, .1), (90, .05)], f), 0, .12 * joy(f)); return P
     act(sam, n, sp, L, k=2.4)
     follow(cup('e9e2d0'), lambda f: V(sam.log['hands'][f][1]) + V((0, -.03, .06)), n)
     follow(phone3(1.5), lambda f: V(sam.log['hands'][f][0]) + V((0, -.05, .06)) if f < 18 else V((-9, 0, 1)), n, lambda f: math.pi)
