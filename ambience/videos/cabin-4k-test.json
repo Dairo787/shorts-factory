@@ -2,11 +2,26 @@
  "scene": "room",
  "mood": "hearth",
  "seed": 23,
- "test": true,
- "title": "4K picture test.. winter cabin",
- "description": "A private 4K test of the winter cabin, to compare how it looks after YouTube has processed it.",
+ "story": "A small fox sleeps in the armchair while it snows outside. The record is still turning and the tea is still warm: somebody was just here.",
+ "title": "private 4k test.. winter cabin, 8 minutes",
+ "description": "Private picture quality test of the winter cabin. Not for publishing.",
  "hashtags": [
-  "#test",
-  "#4k"
- ]
+  "#cozyambience",
+  "#wintercabin",
+  "#cracklingfire",
+  "#sleep"
+ ],
+ "tags": [
+  "winter cabin ambience",
+  "fireplace ambience",
+  "snow ambience",
+  "sleep ambience",
+  "study ambience",
+  "low poly",
+  "cozy ambience",
+  "calm music",
+  "crackling fire"
+ ],
+ "written_after": "",
+ "test": true
 }
