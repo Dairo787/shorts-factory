@@ -1,1 +1,1 @@
-{"allowed": "private", "note": "no = nothing is ever sent. private = only test uploads nobody can see. public = scheduled for the weekly slot. Change it only after a clear yes of the owner in chat."}
+{"allowed": "no", "note": "no = nothing is ever sent. private = only test uploads nobody can see. public = scheduled for the weekly slot. Change it only after a clear yes of the owner in chat."}
