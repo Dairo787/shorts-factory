@@ -32,11 +32,12 @@ def even_legs(P):
     """Give the legs the skin colour of the arms: the mean colour of the skin picture is measured on both."""
     o = P.body; me = o.data; g_ = {g.index: g.name for g in o.vertex_groups}; part = np.zeros(len(me.vertices), int)
     for v in me.vertices:
-        if v.groups: nm = g_[max(v.groups, key=lambda q: q.weight).group]; part[v.index] = 1 if re.match('(upper|lower)leg|foot|toe', nm) else 2 if re.match('(upper|lower)arm', nm) else 0
+        gs = [q for q in v.groups if g_[q.group] in P.rig.data.bones]
+        if gs: nm = g_[max(gs, key=lambda q: q.weight).group]; part[v.index] = 1 if re.match('(upper|lower)leg|foot|toe', nm) else 2 if re.match('(upper|lower)arm', nm) else 0
     for i, sl in enumerate(o.material_slots):
         m = sl.material; p = principled(m) if m else None; tx = [n for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image and n.image.colorspace_settings.name == 'sRGB'] if p else []
         if not tx or not p.inputs['Base Color'].links: continue
-        im = tx[0].image; w, h = im.size; a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a); a = a.reshape(h, w, 4)[..., :3]; uv = np.empty(len(me.loops) * 2, np.float32); me.uv_layers.active.data.foreach_get('uv', uv); uv = uv.reshape(-1, 2) % 1; vi = np.empty(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', vi); c = a[(uv[:, 1] * (h - 1)).astype(int), (uv[:, 0] * (w - 1)).astype(int)]; c = np.where(c < .04, c / 12.9, ((c + .055) / 1.055) ** 2.4); L, A_ = (c[part[vi] == k].mean(0) for k in (1, 2)); gain = A_ / L; print('LEGS', im.name, L.round(3), 'ARMS', A_.round(3), 'GAIN', gain.round(2), flush=True)
+        im = tx[0].image; w, h = im.size; a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a); a = a.reshape(h, w, 4)[..., :3]; uv = np.empty(len(me.loops) * 2, np.float32); me.uv_layers.active.data.foreach_get('uv', uv); uv = uv.reshape(-1, 2) % 1; vi = np.empty(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', vi); c = a[(uv[:, 1] * (h - 1)).astype(int), (uv[:, 0] * (w - 1)).astype(int)]; c = np.where(c < .04, c / 12.9, ((c + .055) / 1.055) ** 2.4); L, A_ = (c[part[vi] == k].mean(0) for k in (1, 2)); gain = A_ / L; assert np.isfinite(gain).all(), ('no skin found', np.bincount(part), sorted(g_.values())[:40]); print('LEGS', im.name, L.round(3), 'ARMS', A_.round(3), 'GAIN', gain.round(2), flush=True)
         at = me.attributes.get('leg') or me.attributes.new('leg', 'FLOAT', 'POINT'); at.data.foreach_set('value', (part == 1).astype(np.float32)); g = G(m.node_tree); q = g.n('ShaderNodeAttribute'); q.attribute_name = 'leg'; bc = p.inputs['Base Color']; old = bc.links[0].from_socket; g.put(bc, g.mix(q.outputs['Fac'], old, g.vmath('MULTIPLY', old, tuple(float(x) for x in gain))))
 
 
@@ -279,7 +280,7 @@ def white_cell(R):
 
 def nucleus(W, R):
     """Make the white cell clear like jelly, with the dark nucleus of three joined lobes inside."""
-    m = W.data.materials[0]; p = principled(m); g = G(m.node_tree); lw = g.n('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .5; g.put(p.inputs['Alpha'], g.math('ADD', .50, g.math('MULTIPLY', lw.outputs['Facing'], .9), clamp=True)); mb = bpy.data.metaballs.new('nucleus'); mb.resolution = mb.render_resolution = R * .05; o = link(bpy.data.objects.new('nucleus', mb))
+    m = W.data.materials[0]; p = principled(m); g = G(m.node_tree); lw = g.n('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .5; g.put(p.inputs['Alpha'], g.math('ADD', .16, g.math('MULTIPLY', lw.outputs['Facing'], 1.0), clamp=True)); mb = bpy.data.metaballs.new('nucleus'); mb.resolution = mb.render_resolution = R * .05; o = link(bpy.data.objects.new('nucleus', mb))
     for x, y, z, k in ((-.42, .05, .18, .50), (-.05, .12, -.22, .46), (.34, .08, .14, .50), (-.24, .10, -.03, .30), (.15, .10, -.05, .30)): e = mb.elements.new(); e.co = V((x, y, z)) * R; e.radius = k * R * 1.25
     mb.materials.append(body.wet('nucleus', (.17, .06, .30), .5, .3, .3, .4, 8, .15)); o.parent = W
 
@@ -293,7 +294,7 @@ def n6(n):   # inside an artery: germs slip past a white blood cell that is too 
         if len(Q) == 130: break
     print('CELLS', len(Q), flush=True)
     W = white_cell(.36); nucleus(W, .36); at = path(3.05) + V((-.33, 0, -.02)); W.location = at; K = W.data.shape_keys.key_blocks; F = [(5.2, .34, .08, 1.00, .135), (6.4, .10, .06, 1.05, .12), (7.0, .52, -.16, 1.1, .13), (8.2, .22, -.06, 1.12, .14), (9.4, .46, .10, 1.05, .11), (10.5, .12, .0, 1.1, .13), (11.5, .40, .02, 1.1, .12)]; GO = [(link(bpy.data.objects.new('germ', G_.data)), *x) for x in F]
-    for y, p, col in ((-1.0, 9, (1, .90, .86)), (-4.4, 15, (1, .72, .60)), (-8, 30, (1, .55, .40)), (-15, 80, (1, .42, .28)), (-23, 150, (1, .42, .28))): l = bpy.data.lights.new('l', 'POINT'); l.energy = p; l.color = col; l.shadow_soft_size = .3; l.specular_factor = .2; x = link(bpy.data.objects.new('l', l)); x.location = path(-y) + V((.35, 0, .68))
+    for y, p, col in ((-1.0, 9, (1, .90, .86)), (-4.4, 15, (1, .72, .60)), (-8, 30, (1, .55, .40)), (-15, 80, (1, .42, .28)), (-23, 150, (1, .42, .28))): l = bpy.data.lights.new('l', 'POINT'); l.energy = p; l.color = col; l.shadow_soft_size = .3; l.specular_factor = .2; x = link(bpy.data.objects.new('l', l)); x.location = path(-y) + V((.25, 0, .45))
     lamp(at + V((.15, 1.5, .55)), at, .45, 10, (.95, .97, 1)); c = up(Cam(27, 5.6, (.01, 100)), .05); T = tag(c, 'WHITE\nBLOOD CELL', 34)
     for f in range(0, n + 2):
         t = f / FPS; u = ease(f / n)
