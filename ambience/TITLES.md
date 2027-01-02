@@ -24,6 +24,12 @@ Examples from the owner:
 - `alone at the lighthouse.. 1 hour of ocean waves, storm sounds and ambient music`
 - `a rainy evening at the harbour café.. 1 hour of cosy café ambience`
 
+## 4K (owner, 2027-01-02: "If videos are 4k. Also mention that in title or description. But dont put 4k in every title.")
+- Say 4K only when the film is 4K **and YouTube already offers 2160p** for it. A 4K render alone is not enough. Never for a 1080p film.
+- The description carries it, in a natural sentence ("enjoy this cosy low-poly world in 4K"). A title may end with ` (4K)`, but not on every video. No big 4K label on the thumbnail.
+- Our upload key cannot edit text after the upload. So keep 4K out of `videos/SLUG.json`; once YouTube shows 2160p, add it in Studio, signed in as Poly Jitter.
+- The upload step refuses "4K" when the film is narrower than 3840.
+
 ## Description
 1. Two or three sentences about the place, like a small invitation. Use things that are really in the picture: whose coat is drying, what is on the table, who took the good chair.
 2. What one hears, in one short sentence.

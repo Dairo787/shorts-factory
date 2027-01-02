@@ -24,15 +24,16 @@ def sounds(scene):
     for n in ast.parse((HERE / 'sound.py').read_text()).body:
         if isinstance(n, ast.Assign) and n.targets[0].id == 'SCENES': return [k for bed in ast.literal_eval(n.value)[scene] for k in bed[0]]
 def words(x): return re.findall(r"[\w']+", x.lower())
-def info(slug, root=HERE / 'videos', seconds=None, v=None):
+def info(slug, root=HERE / 'videos', seconds=None, v=None, width=None):
     """Title and description of a video. The rules are in TITLES.md; what a program can check is checked here."""
     v = v or json.loads((root / f'{slug}.json').read_text()); t, d, tags = v.get('title', '').strip(), v.get('description', '').strip(), v.get('hashtags', [])
     if not t or not d: sys.exit(f'{slug}: no title or description yet; write them when the film is finished (TITLES.md)')
     full = d + '\n\n' + ' '.join(tags)
+    if width is not None and width < 3840 and re.search(r'\b4k\b', t + ' ' + full, re.I): sys.exit(f'{slug}: the text says 4K but the film is {width or "not known to be 4K"} wide (TITLES.md)')
     if v.get('test'): return v, t, full      # a private test; send() refuses to make it public
-    old = [o for f in root.glob('*.json') if f.stem != slug and (o := json.loads(f.read_text())).get('title') and not o.get('test')]; runs = lambda x: {tuple(w[i:i + 5]) for w in [words(x)] for i in range(len(w) - 4)}; tail = t.split('..')[-1].strip()
+    old = [o for f in root.glob('*.json') if f.stem != slug and (o := json.loads(f.read_text())).get('title') and not o.get('test')]; runs = lambda x: {tuple(w[i:i + 5]) for w in [words(x)] for i in range(len(w) - 4)}; plain = t.removesuffix(' (4K)'); tail = plain.split('..')[-1].strip()
     m = re.search(r'(\d+) (hour|minute)s?\b', tail); long = int(m[1]) * (3600 if m[2] == 'hour' else 60) if m else 0; have = sounds(v['scene'])
-    bad = [m_ for m_, x in (('title over 100 letters', len(t) > 100), ('title must be lower case', t != t.lower()), ('title needs its two dots once', len(re.findall(r'\.+', t)) != 1 or t.count('..') != 1 or '...' in t), ('title needs the length, like "1 hour"', not long), (f'title says {long} s, the film has {seconds} s', seconds and long and abs(long - seconds) > 60),
+    bad = [m_ for m_, x in (('title over 100 letters', len(t) > 100), ('title must be lower case', plain != plain.lower()), ('title needs its two dots once', len(re.findall(r'\.+', t)) != 1 or t.count('..') != 1 or '...' in t), ('title needs the length, like "1 hour"', not long), (f'title says {long} s, the film has {seconds} s', seconds and long and abs(long - seconds) > 60),
         ('< or > is not allowed', any(c in t + d for c in '<>')), ('description must have 80 to 900 letters', not 80 <= len(d) <= 900), ('hashtags belong in "hashtags"', '#' in d), ('needs 2 to 5 hashtags', not 2 <= len(tags) <= 5 or not all(re.fullmatch(r'#\w+', h) for h in tags))) if x]
     bad += [f'worn-out or forbidden: "{w[0]}"' for w in re.finditer(WORN, t + '\n' + d, re.I)]
     for p, k in HEARD:
@@ -41,7 +42,7 @@ def info(slug, root=HERE / 'videos', seconds=None, v=None):
     for o in old:
         both = runs(d) & runs(o['description'])
         if both: bad.append(f'same words as "{o["title"]}": {" ".join(min(both))}')
-        if o['title'].split('..')[-1].strip() == tail: bad.append(f'same second half as "{o["title"]}"')
+        if o['title'].removesuffix(' (4K)').split('..')[-1].strip() == tail: bad.append(f'same second half as "{o["title"]}"')
     if bad: sys.exit(f'{slug}: ' + '; '.join(bad))
     return v, t, full
 def call(method, url, data=None, headers=None, length=None):
@@ -78,7 +79,7 @@ def send_file(session, path, auth, chunk=CHUNK, wait=5, tries=12):
 def send(slug, film, thumb, run=None, allowed=None, api=API, token=None, taken=None, status=None, log=None, **kw):
     allowed = allowed or json.loads((HERE / 'upload.json').read_text())['allowed']
     if allowed not in ('private', 'public'): sys.exit('uploading is switched off (ambience/upload.json). Nothing was sent.')
-    check = json.loads(Path(film + '.check.json').read_text()); v, title, desc = info(slug, seconds=check['video_s'])
+    check = json.loads(Path(film + '.check.json').read_text()); v, title, desc = info(slug, seconds=check['video_s'], width=check.get('width', 0))
     if v.get('test') and allowed != 'private': sys.exit('a test video can only be private. Nothing was sent.')
     if run and not v.get('test') and str(v.get('written_after')) != str(run): sys.exit(f'title and description were not written for this film: written_after is {v.get("written_after")}, the film comes from run {run} (TITLES.md). Nothing was sent.')
     if not check.get('ok'): sys.exit('the film did not pass its checks (verify.py). Nothing was sent.')
@@ -149,6 +150,7 @@ def selftest(big=None):
     for s in ready: info(s)
     assert 'not written for this film' in refused(run='1', allowed='private', status='allowed') and 'the film has' in str(no(seconds=480))
     for k, x, why in (('title', 'The Last Train.. 1 hour of rain', 'lower case'), ('title', 'the last train, 1 hour of rain', 'two dots'), ('title', 'the last train.. rain and music', 'length'), ('title', 'the last train.. 1 hour of ocean waves', 'promises'), ('description', 'Immerse yourself in the rain. ' * 4, 'worn-out'), ('hashtags', ['#one'], 'hashtags')): assert why in no(v={**GOOD, k: x}), (k, x)
+    assert 'says 4K' in no(v={**GOOD, 'title': GOOD['title'] + ' (4K)'}, width=1920) and not no(v={**GOOD, 'title': GOOD['title'] + ' (4K)'}, width=3840)
     assert 'same words' in no(v={**GOOD, 'description': info(ready[-1])[0]['description']})
     if own: chk.unlink()
     print(f'upload selftest ok: {G["got"] / 1e6:.0f} MB arrived unchanged in {G["puts"]} requests, {mb:.0f} MB more memory')

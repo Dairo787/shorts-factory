@@ -6,7 +6,7 @@ def pr(f, sel, ent): return subprocess.run(['ffprobe', '-v', 'error', '-select_s
 def grab(f, t, n, w=480, h=270): b = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{max(0, t):.6f}', '-i', f, '-frames:v', str(n), '-vf', f'scale={w}:{h}:flags=area', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True, check=True).stdout; return np.frombuffer(b, np.uint8).reshape(-1, h, w).astype(np.float32)
 def snd(f, t, d): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t:.6f}', '-i', f, '-t', f'{d}', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)
 q = pr(F, 'v', 'stream=r_frame_rate,nb_frames,duration')[0].split(','); FPS = int(q[0].split('/')[0]); dv = float(q[1]); nf = int(q[2]); da = float(pr(F, 'a', 'stream=duration')[0]); nl = int(pr(L, 'v', 'stream=nb_frames')[0]); loop = nl / FPS; n = round(nf / nl)
-R['video_s'], R['audio_s'], R['frames'], R['expected_frames'] = dv, da, nf, n * nl
+R['width'] = int(pr(F, 'v', 'stream=width')[0]); R['video_s'], R['audio_s'], R['frames'], R['expected_frames'] = dv, da, nf, n * nl
 p = np.sort(np.array([float(x.strip(',')) for x in pr(F, 'v', 'packet=pts_time')])); d = np.diff(p); R['timestamps'] = dict(count=len(p), first=p[0], last=round(p[-1], 4), step_min=round(float(d.min()), 5), step_max=round(float(d.max()), 5))
 # picture: step between neighbouring frames at the joins, compared with the steps right before and after: a passing tree is not a jump, and a quiet moment hides nothing.
 # A key frame alone adds up to 0.17 grey levels (measured in the night train); a join may add 0.25
