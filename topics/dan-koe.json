@@ -4451,7 +4451,7 @@
    "idea": "A faceless worker takes the longer route home each night to pass a quiet class, a workshop window, or a late shift that adds skills or income, while another takes the shorter route and stays unchanged. The ending makes the longer path feel worth it because it leads to a brighter future room.",
    "hook": "Two routes home split at a street corner, one lit warmly, one dark.",
    "subarea": "discipline and long-term thinking",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -4474,6 +4474,16 @@
      "at": "2027-01-02T03:04:03+00:00",
      "status": "unused",
      "note": "returned, not made: too close to the-shortcut / the-walk-home / the-night-switch, but the run's 6-rejection cap was reached"
+    },
+    {
+     "at": "2027-01-02T10:02:45+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-02T10:02:49+00:00",
+     "status": "rejected",
+     "note": "too close to the-shortcut / the-walk-home / the-night-switch (long route vs short route, evening learning)"
     }
    ]
   },
@@ -4515,7 +4525,7 @@
    "idea": "At the checkout line, one character slowly adds snacks, extras, and extras again, while another arrives with a list and leaves with only what matters. The final scene shows one receipt glowing huge and cold, and the other short and warm, making restraint feel powerful and concrete.",
    "hook": "A checkout belt fills with one extra item after another.",
    "subarea": "shopping discipline",
-   "status": "unused",
+   "status": "rejected",
    "created": "2026-12-31T09:49:17+00:00",
    "source": {
     "provider": "openai",
@@ -4528,6 +4538,16 @@
      "at": "2026-12-31T09:49:17+00:00",
      "status": "unused",
      "note": "added from batch b-20261231-094917"
+    },
+    {
+     "at": "2027-01-02T10:02:45+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-02T10:02:49+00:00",
+     "status": "rejected",
+     "note": "same idea as the-list (list vs extras at the supermarket checkout)"
     }
    ]
   },
@@ -4537,7 +4557,7 @@
    "idea": "A faceless figure walks through a dark room and keeps flipping the lamp on only when needed, while another figure leaves every light blazing through the night. By morning, one room is calm and glowing, the other is drained and cold, landing on the idea that small daily control preserves money.",
    "hook": "A dark room, one hand reaching for a lamp switch.",
    "subarea": "expense control / energy discipline",
-   "status": "unused",
+   "status": "in_production",
    "created": "2027-01-02T09:30:20+00:00",
    "source": {
     "provider": "openai",
@@ -4550,6 +4570,16 @@
      "at": "2027-01-02T09:30:20+00:00",
      "status": "unused",
      "note": "added from batch b-20270102-093020"
+    },
+    {
+     "at": "2027-01-02T10:02:49+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-02T10:16:40+00:00",
+     "status": "in_production",
+     "note": "story switch-it-off"
     }
    ]
   },
@@ -4559,7 +4589,7 @@
    "idea": "Two people leave the same store with the same starting cash, but one tucks the receipt into a savings box while the other tosses it aside and reaches for another impulse buy. The ending shows one person with a growing gold stack and the other staring at an empty wallet, making the cost of quick spending instantly visible.",
    "hook": "Two identical shopping bags, split down the middle.",
    "subarea": "spending choices / impulse control",
-   "status": "unused",
+   "status": "rejected",
    "created": "2027-01-02T09:30:20+00:00",
    "source": {
     "provider": "openai",
@@ -4572,6 +4602,16 @@
      "at": "2027-01-02T09:30:20+00:00",
      "status": "unused",
      "note": "added from batch b-20270102-093020"
+    },
+    {
+     "at": "2027-01-02T10:02:49+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-02T10:03:16+00:00",
+     "status": "rejected",
+     "note": "too close to the-receipt-drawer / four-envelopes / the-list (receipts, impulse buys, same cash two people)"
     }
    ]
   },
@@ -4581,7 +4621,7 @@
    "idea": "A bare shelf slowly fills with useful items bought over time: a pan, a tool, a notebook, a spare bulb, each one glowing warmer as it earns its place. The payoff is a home that quietly runs better because the purchases were chosen for function, not flash.",
    "hook": "An empty shelf under a single amber lamp.",
    "subarea": "asset building / practical purchases",
-   "status": "unused",
+   "status": "rejected",
    "created": "2027-01-02T09:30:20+00:00",
    "source": {
     "provider": "openai",
@@ -4594,6 +4634,16 @@
      "at": "2027-01-02T09:30:20+00:00",
      "status": "unused",
      "note": "added from batch b-20270102-093020"
+    },
+    {
+     "at": "2027-01-02T10:03:16+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-02T10:03:19+00:00",
+     "status": "rejected",
+     "note": "too close to the-toolbox / a-place-for-it (board or shelf filling with useful things, system shape used last run)"
     }
    ]
   },
@@ -4603,7 +4653,7 @@
    "idea": "A worker divides cash into labeled envelopes for rent, food, savings, and taxes, and each envelope glows with its own steady warmth. The payoff is calm at payday instead of panic, showing that giving money a job creates control.",
    "hook": "Several white envelopes on a dark table, one glowing gold.",
    "subarea": "budgeting / money system",
-   "status": "unused",
+   "status": "rejected",
    "created": "2027-01-02T09:30:20+00:00",
    "source": {
     "provider": "openai",
@@ -4616,6 +4666,16 @@
      "at": "2027-01-02T09:30:20+00:00",
      "status": "unused",
      "note": "added from batch b-20270102-093020"
+    },
+    {
+     "at": "2027-01-02T10:03:19+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-02T10:03:22+00:00",
+     "status": "rejected",
+     "note": "same idea as four-envelopes (cash split into labelled envelopes)"
     }
    ]
   },
@@ -4625,7 +4685,7 @@
    "idea": "Two neighbors face the same broken tool or missing item: one borrows it and returns it carefully, the other keeps borrowing until trust turns cold. The ending shows the respectful borrower welcomed again, while the careless one is left outside the door, making reputation feel physical.",
    "hook": "A borrowed tool passing hand to hand under a porch lamp.",
    "subarea": "relationships / trust / reputation",
-   "status": "unused",
+   "status": "rejected",
    "created": "2027-01-02T09:30:20+00:00",
    "source": {
     "provider": "openai",
@@ -4638,6 +4698,16 @@
      "at": "2027-01-02T09:30:20+00:00",
      "status": "unused",
      "note": "added from batch b-20270102-093020"
+    },
+    {
+     "at": "2027-01-02T10:03:22+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-02T10:03:28+00:00",
+     "status": "rejected",
+     "note": "same idea as the-borrowed-car (careful vs careless borrower, trust)"
     }
    ]
   },
@@ -4647,7 +4717,7 @@
    "idea": "A family table begins with one serving bowl, then a second person quietly prepares an extra portion for tomorrow before anyone notices. The next night, when food runs low, the saved bowl glows like insurance against stress, showing the value of planning ahead.",
    "hook": "A warm kitchen table with one extra covered bowl.",
    "subarea": "food planning / preparation",
-   "status": "unused",
+   "status": "in_production",
    "created": "2027-01-02T09:30:20+00:00",
    "source": {
     "provider": "openai",
@@ -4660,6 +4730,16 @@
      "at": "2027-01-02T09:30:20+00:00",
      "status": "unused",
      "note": "added from batch b-20270102-093020"
+    },
+    {
+     "at": "2027-01-02T10:03:28+00:00",
+     "status": "reserved",
+     "note": "taken for production"
+    },
+    {
+     "at": "2027-01-02T10:16:40+00:00",
+     "status": "in_production",
+     "note": "story the-extra-bowl"
     }
    ]
   },
