@@ -10,6 +10,7 @@ WireFocus "line: N" (the script line, spoken 3 to 10 s in), Glow of Wealth "drop
 Without song.txt the song is picked from the slug.
 A song is never looped (owner 2027-01-02): if it ends before the video does, no song is added, exit code 3, and render.yml
 leaves that video out and tells the owner, who finds a longer version.
+Glow songs with a beat drop: two-faced and solitude (solitude: drop 3 to 7.5 s only).
 WireFocus: the song plays under the voice (2 LU below it after the drop, otherwise 3). Glow of Wealth (no voice): the song
 replaces the sound at -14 LUFS. Songs play from their start, except two-faced, which starts so that the drop hits on time.
 A Glow story that names two-faced without a usable drop time gets another song and a warning.
@@ -21,7 +22,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # style -> (video folder, songs folder)
 CHANNELS = {'dan-koe': ('night-parable/stories', 'glow-of-wealth'), 'minimalistic-graphics': ('wirefocus', 'wirefocus')}
-DROP = {'two-faced': 51.87}          # seconds into the song
+DROP = {'two-faced': 51.87, 'solitude': 16.81}   # seconds into the song
+MIN_START = {'solitude': 9.3}        # before this the intro is too quiet to open a video (owner 2027-01-02)
 STORY_DROP_MAX = 25                  # latest beat drop in a Glow video (owner 2026-12-26)
 NEEDS_A_REASON = {'discipline'}      # only when the writer asks: it is for physical discipline scenes (owner)
 
@@ -45,9 +47,14 @@ def drop_moment(starts, wanted=None):
     return min(near, key=lambda s: abs(s - 7)) if near else 6.0
 
 
-def story_drop_ok(drop, dur):
-    """A Glow story's beat drop: 3 to 25 s and at least 4 s before the end."""
-    return drop is not None and 3 <= drop <= min(dur - 4, STORY_DROP_MAX)
+def latest_drop(name):
+    """Latest second a Glow video may place this song's drop without starting in its quiet intro."""
+    return min(STORY_DROP_MAX, DROP[name] - MIN_START.get(name, 0))
+
+
+def story_drop_ok(drop, dur, name='two-faced'):
+    """A Glow story's beat drop: 3 s to latest_drop(), and at least 4 s before the end."""
+    return drop is not None and 3 <= drop <= min(dur - 4, latest_drop(name))
 
 
 def ff(*a):
@@ -86,8 +93,8 @@ def add(style, slug, video, songs_dir):
     choice = story / 'song.txt'
     name, wanted, drop = pick(choice.read_text() if choice.exists() else '', slug, songs)
     dur, out = duration(video), video.with_suffix('.song.mp4')
-    if style == 'dan-koe' and name in DROP and not story_drop_ok(drop, dur):
-        print(f'::warning::{slug}: {name} needs "drop: S" from 3 to {min(dur - 4, STORY_DROP_MAX):.0f} s, got {drop}: another song used')
+    if style == 'dan-koe' and name in DROP and not story_drop_ok(drop, dur, name):
+        print(f'::warning::{slug}: {name} needs "drop: S" from 3 to {min(dur - 4, latest_drop(name)):.1f} s, got {drop}: another song used')
         name = pick('', slug, [s for s in songs if s not in DROP])[0]
     elif style == 'dan-koe' and not choice.exists() and name in DROP:
         name = pick('', slug, [s for s in songs if s not in DROP])[0]
@@ -132,6 +139,7 @@ def selftest():
     try: pick('nope', 'x', songs); raise AssertionError('unknown song must fail')
     except SystemExit: pass
     assert covers(69.2, 0, 59.3) and not covers(34.0, 0, 45.4) and not covers(356.8, 320, 45)
+    assert story_drop_ok(7, 40, 'solitude') and not story_drop_ok(8, 40, 'solitude') and story_drop_ok(20, 40)
     print('selftest ok')
 
 
