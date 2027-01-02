@@ -16,7 +16,7 @@ TEXT = {'s01': [LINE('s01', .045, 84, [('PARTY: ', 0), ('40', 1), (' CAME', 0)])
         's09b': [LINE('s09b', .09, 84, [('ONE YEAR LATER', 0)])],
         's10': [dict(kind='draft', text='Who can help\nme move?', at=(26, n['s10']), x=.5, y=.40, px=62)],
         's12': [LINE('s12', .09, 88, [('BE THE ONE', 0)], [('WHO ', 0), ('SHOWS UP', 1), ('.', 0)], a=16, gap=14)]}
-BOARD = [('s01', 14), ('s02', 44), ('s02b', 24), ('s02b', 52), ('s02b', 74), ('s03', 30), ('s04', 80), ('s05', 60), ('s06', 42), ('s07', 70), ('s08', 40), ('s08b', 36), ('s09', 96), ('s09b', 24), ('s10', 80), ('s11', 36), ('s11', 114), ('s12', 70)]
+BOARD = [('s01', 14), ('s02', 44), ('s02b', 24), ('s02b', 52), ('s02b', 74), ('s03', 30), ('s04', 80), ('s05', 60), ('s06', 42), ('s07', 70), ('s08', 40), ('s08b', 36), ('s09', 96), ('s09b', 24), ('s10', 70), ('s11', 36), ('s11', 114), ('s12', 70)]
 WANTED = []
 
 
@@ -33,9 +33,9 @@ def sounds():
     # the fridge
     bed('s08b', 'wind', -36, fade=.25); one('s08b', 4, 'creak_1', -13); one('s08b', 18, 'creak_2', -16); one('s08b', 23, 'soft_heavy_0', -9); one('s08b', 40, 'metal_0', -22, len=.3); steps('s08b', 'leo', 'stone', -13)
     # the calendar, and off he goes
-    bed('s09b', 'room_tone', -40, fade=.25); one('s09b', 18, 'bookPlace1', -12); one('s09b', 40, 'cloth2', -15); steps('s09b', 'leo', 'wood', -11); one('s09b', 66, 'door_open_1', -14)
+    bed('s09b', 'room_tone', -40, fade=.25); one('s09b', 18, 'bookPlace1', -12); one('s09b', 40, 'cloth2', -15); steps('s09b', 'leo', 'wood', -11); one('s09b', 70, 'door_open_1', -14)
     # a year later: the door, the typing
-    bed('s10', 'wind', -37, fade=.25); one('s10', 4, 'door_open_2', -11)
+    bed('s10', 'wind', -37, fade=.25);
     for i, f in enumerate(range(28, 62, 3)): one('s10', f, 'metalClick', -24, len=.04, rate=1.7 + .1 * (i % 3))
     # there already: arms up, down the step, the same cup
     bed('s11', 'wind', -37, fade=.25); bed('s11', 'countryside', -42, fade=.25); one('s11', 16, 'cloth2', -11); one('s11', 56, 'cloth4', -15); steps('s11', 'sam', 'stone', -12); one('s11', 100, 'soft_1', -10); one('s11', 101, 'cloth1', -18)
