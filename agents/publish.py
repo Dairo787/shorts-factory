@@ -202,8 +202,11 @@ def already_posted(style, slug, log=None):
 
 
 def list_uploads(style):
-    """The channel's public and scheduled videos, newest first."""
-    for t, w in sorted(yt_uploads({'Authorization': 'Bearer ' + yt_access(style)}), key=lambda u: u[1], reverse=True):
+    """The channel's name, then its public and scheduled videos, newest first."""
+    auth = {'Authorization': 'Bearer ' + yt_access(style)}
+    _, _, me = http('GET', 'https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true', headers=auth)
+    print('channel:', ', '.join(i['snippet']['title'] for i in me.get('items', [])) or '(none)')
+    for t, w in sorted(yt_uploads(auth), key=lambda u: u[1], reverse=True):
         print(f'{w:%Y-%m-%d %H:%M}Z {"scheduled" if w > datetime.now(timezone.utc) else "public   "} {t}')
 
 
