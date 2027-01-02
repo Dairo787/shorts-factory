@@ -21,6 +21,9 @@ work = vd / 'work'
 shutil.rmtree(work, ignore_errors=True); (work / 'fonts').mkdir(parents=True)
 for f in ('inter-600-normal.woff2', 'inter-700-normal.woff2', 'inter-tight-latin-800-normal.woff2'):
     shutil.copy(KIT / 'fonts' / f, work / 'fonts' / f)
-shutil.copy(HERE / 'glow.js', work / 'glow.js'); shutil.copy(vd / 'story.js', work / 'story.js')
-(work / 'index.html').write_text((HERE / 'template.html').read_text().replace('__DATA__', json.dumps(data).replace('</', '<\\/')))
+assert 'R.render(' in (vd / 'story.js').read_text(), 'old look: story.js must build its scenes with R.shot + R.render (glow-figure/RICH.md)'
+for src in (HERE / 'glow.js', HERE / 'rich.js', vd / 'story.js'): shutil.copy(src, work / src.name)
+html = (HERE / 'template.html').read_text().replace('<script src="story.js">', '<script src="rich.js"></script>\n<script src="story.js">')
+assert 'rich.js' in html
+(work / 'index.html').write_text(html.replace('__DATA__', json.dumps(data).replace('</', '<\\/')))
 print(f'{dur:.3f}')

@@ -6,8 +6,8 @@ This file is the brief for the daily WireFocus cloud writer. Each run makes **2 
 1. `writing-standard/wirefocus.md`: binding for every WireFocus script. Where it differs from the general standard, it wins.
 2. `writing-standard/STANDARD.md`, then each standard file when its step comes: `research-workflow.md`, `structures.md`, `hooks.md`, `narration.md`, `qc-scorecard.md`, `creative-review.md`, `captions.md`, `knowledge-base.md`, `styles/minimalistic-graphics.json` (only its `comparison` layer is active). Files they link to that are not in this repo (`research/`, `tools/`, `performance/`, scene spec) are not needed here.
 3. `topics/briefs/minimalistic-graphics.md` (the channel, the topic test, what is already made).
-4. `glow-figure/glow.js` in full (the engine: `G.scene`, `G.at`, pawns, pills, tags, counters, bars, charts, cash, captions). Reuse its helpers.
-5. The example video `wirefocus/head-start/` (`script.txt`, `story.js`, `caption.txt`) and `wirefocus/LOG.md`.
+4. `glow-figure/RICH.md`, `glow-figure/rich.js` and `glow-figure/glow.js` (the engine: `R.shot`, `G.at`, captions, helpers).
+5. The example picture `glow-figure/example-rich/story.js` (its words: `wirefocus/one-more-saturday/script.txt`) and `wirefocus/LOG.md`. Older folders show the old look: do not copy their `story.js`.
 
 **Do not edit** `glow-figure/`, `night-parable/`, `render2d.mjs`, `make.sh`, `agents/`, `writing-standard/`, `.github/` or other videos' folders. If a drawing helper is missing, draw it inside your own `story.js`.
 
@@ -35,10 +35,11 @@ Work in `wirefocus/<slug>/writing/` (lower-case words joined by hyphens):
 
 Then the final narration goes in `wirefocus/<slug>/script.txt`: one sentence per line; as many lines and words as the idea needs, insight or motivation (cut every line that doesn't earn its place; no fixed length, owner 2026-12-20; 180 s at most, about 540 words with Jessica). Swear words (if any) are written plainly, as Jessica should say them, never starred out, and follow `wirefocus.md` section 11: at most 2, none in the first two lines. Spell numbers the way Jessica should say them when the digits could be misread (the head-start example writes "two hundred dollars", "seventy-two thousand"). No markup. Do NOT use `<pause>` or blank lines (owner 2026-12-23: they make hard pauses).
 
-## Picture: `wirefocus/<slug>/story.js`
-- Built like `wirefocus/head-start/story.js`: `G.scene(start, end, draw)` per beat, times anchored to the narration with `G.at('word', n)` and `G.lineStart(i)`, never to fixed seconds. Every word you anchor to must appear in `script.txt`.
-- Visual identity (`wirefocus.md` section 8): glowing faceless pawns on near-black, one literal prop or metaphor per idea that reinforces the line under it. Never decoration only. On-screen numbers match the ledger. Dollars only.
-- Motivation videos (`wirefocus.md` section 10.7): the pawn labelled `You` acts out the lines around one central image; the light and motion build toward the payoff, which gets a big `G.headline`. No swear word on any pill, headline, tag or prop; the captions alone show it, censored automatically by the engine ("b*tch", "f*ck").
+## Picture: `wirefocus/<slug>/story.js` (owner 2027-01-02: only the new look with much more going on)
+Follow `glow-figure/RICH.md` exactly. Read it, `glow-figure/rich.js` and `glow-figure/example-rich/story.js` before writing.
+Rich scenes only (`R.shot`): places, a figure that acts with its arms, props that change, a moving camera, transitions.
+The old plain `G.scene` picture is refused by the build. Anchor times with `G.at('word', n)` and `G.lineStart(i)`, never fixed seconds;
+every word you anchor to must appear in `script.txt`.
 
 ## Description: `wirefocus/<slug>/caption.txt`
 Line 1: one short caption sentence that does not give the ending away, with **no swear word** (YouTube treats strong words in titles and metadata as no-ads or age-restriction signals; `wirefocus.md` section 11). The owner's video title follows the same rule. Then a blank line, then `Sources:` with one full reference and link per finding narrated, then, when the video uses example maths or money figures, one line such as "Example only: ... Not financial advice." A motivation video with no facts has no Sources block; one with any fact, story or quote lists each source. No hashtags (the owner adds them).
@@ -54,7 +55,7 @@ Line 1 is one of these ids. Pick the one that fits the script best and vary betw
 ## Check before pushing (mandatory)
 1. Setup: `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install`. Use Google Chrome if present (`export CHROME_PATH=$(which google-chrome || which chromium || which chromium-browser)`), otherwise `npx playwright install chromium` and leave `CHROME_PATH` unset. Install `ffmpeg` if it is missing.
 2. Stand-in narration (no API call, the real voice is made on GitHub): `python3 agents/narrate.py estimate wirefocus/<slug>`, then `python3 glow-figure/build.py wirefocus/<slug>`. It prints the length: there is no target (the story decides, `wirefocus.md` section 7), but keep it under about 170 s so the real read stays under the 180 s Shorts ceiling.
-3. Stills: `node render2d.mjs wirefocus/<slug>/work out/st-<slug> 0 30 --at 1,5,9,...` with 12 to 16 times spread over the whole video, at least one inside every scene. It exits with an error on any page error (for example a word that is not in the script): fix it.
+3. Stills: `node render2d.mjs wirefocus/<slug>/work out/st-<slug> 0 30 --at 1,5,9,...` with 20 or more times spread over the whole video, at least one inside every scene. It exits with an error on any page error (for example a word that is not in the script): fix it.
 4. **Look at every still** (open the `.jpg` files). Fix: text outside the frame or cut off, overlapping text, tags or captions, empty frames, a prop that does not read as what it is, a number that differs from the script. Keep text inside x 65 to 1015 and y 150 to 1500.
 5. Up to 3 fix rounds. If it still fails, put the topic back (see Topic, step 4) and stop.
 
