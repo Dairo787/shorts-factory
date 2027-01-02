@@ -176,25 +176,25 @@ def s02(n):   # everybody lifts a cup to Leo; Sam comes with one too
 
 def s02b(n):   # close: Leo sees the cup, raises a flat hand (no) and turns away
     room('party', 7); L = V((-.4, -2.0, 2.4)); leo, sam = who('leo'), who('sam')
-    ya = lambda f: track([(0, -.1), (32, -.1), (43, 3.0)], f); w = Walk([(-.36, .05), (-1.25, .15)], [(42, 0), (68, .89)], .32)
-    no = lambda f: track([(9, 0), (18, 1), (32, 1), (39, 0)], f); palm = lambda f: V((-.06, -.24, 1.40))
+    ya = lambda f: track([(0, -.1), (32, -.1), (43, 3.0)], f); w = Walk([(-.46, .05), (-1.30, .15)], [(42, 0), (68, .85)], .32)
+    no = lambda f: track([(9, 0), (18, 1), (32, 1), (39, 0)], f); palm = lambda f: V((-.24, -.26, 1.36)); away = lambda f: track([(9, 0), (18, 1), (32, 1), (40, 0)], f)
     def lp(f):
-        x, y = (w(f)['pos'][0], w(f)['pos'][1]) if f > 42 else (-.36, .05)
-        hands = {'R': tuple(V(pt(x, y, ya(f), .14, -.24, 1.04)).lerp(V((x - .40, -.12, 1.92)), track([(36, 0), (50, 1)], f)))}
+        x, y = (w(f)['pos'][0], w(f)['pos'][1]) if f > 42 else (-.46, .05)
+        hands = {'R': tuple(V(pt(x, y, ya(f), .14, -.24, 1.04)).lerp(V((x - .22, -.12, 1.90)), track([(36, 0), (50, 1)], f)))}
         if no(f) > 0: hands['L'] = (*palm(f), no(f))
         P = {**w(f), 'yaw': 3.0} if f > 42 else stand(x, y, 0, ya(f))
-        return {**P, 'head': (track([(6, .25), (16, .05), (36, .05), (52, -.3)], f), 0, 0), 'hands': hands, 'elbow': {'R': .7, 'L': .5}, **({'palm': {'L': (0, 0, 1)}} if no(f) > .5 else {})}
+        return {**P, 'lean': -.16 * away(f), 'head': (track([(6, .25), (16, -.05), (36, -.05), (52, -.3)], f), -1.0 * away(f), 0), 'hands': hands, 'elbow': {'R': .7, 'L': .5}, **({'palm': {'L': (0, 0, 1)}} if no(f) > .5 else {})}
     act(leo, n, lp, L, k=2.6)
     held(cup(), leo, 'R', n, (0, -.03, .05))
     follow(open_hand(leo.mats[0]), lambda f: V(leo.log['hands'][f][0]) + V((0, -.02, -.03)) if no(f) > .6 else V((-9, 0, 1)), n, lambda f: -.95)
-    cupz = lambda f: V((track([(0, .02), (10, .02), (36, .03), (64, .24)], f), track([(0, -.16), (36, -.16), (64, -.22)], f), track([(0, 1.24), (10, 1.33), (38, 1.33), (64, .98)], f)))
-    act(sam, n, lambda f: stand(.42, .0, 0, math.pi + .15, lean=track([(8, .06), (40, .02), (64, -.02)], f), head=(track([(0, -.05), (40, .0), (66, .55)], f), 0, 0), round=track([(40, 0), (66, .3)], f), hands={'R': (*(cupz(f)), 1)}, elbow={'R': .4}), L, k=2.6)
+    cupz = lambda f: V((track([(0, .10), (10, .10), (36, .11), (64, .26)], f), track([(0, -.16), (36, -.16), (64, -.22)], f), track([(0, 1.24), (10, 1.33), (38, 1.33), (64, .98)], f)))
+    act(sam, n, lambda f: stand(.50, .0, 0, math.pi + .15, lean=track([(8, .06), (40, .02), (64, -.02)], f), head=(track([(0, -.05), (40, .0), (66, .55)], f), 0, 0), round=track([(40, 0), (66, .3)], f), hands={'R': (*(cupz(f)), 1)}, elbow={'R': .4}), L, k=2.6)
     held(cup('e9e2d0'), sam, 'R', n, (-.02, -.03, .06))
-    for i, x, y in ((0, -1.75, .6), (2, 1.15, 1.4)):
+    for i, x, y in ((0, -1.75, .6), (3, 1.15, 1.4)):   # not g2: curly hair would read as LEO
         g = who(f'g{i}'); act(g, n, lambda f, x=x, y=y, i=i: stand(x, y, 0, DOWN + .3 * i - .3, sway=.04 * math.sin(f * .3 + i), head=(-.1, 0, 0), hands={'R': (x - .3, y - .2, 1.7 + .08 * math.sin(f * .35 + i))}), L, k=2.0)
         held(cup(), g, 'R', n)
     key_light((-2.0, -3.0, 2.6), 70); fill_light((2.6, -2.4, 2.0), 40)
-    camera([(0, (-.08, -4.7, 1.72), (-.08, 0, 1.34), 50), (38, (-.08, -4.6, 1.70), (-.08, 0, 1.33), 50), (n, (.25, -4.2, 1.60), (.26, 0, 1.24), 55)], n, 2.2); finish(.45, .3)
+    camera([(0, (-.08, -4.7, 1.72), (-.08, 0, 1.34), 50), (52, (-.08, -4.6, 1.70), (-.08, 0, 1.33), 50), (n, (.25, -4.2, 1.60), (.26, 0, 1.24), 55)], n, 2.2); finish(.45, .3)
 
 
 def s03(n):   # alone among the boxes he writes to everybody
@@ -255,8 +255,8 @@ def s06(n):   # 8 AM, rain: two guests see him and walk faster
     act(leo, n, lambda f: sit(.42, -.50, DOWN + .75, 1.76, lean=.38, round=.34, head=(.55, track([(30, 0), (46, .5), (62, .2)], f), 0), hands={'L': pt(.42, -.50, DOWN + .75, .40, .12, .76), 'R': pt(.42, -.50, DOWN + .75, .40, -.14, .76)}, elbow={'L': .7, 'R': .7}), L, k=2.2)
     xa = lambda f: 2.35 - 2.3 * (f / n) - .5 * max(0, (f - 40) / n); a, b = who('g0'), who('g2')
     for p, dx, dy, tw in ((a, 0, 0, 0), (b, .42, .30, 0)):
-        w = Walk([(2.6 + dx, .85 + dy), (-1.6 + dx, .85 + dy)], [(-12, 0), (34, 1.25), (n + 2, 3.6)], .38)
-        act(p, n, lambda f, w=w: {**w(f), 'head': (.08, track([(20, 0), (34, .85), (44, .85), (54, -.2)], f), 0), 'hands': {'L': (*pt(*w(f)['pos'][:2], w(f)['yaw'], .22, .06, 1.22), 1)} if p is a else {}}, L, k=2.0)
+        w = Walk([(2.6 + dx, -1.35 + dy), (-1.6 + dx, -1.35 + dy)], [(-12, 0), (34, 1.25), (n + 2, 3.6)], .38)
+        act(p, n, lambda f, w=w: {**w(f), 'head': (.08, track([(20, 0), (34, -.85), (44, -.85), (54, .2)], f), 0), 'hands': {'L': (*pt(*w(f)['pos'][:2], w(f)['yaw'], .22, .06, 1.22), 1)} if p is a else {}}, L, k=2.0)
     held(umbrella(), a, 'L', n, (.10, .02, -.02))
     rain(n, (-4, 4), 2600); carton((-1.5, -1.6, 0), .75, -.4)
     key_light((-3.4, -3.6, 3.0), 170, (.80, .86, 1)); fill_light((3.6, -3.0, 2.4), 90); lamp('warmshop', (2.6, 2.4, 2.0), 90, (1, .62, .28), .4)
@@ -277,7 +277,7 @@ def s07(n):   # headlights in the rain: Sam, with the message still on the phone
     follow(phone3(1.5), lambda f: ph(f) + V((.02, -.07, .08)) if f > 34 else V((-9, 0, 1)), n, lambda f: math.pi)
     rain(n, (-4, 4), 2600)
     key_light((-3.4, -3.6, 3.0), 110, (.80, .86, 1)); fill_light((3.6, -3.0, 2.4), 80)
-    street_cam(n, -.15); finish(.5, .3)
+    camera([(0, (-.55, -10.0, 2.8), (-.55, .1, 1.2), 52), (n, (-.55, -9.5, 2.7), (-.55, .1, 1.19), 52)], n, 4); finish(.5, .3)
 
 
 def s08(n):   # two of them: up it goes
