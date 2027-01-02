@@ -1,0 +1,16 @@
+Why One Nostril Always Breathes More (StickFolkFacts) - sources, all opened 2027-01-02
+
+1. Sobel N, Khan RM, Saltman A, Sullivan EV, Gabrieli JDE. "The world smells different to each nostril." Nature 402, 35 (1999). DOI 10.1038/46944. https://www.nature.com/articles/46944
+   Used for: airflow is greater into one nostril because of a slight swelling on one side; the side switches every few hours; the airflow difference makes each nostril best tuned to different smells, so each sends the brain a slightly different picture (abstract).
+2. "The Science of Smell", Stanford Magazine, January/February 2000. https://stanfordmag.org/contents/the-science-of-smell
+   Used for: the test: equal amounts of two smells absorbed at different rates; volunteers told the mix changed each trial; one nostril covered, then the other; 17 of the 20 smelled more of the other substance through the low-airflow nostril, the high-airflow side smelled more peppermint-like; retested hours later after the airflow switched, most answers switched; the difference is subtle.
+3. Michael D. Lemonick, "The Nose Knows Left From Right", TIME, 15 November 1999. https://content.time.com/time/magazine/article/0,9171,992595,00.html
+   Used for: one nostril always pulls in a bit more air, the swelling switches every few hours, few of us notice; it had seemed an anatomical curiosity; some smells are detected more easily in fast air, others in slow air; the scientists theorize this helps us pick up more of the smells around us.
+4. "Sense of smell works in 'stereo'", The Irish Times, 8 November 1999. https://www.irishtimes.com/news/sense-of-smell-works-in-stereo-1.247697
+   Used for: swelling alternating every few hours; each nostril delivers a slightly different message; the team said the system enhanced overall sensitivity to smells.
+5. Zhao K et al., Chemical Senses 2018 (nasal anatomy, airflow and smell thresholds). https://pmc.ncbi.nlm.nih.gov/articles/PMC5913651/
+   Used for: L-carvone is minty and highly soluble in nasal mucus; responses to such smells drop more as airflow falls; restates Sobel 1999's result that L-carvone was weaker through the lower-flow nostril.
+6. Ronald Eccles, "The role of nasal congestion as a defence against respiratory viruses", Clinical Otolaryngology 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC7675291/
+   Used for: the narrow side is congested turbinate tissue filled with blood (large veins), with lower airflow; airflow alternates with the nasal cycle.
+7. David M. Coppola, "The sorption/chromatography hypothesis of olfactory discrimination", BioEssays 2022. https://par.nsf.gov/servlets/purl/10312440
+   Used for: background on "sorption", how readily a smell dissolves in the nose's mucus.
