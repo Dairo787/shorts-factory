@@ -26,6 +26,19 @@ def bubble(text, px=50):
     s = Image.new('RGBA', im.size); s.putalpha(im.getchannel('A').filter(ImageFilter.GaussianBlur(12)).point(lambda v: int(v * .45))); s.alpha_composite(im); return s
 
 
+def draft(text, full, px=62):
+    """A message still being typed: a text field with a cursor and a grey send button. No speech tail: it was not sent."""
+    f = F7(px); L = text.split('\n'); n = len(full.split('\n')); tw = max(f.getlength(l) for l in full.split('\n')); w = tw + px * 3.3; h = px * 1.26 * n + px * .95; k = 3
+    im = Image.new('RGBA', (int((w + 60) * k), int((h + 60) * k))); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([30 * k, 20 * k, (30 + w) * k, (20 + h) * k], px * .62 * k, (255, 255, 255, 255))
+    cx, cy, r = 30 + w - px * 1.05, 20 + h - px * 1.0, px * .62; d.ellipse([(cx - r) * k, (cy - r) * k, (cx + r) * k, (cy + r) * k], (186, 190, 198, 255))
+    d.line([(cx * k, (cy + r * .5) * k), (cx * k, (cy - r * .5) * k)], (255, 255, 255, 255), 7 * k); d.line([((cx - r * .4) * k, (cy - r * .1) * k), (cx * k, (cy - r * .52) * k), ((cx + r * .4) * k, (cy - r * .1) * k)], (255, 255, 255, 255), 7 * k, 'curve')
+    im = im.resize((im.width // k, im.height // k), Image.LANCZOS); d = ImageDraw.Draw(im); x = 30 + px * .7; y = lambda i: 20 + px * .475 + px * 1.26 * (i + .5)
+    for i, l in enumerate(L): d.text((x, y(i)), l, (17, 17, 20, 255), f, 'lm')
+    end = x + f.getlength(L[-1]) + 5; d.rectangle([end, y(len(L) - 1) - px * .55, end + 6, y(len(L) - 1) + px * .55], (36, 112, 232, 255))
+    s = Image.new('RGBA', im.size); s.putalpha(im.getchannel('A').filter(ImageFilter.GaussianBlur(12)).point(lambda v: int(v * .45))); s.alpha_composite(im); return s
+
+
 CACHE = {}
 def paste(im, key, make, cx, cy, scale=1, alpha=1):
     if alpha <= .01: return
@@ -48,6 +61,8 @@ def draw(im, shot, f):
             for j, parts in enumerate(t['lines']): k = soft((f - a - j * t.get('gap', 14) + 1) / 10); paste(im, ('l', shot, j, t.get('y')), lambda: words([(p, AMBER if hot else WHITE) for p, hot in parts], t.get('px', 98)), W / 2, H * t.get('y', .115) + j * t.get('px', 98) * 1.12, 1, k * o)
         if t['kind'] == 'msg':   # phone message, fixed place, pops in
             key = ('m', t['text']); CACHE.get(key) or CACHE.__setitem__(key, bubble(t['text'], t.get('px', 62))); p = clamp((f - a + 1) / 7); paste(im, key, None, t['x'] * W, t['y'] * H, 1 + .10 * np.sin(p * np.pi) - (1 - p) ** 2 * .5, min(1, p * 2) * o)
+        if t['kind'] == 'draft':   # typed letter by letter, then it just waits
+            s = t['text'][:max(1, round(len(t['text']) * clamp((f - a) / 36)))]; paste(im, ('d', s), lambda: draft(s, t['text'], t.get('px', 62)), t['x'] * W, t['y'] * H, 1, i * o)
         if t['kind'] == 'tag':   # name over the head
             m = META.setdefault(shot, meta(shot)); x, y, r = m['heads'][t['who']][min(f, m['n']) - 1]; paste(im, ('t', t['text']), lambda: words([(t['text'], WHITE)], 58), x * W, max(H * .03, (y - r) * H - 62), 1, i * o)
         if t['kind'] == 'say':
