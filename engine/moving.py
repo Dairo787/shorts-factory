@@ -44,15 +44,6 @@ def tipped(loc, a, yaw, p):
     return V(loc) + V((x * math.cos(yaw) - p[1] * math.sin(yaw), x * math.sin(yaw) + p[1] * math.cos(yaw), z))
 
 
-def open_hand(m):
-    """Flat hand with fingers up (a "no" palm), wrist at the origin, palm facing +X."""
-    g = link(bpy.data.objects.new('openhand', None)); parts = [ball('ohp', .06, (0, 0, .045), m, (.35, 1.0, 1.0))]
-    parts += [tube('ohf', [(0, y, .07), (0, y * 1.5, .165 - .015 * abs(i - 1))], .015, m) for i, y in enumerate((-.04, -.013, .014, .04))]
-    parts += [tube('oht', [(0, .045, .04), (0, .10, .085)], .017, m)]
-    for o in parts: o.parent = g
-    return g
-
-
 def carton(loc, s=1.0, yaw=0):
     """Moving box with tape; origin at its bottom."""
     m = mat('carton', C('a87c48'), .9, .12, 6, .15); t = mat('tape', C('d9c28e'), .45, .05, 5, 0)
@@ -176,27 +167,23 @@ def s02(n):   # everybody lifts a cup to Leo; Sam comes with one too
     party_cam(n); finish(.45, .3)
 
 
-def s02b(n):   # close: Leo sees the cup, raises a flat hand (no) and turns away
+def s02b(n):   # close: Sam holds out a cup; Leo, cheering with the crowd, never notices and walks on
     room('party', 7); L = V((-.4, -2.0, 2.4)); leo, sam = who('leo'), who('sam')
-    ya = lambda f: track([(0, -.1), (32, -.1), (43, 3.0)], f); w = Walk([(-.46, .05), (-1.30, .15)], [(42, 0), (68, .85)], .32)
-    no = lambda f: track([(9, 0), (18, 1), (32, 1), (39, 0)], f); palm = lambda f: V((-.24, -.26, 1.36)); away = lambda f: track([(9, 0), (18, 1), (32, 1), (40, 0)], f)
+    w = Walk([(-.46, .05), (-1.30, .15)], [(30, 0), (62, .85)], .32)
     def lp(f):
-        x, y = (w(f)['pos'][0], w(f)['pos'][1]) if f > 42 else (-.46, .05)
-        hands = {'R': tuple(V(pt(x, y, ya(f), .14, -.24, 1.04)).lerp(V((x - .22, -.12, 1.90)), track([(36, 0), (50, 1)], f)))}
-        if no(f) > 0: hands['L'] = (*palm(f), no(f))
-        P = {**w(f), 'yaw': 3.0} if f > 42 else stand(x, y, 0, ya(f))
-        return {**P, 'lean': -.16 * away(f), 'head': (track([(6, .25), (16, -.05), (36, -.05), (52, -.3)], f), -1.0 * away(f), 0), 'hands': hands, 'elbow': {'R': .7, 'L': .5}, **({'palm': {'L': (0, 0, 1)}} if no(f) > .5 else {})}
+        x, y = (w(f)['pos'][0], w(f)['pos'][1]) if f > 30 else (-.46, .05)
+        P = dict(w(f)) if f > 30 else stand(x, y, 0, math.pi, sway=.05 * math.sin(f * .3))
+        return {**P, 'yaw': math.pi, 'lean': -.04, 'head': (-.2, .12 * math.sin(f * .18), 0), 'hands': {'R': (x - .26, -.14, 1.92 + .10 * math.sin(f * .35))}, 'elbow': {'R': .8}}
     act(leo, n, lp, L, k=2.6)
     held(cup(), leo, 'R', n, (0, -.03, .05))
-    follow(open_hand(leo.mats[0]), lambda f: V(leo.log['hands'][f][0]) + V((0, -.02, -.03)) if no(f) > .6 else V((-9, 0, 1)), n, lambda f: -.95)
-    cupz = lambda f: V((track([(0, .10), (10, .10), (36, .11), (64, .26)], f), track([(0, -.16), (36, -.16), (64, -.22)], f), track([(0, 1.24), (10, 1.33), (38, 1.33), (64, .98)], f)))
-    act(sam, n, lambda f: stand(.50, .0, 0, math.pi + .15, lean=track([(8, .06), (40, .02), (64, -.02)], f), head=(track([(0, -.05), (40, .0), (66, .55)], f), 0, 0), round=track([(40, 0), (66, .3)], f), hands={'R': (*(cupz(f)), 1)}, elbow={'R': .4}), L, k=2.6)
+    cupz = lambda f: V((track([(0, .18), (8, .18), (24, .02), (44, .02), (66, .26)], f), track([(0, -.16), (44, -.16), (66, -.22)], f), track([(0, 1.18), (14, 1.38), (44, 1.38), (68, .98)], f)))
+    act(sam, n, lambda f: stand(.50, .0, 0, math.pi + .15, lean=track([(10, .02), (26, .10), (46, .02), (66, -.02)], f), head=(track([(0, -.05), (46, -.05), (68, .55)], f), 0, 0), round=track([(46, 0), (68, .3)], f), hands={'R': (*(cupz(f)), 1)}, elbow={'R': .4}), L, k=2.6)
     held(cup('e9e2d0'), sam, 'R', n, (-.02, -.03, .06))
     for i, x, y in ((0, -1.75, .6), (3, 1.15, 1.4)):   # not g2: curly hair would read as LEO
         g = who(f'g{i}'); act(g, n, lambda f, x=x, y=y, i=i: stand(x, y, 0, DOWN + .3 * i - .3, sway=.04 * math.sin(f * .3 + i), head=(-.1, 0, 0), hands={'R': (x - .3, y - .2, 1.7 + .08 * math.sin(f * .35 + i))}), L, k=2.0)
         held(cup(), g, 'R', n)
     key_light((-2.0, -3.0, 2.6), 70); fill_light((2.6, -2.4, 2.0), 40)
-    camera([(0, (-.08, -4.7, 1.72), (-.08, 0, 1.34), 50), (52, (-.08, -4.6, 1.70), (-.08, 0, 1.33), 50), (n, (.25, -4.2, 1.60), (.26, 0, 1.24), 55)], n, 2.2); finish(.45, .3)
+    camera([(0, (-.08, -4.7, 1.72), (-.08, 0, 1.34), 50), (50, (-.08, -4.6, 1.70), (-.08, 0, 1.33), 50), (n, (.25, -4.2, 1.60), (.26, 0, 1.24), 55)], n, 2.2); finish(.45, .3)
 
 
 def s03(n):   # alone among the boxes he writes to everybody
@@ -308,22 +295,22 @@ def fridge():
     for z, h in ((.46, .28), (-.05, .42)): box('frh', (.035, .035, h), (-.24, -.33, z), d, bevel=.012)
 
 
-def s08b(n):   # the heavy one: Sam is sinking under it, Leo steps in and takes the other side
+def s08b(n):   # the heavy one: Leo is sinking under his own fridge, Sam steps in and takes the other side
     morning(False, 31); L = V((-2.6, -2.6, 2.8)); place('van', lambda: bread_van(sign=False), (2.75, 1.9, 0), math.radians(30))
     z = lambda f: 1.00 + .15 * ease((f - 24) / 22) - .05 * track([(0, 0), (22, 1), (24, 1), (36, 0)], f)
     a = lambda f: .40 + .06 * track([(0, 0), (22, 1), (26, 0)], f) - .13 * ease((f - 24) / 22) + (.035 if f < 26 else .012) * math.sin(f * .9)
     g = place('fridge', fridge, (0, -.2, 1.0))
     for f in range(0, n + 2): g.location = (0, -.2, z(f)); g.rotation_euler[1] = a(f); g.keyframe_insert('location', frame=f); g.keyframe_insert('rotation_euler', frame=f)
-    leo, sam = who('leo'), who('sam')
+    helper, tired = who('sam'), who('leo')
     grip = lambda q, zl: (lambda f, s_: (*tipped((0, -.2, z(f)), a(f), 0, (q * .37, s_ * (-q) * .22, zl)), 1))
     gs, gl = grip(1, -.35), grip(-1, .22); lift = lambda f: track([(24, 0), (46, 1)], f)
-    act(sam, n, lambda f: stand(.61, -.2, 0, math.pi, wide=.16, ahead=.16, hip=.38 - .10 * lift(f), lean=-.08 + .06 * lift(f), head=(-.05 + .3 * (1 - lift(f)), .35, .2), hands={'L': gs(f, 1), 'R': gs(f, -1)}, elbow={'L': .5, 'R': .5}), L, k=2.6)
+    act(tired, n, lambda f: stand(.61, -.2, 0, math.pi, wide=.16, ahead=.16, hip=.38 - .10 * lift(f), lean=-.08 + .06 * lift(f), head=(-.05 + .3 * (1 - lift(f)), .35, .2), hands={'L': gs(f, 1), 'R': gs(f, -1)}, elbow={'L': .5, 'R': .5}), L, k=2.6)
     w = Walk([(-1.45, -.2), (-.74, -.2)], [(0, 0), (22, .71)], .34); on = lambda f: track([(12, 0), (23, 1)], f)
     def lp(f):
         P = dict(w(f)) if f < 24 else stand(-.74, -.2, 0, 0, wide=.16, ahead=.16)
         P.update(hip=.10 + .08 * (1 - lift(f)) * on(f), lean=.06 + .16 * on(f), head=(-.15, 0, 0), elbow={'L': .5, 'R': .5}, hands={k_: (*gl(f, s_)[:3], on(f)) for k_, s_ in (('L', 1), ('R', -1))}); return P
-    act(leo, n, lp, L, k=2.6)
-    for p, gr in ((sam, gs), (leo, gl)):
+    act(helper, n, lp, L, k=2.6)
+    for p, gr in ((tired, gs), (helper, gl)):
         for s_, k_ in (('L', 1), ('R', -1)): near(p, s_, lambda f, k_=k_, gr=gr: gr(f, k_)[:3], range(24, n))
     carton((-1.15, 1.2, 0), .9, .3); carton((1.25, -1.5, 0), .7, -.4)
     key_light((-3.4, -3.6, 3.0), 260, (1, .74, .48)); fill_light((3.6, -3.0, 2.4), 120)
