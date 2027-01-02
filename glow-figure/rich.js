@@ -21,7 +21,7 @@ const R = (() => {
     if (lit != null) { line(c, lit, lw); c.beginPath(); c.roundRect(x, y, w, h, r); c.stroke(); } c.restore();
   }
   function disc(c, x, y, r, fill, lit, lw = 4) {
-    c.save(); c.beginPath(); c.arc(x, y, r, 0, PI2); if (fill) { c.fillStyle = fill; c.fill(); } if (lit != null) { line(c, lit, lw); c.stroke(); } c.restore();
+    c.save(); c.beginPath(); c.arc(x, y, Math.max(0, r), 0, PI2); if (fill) { c.fillStyle = fill; c.fill(); } if (lit != null) { line(c, lit, lw); c.stroke(); } c.restore();
   }
   function text(c, x, y, s, size, lit = 1, { align = 'center', head = true, dark = false, sp = 0 } = {}) {
     c.save(); c.font = head ? `800 ${size}px "Inter Tight"` : `700 ${size}px Inter`; c.letterSpacing = `${sp}px`; c.textAlign = align; c.textBaseline = 'middle';
